@@ -166,6 +166,21 @@ test('paused win sound resumes at its frozen sample offset and a new spin clears
  audio.event('start');assert.equal([...audio.nodes].filter(n=>n.group==='win').length,0);assert.equal(audio.pausedSamples.length,0);
 });
 
+for(const cancel of [false,true])test('paused win '+(cancel?'stays cancelled':'resumes once')+' after delayed browser audio-context resume',async t=>{
+ const {audio,starts}=makeAudio();delete audio.unlock;
+ const original=context.AudioContext;context.AudioContext=function AudioContext(){};
+ t.after(()=>{if(original)context.AudioContext=original;else delete context.AudioContext;});
+ let resolveResume;audio.context.resume=()=>new Promise(resolve=>{resolveResume=resolve;});
+ audio.win(10,2,4);audio.context.currentTime=.75;audio.setSuspended(true);
+ audio.context.state='interrupted';audio.setSuspended(false);
+ assert.equal(starts.length,1,'focus return cannot queue a sound on an interrupted clock');
+ assert.equal(audio.pausedSamples.length,1,'frozen playback survives the asynchronous resume');
+ if(cancel)audio.stop('win');
+ audio.context.state='running';resolveResume();await Promise.resolve();await Promise.resolve();
+ assert.equal(starts.length,cancel?1:2);assert.equal(audio.pausedSamples.length,0);
+ if(!cancel){assert.equal(starts.at(-1).name,'win-multiplier');assert.equal(starts.at(-1).offset,.75);}
+});
+
 test('superclass suspension preserves the reel group and a win-only stop leaves that paused clip intact',()=>{
  const {audio,starts}=makeAudio();audio.event('start');audio.context.currentTime=.4;audio.setSuspended(true);
  assert.equal(audio.nodes.size,0);assert.equal(audio.pausedSamples.length,1);assert.equal(audio.pausedSamples[0].group,'reels');

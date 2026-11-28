@@ -83,3 +83,28 @@ test('real scene consumes own symbol images per cell, clips reels and caps DPR w
   scene.accept(receipt({requestKey:'key-1',betMinor:100}));scene.draw(10);assert.equal(canvas.width,780);assert.equal(canvas.height,1480);assert.ok(drawn.length>=15);assert.ok(drawn.every(args=>Object.values(images).includes(args[0])));assert.ok(clips.length>=5);
   scene.dispose();assert.throws(()=>new BurnWildsScene({canvas,flameCanvas,artwork:{gameId:'foreign-game',symbols:images}}),/OWN_ARTWORK_REQUIRED/);
 });
+
+test('a late accepted response retains another tab request and cannot replace the balance',async()=>{
+ const h=harness();await h.controller.connect();let deliver;
+ h.transport.dispatch=action=>new Promise(resolve=>{deliver=()=>resolve(receipt(action));});
+ const first=h.controller.spin();await Promise.resolve();await Promise.resolve();
+ const newer=JSON.stringify({gameId:BURN_WILDS_GAME_ID,subject:h.account.subject,action:{action:'SPIN',gameId:BURN_WILDS_GAME_ID,requestKey:'newer-request'}});
+ h.storage.setItem(BURN_WILDS_PENDING_KEY,newer);deliver();
+ await assert.rejects(first,/PENDING_CHANGED/);
+ assert.equal(h.storage.getItem(BURN_WILDS_PENDING_KEY),newer);
+ assert.equal(h.controller.snapshot().balanceMinor,10000);
+ assert.equal(h.controller.snapshot().status,'BLOCKED');
+});
+test('storage write failure cannot send an unjournaled financial action',async()=>{
+ const h=harness();await h.controller.connect();
+ h.storage.setItem=()=>{throw Error('storage unavailable');};
+ await assert.rejects(h.controller.spin(),/storage unavailable/);
+ assert.equal(h.calls.length,0);assert.equal(h.controller.snapshot().status,'READY');
+});
+test('a disposal during preparation cannot restore ready or persist an action',async()=>{
+ const h=harness();await h.controller.connect();let finish;
+ h.transport.prepare=action=>new Promise(resolve=>{finish=()=>resolve(action);});
+ const spin=h.controller.spin();h.controller.dispose();finish();
+ await assert.rejects(spin,/STALE_SESSION/);assert.equal(h.saved.size,0);assert.equal(h.calls.length,0);
+ assert.notEqual(h.controller.snapshot().status,'READY');
+});

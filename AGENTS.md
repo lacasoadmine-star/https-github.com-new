@@ -1,3 +1,22 @@
+# Current directive —29 November2026: Habesha first, then exact72 queue
+
+The user's current message resumes72 total games with Habesha first and the other71 separately. It supersedes the older20/71/82/90 queue headers below for active scope. Read the current PROJECT_PROGRESS.md and `codex-work/resume72-20261129/roster-source-audit.json`. Preserve all historical work and MultiHot5/FoxyHot20. Reuse the existing Player/Worker/Railway/session/wallet; no detached infrastructure. Standing commit/push/deploy permission is explicit; never ask for passwords in chat.
+
+Current official demo observation and actual live PLAY behavior are required; isolated test totals never establish visual parity or DONE. Screenshots/videos are evidence only, code drives gameplay. Re-fetch missing or suspect public assets from the correct official source and verify their hashes/provenance. All automated financial edge-case tests must remain zero-charge; retain normal authentication and immutable pending-action recovery. Keep per-game modules/assets/mechanics separate and preserve the remaining queue.
+
+Player488's later MH40r3 import bypasses the retained dedicated and next-pair release layers. The prepared20261129 route correction uses exact module/runtime/resource pins and preserved old asset URLs. Check the newest release record before any mutation; never infer activation from an upload or retained module. Do not repeat a mutation after a connector error without inspecting actual state.
+
+---
+
+# Latest resumed release and account-independent continuation — 28 November 2026
+
+- Player484 is live at 100%: version `c487b348-3709-4a9e-8a0b-6fe54927112e`, deployment `69da5e77-3668-4cd4-ac8b-323e8c27c41d`, game source `e5418faca5bbee221e017f55a7c91645c6be2e23`. Read the newest PROJECT_PROGRESS.md entry and `codex-work/requested20-20261126/pair-release-484-20261128.json`. Do not repeat its upload/activation.
+- The latest user explicitly says choose a way to work without Player login and continue the next70. Use isolated fixtures and current official demos; do not wait for manual login, bypass real authentication, add another wallet or repeat the completed paid first-pair rounds. M40 is next. Preserve all prior games. First-pair fixtures passed; full parity/authenticated current-release acceptance remains unclaimed.
+- Separate top **Ciyaaraha cusub** group has M100/M20 only, while all74 original cards remain and carry no NEW badge. The current deployed pair passes isolated SPIN/STOP/TAKE, control bounds and settings at360/390/430/1280.
+- Staging/activation can succeed before connector memory failure. Read actual state before retrying. `publishVerifiedPairPresentation` runs full precheck and activation atomically. Its required post-check is `verifyPublishedPairPresentation` in a **fresh** connector call; do not read two full Worker bundles in one invocation. Staged migration_tag omission is accepted only against a verified baseline; deployed tag remains required.
+
+---
+
 # Latest published correction — 28 November 2026
 
 - Player483 is100% live, version d237db5b-ad05-4fbc-afc4-87544a15a58e, deployment7ca1d869-63f3-4a6c-9da7-a1aa0b5b51c1, implementation source299691e. Post-activation full434-module/runtime/KV verification and real in-page browser HTTP bytes passed. Read `codex-work/requested20-20261126/pair-presentation-release-20261128.json`. The first pre-activation metadata readback failed and outer orchestration incorrectly continued; do not call it a passed precheck. Future activation must use the atomic `publishVerifiedPairPresentation` helper, which prevents POST after a failed verification. MCP tools can return `isError` without throwing; stop dependent mutations explicitly on failure.

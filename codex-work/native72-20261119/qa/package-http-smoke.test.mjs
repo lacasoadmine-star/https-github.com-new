@@ -16,8 +16,9 @@ async function availablePort(){const server=net.createServer();server.listen(0,'
 
 test('dedicated packages serve their exact closure and synthetic API over isolated HTTP',async t=>{
  const report=JSON.parse(await readFile(path.join(stage,'package-report.json'),'utf8'));
+ const releaseArgs=report.packages.flatMap(entry=>['--'+entry.name+'-release',entry.release]);
  const port=await availablePort(),origin='http://127.0.0.1:'+port;
- const child=spawn(process.execPath,[fileURLToPath(new URL('./browser-server.mjs',import.meta.url)),'--habesha',path.join(stage,'habesha'),'--deluxe',path.join(stage,'deluxe'),'--shared',path.join(stage,'shared'),'--port',String(port)],{stdio:['ignore','pipe','pipe']});
+ const child=spawn(process.execPath,[fileURLToPath(new URL('./browser-server.mjs',import.meta.url)),'--habesha',path.join(stage,'habesha'),'--deluxe',path.join(stage,'deluxe'),'--shared',path.join(stage,'shared'),...releaseArgs,'--port',String(port)],{stdio:['ignore','pipe','pipe']});
  let output='',errors='';child.stdout.on('data',part=>output+=part);child.stderr.on('data',part=>errors+=part);
  t.after(async()=>{if(child.exitCode===null){child.kill('SIGTERM');await Promise.race([once(child,'exit'),new Promise(resolve=>{const timer=setTimeout(()=>{child.kill('SIGKILL');resolve();},3000);timer.unref();})]);}});
  await new Promise((resolve,reject)=>{

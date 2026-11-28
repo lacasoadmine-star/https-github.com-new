@@ -36,7 +36,7 @@ export function createOfficialStartup({document,gameId,onSoundChoice}){
  function setProgress(value){progress=Math.max(progress,Math.min(1,Math.max(0,value)));bar.style.width=progress*100+'%';icon.style.transform='scale('+(progress?0.1+progress*0.9:0)+')';loader.dataset.progress=String(Math.round(progress*100));}
  function hideLoader(){loading=false;loader.hidden=true;loader.classList.remove('official-loader-fading');document.body.removeAttribute('data-official-startup-loading');win.clearTimeout(coverTimer);releaseControls();}
  function begin(){
-  if(disposed)return;win.__officialStartupGuard?.claim();document.getElementById('official-startup-reload')?.remove();run++;cancelPending();clearTimers();completed=false;failure=null;progress=0;loading=true;setProgress(0);holdControls();document.body.dataset.officialStartupLoading='true';if(dialog.open)dialog.close();
+  if(disposed)return;win.__officialStartupGuard?.claim();document.getElementById('official-startup-reload')?.remove();run++;cancelPending();clearTimers();choosing=false;choiceMade=false;completed=false;failure=null;progress=0;loading=true;setProgress(0);holdControls();document.body.dataset.officialStartupLoading='true';if(dialog.open)dialog.close();
   const token=run;void ready.then(styled=>{if(styled&&!disposed&&loading&&token===run)loader.hidden=false;});
   coverTimer=win.setTimeout(()=>fail('loading-timeout'),startupTiming.maximumCover);
  }
@@ -68,12 +68,14 @@ export function createOfficialStartup({document,gameId,onSoundChoice}){
  }
  async function choose(value){
   if(disposed||choosing||choiceMade||!dialog.open)return false;
-  choosing=true;yes.disabled=no.disabled=true;choiceCalls++;
+  const token=run;choosing=true;yes.disabled=no.disabled=true;choiceCalls++;
   try{
-   await onSoundChoice(value);choiceMade=true;choosing=false;
+   await onSoundChoice(value);
+   if(disposed||token!==run)return false;
+   choiceMade=true;choosing=false;
    if(dialog.open){dialog.close();dialog.classList.remove('official-sound-fading');}
    return true;
-  }catch{choosing=false;yes.disabled=no.disabled=false;return false;}
+  }catch{if(disposed||token!==run)return false;choosing=false;yes.disabled=no.disabled=false;return false;}
  }
  listen(yes,'click',()=>void choose(true));listen(no,'click',()=>void choose(false));listen(dialog,'cancel',event=>{event.preventDefault();void choose(false);});
  const observer=new win.MutationObserver(()=>{if(fatalStates.has(document.body.dataset.state)&&(loading||dialog.open))fail(document.body.dataset.state);});observer.observe(document.body,{attributes:true,attributeFilter:['data-state']});

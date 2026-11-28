@@ -1,3 +1,53 @@
+# 2026-11-29 — Habesha-first72 continuation and recovered live routing
+
+Current instruction resumes the existing72-game project, Habesha first, then the remaining71 with separate identities/assets/mechanics. The user's standing GitHub/Cloudflare/Railway publication permission is reaffirmed. MultiHot5 and FoxyHot20 remain protected. Current official demos are being inspected; screenshots are comparison evidence, never runtime gameplay. Source/fixture counts alone cannot mark DONE.
+
+Read-only Cloudflare Browser and API verification found Player488 at100% (`476e7cda-998a-4623-85ee-05f8573819d4`, deployment `177cb820-60c8-4fac-8971-36e69c74b2ab`). Its434-module graph retained the dedicated Habesha/Deluxe and M10/Safari packages but the later MH40r3 entry delegated directly to Habesha7, bypassing both. Actual PLAY served Habesha r7 and the old20261121 Deluxe renderer; M10/Safari also served the earlier bootstrap. This is a routing regression, not evidence that the newer source was live.
+
+Prepared correction reconnects the verified retained chain, gives all four games fresh20261129 release URLs, preserves legacy asset URLs, and limits the historical Deluxe wrapper to its own immutable assets. It leaves the existing financial API, auth, bindings, math and protected original routes unchanged. Shared fixes close stale gamble views on session expiry and prevent interrupted audio from queuing obsolete cues. Deluxe retries failed sound downloads and retains paused samples; M10/Safari keep their own session adapters,1–40000ETB bounds, original uncertain-action recovery and explicit START PLAY gating.
+
+The exact source/artwork baseline was recovered by hash. Habesha/Deluxe local HTTP verified321 resources /23,826,075bytes. The dedicated foundation/launcher suite,71 recovered M10/Safari checks,50 guarded publication tests and9 composed routing checks passed without production transactions. Fresh public official Habesha AUTO and paytable flow has been observed separately. Detailed parity and authenticated current-release acceptance remain pending; no new game is marked DONE.59 immutable code/manifests were uploaded, but traffic activation is not yet claimed at this checkpoint.
+
+Release evidence and the exact72 roster audit are in `codex-work/resume72-20261129/`. Publication must use the pinned baseline/inventory/runtime checks and fresh postactivation readback, then assert each canonical PLAY response has its20261129 release header and HTML URLs;200 alone is insufficient. The remaining queue is preserved. Continue actual current-demo/live validation, and record the real deployed version before showing a publication success marker.
+
+---
+
+# 2026-11-28 — resumed first-pair publication: Player484
+
+Interrupted game source `e5418faca5bbee221e017f55a7c91645c6be2e23` is now live as
+Player484 (`c487b348-3709-4a9e-8a0b-6fe54927112e`), deployment
+`69da5e77-3668-4cd4-ac8b-323e8c27c41d`, at 100%. The five compiled resources were
+already present, but 22 newly pinned media resources were missing. The exact
+official bytes were recovered, hash/size checked and uploaded to immutable keys.
+Full independent post-readback passed: 434 modules / 66,967,954 bytes, 430 retained
+modules, original runtime configuration, 31 resource pins. Staging and publication
+each exceeded connector memory after their remote mutation succeeded; state
+readback prevented duplicate mutations. The atomic precheck passed before traffic
+activation. A separate complete post-activation readback passed afterward.
+
+Actual dashboard refresh: **Ciyaaraha cusub** contains M100/M20 with `✅ CUSUB`;
+74 old cards remain and none has the new badge. Actual PLAY opened M20's new
+`c5e0a6fa…` app, then requested normal sign-in. Both deployed builds passed
+Cloudflare Playwright on an isolated hostname at 360/390/430/1280: native media,
+SPIN → STOP → TAKE, visible control hitboxes, menus/settings, no JS/asset failures.
+M20 sent one fixture spin and M100 one start plus one collect per viewport.
+M20 BET/AUTO selection did not start AUTO. These synthetic-host checks are not
+new authenticated live settlement proof. No additional production wager occurred.
+72 release tests, 78 component/catalogue tests and all three portal builds passed;
+eight updated publication tests cover staged migration metadata and separating
+large post-readback into a fresh connector call. Local Chromium was unavailable;
+actual browser fixtures ran in Cloudflare Browser with the deployed public assets.
+
+The current official M20 desktop was observed again and its Android portrait sound
+prompt opened. Full audiovisual parity remains unclaimed. First-pair status stays
+FIXED_PENDING_TEST for remaining acceptance, not COMPLETED. The latest user now
+explicitly says continue without depending on Player login: use isolated fixtures
+and official demos, keep normal production authentication, and advance the next
+70 one by one. M40 is next. Do not repeat the already completed paid first-pair
+rounds. Evidence: `codex-work/requested20-20261126/pair-release-484-20261128.json`.
+
+---
+
 # 2026-11-23 — independent verification of new 1–90 directive
 
 User's latest directive requires exactly 90 **new** distinct games, excludes MultiHot5, FoxyHot20 and HabeshaFortune5, and requires BOTH (a) real Player launch with functioning controls/media and (b) seven genuine authenticated ETB-server rounds with unique round IDs, settlement and idempotency evidence before COMPLETED. Batch order: 1–10 through 81–90. Preserve all earlier games and account/ledger/session/Telebirr data; never simulate production ETB or execute financial spins against real customer accounts.
