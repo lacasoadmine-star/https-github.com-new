@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {PINNED_PUBLICATION_TARGETS, pinnedRuntimeConfiguration, stagePinnedPresentationUpdate,
+import {PINNED_PUBLICATION_TARGETS, pinnedRuntimeConfiguration, createPinnedModulePatchStream, stagePinnedPresentationUpdate,
   verifyPinnedPresentation, publishVerifiedPinnedPresentation, verifyPublishedPinnedPresentation}
   from './pinned-presentation-publication.mjs';
 
@@ -40,7 +40,7 @@ function fixture(targets = PINNED_PUBLICATION_TARGETS.slice(0, 2)) {
     resources.set(key, source); return {name, key, bytes: Buffer.byteLength(source), sha256};
   });
   const plan = {schema: 'zplay/resume72-pinned-update/v1', sourceCommit: 'a'.repeat(40),
-    deploymentId: baselineDeploymentId, maximumBytes: 72 * 1024 * 1024,
+    deploymentId: baselineDeploymentId, maximumBytes: 66967960,
     baseline: {id: baselineId, number: 488, mainModule: main, moduleCount: 434,
       totalBytes: inventory.reduce((sum, item) => sum + item.bytes, 0),
       inventorySha256: hash(JSON.stringify(inventory)),
@@ -55,14 +55,19 @@ function fixture(targets = PINNED_PUBLICATION_TARGETS.slice(0, 2)) {
     deploymentId: baselineDeploymentId, latestId: baselineId, patches: 0, posts: 0,
     failResponse: null, beforeRequest: null, afterRequest: null};
   f.cloudflare = {async request(request) {
-    f.requests.push(structuredClone(request));
+    const recorded = request.body instanceof ReadableStream
+      ? {...request, body: null, streamed: true} : structuredClone(request);
+    f.requests.push(recorded);
     await f.beforeRequest?.(request);
     if (f.failResponse?.(request)) return {success: false, errors: [{message: 'explicit fixture failure'}]};
     let response;
     if (request.method === 'PATCH') {
+      assert.ok(request.body instanceof ReadableStream,'the complete PATCH must be a stream, not a second giant JSON string');
+      const body = await new Response(request.body).json();
+      recorded.body = body;
       f.patches++;
       assert.equal(request.query.deploy, false);
-      f.candidate = {...structuredClone(f.old), id: stagedId, number: 489, modules: structuredClone(request.body.modules)};
+      f.candidate = {...structuredClone(f.old), id: stagedId, number: 489, modules: structuredClone(body.modules)};
       delete f.candidate.migration_tag;
       f.latestId = stagedId; response = {success: true, result: {id: stagedId, number: 489}};
     } else if (request.method === 'POST') {
@@ -95,11 +100,62 @@ const publish = f => publishVerifiedPinnedPresentation(f.cloudflare, 'fixture-ac
   {staged: f.staged, expectedDeploymentId: baselineDeploymentId});
 const checkNoActivation = f => assert.equal(f.posts, 0, 'a failed precheck must prevent the deployment POST');
 
+test('streamed patch is byte-for-byte the complete JSON body with bounded base64 chunks', async () => {
+  const modules = [{name:'large/module.bin',content_type:'application/octet-stream',
+    content_base64:Buffer.alloc(1024*1024+7,173).toString('base64'),metadata:{label:'retained \\"quoted\\" UTF-8 Itoobiya—',enabled:true}},
+  {name:'changed/module.mjs',content_type:'application/javascript+module',content_base64:Buffer.from('old').toString('base64')}];
+  const replacement = {...modules[1],content_base64:Buffer.from('new UTF-8 — source').toString('base64')};
+  const replacements = new Map([[replacement.name,replacement]]), annotations = {'workers/message':'unchanged payload shape'};
+  const expected = JSON.stringify({main_module:'main.mjs',modules:[modules[0],replacement],annotations});
+  const original = structuredClone(modules);
+  const stream = createPinnedModulePatchStream({mainModule:'main.mjs',modules,replacements,annotations});
+  await Promise.resolve();
+  assert.deepEqual(modules,original,'stream construction must not consume or release any module');
+  let maximum=0,chunks=0;
+  const observed = stream.pipeThrough(new TransformStream({transform(chunk,controller){
+    assert.ok(chunk instanceof Uint8Array);maximum=Math.max(maximum,chunk.byteLength);chunks++;controller.enqueue(chunk);
+  }}));
+  const actual = await new Response(observed).text();
+  assert.equal(actual,expected);assert.deepEqual(JSON.parse(actual),JSON.parse(expected));
+  assert.ok(chunks>20);assert.ok(maximum<=65536,'a retained base64 string is never serialized into one giant buffer');
+  assert.equal(modules.every(module=>module===null),true);assert.equal(replacements.size,0);
+});
+
+test('cancelling an upload stream releases retained module bodies without another action', async () => {
+  const modules = [{name:'retained.mjs',content_type:'application/javascript+module',content_base64:'eA=='}];
+  const replacements = new Map(), stream = createPinnedModulePatchStream({mainModule:'main.mjs',modules,replacements,annotations:{}});
+  const reader = stream.getReader();await reader.read();
+  assert.equal(modules[0].content_base64,'eA==','header consumption alone does not discard a module');
+  await reader.cancel();assert.deepEqual(modules,[null]);assert.equal(replacements.size,0);
+});
+
+test('multi-chunk retained binary is fully hashed before staging and remains byte-identical after streaming', async () => {
+  const f=fixture(),body=Buffer.alloc(2*1024*1024+1,159);
+  f.old.modules[20].content_base64=body.toString('base64');
+  const inventory=inventoryOf(f.old);
+  f.plan.baseline.totalBytes=inventory.reduce((sum,item)=>sum+item.bytes,0);
+  f.plan.baseline.inventorySha256=hash(JSON.stringify(inventory));
+  const staged=await stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan);
+  assert.equal(hash(Buffer.from(f.candidate.modules[20].content_base64,'base64')),hash(body));
+  assert.equal(staged.moduleCount,434);assert.equal(staged.retainedModules,432);checkNoActivation(f);
+  const proof=await verifyPinnedPresentation(f.cloudflare,'fixture-account',staged);
+  assert.equal(proof.verified,true);
+});
+
+test('missing KV precheck prevents even starting a streamed PATCH or discarding the source fixture', async () => {
+  const f=fixture(),before=structuredClone(f.old);
+  f.resources.delete(f.plan.resources[1].key);
+  await assert.rejects(stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan),/RESOURCE_PIN_MISMATCH/);
+  assert.equal(f.requests.some(request=>request.method==='PATCH'),false);
+  assert.deepEqual(f.old,before);assert.equal(f.patches,0);checkNoActivation(f);
+});
+
 test('staging replaces only selected existing module bodies and preserves all other bytes and runtime settings', async () => {
   const f = fixture(), before = structuredClone(f.old);
   const staged = await stagePinnedPresentationUpdate(f.cloudflare, 'fixture-account', f.plan);
   const patch = f.requests.find(request => request.method === 'PATCH');
   assert.deepEqual(Object.keys(patch.body).sort(), ['annotations', 'main_module', 'modules']);
+  assert.equal(patch.streamed,true);
   assert.equal(patch.body.main_module, main); assert.equal(patch.body.modules.length, 434);
   assert.equal(patch.contentType, 'application/merge-patch+json');
   assert.deepEqual(patch.body.modules.filter((item, index) => item.content_base64 !== before.modules[index].content_base64)

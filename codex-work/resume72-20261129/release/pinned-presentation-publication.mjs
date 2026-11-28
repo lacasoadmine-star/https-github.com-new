@@ -15,7 +15,9 @@ const PUBLICATION_BASELINE_ID = '476e7cda-998a-4623-85ee-05f8573819d4';
 const PUBLICATION_DEPLOYMENT_ID = '177cb820-60c8-4fac-8971-36e69c74b2ab';
 const PUBLICATION_MAIN = 'requested82pairr1/entry.mjs';
 const PUBLICATION_MODULE_COUNT = 434;
-const PUBLICATION_MAX_BYTES = 72 * 1024 * 1024;
+// Stay within the exact byte budget of the currently accepted live version.
+// The account's reported uncompressed limit is lower than the generic limit.
+const PUBLICATION_MAX_BYTES = 66967960;
 const PUBLICATION_SHA = /^[a-f0-9]{64}$/;
 const PUBLICATION_UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const publicationEncoder = new TextEncoder();
@@ -26,6 +28,71 @@ const publicationSort = (a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0
 const publicationHash = async bytes => Array.from(new Uint8Array(
   await crypto.subtle.digest('SHA-256', bytes)), n => n.toString(16).padStart(2, '0')).join('');
 const publicationHashValue = value => publicationHash(publicationEncoder.encode(publicationCanonical(value)));
+
+function publicationDecodeBase64(value) {
+  // Uint8Array.from(string, mapper) first collects the string iterator into a
+  // large list. Decode bounded chunks directly into the final byte buffer.
+  if (value.length % 4 !== 0) throw Error('MODULE_BASE64_INVALID');
+  const padding = value.endsWith('==') ? 2 : value.endsWith('=') ? 1 : 0;
+  const bytes = new Uint8Array(value.length / 4 * 3 - padding);
+  let written = 0;
+  for (let offset = 0; offset < value.length; offset += 65536) {
+    const decoded = atob(value.slice(offset, offset + 65536));
+    for (let index = 0; index < decoded.length; index++) bytes[written++] = decoded.charCodeAt(index);
+  }
+  if (written !== bytes.length) throw Error('MODULE_BASE64_INVALID');
+  return bytes;
+}
+
+/** Serialize the complete modules array without another bundle-sized JSON
+ * string. The already-verified response array is consumed and released as its
+ * bytes are pulled. Call only after every precheck; construction itself is lazy.
+ * Metadata keys and all unselected module bodies retain their exact values.
+ */
+export function createPinnedModulePatchStream({mainModule, modules, replacements, annotations}) {
+  const release = () => { modules.fill(null); replacements.clear(); };
+  function* fragments() {
+    try {
+      yield '{"main_module":' + JSON.stringify(mainModule) + ',"modules":[';
+      for (let index = 0; index < modules.length; index++) {
+        let module = replacements.get(modules[index].name) || modules[index];
+        const name = module.name;
+        yield index ? ',{' : '{';
+        let first = true;
+        for (const key of Object.keys(module)) {
+          const value = module[key];
+          if (key === 'content_base64') {
+            // Base64 needs no JSON escaping. It was decoded and SHA-checked
+            // before this stream was built; do not copy its entire string.
+            yield (first ? '' : ',') + JSON.stringify(key) + ':"';
+            first = false;
+            for (let offset = 0; offset < value.length; offset += 65536) yield value.slice(offset, offset + 65536);
+            yield '"';
+          } else {
+            const encoded = JSON.stringify(value);
+            if (encoded === undefined) continue;
+            yield (first ? '' : ',') + JSON.stringify(key) + ':' + encoded;
+            first = false;
+          }
+        }
+        yield '}';
+        modules[index] = null; replacements.delete(name); module = null;
+      }
+      yield '],"annotations":' + JSON.stringify(annotations) + '}';
+    } finally { release(); }
+  }
+  const iterator = fragments();
+  return new ReadableStream({
+    pull(controller) {
+      try {
+        const next = iterator.next();
+        if (next.done) controller.close();
+        else controller.enqueue(publicationEncoder.encode(next.value));
+      } catch (error) { release(); controller.error(error); }
+    },
+    cancel() { iterator.return(); release(); },
+  }, {highWaterMark: 0});
+}
 
 // Use this same exported normalizer when preparing the plan. Additional
 // presentation changes must preserve observability and tail/log configuration.
@@ -140,7 +207,7 @@ async function publicationInventory(version) {
   for (const module of version.modules) {
     if (typeof module.name !== 'string' || typeof module.content_type !== 'string'
       || typeof module.content_base64 !== 'string') throw Error('MODULE_BODY_MISSING');
-    const bytes = Uint8Array.from(atob(module.content_base64), char => char.charCodeAt(0));
+    const bytes = publicationDecodeBase64(module.content_base64);
     inventory.push({name: module.name, bytes: bytes.length, sha256: await publicationHash(bytes), contentType: module.content_type});
   }
   inventory.sort(publicationSort);
@@ -221,14 +288,12 @@ export async function stagePinnedPresentationUpdate(cloudflare, accountId, plan)
     || finalLatest.id !== old.id || await publicationHashValue(pinnedRuntimeConfiguration(finalLatest)) !== configurationSha256) {
     throw Error('STAGING_LEASE_CHANGED');
   }
+  const body = createPinnedModulePatchStream({mainModule: old.main_module, modules: old.modules, replacements: encoded,
+    annotations: {'workers/message': 'Resume existing isolated game presentations; source ' + plan.sourceCommit
+      + '; exactly ' + targets.length + ' pinned modules changed; runtime and remaining modules retained',
+    'workers/tag': 'resume72-presentation-20261129'}});
   const staged = publicationResult(await cloudflare.request({method: 'PATCH', path: paths.versions + 'latest',
-    query: {deploy: false}, contentType: 'application/merge-patch+json', body: {
-      main_module: old.main_module,
-      modules: old.modules.map(item => encoded.get(item.name) || item),
-      annotations: {'workers/message': 'Resume existing isolated game presentations; source ' + plan.sourceCommit
-        + '; exactly ' + targets.length + ' pinned modules changed; runtime and remaining modules retained',
-      'workers/tag': 'resume72-presentation-20261129'},
-    }}), 'STAGING');
+    query: {deploy: false}, contentType: 'application/merge-patch+json', body}), 'STAGING');
   if (!PUBLICATION_UUID.test(staged.id || '') || staged.id === old.id
     || !Number.isSafeInteger(staged.number) || staged.number <= old.number) throw Error('STAGING_NOT_ACKNOWLEDGED');
   return {schema: 'zplay/resume72-pinned-staged/v1', sourceCommit: plan.sourceCommit,
