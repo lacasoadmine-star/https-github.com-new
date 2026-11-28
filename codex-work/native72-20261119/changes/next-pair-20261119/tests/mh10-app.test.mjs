@@ -13,7 +13,7 @@ function account(){return {authenticated:true,currency:'ETB',sessionGuard:guardA
 function receipt(request,{win='5.00',before='100.00'}={}){const after=decimal(money(before)-money(request.bet)+money(win));return {gameId:GAME_ID,roundId:token(100),bet:request.bet,currency:'ETB',isFree:false,...identity,grid:Array.from({length:3},()=>Array(5).fill('seven')),wheelMultiplier:3,winLines:[],finalWin:win,balanceAfter:after,walletReceipt:{currency:'ETB',balanceBefore:before,chargedStake:request.bet,finalWin:win,balanceAfter:after}};}
 class Emitter{constructor(){this.events=new Map();}addEventListener(type,listener){if(!this.events.has(type))this.events.set(type,[]);this.events.get(type).push(listener);}fire(type,event={}){for(const listener of this.events.get(type)||[])listener(event);}}
 class Element extends Emitter{
- constructor(tag='div'){super();this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.hidden=false;this.open=false;this.value='';this._text='';this.classList={toggle(){}};}
+ constructor(tag='div'){super();this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.hidden=false;this.open=false;this.value='';this._text='';const classes=new Set();this.classList={toggle(name,force){const enabled=force===undefined?!classes.has(name):Boolean(force);if(enabled)classes.add(name);else classes.delete(name);return enabled;},contains:name=>classes.has(name)};}
  set textContent(value){this._text=String(value);this.children=[];}get textContent(){return this._text;}
  append(...nodes){this.children.push(...nodes.filter(node=>typeof node==='object'));}replaceChildren(...nodes){this.children=[];this.append(...nodes);}
  showModal(){this.open=true;}close(){this.open=false;this.fire('close');}
@@ -66,6 +66,7 @@ test('MH10 preserves the existing Player sign-in route and return game',async()=
 test('MH10 AUTO selection sends no wager until its current START PLAY button is pressed',async()=>{
  const f=await fixture();f.app.autoMenu();
  const body=f.elements.get('menu-body'),counts=body.children.find(child=>child.className==='auto-counts');
+ assert.deepEqual(counts.children.filter(child=>child.classList.contains('active')).map(child=>child.textContent),['100']);
  counts.children[1].onclick();
  assert.equal(f.elements.get('menu').open,true);assert.equal(f.app.read().autoRemaining,0);
  assert.equal(f.calls.filter(call=>call.payload).length,0);

@@ -1,4 +1,4 @@
-/** Exact, bounded presentation-only publication for the recovered Player488.
+/** Exact, bounded presentation-only publication from verified Player baselines.
  * Importing this module performs no I/O. Call staging, activation and final
  * readback separately so one connector invocation reads one full bundle only.
  * It never uploads KV, changes account/wallet APIs or changes runtime settings.
@@ -11,8 +11,17 @@ export const PINNED_PUBLICATION_TARGETS = Object.freeze([
   'native72mh40r3/entry.mjs',
   'native72deluxefix20261121/entry.mjs',
 ]);
-const PUBLICATION_BASELINE_ID = '476e7cda-998a-4623-85ee-05f8573819d4';
-const PUBLICATION_DEPLOYMENT_ID = '177cb820-60c8-4fac-8971-36e69c74b2ab';
+// Add a baseline only after its independent post-activation readback succeeds.
+// These identity/number/deployment triples are inseparable; recognizing an ID
+// alone must never allow an arbitrary deployment or a future unverified number.
+export const PINNED_PUBLICATION_BASELINES = Object.freeze([
+  Object.freeze({id: '476e7cda-998a-4623-85ee-05f8573819d4', number: 488,
+    deploymentId: '177cb820-60c8-4fac-8971-36e69c74b2ab'}),
+  Object.freeze({id: 'c709dac6-bafb-4255-a665-74abc332ec37', number: 489,
+    deploymentId: '908826dd-6ae5-4620-a2c3-0112ecf1b44b'}),
+]);
+const publicationKnownBaseline = (id, number, deploymentId) => PINNED_PUBLICATION_BASELINES
+  .some(baseline => baseline.id === id && baseline.number === number && baseline.deploymentId === deploymentId);
 const PUBLICATION_MAIN = 'requested82pairr1/entry.mjs';
 const PUBLICATION_MODULE_COUNT = 434;
 // Stay within the exact byte budget of the currently accepted live version.
@@ -29,19 +38,143 @@ const publicationHash = async bytes => Array.from(new Uint8Array(
   await crypto.subtle.digest('SHA-256', bytes)), n => n.toString(16).padStart(2, '0')).join('');
 const publicationHashValue = value => publicationHash(publicationEncoder.encode(publicationCanonical(value)));
 
-function publicationDecodeBase64(value) {
-  // Uint8Array.from(string, mapper) first collects the string iterator into a
-  // large list. Decode bounded chunks directly into the final byte buffer.
-  if (value.length % 4 !== 0) throw Error('MODULE_BASE64_INVALID');
+function publicationStreamingDigestAvailable() {
+  if (typeof crypto.DigestStream !== 'function') throw Error('STREAMING_DIGEST_UNAVAILABLE');
+}
+
+/** Hash every module byte without allocating a complete decoded module or the
+ * additional whole-input copy made by subtle.digest. Cloudflare DigestStream
+ * retains no input; each awaited write applies backpressure to one <=48KiB
+ * decoded chunk. This deliberately fails closed when the extension is absent.
+ */
+export async function hashPinnedModuleBase64(value) {
+  publicationStreamingDigestAvailable();
+  if (typeof value !== 'string' || value.length % 4 !== 0) throw Error('MODULE_BASE64_INVALID');
   const padding = value.endsWith('==') ? 2 : value.endsWith('=') ? 1 : 0;
-  const bytes = new Uint8Array(value.length / 4 * 3 - padding);
+  const expectedBytes = value.length / 4 * 3 - padding;
+  const stream = new crypto.DigestStream('SHA-256'), writer = stream.getWriter();
+  // Abort may reject this promise before the error path reaches it.
+  stream.digest.catch(() => {});
   let written = 0;
-  for (let offset = 0; offset < value.length; offset += 65536) {
-    const decoded = atob(value.slice(offset, offset + 65536));
-    for (let index = 0; index < decoded.length; index++) bytes[written++] = decoded.charCodeAt(index);
+  try {
+    for (let offset = 0; offset < value.length; offset += 65536) {
+      const decoded = atob(value.slice(offset, offset + 65536));
+      const chunk = new Uint8Array(decoded.length);
+      for (let index = 0; index < decoded.length; index++) chunk[index] = decoded.charCodeAt(index);
+      written += chunk.length;
+      await writer.write(chunk);
+    }
+    if (written !== expectedBytes) throw Error('MODULE_BASE64_INVALID');
+    await writer.close();
+    const digest = new Uint8Array(await stream.digest);
+    if (digest.byteLength !== 32) throw Error('MODULE_DIGEST_INVALID');
+    return {bytes: written, sha256: Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('')};
+  } catch (error) {
+    await writer.abort(error).catch(() => {});
+    throw error;
+  } finally { writer.releaseLock(); }
+}
+
+/** Hash a raw multipart view without copying it or retaining decoded chunks. */
+export async function hashPinnedModuleBytes(value) {
+  publicationStreamingDigestAvailable();
+  if (!(value instanceof Uint8Array)) throw Error('MODULE_BYTES_INVALID');
+  const stream = new crypto.DigestStream('SHA-256'), writer = stream.getWriter();
+  stream.digest.catch(() => {});
+  try {
+    for (let offset = 0; offset < value.length; offset += 49152) await writer.write(value.subarray(offset, offset + 49152));
+    await writer.close();
+    const digest = new Uint8Array(await stream.digest);
+    if (digest.byteLength !== 32) throw Error('MODULE_DIGEST_INVALID');
+    return {bytes: value.length, sha256: Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('')};
+  } catch (error) { await writer.abort(error).catch(() => {}); throw error; }
+  finally { writer.releaseLock(); }
+}
+
+/** Parse the observed Cloudflare content/v2 multipart response without a text
+ * conversion or body copies. Every module body is a subarray of the one raw
+ * response buffer. Names/types are retained exactly for the inventory proof.
+ * The active-only endpoint must be bracketed by baseline leases by its caller.
+ */
+export function parsePinnedWorkerMultipart(raw, {mainModule = PUBLICATION_MAIN, expectedModuleCount = PUBLICATION_MODULE_COUNT} = {}) {
+  if (!(raw instanceof Uint8Array) || !Number.isSafeInteger(expectedModuleCount)
+    || expectedModuleCount < 1 || expectedModuleCount > PUBLICATION_MODULE_COUNT
+    || raw.byteLength > PUBLICATION_MAX_BYTES + PUBLICATION_MODULE_COUNT * 8192) throw Error('MULTIPART_INPUT_INVALID');
+  const firstEnd = raw.indexOf(13);
+  if (firstEnd < 3 || firstEnd > 72 || raw[firstEnd + 1] !== 10 || raw[0] !== 45 || raw[1] !== 45) throw Error('MULTIPART_BOUNDARY_INVALID');
+  const boundary = String.fromCharCode(...raw.subarray(2, firstEnd));
+  if (!/^[A-Za-z0-9'()+_,./:=?-]{1,70}$/.test(boundary)) throw Error('MULTIPART_BOUNDARY_INVALID');
+  const marker = publicationEncoder.encode('\r\n--' + boundary), modules = [], names = new Set();
+  const decoder = new TextDecoder('utf-8', {fatal: true});
+  let cursor = firstEnd + 2, metadata = null;
+  const delimiter = start => {
+    for (let at = raw.indexOf(13, start); at >= 0; at = raw.indexOf(13, at + 1)) {
+      let matched = true;
+      for (let index = 1; index < marker.length; index++) if (raw[at + index] !== marker[index]) { matched = false; break; }
+      if (!matched) continue;
+      const after = at + marker.length;
+      if ((raw[after] === 13 && raw[after + 1] === 10) || (raw[after] === 45 && raw[after + 1] === 45)) return at;
+    }
+    throw Error('MULTIPART_CLOSING_BOUNDARY_MISSING');
+  };
+  while (cursor < raw.length) {
+    let headerEnd = -1;
+    for (let at = cursor, limit = Math.min(raw.length - 3, cursor + 65536); at < limit; at++) {
+      if (raw[at] === 13 && raw[at + 1] === 10 && raw[at + 2] === 13 && raw[at + 3] === 10) { headerEnd = at; break; }
+    }
+    if (headerEnd < 0) throw Error('MULTIPART_HEADERS_INVALID');
+    const text = decoder.decode(raw.subarray(cursor, headerEnd));
+    if (!/^[\x20-\x7e\r\n]+$/.test(text)) throw Error('MULTIPART_HEADERS_INVALID');
+    const headers = new Map();
+    for (const line of text.split('\r\n')) {
+      const match = /^([A-Za-z0-9-]+):[ \t]*([^\r\n]*)$/.exec(line);
+      if (!match || headers.has(match[1].toLowerCase())) throw Error('MULTIPART_HEADERS_INVALID');
+      headers.set(match[1].toLowerCase(), match[2].trim());
+    }
+    const disposition = /^form-data;[ \t]*name="([^"\\\r\n]+)"(?:;[ \t]*filename="([^"\\\r\n]+)")?$/.exec(headers.get('content-disposition') || '');
+    const type = headers.get('content-type');
+    if (!disposition || !type || !/^[^\s/]+\/[^\s/]+(?:;[^\r\n]+)?$/.test(type)) throw Error('MULTIPART_PART_INVALID');
+    const name = disposition[1];
+    if (name.length > 1024 || (disposition[2] !== undefined && disposition[2] !== name)) throw Error('MULTIPART_FILENAME_MISMATCH');
+    if (headers.has('content-transfer-encoding') && headers.get('content-transfer-encoding') !== 'binary') throw Error('MULTIPART_TRANSFER_ENCODING');
+    if (names.has(name)) throw Error('MULTIPART_DUPLICATE_PART');
+    names.add(name);
+    const bodyStart = headerEnd + 4, bodyEnd = delimiter(bodyStart), body = raw.subarray(bodyStart, bodyEnd);
+    if (headers.has('content-length') && headers.get('content-length') !== String(body.length)) throw Error('MULTIPART_LENGTH_MISMATCH');
+    if (name === 'metadata' && type === 'application/json' && disposition[2] === undefined) {
+      if (body.length > 65536) throw Error('MULTIPART_METADATA_INVALID');
+      metadata = JSON.parse(decoder.decode(body));
+      if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata) || metadata.main_module !== mainModule) throw Error('MULTIPART_METADATA_INVALID');
+    } else {
+      // This internal body view is encoded as JSON base64 only when uploaded.
+      modules.push({name, content_type: type, content_base64: body});
+      if (modules.length > expectedModuleCount) throw Error('MODULE_INVENTORY_MISMATCH');
+    }
+    cursor = bodyEnd + marker.length;
+    if (raw[cursor] === 45 && raw[cursor + 1] === 45) {
+      cursor += 2;
+      if (raw[cursor] === 13 && raw[cursor + 1] === 10) cursor += 2;
+      if (cursor !== raw.length) throw Error('MULTIPART_TRAILING_DATA');
+      if (modules.length !== expectedModuleCount) throw Error('MODULE_INVENTORY_MISMATCH');
+      return {modules, metadata, boundary, rawBytes: raw.byteLength};
+    }
+    cursor += 2;
   }
-  if (written !== bytes.length) throw Error('MODULE_BASE64_INVALID');
-  return bytes;
+  throw Error('MULTIPART_CLOSING_BOUNDARY_MISSING');
+}
+
+function* publicationModuleBase64Fragments(value) {
+  if (typeof value === 'string') {
+    for (let offset = 0; offset < value.length; offset += 65536) yield value.slice(offset, offset + 65536);
+  } else if (value instanceof Uint8Array) {
+    // 49,152 is divisible by three, so only the final piece can have padding.
+    // There is never a module-sized base64 string or decoded buffer.
+    for (let offset = 0; offset < value.length; offset += 49152) {
+      const end = Math.min(value.length, offset + 49152); let binary = '';
+      for (let index = offset; index < end; index++) binary += String.fromCharCode(value[index]);
+      yield btoa(binary);
+    }
+  } else throw Error('MODULE_BODY_MISSING');
 }
 
 /** Serialize the complete modules array without another bundle-sized JSON
@@ -62,11 +195,11 @@ export function createPinnedModulePatchStream({mainModule, modules, replacements
         for (const key of Object.keys(module)) {
           const value = module[key];
           if (key === 'content_base64') {
-            // Base64 needs no JSON escaping. It was decoded and SHA-checked
-            // before this stream was built; do not copy its entire string.
+            // Both JSON-read strings and raw multipart views were fully
+            // SHA-checked before construction; encode only bounded fragments.
             yield (first ? '' : ',') + JSON.stringify(key) + ':"';
             first = false;
-            for (let offset = 0; offset < value.length; offset += 65536) yield value.slice(offset, offset + 65536);
+            yield* publicationModuleBase64Fragments(value);
             yield '"';
           } else {
             const encoded = JSON.stringify(value);
@@ -153,8 +286,7 @@ function publicationTargets(replacements) {
 function publicationPlan(plan) {
   if (plan?.schema !== 'zplay/resume72-pinned-update/v1'
     || !/^[a-f0-9]{40}$/.test(plan.sourceCommit || '')
-    || plan.deploymentId !== PUBLICATION_DEPLOYMENT_ID
-    || plan.baseline?.id !== PUBLICATION_BASELINE_ID || plan.baseline.number !== 488
+    || !publicationKnownBaseline(plan.baseline?.id, plan.baseline?.number, plan.deploymentId)
     || plan.baseline.mainModule !== PUBLICATION_MAIN || plan.baseline.moduleCount !== PUBLICATION_MODULE_COUNT
     || !Number.isSafeInteger(plan.baseline.totalBytes) || plan.baseline.totalBytes < 1
     || plan.baseline.totalBytes > PUBLICATION_MAX_BYTES || plan.maximumBytes !== PUBLICATION_MAX_BYTES
@@ -170,10 +302,9 @@ function publicationPlan(plan) {
 function publicationExpected(expected) {
   if (expected?.schema !== 'zplay/resume72-pinned-staged/v1'
     || !/^[a-f0-9]{40}$/.test(expected.sourceCommit || '')
-    || !PUBLICATION_UUID.test(expected.id || '') || expected.id === PUBLICATION_BASELINE_ID
-    || expected.baselineId !== PUBLICATION_BASELINE_ID || expected.baselineNumber !== 488
-    || expected.baselineDeploymentId !== PUBLICATION_DEPLOYMENT_ID
-    || !Number.isSafeInteger(expected.number) || expected.number <= 488
+    || !PUBLICATION_UUID.test(expected.id || '') || expected.id === expected.baselineId
+    || !publicationKnownBaseline(expected.baselineId, expected.baselineNumber, expected.baselineDeploymentId)
+    || !Number.isSafeInteger(expected.number) || expected.number <= expected.baselineNumber
     || expected.mainModule !== PUBLICATION_MAIN || expected.moduleCount !== PUBLICATION_MODULE_COUNT
     || expected.maximumBytes !== PUBLICATION_MAX_BYTES || !Number.isSafeInteger(expected.totalBytes)
     || expected.totalBytes < 1 || expected.totalBytes > PUBLICATION_MAX_BYTES
@@ -200,16 +331,21 @@ function publicationMetadata(version, {id, number, staged = false}) {
   }
 }
 
-async function publicationInventory(version) {
+async function publicationInventory(version, {releaseBodies = false} = {}) {
   if (!Array.isArray(version.modules) || version.modules.length !== PUBLICATION_MODULE_COUNT
     || new Set(version.modules.map(item => item.name)).size !== PUBLICATION_MODULE_COUNT) throw Error('MODULE_INVENTORY_MISMATCH');
   const inventory = [];
   for (const module of version.modules) {
     if (typeof module.name !== 'string' || typeof module.content_type !== 'string'
-      || typeof module.content_base64 !== 'string') throw Error('MODULE_BODY_MISSING');
-    const bytes = publicationDecodeBase64(module.content_base64);
-    inventory.push({name: module.name, bytes: bytes.length, sha256: await publicationHash(bytes), contentType: module.content_type});
+      || (typeof module.content_base64 !== 'string' && !(module.content_base64 instanceof Uint8Array))) throw Error('MODULE_BODY_MISSING');
+    const {bytes, sha256} = typeof module.content_base64 === 'string'
+      ? await hashPinnedModuleBase64(module.content_base64) : await hashPinnedModuleBytes(module.content_base64);
+    inventory.push({name: module.name, bytes, sha256, contentType: module.content_type});
+    // Staging must retain exact source bodies for its complete streamed PATCH.
+    // Verification-only calls need only the proven inventory after hashing.
+    if (releaseBodies) module.content_base64 = null;
   }
+  if (releaseBodies) version.modules.length = 0;
   inventory.sort(publicationSort);
   return {inventory, totalBytes: inventory.reduce((sum, item) => sum + item.bytes, 0),
     // Field ordering matches the existing retained inventory format.
@@ -245,23 +381,37 @@ async function publicationReadResources(cloudflare, paths, namespaceId, resource
 /** Stage a version only after exact baseline/runtime/KV verification. No traffic activation. */
 export async function stagePinnedPresentationUpdate(cloudflare, accountId, plan) {
   publicationPlan(plan);
+  publicationStreamingDigestAvailable();
   const paths = publicationPaths(accountId), targets = publicationTargets(plan.replacements);
   const resources = publicationResources(plan.resources);
   if (!publicationTraffic(await publicationCurrent(cloudflare, paths), plan.deploymentId, plan.baseline.id)) {
     throw Error('BASELINE_DEPLOYMENT_CHANGED');
   }
-  const old = publicationResult(await cloudflare.request({method: 'GET', path: paths.versions + plan.baseline.id,
-    query: {include: 'modules'}}), 'BASELINE');
+  // Metadata is version-addressed. The raw content endpoint is active-only,
+  // so its complete inventory is checked against this exact baseline and its
+  // acquisition is bracketed by current/latest deployment leases.
+  const old = publicationResult(await cloudflare.request({method: 'GET', path: paths.versions + plan.baseline.id}), 'BASELINE');
   publicationMetadata(old, plan.baseline);
   const configurationSha256 = await publicationHashValue(pinnedRuntimeConfiguration(old));
   if (configurationSha256 !== plan.baseline.configurationSha256) throw Error('BASELINE_RUNTIME_CHANGED');
+  const initialLatest = await publicationLatest(cloudflare, paths);
+  if (initialLatest.id !== old.id || await publicationHashValue(pinnedRuntimeConfiguration(initialLatest)) !== configurationSha256) {
+    throw Error('BASELINE_LATEST_CHANGED');
+  }
+  publicationMetadata(initialLatest, plan.baseline);
+  let raw = await cloudflare.request({method: 'GET', path: paths.root + '/workers/scripts/superwin-player/content/v2'});
+  old.modules = parsePinnedWorkerMultipart(raw, {mainModule: old.main_module}).modules;
+  // Only the part views own the response now. The upload stream releases each
+  // view and finally the backing buffer before an API response is processed.
+  raw = null;
   const before = await publicationInventory(old);
   if (before.totalBytes !== plan.baseline.totalBytes || before.inventorySha256 !== plan.baseline.inventorySha256
     || before.inventory.find(item => item.name === PUBLICATION_MAIN)?.sha256 !== plan.baseline.entrySha256) {
     throw Error('BASELINE_INVENTORY_CHANGED');
   }
   const latest = await publicationLatest(cloudflare, paths);
-  if (latest.id !== old.id || await publicationHashValue(pinnedRuntimeConfiguration(latest)) !== configurationSha256) {
+  if (latest.id !== old.id || await publicationHashValue(pinnedRuntimeConfiguration(latest)) !== configurationSha256
+    || !publicationTraffic(await publicationCurrent(cloudflare, paths), plan.deploymentId, old.id)) {
     throw Error('BASELINE_LATEST_CHANGED');
   }
   publicationMetadata(latest, plan.baseline);
@@ -310,6 +460,7 @@ export async function stagePinnedPresentationUpdate(cloudflare, accountId, plan)
 /** One full module response; other version lookups are metadata only. */
 export async function verifyPinnedPresentation(cloudflare, accountId, expected) {
   publicationExpected(expected);
+  publicationStreamingDigestAvailable();
   const paths = publicationPaths(accountId), resources = publicationResources(expected.resources);
   if (await publicationHashValue(resources) !== expected.resourceSetSha256) throw Error('RESOURCE_SET_CHANGED');
   const version = publicationResult(await cloudflare.request({method: 'GET', path: paths.versions + expected.id,
@@ -321,7 +472,7 @@ export async function verifyPinnedPresentation(cloudflare, accountId, expected) 
     if (await publicationHashValue(pinnedRuntimeConfiguration(baseline)) !== expected.configurationSha256) throw Error('BASELINE_RUNTIME_CHANGED');
   }
   if (await publicationHashValue(pinnedRuntimeConfiguration(version)) !== expected.configurationSha256) throw Error('RUNTIME_CHANGED');
-  const snapshot = await publicationInventory(version), targets = publicationTargets(expected.replacementPins);
+  const snapshot = await publicationInventory(version, {releaseBodies: true}), targets = publicationTargets(expected.replacementPins);
   if (snapshot.inventorySha256 !== expected.inventorySha256 || snapshot.totalBytes !== expected.totalBytes
     || snapshot.inventory.find(item => item.name === PUBLICATION_MAIN)?.sha256 !== expected.entrySha256) throw Error('MODULE_INVENTORY_MISMATCH');
   for (const pin of expected.replacementPins) {

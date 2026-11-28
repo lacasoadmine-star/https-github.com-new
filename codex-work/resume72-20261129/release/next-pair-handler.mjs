@@ -2,8 +2,8 @@
 // and every unowned route remain with the retained, already-deployed Worker.
 const encoder=new TextEncoder(),SHA=/^[a-f0-9]{64}$/,MAX_HTML_BYTES=65536,MAX_ASSET_BYTES=1024*1024;
 const games=Object.freeze({
- fresh_multihot10:{route:'/zplay74/multi-hot-10/',releases:['zplay-mh10-20261119-r2','zplay-mh10-20261129-r1']},
- fresh_safarisimba:{route:'/new74/037-safari-simba/',releases:['zplay-safari-20261119-r2','zplay-safari-20261129-r1']}
+ fresh_multihot10:{route:'/zplay74/multi-hot-10/',releases:['zplay-mh10-20261119-r2','zplay-mh10-20261129-r1','zplay-mh10-20261129-r2']},
+ fresh_safarisimba:{route:'/new74/037-safari-simba/',releases:['zplay-safari-20261119-r2','zplay-safari-20261129-r1','zplay-safari-20261129-r2']}
 });
 const mime=Object.freeze({mjs:'application/javascript; charset=utf-8',css:'text/css; charset=utf-8'});
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
@@ -89,7 +89,7 @@ function retainHandlers(previous,fetch){
 
 export function installNextPair(previous,{games:pins,retainedGames=[]}={}){
  if(typeof previous?.fetch!=='function'||!Array.isArray(pins)||pins.length!==2)fail('INVALID_INSTALLATION');
- if(!Array.isArray(retainedGames)||retainedGames.length>2)fail('INVALID_RETAINED_RELEASES');
+ if(!Array.isArray(retainedGames)||retainedGames.length>4)fail('INVALID_RETAINED_RELEASES');
  const active=pins.map(validatePin),archived=retainedGames.map(validatePin),releases=[...active,...archived];
  if(new Set(active.map(value=>value.gameId)).size!==2||new Set(releases.map(value=>value.release)).size!==releases.length)fail('DUPLICATE_GAME');
  if(archived.some(value=>!active.some(current=>current.gameId===value.gameId)))fail('UNOWNED_RETAINED_GAME');

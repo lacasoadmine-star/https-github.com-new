@@ -134,15 +134,18 @@ test('file packer validates before writing and leaves original/previous output u
  await assert.rejects(()=>packReleasePinsFile(input,input),/INPUT_OUTPUT_MUST_DIFFER/);
 });
 
-test('checkpoint modules retain all 10 exact prepack manifest bytes and all shared/current/retained records',async()=>{
+test('checkpoint modules retain all 12 exact prepack manifest bytes and all shared/current/retained records',async()=>{
  const [{releasePins:dedicated},{releasePins:pair}]=await Promise.all([
   import('./dedicated-release-pins.mjs'),import('./next-pair-release-pins.mjs')]);
  const dedicatedProof=releasePinsProof(dedicated),pairProof=releasePinsProof(pair);
  assert.equal(dedicatedProof.semanticSha256,'66df09dfb72338622caa957ddbb15e8cf538bf82690b9bad7064c3b6a5576120');
- assert.equal(pairProof.semanticSha256,'6d08307323f04d6361c4471c1de8f0508115a9de7e288e9da9d5f205824cc84d');
- assert.equal(dedicatedProof.assetCount,642);assert.equal(pairProof.assetCount,28);assert.equal(pairProof.externalCount,92);
+ assert.equal(pairProof.semanticSha256,'e0d226281f772dc524bf7c309a441c6963b430d0b0cfd659c0743898ca383cc0');
+ assert.equal(dedicatedProof.assetCount,642);assert.equal(pairProof.assetCount,43);assert.equal(pairProof.externalCount,137);
  assert.deepEqual(dedicatedProof.manifests.map(pin=>pin.assets),[9,213,99,9,213,99]);
- assert.deepEqual(pairProof.manifests.map(pin=>pin.external),[16,30,16,30]);
+ assert.deepEqual(pairProof.manifests.map(pin=>pin.external),[16,29,16,30,16,30]);
+ const {releasePins:previousPair}=await import('./next-pair-r1-retained-pins.mjs');
+ assert.equal(releasePinsProof(previousPair).semanticSha256,'6d08307323f04d6361c4471c1de8f0508115a9de7e288e9da9d5f205824cc84d');
+ assert.deepEqual(pair.retainedGames,[...previousPair.games,...previousPair.retainedGames]);
  for(const value of [dedicated,pair]){
   const packed=packReleasePins(value);await verifyPackedReleasePins(packed.source,value);
  }

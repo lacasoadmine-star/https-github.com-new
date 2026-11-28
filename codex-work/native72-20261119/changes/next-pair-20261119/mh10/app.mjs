@@ -1,7 +1,7 @@
 import{loadAtlas}from'./atlas.mjs';import{Presentation}from'./presentation.mjs';import{Session,transport,money}from'./session.mjs';import{createAudio}from'./audio.mjs';
 const status=document.querySelector('#status'),recover=document.querySelector('#recover'),signin=document.querySelector('#signin'),dialog=document.querySelector('#menu'),body=document.querySelector('#menu-body'),tabs=document.querySelector('#tabs');
 if(signin){signin.href='/?login=1&return=%2Fzplay74%2Fmulti-hot-10%2F';signin.textContent='Sign in to ZPLAY';}
-let view,session,sounds,busy=false,autoRemaining=0,autoChoice=25,autoStart=0n,effects=false,music=false,turbo=false,stopRequested=false,lastResult=null;
+let view,session,sounds,busy=false,autoRemaining=0,autoChoice=100,autoStart=0n,effects=false,music=false,turbo=false,stopRequested=false,lastResult=null;
 let uiEpoch=0,menuEpoch=0,autoTimer=null,connection=null,needsReconnect=true,pageActive=true,focused=document.hasFocus?.()??true;
 const limits={win:null,loss:null,gain:null};
 const message=text=>status.textContent=text;

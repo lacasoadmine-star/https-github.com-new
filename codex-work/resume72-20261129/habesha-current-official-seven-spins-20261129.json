@@ -1,0 +1,463 @@
+{
+  "schema": "zplay/current-official-demo-spins/v1",
+  "game": "Habesha Fortune 5",
+  "source": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=HabeshaFortune5&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+  "observedPeriodUTC": "2026-11-28 23:23:54 through 23:26:26 (official launcher clock)",
+  "recordedAt": "2026-11-28T23:27:06.530Z",
+  "status": "CURRENT_REFERENCE_SEVEN_ACCEPTED_DEMO_ROUNDS_OBSERVED_NOT_CANDIDATE_PARITY_ACCEPTED",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "device": "Android user agent with touch emulation; provider Mobile/Slots frame",
+  "manualSpinInitiations": 7,
+  "acceptedDemoRounds": 7,
+  "demoStakePerRound": "0.05 DMO",
+  "demoBalanceBefore": "20000.00 DMO",
+  "demoBalanceAfter": "19999.65 DMO",
+  "productionTransactions": 0,
+  "stopTests": 1,
+  "autoplayUsed": false,
+  "readyCapture": {
+    "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-seven-ready.jpg",
+    "bytes": 73112,
+    "sha256": "7e504ea79f8e864e009dd346e1a284a7ea85668ae19a19d327e3d00aebd81116"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "official-free-DEMO",
+      "input": "touchStart/touchEnd",
+      "tap": {
+        "x": 195,
+        "y": 688,
+        "elapsed": 953
+      },
+      "requests": [
+        {
+          "direction": "received",
+          "bytes": 2
+        }
+      ],
+      "productionTransactions": 0,
+      "balanceBeforeDMO": "20000.00",
+      "balanceAfterDMO": "19999.95",
+      "stakeDMO": "0.05",
+      "centerMultiplier": 5,
+      "accepted": true,
+      "acceptanceEvidence": "Visible 0.05 DMO debit, moving reels/multiplier, changed final grid, and returned HOLD & SPIN control.",
+      "winObserved": false,
+      "audio": {
+        "realtimeContextRunning": true,
+        "sampleRate": 44100,
+        "audioBufferSourcesCreated": 4,
+        "humanAudibilityMeasured": false
+      },
+      "captures": [
+        {
+          "phase": "before",
+          "scriptElapsedMs": 60,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin01-before.jpg",
+          "bytes": 70226,
+          "sha256": "7214608703520a0968e98a6981a41a569f32979a1af3de06395100b65d33bd0b"
+        },
+        {
+          "phase": "after-touch",
+          "scriptElapsedMs": 1073,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin01-after-touch.jpg",
+          "bytes": 63927,
+          "sha256": "b0ad4e2011f4250083d228ece3194d079f3fd350508ea041792f6f6f05468480"
+        },
+        {
+          "phase": "reels-in-motion",
+          "scriptElapsedMs": 2153,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin01-reels-in-motion.jpg",
+          "bytes": 66679,
+          "sha256": "6435d8336148b83034d0bd3b540d82614a0977e4557a734c5da3aa38d061c493"
+        },
+        {
+          "phase": "after-3.5s",
+          "scriptElapsedMs": 5524,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin01-after-3.5s.jpg",
+          "bytes": 68897,
+          "sha256": "5f9485c7528872a564fab8aaeec1a78e1daeb95b9b2d205bd11b08144ce72ae9"
+        },
+        {
+          "phase": "after-6s",
+          "scriptElapsedMs": 8281,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin01-after-6s.jpg",
+          "bytes": 68882,
+          "sha256": "1df4738cca8922a9e68e4c3ea7abda2815a334e7dff65b9b041f8d9593a2703d"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "mode": "official-free-DEMO",
+      "input": "two separate touch taps: SPIN then STOP",
+      "tapElapsed": 827,
+      "stopElapsed": 1404,
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "productionTransactions": 0,
+      "balanceBeforeDMO": "19999.95",
+      "balanceAfterDMO": "19999.90",
+      "stakeDMO": "0.05",
+      "centerMultiplier": 4,
+      "accepted": true,
+      "acceptanceEvidence": "Visible 0.05 DMO debit, moving reels/multiplier, changed final grid, and returned HOLD & SPIN control.",
+      "winObserved": false,
+      "audio": {
+        "realtimeContextRunning": true,
+        "sampleRate": 44100,
+        "audioBufferSourcesCreated": 4,
+        "humanAudibilityMeasured": false
+      },
+      "captures": [
+        {
+          "phase": "before",
+          "scriptElapsedMs": 0,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin02-before.jpg",
+          "bytes": 68901,
+          "sha256": "15db067543710838bf70e81cdd599ce3676d534c3484f0be586e55587886be5b"
+        },
+        {
+          "phase": "after-stop",
+          "scriptElapsedMs": 1554,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin02-after-stop.jpg",
+          "bytes": 62411,
+          "sha256": "0b5a2f2b870a1870d11b1ba690540e857fe294303cf8d3eeeb54f955b2783e9e"
+        },
+        {
+          "phase": "settled",
+          "scriptElapsedMs": 4569,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin02-settled.jpg",
+          "bytes": 69319,
+          "sha256": "9c73b9ddf4fef86ea5a7b977759aee1a17b7fc71cdc553fb538340783abfe23a"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "mode": "official-free-DEMO",
+      "input": "one explicit touchStart/touchEnd tap",
+      "tap": {
+        "x": 195,
+        "y": 688,
+        "elapsed": 369
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "productionTransactions": 0,
+      "balanceBeforeDMO": "19999.90",
+      "balanceAfterDMO": "19999.85",
+      "stakeDMO": "0.05",
+      "centerMultiplier": 5,
+      "accepted": true,
+      "acceptanceEvidence": "Visible 0.05 DMO debit, moving reels/multiplier, changed final grid, and returned HOLD & SPIN control.",
+      "winObserved": false,
+      "audio": {
+        "realtimeContextRunning": true,
+        "sampleRate": 44100,
+        "audioBufferSourcesCreated": 4,
+        "humanAudibilityMeasured": false
+      },
+      "captures": [
+        {
+          "phase": "after-touch",
+          "scriptElapsedMs": 669,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin03-after-touch.jpg",
+          "bytes": 62090,
+          "sha256": "f41239ee2aaa340bb9e5a5212be42bdb567f44eb4d97fea1f49b021e5c2d62af"
+        },
+        {
+          "phase": "settled",
+          "scriptElapsedMs": 4494,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin03-settled.jpg",
+          "bytes": 69629,
+          "sha256": "6370eb243747c76633d40602f10378f3223bbc387738bed0860fe6237f539c78"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "mode": "official-free-DEMO",
+      "input": "one explicit touchStart/touchEnd tap",
+      "tap": {
+        "x": 195,
+        "y": 688,
+        "elapsed": 264
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "productionTransactions": 0,
+      "balanceBeforeDMO": "19999.85",
+      "balanceAfterDMO": "19999.80",
+      "stakeDMO": "0.05",
+      "centerMultiplier": 3,
+      "accepted": true,
+      "acceptanceEvidence": "Visible 0.05 DMO debit, moving reels/multiplier, changed final grid, and returned HOLD & SPIN control.",
+      "winObserved": false,
+      "audio": {
+        "realtimeContextRunning": true,
+        "sampleRate": 44100,
+        "audioBufferSourcesCreated": 4,
+        "humanAudibilityMeasured": false
+      },
+      "captures": [
+        {
+          "phase": "after-touch",
+          "scriptElapsedMs": 564,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin04-after-touch.jpg",
+          "bytes": 61167,
+          "sha256": "5f73a4a95107e53a8e38c3a0ce0864d21cbe7604210aba8b0dcfded095439fec"
+        },
+        {
+          "phase": "settled",
+          "scriptElapsedMs": 4373,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin04-settled.jpg",
+          "bytes": 70319,
+          "sha256": "aebd069d957df9878a5d86d0cb7bbcd7d9751fa4dfad763973eda4a24b760e88"
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "mode": "official-free-DEMO",
+      "input": "one explicit touchStart/touchEnd tap",
+      "tap": {
+        "x": 195,
+        "y": 688,
+        "elapsed": 291
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "productionTransactions": 0,
+      "balanceBeforeDMO": "19999.80",
+      "balanceAfterDMO": "19999.75",
+      "stakeDMO": "0.05",
+      "centerMultiplier": 3,
+      "accepted": true,
+      "acceptanceEvidence": "Visible 0.05 DMO debit, moving reels/multiplier, changed final grid, and returned HOLD & SPIN control.",
+      "winObserved": false,
+      "audio": {
+        "realtimeContextRunning": true,
+        "sampleRate": 44100,
+        "audioBufferSourcesCreated": 4,
+        "humanAudibilityMeasured": false
+      },
+      "captures": [
+        {
+          "phase": "after-touch",
+          "scriptElapsedMs": 591,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin05-after-touch.jpg",
+          "bytes": 61300,
+          "sha256": "d4360309530ba1ff248b068db32e0cb8f53247aa4d1f960c4998e367a7cb4e06"
+        },
+        {
+          "phase": "settled",
+          "scriptElapsedMs": 4373,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin05-settled.jpg",
+          "bytes": 70912,
+          "sha256": "c6700a508d83ebbc8c2974244fb566b26648ac1d69c9775cac5fd82c0f029d77"
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "mode": "official-free-DEMO",
+      "input": "one explicit touchStart/touchEnd tap",
+      "tap": {
+        "x": 195,
+        "y": 688,
+        "elapsed": 357
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "productionTransactions": 0,
+      "balanceBeforeDMO": "19999.75",
+      "balanceAfterDMO": "19999.70",
+      "stakeDMO": "0.05",
+      "centerMultiplier": 4,
+      "accepted": true,
+      "acceptanceEvidence": "Visible 0.05 DMO debit, moving reels/multiplier, changed final grid, and returned HOLD & SPIN control.",
+      "winObserved": false,
+      "audio": {
+        "realtimeContextRunning": true,
+        "sampleRate": 44100,
+        "audioBufferSourcesCreated": 4,
+        "humanAudibilityMeasured": false
+      },
+      "captures": [
+        {
+          "phase": "after-touch",
+          "scriptElapsedMs": 657,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin06-after-touch.jpg",
+          "bytes": 60878,
+          "sha256": "9592dc6c6112ea1832c020ec5d166629652628c457e71f1858be4c964c2c9162"
+        },
+        {
+          "phase": "settled",
+          "scriptElapsedMs": 4441,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin06-settled.jpg",
+          "bytes": 67907,
+          "sha256": "577791e3ea5cb9531aa0c61dc04c900abc674623d3c9046f70162188697ed10d"
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "mode": "official-free-DEMO",
+      "input": "one explicit touchStart/touchEnd tap",
+      "tap": {
+        "x": 195,
+        "y": 688,
+        "elapsed": 390
+      },
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "responses": [
+        {
+          "status": 200,
+          "path": "/SlotsDemo//api/GenericSlotApi/Event/2/<game>/<demo-session>"
+        }
+      ],
+      "productionTransactions": 0,
+      "balanceBeforeDMO": "19999.70",
+      "balanceAfterDMO": "19999.65",
+      "stakeDMO": "0.05",
+      "centerMultiplier": 1,
+      "accepted": true,
+      "acceptanceEvidence": "Visible 0.05 DMO debit, moving reels/multiplier, changed final grid, and returned HOLD & SPIN control.",
+      "winObserved": false,
+      "audio": {
+        "realtimeContextRunning": true,
+        "sampleRate": 44100,
+        "audioBufferSourcesCreated": 4,
+        "humanAudibilityMeasured": false
+      },
+      "captures": [
+        {
+          "phase": "after-touch",
+          "scriptElapsedMs": 690,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin07-after-touch.jpg",
+          "bytes": 61224,
+          "sha256": "d054ed0bb8bd899a6b50ec9932948ae2feff2e9f70fa154f2c5e785371ae3b98"
+        },
+        {
+          "phase": "settled",
+          "scriptElapsedMs": 4573,
+          "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin07-settled.jpg",
+          "bytes": 67756,
+          "sha256": "ddabca2cfffe55a8435459e6e09da1298774df2475ca2b6bb80a99614d5320ec"
+        }
+      ]
+    }
+  ],
+  "motionSequence": {
+    "file": "codex-work/resume72-20261129/reference-evidence/habesha-demo-spin01-sequence.mp4",
+    "frames": 29,
+    "scriptFrameTimesMs": [
+      167,
+      347,
+      506,
+      674,
+      854,
+      1033,
+      1323,
+      1683,
+      1932,
+      2197,
+      2536,
+      2716,
+      2965,
+      3160,
+      3319,
+      3480,
+      3651,
+      3816,
+      3985,
+      4156,
+      4369,
+      4545,
+      4721,
+      4913,
+      5094,
+      5339,
+      5533,
+      5710,
+      5935
+    ],
+    "bytes": 189895,
+    "sha256": "021ed580282c5fba4f35a0fc0ee4c13060123e7749993587eebb712748f52f2e",
+    "audioTrack": false,
+    "description": "Actual successive browser screencast frames from reference round 1, encoded with observed frame delivery intervals. This is evidence, never game runtime artwork."
+  },
+  "observations": [
+    "Each accepted touch changed HOLD & SPIN to a square STOP control, dimmed side AUTO/BET controls, debited 0.05 DMO, and visibly blurred the three reels.",
+    "The left multiplier strip moved independently from the symbol reels and its center values across the seven settlements were 5x,4x,5x,3x,3x,4x,1x.",
+    "Round 2 used a separate STOP touch about 577 ms after the recorded SPIN touch completion. Only one demo Event/2 POST was observed; the presentation continued briefly before returning HOLD & SPIN.",
+    "Passive WebAudio observation showed a running 44.1 kHz realtime context and four AudioBufferSource creations for every round."
+  ],
+  "limitations": [
+    "Only official free DEMO was touched; no authenticated Player financial request or wallet was accessed.",
+    "No win occurred in the seven rounds. Win celebration, gamble, TAKE/collection and bonus behavior are not established by this sample.",
+    "WebAudio state and source creation prove engine activity, not human-audible quality, volume parity, or exact sound synchronization.",
+    "Screenshot and screencast timestamps include browser capture/transport overhead; they are observations, not frame-accurate timing measurements.",
+    "First-round network listeners did not capture its demo HTTP request; its acceptance is established by visible balance debit and completed changed grid. Rounds 2\u20137 show one demo Event/2 POST each; rounds 3\u20137 explicitly captured HTTP 200.",
+    "Candidate comparison and authenticated current-release acceptance remain separate pending work.",
+    "An initial temporary mobile context was destroyed after its script ended, before any spin. The seven accepted rounds all used one subsequent persistent official DEMO page."
+  ]
+}

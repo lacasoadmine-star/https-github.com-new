@@ -57,7 +57,7 @@ async function fixture({alterDedicated,alterPair,sourceMode} = {}) {
     pair('fresh_safarisimba','zplay-safari-20261129-r1','/new74/037-safari-simba/')],
   retainedGames:[pair('fresh_multihot10','zplay-mh10-20261119-r2','/zplay74/multi-hot-10/'),
     pair('fresh_safarisimba','zplay-safari-20261119-r2','/new74/037-safari-simba/')]};
-  alterDedicated?.(dedicatedPins); alterPair?.(pairPins);
+  alterDedicated?.(dedicatedPins); alterPair?.(pairPins,pair);
   const base = {marker:'original-player',fetch(request,env,ctx){
     calls.push({request,env,ctx,owner:this});
     const path = new URL(request.url).pathname;
@@ -133,6 +133,29 @@ test('patched live entry segment opens all four canonical routes from their new 
   assert.equal(f.namespace.LocalDemoWallet,f.LocalDemoWallet);assert.equal(f.namespace.NativeGameResources,f.NativeGameResources);
   assert.ok(f.imports.some(edge=>edge.from==='native72mh40r3/entry.mjs'&&edge.to==='native74nextpairr1/entry.mjs'));
   assert.equal(f.imports.some(edge=>edge.to==='native72habesha7/entry.mjs'),false,'MH40 cannot bypass the new routing segment');
+  await Promise.all(f.tasks);
+});
+
+test('R2 owns canonical PLAY while both prior next-pair asset generations stay immutable',async()=>{
+  const f=await fixture({alterPair(p,makePair){
+    const previous=p.games;
+    p.games=previous.map(item=>makePair(item.gameId,item.release.replace(/r1$/,'r2'),JSON.parse(item.inlineManifest).route));
+    p.retainedGames=[...previous,...p.retainedGames];
+  }});
+  assert.equal(f.pairPins.retainedGames.length,4);
+  for(const item of f.pairPins.games){
+    const manifest=JSON.parse(item.inlineManifest);
+    for(const method of ['GET','HEAD']){
+      const response=await f.worker.fetch(f.request(manifest.route,{method}),f.env,f.ctx);
+      assert.equal(response.status,200);assert.equal(response.headers.get('X-Zplay-Release'),item.release);
+      assert.equal(await response.text(),method==='HEAD'?'':manifest.htmlTemplate);
+    }
+  }
+  for(const item of f.pairPins.retainedGames){
+    const manifest=JSON.parse(item.inlineManifest),asset=manifest.assets['controller.mjs'];
+    const response=await f.worker.fetch(f.request('/'+item.release+'/controller.mjs'),f.env,f.ctx);
+    assert.equal(response.status,200);assert.equal(hash(await response.text()),asset.sha256);
+  }
   await Promise.all(f.tasks);
 });
 

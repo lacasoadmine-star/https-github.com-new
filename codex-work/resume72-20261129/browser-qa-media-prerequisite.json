@@ -1,0 +1,23 @@
+{
+  "schema": "zplay/qa-media-prerequisite/v1",
+  "recordedAt": "2026-11-28T23:19:35.930Z",
+  "status": "BLOCKED_BEFORE_FRESH_RELEASE",
+  "observations": [
+    {
+      "name": "habesha",
+      "status": 404,
+      "bytes": 21,
+      "expected": 11792,
+      "url": "https://superwin-player.apdiy61.workers.dev/zplay-native-machines-20261119-habesha-r7/habesha-0139d3c9130afe96495419e0edaedd7ffd8ac19cf24cbc9ba44c38ec529a355a.png"
+    },
+    {
+      "name": "deluxe",
+      "status": 404,
+      "bytes": 21,
+      "expected": 867211,
+      "url": "https://superwin-player.apdiy61.workers.dev/zplay-native-machines-20261121-mh5deluxe-r1/mh5deluxe-025d341d7d824dfb624adf8deb1a92a1aee14a6d26ca031ceeebc5d8c547a9a9.png"
+    }
+  ],
+  "decision": "Do not run controls against unavailable artwork. Repoint QA media GETs to the new pinned 20261129 release and wait for confirmed activation.",
+  "productionTransactions": 0
+}

@@ -2,15 +2,41 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {PINNED_PUBLICATION_TARGETS, pinnedRuntimeConfiguration, createPinnedModulePatchStream, stagePinnedPresentationUpdate,
+import {PINNED_PUBLICATION_TARGETS, PINNED_PUBLICATION_BASELINES, pinnedRuntimeConfiguration, hashPinnedModuleBase64, hashPinnedModuleBytes,
+  parsePinnedWorkerMultipart, createPinnedModulePatchStream, stagePinnedPresentationUpdate,
   verifyPinnedPresentation, publishVerifiedPinnedPresentation, verifyPublishedPinnedPresentation}
   from './pinned-presentation-publication.mjs';
 
 const hash = value => createHash('sha256').update(value).digest('hex');
+// Independent incremental Node implementation of Cloudflare's documented
+// DigestStream. It retains only hash state, and rejects oversized writes.
+const digestStreams=[];
+class NodeDigestStream extends WritableStream {
+  static failWrite=null;
+  constructor(algorithm){
+    assert.equal(algorithm,'SHA-256');
+    const hasher=createHash('sha256'),record={bytes:0,chunks:[],closed:false,aborted:false};
+    let resolve,reject;const digest=new Promise((yes,no)=>{resolve=yes;reject=no;});
+    super({
+      write(chunk){
+        assert.ok(chunk instanceof Uint8Array);
+        assert.ok(chunk.byteLength<=49152,'module hashing must never write more than 48 KiB');
+        NodeDigestStream.failWrite?.(chunk,record);
+        record.bytes+=chunk.byteLength;record.chunks.push(chunk.byteLength);hasher.update(chunk);
+      },
+      close(){record.closed=true;const bytes=hasher.digest();resolve(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));},
+      abort(error){record.aborted=true;reject(error);},
+    });
+    this.digest=digest;digestStreams.push(record);
+  }
+}
+Object.defineProperty(crypto,'DigestStream',{value:NodeDigestStream,writable:true,configurable:true});
 const canonical = value => JSON.stringify(value, (_, item) => item && typeof item === 'object' && !Array.isArray(item)
   ? Object.fromEntries(Object.keys(item).sort().map(key => [key, item[key]])) : item);
 const baselineId = '476e7cda-998a-4623-85ee-05f8573819d4';
 const baselineDeploymentId = '177cb820-60c8-4fac-8971-36e69c74b2ab';
+const verified489 = Object.freeze({id:'c709dac6-bafb-4255-a665-74abc332ec37',number:489,
+  deploymentId:'908826dd-6ae5-4620-a2c3-0112ecf1b44b'});
 const stagedId = '11111111-2222-4333-8444-555555555555';
 const publishedId = '66666666-7777-4888-8999-aaaaaaaaaaaa';
 const otherId = 'bbbbbbbb-cccc-4ddd-8eee-ffffffffffff';
@@ -21,11 +47,18 @@ const compact = module => {
 };
 const inventoryOf = version => version.modules.map(compact).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 const metadata = version => {const copy = structuredClone(version); delete copy.modules; return copy;};
+const multipartOf=(modules,{boundary='f8722dcf6468ea02cc43f49bd83889d93cb05a06952b4a59ef30d0b2bb81',metadata=null}={})=>{
+  const chunks=[];
+  if(metadata!==null)chunks.push(Buffer.from('--'+boundary+'\r\nContent-Disposition: form-data; name="metadata"\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(metadata)+'\r\n'));
+  for(const module of modules)chunks.push(Buffer.from('--'+boundary+'\r\nContent-Disposition: form-data; name="'+module.name+'"; filename="'+module.name+'"\r\nContent-Type: '+module.content_type+'\r\n\r\n'),
+    Buffer.from(module.content_base64,'base64'),Buffer.from('\r\n'));
+  chunks.push(Buffer.from('--'+boundary+'--\r\n'));return Buffer.concat(chunks);
+};
 
-function fixture(targets = PINNED_PUBLICATION_TARGETS.slice(0, 2)) {
+function fixture(targets = PINNED_PUBLICATION_TARGETS.slice(0, 2), baseline = {id:baselineId,number:488,deploymentId:baselineDeploymentId}) {
   const names = [...PINNED_PUBLICATION_TARGETS, main,
     ...Array.from({length: 427}, (_, index) => 'retained/module-' + index + '.mjs')];
-  const old = {id: baselineId, number: 488, main_module: main, migration_tag: 'local-demo-v1',
+  const old = {id: baseline.id, number: baseline.number, main_module: main, migration_tag: 'local-demo-v1',
     compatibility_date: '2026-10-01', compatibility_flags: [], containers: [],
     observability: {enabled: true}, logpush: false,
     exports: {LocalDemoWallet: {storage: 'sqlite'}, NativeGameResources: {storage: 'sqlite'}, default: {}},
@@ -40,8 +73,8 @@ function fixture(targets = PINNED_PUBLICATION_TARGETS.slice(0, 2)) {
     resources.set(key, source); return {name, key, bytes: Buffer.byteLength(source), sha256};
   });
   const plan = {schema: 'zplay/resume72-pinned-update/v1', sourceCommit: 'a'.repeat(40),
-    deploymentId: baselineDeploymentId, maximumBytes: 66967960,
-    baseline: {id: baselineId, number: 488, mainModule: main, moduleCount: 434,
+    deploymentId: baseline.deploymentId, maximumBytes: 66967960,
+    baseline: {id: baseline.id, number: baseline.number, mainModule: main, moduleCount: 434,
       totalBytes: inventory.reduce((sum, item) => sum + item.bytes, 0),
       inventorySha256: hash(JSON.stringify(inventory)),
       configurationSha256: hash(canonical(pinnedRuntimeConfiguration(old))),
@@ -51,8 +84,8 @@ function fixture(targets = PINNED_PUBLICATION_TARGETS.slice(0, 2)) {
       return {name, source, bytes: Buffer.byteLength(source), sha256: hash(source),
         contentType: 'application/javascript+module', previous: inventory.find(item => item.name === name)};
     }), resources: resourcePins};
-  const f = {old, plan, resources, requests: [], candidate: null, activeId: baselineId,
-    deploymentId: baselineDeploymentId, latestId: baselineId, patches: 0, posts: 0,
+  const f = {old, plan, resources, requests: [], candidate: null, activeId: baseline.id,
+    deploymentId: baseline.deploymentId, latestId: baseline.id, patches: 0, posts: 0,
     failResponse: null, beforeRequest: null, afterRequest: null};
   f.cloudflare = {async request(request) {
     const recorded = request.body instanceof ReadableStream
@@ -67,9 +100,9 @@ function fixture(targets = PINNED_PUBLICATION_TARGETS.slice(0, 2)) {
       recorded.body = body;
       f.patches++;
       assert.equal(request.query.deploy, false);
-      f.candidate = {...structuredClone(f.old), id: stagedId, number: 489, modules: structuredClone(body.modules)};
+      f.candidate = {...structuredClone(f.old), id: stagedId, number: f.old.number+1, modules: structuredClone(body.modules)};
       delete f.candidate.migration_tag;
-      f.latestId = stagedId; response = {success: true, result: {id: stagedId, number: 489}};
+      f.latestId = stagedId; response = {success: true, result: {id: stagedId, number: f.candidate.number}};
     } else if (request.method === 'POST') {
       f.posts++; f.activeId = stagedId; f.deploymentId = publishedId;
       f.candidate.migration_tag = f.old.migration_tag;
@@ -79,7 +112,9 @@ function fixture(targets = PINNED_PUBLICATION_TARGETS.slice(0, 2)) {
         versions: [{version_id: f.activeId, percentage: 100}]}]}};
     } else if (request.path.endsWith('/versions/latest')) {
       response = {success: true, result: {...metadata(f.candidate || f.old), id: f.latestId}};
-    } else if (request.path.endsWith('/versions/' + baselineId)) {
+    } else if (request.path.endsWith('/content/v2')) {
+      response = multipartOf(f.old.modules);
+    } else if (request.path.endsWith('/versions/' + f.old.id)) {
       response = {success: true, result: request.query?.include === 'modules' ? structuredClone(f.old) : metadata(f.old)};
     } else if (request.path.endsWith('/versions/' + stagedId)) {
       response = {success: true, result: request.query?.include === 'modules' ? structuredClone(f.candidate) : metadata(f.candidate)};
@@ -92,13 +127,105 @@ function fixture(targets = PINNED_PUBLICATION_TARGETS.slice(0, 2)) {
   return f;
 }
 
-async function stagedFixture() {
-  const f = fixture(); f.staged = await stagePinnedPresentationUpdate(f.cloudflare, 'fixture-account', f.plan);
+async function stagedFixture(baseline) {
+  const f = fixture(undefined,baseline); f.staged = await stagePinnedPresentationUpdate(f.cloudflare, 'fixture-account', f.plan);
   f.requests.length = 0; return f;
 }
 const publish = f => publishVerifiedPinnedPresentation(f.cloudflare, 'fixture-account',
-  {staged: f.staged, expectedDeploymentId: baselineDeploymentId});
+  {staged: f.staged, expectedDeploymentId: f.staged.baselineDeploymentId});
 const checkNoActivation = f => assert.equal(f.posts, 0, 'a failed precheck must prevent the deployment POST');
+
+test('streaming digest verifies every byte with bounded writes and all final base64 padding lengths',async()=>{
+  for(const size of [0,1,2,3,49151,49152,49153,2*1024*1024+1]){
+    const bytes=Buffer.alloc(size);for(let i=0;i<size;i++)bytes[i]=(i*73+Math.floor(i/257))&255;
+    const actual=await hashPinnedModuleBase64(bytes.toString('base64'));
+    assert.deepEqual(actual,{bytes:size,sha256:hash(bytes)});
+    const record=digestStreams.at(-1);
+    assert.equal(record.bytes,size);assert.equal(record.closed,true);assert.equal(record.aborted,false);
+    assert.equal(record.chunks.reduce((sum,value)=>sum+value,0),size);
+    assert.ok(record.chunks.every(size=>size<=49152));
+  }
+});
+
+test('raw multipart parser returns binary-safe views of the one response buffer and exact part metadata',async()=>{
+  const binary=Buffer.from([0,255,13,10,239,187,191,128,0,34]),modules=[
+    {name:'a/first.mjs',content_type:'application/javascript+module',content_base64:Buffer.from('const x="ሰላም 😀";\n').toString('base64')},
+    {name:'binary.bin',content_type:'application/octet-stream',content_base64:binary.toString('base64')},
+    {name:'empty.mjs',content_type:'application/javascript+module',content_base64:''},
+  ];
+  const raw=multipartOf(modules,{metadata:{main_module:'a/first.mjs'}}),before=hash(raw);
+  const parsed=parsePinnedWorkerMultipart(raw,{mainModule:'a/first.mjs',expectedModuleCount:3});
+  assert.equal(parsed.rawBytes,raw.length);assert.equal(parsed.metadata.main_module,'a/first.mjs');
+  for(let index=0;index<modules.length;index++){
+    const actual=parsed.modules[index],expected=modules[index];
+    assert.equal(actual.name,expected.name);assert.equal(actual.content_type,expected.content_type);
+    assert.equal(actual.content_base64.buffer,raw.buffer,'every body must share the raw response allocation');
+    assert.deepEqual(Buffer.from(actual.content_base64),Buffer.from(expected.content_base64,'base64'));
+    assert.deepEqual(await hashPinnedModuleBytes(actual.content_base64),{bytes:actual.content_base64.length,sha256:hash(Buffer.from(expected.content_base64,'base64'))});
+  }
+  assert.equal(hash(raw),before,'parsing and hashing must not mutate the response');
+});
+
+test('raw parser ignores boundary-like binary text unless a complete delimiter follows it',()=>{
+  const boundary='known-cloudflare-boundary-1234';
+  const body=Buffer.from('before\r\n--'+boundary+'X\r\n--'+boundary.slice(0,-1)+'\r\n\r\nbytes\0after');
+  const module={name:'retained.bin',content_type:'application/octet-stream',content_base64:body.toString('base64')};
+  const parsed=parsePinnedWorkerMultipart(multipartOf([module],{boundary}),{expectedModuleCount:1});
+  assert.deepEqual(Buffer.from(parsed.modules[0].content_base64),body);
+});
+
+test('raw parser rejects truncated, extra, duplicate, renamed and transformed multipart data',()=>{
+  const module={name:'first.mjs',content_type:'application/javascript+module',content_base64:'eA=='},raw=multipartOf([module]);
+  const parse=bytes=>parsePinnedWorkerMultipart(bytes,{expectedModuleCount:1});
+  for(const value of [raw.subarray(0,raw.length-4),Buffer.concat([raw,Buffer.from('unverified epilogue')]),
+    Buffer.from(raw.toString().replace('filename="first.mjs"','filename="other.mjs"')),
+    Buffer.from(raw.toString().replace('Content-Type: application/javascript+module','Content-Type: application/javascript+module\r\nContent-Type: application/octet-stream')),
+    Buffer.from(raw.toString().replace('Content-Type: application/javascript+module','Content-Type: application/javascript+module\r\nContent-Transfer-Encoding: base64')),
+    multipartOf([module,module]),multipartOf([module],{metadata:{main_module:'wrong.mjs'}}),raw.toString()])assert.throws(()=>parse(value));
+  assert.throws(()=>parsePinnedWorkerMultipart(raw,{expectedModuleCount:2}),/MODULE_INVENTORY_MISMATCH/);
+  assert.throws(()=>parse(Buffer.from(raw.toString().replace('--f8722','--☃8722'))),/MULTIPART_BOUNDARY_INVALID/);
+});
+
+test('raw multipart upload is the same complete JSON body with bounded base64 fragments',async()=>{
+  const modules=[{name:'large.bin',content_type:'application/octet-stream',content_base64:Buffer.alloc(2*1024*1024+2,171).toString('base64')},
+    {name:'changed.mjs',content_type:'application/javascript+module',content_base64:Buffer.from('old').toString('base64')}];
+  const raw=multipartOf(modules),parsed=parsePinnedWorkerMultipart(raw,{expectedModuleCount:2});
+  const replacement={...modules[1],content_base64:Buffer.from('new').toString('base64')},annotations={message:'complete raw upload'};
+  const expected=JSON.stringify({main_module:main,modules:[modules[0],replacement],annotations});
+  const replacements=new Map([[replacement.name,replacement]]);
+  let maximum=0;
+  const stream=createPinnedModulePatchStream({mainModule:main,modules:parsed.modules,replacements,annotations})
+    .pipeThrough(new TransformStream({transform(chunk,controller){maximum=Math.max(maximum,chunk.byteLength);controller.enqueue(chunk);}}));
+  assert.equal(await new Response(stream).text(),expected);
+  assert.ok(maximum<=65536);assert.ok(parsed.modules.every(value=>value===null));assert.equal(replacements.size,0);
+});
+
+for(const field of ['activeId','latestId'])test('active-only raw acquisition rejects a changed '+field+' before KV or PATCH',async()=>{
+  const f=fixture();f.afterRequest=request=>{if(request.path.endsWith('/content/v2'))f[field]=otherId;};
+  await assert.rejects(()=>stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan),/BASELINE_LATEST_CHANGED/);
+  assert.equal(f.requests.filter(request=>request.path.endsWith('/content/v2')).length,1);
+  assert.equal(f.requests.some(request=>request.query?.include==='modules'),false,'staging must not also read a full JSON bundle');
+  assert.equal(f.requests.some(request=>request.path.includes('/values/')),false);
+  assert.equal(f.patches,0);checkNoActivation(f);
+});
+
+test('invalid base64 and partial streamed digest failures cannot yield a module hash',async()=>{
+  for(const value of ['abc','AA=A','AAAA!!!!','AA==AAAA',null])await assert.rejects(()=>hashPinnedModuleBase64(value));
+  const source=Buffer.alloc(150000,137).toString('base64');
+  NodeDigestStream.failWrite=(_chunk,record)=>{if(record.bytes>=49152)throw Error('ISOLATED_HASH_WRITE_FAILURE');};
+  try{await assert.rejects(()=>hashPinnedModuleBase64(source),/ISOLATED_HASH_WRITE_FAILURE/);}
+  finally{NodeDigestStream.failWrite=null;}
+});
+
+test('unavailable streaming digest fails before reading a full bundle or staging',async()=>{
+  const f=await stagedFixture();f.requests.length=0;
+  const saved=crypto.DigestStream;delete crypto.DigestStream;
+  try{
+    await assert.rejects(()=>stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan),/STREAMING_DIGEST_UNAVAILABLE/);
+    await assert.rejects(()=>verifyPinnedPresentation(f.cloudflare,'fixture-account',f.staged),/STREAMING_DIGEST_UNAVAILABLE/);
+    assert.equal(f.requests.length,0);checkNoActivation(f);
+  }finally{Object.defineProperty(crypto,'DigestStream',{value:saved,writable:true,configurable:true});}
+});
 
 test('streamed patch is byte-for-byte the complete JSON body with bounded base64 chunks', async () => {
   const modules = [{name:'large/module.bin',content_type:'application/octet-stream',
@@ -140,6 +267,30 @@ test('multi-chunk retained binary is fully hashed before staging and remains byt
   assert.equal(staged.moduleCount,434);assert.equal(staged.retainedModules,432);checkNoActivation(f);
   const proof=await verifyPinnedPresentation(f.cloudflare,'fixture-account',staged);
   assert.equal(proof.verified,true);
+});
+
+test('all 434 module hashes complete before PATCH and verification releases bodies before KV reads',async()=>{
+  const f=fixture();let atStart=digestStreams.length,readback=null;
+  f.beforeRequest=request=>{if(request.method==='PATCH'){
+    const records=digestStreams.slice(atStart);
+    assert.equal(records.length,434);assert.ok(records.every(record=>record.closed));
+    assert.equal(records.reduce((sum,record)=>sum+record.bytes,0),f.plan.baseline.totalBytes);
+  }};
+  const staged=await stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan);
+  f.beforeRequest=request=>{if(request.path.includes('/values/'))assert.equal(readback.modules.length,0,'verified source bodies must be released before allocating KV readbacks');};
+  f.afterRequest=(request,response)=>{if(request.query?.include==='modules')readback=response.result;};
+  atStart=digestStreams.length;
+  await verifyPinnedPresentation(f.cloudflare,'fixture-account',staged);
+  assert.equal(digestStreams.length-atStart,434);assert.equal(readback.modules.length,0);
+  assert.equal(f.candidate.modules.length,434,'only the private readback object may be consumed');
+  assert.ok(f.candidate.modules.every(module=>typeof module.content_base64==='string'));checkNoActivation(f);
+});
+
+test('a failed incremental module hash prevents any PATCH or activation',async()=>{
+  const f=fixture();NodeDigestStream.failWrite=()=>{throw Error('ISOLATED_HASH_WRITE_FAILURE');};
+  try{await assert.rejects(()=>stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan),/ISOLATED_HASH_WRITE_FAILURE/);}
+  finally{NodeDigestStream.failWrite=null;}
+  assert.equal(f.patches,0);assert.equal(f.requests.some(request=>request.method==='PATCH'),false);checkNoActivation(f);
 });
 
 test('missing KV precheck prevents even starting a streamed PATCH or discarding the source fixture', async () => {
@@ -254,7 +405,7 @@ test('publish verifies all resources and module bytes before a single activation
 
 test('each phase consumes at most one complete module response', async () => {
   const f = fixture(); let reads = 0;
-  f.beforeRequest = request => {if (request.query?.include === 'modules' && ++reads > 1) throw Error('SECOND_FULL_BUNDLE');};
+  f.beforeRequest = request => {if ((request.query?.include === 'modules'||request.path.endsWith('/content/v2')) && ++reads > 1) throw Error('SECOND_FULL_BUNDLE');};
   f.staged = await stagePinnedPresentationUpdate(f.cloudflare, 'fixture-account', f.plan); assert.equal(reads, 1);
   reads = 0; const published = await publish(f); assert.equal(reads, 1);
   reads = 0; await verifyPublishedPinnedPresentation(f.cloudflare, 'fixture-account', {staged: f.staged, deploymentId: published.deploymentId});
@@ -281,4 +432,96 @@ test('standalone verification is read-only and validates the full staged snapsho
   const f = await stagedFixture(), proof = await verifyPinnedPresentation(f.cloudflare, 'fixture-account', f.staged);
   assert.equal(proof.verified, true); assert.equal(proof.immutableResourcePinsVerified, 2);
   assert.equal(f.requests.every(request => request.method === 'GET'), true); checkNoActivation(f);
+});
+
+test('baseline allowlist contains only the historical 488 and independently verified 489 triples',()=>{
+  assert.deepEqual(PINNED_PUBLICATION_BASELINES,[
+    {id:baselineId,number:488,deploymentId:baselineDeploymentId},verified489,
+  ]);
+  assert.ok(Object.isFrozen(PINNED_PUBLICATION_BASELINES));
+  assert.ok(PINNED_PUBLICATION_BASELINES.every(Object.isFrozen));
+});
+
+test('verified baseline 489 progresses to 490 with full staging, activation and independent post-read proofs',async()=>{
+  const f=fixture(['native74nextpairr1/release-pins.mjs'],verified489),original=structuredClone(f.old);
+  const start=digestStreams.length;
+  f.staged=await stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan);
+  assert.equal(digestStreams.length-start,434);
+  assert.equal(f.staged.baselineId,verified489.id);assert.equal(f.staged.baselineNumber,489);
+  assert.equal(f.staged.baselineDeploymentId,verified489.deploymentId);assert.equal(f.staged.number,490);
+  assert.equal(f.staged.moduleCount,434);assert.equal(f.staged.changedModules,1);assert.equal(f.staged.retainedModules,433);
+  assert.equal(f.staged.maximumBytes,66967960);assert.equal(f.staged.activated,false);
+  assert.deepEqual(f.old,original);
+  assert.equal(f.requests.filter(request=>request.path.endsWith('/content/v2')).length,1);
+  assert.equal(f.requests.some(request=>request.query?.include==='modules'),false);
+  assert.equal(f.requests.filter(request=>request.path.includes('/values/')).length,f.plan.resources.length);
+  f.requests.length=0;
+  const publication=await publish(f);
+  assert.equal(publication.preActivationReadback.version,490);assert.equal(publication.preActivationReadback.moduleCount,434);
+  assert.equal(publication.preActivationReadback.retainedModuleCount,433);
+  assert.equal(publication.preActivationReadback.immutableResourcePinsVerified,f.plan.resources.length);
+  assert.equal(f.posts,1);assert.equal(publication.postActivationReadbackRequired,true);
+  assert.ok(f.requests.some(request=>request.path.endsWith('/versions/'+verified489.id)&&!request.query?.include),'omitted staged migration tag must be checked against baseline 489');
+  f.requests.length=0;
+  const final=await verifyPublishedPinnedPresentation(f.cloudflare,'fixture-account',{staged:f.staged,deploymentId:publication.deploymentId});
+  assert.equal(final.postActivationReadback.version,490);assert.equal(final.postActivationReadback.verified,true);
+  assert.equal(final.postActivationReadback.inventorySha256,f.staged.inventorySha256);
+  assert.equal(f.requests.filter(request=>request.query?.include==='modules').length,1);assert.equal(f.posts,1);
+});
+
+test('489 plan rejects unknown and mixed identity/number/deployment triples before any request',async()=>{
+  for(const change of [
+    f=>{f.plan.baseline.id=otherId;},
+    f=>{f.plan.baseline.number=488;},
+    f=>{f.plan.baseline.number=490;},
+    f=>{f.plan.deploymentId=baselineDeploymentId;},
+    f=>{f.plan.deploymentId=otherId;},
+    f=>{f.plan.baseline.id=baselineId;},
+  ]){
+    const f=fixture(undefined,verified489);change(f);
+    await assert.rejects(()=>stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan),/PUBLICATION_PLAN/);
+    assert.equal(f.requests.length,0);assert.equal(f.patches,0);checkNoActivation(f);
+  }
+});
+
+test('489 progression retains full module, runtime, KV, byte-budget and live-lease stage guards',async()=>{
+  for(const change of [
+    f=>{f.old.modules[20].content_base64=Buffer.from('changed retained body').toString('base64');},
+    f=>{f.old.modules.pop();},
+    f=>{f.old.bindings[1].text='runtime changed';},
+    f=>{f.resources.delete(f.plan.resources[0].key);},
+    f=>{f.plan.maximumBytes++;},
+    f=>{f.activeId=baselineId;f.deploymentId=baselineDeploymentId;},
+    f=>{f.old.number=488;},
+  ]){
+    const f=fixture(undefined,verified489);change(f);
+    await assert.rejects(()=>stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan));
+    assert.equal(f.patches,0);checkNoActivation(f);
+  }
+});
+
+test('489 expected records reject mismatched ancestry, baseline reuse and non-forward version numbers',async()=>{
+  for(const change of [
+    f=>{f.staged.baselineNumber=488;},
+    f=>{f.staged.baselineDeploymentId=baselineDeploymentId;},
+    f=>{f.staged.baselineId=otherId;},
+    f=>{f.staged.id=verified489.id;},
+    f=>{f.staged.number=489;},
+  ]){
+    const f=await stagedFixture(verified489);change(f);
+    await assert.rejects(()=>publish(f),/PUBLICATION_EXPECTED/);
+    assert.equal(f.requests.length,0);checkNoActivation(f);
+  }
+});
+
+test('489 activation retains full retained-body, configuration, resource and current-baseline checks',async()=>{
+  for(const change of [
+    f=>{f.candidate.modules[30].content_base64=Buffer.from('altered retained body').toString('base64');},
+    f=>{f.candidate.observability.enabled=false;},
+    f=>{f.resources.set(f.staged.resources[0].key,'corrupt resource');},
+    f=>{f.staged.baselineId=baselineId;f.staged.baselineNumber=488;f.staged.baselineDeploymentId=baselineDeploymentId;},
+  ]){
+    const f=await stagedFixture(verified489);change(f);
+    await assert.rejects(()=>publish(f));checkNoActivation(f);
+  }
 });
