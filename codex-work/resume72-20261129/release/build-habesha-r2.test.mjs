@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {buildHabeshaR2,HABESHA_R2_RELEASE} from './build-habesha-r2.mjs';
+import {buildHabeshaR2,HABESHA_R2_RELEASE,HABESHA_R3_RELEASE} from './build-habesha-r2.mjs';
 import {assertReleasePinsEquivalent} from './pack-release-pins.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -122,4 +122,15 @@ test('nested logical sprite names fail the handler boundary while flat names may
  assert.equal(manifest.assets[flat.name].sha256,sprite.sha256);assert.equal(manifest.assets[sprite.name],undefined);
  assert.deepEqual(await readFile(path.join(f.output,'habesha',flat.name)),await readFile(sprite.file));
  assert.equal(report.deploymentValidation.length,7);
+});
+
+
+test('R3 requires the verified deployed R2 predecessor and refuses invented target releases',async t=>{
+ const f=await fixture(t),change=await f.change('style.css','.popup{color:gold}\n');
+ await assert.rejects(buildHabeshaR2({...f,overrides:[change],targetRelease:'zplay-native-machines-20261129-habesha-r99'}),/UNSUPPORTED_TARGET_RELEASE/);
+ await assert.rejects(buildHabeshaR2({...f,overrides:[change],targetRelease:HABESHA_R3_RELEASE}),/BASELINE_GAME:habesha/);
+ const unverified=structuredClone(f.baselinePins);
+ unverified.games[0]=pin({...JSON.parse(f.pins.habesha.inlineManifest),release:HABESHA_R2_RELEASE});
+ await assert.rejects(buildHabeshaR2({...f,baselinePins:unverified,overrides:[change],targetRelease:HABESHA_R3_RELEASE}),/UNVERIFIED_R2_BASELINE/);
+ await assert.rejects(stat(f.output),{code:'ENOENT'});
 });

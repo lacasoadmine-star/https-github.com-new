@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "auditedAt": "2026-11-29T00:40:32.803Z",
+  "status": "INCOMPLETE_EXISTING_COMPONENTS_FOUND",
+  "queue": {
+    "game": "PopX",
+    "executionOrdinal": 2,
+    "next": "Mine Island2",
+    "markedDone": false
+  },
+  "baseline": {
+    "file": "baseline-490.json",
+    "identity": {
+      "id": "4e121f6e-c168-4c2c-a311-15efa80b8ed2",
+      "number": 490,
+      "mainModule": "requested82pairr1/entry.mjs",
+      "moduleCount": 434,
+      "totalBytes": 66956367,
+      "inventorySha256": "c18faa642675c5cc2bc1f2607254f76a0d96fc93bd7db5799e27893520331b9a",
+      "configurationSha256": "8350ac8a572c0de42a66d33ce4fe873d3adc129cfe67d67d3815706b9f804ff9",
+      "entrySha256": "e2ec875958d25aac7d0eafc08cdedfc67f287c87b548c1b781e6201ed7e2b491"
+    }
+  },
+  "sourcePins": [
+    {
+      "name": "restoration-router.mjs",
+      "bytes": 5631,
+      "sha256": "dd153c40deab2e3c0e97c71bf63010481d0fdd9cc5ffdecca55636b5e76bdd02",
+      "baselineMatched": true
+    },
+    {
+      "name": "restoration-assets.mjs",
+      "bytes": 22238,
+      "sha256": "a07f807c4e8a3ac216f333560471ef893f6907f995733539cb82676e7ad383e7",
+      "baselineMatched": true
+    },
+    {
+      "name": "zplay-restoration-entry-r1.mjs",
+      "bytes": 346,
+      "sha256": "b347123b0fde7406db5e896c57c253fab227d39e64bd94983c0d81742c1d8887",
+      "baselineMatched": true
+    },
+    {
+      "name": "independent74-entry-r18.mjs",
+      "bytes": 1238,
+      "sha256": "719b8d7f90494c455b4f774b0004812406a6b4073f96257b7f216383c8cef998",
+      "baselineMatched": true
+    },
+    {
+      "name": "independent74-gateway-r17.mjs",
+      "bytes": 19717,
+      "sha256": "825e85931d8e43aafb50c78d53f3e5b2b4867737dac8e1975f6dee3ed73102a1",
+      "baselineMatched": true
+    },
+    {
+      "name": "independent74-gateway-r18.mjs",
+      "bytes": 1492,
+      "sha256": "3ddc86faf0deba0897a38cac14b248365da4b628af34eb1ddc29a9b7d1c8752b",
+      "baselineMatched": true
+    },
+    {
+      "name": "independent74-demo-gateway-r17.mjs",
+      "bytes": 3332,
+      "sha256": "8226e1e238d789896167fcfe9bb722a8e49d39533038ee45d79dad817c0975d3",
+      "baselineMatched": true
+    },
+    {
+      "name": "independent74-demo-r17.mjs",
+      "bytes": 216308,
+      "sha256": "2fe742eedf63a8d1974386c018ea7036958547f1bbe9af628b7473f382d91cdd",
+      "baselineMatched": true
+    },
+    {
+      "name": "independent74-assets-r17.mjs",
+      "bytes": 232201,
+      "sha256": "82f786e719cb797f394168188bae205e9ce5135acaff1e320ea1d397a77f1df8",
+      "baselineMatched": true
+    },
+    {
+      "name": "independent74-connected-assets-r18.mjs",
+      "bytes": 30866,
+      "sha256": "d9540611c075e81241d76b787830caf17c8b75ed9185b25fe859b34045017dce",
+      "baselineMatched": true
+    },
+    {
+      "name": "independent74-catalog-r17.mjs",
+      "bytes": 8087,
+      "sha256": "cc653e5df555604a76ee8f1a7206e0883352d68e17acbdeaf6164bab179f0953",
+      "baselineMatched": true
+    }
+  ],
+  "restoredRoute": {
+    "path": "/zplay-restored/20261117/popx/",
+    "handler": "restoration-router.mjs: installRestoration/staticResponse",
+    "entry": "zplay-restoration-entry-r1.mjs",
+    "asset": {
+      "key": "restored/20261117-r1/dbf666a3ca6632032f7331538c0bc3e5a4f2c01757d1ffec96711b1569d4b7d8",
+      "sha256": "dbf666a3ca6632032f7331538c0bc3e5a4f2c01757d1ffec96711b1569d4b7d8",
+      "bytes": 1466,
+      "type": "text/html; charset=utf-8",
+      "immutable": false
+    },
+    "methods": [
+      "GET",
+      "HEAD"
+    ],
+    "execution": "Hash-verified KV HTML only; no financial or game evaluator call in this handler"
+  },
+  "existingModel": {
+    "gameId": "ind74_official_popx",
+    "reservedNewGameId": "zplay72_popx_v1",
+    "modelVersion": "library74-v1:official72-popx-r3",
+    "family": "crash",
+    "mechanic": "cascade",
+    "rows": 5,
+    "columns": 6,
+    "minMatch": 8,
+    "cascadeMs": 1500,
+    "multipliersBps": [
+      11500,
+      14000,
+      18000,
+      24000,
+      33000,
+      47000,
+      70000,
+      110000,
+      180000,
+      300000,
+      550000,
+      1000000
+    ],
+    "sharedSessionImplemented": false,
+    "accountAccepting": false,
+    "demoAccepting": true,
+    "probabilityProvenance": "Existing independently authored operator schedule; no provider private odds claim"
+  },
+  "transport": {
+    "frontend": "/independent74/machines74.html?mode=demo#ind74_official_popx",
+    "client": "/independent74/machine74-api.mjs: MachineAccountClient(mode=demo)",
+    "publicDemoPrefix": "/independent74/demo-api/",
+    "internalDemoPrefix": "/independent74-demo-internal/",
+    "demoBinding": "Existing LOCAL_DEMO_WALLETS binding; this audit supplies an in-memory test double",
+    "demoHandler": "independent74-demo-r17.mjs: handleDemo74Request",
+    "accountPrefix": "/independent74/account-api/",
+    "accountTransport": "protected-readonly",
+    "dormantLibraryTransport": "/v2/independent74/ via existing NATIVE_ENGINE_ORIGIN; not enabled by the current entry"
+  },
+  "retainedPresentationAssets": [
+    {
+      "name": "/machines74.html",
+      "bytes": 5206,
+      "sha256": "77bb7f1d460e5d72d55e80951ae79a15f5c0dbc055f92dfe0e09cce2a3ba2aae",
+      "embeddedIn": "independent74-connected-assets-r18.mjs + independent74-assets-r17.mjs"
+    },
+    {
+      "name": "/machine74-api.mjs",
+      "bytes": 7902,
+      "sha256": "7400abf6e948d51c8375f652f21824606761f0643bb7b5a456f7d279bde15a31",
+      "embeddedIn": "independent74-connected-assets-r18.mjs + independent74-assets-r17.mjs"
+    },
+    {
+      "name": "/machine74-controller.mjs",
+      "bytes": 22274,
+      "sha256": "12c7229dd74da0fcfdc0c1d374d1cb8a072dc376429bc77b951375bb2f253aff",
+      "embeddedIn": "independent74-connected-assets-r18.mjs + independent74-assets-r17.mjs"
+    },
+    {
+      "name": "/machine74-renderer.mjs",
+      "bytes": 57579,
+      "sha256": "322a3cfc9664b8e69344dd2616d02760d8de0a6667d1528f5e58462a757ff3ed",
+      "embeddedIn": "independent74-connected-assets-r18.mjs + independent74-assets-r17.mjs"
+    },
+    {
+      "name": "/machine74-renderer.css",
+      "bytes": 31136,
+      "sha256": "8f33f3896cbc27517c4175ec19145eb217f5979219632cbdc0455a330de14e54",
+      "embeddedIn": "independent74-connected-assets-r18.mjs + independent74-assets-r17.mjs"
+    },
+    {
+      "name": "/fruit-art.mjs",
+      "bytes": 2973,
+      "sha256": "96fb52227dc3e11e2814d40c32d55c5e4b260600daf9ccad5a6bd09fd2bb51f9",
+      "embeddedIn": "independent74-connected-assets-r18.mjs + independent74-assets-r17.mjs"
+    },
+    {
+      "name": "/machine74-audio.mjs",
+      "bytes": 3762,
+      "sha256": "31de885189ea23f2ec7f22b57b0d480c3fb16ec7c3f8116ffe66a6973a4e5f10",
+      "embeddedIn": "independent74-connected-assets-r18.mjs + independent74-assets-r17.mjs"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Existing demo gateway and actual client initialize virtual state",
+      "passed": true,
+      "balance": "10000.00",
+      "currency": "DEMO"
+    },
+    {
+      "name": "Existing cascade evaluator accepts one virtual stake and supplies a 6 by 5 board",
+      "passed": true,
+      "balance": "9999.00",
+      "multiplierBps": 11500,
+      "rows": 5,
+      "columns": 6
+    },
+    {
+      "name": "Replaying the same virtual start does not debit again",
+      "passed": true,
+      "balance": "9999.00"
+    },
+    {
+      "name": "A second concurrent PopX ticket is unsupported by the retained transport",
+      "passed": true,
+      "status": 409,
+      "code": "FINISH_ACTIVE_ROUND:ind74_official_popx"
+    },
+    {
+      "name": "Server-time reconciliation advances the authored cascade with survivor moves",
+      "passed": true,
+      "multiplierBps": 14000,
+      "version": 1
+    },
+    {
+      "name": "Collect, immutable replay, and history work on virtual funds only",
+      "passed": true,
+      "payoutMinor": "140",
+      "balance": "10000.40",
+      "historyEntries": 1
+    },
+    {
+      "name": "The retained evaluator also returns a terminal losing virtual board",
+      "passed": true,
+      "payoutMinor": "0",
+      "balance": "9999.40"
+    },
+    {
+      "name": "Existing account gateway fails closed before financial transport",
+      "passed": true,
+      "status": 503,
+      "code": "GAME_RELEASE_NOT_READY",
+      "identityReads": 1,
+      "financialCalls": 0
+    },
+    {
+      "name": "Retained authored renderer generates thirty cascade cells from the actual receipt",
+      "passed": true,
+      "cells": 30,
+      "art": "Authored inline SVG/orb symbols; not the current official candy asset pack",
+      "browserVisualParityTested": false
+    }
+  ],
+  "transportLog": [
+    {
+      "path": "/independent74/demo-api/state",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/independent74/demo-api/action",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/independent74/demo-api/action",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/independent74/demo-api/action",
+      "method": "POST",
+      "status": 409
+    },
+    {
+      "path": "/independent74/demo-api/state",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/independent74/demo-api/action",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/independent74/demo-api/action",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/independent74/demo-api/history",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/independent74/demo-api/action",
+      "method": "POST",
+      "status": 200
+    }
+  ],
+  "isolation": {
+    "networkCalls": 0,
+    "unexpectedLegacyCalls": 0,
+    "financialCalls": 0,
+    "productionWalletMutations": 0,
+    "browserCalls": 0,
+    "officialDemoTaps": 0,
+    "productionSourceChanged": false
+  },
+  "decision": "Reuse the existing evaluator/client/receipt components as audited source material. Do not enable or relabel this single-player demo as the requested complete PopX.",
+  "missingContract": [
+    "A server-owned shared round identity, phase/schedule, board-event stream and reconnect cursor; current rounds start per player and precompute a private single-player sequence.",
+    "Two independently identified bet tickets in one shared round, including accepted/queued/cancel/collect states and per-ticket idempotency; the current ledger permits only one active round.",
+    "Server-authoritative auto-cashout conditions and deadline behavior per ticket; current start options do not define this control.",
+    "Installation into the existing ETB account/ledger transport with per-game limits, liability reservation, settlement/history/recovery and immutable model identity. The reserved zplay72_popx_v1 identity is not the retained ind74_official_popx identity; its mapping requires explicit implementation. The current entry remains protected-readonly.",
+    "A dedicated native PopX renderer and current public asset/audio manifest. Existing renderer is a shared authored SVG/orb board. Its retained HTML contains Play Demo, which the controller hides in normal account mode and shows in demo/QA mode; it is not the requested dedicated Play Now-only view.",
+    "Separate official-control and live release acceptance evidence. Saved current screenshots are reference evidence only; these isolated checks do not establish provider parity or DONE."
+  ]
+}

@@ -21,6 +21,8 @@ export const PINNED_PUBLICATION_BASELINES = Object.freeze([
     deploymentId: '908826dd-6ae5-4620-a2c3-0112ecf1b44b'}),
   Object.freeze({id: '4e121f6e-c168-4c2c-a311-15efa80b8ed2', number: 490,
     deploymentId: '6f767b5d-c33c-461a-8d32-e8149a182e9c'}),
+  Object.freeze({id: 'f2144ab1-cb5d-4b67-9479-117ea1678291', number: 491,
+    deploymentId: '1a4c08ea-13c9-4851-8c2f-d5c978569365'}),
 ]);
 const publicationKnownBaseline = (id, number, deploymentId) => PINNED_PUBLICATION_BASELINES
   .some(baseline => baseline.id === id && baseline.number === number && baseline.deploymentId === deploymentId);

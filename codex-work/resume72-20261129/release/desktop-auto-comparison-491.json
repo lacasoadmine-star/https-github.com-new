@@ -1,0 +1,652 @@
+{
+  "schema": "zplay/habesha-live491-desktop-auto-reference/v1",
+  "status": "comparison-complete; scoped desktop AUTO differences confirmed",
+  "capturedAt": "2026-11-29T00:45:23.636Z",
+  "reference": {
+    "mode": "official free DEMO",
+    "origin": "https://eu-server-w3.ssgportal.com",
+    "path": "/SlotsDemo/Slots/HabeshaFortune5/Game.aspx",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.0.0 Safari/537.36",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "top": {
+      "inner": {
+        "width": 1280,
+        "height": 800
+      },
+      "outer": {
+        "width": 1280,
+        "height": 800
+      },
+      "screen": {
+        "width": 1280,
+        "height": 800,
+        "availWidth": 1280,
+        "availHeight": 800
+      },
+      "dpr": 1,
+      "iframeRects": [
+        {
+          "id": "game-frame",
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 800
+        }
+      ]
+    },
+    "frame": {
+      "inner": {
+        "width": 1280,
+        "height": 800
+      },
+      "document": {
+        "width": 1280,
+        "height": 800
+      },
+      "canvas": {
+        "x": 0,
+        "y": 26,
+        "width": 1280,
+        "height": 719.625,
+        "bufferWidth": 2170,
+        "bufferHeight": 1220
+      }
+    },
+    "inputs": [
+      {
+        "id": "autoplay-win",
+        "type": "text",
+        "x": 726.703125,
+        "y": 363.984375,
+        "width": 67.2442626953125,
+        "height": 31.8525390625,
+        "font": "24px font1",
+        "color": "rgba(255, 255, 255, 0.3)",
+        "transform": "matrix(0.589862, 0, 0, 0.589862, 0, 0)",
+        "sourceCssSize": {
+          "width": "114px",
+          "height": "54px"
+        }
+      },
+      {
+        "id": "autoplay-balance-decrease",
+        "type": "text",
+        "x": 726.703125,
+        "y": 422.96875,
+        "width": 67.2442626953125,
+        "height": 31.8525390625,
+        "font": "24px font1",
+        "color": "rgba(255, 255, 255, 0.3)",
+        "transform": "matrix(0.589862, 0, 0, 0.589862, 0, 0)",
+        "sourceCssSize": {
+          "width": "114px",
+          "height": "54px"
+        }
+      },
+      {
+        "id": "autoplay-balance-increase",
+        "type": "text",
+        "x": 726.703125,
+        "y": 481.953125,
+        "width": 67.2442626953125,
+        "height": 31.8525390625,
+        "font": "24px font1",
+        "color": "rgba(255, 255, 255, 0.3)",
+        "transform": "matrix(0.589862, 0, 0, 0.589862, 0, 0)",
+        "sourceCssSize": {
+          "width": "114px",
+          "height": "54px"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Scripts/New/Components/autoPlay.js",
+        "status": 200,
+        "bytes": 35698,
+        "sha256": "fd3215d796f2324b275989a077e21e04438302901fbc9502944f1173d3d5acbe"
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Scripts/new/habesha-fortune5.js",
+        "status": 200,
+        "bytes": 90093,
+        "sha256": "2b0302f735401dcbd44b3c5b2f31d58f8c693ec01e4d0dc8b3a63855e56defd4"
+      }
+    ],
+    "nativeDesktopConfig": {
+      "popupContainer": {
+        "x": 720,
+        "y": 235,
+        "scale": 1
+      },
+      "popup": {
+        "x": 0,
+        "y": 0
+      },
+      "close": {
+        "x": 610,
+        "y": 16
+      },
+      "stopText": {
+        "x": 362,
+        "y": 240
+      },
+      "save": {
+        "x": 145,
+        "y": 625
+      },
+      "saveText": {
+        "x": 215,
+        "y": 40
+      },
+      "buttonsContainer": {
+        "x": 28,
+        "y": 120
+      },
+      "button": {
+        "x": 0,
+        "y": 0,
+        "left": 137
+      },
+      "buttonText": {
+        "x": 65,
+        "y": 17
+      },
+      "rowsContainer": {
+        "x": 7,
+        "y": 305,
+        "height": 100
+      },
+      "line": {
+        "x": 0,
+        "y": 0
+      },
+      "label": {
+        "x": 110,
+        "y": 45
+      },
+      "checkboxContainer": {
+        "x": 11,
+        "y": 35
+      },
+      "checkbox": {
+        "x": 0,
+        "y": 0
+      },
+      "checkboxIcon": {
+        "x": -10,
+        "y": -12,
+        "left": 35
+      },
+      "inputContainer": {
+        "x": 470,
+        "y": 25
+      },
+      "input": {
+        "x": 0,
+        "y": 0
+      },
+      "inputAmount": {
+        "x": 35,
+        "y": 22
+      },
+      "inputAmountCurrency": {
+        "x": 180,
+        "y": 25
+      }
+    },
+    "nativeImageDimensions": {
+      "AutoPlayCheckbox": {
+        "width": 92,
+        "height": 58,
+        "orig": {
+          "x": 0,
+          "y": 0,
+          "width": 92,
+          "height": 58
+        }
+      },
+      "AutoPlayCheckboxActive": {
+        "width": 92,
+        "height": 58,
+        "orig": {
+          "x": 1143,
+          "y": 1972,
+          "width": 92,
+          "height": 58
+        }
+      },
+      "AutoPlayCheckboxIcon": {
+        "width": 76,
+        "height": 76,
+        "orig": {
+          "x": 0,
+          "y": 0,
+          "width": 76,
+          "height": 76
+        }
+      },
+      "AutoPlayCheckboxIconActive": {
+        "width": 76,
+        "height": 76,
+        "orig": {
+          "x": 1722,
+          "y": 1170,
+          "width": 76,
+          "height": 76
+        }
+      },
+      "AutoPlayClose": {
+        "width": 95,
+        "height": 95,
+        "orig": {
+          "x": 0,
+          "y": 0,
+          "width": 95,
+          "height": 95
+        }
+      },
+      "AutoPlayCloseHover": {
+        "width": 95,
+        "height": 95,
+        "orig": {
+          "x": 1750,
+          "y": 1822,
+          "width": 95,
+          "height": 95
+        }
+      },
+      "AutoPlayInput": {
+        "width": 225,
+        "height": 71,
+        "orig": {
+          "x": 0,
+          "y": 0,
+          "width": 225,
+          "height": 71
+        }
+      },
+      "AutoPlayInputActive": {
+        "width": 225,
+        "height": 71,
+        "orig": {
+          "x": 0,
+          "y": 0,
+          "width": 225,
+          "height": 71
+        }
+      },
+      "AutoPlayLine": {
+        "width": 720,
+        "height": 13,
+        "orig": {
+          "x": 0,
+          "y": 0,
+          "width": 720,
+          "height": 13
+        }
+      },
+      "AutoPlayPopup": {
+        "width": 730,
+        "height": 753,
+        "orig": {
+          "x": 1,
+          "y": 1,
+          "width": 730,
+          "height": 753
+        }
+      },
+      "AutoPlaySave": {
+        "width": 431,
+        "height": 111,
+        "orig": {
+          "x": 0,
+          "y": 0,
+          "width": 431,
+          "height": 111
+        }
+      },
+      "AutoPlaySaveHover": {
+        "width": 431,
+        "height": 111,
+        "orig": {
+          "x": 0,
+          "y": 0,
+          "width": 431,
+          "height": 111
+        }
+      }
+    },
+    "nativeTextStyles": {
+      "AutoPlayButton": {
+        "text": "",
+        "style": {
+          "fontFamily": "IntroBlackCaps",
+          "fontSize": 40,
+          "fill": [
+            "#b5a99f"
+          ],
+          "fillActive": [
+            "#ffffff"
+          ],
+          "align": "center"
+        },
+        "y": null
+      },
+      "AutoPlayLabel": {
+        "text": "",
+        "style": {
+          "fontFamily": "IntroRegular",
+          "fontSize": 24,
+          "fill": [
+            "rgba(255,255,255,0.6)"
+          ],
+          "fillActive": [
+            "#ffeaa8"
+          ],
+          "align": "left"
+        },
+        "y": null
+      },
+      "AutoPlayInput": {
+        "text": "",
+        "style": {
+          "fontFamily": "IntroBlackCaps",
+          "fontSize": 24,
+          "fill": [
+            "#ffffff"
+          ],
+          "fillActive": [
+            "rgba(255,255,255,1)"
+          ],
+          "align": "left"
+        },
+        "y": null
+      },
+      "AutoPlayInputCurrency": {
+        "text": "",
+        "style": {
+          "fontFamily": "IntroBlackCaps",
+          "fontSize": 21,
+          "fill": [
+            "#6e5f1c"
+          ],
+          "fillActive": [
+            "#da9f01"
+          ],
+          "align": "center"
+        },
+        "y": null
+      },
+      "AutoPlaySave": {
+        "text": "Start play",
+        "style": {
+          "fontFamily": "IntroBlackCaps",
+          "fontSize": 24,
+          "fill": [
+            "#ffffff"
+          ],
+          "align": "center"
+        },
+        "y": null
+      }
+    },
+    "derivedPopupRectangle": {
+      "basis": "Current public popup config multiplied by1280/2170, plus canvas y26; not a DOM measurement",
+      "x": 424.70046082949307,
+      "y": 164.61751152073734,
+      "width": 430.5990783410138,
+      "height": 444.1658986175115
+    },
+    "inputGeometry": {
+      "sourceCssWidth": 114,
+      "sourceCssHeight": 54,
+      "amountOffset": {
+        "x": 35,
+        "y": 8
+      },
+      "amountYDerivation": "The UI positioning code subtracts14 source pixels from config.inputAmount.y22.",
+      "knobPositions": {
+        "inactiveX": -10,
+        "activeX": 25,
+        "y": -12,
+        "transitionMs": 200
+      },
+      "knobRule": "The active X adds config.checkboxIcon.left35 to base X-10."
+    }
+  },
+  "live491": {
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "canvas": {
+      "x": 0,
+      "y": 26,
+      "width": 1280,
+      "height": 719.640625,
+      "disabled": false,
+      "hit": null
+    },
+    "auto": {
+      "rect": {
+        "x": 426.359375,
+        "y": 167.0078125,
+        "width": 427.28125,
+        "height": 437.609375
+      },
+      "titleColor": "rgb(255, 234, 168)",
+      "startVisible": true,
+      "options": [
+        25,
+        50,
+        100,
+        500,
+        1000
+      ],
+      "selected": 50,
+      "startPressed": false,
+      "balanceUnchanged": true,
+      "acceptedRoundUnchanged": true,
+      "spinPosts": 0
+    }
+  },
+  "pixelMeasurements": {
+    "method": "JPEG painted-border/text threshold bounds and horizontal divider brightness peaks; approximately1px edge uncertainty.",
+    "official": {
+      "imageSize": [
+        1280,
+        800
+      ],
+      "panelPaintedGoldBorder": {
+        "x": 427,
+        "y": 166,
+        "width": 426,
+        "height": 439,
+        "pixels": 4368
+      },
+      "stopTitlePaintedText": {
+        "x": 582,
+        "y": 310,
+        "width": 113,
+        "height": 10,
+        "pixels": 525
+      },
+      "startPaintedLimeBorder": {
+        "x": 521,
+        "y": 542,
+        "width": 234,
+        "height": 44,
+        "pixels": 1936
+      },
+      "startPaintedText": {
+        "x": 596,
+        "y": 561,
+        "width": 82,
+        "height": 10,
+        "pixels": 405
+      },
+      "dividerPeaks": [
+        {
+          "y": 349,
+          "medianBrightness": 65.6
+        },
+        {
+          "y": 408,
+          "medianBrightness": 62.8
+        },
+        {
+          "y": 467,
+          "medianBrightness": 62.075
+        }
+      ]
+    },
+    "live491": {
+      "imageSize": [
+        1280,
+        800
+      ],
+      "panelPaintedGoldBorder": {
+        "x": 429,
+        "y": 168,
+        "width": 422,
+        "height": 432,
+        "pixels": 4608
+      },
+      "stopTitlePaintedText": {
+        "x": 584,
+        "y": 307,
+        "width": 112,
+        "height": 10,
+        "pixels": 499
+      },
+      "startPaintedLimeBorder": {
+        "x": 524,
+        "y": 539,
+        "width": 234,
+        "height": 44,
+        "pixels": 2181
+      },
+      "startPaintedText": {
+        "x": 601,
+        "y": 557,
+        "width": 80,
+        "height": 10,
+        "pixels": 400
+      },
+      "dividerPeaks": [
+        {
+          "y": 332,
+          "medianBrightness": 55.4
+        },
+        {
+          "y": 380,
+          "medianBrightness": 56.4
+        },
+        {
+          "y": 426,
+          "medianBrightness": 56.2
+        }
+      ]
+    }
+  },
+  "images": {
+    "reference-evidence/habesha-official-current-auto-1280x800.jpg": {
+      "bytes": 145592,
+      "sha256": "9c9d4335923d3757926c32f15bb8252c8647511419ea68c1fc6f0a7498d3965a"
+    },
+    "release/live491-habesha-auto-1280x800.jpg": {
+      "bytes": 44218,
+      "sha256": "36a741c8d340a83e6951a750f0e6d5bfc9b5d88beccb634ec159af2c388daaeb"
+    }
+  },
+  "harnessCorrection": {
+    "excludedFirstAutoCapture": {
+      "width": 1280,
+      "height": 720,
+      "canvasBacking": {
+        "width": 2170,
+        "height": 1176
+      }
+    },
+    "reason": "The Browser Rendering runner reset the viewport between script invocations. The final saved reference explicitly sets1280x800 in the same invocation as geometry measurement and screenshot.",
+    "verifiedFinalViewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "verifiedFinalCanvas": {
+      "width": 2170,
+      "height": 1220,
+      "clientWidth": 1280,
+      "clientHeight": 719.625,
+      "y": 26
+    },
+    "globalStageChangeSupported": false
+  },
+  "actions": {
+    "autoClicks": 1,
+    "startClicks": 0,
+    "spinClicks": 0,
+    "productionTransactions": 0,
+    "openingViewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "finalComparisonViewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "sameOpenPanelResized": true,
+    "selectionDifference": "Official capture shows default100; live491 capture records an intentionally selected50. This is not treated as a visual defect."
+  },
+  "findings": [
+    {
+      "area": "Canvas",
+      "result": "Matched",
+      "detail": "At matched1280x800 viewport the official stage is1280x719.625 at y26; live491 is1280x719.640625 at y26. The0.015625px height difference does not support a stage change."
+    },
+    {
+      "area": "Popup",
+      "result": "Difference",
+      "detail": "Official painted gold border is426x439 at427,166; live491 is422x432 at429,168. Live landscape CSS uses approximate width and height ratios rather than730x753 on the2170 source canvas."
+    },
+    {
+      "area": "Rows and inputs",
+      "result": "Difference",
+      "detail": "Current official rows start at source y305 with100px step; live491 uses278 with80px step. Official native DOM input Y values363.984375,422.96875,481.953125 give58.984375px spacing. Current source input image225x71 and amount HTML input114x54 differ from the existing desktop CSS box proportions."
+    },
+    {
+      "area": "STOP AUTOPLAY",
+      "result": "Close visual match",
+      "detail": "Painted text sizes113x10 official and112x10 live; live text is2px right and3px above official. Live title color is rgb255,234,168. Correct popup geometry should resolve most positional difference."
+    },
+    {
+      "area": "START",
+      "result": "Close visual match",
+      "detail": "Painted lime border234x44 in both. Live border is3px right and3px above official. Native save x145,y625,size431x111 and text x215,y40 provide exact scoped positions."
+    },
+    {
+      "area": "Close and text styles",
+      "result": "Scoped differences",
+      "detail": "Current native Close is95x95 at610,16; desktop CSS uses84x84 at631,16. Native row label, amount and START text sizes are24 source pixels, currency is21. Label active color is#ffeaa8."
+    }
+  ],
+  "suggestions": [
+    "Keep the passed portrait rules and global stage unchanged.",
+    "Apply current popup730x753 at720,235 on the2170-wide desktop source canvas in a landscape-only AUTO rule.",
+    "Use current desktop rows7,305/100; label110,45; checkbox11,35 with92x58 art and76x76 knob; input470,25 with225x71 art, amount35,8 and114x54 CSS dimensions; currency180,25 at21px.",
+    "Use Close610,16 with95x95 art and START145,625 with431x111 art; keep title y240 and gold color. Keep label, amount and START fonts24 source pixels.",
+    "Preserve START gating, selection behavior, wager math, session/wallet protocol and phone rules."
+  ],
+  "sourceChanges": 0,
+  "gitOperations": 0,
+  "deployments": 0,
+  "limitations": [
+    "This task compared the open AUTO panel only; it performed no new official rounds or production spins.",
+    "DOM input sizes and source positions were read without enabling a threshold or pressing START.",
+    "The initial actual AUTO click occurred at the runner-reset720px height; the accepted reference and full geometry were captured at verified800px after resizing the same open panel."
+  ]
+}

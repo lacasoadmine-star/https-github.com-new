@@ -40,6 +40,8 @@ const verified489 = Object.freeze({id:'c709dac6-bafb-4255-a665-74abc332ec37',num
   deploymentId:'908826dd-6ae5-4620-a2c3-0112ecf1b44b'});
 const verified490 = Object.freeze({id:'4e121f6e-c168-4c2c-a311-15efa80b8ed2',number:490,
   deploymentId:'6f767b5d-c33c-461a-8d32-e8149a182e9c'});
+const verified491 = Object.freeze({id:'f2144ab1-cb5d-4b67-9479-117ea1678291',number:491,
+  deploymentId:'1a4c08ea-13c9-4851-8c2f-d5c978569365'});
 const stagedId = '11111111-2222-4333-8444-555555555555';
 const publishedId = '66666666-7777-4888-8999-aaaaaaaaaaaa';
 const otherId = 'bbbbbbbb-cccc-4ddd-8eee-ffffffffffff';
@@ -437,9 +439,9 @@ test('standalone verification is read-only and validates the full staged snapsho
   assert.equal(f.requests.every(request => request.method === 'GET'), true); checkNoActivation(f);
 });
 
-test('baseline allowlist contains only the historical 488 and independently verified 489/490 triples',()=>{
+test('baseline allowlist contains only the historical 488 and independently verified 489/490/491 triples',()=>{
   assert.deepEqual(PINNED_PUBLICATION_BASELINES,[
-    {id:baselineId,number:488,deploymentId:baselineDeploymentId},verified489,verified490,
+    {id:baselineId,number:488,deploymentId:baselineDeploymentId},verified489,verified490,verified491,
   ]);
   assert.ok(Object.isFrozen(PINNED_PUBLICATION_BASELINES));
   assert.ok(PINNED_PUBLICATION_BASELINES.every(Object.isFrozen));
@@ -483,10 +485,65 @@ test('saved 490 baseline is exactly 489 plus the two independently published rep
   assert.equal(after.verifiedAt,post.postActivationReadback.verifiedAt);
 });
 
-for(const verified of [verified489,verified490]){
-const adjacent=verified===verified489?verified490:verified489;
+test('saved 491 baseline is exactly 490 plus the independently verified dedicated release pin',async()=>{
+  const [before,after,staged,activation,post]=await Promise.all([
+    'baseline-490.json','baseline-491.json','staged-491.json','activation-491.json','post-activation-491.json',
+  ].map(async name=>JSON.parse(await readFile(new URL(name,import.meta.url),'utf8'))));
+  const replacement={name:'native72dedicatedr1/release-pins.mjs',bytes:34694,
+    sha256:'5fedb62479dc1fcdb0b0eaffccbcf95fbe0b20b090130a8b62736990b34740f5',contentType:'application/javascript+module'};
+  const inventorySha256='c852ff8dfd971c3cee45d995409a20fca5de3becd35c8aae49d63064f5fa540c';
+  const runtimeSha256='8350ac8a572c0de42a66d33ce4fe873d3adc129cfe67d67d3815706b9f804ff9';
+  const entrySha256='e2ec875958d25aac7d0eafc08cdedfc67f287c87b548c1b781e6201ed7e2b491';
+  assert.equal(before.baseline.id,verified490.id);assert.equal(before.baseline.number,490);
+  assert.equal(hash(JSON.stringify(before.inventory)),before.baseline.inventorySha256);
+  assert.equal(staged.sourceCommit,'59b060a0d27d4ff0130617cad4098f4cc1c710d3');
+  assert.equal(staged.baselineId,verified490.id);assert.equal(staged.baselineNumber,490);
+  assert.equal(staged.baselineDeploymentId,verified490.deploymentId);
+  assert.equal(staged.id,verified491.id);assert.equal(staged.number,491);
+  assert.equal(staged.maximumBytes,66967960);assert.equal(staged.changedModules,1);assert.equal(staged.retainedModules,433);
+  assert.deepEqual(staged.replacementPins,[replacement]);
+  assert.deepEqual(after.inventory,before.inventory.map(pin=>pin.name===replacement.name?replacement:pin));
+  assert.equal(after.inventory.length,434);assert.equal(new Set(after.inventory.map(pin=>pin.name)).size,434);
+  assert.deepEqual(after.inventory.map(pin=>pin.name),before.inventory.map(pin=>pin.name));
+  assert.equal(after.inventory.reduce((sum,pin)=>sum+pin.bytes,0),66959729);
+  assert.equal(hash(JSON.stringify(after.inventory)),inventorySha256);
+  assert.equal(hash(JSON.stringify(before.inventory.filter(pin=>pin.name!==replacement.name))),staged.retainedInventorySha256);
+  assert.deepEqual(after.baseline,{id:verified491.id,number:491,mainModule:main,moduleCount:434,totalBytes:66959729,
+    inventorySha256,configurationSha256:runtimeSha256,entrySha256});
+  assert.equal(before.baseline.configurationSha256,runtimeSha256);assert.equal(before.baseline.entrySha256,entrySha256);
+  assert.equal(after.inventory.find(pin=>pin.name===main).sha256,entrySha256);
+  for(const [envelope,proof]of [[activation,activation.preActivationReadback],[post,post.postActivationReadback]]){
+    assert.equal(envelope.activated,true);assert.equal(envelope.trafficPercent,100);assert.equal(envelope.deploymentId,verified491.deploymentId);
+    assert.equal(proof.verified,true);assert.equal(proof.id,verified491.id);assert.equal(proof.version,491);
+    assert.equal(proof.moduleCount,434);assert.equal(proof.totalBytes,66959729);assert.equal(proof.retainedModuleCount,433);
+    assert.equal(proof.inventorySha256,inventorySha256);assert.equal(proof.runtimeSha256,runtimeSha256);
+    assert.equal(proof.immutableResourcePinsVerified,39);assert.equal(staged.resources.length,39);
+    assert.equal(proof.resourceSetSha256,staged.resourceSetSha256);
+  }
+  assert.equal(after.verifiedAt,post.postActivationReadback.verifiedAt);
+});
+
+for(const phase of ['staging','activation'])for(const timing of ['initial','after-resource-check']){
+test('491 '+phase+' rejects a borrowed 490 deployment lease '+timing+' even with the correct active version',async()=>{
+  const f=fixture(['native72dedicatedr1/release-pins.mjs'],verified491);
+  if(phase==='activation'){
+    f.staged=await stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan);f.requests.length=0;
+  }
+  if(timing==='initial')f.deploymentId=verified490.deploymentId;
+  else f.afterRequest=request=>{if(request.path.includes('/values/'))f.deploymentId=verified490.deploymentId;};
+  const error=phase==='activation'?/PUBLISH_LEASE_CHANGED/:timing==='initial'?/BASELINE_DEPLOYMENT_CHANGED/:/STAGING_LEASE_CHANGED/;
+  await assert.rejects(()=>phase==='activation'?publish(f):stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan),error);
+  assert.equal(f.activeId,verified491.id,'a matching active version must not substitute for the exact deployment lease');
+  assert.equal(f.patches,phase==='activation'?1:0);checkNoActivation(f);
+  assert.ok(f.requests.every(request=>request.method==='GET'),'the failed phase must remain read-only');
+  assert.equal(f.requests.filter(request=>request.path.includes('/values/')).length,timing==='initial'?0:f.plan.resources.length);
+});
+}
+
+for(const verified of [verified489,verified490,verified491]){
+const adjacent=verified===verified490?verified489:verified490;
 test('verified baseline '+verified.number+' progresses to '+(verified.number+1)+' with full staging, activation and independent post-read proofs',async()=>{
-  const target=verified===verified490?'native72dedicatedr1/release-pins.mjs':'native74nextpairr1/release-pins.mjs';
+  const target=verified.number>=490?'native72dedicatedr1/release-pins.mjs':'native74nextpairr1/release-pins.mjs';
   const f=fixture([target],verified),original=structuredClone(f.old);
   const start=digestStreams.length;
   f.staged=await stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan);

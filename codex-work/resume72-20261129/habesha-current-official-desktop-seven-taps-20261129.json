@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "observedDate": "2026-11-29",
+  "purpose": "Current official desktop Habesha Fortune 5 WIN-reference capture, bounded free-demo UI actions",
+  "source": {
+    "loader": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=HabeshaFortune5&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+    "embeddedOrigin": "https://eu-server-w3.ssgportal.com",
+    "embeddedPath": "/SlotsDemo/Slots/HabeshaFortune5/Game.aspx",
+    "tokenDemoVerifiedBeforeEachTap": true,
+    "visibleCurrency": "DMO",
+    "visibleBet": 0.05,
+    "initialVisibleBalance": 20000
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "desktop": true
+  },
+  "canvas": {
+    "width": 2170,
+    "height": 1220,
+    "rect": {
+      "x": 0,
+      "y": 26,
+      "width": 1280,
+      "height": 719.625,
+      "top": 26,
+      "right": 1280,
+      "bottom": 745.625,
+      "left": 0
+    }
+  },
+  "actionCap": 7,
+  "actionsSent": 7,
+  "stopReason": "Seven-tap cap reached; no winning round observed.",
+  "taps": [
+    {
+      "tap": 1,
+      "point": {
+        "x": 1118,
+        "y": 403
+      },
+      "acceptedDemoEvent": {
+        "method": "POST",
+        "status": 200,
+        "path": "/SlotsDemo//api/GenericSlotApi/Event/2/[id]/[id]",
+        "userWin": 0,
+        "totalWin": 0,
+        "machineUserWin": 0,
+        "machineTotalWin": 0,
+        "balance": 19999.95,
+        "multiplier": 2
+      },
+      "holdAndSpinReturned": true,
+      "notes": [
+        "Initial 5.5-second snapshot still displayed STOP; a later separate snapshot confirmed HOLD & SPIN before tap 2."
+      ]
+    },
+    {
+      "tap": 2,
+      "point": {
+        "x": 1118,
+        "y": 403
+      },
+      "acceptedDemoEvent": {
+        "method": "POST",
+        "status": 200,
+        "path": "/SlotsDemo//api/GenericSlotApi/Event/2/[id]/[id]",
+        "userWin": 0,
+        "totalWin": 0,
+        "machineUserWin": 0,
+        "machineTotalWin": 0,
+        "balance": 19999.75,
+        "multiplier": 3
+      },
+      "holdAndSpinReturned": true,
+      "notes": []
+    },
+    {
+      "tap": 3,
+      "point": {
+        "x": 1118,
+        "y": 403
+      },
+      "acceptedDemoEvent": {
+        "method": "POST",
+        "status": 200,
+        "path": "/SlotsDemo//api/GenericSlotApi/Event/2/[id]/[id]",
+        "userWin": 0,
+        "totalWin": 0,
+        "machineUserWin": 0,
+        "machineTotalWin": 0,
+        "balance": 19999.7,
+        "multiplier": 2
+      },
+      "holdAndSpinReturned": true,
+      "notes": []
+    },
+    {
+      "tap": 4,
+      "point": {
+        "x": 1118,
+        "y": 403
+      },
+      "acceptedDemoEvent": {
+        "method": "POST",
+        "status": 200,
+        "path": "/SlotsDemo//api/GenericSlotApi/Event/2/[id]/[id]",
+        "userWin": 0,
+        "totalWin": 0,
+        "machineUserWin": 0,
+        "machineTotalWin": 0,
+        "balance": 19999.65,
+        "multiplier": 1
+      },
+      "holdAndSpinReturned": true,
+      "notes": []
+    },
+    {
+      "tap": 5,
+      "point": {
+        "x": 1118,
+        "y": 403
+      },
+      "acceptedDemoEvent": {
+        "method": "POST",
+        "status": 200,
+        "path": "/SlotsDemo//api/GenericSlotApi/Event/2/[id]/[id]",
+        "userWin": 0,
+        "totalWin": 0,
+        "machineUserWin": 0,
+        "machineTotalWin": 0,
+        "balance": 19999.6,
+        "multiplier": 1
+      },
+      "holdAndSpinReturned": true,
+      "notes": []
+    },
+    {
+      "tap": 6,
+      "point": {
+        "x": 1118,
+        "y": 403
+      },
+      "acceptedDemoEvent": {
+        "method": "POST",
+        "status": 200,
+        "path": "/SlotsDemo//api/GenericSlotApi/Event/2/[id]/[id]",
+        "userWin": 0,
+        "totalWin": 0,
+        "machineUserWin": 0,
+        "machineTotalWin": 0,
+        "balance": 19999.55,
+        "multiplier": 5
+      },
+      "holdAndSpinReturned": true,
+      "notes": []
+    },
+    {
+      "tap": 7,
+      "point": {
+        "x": 1118,
+        "y": 403
+      },
+      "acceptedDemoEvent": {
+        "method": "POST",
+        "status": 200,
+        "path": "/SlotsDemo//api/GenericSlotApi/Event/2/[id]/[id]",
+        "userWin": 0,
+        "totalWin": 0,
+        "machineUserWin": 0,
+        "machineTotalWin": 0,
+        "balance": 19999.5,
+        "multiplier": 2
+      },
+      "holdAndSpinReturned": true,
+      "notes": []
+    }
+  ],
+  "balanceObservation": {
+    "finalResponseAndVisibleBalance": 19999.5,
+    "secondTapDelta": -0.2,
+    "limitation": "The second observed response changed the demo balance from 19999.95 to 19999.75 despite the displayed 0.05 DMO bet. Only one Event/2 response was captured for that tap. The cause is unconfirmed; this record does not assert per-tap balance arithmetic or exclusive demo-session ownership."
+  },
+  "result": {
+    "readyAndFinalLayoutCaptured": true,
+    "winBannerAndLineInfoCaptured": false,
+    "winGeometryVisuallyVerified": false
+  },
+  "guards": {
+    "ownNewPageOnly": true,
+    "existingPlayerAndMobilePagesUntouched": true,
+    "productionPlayerActions": 0,
+    "realETBCharges": 0,
+    "autoModeUsed": false,
+    "oneMouseClickPerAction": true,
+    "requestsDuringActions": "Non-GET permitted only for the observed official eu-server/eu-server-w3 /SlotsDemo/ paths; other non-GET requests blocked.",
+    "apiIdentifiersRedacted": true
+  },
+  "evidence": {
+    "ready": "reference-evidence/habesha-official-desktop-current-20261129-1280x800-ready.jpg",
+    "lastSettledRound": "reference-evidence/habesha-official-desktop-current-20261129-1280x800-round7.jpg"
+  },
+  "remainingGap": "No rendered desktop winning state occurred within the authorized bound. Desktop WIN-banner and line-info placement remains unverified by this capture; source-config-derived coordinates must not be described as an observed desktop win."
+}

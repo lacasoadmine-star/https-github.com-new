@@ -1,0 +1,33 @@
+{
+  "schema": "zplay/live-audio-lifecycle/v1",
+  "release": "zplay-native-machines-20261129-habesha-r2",
+  "events": [
+    {
+      "type": "blur",
+      "hidden": false,
+      "focused": false,
+      "suspended": true,
+      "nodes": 0,
+      "context": "running"
+    },
+    {
+      "type": "focus",
+      "hidden": false,
+      "focused": true,
+      "suspended": false,
+      "nodes": 1,
+      "context": "running"
+    }
+  ],
+  "current": {
+    "suspended": false,
+    "nodes": 1,
+    "context": "running"
+  },
+  "preferencesRestored": true,
+  "passed": true,
+  "focusEmulationDisabled": true,
+  "evidenceScope": "Event-time browser blur/focus snapshots with native focus emulation disabled. The actual page's listeners observed blur and removed every audio node before this observer ran. No human-audible parity claim; hidden/pagehide covered separately by existing lifecycle source tests.",
+  "spinRequests": 0,
+  "recordedAt": "2026-11-29T00:45:54.176877+00:00"
+}

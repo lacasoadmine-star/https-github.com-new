@@ -33,6 +33,22 @@
 .official-auto-habesha .official-auto-row.active .official-auto-currency{color:#da9f01}
 .official-auto-habesha .official-auto-start{position:absolute;left:20.41096%;top:83.00133%;width:59.45205%;height:15.13944%;background:var(--native-save) center/100% 100% no-repeat;font:3.28767cqw 'Habesha Intro Caps',Arial,sans-serif}
 .official-auto-habesha .official-auto-start:hover{background-image:var(--native-save-hover)}
+/* Current desktop AutoPlay.config: source positions on the730×753 popup.
+   Keep this separate from the measured portrait adaptation below. */
+@media (orientation:landscape){
+ .official-auto-habesha::backdrop{background:rgba(23,32,25,.85)}
+ .official-auto-habesha .official-auto-close{left:83.5616438356%;top:2.1248339973%;width:13.0136986301%;height:12.6162018592%}
+ .official-auto-habesha .official-auto-row{left:.9589041096%;top:calc((305 + var(--row) * 100) / 753 * 100%);width:98.6301369863%;height:13.2802124834%;background-size:100% 13%}
+ .official-auto-habesha .official-auto-label{left:15.2777777778%;top:45%;font-size:3.2876712329cqw}
+ .official-auto-habesha .official-auto-row.active .official-auto-label{color:#ffeaa8}
+ .official-auto-habesha .official-auto-toggle{left:1.5277777778%;top:35%;width:12.7777777778%;height:58%}
+ .official-auto-habesha .official-auto-toggle-face::after{left:-10.8695652174%;top:-20.6896551724%;width:82.6086956522%;height:131.0344827586%}
+ .official-auto-habesha .official-auto-check:checked+.official-auto-toggle-face::after{left:27.1739130435%}
+ .official-auto-habesha .official-auto-input-box{left:65.2777777778%;top:25%;width:31.25%;height:71%}
+ .official-auto-habesha .official-auto-input{left:15.5555555556%;top:11.2676056338%;width:50.6666666667%;height:76.0563380282%;font-size:3.2876712329cqw}
+ .official-auto-habesha .official-auto-currency{left:80%;top:35.2112676056%;font-size:2.8767123288cqw}
+ .official-auto-habesha .official-auto-start{left:19.8630136986%;top:83.0013280212%;width:59.0410958904%;height:14.7410358566%}
+}
 /* Current portrait rows use 100 source pixels, with native-size tracks/inputs. */
 @media (orientation:portrait){
  .official-auto-habesha .official-auto-row{left:.68493%;top:calc((306 + var(--row) * 100) / 753 * 100%);width:98.63014%;height:13.28021%;background-size:100% 13%}

@@ -1,0 +1,201 @@
+{
+  "release": "zplay-native-machines-20261129-habesha-r2",
+  "phase": "complete",
+  "reports": [
+    {
+      "phase": "bet-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "choices": [
+        {
+          "value": "0.05",
+          "disabled": false
+        },
+        {
+          "value": "0.10",
+          "disabled": false
+        },
+        {
+          "value": "0.20",
+          "disabled": false
+        },
+        {
+          "value": "0.30",
+          "disabled": false
+        },
+        {
+          "value": "0.40",
+          "disabled": false
+        }
+      ],
+      "changedTo": "0.10",
+      "restoredBet": "0.05",
+      "balanceUnchanged": true,
+      "roundUnchanged": true,
+      "realTouch": true
+    },
+    {
+      "phase": "bet-360",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "choices": [
+        {
+          "value": "0.05",
+          "disabled": false
+        },
+        {
+          "value": "0.10",
+          "disabled": false
+        },
+        {
+          "value": "0.20",
+          "disabled": false
+        },
+        {
+          "value": "0.30",
+          "disabled": false
+        },
+        {
+          "value": "0.40",
+          "disabled": false
+        }
+      ],
+      "changedTo": "0.10",
+      "restoredBet": "0.05",
+      "balanceUnchanged": true,
+      "roundUnchanged": true,
+      "realTouch": true
+    },
+    {
+      "phase": "bet-1280",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "choices": [
+        {
+          "value": "0.05",
+          "disabled": false
+        },
+        {
+          "value": "0.10",
+          "disabled": false
+        },
+        {
+          "value": "0.20",
+          "disabled": false
+        },
+        {
+          "value": "0.30",
+          "disabled": false
+        },
+        {
+          "value": "0.40",
+          "disabled": false
+        }
+      ],
+      "changedTo": "0.10",
+      "restoredBet": "0.05",
+      "balanceUnchanged": true,
+      "roundUnchanged": true,
+      "realTouch": false
+    },
+    {
+      "phase": "paytable",
+      "previewChanged": true,
+      "wagerUnchanged": true
+    },
+    {
+      "phase": "sound",
+      "active": {
+        "settings": {
+          "effectsEnabled": true,
+          "musicEnabled": true,
+          "volume": 1
+        },
+        "context": "running",
+        "nodes": 1,
+        "samples": 14
+      },
+      "paused": {
+        "visibility": "visible",
+        "focused": true,
+        "suspended": false,
+        "nodes": 0,
+        "context": "running"
+      },
+      "resumed": {
+        "suspended": false,
+        "context": "running"
+      },
+      "off": {
+        "settings": {
+          "effectsEnabled": false,
+          "musicEnabled": false,
+          "volume": 1
+        },
+        "nodes": 0
+      },
+      "audibleParityClaimed": false
+    }
+  ],
+  "screenshots": [
+    {
+      "label": "bet",
+      "width": 390,
+      "height": 844,
+      "path": "codex-work/resume72-20261129/release/live491-habesha-bet-390x844.jpg",
+      "bytes": 25540,
+      "sha256": "5a132c1997b66b48c281e3761305e1a3b2f568eef9fd890552d882b023fed84e"
+    },
+    {
+      "label": "bet",
+      "width": 360,
+      "height": 800,
+      "path": "codex-work/resume72-20261129/release/live491-habesha-bet-360x800.jpg",
+      "bytes": 23054,
+      "sha256": "bcf24df99232afd2b43b57b9ae3070c59bbf655b14f0799d1b73282eb0739cf5"
+    },
+    {
+      "label": "bet",
+      "width": 1280,
+      "height": 800,
+      "path": "codex-work/resume72-20261129/release/live491-habesha-bet-1280x800.jpg",
+      "bytes": 44537,
+      "sha256": "69351afd64173ed5a3c765473a7e4e49d0c229dccd4f96173ab009f7c4adb3fe"
+    },
+    {
+      "label": "rules",
+      "width": 390,
+      "height": 844,
+      "path": "codex-work/resume72-20261129/release/live491-habesha-rules-390x844.jpg",
+      "bytes": 21100,
+      "sha256": "c5a3595387b931624a419bc078a7bb2cf3be40e6b64a68498c56ed686276247e"
+    },
+    {
+      "label": "settings",
+      "width": 390,
+      "height": 844,
+      "path": "codex-work/resume72-20261129/release/live491-habesha-settings-390x844.jpg",
+      "bytes": 10128,
+      "sha256": "5003e509f4ca3d2cc317ae5e653363fcb385b8e123ba4b02b3f125ba94973511"
+    }
+  ],
+  "errors": [],
+  "spinPosts": 0,
+  "passed": true,
+  "final": {
+    "state": "ready",
+    "balanceUnchanged": true,
+    "roundUnchanged": true,
+    "audioPreferencesRestored": true,
+    "spinPosts": 0
+  },
+  "audioBlurAssessment": "Verified separately by live-audio-lifecycle-491.json: actual blur event suspended presentation and removed all audio nodes; focus resumed one node. The earlier sequential snapshot was taken after focus restored.",
+  "privateSessionFieldsRecorded": false,
+  "recordedAt": "2026-11-29T00:45:34.672851+00:00"
+}
