@@ -1,3 +1,15 @@
+# Execution recovery checkpoint — 29 November 2026
+
+The execution environment became unavailable, then the root exec runtime was replaced and its in-memory values were lost before the new animation runtime reached GitHub. This commit preserves continuity evidence only. Last complete source/media checkpoint remains `f46d6abcc300513d6eec1cf1b455c9a997e3489f`; last verified live release remains Player492/Habesha R3. No new runtime deployment or completed-game claim was made.
+
+Read `codex-work/resume72-20261129/release/runtime-recovery-20261129.json` first. It records exact workspace paths, source hashes, the actual R2 functional browser outcome, the unresolved moving-frame performance issue, missing backend bundles and all known unarchived work. Workspace files were inaccessible; deletion was not observed. Do not restart or repeat old releases. Recover the same workspace and preserve the exact R2 script before editing.
+
+PopX R2 passed four actual390×844 touch/receipt/window/blur scenarios in18.618seconds with zero production transactions. The new GPU path still sampled117.5–141.5ms moving frames; the proposed single-composite board batch is NOT implemented. Four R2 screenshots returned to the lost store were not visually reviewed or saved, so visual/performance acceptance is still open. Mine Island2 preparation recorded6 official DMO rounds,10 JUMPs and3 COLLECTs; it is not complete. Queue remains Habesha → PopX → Mine Island2 → remaining exact72.
+
+GitHub/deployment standing authorization remains; this is an executor/source availability boundary, not a request for approval or credentials. Library and normal Railway source inspection confirmed only the retained loader, not the full current backend modules. Never bypass environment redaction, alter approval flags, substitute another model or overwrite the live backend.
+
+---
+
 # Current directive —29 November2026: Habesha first, then exact72 queue
 
 The user's current message resumes72 total games with Habesha first and the other71 separately. It supersedes the older20/71/82/90 queue headers below for active scope. Read the current PROJECT_PROGRESS.md and `codex-work/resume72-20261129/roster-source-audit.json`. Preserve all historical work and MultiHot5/FoxyHot20. Reuse the existing Player/Worker/Railway/session/wallet; no detached infrastructure. Standing commit/push/deploy permission is explicit; never ask for passwords in chat.

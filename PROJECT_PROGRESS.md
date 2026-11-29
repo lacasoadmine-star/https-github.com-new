@@ -1,3 +1,15 @@
+# Execution recovery checkpoint — 29 November 2026
+
+The execution environment became unavailable, then the root exec runtime was replaced and its in-memory values were lost before the new animation runtime reached GitHub. This commit preserves continuity evidence only. Last complete source/media checkpoint remains `f46d6abcc300513d6eec1cf1b455c9a997e3489f`; last verified live release remains Player492/Habesha R3. No new runtime deployment or completed-game claim was made.
+
+Read `codex-work/resume72-20261129/release/runtime-recovery-20261129.json` first. It records exact workspace paths, source hashes, the actual R2 functional browser outcome, the unresolved moving-frame performance issue, missing backend bundles and all known unarchived work. Workspace files were inaccessible; deletion was not observed. Do not restart or repeat old releases. Recover the same workspace and preserve the exact R2 script before editing.
+
+PopX R2 passed four actual390×844 touch/receipt/window/blur scenarios in18.618seconds with zero production transactions. The new GPU path still sampled117.5–141.5ms moving frames; the proposed single-composite board batch is NOT implemented. Four R2 screenshots returned to the lost store were not visually reviewed or saved, so visual/performance acceptance is still open. Mine Island2 preparation recorded6 official DMO rounds,10 JUMPs and3 COLLECTs; it is not complete. Queue remains Habesha → PopX → Mine Island2 → remaining exact72.
+
+GitHub/deployment standing authorization remains; this is an executor/source availability boundary, not a request for approval or credentials. Library and normal Railway source inspection confirmed only the retained loader, not the full current backend modules. Never bypass environment redaction, alter approval flags, substitute another model or overwrite the live backend.
+
+---
+
 # 2026-11-29 — PopX current mobile touch parity and next-game media preserved
 
 A fresh actual public PopX phone session opened AUTO with CDP touch at390×844. The complete native sheet,∞ default and START geometry were measured without Bet/Start/Collect commands. The own dedicated frontend now matches the measured372px bottom sheet,64px header,224px body,84px actions,48px buttons and current32px/16px glass blur. Actual R3 isolated touch/settlement/audio checks passed8 scenarios in7.133seconds. The narrower final R4 presentation check passed in4.211seconds with zeroPOSTs, no JavaScript/resource errors and unchanged synthetic balance; the final phone image was visually inspected. This replaces the earlier provisional mobile AUTO qualification, while retaining earlier evidence as history.
