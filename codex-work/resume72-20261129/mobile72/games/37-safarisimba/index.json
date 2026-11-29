@@ -1,0 +1,553 @@
+{
+  "schema": "zplay.mobile72.game-index/v1",
+  "executionOrdinal": 37,
+  "requestedOrdinal": 36,
+  "name": "Safari Simba",
+  "sourceKey": "safarisimba",
+  "collectionFolder": "codex-work/resume72-20261129/mobile72/games/37-safarisimba",
+  "done": false,
+  "executionStateAtIndex": "QUEUED",
+  "indexStatus": "EXISTING_PHONE_EVIDENCE_LINKED",
+  "gameIds": {
+    "historicalBackend": "fresh_safarisimba",
+    "reservedNew": "zplay72_safari_simba_v1"
+  },
+  "routes": {
+    "historicalAccount": "/new74/037-safari-simba/",
+    "reservedNew": "/new-games72/safari-simba/",
+    "reservedRouteIsDeployedClaim": false
+  },
+  "officialReference": {
+    "officialPage": "https://www.smartsoftgaming.com/games/safari-simba-2",
+    "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=SafariSimba&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+    "currentDemoReopened": false,
+    "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+    "retainedSnapshotCurrentDemoReopened": false,
+    "currentDemoReopenedByThisCollection": false,
+    "currentVerification": null,
+    "retainedUrlsAreNotFreshVerification": true
+  },
+  "sourcePackages": [
+    {
+      "path": "codex-work/new-games72-20261121/games/safari-simba",
+      "kind": "reserved_new_implementation",
+      "existsNow": false,
+      "moduleFiles": [],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/safari-r3",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/safari-r3/auto-start-policy.mjs",
+          "bytes": 906,
+          "sha256": "33896fae764cbd61076495c35ec0221907346ce189c81b2ef4155dd8a78f2408"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/safari-r3/auto-start-policy.test.mjs",
+          "bytes": 1668,
+          "sha256": "b2a513f683713bab3c1ca7b665645afaff914e97cd924e4826bd7a5f8d8dd113"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/safari-r3/game.mjs",
+          "bytes": 29128,
+          "sha256": "016db25127582f3da1386b363c7ab4f56c27813edf4bd85fbdb03d7ae9a21e7c"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/safari-r3/resume-sync.mjs",
+          "bytes": 509,
+          "sha256": "49adf881524056d26b1b86e5c0980b49e6a391efa70d72be5ba5f3f6756f0643"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/safari-r3/resume-sync.test.mjs",
+          "bytes": 866,
+          "sha256": "3ed187e1fb036fdd657a3f11f3d36da0a09785b5cd59fc19c791ccae91c39b5c"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/safari-live-r5",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/safari-live-r5/game.mjs",
+          "bytes": 30704,
+          "sha256": "2c2d95782c4bf60246c82580e753c78f6c79cf4ae655ae8f682059431f93f02b"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/safari-live-r5/mobile-touch.test.mjs",
+          "bytes": 1097,
+          "sha256": "1dec2117596a9642d76533d1d2ad0197d9f001c034a264ab4b682a491beb0bc2"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/expansion.mjs",
+          "bytes": 526,
+          "sha256": "37d868bf71793432ca1a13cf8f43786330ab12b1b59f5699174f5f000bc655aa"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/game.mjs",
+          "bytes": 27416,
+          "sha256": "78c7737288727c569323c1ba870e3891cfa16c06b121f8dfa3e4699bdd3e8389"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/session-core.mjs",
+          "bytes": 15768,
+          "sha256": "e418d59c080963d75ba918c7beeb9a75e88c2d6b404c855da1d9cf6aafe53184"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/session.mjs",
+          "bytes": 36,
+          "sha256": "ceaf4205a36c8f5f860a1e0b61b5e8bfa78eb9d037b9864e443155f464c277f3"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/startup.mjs",
+          "bytes": 681,
+          "sha256": "f72878112a994edf9a3912b301e6279ed02d5473710913ece41c1736c4e5768a"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/style.css",
+          "bytes": 4240,
+          "sha256": "54770b64e87bcd3d68d233af6695d6b2895d954a0959db73938484abb472e679"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    }
+  ],
+  "nativeAssetInventories": [
+    {
+      "path": "codex-work/native72-20261119/changes/safari-r3/release-manifest.json",
+      "bytes": 12524,
+      "sha256": "375ab8d27d9091aaf252e48c3c63c411d971590e3ae48d84b574f2bec8f06a81",
+      "exists": true,
+      "mediaEntries": [
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/2f840f5a72d0afb0d697d2be416303e4f5e660d1e776b31286dd4ed6b057950a.mp3",
+          "name": "/new74/037-safari-simba/assets/2f840f5a72d0afb0d697d2be416303e4f5e660d1e776b31286dd4ed6b057950a.mp3",
+          "sha256": "2f840f5a72d0afb0d697d2be416303e4f5e660d1e776b31286dd4ed6b057950a",
+          "size": 12790,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/2f84b38b40038d0351b99f9b45e723d72136e73386034789586540f057fa23e4.webp",
+          "name": "/new74/037-safari-simba/assets/2f84b38b40038d0351b99f9b45e723d72136e73386034789586540f057fa23e4.webp",
+          "sha256": "2f84b38b40038d0351b99f9b45e723d72136e73386034789586540f057fa23e4",
+          "size": 193354,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/3ae75e90e0283aa69e001c9b876b6b1ade998b40df50a8c74765117cdd452aa6.mp3",
+          "name": "/new74/037-safari-simba/assets/3ae75e90e0283aa69e001c9b876b6b1ade998b40df50a8c74765117cdd452aa6.mp3",
+          "sha256": "3ae75e90e0283aa69e001c9b876b6b1ade998b40df50a8c74765117cdd452aa6",
+          "size": 37032,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/598dbbd3aec768968e4c072377ebaa16156de8c9a0d12dd7ebdae053494d9252.jpg",
+          "name": "/new74/037-safari-simba/assets/598dbbd3aec768968e4c072377ebaa16156de8c9a0d12dd7ebdae053494d9252.jpg",
+          "sha256": "598dbbd3aec768968e4c072377ebaa16156de8c9a0d12dd7ebdae053494d9252",
+          "size": 226023,
+          "type": "image/jpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/5a20854f7804e771705b4f82da3c7ea30d82bb3d99be15522c3556eb8e42cd68.mp3",
+          "name": "/new74/037-safari-simba/assets/5a20854f7804e771705b4f82da3c7ea30d82bb3d99be15522c3556eb8e42cd68.mp3",
+          "sha256": "5a20854f7804e771705b4f82da3c7ea30d82bb3d99be15522c3556eb8e42cd68",
+          "size": 514263,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/5ca6c46b1725417a64452bbaf755aeaee134c26eadab3c35381749ca6fa0f17f.webp",
+          "name": "/new74/037-safari-simba/assets/5ca6c46b1725417a64452bbaf755aeaee134c26eadab3c35381749ca6fa0f17f.webp",
+          "sha256": "5ca6c46b1725417a64452bbaf755aeaee134c26eadab3c35381749ca6fa0f17f",
+          "size": 216822,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/61e83380d858572c8c099baedbd46cb84e9399ba6fc51803bb89a30b221a0338.mp3",
+          "name": "/new74/037-safari-simba/assets/61e83380d858572c8c099baedbd46cb84e9399ba6fc51803bb89a30b221a0338.mp3",
+          "sha256": "61e83380d858572c8c099baedbd46cb84e9399ba6fc51803bb89a30b221a0338",
+          "size": 14044,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6.mp3",
+          "name": "/new74/037-safari-simba/assets/654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6.mp3",
+          "sha256": "654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6",
+          "size": 48960,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/6a89ad0b9e71a72267b6edcca67faff97a3f1808f320d9adcb7a59672c972ffd.mp3",
+          "name": "/new74/037-safari-simba/assets/6a89ad0b9e71a72267b6edcca67faff97a3f1808f320d9adcb7a59672c972ffd.mp3",
+          "sha256": "6a89ad0b9e71a72267b6edcca67faff97a3f1808f320d9adcb7a59672c972ffd",
+          "size": 13626,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/707dcf69331597cb058b6def8b54bd491a000659b9cc88231b06b6b0e64aa04b.webp",
+          "name": "/new74/037-safari-simba/assets/707dcf69331597cb058b6def8b54bd491a000659b9cc88231b06b6b0e64aa04b.webp",
+          "sha256": "707dcf69331597cb058b6def8b54bd491a000659b9cc88231b06b6b0e64aa04b",
+          "size": 289178,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+          "name": "/new74/037-safari-simba/assets/8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+          "sha256": "8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390",
+          "size": 90504,
+          "type": "font/otf",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/d8dc2fd353e84e6782d568b662f4aa3225468842ef3a197e61aec90e43a1075f.mp3",
+          "name": "/new74/037-safari-simba/assets/d8dc2fd353e84e6782d568b662f4aa3225468842ef3a197e61aec90e43a1075f.mp3",
+          "sha256": "d8dc2fd353e84e6782d568b662f4aa3225468842ef3a197e61aec90e43a1075f",
+          "size": 10283,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/dc9e16037173f451aea603cd572b209d8b978528bffba52e1321df9d0c93f3b0.mp3",
+          "name": "/new74/037-safari-simba/assets/dc9e16037173f451aea603cd572b209d8b978528bffba52e1321df9d0c93f3b0.mp3",
+          "sha256": "dc9e16037173f451aea603cd572b209d8b978528bffba52e1321df9d0c93f3b0",
+          "size": 14044,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/e407c59f34d25b4bb5c5e8cfb14be86478f45579ea8eab6194885eb36bd08064.jpg",
+          "name": "/new74/037-safari-simba/assets/e407c59f34d25b4bb5c5e8cfb14be86478f45579ea8eab6194885eb36bd08064.jpg",
+          "sha256": "e407c59f34d25b4bb5c5e8cfb14be86478f45579ea8eab6194885eb36bd08064",
+          "size": 844413,
+          "type": "image/jpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/background/BG_SAFARI_2.webp",
+          "name": "/new74/037-safari-simba/assets/spine/background/BG_SAFARI_2.webp",
+          "sha256": "d94a51225ff718061fcc28c8600144eaa33e41b3a2a8e12b94f1bb0956eef9c0",
+          "size": 242312,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/background/BG_SAFARI_2.webp.atlas",
+          "name": "/new74/037-safari-simba/assets/spine/background/BG_SAFARI_2.webp.atlas",
+          "sha256": "f454507d7dcd9e951594aa6bfefcbfb393bc2aa3152682c23c92f786682ec99e",
+          "size": 4579,
+          "type": "text/plain; charset=utf-8",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/elephant/elephant_long.webp.atlas",
+          "name": "/new74/037-safari-simba/assets/spine/elephant/elephant_long.webp.atlas",
+          "sha256": "bcacfdf465352d234344f34abdb955400e57eda098268336541ef0e44ff5cf7a",
+          "size": 9999,
+          "type": "text/plain; charset=utf-8",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/elephant/Zebra_Long.webp",
+          "name": "/new74/037-safari-simba/assets/spine/elephant/Zebra_Long.webp",
+          "sha256": "0e9b143ff01dcc5cc9d19d58a498e50ecf275093e683e3c384154f59c3f7d279",
+          "size": 368038,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/tiger/tigher_big.webp.atlas",
+          "name": "/new74/037-safari-simba/assets/spine/tiger/tigher_big.webp.atlas",
+          "sha256": "bcacfdf465352d234344f34abdb955400e57eda098268336541ef0e44ff5cf7a",
+          "size": 9999,
+          "type": "text/plain; charset=utf-8",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/tiger/Zebra_Long.webp",
+          "name": "/new74/037-safari-simba/assets/spine/tiger/Zebra_Long.webp",
+          "sha256": "0e9b143ff01dcc5cc9d19d58a498e50ecf275093e683e3c384154f59c3f7d279",
+          "size": 368038,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/zebra/Zebra_Long.webp",
+          "name": "/new74/037-safari-simba/assets/spine/zebra/Zebra_Long.webp",
+          "sha256": "0e9b143ff01dcc5cc9d19d58a498e50ecf275093e683e3c384154f59c3f7d279",
+          "size": 368038,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/zebra/Zebra_Long.webp.atlas",
+          "name": "/new74/037-safari-simba/assets/spine/zebra/Zebra_Long.webp.atlas",
+          "sha256": "bcacfdf465352d234344f34abdb955400e57eda098268336541ef0e44ff5cf7a",
+          "size": 9999,
+          "type": "text/plain; charset=utf-8",
+          "source": "kv"
+        }
+      ],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    },
+    {
+      "path": "codex-work/resume72-20261129/retained-next-pair/safari-manifest.json",
+      "bytes": 12261,
+      "sha256": "64a93fe5258e8bdec198b7e500ecb29729233f6e51cfa6692da5f1a6844c4572",
+      "exists": true,
+      "mediaEntries": [
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/2f840f5a72d0afb0d697d2be416303e4f5e660d1e776b31286dd4ed6b057950a.mp3",
+          "name": "/new74/037-safari-simba/assets/2f840f5a72d0afb0d697d2be416303e4f5e660d1e776b31286dd4ed6b057950a.mp3",
+          "sha256": "2f840f5a72d0afb0d697d2be416303e4f5e660d1e776b31286dd4ed6b057950a",
+          "size": 12790,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/2f84b38b40038d0351b99f9b45e723d72136e73386034789586540f057fa23e4.webp",
+          "name": "/new74/037-safari-simba/assets/2f84b38b40038d0351b99f9b45e723d72136e73386034789586540f057fa23e4.webp",
+          "sha256": "2f84b38b40038d0351b99f9b45e723d72136e73386034789586540f057fa23e4",
+          "size": 193354,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/3ae75e90e0283aa69e001c9b876b6b1ade998b40df50a8c74765117cdd452aa6.mp3",
+          "name": "/new74/037-safari-simba/assets/3ae75e90e0283aa69e001c9b876b6b1ade998b40df50a8c74765117cdd452aa6.mp3",
+          "sha256": "3ae75e90e0283aa69e001c9b876b6b1ade998b40df50a8c74765117cdd452aa6",
+          "size": 37032,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/598dbbd3aec768968e4c072377ebaa16156de8c9a0d12dd7ebdae053494d9252.jpg",
+          "name": "/new74/037-safari-simba/assets/598dbbd3aec768968e4c072377ebaa16156de8c9a0d12dd7ebdae053494d9252.jpg",
+          "sha256": "598dbbd3aec768968e4c072377ebaa16156de8c9a0d12dd7ebdae053494d9252",
+          "size": 226023,
+          "type": "image/jpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/5a20854f7804e771705b4f82da3c7ea30d82bb3d99be15522c3556eb8e42cd68.mp3",
+          "name": "/new74/037-safari-simba/assets/5a20854f7804e771705b4f82da3c7ea30d82bb3d99be15522c3556eb8e42cd68.mp3",
+          "sha256": "5a20854f7804e771705b4f82da3c7ea30d82bb3d99be15522c3556eb8e42cd68",
+          "size": 514263,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/5ca6c46b1725417a64452bbaf755aeaee134c26eadab3c35381749ca6fa0f17f.webp",
+          "name": "/new74/037-safari-simba/assets/5ca6c46b1725417a64452bbaf755aeaee134c26eadab3c35381749ca6fa0f17f.webp",
+          "sha256": "5ca6c46b1725417a64452bbaf755aeaee134c26eadab3c35381749ca6fa0f17f",
+          "size": 216822,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/61e83380d858572c8c099baedbd46cb84e9399ba6fc51803bb89a30b221a0338.mp3",
+          "name": "/new74/037-safari-simba/assets/61e83380d858572c8c099baedbd46cb84e9399ba6fc51803bb89a30b221a0338.mp3",
+          "sha256": "61e83380d858572c8c099baedbd46cb84e9399ba6fc51803bb89a30b221a0338",
+          "size": 14044,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6.mp3",
+          "name": "/new74/037-safari-simba/assets/654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6.mp3",
+          "sha256": "654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6",
+          "size": 48960,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/6a89ad0b9e71a72267b6edcca67faff97a3f1808f320d9adcb7a59672c972ffd.mp3",
+          "name": "/new74/037-safari-simba/assets/6a89ad0b9e71a72267b6edcca67faff97a3f1808f320d9adcb7a59672c972ffd.mp3",
+          "sha256": "6a89ad0b9e71a72267b6edcca67faff97a3f1808f320d9adcb7a59672c972ffd",
+          "size": 13626,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/707dcf69331597cb058b6def8b54bd491a000659b9cc88231b06b6b0e64aa04b.webp",
+          "name": "/new74/037-safari-simba/assets/707dcf69331597cb058b6def8b54bd491a000659b9cc88231b06b6b0e64aa04b.webp",
+          "sha256": "707dcf69331597cb058b6def8b54bd491a000659b9cc88231b06b6b0e64aa04b",
+          "size": 289178,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+          "name": "/new74/037-safari-simba/assets/8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+          "sha256": "8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390",
+          "size": 90504,
+          "type": "font/otf",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/d8dc2fd353e84e6782d568b662f4aa3225468842ef3a197e61aec90e43a1075f.mp3",
+          "name": "/new74/037-safari-simba/assets/d8dc2fd353e84e6782d568b662f4aa3225468842ef3a197e61aec90e43a1075f.mp3",
+          "sha256": "d8dc2fd353e84e6782d568b662f4aa3225468842ef3a197e61aec90e43a1075f",
+          "size": 10283,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/dc9e16037173f451aea603cd572b209d8b978528bffba52e1321df9d0c93f3b0.mp3",
+          "name": "/new74/037-safari-simba/assets/dc9e16037173f451aea603cd572b209d8b978528bffba52e1321df9d0c93f3b0.mp3",
+          "sha256": "dc9e16037173f451aea603cd572b209d8b978528bffba52e1321df9d0c93f3b0",
+          "size": 14044,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/e407c59f34d25b4bb5c5e8cfb14be86478f45579ea8eab6194885eb36bd08064.jpg",
+          "name": "/new74/037-safari-simba/assets/e407c59f34d25b4bb5c5e8cfb14be86478f45579ea8eab6194885eb36bd08064.jpg",
+          "sha256": "e407c59f34d25b4bb5c5e8cfb14be86478f45579ea8eab6194885eb36bd08064",
+          "size": 844413,
+          "type": "image/jpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/background/BG_SAFARI_2.webp",
+          "name": "/new74/037-safari-simba/assets/spine/background/BG_SAFARI_2.webp",
+          "sha256": "d94a51225ff718061fcc28c8600144eaa33e41b3a2a8e12b94f1bb0956eef9c0",
+          "size": 242312,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/background/BG_SAFARI_2.webp.atlas",
+          "name": "/new74/037-safari-simba/assets/spine/background/BG_SAFARI_2.webp.atlas",
+          "sha256": "f454507d7dcd9e951594aa6bfefcbfb393bc2aa3152682c23c92f786682ec99e",
+          "size": 4579,
+          "type": "text/plain; charset=utf-8",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/elephant/elephant_long.webp.atlas",
+          "name": "/new74/037-safari-simba/assets/spine/elephant/elephant_long.webp.atlas",
+          "sha256": "bcacfdf465352d234344f34abdb955400e57eda098268336541ef0e44ff5cf7a",
+          "size": 9999,
+          "type": "text/plain; charset=utf-8",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/elephant/Zebra_Long.webp",
+          "name": "/new74/037-safari-simba/assets/spine/elephant/Zebra_Long.webp",
+          "sha256": "0e9b143ff01dcc5cc9d19d58a498e50ecf275093e683e3c384154f59c3f7d279",
+          "size": 368038,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/tiger/tigher_big.webp.atlas",
+          "name": "/new74/037-safari-simba/assets/spine/tiger/tigher_big.webp.atlas",
+          "sha256": "bcacfdf465352d234344f34abdb955400e57eda098268336541ef0e44ff5cf7a",
+          "size": 9999,
+          "type": "text/plain; charset=utf-8",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/tiger/Zebra_Long.webp",
+          "name": "/new74/037-safari-simba/assets/spine/tiger/Zebra_Long.webp",
+          "sha256": "0e9b143ff01dcc5cc9d19d58a498e50ecf275093e683e3c384154f59c3f7d279",
+          "size": 368038,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/zebra/Zebra_Long.webp",
+          "name": "/new74/037-safari-simba/assets/spine/zebra/Zebra_Long.webp",
+          "sha256": "0e9b143ff01dcc5cc9d19d58a498e50ecf275093e683e3c384154f59c3f7d279",
+          "size": 368038,
+          "type": "image/webp",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//new74/037-safari-simba/assets/spine/zebra/Zebra_Long.webp.atlas",
+          "name": "/new74/037-safari-simba/assets/spine/zebra/Zebra_Long.webp.atlas",
+          "sha256": "bcacfdf465352d234344f34abdb955400e57eda098268336541ef0e44ff5cf7a",
+          "size": 9999,
+          "type": "text/plain; charset=utf-8",
+          "source": "kv"
+        }
+      ],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    }
+  ],
+  "phoneObservations": [
+    {
+      "path": "codex-work/resume72-20261129/live-next-pair-evidence/current-official-next-pair-findings.json",
+      "bytes": 7834,
+      "sha256": "de74932ad7897dbe1e0731a7973e60b8de7094a3226b54f806c5882f02d8a6aa",
+      "verification": "inherited_current_task_observation"
+    }
+  ],
+  "features": {
+    "artwork": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "symbols": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "reels_or_board": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "multipliers": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "buttons": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "tap_animation": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "audio": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "settings": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "startup": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "autoplay": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "rules": {
+      "state": "not_verified_for_current_mobile"
+    }
+  },
+  "gaps": [
+    "No game is accepted from this index, asset counts, cards or unit tests.",
+    "See the Safari subsection of the linked report; retained images and corrected local notice geometry do not establish current official phone/audio parity."
+  ],
+  "providerRuntimeSourceCopiedByThisCollection": false,
+  "sourceIdentityRule": "No name-derived IDs, guessed endpoints, or other-game media substitution."
+}

@@ -1,0 +1,1842 @@
+{
+  "schema": "zplay.mobile72.game-index/v1",
+  "executionOrdinal": 1,
+  "requestedOrdinal": 42,
+  "name": "Habesha Fortune 5",
+  "sourceKey": "habeshafortune5",
+  "collectionFolder": "codex-work/resume72-20261129/mobile72/games/01-habeshafortune5",
+  "done": false,
+  "executionStateAtIndex": "PUBLISHED_R3_LIVE_CONTROLS_VERIFIED",
+  "indexStatus": "EXISTING_PHONE_EVIDENCE_LINKED",
+  "gameIds": {
+    "historicalBackend": "habesha_fortune_5_native",
+    "reservedNew": null
+  },
+  "routes": {
+    "historicalAccount": "/games/habesha_fortune_5_native",
+    "reservedNew": null,
+    "reservedRouteIsDeployedClaim": false
+  },
+  "officialReference": {
+    "officialPage": "https://www.smartsoftgaming.com/games/hab",
+    "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=HabeshaFortune5&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+    "currentDemoReopened": false,
+    "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+    "retainedSnapshotCurrentDemoReopened": false,
+    "currentDemoReopenedByThisCollection": false,
+    "currentVerification": null,
+    "retainedUrlsAreNotFreshVerification": true
+  },
+  "sourcePackages": [
+    {
+      "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/contract.mjs",
+          "bytes": 434,
+          "sha256": "29351d978fac28d8c9ba1768df1049b26071e81a6a1a97e429f769332d956e0b"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/controller.mjs",
+          "bytes": 949,
+          "sha256": "b21c1a965355e5c85f1d5e19915afb9ac8034e9753131a6834a5ab138112b0d5"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-audio.mjs",
+          "bytes": 5164,
+          "sha256": "d111be8500440d577eb3fa6b812712277ffd482f3381bfc264cf98f15fab5ad3"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-gamble-assets.mjs",
+          "bytes": 8523,
+          "sha256": "3b2d2540a986479ee3b68a7205cbd57710866100bb30aa9ba74fc553e84e43a5"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-gamble-layout.mjs",
+          "bytes": 2749,
+          "sha256": "f8ca4aaf1acc73fe043ff03c28b8116c52d8bd17d97b7f7d88c47b5f5b164518"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-layout.mjs",
+          "bytes": 5185,
+          "sha256": "d48fbffe1d7375420f6f69482dfbf75970e97678c1f3557d2d85fdf4951eddb7"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-lifecycle.mjs",
+          "bytes": 1238,
+          "sha256": "40f590e4d502b2d4c3d7e8709387c7444d9eb20ab9917c0cd05c03140e3b80c9"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-menu-assets.mjs",
+          "bytes": 119294,
+          "sha256": "f00d8986a71bb5305741ae6bfcbcf5a0e0c397721be3bab4b5a5114c2ea3d127"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-model.mjs",
+          "bytes": 2744,
+          "sha256": "5a44f4d3fddae4fb01ab2d11c1d0673cff470caec7a90be08de1daecac6a8042"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-renderer.mjs",
+          "bytes": 17372,
+          "sha256": "6616953cde2c62a5d4b9c7027e3f268a9990b3abc740ff46306d001851f0c90b"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-startup-assets.mjs",
+          "bytes": 140677,
+          "sha256": "4729e4e1c3e9f22867442dbd22069cdd5226d70596bfb3b8374e6c45a8674047"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/habesha-win-summary.mjs",
+          "bytes": 3698,
+          "sha256": "87c1eb0c80aee441c7a329e4c2949f5f76a5c42416765e002ffd1009071003c4"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-audio-controls.mjs",
+          "bytes": 3201,
+          "sha256": "5d14f4d585562f832abc641b53e462f74954ce0aa07d61e36d2d500a5f5ec153"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-auto-bet-presentation.mjs",
+          "bytes": 9519,
+          "sha256": "9f515b9f48bcb6a269d680bd494f9cd2d7c302081a55454d4f1569bebc118490"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-auto-bet.css",
+          "bytes": 10232,
+          "sha256": "e3c838e4f82fe584750b305422981d19c82da667b6049703815a0c2e5192a075"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-gamble-presentation.mjs",
+          "bytes": 15142,
+          "sha256": "8577ba821232cbeb8590e9b394ba3edc0ea53de9fbba5d0d8cac003a53833f34"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-gamble.css",
+          "bytes": 7724,
+          "sha256": "75e663093aadea0cebbf20a86e3038377ec2fbd6d58bece8cf5832d26842b023"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-help-presentation.mjs",
+          "bytes": 14198,
+          "sha256": "f57b6dc927bdb400cce2ec59a32fc7a17d42aec04b68075f2857f9a5951efe02"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-help.css",
+          "bytes": 22931,
+          "sha256": "a7cebadfdd6cb44f038ed160cd7c89b5d9539498ecece76151bb818c52b969e5"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-startup-critical.css",
+          "bytes": 611,
+          "sha256": "3ecac7d87cc8d1ea18f0f90f6f068fee8c30c67b85bf270a0501486779f8bf1b"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-startup-guard.js",
+          "bytes": 1352,
+          "sha256": "bbd3db2db5f54a4598dc56697164a096ee3cc1546488dbaab67d8ff5d9084323"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-startup.css",
+          "bytes": 3475,
+          "sha256": "5d83f9d37f0cc683289fe9a96105297c2fcbe0a20062cd3ff1a0a2f23dd35c44"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-startup.mjs",
+          "bytes": 8159,
+          "sha256": "d4803781a231051949b569e535b2cd5e1afc0c9bb347ec21df832a3aab50f18a"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/registry.mjs",
+          "bytes": 563,
+          "sha256": "d8d5f9835d9f08827f33ee1aca68e80511298294df29ec50d7738475c7d4024a"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/style.css",
+          "bytes": 22416,
+          "sha256": "255c9a8ebdad19e74f7109855c8dc6d5c3d753ecce1a272f3b5b11dd4bc77823"
+        }
+      ],
+      "localMediaFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-footer-win.png",
+          "bytes": 35350,
+          "sha256": "9f1e156a06f901bc6e7d8cb05da9dff6c7e51c07e93be37ff8ccb785e3e5ede6",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-icon-0.png",
+          "bytes": 2681,
+          "sha256": "b8c1963038ab657228bdd6d7a339f54a613090ba2e47ee2c6417a2e564488a6b",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-icon-1.png",
+          "bytes": 2947,
+          "sha256": "337ff591b429b2d41df2d880eaf0cd63f08b5c9a1ac0e7ac68d6c8a31f543ac7",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-icon-2.png",
+          "bytes": 4069,
+          "sha256": "49d55450f683166e7289740afceb631e7cff3c8e69f5610efd978a3ea3eada07",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-icon-3.png",
+          "bytes": 3403,
+          "sha256": "a9ae802cf64346b42fb1417c3db9950634ac63a3c2593e455cd5d876400541bb",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-icon-4.png",
+          "bytes": 2805,
+          "sha256": "74344f330c42a64781197a37ae0a25a0c84ba50c42c077eeca833f95ea7e75fd",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-icon-5.png",
+          "bytes": 3498,
+          "sha256": "f163dcfa21583f085642de836125cae09a58887b5a4e5c234e6930bfedb7e0e2",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-icon-6.png",
+          "bytes": 4593,
+          "sha256": "76cad5a47b5d5416a268d7b0f7c738727d539086b072e7080bad0b786d23bb94",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-icon-7.png",
+          "bytes": 4485,
+          "sha256": "c9d1bf6974fe887dba27c8f00a2bf764dd989cee8a16fcc5c629b95c8c429c09",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-icon-8.png",
+          "bytes": 4070,
+          "sha256": "9db07bf480e5a88c15d970224ed70cabaf7ddb4ebf683a9c9647e6ba356cab6c",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-line-1.png",
+          "bytes": 4997,
+          "sha256": "9090ee510f1c132e4bf079773504879e8d004b1b55cf4957130440317bda38cf",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-line-2.png",
+          "bytes": 4238,
+          "sha256": "81d5dbc41c98f6a78bef9811b471f30633612e9c066da86913167a91282facf0",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-line-3.png",
+          "bytes": 4243,
+          "sha256": "9d7a5908b6cd2d8a7fbd79d0eb13a99c49fa5c9bf7ceef6ac8f1be62a113fade",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-line-4.png",
+          "bytes": 32419,
+          "sha256": "6e758e31276c065d0800ed31cdeccf3d8d5a7861a04b70401fea3adc0aa9f6fb",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/desktop-line-5.png",
+          "bytes": 24380,
+          "sha256": "957a7a161b7d957aff876d06a96ea4968c7d8ad7b57691a08f5b14104e41e397",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/footer-win.png",
+          "bytes": 9646,
+          "sha256": "8a3b7b4891c1b0c7e2c768e52dcef4af9aa2cfca4b0cc423f83a0e91e1bb2bbf",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/icon-0.png",
+          "bytes": 1833,
+          "sha256": "063757a5441b40e205806b9806d6b35c5dee687fc861ffde9fe9321425818c2c",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/icon-1.png",
+          "bytes": 1777,
+          "sha256": "09386bbfe514ae402b4a9a1727d142fa5308bd55e3169baecb850d82a40da4b4",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/icon-2.png",
+          "bytes": 2553,
+          "sha256": "edebf924d7dde8aafa4ec739d3f7a0af4095f60824a2191950b041212ead8ba2",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/icon-3.png",
+          "bytes": 2108,
+          "sha256": "2644ea43bee6fdd2d723a9f6af0b21f68a6fdecba125f227ff298b9636fbd201",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/icon-4.png",
+          "bytes": 1821,
+          "sha256": "4d373a973349c074af34fdb58225810e4834f917d5d0cb2e0feae808ecf7cf49",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/icon-5.png",
+          "bytes": 2186,
+          "sha256": "6e2b0fb0d0a34a8f384cec60f35bb02a43db4524103cdf172620d88ef01b4a6d",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/icon-6.png",
+          "bytes": 2467,
+          "sha256": "50453b23acfe4775050a6018dba970246324ac7adeefd8fca52e1ff04e3f5649",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/icon-7.png",
+          "bytes": 2765,
+          "sha256": "bef2411431e89c1a0c786babbce795b8bd295a426f234f7eefed076f00b28140",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/icon-8.png",
+          "bytes": 2497,
+          "sha256": "2b1ccf49f5e9817c6e21384ae37c726bea12896aeb93ac184cc70dcd333690c9",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/line-1.png",
+          "bytes": 1516,
+          "sha256": "9d00cf2d21491666357ff748dbebd12375ec6e7c5748823c11d7cdf7ef738ae5",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/line-2.png",
+          "bytes": 1367,
+          "sha256": "7975160cc4850e40aa527c90edc00da62bb09ca804df7baab34a49b6be66f283",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/line-3.png",
+          "bytes": 1374,
+          "sha256": "e012afb3293963924f43652281800c515ce3148ea53245b67276e005c4ea1250",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/line-4.png",
+          "bytes": 13951,
+          "sha256": "4d2c28eadc1ccad97d062767ce0de067424f0224fa4a26dcf599df2f448ed664",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/assets/current-win/line-5.png",
+          "bytes": 9968,
+          "sha256": "04d3a8ef511ec72040bb1387ccff17f7ea4a663f69b8afc7a2a3852bd7b31632",
+          "usageClass": "source_media_usage_unverified"
+        }
+      ],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    }
+  ],
+  "nativeAssetInventories": [
+    {
+      "path": "codex-work/resume72-20261129/release/habesha-r3-manifest.json",
+      "bytes": 88388,
+      "sha256": "bf88c9158b2fcb7cde04dafb4e095cd60bc256713e300da4951a664ce0ba640c",
+      "exists": true,
+      "mediaEntries": [
+        {
+          "pointer": "/assets/habesha-0139d3c9130afe96495419e0edaedd7ffd8ac19cf24cbc9ba44c38ec529a355a.png",
+          "name": "habesha-0139d3c9130afe96495419e0edaedd7ffd8ac19cf24cbc9ba44c38ec529a355a.png",
+          "sha256": "0139d3c9130afe96495419e0edaedd7ffd8ac19cf24cbc9ba44c38ec529a355a",
+          "size": 11792,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-05d568203bda4eac1dc994b939028dca81524e41fd7e87c530878e287de66fa5.png",
+          "name": "habesha-05d568203bda4eac1dc994b939028dca81524e41fd7e87c530878e287de66fa5.png",
+          "sha256": "05d568203bda4eac1dc994b939028dca81524e41fd7e87c530878e287de66fa5",
+          "size": 10706,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-087bb191cbf9965e4f654a260708d50c53c6e0b7f07cca3900478c80492b564b.png",
+          "name": "habesha-087bb191cbf9965e4f654a260708d50c53c6e0b7f07cca3900478c80492b564b.png",
+          "sha256": "087bb191cbf9965e4f654a260708d50c53c6e0b7f07cca3900478c80492b564b",
+          "size": 20556,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87.mp3",
+          "name": "habesha-09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87.mp3",
+          "sha256": "09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87",
+          "size": 28322,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-0af70a0e7e66d10bb0dc71a30112f142ff190dc7c2ee892e18a822b9d56d35fc.png",
+          "name": "habesha-0af70a0e7e66d10bb0dc71a30112f142ff190dc7c2ee892e18a822b9d56d35fc.png",
+          "sha256": "0af70a0e7e66d10bb0dc71a30112f142ff190dc7c2ee892e18a822b9d56d35fc",
+          "size": 26202,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-0c4a32b1b43d1ee62a5416bc362d6bc56fb22edb19f8eff3fb14a69a1a7b4558.png",
+          "name": "habesha-0c4a32b1b43d1ee62a5416bc362d6bc56fb22edb19f8eff3fb14a69a1a7b4558.png",
+          "sha256": "0c4a32b1b43d1ee62a5416bc362d6bc56fb22edb19f8eff3fb14a69a1a7b4558",
+          "size": 69487,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5.mp3",
+          "name": "habesha-0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5.mp3",
+          "sha256": "0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5",
+          "size": 2096626,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-0e452c7c7a1a67e54aee3bd31a7b57786eae7d9362a240b69ff04b12e60c8d1e.png",
+          "name": "habesha-0e452c7c7a1a67e54aee3bd31a7b57786eae7d9362a240b69ff04b12e60c8d1e.png",
+          "sha256": "0e452c7c7a1a67e54aee3bd31a7b57786eae7d9362a240b69ff04b12e60c8d1e",
+          "size": 5162,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-1052bf1cc0e21dcb5450389b442d87e01fa3c88ceec2f033dfce810975005b4c.png",
+          "name": "habesha-1052bf1cc0e21dcb5450389b442d87e01fa3c88ceec2f033dfce810975005b4c.png",
+          "sha256": "1052bf1cc0e21dcb5450389b442d87e01fa3c88ceec2f033dfce810975005b4c",
+          "size": 4046,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-134a7da911c1a9eb387073a0a9ea0c23b154462d06a36ebee02da01bb2dc2896.png",
+          "name": "habesha-134a7da911c1a9eb387073a0a9ea0c23b154462d06a36ebee02da01bb2dc2896.png",
+          "sha256": "134a7da911c1a9eb387073a0a9ea0c23b154462d06a36ebee02da01bb2dc2896",
+          "size": 14186,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-13cd3f8362d4cfe42d8fb8b8a14dd332604ddd1c2180d582f68b0672bd4cf576.png",
+          "name": "habesha-13cd3f8362d4cfe42d8fb8b8a14dd332604ddd1c2180d582f68b0672bd4cf576.png",
+          "sha256": "13cd3f8362d4cfe42d8fb8b8a14dd332604ddd1c2180d582f68b0672bd4cf576",
+          "size": 603,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-16eb70fa26d31512e81d7a593a43a862dbbcbfd6670139fcb875fd2acdbf4462.png",
+          "name": "habesha-16eb70fa26d31512e81d7a593a43a862dbbcbfd6670139fcb875fd2acdbf4462.png",
+          "sha256": "16eb70fa26d31512e81d7a593a43a862dbbcbfd6670139fcb875fd2acdbf4462",
+          "size": 1995,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-1914c1a579315ed5502b5d321518c0b353751ecd30a08145bb7ff9ad747e1c43.png",
+          "name": "habesha-1914c1a579315ed5502b5d321518c0b353751ecd30a08145bb7ff9ad747e1c43.png",
+          "sha256": "1914c1a579315ed5502b5d321518c0b353751ecd30a08145bb7ff9ad747e1c43",
+          "size": 2418,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-1b59144430ee57c0ae75672df9009dbecec6412c285a1ae17b2a933aab78e592.png",
+          "name": "habesha-1b59144430ee57c0ae75672df9009dbecec6412c285a1ae17b2a933aab78e592.png",
+          "sha256": "1b59144430ee57c0ae75672df9009dbecec6412c285a1ae17b2a933aab78e592",
+          "size": 38510,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-1c9f4792bb335d66d807a27a98a7010e4879e58a5d590f047569874660d333c3.png",
+          "name": "habesha-1c9f4792bb335d66d807a27a98a7010e4879e58a5d590f047569874660d333c3.png",
+          "sha256": "1c9f4792bb335d66d807a27a98a7010e4879e58a5d590f047569874660d333c3",
+          "size": 788,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-1f43c4655ae9218b0498cb9325f07ee352788f0fae2b5afe9f154c3e05ebfd75.png",
+          "name": "habesha-1f43c4655ae9218b0498cb9325f07ee352788f0fae2b5afe9f154c3e05ebfd75.png",
+          "sha256": "1f43c4655ae9218b0498cb9325f07ee352788f0fae2b5afe9f154c3e05ebfd75",
+          "size": 1892,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-25d652d8a6c9abef75851b84b5dfdde1ca1f49cf97dcbecea28ce354f91efa1d.png",
+          "name": "habesha-25d652d8a6c9abef75851b84b5dfdde1ca1f49cf97dcbecea28ce354f91efa1d.png",
+          "sha256": "25d652d8a6c9abef75851b84b5dfdde1ca1f49cf97dcbecea28ce354f91efa1d",
+          "size": 6880,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-2dbc2963abca2a80674dcc67b8e171a732a083193f2f9cd7897a75f2bf5c1dab.png",
+          "name": "habesha-2dbc2963abca2a80674dcc67b8e171a732a083193f2f9cd7897a75f2bf5c1dab.png",
+          "sha256": "2dbc2963abca2a80674dcc67b8e171a732a083193f2f9cd7897a75f2bf5c1dab",
+          "size": 11034,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-2e4d93713c346d9e1cf932dab6273442fe32c4aa395ab78fe22679818e35565e.png",
+          "name": "habesha-2e4d93713c346d9e1cf932dab6273442fe32c4aa395ab78fe22679818e35565e.png",
+          "sha256": "2e4d93713c346d9e1cf932dab6273442fe32c4aa395ab78fe22679818e35565e",
+          "size": 7585,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-2e4e06963280c60773c7169e0dd3dd55c6eb78a70f0f3a650710339f596626d3.png",
+          "name": "habesha-2e4e06963280c60773c7169e0dd3dd55c6eb78a70f0f3a650710339f596626d3.png",
+          "sha256": "2e4e06963280c60773c7169e0dd3dd55c6eb78a70f0f3a650710339f596626d3",
+          "size": 303,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-2f443312cc5432a1d1a3f53f70fc32fbe466bb593affb147ea56c929f6783844.png",
+          "name": "habesha-2f443312cc5432a1d1a3f53f70fc32fbe466bb593affb147ea56c929f6783844.png",
+          "sha256": "2f443312cc5432a1d1a3f53f70fc32fbe466bb593affb147ea56c929f6783844",
+          "size": 473,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-2f9e749f18f56f533b126067438b5aaea0dfa4955d2a83278fdf20051e99f7c7.mp3",
+          "name": "habesha-2f9e749f18f56f533b126067438b5aaea0dfa4955d2a83278fdf20051e99f7c7.mp3",
+          "sha256": "2f9e749f18f56f533b126067438b5aaea0dfa4955d2a83278fdf20051e99f7c7",
+          "size": 72036,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-32ac284db454c9e6b0dc59cf00d6837f993fb18436ac5fe40ce78fa4d83932d9.png",
+          "name": "habesha-32ac284db454c9e6b0dc59cf00d6837f993fb18436ac5fe40ce78fa4d83932d9.png",
+          "sha256": "32ac284db454c9e6b0dc59cf00d6837f993fb18436ac5fe40ce78fa4d83932d9",
+          "size": 5621,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-34e75ba14a62280ef257ba8d6a53792404021f717318dd88e3fea22082405854.png",
+          "name": "habesha-34e75ba14a62280ef257ba8d6a53792404021f717318dd88e3fea22082405854.png",
+          "sha256": "34e75ba14a62280ef257ba8d6a53792404021f717318dd88e3fea22082405854",
+          "size": 15345,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-35cf63535bc49edf09bf8bac002d5aa8ef81f47bfd84c625ca8a7fc5c26ab618.png",
+          "name": "habesha-35cf63535bc49edf09bf8bac002d5aa8ef81f47bfd84c625ca8a7fc5c26ab618.png",
+          "sha256": "35cf63535bc49edf09bf8bac002d5aa8ef81f47bfd84c625ca8a7fc5c26ab618",
+          "size": 19139,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-38d7dd5768983cd577cea1087d6fcc329e9dca5cb349c0617c7e2e924d37286f.png",
+          "name": "habesha-38d7dd5768983cd577cea1087d6fcc329e9dca5cb349c0617c7e2e924d37286f.png",
+          "sha256": "38d7dd5768983cd577cea1087d6fcc329e9dca5cb349c0617c7e2e924d37286f",
+          "size": 1966,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-3d38069b5ff9c19d9526049242dc86ca8b2892c16c6ebd339f9961d9e0137f3b.png",
+          "name": "habesha-3d38069b5ff9c19d9526049242dc86ca8b2892c16c6ebd339f9961d9e0137f3b.png",
+          "sha256": "3d38069b5ff9c19d9526049242dc86ca8b2892c16c6ebd339f9961d9e0137f3b",
+          "size": 17249,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-3de3b6da3082332d2cf0da98388c1f112e17b1a2ac649d64bdc9e6522905452f.png",
+          "name": "habesha-3de3b6da3082332d2cf0da98388c1f112e17b1a2ac649d64bdc9e6522905452f.png",
+          "sha256": "3de3b6da3082332d2cf0da98388c1f112e17b1a2ac649d64bdc9e6522905452f",
+          "size": 54702,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-4082dde21495523ecc6ce3ba4163e06419d4fb811d82a6a51fcb388920a33073.png",
+          "name": "habesha-4082dde21495523ecc6ce3ba4163e06419d4fb811d82a6a51fcb388920a33073.png",
+          "sha256": "4082dde21495523ecc6ce3ba4163e06419d4fb811d82a6a51fcb388920a33073",
+          "size": 195232,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-454e0bfa4290448e269944656258d2f42e7efc7474bbc86156abfd67e6e5509d.png",
+          "name": "habesha-454e0bfa4290448e269944656258d2f42e7efc7474bbc86156abfd67e6e5509d.png",
+          "sha256": "454e0bfa4290448e269944656258d2f42e7efc7474bbc86156abfd67e6e5509d",
+          "size": 12677,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-46b58abae1f105a76c1f4ca292d56fc21663c6adc58e80fd51d6732d721b54fc.png",
+          "name": "habesha-46b58abae1f105a76c1f4ca292d56fc21663c6adc58e80fd51d6732d721b54fc.png",
+          "sha256": "46b58abae1f105a76c1f4ca292d56fc21663c6adc58e80fd51d6732d721b54fc",
+          "size": 9723,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-46bd360b22b628f29bb3991b4a01ecee8c52735241309e773c217e5cf2a2df0c.png",
+          "name": "habesha-46bd360b22b628f29bb3991b4a01ecee8c52735241309e773c217e5cf2a2df0c.png",
+          "sha256": "46bd360b22b628f29bb3991b4a01ecee8c52735241309e773c217e5cf2a2df0c",
+          "size": 357,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-4aacdb120a2187c79f2e54be3cc9ca44a2013a823723f0fda126d24b6e8e2ef6.png",
+          "name": "habesha-4aacdb120a2187c79f2e54be3cc9ca44a2013a823723f0fda126d24b6e8e2ef6.png",
+          "sha256": "4aacdb120a2187c79f2e54be3cc9ca44a2013a823723f0fda126d24b6e8e2ef6",
+          "size": 6708,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-4bb5483bc65e709f6972f21eae0dd458a2e8837248868b4f57a5577edb3d9ddd.png",
+          "name": "habesha-4bb5483bc65e709f6972f21eae0dd458a2e8837248868b4f57a5577edb3d9ddd.png",
+          "sha256": "4bb5483bc65e709f6972f21eae0dd458a2e8837248868b4f57a5577edb3d9ddd",
+          "size": 109783,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-4dd9f6a2af9c48277182f9225795397e99cc1e943e875e217c3630ef39382b0c.png",
+          "name": "habesha-4dd9f6a2af9c48277182f9225795397e99cc1e943e875e217c3630ef39382b0c.png",
+          "sha256": "4dd9f6a2af9c48277182f9225795397e99cc1e943e875e217c3630ef39382b0c",
+          "size": 1550,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-50e39d49dddf06200d582099ee43f3df603caa73e0a312019d568fb9b86a510b.png",
+          "name": "habesha-50e39d49dddf06200d582099ee43f3df603caa73e0a312019d568fb9b86a510b.png",
+          "sha256": "50e39d49dddf06200d582099ee43f3df603caa73e0a312019d568fb9b86a510b",
+          "size": 10705,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-55bf47026f7093c001c7c707bf34a79850c967f979b6a89a381b766b4e546ae5.png",
+          "name": "habesha-55bf47026f7093c001c7c707bf34a79850c967f979b6a89a381b766b4e546ae5.png",
+          "sha256": "55bf47026f7093c001c7c707bf34a79850c967f979b6a89a381b766b4e546ae5",
+          "size": 481,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-57c2f40b6f8887190e66c83bceb484bcb21bb15fa62573bf212c4387ce689898.png",
+          "name": "habesha-57c2f40b6f8887190e66c83bceb484bcb21bb15fa62573bf212c4387ce689898.png",
+          "sha256": "57c2f40b6f8887190e66c83bceb484bcb21bb15fa62573bf212c4387ce689898",
+          "size": 108141,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-5e5ee5c0ad147d89ad6f46928d51208ded5030acefcad721ebc497f1cfa9c19a.mp3",
+          "name": "habesha-5e5ee5c0ad147d89ad6f46928d51208ded5030acefcad721ebc497f1cfa9c19a.mp3",
+          "sha256": "5e5ee5c0ad147d89ad6f46928d51208ded5030acefcad721ebc497f1cfa9c19a",
+          "size": 48960,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-61554e96624b69fea1273e03257e4cf00841aeb05a1f28c2d5b2ea85dcef2ebf.png",
+          "name": "habesha-61554e96624b69fea1273e03257e4cf00841aeb05a1f28c2d5b2ea85dcef2ebf.png",
+          "sha256": "61554e96624b69fea1273e03257e4cf00841aeb05a1f28c2d5b2ea85dcef2ebf",
+          "size": 216,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-639af07b7e82118315bd12c9f219f6ec881823b40de56b303130cea6fca0385c.png",
+          "name": "habesha-639af07b7e82118315bd12c9f219f6ec881823b40de56b303130cea6fca0385c.png",
+          "sha256": "639af07b7e82118315bd12c9f219f6ec881823b40de56b303130cea6fca0385c",
+          "size": 7511,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc.mp3",
+          "name": "habesha-63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc.mp3",
+          "sha256": "63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc",
+          "size": 17180,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-64866bdaa5741c298fb25761f9c8026e43e9b96f9dc083d7e9c12ab61d8b647b.png",
+          "name": "habesha-64866bdaa5741c298fb25761f9c8026e43e9b96f9dc083d7e9c12ab61d8b647b.png",
+          "sha256": "64866bdaa5741c298fb25761f9c8026e43e9b96f9dc083d7e9c12ab61d8b647b",
+          "size": 211236,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-64e15175797759b6cf6344335371971885dfa9f57b3a73c3f966dfbc4b589b9d.png",
+          "name": "habesha-64e15175797759b6cf6344335371971885dfa9f57b3a73c3f966dfbc4b589b9d.png",
+          "sha256": "64e15175797759b6cf6344335371971885dfa9f57b3a73c3f966dfbc4b589b9d",
+          "size": 125456,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-6507889a9ab190e810148a4f58ef13ef118737fd461cb0c080195c2d22207c8a.png",
+          "name": "habesha-6507889a9ab190e810148a4f58ef13ef118737fd461cb0c080195c2d22207c8a.png",
+          "sha256": "6507889a9ab190e810148a4f58ef13ef118737fd461cb0c080195c2d22207c8a",
+          "size": 413044,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6.mp3",
+          "name": "habesha-654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6.mp3",
+          "sha256": "654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6",
+          "size": 48960,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-67b1e878698d4cc185e597fff20c078d7c4997ffe12fb2bf0baaf30c5442ecc4.png",
+          "name": "habesha-67b1e878698d4cc185e597fff20c078d7c4997ffe12fb2bf0baaf30c5442ecc4.png",
+          "sha256": "67b1e878698d4cc185e597fff20c078d7c4997ffe12fb2bf0baaf30c5442ecc4",
+          "size": 6069,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-689fd8b34dfe7123c518dc223a6117962c5c0969bb575b81407a4a76525283f4.png",
+          "name": "habesha-689fd8b34dfe7123c518dc223a6117962c5c0969bb575b81407a4a76525283f4.png",
+          "sha256": "689fd8b34dfe7123c518dc223a6117962c5c0969bb575b81407a4a76525283f4",
+          "size": 21272,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-6c07a9074bc6cbdb3c683746adef5a5508a0c38801f2e95121902626150c1e82.png",
+          "name": "habesha-6c07a9074bc6cbdb3c683746adef5a5508a0c38801f2e95121902626150c1e82.png",
+          "sha256": "6c07a9074bc6cbdb3c683746adef5a5508a0c38801f2e95121902626150c1e82",
+          "size": 15567,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-6d38550076e3ce5b59a7afe21b57a201655cd546907a70c5da484910b8ea83e4.png",
+          "name": "habesha-6d38550076e3ce5b59a7afe21b57a201655cd546907a70c5da484910b8ea83e4.png",
+          "sha256": "6d38550076e3ce5b59a7afe21b57a201655cd546907a70c5da484910b8ea83e4",
+          "size": 19881,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-6e4af4ba621c0707f4c4ae85d9b889f11c27ea989a9a615a098f5b04b59367df.png",
+          "name": "habesha-6e4af4ba621c0707f4c4ae85d9b889f11c27ea989a9a615a098f5b04b59367df.png",
+          "sha256": "6e4af4ba621c0707f4c4ae85d9b889f11c27ea989a9a615a098f5b04b59367df",
+          "size": 25226,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-6ecb91b7e8f047003f9991d2a6a23581e00a78b56e9a02209cb2e17220539955.png",
+          "name": "habesha-6ecb91b7e8f047003f9991d2a6a23581e00a78b56e9a02209cb2e17220539955.png",
+          "sha256": "6ecb91b7e8f047003f9991d2a6a23581e00a78b56e9a02209cb2e17220539955",
+          "size": 15791,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-73c9da5c129dfe5408892923ffe848cfaaaebe24b59172e023d5f6626007e2a5.png",
+          "name": "habesha-73c9da5c129dfe5408892923ffe848cfaaaebe24b59172e023d5f6626007e2a5.png",
+          "sha256": "73c9da5c129dfe5408892923ffe848cfaaaebe24b59172e023d5f6626007e2a5",
+          "size": 1656,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-7642ddb02fbc3c5edda4a7cca9604cea21c4c082d3b27f832d79d851067b2fac.png",
+          "name": "habesha-7642ddb02fbc3c5edda4a7cca9604cea21c4c082d3b27f832d79d851067b2fac.png",
+          "sha256": "7642ddb02fbc3c5edda4a7cca9604cea21c4c082d3b27f832d79d851067b2fac",
+          "size": 3468,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-7689c3280783b1f8d3d37b5875622dea295f4cf2ea8b9aea1df259a5f4880645.png",
+          "name": "habesha-7689c3280783b1f8d3d37b5875622dea295f4cf2ea8b9aea1df259a5f4880645.png",
+          "sha256": "7689c3280783b1f8d3d37b5875622dea295f4cf2ea8b9aea1df259a5f4880645",
+          "size": 9535,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-7815194c85cd88f09ea762a94804910f0582a23ec95a7b28de9f10f18e2e32d8.png",
+          "name": "habesha-7815194c85cd88f09ea762a94804910f0582a23ec95a7b28de9f10f18e2e32d8.png",
+          "sha256": "7815194c85cd88f09ea762a94804910f0582a23ec95a7b28de9f10f18e2e32d8",
+          "size": 3736,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-78710e5f0b4ed9cad4a2ba8ae5d40eb4509688b332944fb2a9da7e3632bd793d.png",
+          "name": "habesha-78710e5f0b4ed9cad4a2ba8ae5d40eb4509688b332944fb2a9da7e3632bd793d.png",
+          "sha256": "78710e5f0b4ed9cad4a2ba8ae5d40eb4509688b332944fb2a9da7e3632bd793d",
+          "size": 38527,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-78c9173cf26d669ecbe7206d8d252a7d21d5fd030f6a441212e94fdffb625171.png",
+          "name": "habesha-78c9173cf26d669ecbe7206d8d252a7d21d5fd030f6a441212e94fdffb625171.png",
+          "sha256": "78c9173cf26d669ecbe7206d8d252a7d21d5fd030f6a441212e94fdffb625171",
+          "size": 6584,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-7a6c52fd9ccadcf8284fd8fd7d7daed3b6a4e16f5c1d06d1cec318fbdbfdb017.png",
+          "name": "habesha-7a6c52fd9ccadcf8284fd8fd7d7daed3b6a4e16f5c1d06d1cec318fbdbfdb017.png",
+          "sha256": "7a6c52fd9ccadcf8284fd8fd7d7daed3b6a4e16f5c1d06d1cec318fbdbfdb017",
+          "size": 16515,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-7b609acd8d1c2f0915488c1238ff4bb98eecff67e23f98b5dbf3eab1997bc8fd.png",
+          "name": "habesha-7b609acd8d1c2f0915488c1238ff4bb98eecff67e23f98b5dbf3eab1997bc8fd.png",
+          "sha256": "7b609acd8d1c2f0915488c1238ff4bb98eecff67e23f98b5dbf3eab1997bc8fd",
+          "size": 6397,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-840bfba784ba641baa5acafdd4d5f6df7d1f3196dee1605a26bfd204d8a75c74.png",
+          "name": "habesha-840bfba784ba641baa5acafdd4d5f6df7d1f3196dee1605a26bfd204d8a75c74.png",
+          "sha256": "840bfba784ba641baa5acafdd4d5f6df7d1f3196dee1605a26bfd204d8a75c74",
+          "size": 17379,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-8eb428627e8a76cb6cab47986ef9f3e5f2b7eef556c86425d30957a9c5245c83.png",
+          "name": "habesha-8eb428627e8a76cb6cab47986ef9f3e5f2b7eef556c86425d30957a9c5245c83.png",
+          "sha256": "8eb428627e8a76cb6cab47986ef9f3e5f2b7eef556c86425d30957a9c5245c83",
+          "size": 64144,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-8fc23a5e5d1c2b5c7097deead24cafe9a738f416c257fa4f6dc3fabd33f47e90.png",
+          "name": "habesha-8fc23a5e5d1c2b5c7097deead24cafe9a738f416c257fa4f6dc3fabd33f47e90.png",
+          "sha256": "8fc23a5e5d1c2b5c7097deead24cafe9a738f416c257fa4f6dc3fabd33f47e90",
+          "size": 13228,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-90b636bf1203ec1a55a4143e38859a62dc96b41afaf975da397c9690c81b8fd1.png",
+          "name": "habesha-90b636bf1203ec1a55a4143e38859a62dc96b41afaf975da397c9690c81b8fd1.png",
+          "sha256": "90b636bf1203ec1a55a4143e38859a62dc96b41afaf975da397c9690c81b8fd1",
+          "size": 24741,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-913da2991669ececbaba2f3a9405f127330c0cbaf6ca25bcfec8b688c0648970.png",
+          "name": "habesha-913da2991669ececbaba2f3a9405f127330c0cbaf6ca25bcfec8b688c0648970.png",
+          "sha256": "913da2991669ececbaba2f3a9405f127330c0cbaf6ca25bcfec8b688c0648970",
+          "size": 21931,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-97b82d0267e17257997473213ff76b2a2d84a0c86e9cd672ed1616b2cc929924.png",
+          "name": "habesha-97b82d0267e17257997473213ff76b2a2d84a0c86e9cd672ed1616b2cc929924.png",
+          "sha256": "97b82d0267e17257997473213ff76b2a2d84a0c86e9cd672ed1616b2cc929924",
+          "size": 24074,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-981bc5b8316e2ffc5c8ee0887ef48da9be65c834dd69033c1782351a859a5c50.mp3",
+          "name": "habesha-981bc5b8316e2ffc5c8ee0887ef48da9be65c834dd69033c1782351a859a5c50.mp3",
+          "sha256": "981bc5b8316e2ffc5c8ee0887ef48da9be65c834dd69033c1782351a859a5c50",
+          "size": 42094,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-98d0fed3e3837a63e60104a837aca60f1014f3d6158dbb70fec46ea4416fa350.png",
+          "name": "habesha-98d0fed3e3837a63e60104a837aca60f1014f3d6158dbb70fec46ea4416fa350.png",
+          "sha256": "98d0fed3e3837a63e60104a837aca60f1014f3d6158dbb70fec46ea4416fa350",
+          "size": 41566,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-9b93452106c3809bb4901420945cb74c01d6e2d0f1421a49edba6eee6252f7ba.png",
+          "name": "habesha-9b93452106c3809bb4901420945cb74c01d6e2d0f1421a49edba6eee6252f7ba.png",
+          "sha256": "9b93452106c3809bb4901420945cb74c01d6e2d0f1421a49edba6eee6252f7ba",
+          "size": 7809,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-a2c87bffb4b5b4e215c19f2aa5629b027bdbaf8a689a1399499f8bab5278854c.png",
+          "name": "habesha-a2c87bffb4b5b4e215c19f2aa5629b027bdbaf8a689a1399499f8bab5278854c.png",
+          "sha256": "a2c87bffb4b5b4e215c19f2aa5629b027bdbaf8a689a1399499f8bab5278854c",
+          "size": 39540,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-a58491f5fee031548905ddc00749f557847d16ce4f2ff390cfb428325879e624.png",
+          "name": "habesha-a58491f5fee031548905ddc00749f557847d16ce4f2ff390cfb428325879e624.png",
+          "sha256": "a58491f5fee031548905ddc00749f557847d16ce4f2ff390cfb428325879e624",
+          "size": 40017,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-a8bd912dd87a03e92f8b3acf5cdc0cb4d4ac5f8b2fa5a53ee2a55fab253e41f2.png",
+          "name": "habesha-a8bd912dd87a03e92f8b3acf5cdc0cb4d4ac5f8b2fa5a53ee2a55fab253e41f2.png",
+          "sha256": "a8bd912dd87a03e92f8b3acf5cdc0cb4d4ac5f8b2fa5a53ee2a55fab253e41f2",
+          "size": 14458,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-aac647d8e3331218d1a918e29950b13df8e89e7904ce8953e8adc27b28faa2c1.mp3",
+          "name": "habesha-aac647d8e3331218d1a918e29950b13df8e89e7904ce8953e8adc27b28faa2c1.mp3",
+          "sha256": "aac647d8e3331218d1a918e29950b13df8e89e7904ce8953e8adc27b28faa2c1",
+          "size": 42094,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-ab772c4a2498a080691667b2582eb531a2cf72c8b8ff7565040dc69bd5039b8b.png",
+          "name": "habesha-ab772c4a2498a080691667b2582eb531a2cf72c8b8ff7565040dc69bd5039b8b.png",
+          "sha256": "ab772c4a2498a080691667b2582eb531a2cf72c8b8ff7565040dc69bd5039b8b",
+          "size": 2629,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-ac9f706afe62e730f042c0564cced0e55274dcbf6e49512b0d9df9500ec546f3.png",
+          "name": "habesha-ac9f706afe62e730f042c0564cced0e55274dcbf6e49512b0d9df9500ec546f3.png",
+          "sha256": "ac9f706afe62e730f042c0564cced0e55274dcbf6e49512b0d9df9500ec546f3",
+          "size": 8520,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-ad40fb8d71bdb6f4793af95f7588979256366667ab9b5a965981de42cd15e903.png",
+          "name": "habesha-ad40fb8d71bdb6f4793af95f7588979256366667ab9b5a965981de42cd15e903.png",
+          "sha256": "ad40fb8d71bdb6f4793af95f7588979256366667ab9b5a965981de42cd15e903",
+          "size": 6983,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-b2af7baee4b2b407b74b460a38cadb94caba7eee7955a5a83a0a08c8c5d50afc.png",
+          "name": "habesha-b2af7baee4b2b407b74b460a38cadb94caba7eee7955a5a83a0a08c8c5d50afc.png",
+          "sha256": "b2af7baee4b2b407b74b460a38cadb94caba7eee7955a5a83a0a08c8c5d50afc",
+          "size": 44495,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-b4e64cbf374da776e61e3918d3507952e7a7b1e6189de98408f11b3db3d7d8a5.png",
+          "name": "habesha-b4e64cbf374da776e61e3918d3507952e7a7b1e6189de98408f11b3db3d7d8a5.png",
+          "sha256": "b4e64cbf374da776e61e3918d3507952e7a7b1e6189de98408f11b3db3d7d8a5",
+          "size": 7721,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-b84d211da6ba2aa319efea54525063ce29672660b0dae926579908d3ad2a44ef.png",
+          "name": "habesha-b84d211da6ba2aa319efea54525063ce29672660b0dae926579908d3ad2a44ef.png",
+          "sha256": "b84d211da6ba2aa319efea54525063ce29672660b0dae926579908d3ad2a44ef",
+          "size": 20239,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-baa52175e8391968b1da2fc2090c2ccba2ee6b11c7b5d8bfa2481c0fa033bb9e.png",
+          "name": "habesha-baa52175e8391968b1da2fc2090c2ccba2ee6b11c7b5d8bfa2481c0fa033bb9e.png",
+          "sha256": "baa52175e8391968b1da2fc2090c2ccba2ee6b11c7b5d8bfa2481c0fa033bb9e",
+          "size": 1058,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f.png",
+          "name": "habesha-c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f.png",
+          "sha256": "c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f",
+          "size": 70,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-c6a6b361469e7833af15930b463365437f5cb5346365e9b7fb197da63c8b9171.png",
+          "name": "habesha-c6a6b361469e7833af15930b463365437f5cb5346365e9b7fb197da63c8b9171.png",
+          "sha256": "c6a6b361469e7833af15930b463365437f5cb5346365e9b7fb197da63c8b9171",
+          "size": 217403,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-c81eab123636a87847377c0d1915d990a13e3940fc865b362e3070103e014b56.png",
+          "name": "habesha-c81eab123636a87847377c0d1915d990a13e3940fc865b362e3070103e014b56.png",
+          "sha256": "c81eab123636a87847377c0d1915d990a13e3940fc865b362e3070103e014b56",
+          "size": 8042,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-c9dcc24fdc4a0a1096cc2e3fea9f64da9264c0ac41079897e2b15e3049367bbd.png",
+          "name": "habesha-c9dcc24fdc4a0a1096cc2e3fea9f64da9264c0ac41079897e2b15e3049367bbd.png",
+          "sha256": "c9dcc24fdc4a0a1096cc2e3fea9f64da9264c0ac41079897e2b15e3049367bbd",
+          "size": 540,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-c9ea3f5b1dc53e7eca02e9d54823f4ab9f6a2f84d30b4841e6bfc8a1f686d729.png",
+          "name": "habesha-c9ea3f5b1dc53e7eca02e9d54823f4ab9f6a2f84d30b4841e6bfc8a1f686d729.png",
+          "sha256": "c9ea3f5b1dc53e7eca02e9d54823f4ab9f6a2f84d30b4841e6bfc8a1f686d729",
+          "size": 2338,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-ca73f524e533fba3be77408e1fb018905aecaf40e958810f34348d32071ca68f.png",
+          "name": "habesha-ca73f524e533fba3be77408e1fb018905aecaf40e958810f34348d32071ca68f.png",
+          "sha256": "ca73f524e533fba3be77408e1fb018905aecaf40e958810f34348d32071ca68f",
+          "size": 3600,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-ce0fd32efa35c6cfd7dd37a7c00e03e0fa5468fda55ed9c739909f19977d34d8.png",
+          "name": "habesha-ce0fd32efa35c6cfd7dd37a7c00e03e0fa5468fda55ed9c739909f19977d34d8.png",
+          "sha256": "ce0fd32efa35c6cfd7dd37a7c00e03e0fa5468fda55ed9c739909f19977d34d8",
+          "size": 5192,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-ced8f12fb5258d54261b7534ef8f73173f73ba3c207bc25859b969aa4b6f2009.png",
+          "name": "habesha-ced8f12fb5258d54261b7534ef8f73173f73ba3c207bc25859b969aa4b6f2009.png",
+          "sha256": "ced8f12fb5258d54261b7534ef8f73173f73ba3c207bc25859b969aa4b6f2009",
+          "size": 4859,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-d1918174af70c646462417ab617f27b6263e99b989a4e321ff04a0915ffc12e1.png",
+          "name": "habesha-d1918174af70c646462417ab617f27b6263e99b989a4e321ff04a0915ffc12e1.png",
+          "sha256": "d1918174af70c646462417ab617f27b6263e99b989a4e321ff04a0915ffc12e1",
+          "size": 16944,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-d2f462a67d8ce9e95e1091bc5316c8fd59514840240a25a7151b744cbeec7654.png",
+          "name": "habesha-d2f462a67d8ce9e95e1091bc5316c8fd59514840240a25a7151b744cbeec7654.png",
+          "sha256": "d2f462a67d8ce9e95e1091bc5316c8fd59514840240a25a7151b744cbeec7654",
+          "size": 6330,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946.mp3",
+          "name": "habesha-d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946.mp3",
+          "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+          "size": 22080,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-d6fc6bea94365043408ce73cbdc2dae42108debd964e04175f149f822ee83798.png",
+          "name": "habesha-d6fc6bea94365043408ce73cbdc2dae42108debd964e04175f149f822ee83798.png",
+          "sha256": "d6fc6bea94365043408ce73cbdc2dae42108debd964e04175f149f822ee83798",
+          "size": 1103,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-e307df946557b84422aeb72c505c638ddaec0383e6d50acababaaef67dcd558d.png",
+          "name": "habesha-e307df946557b84422aeb72c505c638ddaec0383e6d50acababaaef67dcd558d.png",
+          "sha256": "e307df946557b84422aeb72c505c638ddaec0383e6d50acababaaef67dcd558d",
+          "size": 423530,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-e4f366030731f3031ef9b4e7808c4e453b0cc658e62ac60997b0697ca8edd68d.png",
+          "name": "habesha-e4f366030731f3031ef9b4e7808c4e453b0cc658e62ac60997b0697ca8edd68d.png",
+          "sha256": "e4f366030731f3031ef9b4e7808c4e453b0cc658e62ac60997b0697ca8edd68d",
+          "size": 3594,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-e74125a3b722bf91357c8b75a5b3f660e48b63721ce71d82e8bc681cece147ba.jpg",
+          "name": "habesha-e74125a3b722bf91357c8b75a5b3f660e48b63721ce71d82e8bc681cece147ba.jpg",
+          "sha256": "e74125a3b722bf91357c8b75a5b3f660e48b63721ce71d82e8bc681cece147ba",
+          "size": 260397,
+          "type": "image/jpeg"
+        },
+        {
+          "pointer": "/assets/habesha-e8227436228f1cbfa5e7597043c1c440aafaa94b78e393712dfae19a5122fd4a.png",
+          "name": "habesha-e8227436228f1cbfa5e7597043c1c440aafaa94b78e393712dfae19a5122fd4a.png",
+          "sha256": "e8227436228f1cbfa5e7597043c1c440aafaa94b78e393712dfae19a5122fd4a",
+          "size": 13169,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-e9a95951bf046b82b0a94cdc0c5730a095f46f8219a2cb0b58012481dc711b60.png",
+          "name": "habesha-e9a95951bf046b82b0a94cdc0c5730a095f46f8219a2cb0b58012481dc711b60.png",
+          "sha256": "e9a95951bf046b82b0a94cdc0c5730a095f46f8219a2cb0b58012481dc711b60",
+          "size": 18968,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003.mp3",
+          "name": "habesha-ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003.mp3",
+          "sha256": "ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003",
+          "size": 10493,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-f160a89acc5a267aaadcfa918792527034a54bfa8b385b21354d82b68a59a9c9.png",
+          "name": "habesha-f160a89acc5a267aaadcfa918792527034a54bfa8b385b21354d82b68a59a9c9.png",
+          "sha256": "f160a89acc5a267aaadcfa918792527034a54bfa8b385b21354d82b68a59a9c9",
+          "size": 1940,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-f3e74425408d175e866ad7c03a5954c069c4007c54f66141a9c99ea8085a4649.png",
+          "name": "habesha-f3e74425408d175e866ad7c03a5954c069c4007c54f66141a9c99ea8085a4649.png",
+          "sha256": "f3e74425408d175e866ad7c03a5954c069c4007c54f66141a9c99ea8085a4649",
+          "size": 7490,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-f76ce4ece8d65973c117de554074e2edfa12e4679e71aea96f0d4596963c6d1c.png",
+          "name": "habesha-f76ce4ece8d65973c117de554074e2edfa12e4679e71aea96f0d4596963c6d1c.png",
+          "sha256": "f76ce4ece8d65973c117de554074e2edfa12e4679e71aea96f0d4596963c6d1c",
+          "size": 13416,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-f7d633f01736781f07aca6242d3303b5942caa11fd70a9ab09624473a487a78c.png",
+          "name": "habesha-f7d633f01736781f07aca6242d3303b5942caa11fd70a9ab09624473a487a78c.png",
+          "sha256": "f7d633f01736781f07aca6242d3303b5942caa11fd70a9ab09624473a487a78c",
+          "size": 201879,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-f84c898c3eba36feb84c41b022d349c16f676c083082159b9e7145c2c5d5c03a.mp3",
+          "name": "habesha-f84c898c3eba36feb84c41b022d349c16f676c083082159b9e7145c2c5d5c03a.mp3",
+          "sha256": "f84c898c3eba36feb84c41b022d349c16f676c083082159b9e7145c2c5d5c03a",
+          "size": 70404,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-f8de1cd7e845c067d9e2b16a2dc4ae9c0f8c0e41716ce8a8d652742630486c2e.png",
+          "name": "habesha-f8de1cd7e845c067d9e2b16a2dc4ae9c0f8c0e41716ce8a8d652742630486c2e.png",
+          "sha256": "f8de1cd7e845c067d9e2b16a2dc4ae9c0f8c0e41716ce8a8d652742630486c2e",
+          "size": 6920,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-f902f7a96f385811c099ac11f478b90df201b1d7390bd1beab4587ad12c4f25a.png",
+          "name": "habesha-f902f7a96f385811c099ac11f478b90df201b1d7390bd1beab4587ad12c4f25a.png",
+          "sha256": "f902f7a96f385811c099ac11f478b90df201b1d7390bd1beab4587ad12c4f25a",
+          "size": 8121,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-f95f962c773e0d860f1012c69ba7beeeefde66e66ebac8b0fa607f735133e937.png",
+          "name": "habesha-f95f962c773e0d860f1012c69ba7beeeefde66e66ebac8b0fa607f735133e937.png",
+          "sha256": "f95f962c773e0d860f1012c69ba7beeeefde66e66ebac8b0fa607f735133e937",
+          "size": 17529,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-f983c8f0cd1d0efb461b680be33b01d5aefca3fcc7a7d85b0d466b8f7f2909a9.png",
+          "name": "habesha-f983c8f0cd1d0efb461b680be33b01d5aefca3fcc7a7d85b0d466b8f7f2909a9.png",
+          "sha256": "f983c8f0cd1d0efb461b680be33b01d5aefca3fcc7a7d85b0d466b8f7f2909a9",
+          "size": 2304,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-fb89a41715e75dfa0494dacdc31377eb52134cfb78ac41d01e8eb5b71b7776fe.png",
+          "name": "habesha-fb89a41715e75dfa0494dacdc31377eb52134cfb78ac41d01e8eb5b71b7776fe.png",
+          "sha256": "fb89a41715e75dfa0494dacdc31377eb52134cfb78ac41d01e8eb5b71b7776fe",
+          "size": 208186,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-fd2b015539e8c56fd278986db798838693e8bc3863867f5a0a4f8956823a7489.png",
+          "name": "habesha-fd2b015539e8c56fd278986db798838693e8bc3863867f5a0a4f8956823a7489.png",
+          "sha256": "fd2b015539e8c56fd278986db798838693e8bc3863867f5a0a4f8956823a7489",
+          "size": 13915,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-fe6e63ebba93f0819b417b0c56a0c5401b1e1000ca5760a7938ff29542065497.mp3",
+          "name": "habesha-fe6e63ebba93f0819b417b0c56a0c5401b1e1000ca5760a7938ff29542065497.mp3",
+          "sha256": "fe6e63ebba93f0819b417b0c56a0c5401b1e1000ca5760a7938ff29542065497",
+          "size": 22195,
+          "type": "audio/mpeg"
+        },
+        {
+          "pointer": "/assets/habesha-ff7bf7fd558ef3b091e08dac98796e779aa64b8f6ba86b3519592cfd3bd6c8ba.png",
+          "name": "habesha-ff7bf7fd558ef3b091e08dac98796e779aa64b8f6ba86b3519592cfd3bd6c8ba.png",
+          "sha256": "ff7bf7fd558ef3b091e08dac98796e779aa64b8f6ba86b3519592cfd3bd6c8ba",
+          "size": 623,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-intro-caps-33e4ace2ca2b16d6e9d2dece292e599e0afdc10196a13987a47a11d9c0dc69d9.otf",
+          "name": "habesha-intro-caps-33e4ace2ca2b16d6e9d2dece292e599e0afdc10196a13987a47a11d9c0dc69d9.otf",
+          "sha256": "33e4ace2ca2b16d6e9d2dece292e599e0afdc10196a13987a47a11d9c0dc69d9",
+          "size": 48796,
+          "type": "font/otf"
+        },
+        {
+          "pointer": "/assets/habesha-intro-regular-8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+          "name": "habesha-intro-regular-8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+          "sha256": "8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390",
+          "size": 90504,
+          "type": "font/otf"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-00f585dd39abaa7b30dfa584f52afa5313a7a24b4d7e8068e310945d114a88d2.png",
+          "name": "habesha-landscape-00f585dd39abaa7b30dfa584f52afa5313a7a24b4d7e8068e310945d114a88d2.png",
+          "sha256": "00f585dd39abaa7b30dfa584f52afa5313a7a24b4d7e8068e310945d114a88d2",
+          "size": 810,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-1021262a5cb09267e330352674a38783aaedad5e48c6608218fdb2482e5bc820.png",
+          "name": "habesha-landscape-1021262a5cb09267e330352674a38783aaedad5e48c6608218fdb2482e5bc820.png",
+          "sha256": "1021262a5cb09267e330352674a38783aaedad5e48c6608218fdb2482e5bc820",
+          "size": 22134,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-1074646a88da269afa245860edf13fe43acd9eea29b92a7624a63cd2e43f8136.png",
+          "name": "habesha-landscape-1074646a88da269afa245860edf13fe43acd9eea29b92a7624a63cd2e43f8136.png",
+          "sha256": "1074646a88da269afa245860edf13fe43acd9eea29b92a7624a63cd2e43f8136",
+          "size": 68616,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-14b7784ef4b9f07720a66d643688317fe9045728cefafcf95ed815c0974333ab.png",
+          "name": "habesha-landscape-14b7784ef4b9f07720a66d643688317fe9045728cefafcf95ed815c0974333ab.png",
+          "sha256": "14b7784ef4b9f07720a66d643688317fe9045728cefafcf95ed815c0974333ab",
+          "size": 2546,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-1bb0e628136eae36c83e6e1597bb512395a9928c671cadccdd9d457095102eb8.png",
+          "name": "habesha-landscape-1bb0e628136eae36c83e6e1597bb512395a9928c671cadccdd9d457095102eb8.png",
+          "sha256": "1bb0e628136eae36c83e6e1597bb512395a9928c671cadccdd9d457095102eb8",
+          "size": 32613,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-1bbaadd40d8d2057ba75d0c4a0b31b82fd8109b7d896e51923ebd07ff44eedf5.png",
+          "name": "habesha-landscape-1bbaadd40d8d2057ba75d0c4a0b31b82fd8109b7d896e51923ebd07ff44eedf5.png",
+          "sha256": "1bbaadd40d8d2057ba75d0c4a0b31b82fd8109b7d896e51923ebd07ff44eedf5",
+          "size": 154,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-280f0fc2338a741449bbfe67ba70eb2119a4daca863ba7a0553e4a18dc1b2f22.png",
+          "name": "habesha-landscape-280f0fc2338a741449bbfe67ba70eb2119a4daca863ba7a0553e4a18dc1b2f22.png",
+          "sha256": "280f0fc2338a741449bbfe67ba70eb2119a4daca863ba7a0553e4a18dc1b2f22",
+          "size": 33898,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-334662a8797fbf308c76390f5b382592a4d0460e943bbc64915a90754b17ae48.png",
+          "name": "habesha-landscape-334662a8797fbf308c76390f5b382592a4d0460e943bbc64915a90754b17ae48.png",
+          "sha256": "334662a8797fbf308c76390f5b382592a4d0460e943bbc64915a90754b17ae48",
+          "size": 41397,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-3a92fc2eabf8c4f2204cd1bedaff96d9761d11c6f32dd9aac1903fcf5a75244c.png",
+          "name": "habesha-landscape-3a92fc2eabf8c4f2204cd1bedaff96d9761d11c6f32dd9aac1903fcf5a75244c.png",
+          "sha256": "3a92fc2eabf8c4f2204cd1bedaff96d9761d11c6f32dd9aac1903fcf5a75244c",
+          "size": 2939,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-3b92d32e94bbfcd01e5f9d590e2ebac6dd3bbbefa22dada0f7c1f7550cd2ef0e.png",
+          "name": "habesha-landscape-3b92d32e94bbfcd01e5f9d590e2ebac6dd3bbbefa22dada0f7c1f7550cd2ef0e.png",
+          "sha256": "3b92d32e94bbfcd01e5f9d590e2ebac6dd3bbbefa22dada0f7c1f7550cd2ef0e",
+          "size": 759,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-42325a84b52382961387a1502aa93659e0f29c04bf1a9c1ef500d46f8463ae7e.png",
+          "name": "habesha-landscape-42325a84b52382961387a1502aa93659e0f29c04bf1a9c1ef500d46f8463ae7e.png",
+          "sha256": "42325a84b52382961387a1502aa93659e0f29c04bf1a9c1ef500d46f8463ae7e",
+          "size": 69660,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-42f5ad58f49609f826dbaaf4e300cab4f25d73aa2dc6a7197b4e5fadbaf9cf77.png",
+          "name": "habesha-landscape-42f5ad58f49609f826dbaaf4e300cab4f25d73aa2dc6a7197b4e5fadbaf9cf77.png",
+          "sha256": "42f5ad58f49609f826dbaaf4e300cab4f25d73aa2dc6a7197b4e5fadbaf9cf77",
+          "size": 8162,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-44e4132742316a593901bc23241a4a0e72677690b3591e10ad50b0600e5f205e.png",
+          "name": "habesha-landscape-44e4132742316a593901bc23241a4a0e72677690b3591e10ad50b0600e5f205e.png",
+          "sha256": "44e4132742316a593901bc23241a4a0e72677690b3591e10ad50b0600e5f205e",
+          "size": 14138,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-4f4e2e1ef3a33e8eeecbf6091d18d70031a0134311d35a2f770e2444154c48a5.png",
+          "name": "habesha-landscape-4f4e2e1ef3a33e8eeecbf6091d18d70031a0134311d35a2f770e2444154c48a5.png",
+          "sha256": "4f4e2e1ef3a33e8eeecbf6091d18d70031a0134311d35a2f770e2444154c48a5",
+          "size": 11687,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-4feb33dbcdd1ccea3a95aabc61af5a01cd244d40cbf81b5a718427dbceea52b3.png",
+          "name": "habesha-landscape-4feb33dbcdd1ccea3a95aabc61af5a01cd244d40cbf81b5a718427dbceea52b3.png",
+          "sha256": "4feb33dbcdd1ccea3a95aabc61af5a01cd244d40cbf81b5a718427dbceea52b3",
+          "size": 67801,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-5063e7faff03d257f307a8a03a8c508573b1030e89d1b990eabd2fcba84c442e.png",
+          "name": "habesha-landscape-5063e7faff03d257f307a8a03a8c508573b1030e89d1b990eabd2fcba84c442e.png",
+          "sha256": "5063e7faff03d257f307a8a03a8c508573b1030e89d1b990eabd2fcba84c442e",
+          "size": 56432,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-50d9918ee27d2da86cb736267da8d916dd5d6242928b5c9cd0bd9868c85b99f4.png",
+          "name": "habesha-landscape-50d9918ee27d2da86cb736267da8d916dd5d6242928b5c9cd0bd9868c85b99f4.png",
+          "sha256": "50d9918ee27d2da86cb736267da8d916dd5d6242928b5c9cd0bd9868c85b99f4",
+          "size": 76838,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-59267f0a2a8449218461e79639da26372a58fbb5c8e5c42dec338871a2ccf716.png",
+          "name": "habesha-landscape-59267f0a2a8449218461e79639da26372a58fbb5c8e5c42dec338871a2ccf716.png",
+          "sha256": "59267f0a2a8449218461e79639da26372a58fbb5c8e5c42dec338871a2ccf716",
+          "size": 9142,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-59fa80f36460d1f1cd86479aa53db6455a95457717154ae6d4bba20ede78f817.png",
+          "name": "habesha-landscape-59fa80f36460d1f1cd86479aa53db6455a95457717154ae6d4bba20ede78f817.png",
+          "sha256": "59fa80f36460d1f1cd86479aa53db6455a95457717154ae6d4bba20ede78f817",
+          "size": 9807,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-64f6b8ac8153b421432c4d0c63824c86207b017d74e7ae25a01a15f7f98031be.png",
+          "name": "habesha-landscape-64f6b8ac8153b421432c4d0c63824c86207b017d74e7ae25a01a15f7f98031be.png",
+          "sha256": "64f6b8ac8153b421432c4d0c63824c86207b017d74e7ae25a01a15f7f98031be",
+          "size": 47514,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-66cbc3d7bee8b91036867ba37289cb1b985a06c02059c983f89ae7f311fee357.png",
+          "name": "habesha-landscape-66cbc3d7bee8b91036867ba37289cb1b985a06c02059c983f89ae7f311fee357.png",
+          "sha256": "66cbc3d7bee8b91036867ba37289cb1b985a06c02059c983f89ae7f311fee357",
+          "size": 26137,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-67fefd9553b6e21a346eb9665614bd3a1bc2ebba1fc8d3206c208c3dd1c4dd00.png",
+          "name": "habesha-landscape-67fefd9553b6e21a346eb9665614bd3a1bc2ebba1fc8d3206c208c3dd1c4dd00.png",
+          "sha256": "67fefd9553b6e21a346eb9665614bd3a1bc2ebba1fc8d3206c208c3dd1c4dd00",
+          "size": 12252,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-6a32257c4a41b87ca2709f1a23288e52156619c25661e752981c3c51956a6ea0.png",
+          "name": "habesha-landscape-6a32257c4a41b87ca2709f1a23288e52156619c25661e752981c3c51956a6ea0.png",
+          "sha256": "6a32257c4a41b87ca2709f1a23288e52156619c25661e752981c3c51956a6ea0",
+          "size": 36614,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-6bc1e50ba5ddcec4ca52f16bfaa1bafe12cff5863ca12d8ed11b8aa4934c747d.png",
+          "name": "habesha-landscape-6bc1e50ba5ddcec4ca52f16bfaa1bafe12cff5863ca12d8ed11b8aa4934c747d.png",
+          "sha256": "6bc1e50ba5ddcec4ca52f16bfaa1bafe12cff5863ca12d8ed11b8aa4934c747d",
+          "size": 47346,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-6cbb076be6ae7812a5fbc75aceaa8cea9ad32bcb2a2a1169537cf36298a98daa.png",
+          "name": "habesha-landscape-6cbb076be6ae7812a5fbc75aceaa8cea9ad32bcb2a2a1169537cf36298a98daa.png",
+          "sha256": "6cbb076be6ae7812a5fbc75aceaa8cea9ad32bcb2a2a1169537cf36298a98daa",
+          "size": 63552,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-703e7c83112f87ce0ef6dc4cfd083404bd5fa32842288b6d8140ad991aadfe91.png",
+          "name": "habesha-landscape-703e7c83112f87ce0ef6dc4cfd083404bd5fa32842288b6d8140ad991aadfe91.png",
+          "sha256": "703e7c83112f87ce0ef6dc4cfd083404bd5fa32842288b6d8140ad991aadfe91",
+          "size": 5480,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-74fdee4755eb0029eab7a48b0dc86a7883256fc587811b83e619169a6c470032.png",
+          "name": "habesha-landscape-74fdee4755eb0029eab7a48b0dc86a7883256fc587811b83e619169a6c470032.png",
+          "sha256": "74fdee4755eb0029eab7a48b0dc86a7883256fc587811b83e619169a6c470032",
+          "size": 43495,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-8684dd0bf06d828eb90ce6959338e4976f9383324aab92735d28132372b3378e.png",
+          "name": "habesha-landscape-8684dd0bf06d828eb90ce6959338e4976f9383324aab92735d28132372b3378e.png",
+          "sha256": "8684dd0bf06d828eb90ce6959338e4976f9383324aab92735d28132372b3378e",
+          "size": 130,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-88fef49dda9b8e4d85f6207c181abc91491e9d3e43fcb02aea528d5874361783.png",
+          "name": "habesha-landscape-88fef49dda9b8e4d85f6207c181abc91491e9d3e43fcb02aea528d5874361783.png",
+          "sha256": "88fef49dda9b8e4d85f6207c181abc91491e9d3e43fcb02aea528d5874361783",
+          "size": 30779,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-8bc88647c70849daa53463d5715c2c98a628da71bbb0b19978bbcfe2c668a7d4.jpg",
+          "name": "habesha-landscape-8bc88647c70849daa53463d5715c2c98a628da71bbb0b19978bbcfe2c668a7d4.jpg",
+          "sha256": "8bc88647c70849daa53463d5715c2c98a628da71bbb0b19978bbcfe2c668a7d4",
+          "size": 844413,
+          "type": "image/jpeg"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-9e16e6eb5c1c35b5df1ff063199b542e26a0baac1722ee8ceb62e9fdac91a95b.png",
+          "name": "habesha-landscape-9e16e6eb5c1c35b5df1ff063199b542e26a0baac1722ee8ceb62e9fdac91a95b.png",
+          "sha256": "9e16e6eb5c1c35b5df1ff063199b542e26a0baac1722ee8ceb62e9fdac91a95b",
+          "size": 11248,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-a6f01b296403f1c2fe0f905aec0d4c67afed2ee60d1dfc4668788d968762380a.png",
+          "name": "habesha-landscape-a6f01b296403f1c2fe0f905aec0d4c67afed2ee60d1dfc4668788d968762380a.png",
+          "sha256": "a6f01b296403f1c2fe0f905aec0d4c67afed2ee60d1dfc4668788d968762380a",
+          "size": 31256,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-b319fa369613a19fefb12e8fd1cfc2a0ad670f87f146221e2bfbe34dd8481f86.png",
+          "name": "habesha-landscape-b319fa369613a19fefb12e8fd1cfc2a0ad670f87f146221e2bfbe34dd8481f86.png",
+          "sha256": "b319fa369613a19fefb12e8fd1cfc2a0ad670f87f146221e2bfbe34dd8481f86",
+          "size": 54466,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-b480c33d80537e00a5cca307e23b819a859cf8d1f89ad1e85e895e42e80ed7e8.png",
+          "name": "habesha-landscape-b480c33d80537e00a5cca307e23b819a859cf8d1f89ad1e85e895e42e80ed7e8.png",
+          "sha256": "b480c33d80537e00a5cca307e23b819a859cf8d1f89ad1e85e895e42e80ed7e8",
+          "size": 19219,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-ba32d0551c1e0279771f81ca92daa2ffe6a7604b45b8fe5e01015f2bf58fa123.png",
+          "name": "habesha-landscape-ba32d0551c1e0279771f81ca92daa2ffe6a7604b45b8fe5e01015f2bf58fa123.png",
+          "sha256": "ba32d0551c1e0279771f81ca92daa2ffe6a7604b45b8fe5e01015f2bf58fa123",
+          "size": 9446,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-baea47ceaaddbd1cdcf6014a64544cb2bb20263c71453bd4e2ceade08b300bb5.png",
+          "name": "habesha-landscape-baea47ceaaddbd1cdcf6014a64544cb2bb20263c71453bd4e2ceade08b300bb5.png",
+          "sha256": "baea47ceaaddbd1cdcf6014a64544cb2bb20263c71453bd4e2ceade08b300bb5",
+          "size": 55272,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-bfc3ae66400f3f493546ee0b62c0f6c661a23f9d2e133f74f19f8e43069388c9.png",
+          "name": "habesha-landscape-bfc3ae66400f3f493546ee0b62c0f6c661a23f9d2e133f74f19f8e43069388c9.png",
+          "sha256": "bfc3ae66400f3f493546ee0b62c0f6c661a23f9d2e133f74f19f8e43069388c9",
+          "size": 7576,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-bfeee6ce6059c68a1dd75632f60d5f973b704f215e672b6245de7654c56b6849.png",
+          "name": "habesha-landscape-bfeee6ce6059c68a1dd75632f60d5f973b704f215e672b6245de7654c56b6849.png",
+          "sha256": "bfeee6ce6059c68a1dd75632f60d5f973b704f215e672b6245de7654c56b6849",
+          "size": 11107,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-c608fa46db10f11ea583335ac7760ee61b5061998ed7cb04db84cfcad3562613.png",
+          "name": "habesha-landscape-c608fa46db10f11ea583335ac7760ee61b5061998ed7cb04db84cfcad3562613.png",
+          "sha256": "c608fa46db10f11ea583335ac7760ee61b5061998ed7cb04db84cfcad3562613",
+          "size": 10776,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-c6718f622c82c52453e198a6faed7e1e72d25fb939bc9f59ada8a02f41b07346.png",
+          "name": "habesha-landscape-c6718f622c82c52453e198a6faed7e1e72d25fb939bc9f59ada8a02f41b07346.png",
+          "sha256": "c6718f622c82c52453e198a6faed7e1e72d25fb939bc9f59ada8a02f41b07346",
+          "size": 55707,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-cb1b77e1bd3f49962a29d59f2895d3d73bf79c9825de3938ea4d003d917f86aa.png",
+          "name": "habesha-landscape-cb1b77e1bd3f49962a29d59f2895d3d73bf79c9825de3938ea4d003d917f86aa.png",
+          "sha256": "cb1b77e1bd3f49962a29d59f2895d3d73bf79c9825de3938ea4d003d917f86aa",
+          "size": 1048,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-cc092a3921f8f670fe19174734338c162510cb16bc1caf807001bc3606abeaf8.png",
+          "name": "habesha-landscape-cc092a3921f8f670fe19174734338c162510cb16bc1caf807001bc3606abeaf8.png",
+          "sha256": "cc092a3921f8f670fe19174734338c162510cb16bc1caf807001bc3606abeaf8",
+          "size": 62906,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-cc8c8d7cd44edd24659b4cf98e20ffc48541939c4b2b608b0dc0565591118f94.png",
+          "name": "habesha-landscape-cc8c8d7cd44edd24659b4cf98e20ffc48541939c4b2b608b0dc0565591118f94.png",
+          "sha256": "cc8c8d7cd44edd24659b4cf98e20ffc48541939c4b2b608b0dc0565591118f94",
+          "size": 3578,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-cf7b75235012c266ed7be7c86377bdc87ebd1dff68eb49256b04c22f0bc7ced8.png",
+          "name": "habesha-landscape-cf7b75235012c266ed7be7c86377bdc87ebd1dff68eb49256b04c22f0bc7ced8.png",
+          "sha256": "cf7b75235012c266ed7be7c86377bdc87ebd1dff68eb49256b04c22f0bc7ced8",
+          "size": 16503,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-d223b6a87ede833ffd8fd0bc881953e4a9c47eff7778237d702f5493101170b8.png",
+          "name": "habesha-landscape-d223b6a87ede833ffd8fd0bc881953e4a9c47eff7778237d702f5493101170b8.png",
+          "sha256": "d223b6a87ede833ffd8fd0bc881953e4a9c47eff7778237d702f5493101170b8",
+          "size": 4856,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-d3bfe0f9b5550e88f8faddeea96cd9d42765f5aac6781c93e8e16ba6f1784343.png",
+          "name": "habesha-landscape-d3bfe0f9b5550e88f8faddeea96cd9d42765f5aac6781c93e8e16ba6f1784343.png",
+          "sha256": "d3bfe0f9b5550e88f8faddeea96cd9d42765f5aac6781c93e8e16ba6f1784343",
+          "size": 39071,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-d83056b7e2eb64261d037ce8a4e3fb7f71cd180eed0ffb3a5342db9ba4e08a85.png",
+          "name": "habesha-landscape-d83056b7e2eb64261d037ce8a4e3fb7f71cd180eed0ffb3a5342db9ba4e08a85.png",
+          "sha256": "d83056b7e2eb64261d037ce8a4e3fb7f71cd180eed0ffb3a5342db9ba4e08a85",
+          "size": 25467,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-d9a10ee25b3d7516c8a42458a9e5d64914c2ca952bed4816d31ec714d8b6f0ae.png",
+          "name": "habesha-landscape-d9a10ee25b3d7516c8a42458a9e5d64914c2ca952bed4816d31ec714d8b6f0ae.png",
+          "sha256": "d9a10ee25b3d7516c8a42458a9e5d64914c2ca952bed4816d31ec714d8b6f0ae",
+          "size": 10250,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-e0dd682012eba47d145b5dfe3ac994d92080391228b1fe7eed3d7896c35d1d02.png",
+          "name": "habesha-landscape-e0dd682012eba47d145b5dfe3ac994d92080391228b1fe7eed3d7896c35d1d02.png",
+          "sha256": "e0dd682012eba47d145b5dfe3ac994d92080391228b1fe7eed3d7896c35d1d02",
+          "size": 772,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-e8a445f91c990b5f7f383d0c0e0e6aaf875d887ac9adda4901c2c03e747b4c22.png",
+          "name": "habesha-landscape-e8a445f91c990b5f7f383d0c0e0e6aaf875d887ac9adda4901c2c03e747b4c22.png",
+          "sha256": "e8a445f91c990b5f7f383d0c0e0e6aaf875d887ac9adda4901c2c03e747b4c22",
+          "size": 63667,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-eb1f9ac90adfbb83cc6e08f86c0cff7f8efb2b9bb0d44c10950b9611487d10c3.png",
+          "name": "habesha-landscape-eb1f9ac90adfbb83cc6e08f86c0cff7f8efb2b9bb0d44c10950b9611487d10c3.png",
+          "sha256": "eb1f9ac90adfbb83cc6e08f86c0cff7f8efb2b9bb0d44c10950b9611487d10c3",
+          "size": 37536,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-ecc46af76a9bc7f3e74390717e86996fecd833d9cf5514bcaf72c1f07c5e0de0.png",
+          "name": "habesha-landscape-ecc46af76a9bc7f3e74390717e86996fecd833d9cf5514bcaf72c1f07c5e0de0.png",
+          "sha256": "ecc46af76a9bc7f3e74390717e86996fecd833d9cf5514bcaf72c1f07c5e0de0",
+          "size": 574533,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/habesha-landscape-fbd0183ca073298548f2c87ef3c3d1aa2c051d91e67914cbf886ba3c0e7d307a.png",
+          "name": "habesha-landscape-fbd0183ca073298548f2c87ef3c3d1aa2c051d91e67914cbf886ba3c0e7d307a.png",
+          "sha256": "fbd0183ca073298548f2c87ef3c3d1aa2c051d91e67914cbf886ba3c0e7d307a",
+          "size": 11043,
+          "type": "image/png"
+        },
+        {
+          "pointer": "/assets/official-startup-logo.gif",
+          "name": "official-startup-logo.gif",
+          "sha256": "4d5662742ebb6a6c564a9c225040c034062c1fdc7d4e12e0b1f227350ad26c99",
+          "size": 46937,
+          "type": "image/gif"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-footer-win.png",
+          "name": "habesha-win-desktop-footer-win.png",
+          "sha256": "9f1e156a06f901bc6e7d8cb05da9dff6c7e51c07e93be37ff8ccb785e3e5ede6",
+          "size": 35350,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-icon-0.png",
+          "name": "habesha-win-desktop-icon-0.png",
+          "sha256": "b8c1963038ab657228bdd6d7a339f54a613090ba2e47ee2c6417a2e564488a6b",
+          "size": 2681,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-icon-1.png",
+          "name": "habesha-win-desktop-icon-1.png",
+          "sha256": "337ff591b429b2d41df2d880eaf0cd63f08b5c9a1ac0e7ac68d6c8a31f543ac7",
+          "size": 2947,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-icon-2.png",
+          "name": "habesha-win-desktop-icon-2.png",
+          "sha256": "49d55450f683166e7289740afceb631e7cff3c8e69f5610efd978a3ea3eada07",
+          "size": 4069,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-icon-3.png",
+          "name": "habesha-win-desktop-icon-3.png",
+          "sha256": "a9ae802cf64346b42fb1417c3db9950634ac63a3c2593e455cd5d876400541bb",
+          "size": 3403,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-icon-4.png",
+          "name": "habesha-win-desktop-icon-4.png",
+          "sha256": "74344f330c42a64781197a37ae0a25a0c84ba50c42c077eeca833f95ea7e75fd",
+          "size": 2805,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-icon-5.png",
+          "name": "habesha-win-desktop-icon-5.png",
+          "sha256": "f163dcfa21583f085642de836125cae09a58887b5a4e5c234e6930bfedb7e0e2",
+          "size": 3498,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-icon-6.png",
+          "name": "habesha-win-desktop-icon-6.png",
+          "sha256": "76cad5a47b5d5416a268d7b0f7c738727d539086b072e7080bad0b786d23bb94",
+          "size": 4593,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-icon-7.png",
+          "name": "habesha-win-desktop-icon-7.png",
+          "sha256": "c9d1bf6974fe887dba27c8f00a2bf764dd989cee8a16fcc5c629b95c8c429c09",
+          "size": 4485,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-icon-8.png",
+          "name": "habesha-win-desktop-icon-8.png",
+          "sha256": "9db07bf480e5a88c15d970224ed70cabaf7ddb4ebf683a9c9647e6ba356cab6c",
+          "size": 4070,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-line-1.png",
+          "name": "habesha-win-desktop-line-1.png",
+          "sha256": "9090ee510f1c132e4bf079773504879e8d004b1b55cf4957130440317bda38cf",
+          "size": 4997,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-line-2.png",
+          "name": "habesha-win-desktop-line-2.png",
+          "sha256": "81d5dbc41c98f6a78bef9811b471f30633612e9c066da86913167a91282facf0",
+          "size": 4238,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-line-3.png",
+          "name": "habesha-win-desktop-line-3.png",
+          "sha256": "9d7a5908b6cd2d8a7fbd79d0eb13a99c49fa5c9bf7ceef6ac8f1be62a113fade",
+          "size": 4243,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-line-4.png",
+          "name": "habesha-win-desktop-line-4.png",
+          "sha256": "6e758e31276c065d0800ed31cdeccf3d8d5a7861a04b70401fea3adc0aa9f6fb",
+          "size": 32419,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-desktop-line-5.png",
+          "name": "habesha-win-desktop-line-5.png",
+          "sha256": "957a7a161b7d957aff876d06a96ea4968c7d8ad7b57691a08f5b14104e41e397",
+          "size": 24380,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-footer-win.png",
+          "name": "habesha-win-footer-win.png",
+          "sha256": "8a3b7b4891c1b0c7e2c768e52dcef4af9aa2cfca4b0cc423f83a0e91e1bb2bbf",
+          "size": 9646,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-icon-0.png",
+          "name": "habesha-win-icon-0.png",
+          "sha256": "063757a5441b40e205806b9806d6b35c5dee687fc861ffde9fe9321425818c2c",
+          "size": 1833,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-icon-1.png",
+          "name": "habesha-win-icon-1.png",
+          "sha256": "09386bbfe514ae402b4a9a1727d142fa5308bd55e3169baecb850d82a40da4b4",
+          "size": 1777,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-icon-2.png",
+          "name": "habesha-win-icon-2.png",
+          "sha256": "edebf924d7dde8aafa4ec739d3f7a0af4095f60824a2191950b041212ead8ba2",
+          "size": 2553,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-icon-3.png",
+          "name": "habesha-win-icon-3.png",
+          "sha256": "2644ea43bee6fdd2d723a9f6af0b21f68a6fdecba125f227ff298b9636fbd201",
+          "size": 2108,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-icon-4.png",
+          "name": "habesha-win-icon-4.png",
+          "sha256": "4d373a973349c074af34fdb58225810e4834f917d5d0cb2e0feae808ecf7cf49",
+          "size": 1821,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-icon-5.png",
+          "name": "habesha-win-icon-5.png",
+          "sha256": "6e2b0fb0d0a34a8f384cec60f35bb02a43db4524103cdf172620d88ef01b4a6d",
+          "size": 2186,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-icon-6.png",
+          "name": "habesha-win-icon-6.png",
+          "sha256": "50453b23acfe4775050a6018dba970246324ac7adeefd8fca52e1ff04e3f5649",
+          "size": 2467,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-icon-7.png",
+          "name": "habesha-win-icon-7.png",
+          "sha256": "bef2411431e89c1a0c786babbce795b8bd295a426f234f7eefed076f00b28140",
+          "size": 2765,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-icon-8.png",
+          "name": "habesha-win-icon-8.png",
+          "sha256": "2b1ccf49f5e9817c6e21384ae37c726bea12896aeb93ac184cc70dcd333690c9",
+          "size": 2497,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-line-1.png",
+          "name": "habesha-win-line-1.png",
+          "sha256": "9d00cf2d21491666357ff748dbebd12375ec6e7c5748823c11d7cdf7ef738ae5",
+          "size": 1516,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-line-2.png",
+          "name": "habesha-win-line-2.png",
+          "sha256": "7975160cc4850e40aa527c90edc00da62bb09ca804df7baab34a49b6be66f283",
+          "size": 1367,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-line-3.png",
+          "name": "habesha-win-line-3.png",
+          "sha256": "e012afb3293963924f43652281800c515ce3148ea53245b67276e005c4ea1250",
+          "size": 1374,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-0.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-line-4.png",
+          "name": "habesha-win-line-4.png",
+          "sha256": "4d2c28eadc1ccad97d062767ce0de067424f0224fa4a26dcf599df2f448ed664",
+          "size": 13951,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-1.png"
+        },
+        {
+          "pointer": "/assets/habesha-win-line-5.png",
+          "name": "habesha-win-line-5.png",
+          "sha256": "04d3a8ef511ec72040bb1387ccff17f7ea4a663f69b8afc7a2a3852bd7b31632",
+          "size": 9968,
+          "type": "image/png",
+          "source": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-1.png"
+        }
+      ],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    }
+  ],
+  "phoneObservations": [
+    {
+      "path": "codex-work/resume72-20261129/current-official-reference-20261129.json",
+      "bytes": 62920,
+      "sha256": "0acbfc2ad2f9fb4008f1a0f7102f125bf7b9f31f04a0864efec318503bf56561",
+      "verification": "inherited_current_task_observation"
+    },
+    {
+      "path": "codex-work/resume72-20261129/habesha-current-official-seven-spins-20261129.json",
+      "bytes": 16365,
+      "sha256": "01180cea799839915dc9b4d16d12cf4af084fc81de7adae17731509f52506186",
+      "verification": "inherited_current_task_observation"
+    }
+  ],
+  "features": {
+    "artwork": {
+      "state": "reported_current_phone_observation",
+      "detail": "Own portrait Ethiopian scene and 3x3 cabinet were rendered at390x844.",
+      "evidence": "codex-work/resume72-20261129/current-official-reference-20261129.json",
+      "independentlyReopenedByThisIndexer": false
+    },
+    "symbols": {
+      "state": "reported_current_phone_observation",
+      "detail": "Current own symbols and multiplier stack were visually captured.",
+      "evidence": "codex-work/resume72-20261129/current-official-reference-20261129.json",
+      "independentlyReopenedByThisIndexer": false
+    },
+    "reels_or_board": {
+      "state": "reported_current_phone_observation",
+      "detail": "Three by three reel cabinet.",
+      "evidence": "codex-work/resume72-20261129/current-official-reference-20261129.json",
+      "independentlyReopenedByThisIndexer": false
+    },
+    "multipliers": {
+      "state": "reported_current_phone_observation",
+      "detail": "Own left-side3X/5X/1X stack.",
+      "evidence": "codex-work/resume72-20261129/current-official-reference-20261129.json",
+      "independentlyReopenedByThisIndexer": false
+    },
+    "buttons": {
+      "state": "reported_current_phone_observation",
+      "detail": "AUTO/SPIN/BET and bottom meters observed in portrait.",
+      "evidence": "codex-work/resume72-20261129/current-official-reference-20261129.json",
+      "independentlyReopenedByThisIndexer": false
+    },
+    "tap_animation": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "audio": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "settings": {
+      "state": "reported_current_phone_observation",
+      "detail": "Sound/settings and separate paytable were opened; see exact per-viewport scope in source.",
+      "evidence": "codex-work/resume72-20261129/current-official-reference-20261129.json",
+      "independentlyReopenedByThisIndexer": false
+    },
+    "startup": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "autoplay": {
+      "state": "reported_current_phone_observation",
+      "detail": "Own AUTO modal observed; START PLAY is separate.",
+      "evidence": "codex-work/resume72-20261129/current-official-reference-20261129.json",
+      "independentlyReopenedByThisIndexer": false
+    },
+    "rules": {
+      "state": "not_verified_for_current_mobile"
+    }
+  },
+  "gaps": [
+    "No game is accepted from this index, asset counts, cards or unit tests."
+  ],
+  "providerRuntimeSourceCopiedByThisCollection": false,
+  "sourceIdentityRule": "No name-derived IDs, guessed endpoints, or other-game media substitution."
+}

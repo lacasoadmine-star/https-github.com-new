@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "game": "PopX",
+  "capturedAt": "2026-11-29T01:13:09.900Z",
+  "sourcePins": [
+    {
+      "name": "PopX.js",
+      "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.js",
+      "bytes": 330050,
+      "sha256": "1d9dae686de1debb1e5a2cbd1590c9e0de15389d363f3f450285ac00518e3348"
+    },
+    {
+      "name": "hub.js",
+      "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/hub.js",
+      "bytes": 19514,
+      "sha256": "44db737b13ed12ed5d6999790b7bfa650ddd6eda0e99d7f068c51807ebf942b8"
+    },
+    {
+      "name": "PopX.board.js",
+      "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.board.js",
+      "bytes": 191825,
+      "sha256": "1a7b456b078e4b56714b488e978d4af8b1f08b9416d6a028e2892d08d52b61a5"
+    }
+  ],
+  "cssSource": {
+    "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Styles/PopX.new.css",
+    "sha256": "cde040cea462d7ec80c4a459528b5aae621caf130e6c54fb850a5369656234f4",
+    "bytes": 390529
+  },
+  "formulas": {
+    "wideDesktopBoardWidth": "min(100cqw, (100cqh - 16px) / (860 / 1016 + 0.16), 760px)",
+    "wideDesktopBoardAspect": "1016 / 860",
+    "wideDesktopBoardMarginTop": "0.16 * board width",
+    "phoneWidthAt390": "106vw; margin-inline:-3vw; aspect1016/860",
+    "drawGeometry": "W=round(boardRect.width); H=round(boardRect.height); headroom=round(100*W/836)",
+    "grid": {
+      "columns": 6,
+      "rows": 5,
+      "left": "0.041*W",
+      "maskTop": "0.119*H",
+      "symbolTop": "0.119*H + 3 CSS px",
+      "width": "(1-.041-.042)*W",
+      "height": "(1-.119-.148)*H",
+      "maskBleedX": "0.041*W"
+    },
+    "decor": {
+      "scale": "W/836",
+      "left": {
+        "file": "new-board-pomegranate.png",
+        "natural": {
+          "width": 127,
+          "height": 103
+        },
+        "x": "62*scale",
+        "y": "-12*scale",
+        "width": "127*.95*scale",
+        "height": "103*.95*scale"
+      },
+      "right": {
+        "file": "new-board-multi.png",
+        "natural": {
+          "width": 206,
+          "height": 159
+        },
+        "x": "W - 206*scale - 15*scale",
+        "y": "-85*scale",
+        "width": "206*scale",
+        "height": "159*scale"
+      }
+    },
+    "readouts": {
+      "top": {
+        "x": "W*.5",
+        "y": "H*.075",
+        "height": "H*.06"
+      },
+      "bottom": {
+        "x": "W*.5",
+        "y": "H*.93-1",
+        "height": "H*.07"
+      }
+    },
+    "mobileBudget": "max(180, floor(viewportHeight - topbarHeight - dockRestHeight - dockGap - stagePaddingY - statsPeek - browserChrome)); dockRestHeight includes scroll collapse restoration",
+    "compactCondition": "stageWidth*(860/1016) > stageContentHeight*.98; height<700 fallback only when stage measurements unavailable"
+  },
+  "presentationFacts": {
+    "desktopTint": "play::before rgba(57,10,101,.6)",
+    "mobileTint": "No play::before; body#6b5ba2",
+    "desktopBackground": "bgDesk.png cover center bottom",
+    "phoneBackground": "WebP/bg.png cover center top",
+    "buttonGoldBase": "glow-gold-90.svg, 50%6.9%, 125%193.5%, no-repeat over rgba(255,218,117,.6)",
+    "buttonTexture": "tex-gold.png ::before, center/cover, scaleX(-1), opacity.12",
+    "buttonBorder": "1px solid rgba(255,255,255,.5); radius16px",
+    "buttonShadow": "0 5px12px rgba(255,227,143,.4), inset0 0 12px3px #ffe9a7",
+    "buttonLabel": "#8b643e",
+    "buttonValue": "#fff",
+    "panelGlass": "radial-gradient(103.42%41.12% at50%-21.4%, rgba(182,175,235,.22)0%, rgba(253,169,199,.22)50%, rgba(120,67,211,.22)100%), rgba(76,71,129,.8)"
+  },
+  "limitations": [
+    "Computed idle gold Bet palette observed; red/green active palettes were not sampled by changing native classes.",
+    "Board/ornaments are drawn into canvas; DOM image/background/pseudo-element bounds do not represent the board art.",
+    "390\u00d7844 is a resized desktop browser viewport, devicePixelRatio1."
+  ],
+  "desktop": {
+    "viewport": {
+      "width": 1280,
+      "height": 800,
+      "dpr": 1
+    },
+    "nodes": [
+      {
+        "tag": "MAIN",
+        "id": "game",
+        "className": "app game is-board-pc",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 800
+        },
+        "css": {
+          "width": "1280px",
+          "height": "800px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgb(27, 26, 26) url(\"https://static.ssg-public.com/cache/b4/XGames/Content/Images/PopX/New/bgDesk.png\") no-repeat scroll 50% 100% / cover padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "hidden"
+        }
+      },
+      {
+        "tag": "SECTION",
+        "id": "",
+        "className": "play",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 912,
+          "height": 800
+        },
+        "css": {
+          "width": "912px",
+          "height": "800px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        },
+        "before": {
+          "content": "\"\"",
+          "left": "0px",
+          "right": "0px",
+          "top": "0px",
+          "bottom": "0px",
+          "width": "1280px",
+          "height": "800px",
+          "background": "rgba(57, 10, 101, 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+          "opacity": "1",
+          "transform": "none",
+          "zIndex": "2"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "className": "stage",
+        "rect": {
+          "x": 0,
+          "y": 106,
+          "width": 912,
+          "height": 510.8125
+        },
+        "css": {
+          "width": "912px",
+          "height": "494.812px",
+          "padding": "8px 0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "popxBoard",
+        "className": "popx-board",
+        "rect": {
+          "x": 218.125,
+          "y": 198.109375,
+          "width": 475.734375,
+          "height": 402.6875
+        },
+        "css": {
+          "width": "475.734px",
+          "height": "402.688px",
+          "padding": "0px",
+          "margin": "76.1185px 0px 0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "className": "bet-panel buttons cash-game one-bet simple",
+        "rect": {
+          "x": 60.5,
+          "y": 652.8125,
+          "width": 791,
+          "height": 107.1875
+        },
+        "css": {
+          "width": "791px",
+          "height": "107.188px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "bet-0",
+        "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+        "rect": {
+          "x": 259.25,
+          "y": 686.8125,
+          "width": 186.75,
+          "height": 72
+        },
+        "css": {
+          "width": "186.75px",
+          "height": "72px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "url(\"https://static.ssg-public.com/cache/b4/XGames/Content/Images/PopX/New/buttons/glass/glow-gold-90.svg\") no-repeat scroll 50% 6.9% / 125% 193.5% padding-box border-box, rgba(255, 218, 117, 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "1px solid rgba(255, 255, 255, 0.5)",
+          "borderRadius": "16px",
+          "boxShadow": "rgba(255, 227, 143, 0.4) 0px 5px 12px 0px, rgb(255, 233, 167) 0px 0px 12px 3px inset",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "hidden"
+        },
+        "before": {
+          "content": "\"\"",
+          "left": "-10.7031px",
+          "right": "-30.2969px",
+          "top": "0px",
+          "bottom": "0px",
+          "width": "225.75px",
+          "height": "70px",
+          "background": "rgba(0, 0, 0, 0) url(\"https://static.ssg-public.com/cache/b4/XGames/Content/Images/PopX/New/buttons/glass/tex-gold.png\") no-repeat scroll 50% 50% / cover padding-box border-box",
+          "opacity": "0.12",
+          "transform": "matrix(-1, 0, 0, 1, 0, 0)",
+          "zIndex": "0"
+        }
+      },
+      {
+        "tag": "SPAN",
+        "id": "bet-amount-0",
+        "className": "btn-bet__value place-bet1",
+        "rect": {
+          "x": 327.171875,
+          "y": 701.8125,
+          "width": 50.890625,
+          "height": 22
+        },
+        "css": {
+          "width": "50.8906px",
+          "height": "22px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "700",
+          "lineHeight": "22px",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "className": "btn-bet__label place-bet2",
+        "rect": {
+          "x": 341.53125,
+          "y": 725.8125,
+          "width": 22.1875,
+          "height": 18
+        },
+        "css": {
+          "width": "22.1875px",
+          "height": "18px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(139, 100, 62)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "18px",
+          "color": "rgb(139, 100, 62)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "className": "bet-body",
+        "rect": {
+          "x": 60.5,
+          "y": 686.8125,
+          "width": 385.5,
+          "height": 72
+        },
+        "css": {
+          "width": "385.5px",
+          "height": "72px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "button-0",
+        "className": "bet-card place-bet",
+        "rect": {
+          "x": 60.5,
+          "y": 652.8125,
+          "width": 385.5,
+          "height": 108
+        },
+        "css": {
+          "width": "385.5px",
+          "height": "108px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      }
+    ]
+  },
+  "phone": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    "nodes": [
+      {
+        "tag": "MAIN",
+        "id": "game",
+        "className": "app game",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 1143
+        },
+        "css": {
+          "width": "390px",
+          "height": "1143px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgb(27, 26, 26) url(\"https://static.ssg-public.com/cache/b4/XGames/Content/Images/PopX/New/WebP/bg.png\") no-repeat scroll 50% 0px / cover padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "SECTION",
+        "id": "",
+        "className": "play",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 803
+        },
+        "css": {
+          "width": "390px",
+          "height": "803px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "className": "stage",
+        "rect": {
+          "x": 0,
+          "y": 75.984375,
+          "width": 390,
+          "height": 523.015625
+        },
+        "css": {
+          "width": "390px",
+          "height": "523.016px",
+          "padding": "8px 0px 0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "popxBoard",
+        "className": "popx-board",
+        "rect": {
+          "x": -11.6875,
+          "y": 166.53125,
+          "width": 413.390625,
+          "height": 349.90625
+        },
+        "css": {
+          "width": "413.391px",
+          "height": "349.906px",
+          "padding": "0px",
+          "margin": "0px -11.7px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "className": "bet-panel buttons cash-game one-bet simple",
+        "rect": {
+          "x": 12,
+          "y": 611,
+          "width": 366,
+          "height": 180
+        },
+        "css": {
+          "width": "366px",
+          "height": "180px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "id": "bet-0",
+        "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+        "rect": {
+          "x": 12,
+          "y": 727,
+          "width": 170.5,
+          "height": 64
+        },
+        "css": {
+          "width": "170.5px",
+          "height": "64px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "url(\"https://static.ssg-public.com/cache/b4/XGames/Content/Images/PopX/New/buttons/glass/glow-gold-90.svg\") no-repeat scroll 50% 6.9% / 125% 193.5% padding-box border-box, rgba(255, 218, 117, 0.6) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "1px solid rgba(255, 255, 255, 0.5)",
+          "borderRadius": "16px",
+          "boxShadow": "rgba(255, 227, 143, 0.4) 0px 5px 12px 0px, rgb(255, 233, 167) 0px 0px 12px 3px inset",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "hidden"
+        },
+        "before": {
+          "content": "\"\"",
+          "left": "-9.76562px",
+          "right": "-27.625px",
+          "top": "0px",
+          "bottom": "0px",
+          "width": "205.891px",
+          "height": "62px",
+          "background": "rgba(0, 0, 0, 0) url(\"https://static.ssg-public.com/cache/b4/XGames/Content/Images/PopX/New/buttons/glass/tex-gold.png\") no-repeat scroll 50% 50% / cover padding-box border-box",
+          "opacity": "0.12",
+          "transform": "matrix(-1, 0, 0, 1, 0, 0)",
+          "zIndex": "0"
+        }
+      },
+      {
+        "tag": "SPAN",
+        "id": "bet-amount-0",
+        "className": "btn-bet__value place-bet1",
+        "rect": {
+          "x": 71.796875,
+          "y": 738,
+          "width": 50.890625,
+          "height": 22
+        },
+        "css": {
+          "width": "50.8906px",
+          "height": "22px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "700",
+          "lineHeight": "22px",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "className": "btn-bet__label place-bet2",
+        "rect": {
+          "x": 86.15625,
+          "y": 762,
+          "width": 22.1875,
+          "height": 18
+        },
+        "css": {
+          "width": "22.1875px",
+          "height": "18px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(139, 100, 62)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "500",
+          "lineHeight": "18px",
+          "color": "rgb(139, 100, 62)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "className": "bet-body",
+        "rect": {
+          "x": 12,
+          "y": 643,
+          "width": 170.5,
+          "height": 148
+        },
+        "css": {
+          "width": "170.5px",
+          "height": "148px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "DIV",
+        "id": "button-0",
+        "className": "bet-card place-bet",
+        "rect": {
+          "x": 12,
+          "y": 611,
+          "width": 170.5,
+          "height": 180
+        },
+        "css": {
+          "width": "170.5px",
+          "height": "180px",
+          "padding": "0px",
+          "margin": "0px",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "border": "0px none rgb(255, 255, 255)",
+          "borderRadius": "0px",
+          "boxShadow": "none",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "color": "rgb(255, 255, 255)",
+          "overflow": "visible"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "schema": "zplay.mobile72.phone-observation/v1",
+  "game": "Mine Island2",
+  "sourceKey": "mineisland2",
+  "executionOrdinal": 3,
+  "status": "CURRENT_PHONE_REFERENCE_AND_PUBLIC_MEDIA_COLLECTED_NOT_GAME_COMPLETE",
+  "captureIntervalUTC": [
+    "2026-11-29T01:22:20.154Z",
+    "2026-11-29T01:35:22.088Z"
+  ],
+  "officialSourceVerification": {
+    "page": "https://www.smartsoftgaming.com/games/mine-island2",
+    "pageVerified": "2026-11-29",
+    "webReference": "turn494913532view0",
+    "demoLinkObservedOnPage": true,
+    "launcher": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=MineIsland2&Lang=en&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Token=DEMO",
+    "mobileFrame": "https://eu-server.ssgportal.com/Games/Mobile/OtherGames/MineIsland2/Board.aspx"
+  },
+  "environment": {
+    "browser": "Separate Cloudflare Playwright public DEMO session",
+    "outerViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "gameFrameViewport": {
+      "width": 390,
+      "height": 818
+    },
+    "touchEmulated": true,
+    "physicalDeviceTest": false,
+    "currency": "DMO",
+    "initialBalance": "20000.00",
+    "finalBalance": "20000.00",
+    "initialBet": "0.10",
+    "finalBet": "0.10",
+    "uaCaveat": "Initial navigation used Android UA and selected the Mobile frame. The first reattached screenshot call reported the runner default desktop UA while retaining that Mobile frame. Subsequent control/touch captures explicitly restored Android UA and touch emulation."
+  },
+  "assets": {
+    "manifest": "assets-manifest.json",
+    "uniqueFileCount": 83,
+    "uniqueBytes": 8512155,
+    "allLocalBytesMatchFetchedSha256": true,
+    "spriteSheet": {
+      "file": "assets/Images/Mobile/sprite.png",
+      "width": 1781,
+      "height": 1573
+    },
+    "spine": {
+      "format": "native binary .skel, not JSON",
+      "versionObservedInBinaryHeader": "4.2.43",
+      "skeleton": "assets/Images/Mobile/Spines/Mineisland2.skel",
+      "atlas": "assets/Images/Mobile/Spines/Mineisland2.atlas",
+      "atlasTexturePages": [
+        {
+          "file": "assets/Images/Mobile/Spines/Mineisland2.png",
+          "width": 2048,
+          "height": 2047,
+          "bytes": 533692,
+          "sha256": "47f1d2a07246a9890ee83104be94c4e6458bd898d79d9b047df8c48617b42491"
+        },
+        {
+          "file": "assets/Images/Mobile/Spines/Mineisland2_2.png",
+          "width": 2046,
+          "height": 1890,
+          "bytes": 639459,
+          "sha256": "022154bf3a41d4654828f0bde66ea417072711f5006d40cde6742fd92ff5e282"
+        },
+        {
+          "file": "assets/Images/Mobile/Spines/Mineisland2_3.png",
+          "width": 2048,
+          "height": 1811,
+          "bytes": 514384,
+          "sha256": "fea739a2dcf38a6a3929d2d52c02854ba5b313f670887d41b50cacd9c345b401"
+        },
+        {
+          "file": "assets/Images/Mobile/Spines/Mineisland2_4.png",
+          "width": 1946,
+          "height": 1873,
+          "bytes": 416252,
+          "sha256": "f023d27eb70e696727401e96261eae43bf690e021048bf998786a1563336cea2"
+        },
+        {
+          "file": "assets/Images/Mobile/Spines/Mineisland2_5.png",
+          "width": 1862,
+          "height": 1842,
+          "bytes": 504006,
+          "sha256": "0373176104dd9b30d8a5ada14a90f8046d2cd38f943c8c6c50a4d22c8b94b2a0"
+        },
+        {
+          "file": "assets/Images/Mobile/Spines/Mineisland2_6.png",
+          "width": 1862,
+          "height": 1842,
+          "bytes": 543202,
+          "sha256": "bf80ac92e59ba24e3243e5502fcd355dc84372979b833e0d767d102b1123e687"
+        },
+        {
+          "file": "assets/Images/Mobile/Spines/Mineisland2_7.png",
+          "width": 1862,
+          "height": 1842,
+          "bytes": 582755,
+          "sha256": "68910dbd4c8cef425262516f8e12c1f5962fb7642dda72569485fd39ec95b3c2"
+        },
+        {
+          "file": "assets/Images/Mobile/Spines/Mineisland2_8.png",
+          "width": 1862,
+          "height": 1842,
+          "bytes": 512342,
+          "sha256": "556822cdb9a5b574218bde0fc86fc360d830a4544c1c528b1ca00dabf3878357"
+        },
+        {
+          "file": "assets/Images/Mobile/Spines/Mineisland2_9.png",
+          "width": 1766,
+          "height": 1371,
+          "bytes": 576820,
+          "sha256": "1ae20d2840c98b6735b0b0028b57bb2c6b429d83982214038d800e361cf0e465"
+        }
+      ],
+      "allAtlasPagesCollected": true,
+      "jsonSkeletonUrlObserved": false,
+      "jsonUrlGuessed": false
+    },
+    "audio": {
+      "declared": 26,
+      "collected": 25,
+      "loadedNativeInstancesObserved": [
+        "Background.mp3",
+        "StatisticButton.mp3",
+        "BetArrow.mp3"
+      ],
+      "declarationsSource": "evidence/public-audio-resource-index.json",
+      "allEventsAudiblyVerified": false
+    },
+    "fonts": 6
+  },
+  "features": {
+    "artwork": {
+      "state": "observed_and_full_native_media_collected",
+      "detail": "Own sunset/island/kangaroo scene; full mobile native sprite and Spine textures, not thumbnails.",
+      "evidence": "phone-observation.json"
+    },
+    "symbols": {
+      "state": "own_board_art_observed",
+      "detail": "Kangaroo, islands and mode art; this game is not a fruit-symbol slot board.",
+      "evidence": "phone-observation.json"
+    },
+    "reels_or_board": {
+      "state": "island_path_observed_reels_not_applicable",
+      "detail": "Portrait island path with a sequence of multiplier labels.",
+      "evidence": "phone-observation.json"
+    },
+    "multipliers": {
+      "state": "own_number_art_collected_ui_observed",
+      "detail": "Own number/glyph textures; Easy AUTO step5 preview3x, Medium step5 preview5x. No payout math inferred.",
+      "evidence": "phone-observation.json"
+    },
+    "buttons": {
+      "state": "actual_touch_observed",
+      "detail": "AUTO, bet arrow, menu, sound/music and mode controls were touched. No PLAY or START was pressed.",
+      "evidence": "phone-observation.json"
+    },
+    "tap_animation": {
+      "state": "native_touch_feedback_observed_gameplay_animation_unverified",
+      "detail": "AUTO opened after a real touch; its reported transform and sprite background position did not change during a120ms held touch. Native animation data is collected; Jump/Boost/Portal event timing was not exercised.",
+      "evidence": "phone-observation.json"
+    },
+    "audio": {
+      "state": "native_files_collected_control_state_observed",
+      "detail": "Sound OFF stopped the background Howler; restore resumed it. Music toggles stopped/resumed it independently. Only three native audio instances were loaded during these controls; no claim that all event sounds were heard.",
+      "evidence": "phone-observation.json"
+    },
+    "settings": {
+      "state": "phone_menu_opened_toggles_observed",
+      "detail": "Own menu icons, sound/music toggles and mode controls were inspected. Mode became Medium after touching the open chooser; balance and bet were unchanged.",
+      "evidence": "phone-observation.json"
+    },
+    "startup": {
+      "state": "mobile_ready_observed",
+      "detail": "Official mobile board reached ready; no sound prompt was seen during this fresh navigation.",
+      "evidence": "phone-observation.json"
+    },
+    "autoplay": {
+      "state": "phone_modal_observed_no_start",
+      "detail": "Default10; choices10/20/50/100/500; step-to-cashout5 with mode-specific preview; distinct START control. Opening/closing did not start a round.",
+      "evidence": "phone-observation.json"
+    },
+    "rules": {
+      "state": "phone_help_opened",
+      "detail": "Help opened in portrait. Its25-round option and OK wording disagree with the rendered20-round option and START label.",
+      "evidence": "phone-observation.json"
+    }
+  },
+  "referenceInconsistencies": [
+    {
+      "field": "autoplay round option",
+      "rendered": 20,
+      "helpText": 25
+    },
+    {
+      "field": "autoplay confirmation label",
+      "rendered": "START",
+      "helpText": "OK"
+    }
+  ],
+  "failedReferences": [
+    {
+      "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/spritePng/menu-icon-hover.png",
+      "status": 404,
+      "classification": "CSS_REFERENCE_PROBE_404",
+      "requestedByInitialRenderedState": false,
+      "collectorInitiated": true
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/bet-arrow.png",
+      "status": 404,
+      "classification": "CSS_REFERENCE_PROBE_404",
+      "requestedByInitialRenderedState": false,
+      "collectorInitiated": true
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/bet-scroll-arrow.png",
+      "status": 404,
+      "classification": "CSS_REFERENCE_PROBE_404",
+      "requestedByInitialRenderedState": false,
+      "collectorInitiated": true
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/Selected.png",
+      "status": 404,
+      "classification": "CSS_REFERENCE_PROBE_404",
+      "requestedByInitialRenderedState": false,
+      "collectorInitiated": true
+    },
+    {
+      "id": "ChooseTshirt",
+      "file": "ChooseTshirt.mp3",
+      "volume": 0.3,
+      "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/ChooseTshirt.mp3",
+      "observedBy": "declared_in_loaded_public_audio_resource_index",
+      "observedIn": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Scripts/resources.js",
+      "resourceIndexSha256": "890d53fc0995370e6ee2fa6ee9092309b49797ed65a989ec6bf8778644425d5e",
+      "baseObservedIn": "current native Howler instance Background.mp3",
+      "status": 404,
+      "classification": "DECLARED_AUDIO_REFERENCE_PROBE_404",
+      "playbackObserved": false,
+      "collectorInitiated": true
+    }
+  ],
+  "failureInterpretation": "All five404s were deliberate collector fetch probes. They were not initial rendered requests; the later native resource check reports fetch initiators only. ChooseTshirt was not a loaded Howler instance even after the mode label changed. These records do not establish a visible runtime defect.",
+  "screenshots": [
+    {
+      "file": "evidence/mobile-auto-touch-held.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 33270,
+      "sha256": "a87822a2b9e1b03efc975cab44a810f270de8a918e3865e79c069a2fcf54f07c",
+      "use": "official_reference_evidence_only_not_runtime"
+    },
+    {
+      "file": "evidence/mobile-auto.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 33233,
+      "sha256": "b85073ddb3d7ef94dae23043041a74eb6cffcfd3cd1242cddc8125b23c8cc3cf",
+      "use": "official_reference_evidence_only_not_runtime"
+    },
+    {
+      "file": "evidence/mobile-bet.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 58781,
+      "sha256": "79b394baa07229c1779fe85db34f911ca89832cbbcd8c2bc7e2040c3019ef1b4",
+      "use": "official_reference_evidence_only_not_runtime"
+    },
+    {
+      "file": "evidence/mobile-help.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 66490,
+      "sha256": "d7bacc5fa9104934c43ee179bbf4701d02e78230922657d69e895701e26ae9d7",
+      "use": "official_reference_evidence_only_not_runtime"
+    },
+    {
+      "file": "evidence/mobile-menu.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 59051,
+      "sha256": "e5e2c6e3e25177b6e754a0ac9694ffe45f13f0c4f200f8978286d5eca3698ead",
+      "use": "official_reference_evidence_only_not_runtime"
+    },
+    {
+      "file": "evidence/mobile-mode.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 60168,
+      "sha256": "724be4e979558802f227105a6bf06726724d7fd68a8aa863a0a40ded833b8ee8",
+      "use": "official_reference_evidence_only_not_runtime"
+    },
+    {
+      "file": "evidence/mobile-sound-off.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 59633,
+      "sha256": "a6c58dc672dc2b8a681ef2337d1ef9aeabaae469ba78fd7b922291a419a99d39",
+      "use": "official_reference_evidence_only_not_runtime"
+    },
+    {
+      "file": "evidence/mobile-start.jpg",
+      "width": 390,
+      "height": 844,
+      "bytes": 59731,
+      "sha256": "e6870123b9bafe4f08f27b981340e45a8d5f6b155695cf9fe67b83ee72ca045d",
+      "use": "official_reference_evidence_only_not_runtime"
+    }
+  ],
+  "remainingGates": [
+    "Dedicated Mine Island2 renderer/controller and existing server/model integration are not implemented or accepted by this media task.",
+    "No official free round, Jump, Collect, Boost or Portal outcome was initiated; their live animation/audio sequencing remains unverified.",
+    "No second phone width, orientation switch or current production PLAY was checked by this collection.",
+    "No private provider probabilities/RNG were inferred, and no ordinary-slot or other-game asset set was substituted.",
+    "No corresponding native JSON skeleton URL was observed; the actual native binary skeleton is retained."
+  ],
+  "boundaries": {
+    "gameDone": false,
+    "queueChanged": false,
+    "realWalletUsed": false,
+    "playerTabUsed": false,
+    "paidRounds": 0,
+    "officialFreeRoundStarts": 0,
+    "playOrAutoplayStartButtonsPressed": 0,
+    "runtimeBackendOrGateChanged": false,
+    "providerJavaScriptCopiedToDisk": false,
+    "referenceScreenshotsUsedAsRuntime": false
+  }
+}

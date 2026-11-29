@@ -1,0 +1,124 @@
+{
+  "schema": "zplay/popx-mobile-auto-correction/v3",
+  "sourceOnly": true,
+  "productionTransactions": 0,
+  "reference": {
+    "path": "reference-evidence/official-mobile-autoplay-actual-touch-20261129.json",
+    "sha256": "2034290d8474f0e1b6a53bdb3ba15990c19b77792c2e5079f4ab6c2dbc3cabc6",
+    "actualTouch": true,
+    "betStartCollectCommands": 0
+  },
+  "expected390x844": {
+    "sheet": {
+      "x": 0,
+      "y": 472,
+      "width": 390,
+      "height": 372
+    },
+    "header": {
+      "x": 0,
+      "y": 472,
+      "width": 390,
+      "height": 64
+    },
+    "body": {
+      "x": 0,
+      "y": 536,
+      "width": 390,
+      "height": 224
+    },
+    "roundCard": {
+      "x": 20,
+      "y": 552,
+      "width": 350,
+      "height": 148
+    },
+    "stakeStepper": {
+      "x": 196,
+      "y": 568,
+      "width": 158,
+      "height": 32
+    },
+    "roundOptions": {
+      "x": 36,
+      "y": 616,
+      "width": 318,
+      "height": 68
+    },
+    "advanced": {
+      "x": 20,
+      "y": 708,
+      "width": 350,
+      "height": 52
+    },
+    "actions": {
+      "x": 0,
+      "y": 760,
+      "width": 390,
+      "height": 84
+    },
+    "stop": {
+      "x": 20,
+      "y": 776,
+      "width": 167,
+      "height": 48
+    },
+    "start": {
+      "x": 203,
+      "y": 776,
+      "width": 167,
+      "height": 48
+    }
+  },
+  "behavior": {
+    "initialRounds": null,
+    "initialRunning": false,
+    "explicitStartRequired": true,
+    "openingChoiceAndStakeEditPlaceRequests": 0,
+    "costOverflow": "minmax(0,1fr) columns; zero minimum label width; text overflow ellipsis; full text/title/aria-label retained"
+  },
+  "validation": {
+    "focusedAutoplayTests": 4,
+    "passed": 4,
+    "appSyntax": "PASS",
+    "candidateMobileRecheck": "PENDING_ROOT"
+  },
+  "preserved": [
+    "Corrected board/stage/symbol/footer geometry",
+    "Financial transport and server composition",
+    "Original immutable journals, wallet/session rules and release gate",
+    "Historical visual review/R2 evidence"
+  ],
+  "pins": [
+    {
+      "file": "popx-app.mjs",
+      "bytes": 25538,
+      "sha256": "b0034a794c1eb3b4d416870c785a2c605b29415c379ffe77d4ec3e8bd4877c6e"
+    },
+    {
+      "file": "popx.css",
+      "bytes": 19235,
+      "sha256": "4c8e5e95fbaba2dd648d0527545dda97cce7f5014de332b53ee774a02fc44a85"
+    },
+    {
+      "file": "popx-autoplay.mjs",
+      "bytes": 5558,
+      "sha256": "a47036d53e1810857139d269e9fc1610eb3c43540576949f4f85cd7927596c52"
+    },
+    {
+      "file": "shared-round.test.mjs",
+      "bytes": 27037,
+      "sha256": "d7f7a7346449bd2ac9e36e421693f7c3b154a2682847179d39697bac9439ddba"
+    },
+    {
+      "file": "FRONTEND_STATUS.md",
+      "bytes": 9462,
+      "sha256": "05a6fe347b0379875c01831c8f5869e12a14d7698a2cb9c753cffe23f7187a93"
+    },
+    {
+      "file": "CLIENT_CONTRACT.md",
+      "bytes": 11665,
+      "sha256": "552018390907140b355ba1e91a4cd78e4acf4ea2df080a5f14fdeae7e9d2df07"
+    }
+  ]
+}

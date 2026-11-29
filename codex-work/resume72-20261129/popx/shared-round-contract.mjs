@@ -66,6 +66,13 @@ export function validateSnapshot(raw, model) {
     const round = raw.round;
     need(object(round) && UUID.test(round.round_id ?? '') && integer(round.sequence) && integer(round.version) && ['betting', 'running', 'settled'].includes(round.phase), 'POPX_ROUND_STATE');
     need(integer(round.multiplier_bps, round.phase === 'settled' ? 0 : 10000) && (round.next_event_at === null || integer(round.next_event_at)), 'POPX_ROUND_TIMING');
+    // Presentation timing is optional and comes from the native round authority.
+    // It never grants a ticket action or replaces that ticket's allowed_actions.
+    if (round.cashout_window !== undefined && round.cashout_window !== null) {
+      const window = round.cashout_window;
+      need(round.phase === 'running' && object(window) && same(Object.keys(window).sort(), ['closes_at', 'opens_at']) &&
+        integer(window.opens_at) && integer(window.closes_at) && window.closes_at > window.opens_at, 'POPX_CASHOUT_WINDOW');
+    }
     need(round.board === null || Array.isArray(round.board) && round.board.length === 5 && round.board.every(row => Array.isArray(row) && row.length === 6 && row.every(symbol => typeof symbol === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(symbol))), 'POPX_BOARD_SHAPE');
     if (round.coin_values !== undefined) need(round.board !== null && Array.isArray(round.coin_values) && round.coin_values.length === 5 && round.coin_values.every(row => Array.isArray(row) && row.length === 6 && row.every(value => value === null || integer(value, 10000))), 'POPX_COIN_VALUES');
     if (round.stage_multiplier_bps !== undefined && round.stage_multiplier_bps !== null) need(integer(round.stage_multiplier_bps), 'POPX_STAGE_MULTIPLIER');

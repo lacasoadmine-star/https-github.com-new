@@ -1,0 +1,852 @@
+{
+  "schema": "zplay/source-checkpoint-mobile-r4/v1",
+  "createdAt": "2026-11-29T01:43:05.385001+00:00",
+  "parent": "60b838878053e8f856ea2a703e278648e6b25313",
+  "branch": "resume/zplay-20261127",
+  "publication": "source-only; Player492 retained",
+  "sourceFiles": 165,
+  "sourceBytes": 2384738,
+  "popxEvidence": {
+    "images": 41,
+    "bytes": 3755925,
+    "payloadSha256": "06d2d664bb9431bbebe68fc33220ab4584df2bf6785ccd6d06ce3712bebe0f2e"
+  },
+  "mobileNativeReference": "popx/reference-evidence/official-mobile-autoplay-actual-touch-20261129.json",
+  "latestMobileGate": "popx/browser-mobile-r4.json",
+  "animationEvaluator": "in progress and excluded from this checkpoint",
+  "mineIsland2Media": {
+    "assets": 83,
+    "bytes": 8512155,
+    "archiveSha256": "f74bdbf4cfb72c8a712707c09478bc74442b7ce3276457837f90c27c684c2c05"
+  },
+  "queueUnchanged": true,
+  "doneClaims": 0,
+  "productionFinancialTransactions": 0,
+  "sourcePins": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 26347,
+      "sha256": "ae830918825e28629c1d62ab49f0e0bc393071155754a294cf00ef8d62ac3b47"
+    },
+    {
+      "path": "PROJECT_PROGRESS.md",
+      "bytes": 92065,
+      "sha256": "b0eb92e5f67580e5d9f9a37d36ed3daef0e9382dd6eb4a82fe7a477f261d9eb8"
+    },
+    {
+      "path": "codex-work/resume72-20261129/execution-ledger.json",
+      "bytes": 11766,
+      "sha256": "a038744a9f8273aedea36415786a89d5f6435266b69b5ddf1420b4708111b485"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/README.md",
+      "bytes": 4106,
+      "sha256": "60ffb9339016f5815c3d07a0ee117c6ccfcb50413ab08fa0e408726e5270f1d0"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/archive.py",
+      "bytes": 3419,
+      "sha256": "3cc59838afeaca0867a79ae564f32b00a3f3f5646b39406a0c1214fef313eb1b"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/checkpoint.py",
+      "bytes": 16198,
+      "sha256": "cc2239e833954635d3dbbfa83f905a587c217d52e932e4e0c723c6c6f34b0830"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/collect-public-assets.mjs",
+      "bytes": 3037,
+      "sha256": "84bde60debc029fa575af7116ca4c8c04ebb3cd273d7a2f201245e52af75fc37"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/01-habeshafortune5/index.json",
+      "bytes": 95773,
+      "sha256": "ccb0c9e94d7115080605e0fcde7069795fce0c8f5b1fb68815040d764c9dae34"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/02-popx/index.json",
+      "bytes": 160103,
+      "sha256": "eab86787ac07de1765266dee2e78cc27706f8455aad6d4ff7d94a1ee3fb3e62e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/asset-source-metadata.json",
+      "bytes": 78797,
+      "sha256": "22fc42a2b3f86e01d459a16432dcf7a72fe55cfc8ae7eb9847afb33da9b2e724"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/assets-manifest.json",
+      "bytes": 86299,
+      "sha256": "07dad019a28cd5a02dc40d9b7d7f158c07c2e09ab142bd58ef24c841ff48db32"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/initial-network.json",
+      "bytes": 12722,
+      "sha256": "702e6a571094824bd2f1c44987bd49ee208f69d34731f136fca4d167b70e9a40"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/mobile-auto.json",
+      "bytes": 4488,
+      "sha256": "39479778da86e3b2afa6f9b8ec89899344be4eadb590d5e7b522108363cce43c"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/mobile-bet.json",
+      "bytes": 5129,
+      "sha256": "7712d0945c23dc806f33b04fa7b0752028fc71d7b19ac5186a6e77a9ebb8ae89"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/mobile-final-controls.json",
+      "bytes": 4850,
+      "sha256": "c214c253b40f2d97fe3194af6a272821fc92f2eb92eac8cab12b97d25158a57e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/mobile-menu.json",
+      "bytes": 2274,
+      "sha256": "1639bc8433112a6f7b90978af91585991bd33491ba47e1574b078b4c479cad88"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/mobile-mode.json",
+      "bytes": 5945,
+      "sha256": "e5e3a2a9caeaf96b3e6f9baf1957b6f58a5929f7dd054fdd38932ec58c3447f4"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/mobile-sound-off.json",
+      "bytes": 826,
+      "sha256": "97164811bd1991eedc60d21fd7172573046e183af122b08935525b19b0bf4a7c"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/mobile-start-dom.json",
+      "bytes": 3717,
+      "sha256": "97836fee321e0f730cba79a25cccea4be96c451f40433b1123bd0ce32084beb9"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/public-audio-resource-index.json",
+      "bytes": 14668,
+      "sha256": "bde068d81cad1c2a6816e4acf05407aab86334d158613f90423ab51619cc0f46"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/transport-batch-01.json",
+      "bytes": 5862,
+      "sha256": "e6736caaf7a2ff6598e52dc8130519809fdfb006fea56fbb69e62130e5ec8301"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/transport-batch-02.json",
+      "bytes": 13240,
+      "sha256": "bfb10ade86d70b79741294c246f6a694c8a35af416fb3d1eaa4c0c8374ad0085"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/transport-batch-03.json",
+      "bytes": 2338,
+      "sha256": "a987260e1f813966543bed678fb123d38552fd3a5ce741dde4d3b9501013d185"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/transport-batch-04.json",
+      "bytes": 2023,
+      "sha256": "2b378c45d60549f3fa733c8a3f36271912d2382517b80b85149e6c64d7cfad71"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/evidence/transport-batch-05.json",
+      "bytes": 16357,
+      "sha256": "a99afbfe9f5689de09bf9742834f8e0559c1fa799c9b306fff7e0649908bb152"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/index.json",
+      "bytes": 60396,
+      "sha256": "6bd67f8d4fdd5e068976cd9d154614ed1fd5e7d0d7ffa3e8979c15df09d8d13f"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/observed-public-urls.json",
+      "bytes": 30896,
+      "sha256": "b7a061599bc5ee1a46af2634788b3e2a9d713a23555b6f16af1393fd80fa2674"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/phone-observation.json",
+      "bytes": 13315,
+      "sha256": "3607fbd659741009b8416e71276481f37e7ef962820ba5582e5f5f0094a1f6f0"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/04-neweraofjetx/index.json",
+      "bytes": 2936,
+      "sha256": "1bd7c21c6fdb3e96bffb5b3e2030124a91f1c59cfaa02b2588ef730115941b43"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/05-balloonx/index.json",
+      "bytes": 2939,
+      "sha256": "7550bc17478cec18038289c0d90a3455c0bfa9cb86e6f7cb32d0f7b2ed82ee28"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/06-plinkoxclassic/index.json",
+      "bytes": 2960,
+      "sha256": "092a2b093ccf0b8237f55ee43bd813540cac61af5d6afa3b3c5969eac440b29c"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/07-propelx/index.json",
+      "bytes": 2945,
+      "sha256": "431acb94b0b9f72ff7eabad2e8c5fa5b0ef0e559f9043d8564af6cc82729b83c"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/08-worldchampionx/index.json",
+      "bytes": 2960,
+      "sha256": "8ca3da6feab5f4e0c25c611c1fd272ee69b7e597bd91d78f5940ba4ed39b4098"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/09-poweroftiger/index.json",
+      "bytes": 2944,
+      "sha256": "a167bd8ab1acde1f3b7d180ee33a5b24cf7a7bcb61427e045e69e1845ae2b00b"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/10-multifruitschargingwilds/index.json",
+      "bytes": 3046,
+      "sha256": "bd16c90eb5ac1c5f1af5097102de135136ecce1f28fabb4d86d3297fc045970d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/11-gemscrownchargingwilds/index.json",
+      "bytes": 3087,
+      "sha256": "ddfc6f21aa2e002e322b0891bdc9969cce914d7c4ead9fd1acfb7191fcd73401"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/12-gatesofmerlyn/index.json",
+      "bytes": 3000,
+      "sha256": "04a9050f5f5e884485301c90dcce02ed816d450c901d05442063a7fc6060e298"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/13-chickenways/index.json",
+      "bytes": 2979,
+      "sha256": "fd7b474e01a4c21dc2e13fe38239ea896223016cdd558935e8bd61fc49a97699"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/14-dicejungle/index.json",
+      "bytes": 2971,
+      "sha256": "cc9e5debb493f37bc0195fb05bb54022e466cfb450b52d11f5a269d384474b99"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/15-multihot5wild/index.json",
+      "bytes": 3461,
+      "sha256": "d7f29f56c04a1cce1c3d56bd5b6df57d17e8c9ff644dc27efb9b6e6a50518647"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/16-cheesyroad/index.json",
+      "bytes": 2971,
+      "sha256": "f31cd605ef9c6b5b22958ef7f46c5283961641af8d9c059c0731a4b3097416e3"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/17-fortunecatch/index.json",
+      "bytes": 2941,
+      "sha256": "fad4ba53bb5c31ea40d2ed217b41b1cc81de62618094fb650b45e74c52cfb5f7"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/18-multihot20/index.json",
+      "bytes": 26439,
+      "sha256": "7a6dad060c2f4a46a7e9f760ee579927c522dee059171f0d3d3d3b3845414591"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/19-cheesyroadclassic/index.json",
+      "bytes": 3032,
+      "sha256": "7c35699261338f10bbc15b1eabbb63c449219c81fd89a9aca4c98bf07ac1d5ae"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/20-multihot10/index.json",
+      "bytes": 25220,
+      "sha256": "752947046c7a7d15397f0c7849e85479c7ac8d0753baf36787b969efdf01c126"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/21-multihot40/index.json",
+      "bytes": 6297,
+      "sha256": "e3d9617a81929111ab2444e8abb87acb8dad95b7afc533c36fe348968ad5ddfc"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/22-coinsofatlantis/index.json",
+      "bytes": 2970,
+      "sha256": "7f0e23303ffba21746d05205a32cd67294fd473f3b0df49411baaafb493c8852"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/23-multihot100/index.json",
+      "bytes": 14717,
+      "sha256": "4a8c6dcdfab9157615d27d964958211fb5ff1c13d0bbe06d4347964a19646590"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/24-multihotwildways/index.json",
+      "bytes": 3494,
+      "sha256": "05188de30b33fd4f8685ff85bd29d6221860f08bfb9ccbb2665d4c836447a8c0"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/25-bottlemania/index.json",
+      "bytes": 2979,
+      "sha256": "d39e81f45c85fc7f7ec5d2f9f136ce881c7ba68256bdb027a8138a8148a1657c"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/26-multihot5burnwilds/index.json",
+      "bytes": 15185,
+      "sha256": "fd624f66479cdbb2be36f58a547e62dc35561ebbf0c83e2dbd22d9edad685812"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/27-chickenhighway/index.json",
+      "bytes": 3003,
+      "sha256": "549bdb6dd2753c1f607bc539d5e674e64df7dbd5ec205f3c5cad071b6c364d5c"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/28-multihot5deluxe/index.json",
+      "bytes": 41953,
+      "sha256": "0918291ddef4ecda04f36f9b7ab981724047690df93d7e289933ab7023fdc176"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/29-carx/index.json",
+      "bytes": 2918,
+      "sha256": "7708b692466fb7c7970f0a5a1cd130531583d440d881117e9b326d72b7c11d35"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/30-caibalaocappadocia/index.json",
+      "bytes": 3040,
+      "sha256": "7e7d3d2ec7b2a68304d37510842d636c894c7788b0ae61dbd954ea36b7675dc0"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/31-multihotwheel/index.json",
+      "bytes": 3010,
+      "sha256": "e6063295ffb65db7137ed94ba91749f1d0b4c1aab96e996de92c489e08797187"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/32-jinglebellbonanza/index.json",
+      "bytes": 3032,
+      "sha256": "5f87ca415538bef2e18223dc3e33d28d8dc639386c77f03bfac7703c92b9a3d9"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/33-multihot5superwilds/index.json",
+      "bytes": 14859,
+      "sha256": "733b9da7460f4800b275581ecd933896720bd064956e723d0bba4b810ac413ff"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/34-balloon/index.json",
+      "bytes": 6229,
+      "sha256": "115a1fec61306c5f91178e7baec7d1f6c7480a12392b98fe83a4e636ed14d216"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/35-plinkox/index.json",
+      "bytes": 2946,
+      "sha256": "71e5a75789f97e6089c902ba4d813684d344674d1c90248c7b5e965cc2e6b67b"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/36-helicopterx/index.json",
+      "bytes": 2990,
+      "sha256": "c7d7248cb263dd78e336920dac19356d3e81f8e941265823c80713821b658b81"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/37-safarisimba/index.json",
+      "bytes": 26921,
+      "sha256": "a42a74929dd6f1c22ffbf8e9da1524bc3c42e18006b038c818315fd84e74d287"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/38-mineisland/index.json",
+      "bytes": 2981,
+      "sha256": "140305e1fe52349336587c15a39578fa6771c521679de1f30fa204d5e49cc901"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/39-multihotways/index.json",
+      "bytes": 3002,
+      "sha256": "eb2766ac46be4256f2332746c490b68fe47f430c5dac1f60955567d59f2c22f8"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/40-footballx/index.json",
+      "bytes": 2971,
+      "sha256": "a339927111f1e4d3a35aea8353df9fdbb809b25dd899295001fda51c0060bc72"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/41-burningice40/index.json",
+      "bytes": 3026,
+      "sha256": "6c6dac2b2c831dae42ed4a4959e5a686083c72b5403f6df750e28c3c53486459"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/42-mariachicoins/index.json",
+      "bytes": 2995,
+      "sha256": "cdd9eaab5cbe4bbd85aef5a2c281c6be7303875a94b6f054a97140d81b990335"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/43-4bonusesbonanza/index.json",
+      "bytes": 3022,
+      "sha256": "c3dc86de21002db75d44ac9e5237754e43a8a9bc47b1e42bf2596751e2bdbd50"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/44-cricketx/index.json",
+      "bytes": 2965,
+      "sha256": "fc5b93c3bbc7a5120902a48cf23afe7093ac7eed308325c8d1e3f8981a9f1880"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/45-burningice/index.json",
+      "bytes": 3006,
+      "sha256": "a82d4850ed875554d0b95326a69d7ba7d5530f4d4a514aa5bd4d998a4326f2cc"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/46-cricketerx/index.json",
+      "bytes": 2966,
+      "sha256": "df1c9acdad1f059d96ed7b1d070dae4cdc5a4dfafb05f9916ae3b6d0c38ba187"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/47-wheelofdestiny/index.json",
+      "bytes": 2997,
+      "sha256": "ef4ae1716d8b2eebf071d194b9f830f1bb397f68c69b378cfac69ea3179c6f34"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/48-wildmultistars/index.json",
+      "bytes": 3039,
+      "sha256": "5cde1edae57b0c1fb83f2158d27ca3ec7b6d8bfe67217f1ab30ec29afdecd71f"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/49-crashduel/index.json",
+      "bytes": 2973,
+      "sha256": "0058ec026d61cab1d256b8d28e1af1eebcf2ffc2a73231b37e1dcd3dd3df386e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/50-geniesbonanza/index.json",
+      "bytes": 3011,
+      "sha256": "e1a29a8f206af05ab1f100c69f4581de8275402fadaa2e7a6b84ae531d885774"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/51-bonustime/index.json",
+      "bytes": 2963,
+      "sha256": "5903859730b83c2efbb566a0a495772507057661e5a8351892bcf3e19ab702ad"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/52-farmsfortune/index.json",
+      "bytes": 2953,
+      "sha256": "cb6cffd9d5f461ae95bca496487af3f2497cbcd8623b01b9dedcfad90c3bbd5a"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/53-madslot/index.json",
+      "bytes": 2957,
+      "sha256": "fd4628c28163efbb8b2ee1fc49c2578bdc3d8e3af05991c23e0f3eeabdeaf27f"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/54-aviastar/index.json",
+      "bytes": 2958,
+      "sha256": "b2a2941612d5dc897171a9c6e62492bc1fcb51b64871425c8bb40bd1a4413d79"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/55-smashx/index.json",
+      "bytes": 2949,
+      "sha256": "e1faa8f5f3b1cc9fd7a4acafbdc7dad96b57a0a1d9ee9ea4684108938a9de9e9"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/56-towerx/index.json",
+      "bytes": 2950,
+      "sha256": "ea47e9f7bf09eb6e7cd82bcfed3f1a3d9cee5b8ff52a94e19124b0306f30d80c"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/57-hotsamba/index.json",
+      "bytes": 3191,
+      "sha256": "8f32b88d9231296a1148ccfc1ef8aac4000ba65f591464d269548612dea91e0d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/58-wildsandgods/index.json",
+      "bytes": 3002,
+      "sha256": "cd3fb8531bb83e0fa2dff7383acd5cbf280c6ca3ea9cb312812588c15060c5cf"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/59-baoslot5x/index.json",
+      "bytes": 2977,
+      "sha256": "2e362ce38f0d3c9388756b9448a20cc813214f8981bb226bf934563d34817bcf"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/60-junglesisters/index.json",
+      "bytes": 3005,
+      "sha256": "176782787f244ed5430ff86b79e4ce5d52a6b9cfcf8f6c58c9830284011a8049"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/61-bokajamba10/index.json",
+      "bytes": 2994,
+      "sha256": "603055c63718fa3121191dcf033b4334d11f1658bac1667eacfd20be1524961e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/62-junglesistersdeluxe/index.json",
+      "bytes": 3058,
+      "sha256": "6bcd47dcbdb288e0a8c059845972720abaec2b1a006f35d4ff885854fcfde03e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/63-dragonscode/index.json",
+      "bytes": 2995,
+      "sha256": "0853ce05c37db9a12b999ebe487cd3832d0d20366c644d38da17201fc6de1d58"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/64-draculasfortune/index.json",
+      "bytes": 3029,
+      "sha256": "c1ba394939553a0239c94bc7b98f1d4ebf00e8d2b03808e94c9522b29008417c"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/65-bookoffuturia/index.json",
+      "bytes": 2954,
+      "sha256": "12efdd04b4ff0b999d4009e5b8d3a3c7394b9563bb279ae9645c33fcc6d02a5d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/66-bookofbonanza/index.json",
+      "bytes": 3010,
+      "sha256": "91ffaae3433cb602742389ee08e33a546b94e146735abb98c837eaea8f17e9ea"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/67-sugarfiesta/index.json",
+      "bytes": 2989,
+      "sha256": "2eec8f83fe6576caa14f90ad387eb71015ba748f54aad8210511369e334d303d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/68-vampires/index.json",
+      "bytes": 2959,
+      "sha256": "a6326ee602bef8a41080b9b5d12a546602f497dfd964eb8100e2ff7770f80f8f"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/69-burningice10/index.json",
+      "bytes": 3026,
+      "sha256": "2f5bbc7c78836169fa716664614a44ad2cf486ca11f74223f26c5cb7ba09dd94"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/70-rollx/index.json",
+      "bytes": 8990,
+      "sha256": "469d4db76c106551bcda92584afd1f84a25c54e4dc56b3052c8b7d09f1085ad6"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/71-doublex/index.json",
+      "bytes": 2957,
+      "sha256": "cc183a8be9217f1c6ffebb5511a8dc4e0414982a562ab975fde9a40fad20bb6d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/72-samurai/index.json",
+      "bytes": 2959,
+      "sha256": "189c9625e53835eb5b37381408d3d5d88838350e4b46ef014ceb28b261abc90f"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/index.json",
+      "bytes": 109441,
+      "sha256": "7c07d379f47539b61a416e2f37890799ae59e382f4ff768ec710443242a7c921"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/source-archives/mineisland2/archive.json",
+      "bytes": 46730,
+      "sha256": "e855419e39bb1ad0f449c11268193080d117ed0025bd60fbf221394473325b97"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/source-overrides.json",
+      "bytes": 7475,
+      "sha256": "e080f30a1969bbd05c09a1e8500bbc91023dffbec8afb4627fc17ac609653cea"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/verification.json",
+      "bytes": 4615,
+      "sha256": "1dda50b7c377723e0ddacf124d844d4e7b6fcf0d6802fc890116fa2e1cda4c8f"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/CLIENT_CONTRACT.md",
+      "bytes": 11665,
+      "sha256": "552018390907140b355ba1e91a4cd78e4acf4ea2df080a5f14fdeae7e9d2df07"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/FRONTEND_STATUS.md",
+      "bytes": 10371,
+      "sha256": "fc80e2e66de5cfb42169c5b8ecf189dfd4c842ff4e89a82a744b6b630766d9ab"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/animation-assets/manifest.json",
+      "bytes": 13240,
+      "sha256": "da028931c2c582b00e4eebdb6c910c7529fd1851ae215bd98c5537b1dce9fffe"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/animation-assets/source-archive/README.md",
+      "bytes": 1902,
+      "sha256": "e0a4c5d352be98ea5cb8c59c922314f667d97a9e4a9831652ae976d579e6ce8d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/animation-assets/source-archive/index.json",
+      "bytes": 4811,
+      "sha256": "e3fcd20d8375548516eb142903d9b927b6d94337b60c02188d411700f2177389"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/animation-assets/source-archive/restore.mjs",
+      "bytes": 7414,
+      "sha256": "3bfb9c6679c04fbc7894a3cf3ddb9b31f6f8065a499e75213efbae984823fc13"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/animation-assets/source-archive/verification.json",
+      "bytes": 1623,
+      "sha256": "e1bbfa63758f8085995b9b4564a87bb294f4c80732f8ecb65deef76bf55ed911"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/asset-collection.json",
+      "bytes": 83271,
+      "sha256": "12a3a1d86841ad1118da8399d920591585608a626cabc35555abfc0f18e02a69"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/asset-source-index.json",
+      "bytes": 23407,
+      "sha256": "17aa74fc744dc48947bfbf69ce2bc19901ac0f14f7ddfe39d6234607ad2fc0dd"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-corrected.json",
+      "bytes": 25858,
+      "sha256": "14904ceff4ca41d9681aeeda00c67f459a0dc289239026e9472b31bf000bf862"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-first.json",
+      "bytes": 24793,
+      "sha256": "0afa05ada90769cac1a33dbdad214528852f69f8d534dbde7464bc2aa08b7d4e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-fixture-runner.mjs",
+      "bytes": 21716,
+      "sha256": "04ca14f79f06b3a5353f21094a6b9580013ffbb90b22a59fb5a92405d9bdc07b"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-fixture-state.mjs",
+      "bytes": 9418,
+      "sha256": "bac00fcd24fabbcd8ed61fff882c260a1eaabd15153ab0820b61a57fcf4a534d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-fixture-state.test.mjs",
+      "bytes": 2436,
+      "sha256": "404a46e57beb7adc74833fcee7d79ef09ea6cb99f83cf694833f5f3f042457b4"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-mobile-r2-preparation.json",
+      "bytes": 20993,
+      "sha256": "59ff34d31c525ac2735645a8256bebcc25ac0a807ef64993ac5d4a686bee7b9d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-mobile-r2.json",
+      "bytes": 26238,
+      "sha256": "2b1192af37c3b1d7be26056abc5f75bddafb33927bf7de935c5cdbea38273c70"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-mobile-r3-preparation.json",
+      "bytes": 20993,
+      "sha256": "15f24d17ec11703bc9a8acd61b6936a610d913ca8683425f6c84d4cf55f03608"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-mobile-r3.json",
+      "bytes": 26448,
+      "sha256": "7301b06ed202bd6ee298bc4f840022fa7be19a669c9119f538a8c388589463f1"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-mobile-r4-preparation.json",
+      "bytes": 21031,
+      "sha256": "c77b2190b724536c2087f574d65135ab9b32d49b1ed62e94af26d63baebfc7a1"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-mobile-r4.json",
+      "bytes": 22295,
+      "sha256": "3d8ed23b4f7c187ff6ed298c414cd642798d55566158028787f2aa269923a19d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-preparation.json",
+      "bytes": 20993,
+      "sha256": "619e5ae04f41f7fe8e7b53a182a2dfe79b2481077a62508f2446617fc907479e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/build-native-art.mjs",
+      "bytes": 11741,
+      "sha256": "b28d634a6e1497005ca1a5d05864b19003f5164cc86b00f9d3874b66fefe777d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/cashout-window-contract.json",
+      "bytes": 1566,
+      "sha256": "bd7fb653825e2aba9085928d8628d6be7d724745a2e0bf584c8ecf0370c262fe"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/cashout-window.test.mjs",
+      "bytes": 3559,
+      "sha256": "d97665de0ac28ce7021e788382b0ac121be9737b3f4a7941a2d3efac25a9d440"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/evidence-media/README.md",
+      "bytes": 1314,
+      "sha256": "cce6fe72319cba633ff4a9442041cc7b23204130f6a35626f6e2fd6e88691a89"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/evidence-media/index.json",
+      "bytes": 8430,
+      "sha256": "d442ee057dbbf1b375b119e53f20957e2472e7ac5f94a262031eab753b56f0c5"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/evidence-media/restore.mjs",
+      "bytes": 2605,
+      "sha256": "ee01e7843a6532e367d80ed149f67862a5f1baee09925691106470a006242494"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/integration-verification.json",
+      "bytes": 2512,
+      "sha256": "05cb60472e8046f80cf6634083cfbf6cbac80b24d041525ee7f4cbace01e134a"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/integration.test.mjs",
+      "bytes": 6117,
+      "sha256": "8a2e9a19106e64c697e1776b9330271a1fe3806de245de861e9d912eb4cfcf5d"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/layout-correction.json",
+      "bytes": 3397,
+      "sha256": "8cfd771e4bbb4023e4068248df11de9f9701d8183db973e05c7b0b078062dd9a"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-art.json",
+      "bytes": 64040,
+      "sha256": "cdc97ef8d07db2a9d64048e1b1fd64eccda9318ae342a1399b92a5ad6cf619a5"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-media-roles.json",
+      "bytes": 4098,
+      "sha256": "3ed4252cc353c19f8586551264aeb7caffd47114d1d9b08e5e5b0be700f5bcfe"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/observe-official-mobile-autoplay.mjs",
+      "bytes": 9415,
+      "sha256": "7681a8aeb9a6b5015ef3cb57ade631228cba5c2fc21fb8ca80faa93d33435cf8"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/pack-evidence.mjs",
+      "bytes": 2288,
+      "sha256": "f1a055a2a946f7e1eb61fcac97170823df5352b970e86d08d837656471cda660"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-app.mjs",
+      "bytes": 25538,
+      "sha256": "b0034a794c1eb3b4d416870c785a2c605b29415c379ffe77d4ec3e8bd4877c6e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-audio.mjs",
+      "bytes": 2332,
+      "sha256": "26cb476435199abc8aa8db452b208d0924b82a50dd8cdb9ec98c84fabc3bb7d7"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-autoplay.mjs",
+      "bytes": 5558,
+      "sha256": "a47036d53e1810857139d269e9fc1610eb3c43540576949f4f85cd7927596c52"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-media.mjs",
+      "bytes": 5184,
+      "sha256": "4c4ee8cbea46598f9d9e1d310332db0c7882c53dd8120e83d15c0b9d5fd10471"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-page.mjs",
+      "bytes": 1730,
+      "sha256": "d143bc9323bb5f71ab23c8151d2c2d01cee0968338159f9c586891431fec9853"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-presentation.mjs",
+      "bytes": 6122,
+      "sha256": "f91215fcffc716ff730af59a615c295bc0398d4307de0d4c863dd66a38212f3f"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-presentation.test.mjs",
+      "bytes": 13078,
+      "sha256": "60415dba1f75d19d64befd21ec5578aa1dbf1e5aba9146fe09d5bddef7bf678e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-renderer.mjs",
+      "bytes": 7816,
+      "sha256": "6b72dd81720c682d308085eb14de0989c153477ff14520001c4e032b21153944"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx.css",
+      "bytes": 19359,
+      "sha256": "ce42e4083252f4d217da595c0cbf1c1f0972de8bacf4064198122f4eafe4d810"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/prepare-browser-fixture.mjs",
+      "bytes": 6344,
+      "sha256": "bd71817e9ebb05d701c2407773f4b2440d379fa359561a16fe3424b49998a068"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/presentation-correction-r2.json",
+      "bytes": 3303,
+      "sha256": "42975d0f4b622149bbd33b524856c46240384d402611fa41579b75690ba0e5c8"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/presentation-correction-r3-mobile-auto.json",
+      "bytes": 2924,
+      "sha256": "778c0556f7e1f8f7752deb9ad47ebcfbdfaf407565aac089c099577b8b8f5f7b"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/presentation-correction-r4-mobile-glass.json",
+      "bytes": 1359,
+      "sha256": "435322c783ec46ec5b77fbae38ffc8bd1d3469ba751c5011d7106464e7acc452"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/official-config-controls-20261129.json",
+      "bytes": 8804,
+      "sha256": "7b4f54854126e02d3e0bc5a2521704be7014870b86dedac8b7dc73851da8b219"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/official-demo-actions-20261129.json",
+      "bytes": 56970,
+      "sha256": "ad80f03d312aad90c219a9f7cfc6020e3755ba6b0ba804e2e9272c6fd3ba630a"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/official-demo-evidence-index.json",
+      "bytes": 3096,
+      "sha256": "48442e00fe960460eae1be01352aef897c78907a8d4f6ba7ecc7be820dd35666"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/official-layout-20261129.json",
+      "bytes": 182621,
+      "sha256": "830a521de9653c6ac16a2515d42cf69d73547f09b5cf794d892d8e07e3ddbe56"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/official-layout-parameters.json",
+      "bytes": 22383,
+      "sha256": "a9831ffc954942129568172a20f5e70e636d4cba216f3245d34da05c11446b93"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/official-mobile-autoplay-actual-touch-20261129.json",
+      "bytes": 49887,
+      "sha256": "2034290d8474f0e1b6a53bdb3ba15990c19b77792c2e5079f4ab6c2dbc3cabc6"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/official-mobile-evidence-index.json",
+      "bytes": 2572,
+      "sha256": "8649233f4f7d238c7e1cf6b703993deb9f63d9c152d16f12835be24cad53005f"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/official-mobile-observation-20261129.json",
+      "bytes": 21201,
+      "sha256": "ff50c9d54ab1ee9a801fd1068b758f6e5cbdc4875a2ce36182454ea3201b5547"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/official-modal-glass-css-20261129.json",
+      "bytes": 2215,
+      "sha256": "44da261ad2a24603a5d727c84d8abd2a9f3ecc6eb2202f28e8463ca788905403"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/shared-round-client.mjs",
+      "bytes": 13025,
+      "sha256": "3adc0ac4986ef84cbbade076d745f8777917c20ee26a86d6de274479e1d9ded0"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/shared-round-contract.mjs",
+      "bytes": 15252,
+      "sha256": "d572e4aa7354eb14b8a4997ecbd34dd739aac42fa3b401b4afe2992382f0d0c8"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/shared-round-transport.mjs",
+      "bytes": 4019,
+      "sha256": "59ee9854a1a277d246fcba39a076e2b08b3ae7a2cdda4186cc56a2039ccfd88e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/shared-round.test.mjs",
+      "bytes": 27037,
+      "sha256": "d7f7a7346449bd2ac9e36e421693f7c3b154a2682847179d39697bac9439ddba"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/source-transport-audit.json",
+      "bytes": 11301,
+      "sha256": "59ba5dea09b1f13e9afd952d3b3b7b6f1e72ddcc6a7c9f9b86b940c1b1899fdf"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/source-transport-audit.mjs",
+      "bytes": 15571,
+      "sha256": "7e2880a8176fde64980978804eed525f6afa558e29562a15aa894db075541d01"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/visual-review.json",
+      "bytes": 8831,
+      "sha256": "cf976b50a2d78f736ca1087538569c43f345310d86cd4c461c486fd879e939fe"
+    },
+    {
+      "path": "codex-work/resume72-20261129/release/account-test-source-boundary.json",
+      "bytes": 7938,
+      "sha256": "1d98e983dcb8bc1c0da39949c3045c094184d35afa35c80da290dbb19d6cf1f8"
+    }
+  ]
+}

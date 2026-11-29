@@ -1,6 +1,6 @@
 {
   "schema": "zplay/execution72/v1",
-  "updatedAt": "2026-11-29T01:05:16.106373+00:00",
+  "updatedAt": "2026-11-29T01:40:47.277977+00:00",
   "scope": 72,
   "executionOrder": [
     "Habesha Fortune 5",
@@ -52,9 +52,9 @@
     "Wheel Of Destiny",
     "Wild Multi Stars",
     "Crash Duel",
-    "Genie’s Bonanza",
+    "Genie\u2019s Bonanza",
     "Bonus Time",
-    "Farm’s Fortune",
+    "Farm\u2019s Fortune",
     "Mad Slot",
     "AviaStar",
     "Smash X",
@@ -65,8 +65,8 @@
     "Jungle Sisters",
     "Boka Jamba 10",
     "Jungle Sisters Deluxe",
-    "Dragon’s Code",
-    "Dracula’s Fortune",
+    "Dragon\u2019s Code",
+    "Dracula\u2019s Fortune",
     "Book of Futuria",
     "Book of Bonanza",
     "Sugar Fiesta",
@@ -96,14 +96,33 @@
     {
       "ordinal": 2,
       "name": "PopX",
-      "state": "DEDICATED_CLIENT_RENDERER_SERVER_IN_PROGRESS_NATIVE_MEDIA_PINNED",
-      "done": false
+      "state": "DEDICATED_MOBILE_CONTROLS_VERIFIED_NATIVE_ANIMATIONS_IN_PROGRESS",
+      "done": false,
+      "evidence": [
+        "popx/browser-mobile-r3.json",
+        "popx/browser-mobile-r4.json",
+        "popx/reference-evidence/official-mobile-autoplay-actual-touch-20261129.json",
+        "popx/cashout-window-contract.json",
+        "popx/integration-verification.json",
+        "popx/server/verification.json",
+        "popx/animation-assets/manifest.json"
+      ],
+      "releaseBlockers": [
+        "Native shared-round outcome authority and existing backend/model integration are not installed.",
+        "Native animation timeline evaluation is being implemented; missing regions remain explicit."
+      ]
     },
     {
       "ordinal": 3,
       "name": "Mine Island2",
       "state": "QUEUED",
-      "done": false
+      "done": false,
+      "preparation": "CURRENT_OFFICIAL_MOBILE_CONTROLS_AND_83_PUBLIC_MEDIA_VERIFIED",
+      "evidence": [
+        "mobile72/games/03-mineisland2/phone-observation.json",
+        "mobile72/games/03-mineisland2/assets-manifest.json",
+        "mobile72/verification.json"
+      ]
     },
     {
       "ordinal": 4,
@@ -383,7 +402,7 @@
     },
     {
       "ordinal": 50,
-      "name": "Genie’s Bonanza",
+      "name": "Genie\u2019s Bonanza",
       "state": "QUEUED",
       "done": false
     },
@@ -395,7 +414,7 @@
     },
     {
       "ordinal": 52,
-      "name": "Farm’s Fortune",
+      "name": "Farm\u2019s Fortune",
       "state": "QUEUED",
       "done": false
     },
@@ -461,13 +480,13 @@
     },
     {
       "ordinal": 63,
-      "name": "Dragon’s Code",
+      "name": "Dragon\u2019s Code",
       "state": "QUEUED",
       "done": false
     },
     {
       "ordinal": 64,
-      "name": "Dracula’s Fortune",
+      "name": "Dracula\u2019s Fortune",
       "state": "QUEUED",
       "done": false
     },
@@ -524,7 +543,10 @@
     "References, code, delayed/rejected tests, live HTTP and actual control evidence are separate gates.",
     "The source inventory covers particular directories; source absent there can still exist in retained Worker or historical repository.",
     "No production financial test transactions by this continuation.",
-    "Standing source/deployment authorization persists; no credentials in chat."
+    "Standing source/deployment authorization persists; no credentials in chat.",
+    "Mobile asset collection remains separate per exact game; later-game preparation does not advance completion or replace sequential acceptance."
   ],
-  "currentBuildGame": "PopX"
+  "currentBuildGame": "PopX",
+  "latestSourceCheckpoint": "60b838878053e8f856ea2a703e278648e6b25313",
+  "presentationPriority": "Current official MOBILE presentation and actual touch behavior, with each game\u2019s own assets and mechanics."
 }

@@ -1,0 +1,105 @@
+{
+  "schema": "zplay.mobile72.git-media-verification/v1",
+  "verifiedAt": "2026-11-29T01:42:59.095624+00:00",
+  "status": "FROZEN_UTF8_TRANSPORT_VERIFIED",
+  "chunks": 7,
+  "maxChunkUtf8Bytes": 1600293,
+  "maxPayloadCharacters": 1800000,
+  "archive": {
+    "name": "mineisland2-public-media.zip",
+    "bytes": 8170127,
+    "sha256": "f74bdbf4cfb72c8a712707c09478bc74442b7ce3276457837f90c27c684c2c05"
+  },
+  "verifyOnlyPassed": true,
+  "endToEndRestore": {
+    "verified": true,
+    "chunks": 7,
+    "archiveBytes": 8170127,
+    "archiveSha256": "f74bdbf4cfb72c8a712707c09478bc74442b7ce3276457837f90c27c684c2c05",
+    "verifiedSourceMembers": 109,
+    "verifiedZipEntries": 110,
+    "mode": "restore-and-extract",
+    "output": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/mobile72/source-archives/mineisland2/git-media/_restore_verification",
+    "createdFiles": 111,
+    "unchangedExistingFiles": 0
+  },
+  "all109WrittenMemberHashesVerified": true,
+  "mismatchPreflight": {
+    "rejected": true,
+    "existingMismatchedFilePreserved": true,
+    "missingArchiveWasNotCreatedBeforeRejection": true
+  },
+  "originalArchiveAnd40BinaryPartsUntouchedAndHashVerified": true,
+  "testOutputRemoved": true,
+  "networkCalls": 0,
+  "gitMutations": 0,
+  "onlyNewGitMediaFilesWritten": true,
+  "files": [
+    {
+      "file": "chunk-01.json",
+      "bytes": 1600287,
+      "sha256": "72a298c8219c6d1fbae60ab353675a667771db1a7c889faacf8c61e239065c87",
+      "expectedGitBlobSha1": "a74ad10e43057573f5ad80f2138cc10afc0d7408"
+    },
+    {
+      "file": "chunk-02.json",
+      "bytes": 1600293,
+      "sha256": "504fc6706cd2f86334805e7520a38ef5ff2cb23adb816e0b6274dfdf5ae62b4c",
+      "expectedGitBlobSha1": "76ee2875f94dea6797fadc797385c6b791447eec"
+    },
+    {
+      "file": "chunk-03.json",
+      "bytes": 1600293,
+      "sha256": "076dac9f8257ab1df3b7173b81fc95e9d58ff7ce898d42903628ee3d55ad2653",
+      "expectedGitBlobSha1": "f5799301c3778b95f3b8183bae8d860c00b1f6c2"
+    },
+    {
+      "file": "chunk-04.json",
+      "bytes": 1600293,
+      "sha256": "2511153fcecc793c7e081e68843522a7114c764332966caf18f6fa9a79f1ca2f",
+      "expectedGitBlobSha1": "f6335581e705fb056f7f3aca61c176a4fd3d3354"
+    },
+    {
+      "file": "chunk-05.json",
+      "bytes": 1600293,
+      "sha256": "0fb4d70e4c5f880c83f84bd9f4f0757cd4ff13ffa42547ea4af255c59ce58e92",
+      "expectedGitBlobSha1": "9c41e726306f975da7775bc5f8d9d0a0e638c4e0"
+    },
+    {
+      "file": "chunk-06.json",
+      "bytes": 1600293,
+      "sha256": "efa7e0d19fab6308098ab113a1ddd43f06b4a0c12e9c776fdfb506d5d64c9c51",
+      "expectedGitBlobSha1": "8bf47c4114a90333b61614d1416072f931dfc3ce"
+    },
+    {
+      "file": "chunk-07.json",
+      "bytes": 1293796,
+      "sha256": "c734455536f915e3a838d132c444c7362149d68e08923438967800e6ce212c18",
+      "expectedGitBlobSha1": "1080ae08d00b18990a383844c71a074cb65a258a"
+    },
+    {
+      "file": "index.json",
+      "bytes": 3773,
+      "sha256": "5c7caee325674806d2d2505e02403b0ff6743b71817430e35f1f93ecc2ac1657",
+      "expectedGitBlobSha1": "9889bf273a442678b95090a44e706fdb1a2481ec"
+    },
+    {
+      "file": "members.sha256.json",
+      "bytes": 32947,
+      "sha256": "c6e8644eb44673af754bc8f550ef2b8f25d117299bd501abf749df19c0758cdd",
+      "expectedGitBlobSha1": "b0bf53639058c09278998c76f48ee31672ea22db"
+    },
+    {
+      "file": "restore.mjs",
+      "bytes": 10954,
+      "sha256": "0d858f2c4be904f7fd904f5351a1e69893a125e7226c0274a356989a2a7bc5f6",
+      "expectedGitBlobSha1": "ca84cde7a65eb4c0133a177b32cf9d005fc83bc5"
+    },
+    {
+      "file": "README.md",
+      "bytes": 3013,
+      "sha256": "32ebdfa473d206ca0d2e2f5e42e3d4228ddda304490ba881c3a941632deb56e1",
+      "expectedGitBlobSha1": "e0d16af19d247560cc411d6fb63f317859497ae4"
+    }
+  ]
+}

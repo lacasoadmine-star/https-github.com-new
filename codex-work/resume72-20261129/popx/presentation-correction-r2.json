@@ -1,0 +1,92 @@
+{
+  "schema": "zplay/popx-presentation-correction/v2",
+  "sourceOnly": true,
+  "productionTransactions": 0,
+  "changedFinancialOrSharedLogic": false,
+  "unchangedResources": {
+    "count": 57,
+    "bytes": 3833662
+  },
+  "spriteCount": 104,
+  "corrections": {
+    "symbols": {
+      "formula": "pad=min(cellW,cellH)*.04; box=min(cellW*.88-2*pad,cellH-2*pad); box/max(imageW,imageH)*1.35; coins separately1.2",
+      "desktopPngScale": 0.5167402225352112,
+      "cube85pxSurface": 43.92291891549296,
+      "boardGeometryUnchanged": true
+    },
+    "footer": {
+      "idle": "native liquid00/full plus native Reflections attachment",
+      "removed": "unrelated wall-clock modulo loop",
+      "nativeSequence": "Loader_Frame once at.0333s/frame",
+      "missingTiming": "Explicit global server cashout-window start/duration; never inferred from next_event_at or ticket allowed_actions"
+    },
+    "autoplay": {
+      "composition": "Verified desktop header/amount stepper/per-choice cost/advanced settings/Stop and pink Start",
+      "amount": "Uses existing panel draft only",
+      "costs": "BigInt minor-unit calculation; infinite displays --",
+      "placement": "Only explicit Start arms the existing controller",
+      "mobileGeometry": "UNVERIFIED_NATIVE_REFERENCE: assets-pending and discarded follow-up browser context; not an origin failure",
+      "defaultSelection": "Existing default preserved; native initial selection unverified"
+    }
+  },
+  "validation": {
+    "presentationTests": 12,
+    "passed": 12,
+    "appSyntax": "PASS",
+    "previousCorrectedBrowser": {
+      "path": "browser-corrected.json",
+      "passedScenarios": 7,
+      "elapsedMs": 4532
+    },
+    "targetedBrowserRecheck": "PENDING_ROOT"
+  },
+  "limitations": [
+    "Native Spine mesh/timeline fidelity remains unclaimed.",
+    "Explicit native global cashout-window timing remains required for one-pass drain.",
+    "Actual mobile AUTO geometry/default selection unverified.",
+    "Shared native authority/host admission integration and public social feed remain required."
+  ],
+  "pins": [
+    {
+      "file": "popx-app.mjs",
+      "bytes": 25383,
+      "sha256": "a34dfbe0d72b7364f5ca59455496170afc55298d8b463e267ed20335fcd21a58"
+    },
+    {
+      "file": "popx.css",
+      "bytes": 18612,
+      "sha256": "a573f2308c3f4a80513683d4d6fc30733abb51b26b4705eb1d3002dd0a943aa5"
+    },
+    {
+      "file": "popx-renderer.mjs",
+      "bytes": 7816,
+      "sha256": "6b72dd81720c682d308085eb14de0989c153477ff14520001c4e032b21153944"
+    },
+    {
+      "file": "popx-presentation.mjs",
+      "bytes": 6122,
+      "sha256": "f91215fcffc716ff730af59a615c295bc0398d4307de0d4c863dd66a38212f3f"
+    },
+    {
+      "file": "build-native-art.mjs",
+      "bytes": 11741,
+      "sha256": "b28d634a6e1497005ca1a5d05864b19003f5164cc86b00f9d3874b66fefe777d"
+    },
+    {
+      "file": "native-art.json",
+      "bytes": 64040,
+      "sha256": "cdc97ef8d07db2a9d64048e1b1fd64eccda9318ae342a1399b92a5ad6cf619a5"
+    },
+    {
+      "file": "popx-presentation.test.mjs",
+      "bytes": 13078,
+      "sha256": "60415dba1f75d19d64befd21ec5578aa1dbf1e5aba9146fe09d5bddef7bf678e"
+    },
+    {
+      "file": "FRONTEND_STATUS.md",
+      "bytes": 8914,
+      "sha256": "ce7fa350c8878ade21206934d517664734e53443ac08273d9d2c4854856522a5"
+    }
+  ]
+}

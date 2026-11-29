@@ -1,0 +1,163 @@
+{
+  "schema": "zplay.mobile72.game-index/v1",
+  "executionOrdinal": 21,
+  "requestedOrdinal": 20,
+  "name": "Multi Hot 40",
+  "sourceKey": "multihot40",
+  "collectionFolder": "codex-work/resume72-20261129/mobile72/games/21-multihot40",
+  "done": false,
+  "executionStateAtIndex": "QUEUED",
+  "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+  "gameIds": {
+    "historicalBackend": null,
+    "reservedNew": "zplay72_multi_hot_40_v1"
+  },
+  "routes": {
+    "historicalAccount": "/games/multihot40_native",
+    "reservedNew": "/new-games72/multi-hot-40/",
+    "reservedRouteIsDeployedClaim": false
+  },
+  "officialReference": {
+    "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-40",
+    "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot40&Token=DEMO&PortalName=demo",
+    "currentDemoReopened": false,
+    "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+    "retainedSnapshotCurrentDemoReopened": false,
+    "currentDemoReopenedByThisCollection": false,
+    "currentVerification": null,
+    "retainedUrlsAreNotFreshVerification": true
+  },
+  "sourcePackages": [
+    {
+      "path": "codex-work/new-games72-20261121/games/multi-hot-40",
+      "kind": "reserved_new_implementation",
+      "existsNow": false,
+      "moduleFiles": [],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/multihot40-live-r2",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/entry-r3.mjs",
+          "bytes": 1434,
+          "sha256": "cf07cb2c4bf4dc9e0c26b7c572dc91e66b568bae69b394a9d30601fb505bd43e"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/entry-r4.mjs",
+          "bytes": 1667,
+          "sha256": "9e07ac3befb63088005c505d233ec63c9ec766f90470a168e618a8a214b8964d"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/loader-lifecycle.test.mjs",
+          "bytes": 3540,
+          "sha256": "b143429c1c0831a9adcbcfe84a5d7f75d4ad7b1ad67db72f47209835c7c739ef"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/multihot40-app.mjs",
+          "bytes": 30153,
+          "sha256": "5c214bbbc4ccc4b693a3cabf14413a151e805e2def2695761bed8de71373279c"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/multihot40-live-r2.test.mjs",
+          "bytes": 13729,
+          "sha256": "1a870ea5a3b3cb842e4186a9e324562ed94641e93b146e7d6909033b3644908a"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/multihot40-motion.mjs",
+          "bytes": 11762,
+          "sha256": "7bac01612a353934401f9b0289fdf9ad8db22fc4a39b88045446aa6719c0321b"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/multihot40-presentation.mjs",
+          "bytes": 32391,
+          "sha256": "ab0865673f1895f64ff49e2cb2bac5f8691598461e342763f6a860b275d12768"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/player-release-route-r4.mjs",
+          "bytes": 2115,
+          "sha256": "9097b7e1438f5911c153c1aa694b3b5df97f05a9ea9a21fda9d10dd4184e2ca1"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/player-release-route-r4.test.mjs",
+          "bytes": 3337,
+          "sha256": "bd66d4daa7291a903e47a6a8bbb332cf5ed3bd9dfeb5799cd8389604b9959c4f"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/player-release-route.mjs",
+          "bytes": 1967,
+          "sha256": "ce03366df5818b07d704c423357ee27cbfba18a19ea2cb6195677148770ea98f"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/player-release-route.test.mjs",
+          "bytes": 2947,
+          "sha256": "a899c1621378348722e61e68bacd7cf5734bfd971408d7ac3686fb40956a949a"
+        }
+      ],
+      "localMediaFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/multihot40-live-r2/assets/nice-win.mp3",
+          "bytes": 235773,
+          "sha256": "78c1090bbcdb90e0714e4ad43bc06a1a9030d17ee9b1f39490a880a11a681fbe",
+          "usageClass": "source_media_usage_unverified"
+        }
+      ],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    }
+  ],
+  "nativeAssetInventories": [
+    {
+      "path": "codex-work/native72-20261119/changes/multihot40-live-r2/release-manifest.json",
+      "bytes": 1194,
+      "sha256": "0c7f2ad639789c2c2a439aacab64ba6d5dadf5b436a9abe4caba3e01f0800951",
+      "exists": true,
+      "mediaEntries": [],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    }
+  ],
+  "phoneObservations": [],
+  "features": {
+    "artwork": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "symbols": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "reels_or_board": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "multipliers": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "buttons": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "tap_animation": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "audio": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "settings": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "startup": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "autoplay": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "rules": {
+      "state": "not_verified_for_current_mobile"
+    }
+  },
+  "gaps": [
+    "No game is accepted from this index, asset counts, cards or unit tests.",
+    "Current mobile demo/control/audio observation is not linked in this bounded index."
+  ],
+  "providerRuntimeSourceCopiedByThisCollection": false,
+  "sourceIdentityRule": "No name-derived IDs, guessed endpoints, or other-game media substitution."
+}

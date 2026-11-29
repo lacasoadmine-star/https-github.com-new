@@ -1,0 +1,2109 @@
+{
+  "schemaVersion": 1,
+  "game": "PopX",
+  "status": "OFFICIAL_DEMO_REFERENCE_OBSERVED_NOT_ZPLAY_ACCEPTANCE",
+  "completedAt": "2026-11-29T01:12:22.757Z",
+  "reference": {
+    "launcher": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=PopX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+    "board": "https://eu-server-w7.ssgportal.com/XGames/XGames/PopX/Board.aspx",
+    "publicDemoVerified": true,
+    "mode": "Public nonredeemable DEMO; not a Player session",
+    "currency": "DMO",
+    "currencyVerifiedBy": "cashout server response and later native player.currency.currencyCode",
+    "sourcePins": [
+      {
+        "name": "PopX.js",
+        "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.js",
+        "bytes": 330050,
+        "sha256": "1d9dae686de1debb1e5a2cbd1590c9e0de15389d363f3f450285ac00518e3348"
+      },
+      {
+        "name": "hub.js",
+        "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/hub.js",
+        "bytes": 19514,
+        "sha256": "44db737b13ed12ed5d6999790b7bfa650ddd6eda0e99d7f068c51807ebf942b8"
+      },
+      {
+        "name": "PopX.board.js",
+        "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.board.js",
+        "bytes": 191825,
+        "sha256": "1a7b456b078e4b56714b488e978d4af8b1f08b9416d6a028e2892d08d52b61a5"
+      }
+    ]
+  },
+  "scope": {
+    "acceptedPersonalDemoRounds": 2,
+    "acceptedTicketCount": 3,
+    "betClicks": 3,
+    "collectClicks": 2,
+    "outgoingCashoutRPCs": 1,
+    "creditedCashouts": 1,
+    "cancelClicks": 0,
+    "autoplayStartClicks": 0,
+    "productionPlayerActions": 0,
+    "extraRoundsAfterFinalSingleTicket": 0
+  },
+  "totals": {
+    "initialDemoBalance": 20000,
+    "totalStakesDMO": 0.3,
+    "confirmedCreditDMO": 0.11,
+    "finalDemoBalance": 19999.81,
+    "netDeltaDMO": -0.19
+  },
+  "pair": {
+    "status": "TWO_TICKETS_ACCEPTED_NO_CANCEL_NO_CASHOUT_CREDIT",
+    "durationMs": 16812,
+    "actions": [
+      {
+        "index": 0,
+        "kind": "Bet",
+        "phase": "click-attempt",
+        "at": "2026-11-29T01:08:08.950Z",
+        "elapsedMs": 4478
+      },
+      {
+        "index": 0,
+        "kind": "Bet",
+        "phase": "click-returned",
+        "at": "2026-11-29T01:08:09.922Z",
+        "elapsedMs": 5450
+      },
+      {
+        "index": 1,
+        "kind": "Bet",
+        "phase": "click-attempt",
+        "at": "2026-11-29T01:08:09.922Z",
+        "elapsedMs": 5450
+      },
+      {
+        "index": 1,
+        "kind": "Bet",
+        "phase": "click-returned",
+        "at": "2026-11-29T01:08:10.031Z",
+        "elapsedMs": 5559
+      },
+      {
+        "index": 1,
+        "kind": "Collect",
+        "phase": "click-attempt",
+        "at": "2026-11-29T01:08:18.037Z",
+        "elapsedMs": 13565
+      },
+      {
+        "index": 1,
+        "kind": "Collect",
+        "phase": "click-returned",
+        "at": "2026-11-29T01:08:18.731Z",
+        "elapsedMs": 14259
+      }
+    ],
+    "observations": [
+      {
+        "label": "before",
+        "at": "2026-11-29T01:08:04.925Z",
+        "elapsedMs": 453,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 29.15,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 20,000.00",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+            "text": "$ 0.10 Bet",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+            "text": "$ 0.10 Bet",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ]
+      },
+      {
+        "label": "betting-window-observed",
+        "at": "2026-11-29T01:08:08.950Z",
+        "elapsedMs": 4478,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 20,000.00",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+            "text": "$ 0.10 Bet",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+            "text": "$ 0.10 Bet",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ]
+      },
+      {
+        "label": "after-two-bet-clicks",
+        "at": "2026-11-29T01:08:10.385Z",
+        "elapsedMs": 5913,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg disable",
+            "text": "Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "none",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg disable",
+            "text": "$ 0.10 Bet Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "none",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ]
+      },
+      {
+        "label": "await-panel0-cancel",
+        "at": "2026-11-29T01:08:10.613Z",
+        "elapsedMs": 6141,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg disable",
+            "text": "Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "none",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg disable",
+            "text": "Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "none",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "repeatedThrough": "2026-11-29T01:08:13.112Z",
+        "repeatSamples": 23
+      },
+      {
+        "label": "panel0-cancel-unavailable",
+        "at": "2026-11-29T01:08:13.112Z",
+        "elapsedMs": 8640
+      },
+      {
+        "label": "round-observation",
+        "at": "2026-11-29T01:08:13.117Z",
+        "elapsedMs": 8645,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg disable",
+            "text": "Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "none",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg disable",
+            "text": "Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "none",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ]
+      },
+      {
+        "label": "round-observation",
+        "at": "2026-11-29T01:08:13.919Z",
+        "elapsedMs": 9447,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1.25,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg disable",
+            "text": "Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "none",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg disable",
+            "text": "Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "none",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ]
+      },
+      {
+        "label": "round-observation",
+        "at": "2026-11-29T01:08:14.201Z",
+        "elapsedMs": 9729,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1.25,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out window-closed",
+            "text": "$ 0.10 Cashout Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out window-closed",
+            "text": "$ 0.10 Cashout Bet Accepted",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ]
+      },
+      {
+        "label": "round-observation",
+        "at": "2026-11-29T01:08:15.004Z",
+        "elapsedMs": 10532,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1.25,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out window-closed",
+            "text": "$ 0.10 Cashout",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out window-closed",
+            "text": "$ 0.10 Cashout",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ]
+      },
+      {
+        "label": "round-observation",
+        "at": "2026-11-29T01:08:17.487Z",
+        "elapsedMs": 13015,
+        "nativeCollectWindow": true,
+        "currentMultiplier": 1.25,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out",
+            "text": "$ 0.10 Cashout",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out",
+            "text": "$ 0.10 Cashout",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ]
+      },
+      {
+        "label": "after-panel1-collect",
+        "at": "2026-11-29T01:08:19.446Z",
+        "elapsedMs": 14974,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1.45,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out window-closed",
+            "text": "$ 0.12 Cashout",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out window-closed",
+            "text": "$ 0.12 Cashout",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "repeatedThrough": "2026-11-29T01:08:19.475Z",
+        "repeatSamples": 2
+      },
+      {
+        "label": "final-phone",
+        "at": "2026-11-29T01:08:21.284Z",
+        "elapsedMs": 16812,
+        "nativeCollectWindow": true,
+        "currentMultiplier": 1.45,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out",
+            "text": "$ 0.12 Cashout",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out",
+            "text": "$ 0.12 Cashout",
+            "disabled": false,
+            "pointerEvents": "auto",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ]
+      }
+    ],
+    "network": [
+      {
+        "at": "2026-11-29T01:08:04.859Z",
+        "elapsedMs": 387,
+        "direction": "received",
+        "method": "startCashoutsDelay",
+        "invocation": null,
+        "argumentTypes": [
+          "object"
+        ],
+        "fields": [
+          {}
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:06.255Z",
+        "elapsedMs": 1783,
+        "direction": "received",
+        "method": "response",
+        "invocation": null,
+        "argumentTypes": [
+          "object"
+        ],
+        "fields": [
+          {
+            "S": {
+              "f": false,
+              "v": 29.15,
+              "bs": {
+                "multiplier": 29.15
+              }
+            }
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:06.305Z",
+        "elapsedMs": 1833,
+        "direction": "received",
+        "method": "response",
+        "invocation": null,
+        "argumentTypes": [
+          "object"
+        ],
+        "fields": [
+          {
+            "S": {
+              "f": true,
+              "v": 29.15,
+              "bs": {
+                "multiplier": 29.15
+              }
+            }
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:06.859Z",
+        "elapsedMs": 2387,
+        "direction": "sent",
+        "method": "getBoardInfo",
+        "invocation": "2453",
+        "argumentTypes": [
+          "string"
+        ],
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:07.154Z",
+        "elapsedMs": 2682,
+        "direction": "received",
+        "invocation": "2453",
+        "responseKeys": [
+          "R",
+          "I"
+        ],
+        "resultType": "object",
+        "result": {
+          "SocketInfo": {
+            "f": true,
+            "v": 29.15,
+            "bs": {
+              "multiplier": 29.15
+            }
+          },
+          "PlayerInfo": {
+            "Bets": [
+              {
+                "ActiveButton": "placement",
+                "BetAmount": 0,
+                "AutoCashout": false,
+                "AutoCashoutValue": 0
+              },
+              {
+                "ActiveButton": "placement",
+                "BetAmount": 0,
+                "AutoCashout": false,
+                "AutoCashoutValue": 0
+              }
+            ]
+          },
+          "IsFinnished": true,
+          "Coefficient": 29.15,
+          "MinCashoutCoeff": 1.01,
+          "CanCashout": false,
+          "IsGameStarted": true
+        },
+        "hasError": false,
+        "method": "getBoardInfo"
+      },
+      {
+        "at": "2026-11-29T01:08:08.743Z",
+        "elapsedMs": 4271,
+        "direction": "received",
+        "method": "gBoard",
+        "invocation": null,
+        "argumentTypes": [
+          "object"
+        ],
+        "fields": [
+          null
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:08.743Z",
+        "elapsedMs": 4271,
+        "direction": "sent",
+        "method": "getPlayerInfo",
+        "invocation": "2458",
+        "argumentTypes": [
+          "string"
+        ],
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:08.761Z",
+        "elapsedMs": 4289,
+        "direction": "sent",
+        "method": "getBoardInfo",
+        "invocation": "2459",
+        "argumentTypes": [
+          "string"
+        ],
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:08.981Z",
+        "elapsedMs": 4509,
+        "direction": "received",
+        "invocation": "2458",
+        "responseKeys": [
+          "R",
+          "I"
+        ],
+        "resultType": "object",
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            },
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            }
+          ]
+        },
+        "hasError": false,
+        "method": "getPlayerInfo"
+      },
+      {
+        "at": "2026-11-29T01:08:08.986Z",
+        "elapsedMs": 4514,
+        "direction": "received",
+        "invocation": "2459",
+        "responseKeys": [
+          "R",
+          "I"
+        ],
+        "resultType": "object",
+        "result": {
+          "SocketInfo": {
+            "f": false,
+            "v": 0
+          },
+          "PlayerInfo": {
+            "Bets": [
+              {
+                "ActiveButton": "placement",
+                "BetAmount": 0,
+                "AutoCashout": false,
+                "AutoCashoutValue": 0
+              },
+              {
+                "ActiveButton": "placement",
+                "BetAmount": 0,
+                "AutoCashout": false,
+                "AutoCashoutValue": 0
+              }
+            ]
+          },
+          "IsFinnished": false,
+          "MinCashoutCoeff": 1.01,
+          "CanCashout": false,
+          "IsGameStarted": true
+        },
+        "hasError": false,
+        "method": "getBoardInfo"
+      },
+      {
+        "at": "2026-11-29T01:08:09.887Z",
+        "elapsedMs": 5415,
+        "direction": "sent",
+        "method": "PostBet",
+        "invocation": "2463",
+        "argumentTypes": [
+          "string",
+          "object"
+        ],
+        "fields": [
+          {
+            "type": "string"
+          },
+          {
+            "Amount": 0.1,
+            "Position": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:10.023Z",
+        "elapsedMs": 5551,
+        "direction": "sent",
+        "method": "PostBet",
+        "invocation": "2464",
+        "argumentTypes": [
+          "string",
+          "object"
+        ],
+        "fields": [
+          {
+            "type": "string"
+          },
+          {
+            "Amount": 0.1,
+            "Position": 1
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:10.095Z",
+        "elapsedMs": 5623,
+        "direction": "sent",
+        "method": "getPlayerInfo",
+        "invocation": "2465",
+        "argumentTypes": [
+          "string"
+        ],
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:10.095Z",
+        "elapsedMs": 5623,
+        "direction": "received",
+        "invocation": "2463",
+        "responseKeys": [
+          "R",
+          "I"
+        ],
+        "resultType": "object",
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "disable",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            }
+          ]
+        },
+        "hasError": false,
+        "method": "PostBet"
+      },
+      {
+        "at": "2026-11-29T01:08:10.278Z",
+        "elapsedMs": 5806,
+        "direction": "sent",
+        "method": "getPlayerInfo",
+        "invocation": "2467",
+        "argumentTypes": [
+          "string"
+        ],
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:10.279Z",
+        "elapsedMs": 5807,
+        "direction": "received",
+        "invocation": "2464",
+        "responseKeys": [
+          "R",
+          "I"
+        ],
+        "resultType": "object",
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "disable",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "disable",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            }
+          ]
+        },
+        "hasError": false,
+        "method": "PostBet"
+      },
+      {
+        "at": "2026-11-29T01:08:10.296Z",
+        "elapsedMs": 5824,
+        "direction": "received",
+        "invocation": "2465",
+        "responseKeys": [
+          "R",
+          "I"
+        ],
+        "resultType": "object",
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "disable",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "disable",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            }
+          ]
+        },
+        "hasError": false,
+        "method": "getPlayerInfo"
+      },
+      {
+        "at": "2026-11-29T01:08:10.469Z",
+        "elapsedMs": 5997,
+        "direction": "received",
+        "invocation": "2467",
+        "responseKeys": [
+          "R",
+          "I"
+        ],
+        "resultType": "object",
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "disable",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "disable",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            }
+          ]
+        },
+        "hasError": false,
+        "method": "getPlayerInfo"
+      },
+      {
+        "at": "2026-11-29T01:08:13.817Z",
+        "elapsedMs": 9345,
+        "direction": "received",
+        "method": "response",
+        "invocation": null,
+        "argumentTypes": [
+          "object"
+        ],
+        "fields": [
+          {
+            "S": {
+              "f": false,
+              "v": 1.25,
+              "bs": {
+                "multiplier": 1.25
+              }
+            }
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:13.817Z",
+        "elapsedMs": 9345,
+        "direction": "sent",
+        "method": "getPlayerInfo",
+        "invocation": "2480",
+        "argumentTypes": [
+          "string"
+        ],
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:14.054Z",
+        "elapsedMs": 9582,
+        "direction": "received",
+        "invocation": "2480",
+        "responseKeys": [
+          "R",
+          "I"
+        ],
+        "resultType": "object",
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "cashout",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "cashout",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            }
+          ]
+        },
+        "hasError": false,
+        "method": "getPlayerInfo"
+      },
+      {
+        "at": "2026-11-29T01:08:16.868Z",
+        "elapsedMs": 12396,
+        "direction": "received",
+        "method": "startCashoutsDelay",
+        "invocation": null,
+        "argumentTypes": [
+          "object"
+        ],
+        "fields": [
+          {}
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:18.530Z",
+        "elapsedMs": 14058,
+        "direction": "received",
+        "method": "response",
+        "invocation": null,
+        "argumentTypes": [
+          "object"
+        ],
+        "fields": [
+          {
+            "S": {
+              "f": false,
+              "v": 1.45,
+              "bs": {
+                "multiplier": 1.45
+              }
+            }
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:18.713Z",
+        "elapsedMs": 14241,
+        "direction": "sent",
+        "method": "getBoardInfo",
+        "invocation": "2490",
+        "argumentTypes": [
+          "string"
+        ],
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:08:18.915Z",
+        "elapsedMs": 14443,
+        "direction": "received",
+        "invocation": "2490",
+        "responseKeys": [
+          "R",
+          "I"
+        ],
+        "resultType": "object",
+        "result": {
+          "SocketInfo": {
+            "f": false,
+            "v": 1.45,
+            "bs": {
+              "multiplier": 1.45
+            }
+          },
+          "PlayerInfo": {
+            "Bets": [
+              {
+                "ActiveButton": "cashout",
+                "BetAmount": 0.1,
+                "AutoCashout": false,
+                "AutoCashoutValue": 25000
+              },
+              {
+                "ActiveButton": "cashout",
+                "BetAmount": 0.1,
+                "AutoCashout": false,
+                "AutoCashoutValue": 25000
+              }
+            ]
+          },
+          "IsFinnished": false,
+          "MinCashoutCoeff": 1.01,
+          "CanCashout": false,
+          "IsGameStarted": true
+        },
+        "hasError": false,
+        "method": "getBoardInfo"
+      },
+      {
+        "at": "2026-11-29T01:08:20.676Z",
+        "elapsedMs": 16204,
+        "direction": "received",
+        "method": "startCashoutsDelay",
+        "invocation": null,
+        "argumentTypes": [
+          "object"
+        ],
+        "fields": [
+          {}
+        ]
+      }
+    ],
+    "terminalRead": {
+      "at": "2026-11-29T01:09:19.855Z",
+      "balanceText": "$ 19,999.80",
+      "tickets": [
+        {
+          "index": 0,
+          "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+          "text": "$ 0.10 Bet",
+          "stake": "0.10",
+          "autoplay": false
+        },
+        {
+          "index": 1,
+          "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+          "text": "$ 0.10 Bet",
+          "stake": "0.10",
+          "autoplay": false
+        }
+      ]
+    },
+    "findings": [
+      "Both 0.10 tickets received distinct PostBet responses with their own position and BetAmount0.1.",
+      "Both became ActiveButton disable / Bet Accepted with pointer-events none; cancellation was unavailable for accepted tickets.",
+      "Cashout appearance preceded the server-authorized collect window. First observed winning cascade was1.25, then1.45.",
+      "One panel1 Collect click crossed the next cascade boundary. No outgoing cashout RPC was observed, and later balance stayed19999.80. No retry occurred."
+    ]
+  },
+  "single": {
+    "status": "CASHOUT_CREDIT_CORROBORATED",
+    "durationMs": 19957,
+    "stakeDMO": 0.1,
+    "position": 0,
+    "validatedClickCoefficient": 1.15,
+    "actions": [
+      {
+        "kind": "Bet",
+        "index": 0,
+        "phase": "attempt",
+        "at": "2026-11-29T01:11:32.019Z",
+        "elapsedMs": 8987
+      },
+      {
+        "kind": "Bet",
+        "index": 0,
+        "phase": "returned",
+        "at": "2026-11-29T01:11:32.899Z",
+        "elapsedMs": 9867
+      },
+      {
+        "kind": "Collect",
+        "index": 0,
+        "phase": "attempt",
+        "validatedCoefficient": 1.15,
+        "nativeGuard": "window.popXCanCashout === true",
+        "at": "2026-11-29T01:11:41.225Z",
+        "elapsedMs": 18193
+      },
+      {
+        "kind": "Collect",
+        "index": 0,
+        "phase": "returned",
+        "at": "2026-11-29T01:11:41.275Z",
+        "elapsedMs": 18243
+      }
+    ],
+    "observations": [
+      {
+        "label": "before-single-ticket",
+        "at": "2026-11-29T01:11:24.819Z",
+        "elapsedMs": 1787,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1.05,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.80",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "panel0": {
+          "disabled": false,
+          "pointerEvents": "auto",
+          "center": {
+            "x": 352.625,
+            "y": 722.8125
+          },
+          "hitTest": true
+        }
+      },
+      {
+        "label": "bet-response",
+        "at": "2026-11-29T01:11:33.154Z",
+        "elapsedMs": 10122,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.70",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed disable",
+            "text": "$ 0.10 Bet Bet Accepted",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "panel0": {
+          "disabled": false,
+          "pointerEvents": "none",
+          "center": {
+            "x": 352.625,
+            "y": 722.8125
+          },
+          "hitTest": false
+        },
+        "repeatedThrough": "2026-11-29T01:11:33.157Z",
+        "repeatSamples": 2
+      },
+      {
+        "label": "await-first-safe-window",
+        "at": "2026-11-29T01:11:33.326Z",
+        "elapsedMs": 10294,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.70",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed disable",
+            "text": "Bet Accepted",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "panel0": {
+          "disabled": false,
+          "pointerEvents": "none",
+          "center": {
+            "x": 352.625,
+            "y": 722.8125
+          },
+          "hitTest": false
+        }
+      },
+      {
+        "label": "await-first-safe-window",
+        "at": "2026-11-29T01:11:37.880Z",
+        "elapsedMs": 14848,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1.15,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.70",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed disable",
+            "text": "Bet Accepted",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "panel0": {
+          "disabled": false,
+          "pointerEvents": "none",
+          "center": {
+            "x": 352.625,
+            "y": 722.8125
+          },
+          "hitTest": false
+        }
+      },
+      {
+        "label": "await-first-safe-window",
+        "at": "2026-11-29T01:11:38.087Z",
+        "elapsedMs": 15055,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1.15,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.70",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed cash-out",
+            "text": "$ 0.10 Cashout Bet Accepted",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "panel0": {
+          "disabled": false,
+          "pointerEvents": "auto",
+          "center": {
+            "x": 352.625,
+            "y": 722.8125
+          },
+          "hitTest": true
+        }
+      },
+      {
+        "label": "await-first-safe-window",
+        "at": "2026-11-29T01:11:38.511Z",
+        "elapsedMs": 15479,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1.15,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.70",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed cash-out",
+            "text": "$ 0.10 Cashout",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "panel0": {
+          "disabled": false,
+          "pointerEvents": "auto",
+          "center": {
+            "x": 352.625,
+            "y": 722.8125
+          },
+          "hitTest": true
+        }
+      },
+      {
+        "label": "await-first-safe-window",
+        "at": "2026-11-29T01:11:40.822Z",
+        "elapsedMs": 17790,
+        "nativeCollectWindow": true,
+        "currentMultiplier": 1.15,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.70",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg cash-out",
+            "text": "$ 0.10 Cashout",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "panel0": {
+          "disabled": false,
+          "pointerEvents": "auto",
+          "center": {
+            "x": 352.625,
+            "y": 722.8125
+          },
+          "hitTest": true
+        },
+        "repeatedThrough": "2026-11-29T01:11:41.225Z",
+        "repeatSamples": 2
+      },
+      {
+        "label": "after-collect-response",
+        "at": "2026-11-29T01:11:41.682Z",
+        "elapsedMs": 18650,
+        "nativeCollectWindow": true,
+        "currentMultiplier": 1.15,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.70",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+            "text": "$ 0.10 Bet $ 0.10 Cashout",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "panel0": {
+          "disabled": false,
+          "pointerEvents": "auto",
+          "center": {
+            "x": 352.625,
+            "y": 722.8125
+          },
+          "hitTest": true
+        }
+      },
+      {
+        "label": "await-ticket-terminal",
+        "at": "2026-11-29T01:11:42.686Z",
+        "elapsedMs": 19654,
+        "nativeCollectWindow": false,
+        "currentMultiplier": 1.75,
+        "minCashoutCoeff": 1.01,
+        "balanceText": "$ 19,999.70",
+        "tickets": [
+          {
+            "index": 0,
+            "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          },
+          {
+            "index": 1,
+            "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+            "text": "$ 0.10 Bet",
+            "stake": "0.10",
+            "autoplay": false,
+            "autoCashout": false
+          }
+        ],
+        "panel0": {
+          "disabled": false,
+          "pointerEvents": "auto",
+          "center": {
+            "x": 352.625,
+            "y": 722.8125
+          },
+          "hitTest": true
+        },
+        "repeatedThrough": "2026-11-29T01:11:42.761Z",
+        "repeatSamples": 2
+      }
+    ],
+    "network": [
+      {
+        "at": "2026-11-29T01:11:24.819Z",
+        "elapsedMs": 1787,
+        "direction": "received",
+        "method": "startCashoutsDelay",
+        "invocation": null,
+        "fields": [
+          {}
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:26.376Z",
+        "elapsedMs": 3344,
+        "direction": "received",
+        "method": "response",
+        "invocation": null,
+        "fields": [
+          {
+            "S": {
+              "f": false,
+              "v": 1.45,
+              "bs": {
+                "multiplier": 1.45
+              }
+            }
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:28.586Z",
+        "elapsedMs": 5554,
+        "direction": "received",
+        "method": "startCashoutsDelay",
+        "invocation": null,
+        "fields": [
+          {}
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:28.749Z",
+        "elapsedMs": 5717,
+        "direction": "sent",
+        "method": "getBoardInfo",
+        "invocation": "3061",
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:29.164Z",
+        "elapsedMs": 6132,
+        "direction": "received",
+        "method": "getBoardInfo",
+        "invocation": "3061",
+        "isResponse": true,
+        "hasEnvelopeError": false,
+        "result": {
+          "SocketInfo": {
+            "f": false,
+            "v": 1.45,
+            "bs": {
+              "multiplier": 1.45
+            }
+          },
+          "PlayerInfo": {
+            "Bets": [
+              {
+                "ActiveButton": "placement",
+                "BetAmount": 0,
+                "AutoCashout": false,
+                "AutoCashoutValue": 0
+              },
+              {
+                "ActiveButton": "placement",
+                "BetAmount": 0,
+                "AutoCashout": false,
+                "AutoCashoutValue": 0
+              }
+            ],
+            "AvailableAmount": 19999.8,
+            "Currency": {
+              "CurrencyCode": "DMO",
+              "FractionDigit": 2
+            }
+          },
+          "IsFinnished": false,
+          "MinCashoutCoeff": 1.01,
+          "CanCashout": true,
+          "IsGameStarted": true
+        }
+      },
+      {
+        "at": "2026-11-29T01:11:29.868Z",
+        "elapsedMs": 6836,
+        "direction": "received",
+        "method": "response",
+        "invocation": null,
+        "fields": [
+          {
+            "S": {
+              "f": false,
+              "v": 1.45,
+              "bs": {
+                "multiplier": 1.45
+              }
+            }
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:29.929Z",
+        "elapsedMs": 6897,
+        "direction": "received",
+        "method": "response",
+        "invocation": null,
+        "fields": [
+          {
+            "S": {
+              "f": true,
+              "v": 1.45,
+              "bs": {
+                "multiplier": 1.45
+              }
+            }
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:30.280Z",
+        "elapsedMs": 7248,
+        "direction": "sent",
+        "method": "getBoardInfo",
+        "invocation": "3064",
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:30.760Z",
+        "elapsedMs": 7728,
+        "direction": "received",
+        "method": "getBoardInfo",
+        "invocation": "3064",
+        "isResponse": true,
+        "hasEnvelopeError": false,
+        "result": {
+          "SocketInfo": {
+            "f": true,
+            "v": 1.45,
+            "bs": {
+              "multiplier": 1.45
+            }
+          },
+          "PlayerInfo": {
+            "Bets": [
+              {
+                "ActiveButton": "placement",
+                "BetAmount": 0,
+                "AutoCashout": false,
+                "AutoCashoutValue": 0
+              },
+              {
+                "ActiveButton": "placement",
+                "BetAmount": 0,
+                "AutoCashout": false,
+                "AutoCashoutValue": 0
+              }
+            ],
+            "AvailableAmount": 19999.8,
+            "Currency": {
+              "CurrencyCode": "DMO",
+              "FractionDigit": 2
+            }
+          },
+          "IsFinnished": true,
+          "Coefficient": 1.45,
+          "MinCashoutCoeff": 1.01,
+          "CanCashout": false,
+          "IsGameStarted": true
+        }
+      },
+      {
+        "at": "2026-11-29T01:11:31.991Z",
+        "elapsedMs": 8959,
+        "direction": "received",
+        "method": "gBoard",
+        "invocation": null,
+        "fields": [
+          null
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:31.991Z",
+        "elapsedMs": 8959,
+        "direction": "sent",
+        "method": "getPlayerInfo",
+        "invocation": "3070",
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:32.284Z",
+        "elapsedMs": 9252,
+        "direction": "received",
+        "method": "getPlayerInfo",
+        "invocation": "3070",
+        "isResponse": true,
+        "hasEnvelopeError": false,
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            },
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            }
+          ],
+          "AvailableAmount": 19999.8,
+          "Currency": {
+            "CurrencyCode": "DMO",
+            "FractionDigit": 2
+          }
+        }
+      },
+      {
+        "at": "2026-11-29T01:11:32.889Z",
+        "elapsedMs": 9857,
+        "direction": "sent",
+        "method": "PostBet",
+        "invocation": "3073",
+        "fields": [
+          {
+            "type": "string"
+          },
+          {
+            "Amount": 0.1,
+            "Position": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:33.110Z",
+        "elapsedMs": 10078,
+        "direction": "sent",
+        "method": "getPlayerInfo",
+        "invocation": "3075",
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:33.110Z",
+        "elapsedMs": 10078,
+        "direction": "received",
+        "method": "PostBet",
+        "invocation": "3073",
+        "isResponse": true,
+        "hasEnvelopeError": false,
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "disable",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            }
+          ],
+          "AvailableAmount": 19999.7,
+          "Currency": {
+            "CurrencyCode": "DMO",
+            "FractionDigit": 2
+          }
+        }
+      },
+      {
+        "at": "2026-11-29T01:11:33.296Z",
+        "elapsedMs": 10264,
+        "direction": "received",
+        "method": "getPlayerInfo",
+        "invocation": "3075",
+        "isResponse": true,
+        "hasEnvelopeError": false,
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "disable",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            }
+          ],
+          "AvailableAmount": 19999.7,
+          "Currency": {
+            "CurrencyCode": "DMO",
+            "FractionDigit": 2
+          }
+        }
+      },
+      {
+        "at": "2026-11-29T01:11:37.783Z",
+        "elapsedMs": 14751,
+        "direction": "received",
+        "method": "response",
+        "invocation": null,
+        "fields": [
+          {
+            "S": {
+              "f": false,
+              "v": 1.15,
+              "bs": {
+                "multiplier": 1.15
+              }
+            }
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:37.783Z",
+        "elapsedMs": 14751,
+        "direction": "sent",
+        "method": "getPlayerInfo",
+        "invocation": "3099",
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:38.014Z",
+        "elapsedMs": 14982,
+        "direction": "received",
+        "method": "getPlayerInfo",
+        "invocation": "3099",
+        "isResponse": true,
+        "hasEnvelopeError": false,
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "cashout",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            }
+          ],
+          "AvailableAmount": 19999.7,
+          "Currency": {
+            "CurrencyCode": "DMO",
+            "FractionDigit": 2
+          }
+        }
+      },
+      {
+        "at": "2026-11-29T01:11:39.159Z",
+        "elapsedMs": 16127,
+        "direction": "sent",
+        "method": "getBoardInfo",
+        "invocation": "3101",
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:39.603Z",
+        "elapsedMs": 16571,
+        "direction": "received",
+        "method": "getBoardInfo",
+        "invocation": "3101",
+        "isResponse": true,
+        "hasEnvelopeError": false,
+        "result": {
+          "SocketInfo": {
+            "f": false,
+            "v": 1.15,
+            "bs": {
+              "multiplier": 1.15
+            }
+          },
+          "PlayerInfo": {
+            "Bets": [
+              {
+                "ActiveButton": "cashout",
+                "BetAmount": 0.1,
+                "AutoCashout": false,
+                "AutoCashoutValue": 25000
+              },
+              {
+                "ActiveButton": "placement",
+                "BetAmount": 0,
+                "AutoCashout": false,
+                "AutoCashoutValue": 0
+              }
+            ],
+            "AvailableAmount": 19999.7,
+            "Currency": {
+              "CurrencyCode": "DMO",
+              "FractionDigit": 2
+            }
+          },
+          "IsFinnished": false,
+          "MinCashoutCoeff": 1.01,
+          "CanCashout": false,
+          "IsGameStarted": true
+        }
+      },
+      {
+        "at": "2026-11-29T01:11:40.737Z",
+        "elapsedMs": 17705,
+        "direction": "received",
+        "method": "startCashoutsDelay",
+        "invocation": null,
+        "fields": [
+          {}
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:41.278Z",
+        "elapsedMs": 18246,
+        "direction": "sent",
+        "method": "cashout",
+        "invocation": "3104",
+        "fields": [
+          {
+            "type": "string"
+          },
+          {
+            "Position": 0
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:41.586Z",
+        "elapsedMs": 18554,
+        "direction": "received",
+        "method": "cashout",
+        "invocation": "3104",
+        "isResponse": true,
+        "hasEnvelopeError": false,
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            }
+          ],
+          "AvailableAmount": 19999.7,
+          "Currency": {
+            "CurrencyCode": "DMO",
+            "FractionDigit": 2
+          }
+        }
+      },
+      {
+        "at": "2026-11-29T01:11:41.591Z",
+        "elapsedMs": 18559,
+        "direction": "sent",
+        "method": "getPlayerInfo",
+        "invocation": "3106",
+        "fields": [
+          {
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "at": "2026-11-29T01:11:42.020Z",
+        "elapsedMs": 18988,
+        "direction": "received",
+        "method": "getPlayerInfo",
+        "invocation": "3106",
+        "isResponse": true,
+        "hasEnvelopeError": false,
+        "result": {
+          "Bets": [
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0.1,
+              "AutoCashout": false,
+              "AutoCashoutValue": 25000
+            },
+            {
+              "ActiveButton": "placement",
+              "BetAmount": 0,
+              "AutoCashout": false,
+              "AutoCashoutValue": 0
+            }
+          ],
+          "AvailableAmount": 19999.81,
+          "Currency": {
+            "CurrencyCode": "DMO",
+            "FractionDigit": 2
+          }
+        }
+      },
+      {
+        "at": "2026-11-29T01:11:42.318Z",
+        "elapsedMs": 19286,
+        "direction": "received",
+        "method": "response",
+        "invocation": null,
+        "fields": [
+          {
+            "S": {
+              "f": false,
+              "v": 1.75,
+              "bs": {
+                "multiplier": 1.75
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "acknowledgedCashout": {
+      "at": "2026-11-29T01:11:41.586Z",
+      "elapsedMs": 18554,
+      "direction": "received",
+      "method": "cashout",
+      "invocation": "3104",
+      "isResponse": true,
+      "hasEnvelopeError": false,
+      "result": {
+        "Bets": [
+          {
+            "ActiveButton": "placement",
+            "BetAmount": 0.1,
+            "AutoCashout": false,
+            "AutoCashoutValue": 25000
+          },
+          {
+            "ActiveButton": "placement",
+            "BetAmount": 0,
+            "AutoCashout": false,
+            "AutoCashoutValue": 0
+          }
+        ],
+        "AvailableAmount": 19999.7,
+        "Currency": {
+          "CurrencyCode": "DMO",
+          "FractionDigit": 2
+        }
+      }
+    },
+    "laterAuthoritativeRead": {
+      "balanceText": "$ 19,999.81",
+      "availableAmount": 19999.81,
+      "currencyCode": "DMO",
+      "tickets": [
+        {
+          "index": 0,
+          "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+          "text": "$ 0.10 Bet",
+          "autoplay": false,
+          "ownDemoBetFields": {
+            "ActiveButton": "placement",
+            "CashoutStep": 0,
+            "WonAmount": 0,
+            "IsActive": false,
+            "BetAmount": 0,
+            "NextBetAmount": 0,
+            "AutoCashout": false,
+            "AutoCashoutValue": 0
+          },
+          "ownDemoBetFieldNames": [
+            "ActiveButton",
+            "CashoutStep",
+            "WonAmount",
+            "IsActive",
+            "BetAmount",
+            "NextBetAmount",
+            "AutoCashout",
+            "AutoCashoutValue"
+          ]
+        },
+        {
+          "index": 1,
+          "className": "bet bet-button btn-bet btn-bet-lg window-closed place-bet",
+          "text": "$ 0.10 Bet",
+          "autoplay": false,
+          "ownDemoBetFields": {
+            "ActiveButton": "placement",
+            "CashoutStep": 0,
+            "WonAmount": 0,
+            "IsActive": false,
+            "BetAmount": 0,
+            "NextBetAmount": 0,
+            "AutoCashout": false,
+            "AutoCashoutValue": 0
+          },
+          "ownDemoBetFieldNames": [
+            "ActiveButton",
+            "CashoutStep",
+            "WonAmount",
+            "IsActive",
+            "BetAmount",
+            "NextBetAmount",
+            "AutoCashout",
+            "AutoCashoutValue"
+          ]
+        }
+      ],
+      "visibleWinTexts": []
+    },
+    "laterReadAt": "2026-11-29T01:12:22.757Z",
+    "findings": [
+      "Current native guard is window.popXCanCashout; isCollectTime was absent. Two fresh enabled/hit-tested samples50ms apart had the same1.15 coefficient.",
+      "One immediate actual mouse click emitted cashout. Its response reset position0 to placement without an error.",
+      "Immediate response/display balance19999.70 did not by itself establish a payout. The later native availableAmount and DOM balance were19999.81, corroborating a delayed0.11 DMO credit.",
+      "Final tickets were inactive with BetAmount0 and autoplay off. No further betting or collect action occurred."
+    ],
+    "visualCreditCorroboration": {
+      "file": "official-demo-single-collect-response-1280x800.jpg",
+      "observedWinCoefficient": 1.15,
+      "observedWinAmountDMO": 0.11,
+      "balanceAtCapture": 19999.7,
+      "note": "Win toast and own highlighted public-demo row show0.11 before the later balance update."
+    }
+  },
+  "limitations": [
+    "Reference observation only; no ZPLAY production financial acceptance or DONE claim.",
+    "Cancellation after acceptance was unavailable and was not tested by adding another ticket.",
+    "Private provider probabilities/math were not inferred from these two shared rounds.",
+    "The cashout observer retained selected monetary/state fields, not full server payloads. Positive later balance corroboration is the credit evidence.",
+    "Desktop browser resized to390\u00d7844 for responsive placement measurements; no physical-device performance or audio audibility claim."
+  ],
+  "evidence": [
+    "official-demo-two-tickets-1280x800.jpg",
+    "official-demo-collect-window-1280x800.jpg",
+    "official-demo-post-collect-1280x800.jpg",
+    "official-demo-post-collect-390x844.jpg",
+    "official-demo-pair-terminal-1280x800.jpg",
+    "official-demo-pair-terminal-390x844.jpg",
+    "official-demo-single-collect-response-1280x800.jpg",
+    "official-demo-single-terminal-1280x800.jpg"
+  ]
+}

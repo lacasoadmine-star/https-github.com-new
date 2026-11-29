@@ -1,0 +1,372 @@
+{
+  "schema": "zplay.mobile72.game-index/v1",
+  "executionOrdinal": 23,
+  "requestedOrdinal": 22,
+  "name": "Multi Hot 100",
+  "sourceKey": "multihot100",
+  "collectionFolder": "codex-work/resume72-20261129/mobile72/games/23-multihot100",
+  "done": false,
+  "executionStateAtIndex": "QUEUED",
+  "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+  "gameIds": {
+    "historicalBackend": null,
+    "reservedNew": "zplay72_multi_hot_100_v1"
+  },
+  "routes": {
+    "historicalAccount": "/games/multihot100_native",
+    "reservedNew": "/new-games72/multi-hot-100/",
+    "reservedRouteIsDeployedClaim": false
+  },
+  "officialReference": {
+    "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-100",
+    "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot100&Token=DEMO&PortalName=demo",
+    "currentDemoReopened": false,
+    "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+    "retainedSnapshotCurrentDemoReopened": false,
+    "currentDemoReopenedByThisCollection": false,
+    "currentVerification": null,
+    "retainedUrlsAreNotFreshVerification": true
+  },
+  "sourcePackages": [
+    {
+      "path": "codex-work/new-games72-20261121/games/multi-hot-100",
+      "kind": "reserved_new_implementation",
+      "existsNow": true,
+      "moduleFiles": [],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/requested82-20261124/multi-hot-100",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/assets.mjs",
+          "bytes": 4971,
+          "sha256": "d7d5b43db97557b842eceabd4ba1317cfdcff8167cbe4741f505bbe0cd418f53"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/audio.mjs",
+          "bytes": 5072,
+          "sha256": "76796bfb41e5ada4fcca964dab09859488a0b2b0d9c6088a2325cee17e8d4f4d"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/auto.mjs",
+          "bytes": 4128,
+          "sha256": "91272df87690d6cdce4adbb0489161412740c6ff3acb7449c76c9622470f1d1d"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/auto.test.mjs",
+          "bytes": 3865,
+          "sha256": "2999c4e948003a1ecc90bc102006ac0a4e480429d96c35540ea05bc2532fce1c"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/browser-entry.mjs",
+          "bytes": 1331,
+          "sha256": "59d145a30e1fc8527f9d0fb1adb9b36465789ef793fcd8c86cbb25a23430636d"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/controller.mjs",
+          "bytes": 7741,
+          "sha256": "c036dc13b2e3fc6e1468a61fc7d4653157bdee80be8fd7652a51e90f3034845b"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/controller.test.mjs",
+          "bytes": 20410,
+          "sha256": "48f99abaa6e11a98d425d4ef00060397b6e1d25598099db5397e662eb0a4f0e5"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/controls.mjs",
+          "bytes": 14021,
+          "sha256": "31deba02a015091422d39413697ac169d1f6919e797934bab77acaf83c35a3e9"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/current-media.mjs",
+          "bytes": 5496,
+          "sha256": "de882633fd47e32c7c8fb5f2a4b8dbf4e9da5454ff47bc090ee15d96b3174f8b"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/current-reference.test.mjs",
+          "bytes": 1407,
+          "sha256": "9518381a1cb4d2b567961b6b3387646eb4185c02fc2702c0d8519fc50781cc19"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/host/model.mjs",
+          "bytes": 6373,
+          "sha256": "f6d6e24803f2d89ea361f27959209247c902537d1262565ab6c0efe4b5be793c"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/host/receipt.mjs",
+          "bytes": 7090,
+          "sha256": "981dde1356a6e1ed5e25d6412d93e5c290154a2f354263d1676c33bc0c64ff08"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/host/test-support.mjs",
+          "bytes": 5416,
+          "sha256": "736c0afe0133fbc8d1eba53fb4382bfef599c3ea861edbb412a7c8a680f0f45c"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/host/transport.mjs",
+          "bytes": 14455,
+          "sha256": "62cb00f20208d64875adb3ce97da9f70e92ba4239091b5a90dcb03b5553058d9"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/host/transport.test.mjs",
+          "bytes": 10081,
+          "sha256": "3f78ce5c176040cc3140a4724925777dea3e289678cd5e09481e1c7a12552071"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/host/wire-contract.test.mjs",
+          "bytes": 1941,
+          "sha256": "dd9deba087b5d5dc407b8717208c77a6fffa42cf49dea37f326830af46761730"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/host-policy.test.mjs",
+          "bytes": 2791,
+          "sha256": "1befd1d1e67ce5413fd585e3e834f69306e5be2e17f5b8477d3b772be762426e"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/motion.mjs",
+          "bytes": 2784,
+          "sha256": "862ec874609b21d446582a55a7cb424ebab48c2db3ab99f269b7887b79acf78c"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/page.browser-qa.mjs",
+          "bytes": 18658,
+          "sha256": "5f5ad0db24a2ac03370f303eeea88c032a60f46b84adb4faef16afb153a5b7df"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/page.css",
+          "bytes": 2032,
+          "sha256": "622e5951f362d158a0100e21ceabb5e660e38ae47eea456171a43890a82fcf82"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/page.mjs",
+          "bytes": 11776,
+          "sha256": "e9a2ff926a74516e46b27bb70863cf0a8535f3ee1ac979b8b06f3c632c6718ba"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/presentation.mjs",
+          "bytes": 2812,
+          "sha256": "df78d95a88924990902e9279ba97f5e122be41e9e519938d313ed10466013d27"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/browser-qa.mjs",
+          "bytes": 4597,
+          "sha256": "3340db6c1a2d3f6be670132148a628e4329525e088e2b95b23fcaf1320f5657c"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/browser.mjs",
+          "bytes": 797,
+          "sha256": "84d20f1669854cc69b59c25f388cf0a177455059a80662054c61edc5aae26038"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/build.mjs",
+          "bytes": 13404,
+          "sha256": "c77b8c1f6476fbd8cb11fa5aa853ef8d22772a1f8c98a222d59a8c24f650407f"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/compact-config.mjs",
+          "bytes": 3668,
+          "sha256": "3b4936eb766f1ffa43685832df788ae422bb9747d86d57dcce7f297f1812c880"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/guarded-stage.mjs",
+          "bytes": 6090,
+          "sha256": "c2516c3a2deee2117c7bdcfb192be3a5124aa7e52fdb0680895fdc6f44a31392"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/play-browser-qa.mjs",
+          "bytes": 10943,
+          "sha256": "380705827263a7743ec5721cda26884c45ed5d76a488c5912267da1edfe71a54"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/presentation-stage.mjs",
+          "bytes": 6133,
+          "sha256": "bd8913c82a2d708d0098b89ef0c4c1b55648a3def0a313465de1e87b5fa4170f"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/presentation-update.mjs",
+          "bytes": 5606,
+          "sha256": "e5f336b4d628bd86be0a6ed3cd9853d6c6f681757abb5fbf687c8d3abd00d6a6"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/readback.mjs",
+          "bytes": 4113,
+          "sha256": "f5af7c14aef899dd5f8d41a9bc8d2f7f8aac17d860dab11c8c399562bb9b41a5"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/worker.mjs",
+          "bytes": 7224,
+          "sha256": "2ceeca3ba0ee02c423d67b346f5217ad48980eeb92b687362dc2a451685fa06f"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/release/worker.test.mjs",
+          "bytes": 13038,
+          "sha256": "57bf9e8a497feb04ff0e91966275433bb4425a1ffa4a42653838a53305f18227"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/restore.test.mjs",
+          "bytes": 2661,
+          "sha256": "aafd09138e6a645382ebd089b5fd0f8e907ebbc19d3a0745265fbb747e384544"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/rules/line-runs.mjs",
+          "bytes": 921,
+          "sha256": "b40bca80e32d88f505fb190931eb30d2d7afbb7ea4a050f8bb31138ae5e48ad1"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/rules/line-runs.test.mjs",
+          "bytes": 3218,
+          "sha256": "e0c77f86bfb8bb1433e34cd7a2f3cb0bf1f35b3c7f2c06cc51583b6952419fd6"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/rules/paylines.mjs",
+          "bytes": 4079,
+          "sha256": "372ed6217b70ef40396c501270f1200799a594fee9c1712ed3ef2a84d15d68fe"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/rules/quote.mjs",
+          "bytes": 2417,
+          "sha256": "0f34bc45603f64cf6c48379e4a7d708611034dd2de4572ac7275ae1f6b2dd603"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/rules/quote.test.mjs",
+          "bytes": 3577,
+          "sha256": "84af8818c029d9c4c546851b9b7530c6d463250cc8b6dc6d1c2c0a29a5f2ddca"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/view.browser-qa.mjs",
+          "bytes": 19021,
+          "sha256": "19ebc9e226a363d9fb0e76721830af0bf55f101978140cf97cc539355a9e0e00"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/view.css",
+          "bytes": 22779,
+          "sha256": "0599c32b4b214b2a40a7d2e9c2ed639979ca0ee17f66ae8fd2c93124c57d4091"
+        },
+        {
+          "path": "codex-work/requested82-20261124/multi-hot-100/view.mjs",
+          "bytes": 34448,
+          "sha256": "a9d317426170712cf30f845b7710c41701e09c874d4c0ff1def0b5cf5bf50bef"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    }
+  ],
+  "nativeAssetInventories": [
+    {
+      "path": "codex-work/requested82-20261124/multi-hot-100/asset-pins.json",
+      "bytes": 3472,
+      "sha256": "bf54ee41a0d0830c3e83ae902a2ff2215920e8b14957d05a92b6e8005ad7accb",
+      "exists": true,
+      "mediaEntries": [
+        {
+          "pointer": "/pins/1",
+          "name": "Sprites/Images-0.png",
+          "sha256": "74fef5e8f7247e4c6d48f7737e2d405dc23dafdb7b62996526d2672d917f6e75",
+          "bytes": 1530812
+        },
+        {
+          "pointer": "/pins/3",
+          "name": "Sprites/Images-1.png",
+          "sha256": "7b8a98cc8051f6bd81cee8d7d47715d7350d9c0cd993f09d76c09262ac2e33b7",
+          "bytes": 1595721
+        },
+        {
+          "pointer": "/pins/5",
+          "name": "Sprites/Images-2.png",
+          "sha256": "cd39bb5053f6ce88ac7465edcc511ace43627745acba4745d7884a284210106b",
+          "bytes": 969932
+        },
+        {
+          "pointer": "/pins/7",
+          "name": "Sprites/Images-3.png",
+          "sha256": "9975caf528f0a6250492c3cb9dea7ab4d0cd3127500ae279a3a6699752952d12",
+          "bytes": 1463715
+        },
+        {
+          "pointer": "/pins/9",
+          "name": "Sprites/Images-4.png",
+          "sha256": "617e4009b535c37b989349bbd2e2e5ca174d9e03feee18a5a358961eff042a1a",
+          "bytes": 36651
+        },
+        {
+          "pointer": "/pins/11",
+          "name": "Sprites/Images-5.png",
+          "sha256": "af66487d07580c16c411b56ae04f59d83bc39de84712135219679c77e766d3f8",
+          "bytes": 375111
+        },
+        {
+          "pointer": "/pins/13",
+          "name": "Sprites/Images-6.png",
+          "sha256": "30512aaf33a5578ec21d0ddabb6c95e7152bc26e3b02d9311caebf48373e6575",
+          "bytes": 210096
+        },
+        {
+          "pointer": "/pins/15",
+          "name": "Sprites/Images-7.png",
+          "sha256": "4d4b02a2730c026748a053a68de4cd11de0155199ef67c87b49aef52bbd8266b",
+          "bytes": 335164
+        },
+        {
+          "pointer": "/pins/18",
+          "name": "Spine/Logo/multi hot 100 logo.png",
+          "sha256": "237e5d479a4247598dff01396e11829249c75035c5efe7e1d6faeab2a77c5107",
+          "bytes": 76197
+        },
+        {
+          "pointer": "/pins/19",
+          "name": "background.png",
+          "sha256": "87b4e66861db2f1740601f8638a9c0a1d8ddb4f6b81c139272871d38639819c5",
+          "bytes": 1797452
+        }
+      ],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    }
+  ],
+  "phoneObservations": [],
+  "features": {
+    "artwork": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "symbols": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "reels_or_board": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "multipliers": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "buttons": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "tap_animation": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "audio": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "settings": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "startup": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "autoplay": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "rules": {
+      "state": "not_verified_for_current_mobile"
+    }
+  },
+  "gaps": [
+    "No game is accepted from this index, asset counts, cards or unit tests.",
+    "Current mobile demo/control/audio observation is not linked in this bounded index."
+  ],
+  "providerRuntimeSourceCopiedByThisCollection": false,
+  "sourceIdentityRule": "No name-derived IDs, guessed endpoints, or other-game media substitution."
+}

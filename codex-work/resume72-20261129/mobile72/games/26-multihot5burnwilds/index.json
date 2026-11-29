@@ -1,0 +1,373 @@
+{
+  "schema": "zplay.mobile72.game-index/v1",
+  "executionOrdinal": 26,
+  "requestedOrdinal": 25,
+  "name": "Multi Hot 5 Burn Wilds",
+  "sourceKey": "multihot5burnwilds",
+  "collectionFolder": "codex-work/resume72-20261129/mobile72/games/26-multihot5burnwilds",
+  "done": false,
+  "executionStateAtIndex": "QUEUED",
+  "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+  "gameIds": {
+    "historicalBackend": null,
+    "reservedNew": "zplay72_multi_hot_5_burn_wilds_v1"
+  },
+  "routes": {
+    "historicalAccount": null,
+    "reservedNew": "/new-games72/multi-hot-5-burn-wilds/",
+    "reservedRouteIsDeployedClaim": false
+  },
+  "officialReference": {
+    "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-5-burn-wilds",
+    "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MultiHot5BurnWilds&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+    "currentDemoReopened": false,
+    "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+    "retainedSnapshotCurrentDemoReopened": false,
+    "currentDemoReopenedByThisCollection": false,
+    "currentVerification": null,
+    "retainedUrlsAreNotFreshVerification": true
+  },
+  "sourcePackages": [
+    {
+      "path": "codex-work/new-games72-20261121/games/multi-hot-5-burn-wilds",
+      "kind": "reserved_new_implementation",
+      "existsNow": false,
+      "moduleFiles": [],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/batch01/multihot5burnwilds",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot5burnwilds/app.mjs",
+          "bytes": 8142,
+          "sha256": "028c963df4160cc11a4e71febba8f4c737893502efcbaea01d9fba638e05c628"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot5burnwilds/assets.mjs",
+          "bytes": 5682,
+          "sha256": "e68f9ead85e95e851c71402630f76c35b4a78fce0104f4603ce06dca1e8579cf"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot5burnwilds/controller.mjs",
+          "bytes": 12128,
+          "sha256": "1bbf2a890b703228e0ce81e1eae7f131f9497443202377ae62d51e8b079985d4"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot5burnwilds/index.html",
+          "bytes": 4869,
+          "sha256": "2744cdab230a56e8f6bf0520c8608a2716bcae60557f1f68630ee6f3712ad09c"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot5burnwilds/scene.mjs",
+          "bytes": 13550,
+          "sha256": "aebdcdb8cce6139df770e6f69743d1852237964fdefa76c9ef158961222f0b78"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot5burnwilds/session.mjs",
+          "bytes": 7912,
+          "sha256": "657eb7909c446a1a8344fead4d1ecda09cebce81eb8a519224b9fbfbaddc37d2"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot5burnwilds/style.css",
+          "bytes": 6122,
+          "sha256": "aaa07ed0890a2c4d8e419d3b4d910a203882183196094a42dfdb37b07e820b5b"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/new-games90-20261123/burn-wilds",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/audio.mjs",
+          "bytes": 3897,
+          "sha256": "20b16c1021244dd8bcd032c81445ffa832e41491fd73ef0cc4147c37dc834e4e"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/audio.test.mjs",
+          "bytes": 2570,
+          "sha256": "2b21ed82bb4ff58b4caf4df446de6f54d961a490a652ef9128df322c70b479aa"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/controller.mjs",
+          "bytes": 12897,
+          "sha256": "e071eda247b99733de5d0c9a43ca837b62cf097163f5143b672ad971fa160b7f"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/expansion.mjs",
+          "bytes": 8805,
+          "sha256": "931c12febae6ce5038ce4771073f150961874a7f96179caf5c8175bd2cd21471"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/expansion.test.mjs",
+          "bytes": 7644,
+          "sha256": "c0e0722ea97132d6951ed37478b340a25598d3699873680eaabd1e9565a8c3df"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/flame-overlay.mjs",
+          "bytes": 3673,
+          "sha256": "fa51e28e32e4712c6d0cd0fa75521d0ac25c46cc64c0c55383684ce3e6878f11"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/fullscreen.mjs",
+          "bytes": 889,
+          "sha256": "771041eddf2f6b55a3407654bc1967465abd886d32705d555a0e745a0471dcc3"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/fullscreen.test.mjs",
+          "bytes": 1163,
+          "sha256": "c3475f6ba89776ef7fffc8728a501a3c236318e2ded96e356fe57acc1bca96af"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/layout.mjs",
+          "bytes": 2143,
+          "sha256": "e4619328f5bb162c74cbea5aeac8a08948c5af642f198af1f1bec106a423709e"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/mount.mjs",
+          "bytes": 13629,
+          "sha256": "352e28b550402c20a0a88f56efbe70c8f091568e4d6516b1cee60fc7d0b4d847"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/official-atlas-audit.mjs",
+          "bytes": 3332,
+          "sha256": "c62a8c0c4fa541e0fea49d87bb473b2a0e95ca0976e31aebf00ac9b1f480df4c"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/official-atlas-audit.test.mjs",
+          "bytes": 2421,
+          "sha256": "67db280b627ae511cceb7c0a8bf419045aa16eda6d1dc154492a55e6adaae207"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/rules.mjs",
+          "bytes": 3150,
+          "sha256": "8b7a1f8b9ca349b31ea8c090ad5e0b5661fb542a28003ff19c21cbd8a574bf02"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/runtime.test.mjs",
+          "bytes": 9712,
+          "sha256": "97a99eb77b80ac5939ebcf7fa9a98ea13bb32ec96447fc1712b90ddc9f643a35"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/scene.mjs",
+          "bytes": 12364,
+          "sha256": "30cc25fa617d54685113b17693f56d0262379b1172fca0bfc8f885c941eb7ca5"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/burn-wilds/style.css",
+          "bytes": 4588,
+          "sha256": "621af58d70a520a5e6e3c5d2174468007da2273331a4ac56b28bca4a472ea5f1"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    }
+  ],
+  "nativeAssetInventories": [
+    {
+      "path": "codex-work/native72-20261119/changes/batch01/multihot5burnwilds/assets.json",
+      "bytes": 6218,
+      "sha256": "a661d55c753856bd9943c4cf1306d0f05e1850fa8feb293184274c641c3f2a8f",
+      "exists": true,
+      "mediaEntries": [
+        {
+          "pointer": "/files/auto-button.png",
+          "name": "auto-button.png",
+          "sha256": "6bb25d290efa976784f1d2834bf15a28c28eb6b00c4980d642b1d81417b864e5",
+          "bytes": 21864,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/22abd5bdf504-AutoPlay.png"
+        },
+        {
+          "pointer": "/files/background.png",
+          "name": "background.png",
+          "sha256": "87b4e66861db2f1740601f8638a9c0a1d8ddb4f6b81c139272871d38639819c5",
+          "bytes": 1797452,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/5c7806954b1d-background.png"
+        },
+        {
+          "pointer": "/files/bell.png",
+          "name": "bell.png",
+          "sha256": "2bb0fa62ff7d8fe497e1a56d393589dc7253f43ae6cfda26ae7703a86a501ea3",
+          "bytes": 46212,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/4d8d5eb26960-Symbol4.png"
+        },
+        {
+          "pointer": "/files/bet-button.png",
+          "name": "bet-button.png",
+          "sha256": "9e325d5c606dace62110b45e328d06b4193e49a750bb79c7b9fba7921af22f7a",
+          "bytes": 5441,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/3e6f54d803f9-Bet.png"
+        },
+        {
+          "pointer": "/files/button.mp3",
+          "name": "button.mp3",
+          "sha256": "ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003",
+          "bytes": 10493,
+          "originalName": "multi-hot-5-burn-wilds/03-sound/1c4c04869540-Button.mp3"
+        },
+        {
+          "pointer": "/files/controls-atlas.png",
+          "name": "controls-atlas.png",
+          "sha256": "0199be2aa3157741bff76845efc121116a761d2f221ea9d2c08f92669174cb57",
+          "bytes": 815998,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/d5cdcb73c65b-Images-0.png"
+        },
+        {
+          "pointer": "/files/fast-motion.mp3",
+          "name": "fast-motion.mp3",
+          "sha256": "63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc",
+          "bytes": 17180,
+          "originalName": "multi-hot-5-burn-wilds/03-sound/713673b4fd98-ObjectMoveFast.mp3"
+        },
+        {
+          "pointer": "/files/grape.png",
+          "name": "grape.png",
+          "sha256": "f9647c23bfbe3ec3623515b715d16267d12d97d4b8a91a76028acbfb47ea61b4",
+          "bytes": 60114,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/74f87aded197-Symbol2.png"
+        },
+        {
+          "pointer": "/files/logo.png",
+          "name": "logo.png",
+          "sha256": "4a7e4920dd29f91c3d784e0bc11534f54d6b13170306e9af11738f30a96f67fc",
+          "bytes": 568193,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/2e368d004a1a-Multi_hot_burn_wilds_logo.png"
+        },
+        {
+          "pointer": "/files/music.mp3",
+          "name": "music.mp3",
+          "sha256": "0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5",
+          "bytes": 2096626,
+          "originalName": "multi-hot-5-burn-wilds/03-sound/f8d3e6026ab4-Background.mp3"
+        },
+        {
+          "pointer": "/files/other-fruits.png",
+          "name": "other-fruits.png",
+          "sha256": "1a9ea1b312f0842f5419742880cbe7392fbe9918624ce9e870f11e0e9aecbe8a",
+          "bytes": 94346,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/e2c5c8ca68a7-Symbol-Others.png"
+        },
+        {
+          "pointer": "/files/seven.png",
+          "name": "seven.png",
+          "sha256": "af40dbf0aa01ee211b8a7138042a400de800721c32854c59afaa1ee016eff754",
+          "bytes": 37889,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/2f23fae1548b-Symbol1.png"
+        },
+        {
+          "pointer": "/files/spin-button.png",
+          "name": "spin-button.png",
+          "sha256": "ce6b54ef6bf1239f55b33c8696595217c97fd7ab81f74bb2a8aa2dccc399f704",
+          "bytes": 47468,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/a1e1eb425a57-Spin.png"
+        },
+        {
+          "pointer": "/files/spin.mp3",
+          "name": "spin.mp3",
+          "sha256": "09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87",
+          "bytes": 28322,
+          "originalName": "multi-hot-5-burn-wilds/03-sound/119dfc2144a1-Spin.mp3"
+        },
+        {
+          "pointer": "/files/turbo-button.png",
+          "name": "turbo-button.png",
+          "sha256": "7f05f6c378594d35fbc4ecc35b73db2069c4920c8dc8055cfed7ada61561ab5f",
+          "bytes": 5705,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/decf949c0594-Turbo.png"
+        },
+        {
+          "pointer": "/files/watermelon.png",
+          "name": "watermelon.png",
+          "sha256": "5c8f3488bd146186a388a7fbe2227986aad40dadaaf09da1b2af6b35504c4672",
+          "bytes": 46580,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/f687f2d015b7-Symbol3.png"
+        },
+        {
+          "pointer": "/files/wild.png",
+          "name": "wild.png",
+          "sha256": "c4aa8236292332e528070039423e0dae4ab2e54f4bb0d7f7913d710448f89743",
+          "bytes": 260110,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/3244d63a09e5-Wild.png"
+        },
+        {
+          "pointer": "/files/balance-frame.png",
+          "name": "balance-frame.png",
+          "sha256": "2721399b9e7aad82e7fc7c1b92f3eef4ffda938836f7151743a170c6ffd8c48d",
+          "bytes": 5423,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/f30555e50098-Balance.png"
+        },
+        {
+          "pointer": "/files/menu-icon.png",
+          "name": "menu-icon.png",
+          "sha256": "68461e8fcfd13de54e13d8ebaca8a0a4176e0e84d8dc2a9e89174c7c7bbde34f",
+          "bytes": 1237,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/29ea84339b2e-Menu.png"
+        },
+        {
+          "pointer": "/files/sound-icon.png",
+          "name": "sound-icon.png",
+          "sha256": "74564c9e4d36ec510d0d592c46fa0defb6b9fe203daaf749dd7f81acc609205b",
+          "bytes": 1678,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/5c9d2e3a9373-Sound.png"
+        },
+        {
+          "pointer": "/files/wheel.png",
+          "name": "wheel.png",
+          "sha256": "6334b88d1b66cfad2b6ec818d0c955b2f76d3f129dbb7054c7589d6514e790fb",
+          "bytes": 201981,
+          "originalName": "multi-hot-5-burn-wilds/06-artwork/535ce5a31575-MultiHot-Multiplier.png"
+        }
+      ],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    }
+  ],
+  "phoneObservations": [],
+  "features": {
+    "artwork": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "symbols": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "reels_or_board": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "multipliers": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "buttons": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "tap_animation": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "audio": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "settings": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "startup": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "autoplay": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "rules": {
+      "state": "not_verified_for_current_mobile"
+    }
+  },
+  "gaps": [
+    "No game is accepted from this index, asset counts, cards or unit tests.",
+    "Current mobile demo/control/audio observation is not linked in this bounded index."
+  ],
+  "providerRuntimeSourceCopiedByThisCollection": false,
+  "sourceIdentityRule": "No name-derived IDs, guessed endpoints, or other-game media substitution."
+}

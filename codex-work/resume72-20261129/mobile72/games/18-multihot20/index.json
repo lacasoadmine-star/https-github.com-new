@@ -1,0 +1,665 @@
+{
+  "schema": "zplay.mobile72.game-index/v1",
+  "executionOrdinal": 18,
+  "requestedOrdinal": 17,
+  "name": "Multi Hot 20",
+  "sourceKey": "multihot20",
+  "collectionFolder": "codex-work/resume72-20261129/mobile72/games/18-multihot20",
+  "done": false,
+  "executionStateAtIndex": "QUEUED",
+  "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+  "gameIds": {
+    "historicalBackend": null,
+    "reservedNew": "zplay72_multi_hot_20_v1"
+  },
+  "routes": {
+    "historicalAccount": null,
+    "reservedNew": "/new-games72/multi-hot-20/",
+    "reservedRouteIsDeployedClaim": false
+  },
+  "officialReference": {
+    "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-20",
+    "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot20&Token=DEMO&PortalName=demo",
+    "currentDemoReopened": false,
+    "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+    "retainedSnapshotCurrentDemoReopened": false,
+    "currentDemoReopenedByThisCollection": false,
+    "currentVerification": null,
+    "retainedUrlsAreNotFreshVerification": true
+  },
+  "sourcePackages": [
+    {
+      "path": "codex-work/new-games72-20261121/games/multi-hot-20",
+      "kind": "reserved_new_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-20/evaluator.mjs",
+          "bytes": 6168,
+          "sha256": "44adb8128ebb7e423194e61dcc8e5c911268e914dc325b640151a050d02345ab"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-20/evaluator.test.mjs",
+          "bytes": 9303,
+          "sha256": "14c6223ddbc14c2304c9106baecf4dde238d5727a57afbbbc28c8c2307cb5637"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/batch01/multihot20",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot20/app.mjs",
+          "bytes": 36834,
+          "sha256": "9200c34519ae3c984b1c98a8fa3a7e04407276bd3dd3a3e58fcdb51c1821ac4a"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot20/assets.mjs",
+          "bytes": 12261,
+          "sha256": "d40045887bd1f19458913f5775aeafa7b0a8fe7090f15cb3d9f33e40bec12e7e"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot20/controller.mjs",
+          "bytes": 22229,
+          "sha256": "da351dd7155f6b0f68f1fe79acf60435964ad5651a6a2b334e5f1d40d265e213"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot20/index.html",
+          "bytes": 10496,
+          "sha256": "751391fc5d9eb3f25351a0b2a7aa275b0379b7d1113c6487a4fe199a70bcd759"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot20/scene.mjs",
+          "bytes": 45012,
+          "sha256": "35916a34e42a7c0a94f74225523be3061a7613143f2d4be8fad4fef0f8aff4e1"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot20/session.mjs",
+          "bytes": 13540,
+          "sha256": "0317ac274bafe3edecbdeff2a80bce1349156edc57f8a13a07ec70dc2d12da0f"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/multihot20/style.css",
+          "bytes": 22433,
+          "sha256": "11b9e86f668f8132b7b258a9b19c30071a10b2625d03fb4d84dda53ad0bd20b5"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/new-games90-20261123/m20",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/new-games90-20261123/m20/audio.mjs",
+          "bytes": 3686,
+          "sha256": "d3dd700114e72a99bcf1bb8ae110fcf795d50f13981fe48bc7ad9aa2a50f1780"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/audio.test.mjs",
+          "bytes": 3183,
+          "sha256": "43296a52f4700c9a3748585c8e26011b9b02c80e6a169a8b2344bdbb27de44be"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/auto-options.mjs",
+          "bytes": 1375,
+          "sha256": "2d9f88c16c3dcf33a89c22b2baf11c8b0f7faa3d2a4587f03a2db3e255fce522"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/auto-options.test.mjs",
+          "bytes": 3965,
+          "sha256": "9d106c00e40da2d96986186af998b46542a39cd7d5ebe1ee19725bde2ab2c6bb"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/browser-qa.mjs",
+          "bytes": 8244,
+          "sha256": "b5d6de351e2e26f44b6359bc593394d7f02ece1d62750539f180089ef0433deb"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/controller.mjs",
+          "bytes": 6644,
+          "sha256": "d545aadf8694c3587683cbef3fa30e9b4246d6ac938a93f72ff85fae3c84b5a2"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/controller.test.mjs",
+          "bytes": 11429,
+          "sha256": "550c82f0e6ef5eeb8032d1692360173d4703ae004f699aa3e45cec990ce78259"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/controls.mjs",
+          "bytes": 15087,
+          "sha256": "7b41673c90010164d2af968de65d56f1b74046a6cbfe9a18e019794473428efd"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/current-winning-observation.test.mjs",
+          "bytes": 1389,
+          "sha256": "0c58b0d891715def30b2fde682ae5581782f04d854bd3a5950a3b248903dee1b"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/entry.mjs",
+          "bytes": 2163,
+          "sha256": "ae43c02ebd67ab4a08d947edce5b3aef4a344432c8e5ed738822bea2089c7210"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/host-presentation.mjs",
+          "bytes": 7341,
+          "sha256": "b349588c14940d5313a1b0652e0356e2e557c1101763b2697c1a311a05297434"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/host-transport.mjs",
+          "bytes": 13701,
+          "sha256": "c3c3b89f61d6b11063b69eae4c268a7933ea858526a8aab69d15eb8506449a1a"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/host-transport.test.mjs",
+          "bytes": 15089,
+          "sha256": "d3f75649f5df4457606c29e06b438646bb5f25ebac4f856b073b3234d5adb928"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/input.mjs",
+          "bytes": 612,
+          "sha256": "79c4fc1559dbde100e286d0ddfdcee80f59e8fb958b94ef719ca28ba4ec0f265"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/input.test.mjs",
+          "bytes": 1691,
+          "sha256": "5a1e9dc02deb67eae8743ee58ff85e7d6b378fe9c322892bb676c4bdce506a22"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/layout.mjs",
+          "bytes": 4738,
+          "sha256": "d4ea7e07ea45b3d9b25d5901832572169df39f2c8ab5f34d2dd1ee5d732e5bbe"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/layout.test.mjs",
+          "bytes": 3656,
+          "sha256": "3f80347d51114cd38443e5af5a0f4f5a45b14d545d82e46c92f8f169d76491ed"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/main.mjs",
+          "bytes": 30549,
+          "sha256": "8d7ec91f09e6429710437bc73b5fc632db47361d9d7259e5113bf93f03ab2cbb"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/native/assets.mjs",
+          "bytes": 15299,
+          "sha256": "96a58fca365b05c52a67cbb4dfe54fe6f4eac5c26db5f59bcb60a06ad4ffbabe"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/native/control-art.mjs",
+          "bytes": 7575,
+          "sha256": "ea15ca8db8b1da2a50df717373878bc8d5b4cce60806e310f06fdbdeddd9fcb9"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/native/scene.mjs",
+          "bytes": 45012,
+          "sha256": "35916a34e42a7c0a94f74225523be3061a7613143f2d4be8fad4fef0f8aff4e1"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/native-scene-adapter.mjs",
+          "bytes": 5651,
+          "sha256": "458821e7170425b1b515bc9eae8c614405db64ed68af4cc841aa9beeba818f63"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/presentation-quote.mjs",
+          "bytes": 3799,
+          "sha256": "f9d80d39ec193d05e06c2182c9805f70b1ca78990b616cd771bfd32906f48232"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/render/layout.mjs",
+          "bytes": 1815,
+          "sha256": "062c4c6f1feae587472c0ac26f7eb81d3be12177905b33e9f383d4d1cbf7b6ee"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/render/motion.test.mjs",
+          "bytes": 5641,
+          "sha256": "dc30539289b784afbc555227c7625951637771841fd94918b665909c3e62afd3"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/render/renderer.mjs",
+          "bytes": 14360,
+          "sha256": "0453f8efd5502ff484304033bcb161af0b834c190933a54a0c39a4a63b8cefe7"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/style.css",
+          "bytes": 10509,
+          "sha256": "9eccdd2de85e02835beb908c836f5354ea50c66ea8be63d9422c797f6a29c5cb"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/m20/viewport.browser-qa.mjs",
+          "bytes": 7915,
+          "sha256": "27603f12015d172a788bad660409cd5155012b1e724df9999a8a746c2bb007ee"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/requested20-20261126/multi-hot-20",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/build-pair-presentation.mjs",
+          "bytes": 8504,
+          "sha256": "5649d1b31457bde767f75e84d4802964160bac3a0bb77e558bc0e409ef8038fb"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/current-dashboard-update.mjs",
+          "bytes": 7563,
+          "sha256": "352aa6af9483b41c2ce4f2941fd03046439163bf5d9cb8eacc16d62ae6a616ae"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/current-dashboard-update.test.mjs",
+          "bytes": 10835,
+          "sha256": "818a6efc64f78e13fb1fba443cb4a8418e975cbab07cb934728f5fff465efd4c"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/pair-presentation-update.mjs",
+          "bytes": 8828,
+          "sha256": "6c01b23df6474a1e51de70613b2cd03b4528758818d5a3e3e2a6921878acbf0c"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/pair-presentation-update.test.mjs",
+          "bytes": 11630,
+          "sha256": "45b2a26a6d0b8926b700951b2ef6fef98e1ba98333ccfae2956da33f81874f48"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/pair-startup-update.mjs",
+          "bytes": 7391,
+          "sha256": "858f3f1f9217b4b71f2a787d5d253fbd5d16a9e0cd5962bdb30c1577f491da76"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/pair-startup-update.test.mjs",
+          "bytes": 10075,
+          "sha256": "d90385dc5dc4457945c3a419948d376df959b4724397239e156422c143529b79"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/presentation-update.mjs",
+          "bytes": 10239,
+          "sha256": "45e09b7652747d4fac2f3653827402b6dc410e943b9ca0aab56eb514434a0d4a"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/presentation-update.test.mjs",
+          "bytes": 9304,
+          "sha256": "555f626af6ed5ec6d1564d346c8f489e73b21b8fb4a45ed105e8203f0a0c9937"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/publish-pair-presentation.mjs",
+          "bytes": 6296,
+          "sha256": "f634c365d7b3a13d1079a458961609b0c9a9ea729a81d0b5f00ee2701328d17a"
+        },
+        {
+          "path": "codex-work/requested20-20261126/multi-hot-20/release/publish-pair-presentation.test.mjs",
+          "bytes": 6181,
+          "sha256": "92ecaae335e0a6f7aca85bb69d6e9af22223bc4fe8c3cc2fef48e723e6232ba4"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    }
+  ],
+  "nativeAssetInventories": [
+    {
+      "path": "codex-work/native72-20261119/changes/batch01/multihot20/assets.json",
+      "bytes": 7521,
+      "sha256": "93852315bcbdeabf631e8b4d72f3afbc234b674bd6c4db8c317cd94cb58164e3",
+      "exists": true,
+      "mediaEntries": [
+        {
+          "pointer": "/files/atlas-0.png",
+          "name": "atlas-0.png",
+          "sha256": "d7f66e65019dfb778968cc1caf1ab7eaf3a4c4099b37c475d09e32cce2799bd5",
+          "bytes": 1623108,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/fb2747de76eb-Images-0.png"
+        },
+        {
+          "pointer": "/files/atlas-1.png",
+          "name": "atlas-1.png",
+          "sha256": "b69ddb538b871cbd476a1dc5aee5b0080ae29f121c3146bd523628d8824f617a",
+          "bytes": 1265504,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/1d97b33ff065-Images-1.png"
+        },
+        {
+          "pointer": "/files/atlas-2.png",
+          "name": "atlas-2.png",
+          "sha256": "ef1e8f40021865fe853c9625cf5a6bf152dd0f7b3a19e387cad85add6312d8c0",
+          "bytes": 1691262,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/f0ef4b6c686a-Images-2.png"
+        },
+        {
+          "pointer": "/files/atlas-3.png",
+          "name": "atlas-3.png",
+          "sha256": "768f8d203d2a8ef0b4ca67fc315decb86040fe1d5c0b58f4ebec6fab2657c5d7",
+          "bytes": 1094836,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/74669651c44c-Images-3.png"
+        },
+        {
+          "pointer": "/files/atlas-logo.png",
+          "name": "atlas-logo.png",
+          "sha256": "737ab58905c24f1302b2d78b2e20dceba1d5dd97b959900f3e87bae8db8b37fd",
+          "bytes": 375985,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/e8bcff9be646-multi_hot_100_logo.png"
+        },
+        {
+          "pointer": "/files/background.png",
+          "name": "background.png",
+          "sha256": "87b4e66861db2f1740601f8638a9c0a1d8ddb4f6b81c139272871d38639819c5",
+          "bytes": 1797452,
+          "retrieval": {
+            "kind": "fresh_official_browser_download",
+            "at": "2026-11-21T01:09:37.238Z"
+          },
+          "originalName": "multi-hot-20/06-artwork/0295ce9a40aa-background.png"
+        },
+        {
+          "pointer": "/files/button.mp3",
+          "name": "button.mp3",
+          "sha256": "ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003",
+          "bytes": 10493,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/3c00963f1dd6-Button.mp3"
+        },
+        {
+          "pointer": "/files/music.mp3",
+          "name": "music.mp3",
+          "sha256": "0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5",
+          "bytes": 2096626,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/be1d653cbf8d-Background.mp3"
+        },
+        {
+          "pointer": "/files/reel-stop.mp3",
+          "name": "reel-stop.mp3",
+          "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+          "bytes": 22080,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/27f16e728760-ReelStop1.mp3"
+        },
+        {
+          "pointer": "/files/spin.mp3",
+          "name": "spin.mp3",
+          "sha256": "09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87",
+          "bytes": 28322,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/6b121706bb37-Spin.mp3"
+        },
+        {
+          "pointer": "/files/wins.png",
+          "name": "wins.png",
+          "sha256": "a63ebe0fce418b7b670f554fb7b564f4a7b26745592d31c520c1dd44acf29fce",
+          "bytes": 584562,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/36282eefbebe-Multi_hot_5_Wilde_wins.png"
+        },
+        {
+          "pointer": "/files/wins2.png",
+          "name": "wins2.png",
+          "sha256": "036b3430be4bfc4b03e267492b8856ad79bff444301177f73f36c1981dc7e851",
+          "bytes": 208793,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/e08490a5fa33-Multi_hot_5_Wilde_wins2.png"
+        },
+        {
+          "pointer": "/files/win.mp3",
+          "name": "win.mp3",
+          "sha256": "86c389b42fd8f0ff62a4d1a6e0789cda7a212f8d37297ea499bf19b9a9e0e5a7",
+          "bytes": 32644,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/fd4aa1b0db60-Win.mp3"
+        }
+      ],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    },
+    {
+      "path": "codex-work/new-games72-20261121/games/multi-hot-20/assets-manifest.json",
+      "bytes": 1586,
+      "sha256": "0fd9026a36922f642a3f4af7b925ec099e7ad30b5235ea1eee43ce21e4402f0a",
+      "exists": true,
+      "mediaEntries": [],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    },
+    {
+      "path": "codex-work/new-games90-20261123/m20/native/assets.json",
+      "bytes": 7465,
+      "sha256": "91e93d7538441f69797ebfc037ea4180bb3f2a782fbf4b26d05742adcf6c187f",
+      "exists": true,
+      "mediaEntries": [
+        {
+          "pointer": "/files/atlas-0.png",
+          "name": "atlas-0.png",
+          "sha256": "d7f66e65019dfb778968cc1caf1ab7eaf3a4c4099b37c475d09e32cce2799bd5",
+          "bytes": 1623108,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/fb2747de76eb-Images-0.png"
+        },
+        {
+          "pointer": "/files/atlas-1.png",
+          "name": "atlas-1.png",
+          "sha256": "b69ddb538b871cbd476a1dc5aee5b0080ae29f121c3146bd523628d8824f617a",
+          "bytes": 1265504,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/1d97b33ff065-Images-1.png"
+        },
+        {
+          "pointer": "/files/atlas-2.png",
+          "name": "atlas-2.png",
+          "sha256": "ef1e8f40021865fe853c9625cf5a6bf152dd0f7b3a19e387cad85add6312d8c0",
+          "bytes": 1691262,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/f0ef4b6c686a-Images-2.png"
+        },
+        {
+          "pointer": "/files/atlas-3.png",
+          "name": "atlas-3.png",
+          "sha256": "768f8d203d2a8ef0b4ca67fc315decb86040fe1d5c0b58f4ebec6fab2657c5d7",
+          "bytes": 1094836,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/74669651c44c-Images-3.png"
+        },
+        {
+          "pointer": "/files/atlas-logo.png",
+          "name": "atlas-logo.png",
+          "sha256": "737ab58905c24f1302b2d78b2e20dceba1d5dd97b959900f3e87bae8db8b37fd",
+          "bytes": 375985,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/e8bcff9be646-multi_hot_100_logo.png"
+        },
+        {
+          "pointer": "/files/background.png",
+          "name": "background.png",
+          "sha256": "87b4e66861db2f1740601f8638a9c0a1d8ddb4f6b81c139272871d38639819c5",
+          "bytes": 1797452,
+          "retrieval": {
+            "kind": "fresh_official_browser_download",
+            "at": "2026-11-21T01:09:37.238Z"
+          },
+          "originalName": "multi-hot-20/06-artwork/0295ce9a40aa-background.png"
+        },
+        {
+          "pointer": "/files/button.mp3",
+          "name": "button.mp3",
+          "sha256": "ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003",
+          "bytes": 10493,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/3c00963f1dd6-Button.mp3"
+        },
+        {
+          "pointer": "/files/music.mp3",
+          "name": "music.mp3",
+          "sha256": "0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5",
+          "bytes": 2096626,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/be1d653cbf8d-Background.mp3"
+        },
+        {
+          "pointer": "/files/reel-stop.mp3",
+          "name": "reel-stop.mp3",
+          "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+          "bytes": 22080,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/27f16e728760-ReelStop1.mp3"
+        },
+        {
+          "pointer": "/files/spin.mp3",
+          "name": "spin.mp3",
+          "sha256": "09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87",
+          "bytes": 28322,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/6b121706bb37-Spin.mp3"
+        },
+        {
+          "pointer": "/files/wins.png",
+          "name": "wins.png",
+          "sha256": "a63ebe0fce418b7b670f554fb7b564f4a7b26745592d31c520c1dd44acf29fce",
+          "bytes": 584562,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/36282eefbebe-Multi_hot_5_Wilde_wins.png"
+        },
+        {
+          "pointer": "/files/wins2.png",
+          "name": "wins2.png",
+          "sha256": "036b3430be4bfc4b03e267492b8856ad79bff444301177f73f36c1981dc7e851",
+          "bytes": 208793,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/06-artwork/e08490a5fa33-Multi_hot_5_Wilde_wins2.png"
+        },
+        {
+          "pointer": "/files/win.mp3",
+          "name": "win.mp3",
+          "sha256": "86c389b42fd8f0ff62a4d1a6e0789cda7a212f8d37297ea499bf19b9a9e0e5a7",
+          "bytes": 32644,
+          "retrieval": {
+            "kind": "retained_verified_project_asset",
+            "freshOfficialDownload": false
+          },
+          "originalName": "multi-hot-20/03-sound/fd4aa1b0db60-Win.mp3"
+        }
+      ],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    }
+  ],
+  "phoneObservations": [],
+  "features": {
+    "artwork": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "symbols": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "reels_or_board": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "multipliers": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "buttons": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "tap_animation": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "audio": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "settings": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "startup": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "autoplay": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "rules": {
+      "state": "not_verified_for_current_mobile"
+    }
+  },
+  "gaps": [
+    "No game is accepted from this index, asset counts, cards or unit tests.",
+    "Current mobile demo/control/audio observation is not linked in this bounded index.",
+    "An older batch01 inventory retains an asset with originalName multi_hot_100_logo.png. That metadata is not evidence of verified own-game current artwork; review the newer dedicated M20 source separately."
+  ],
+  "providerRuntimeSourceCopiedByThisCollection": false,
+  "sourceIdentityRule": "No name-derived IDs, guessed endpoints, or other-game media substitution."
+}

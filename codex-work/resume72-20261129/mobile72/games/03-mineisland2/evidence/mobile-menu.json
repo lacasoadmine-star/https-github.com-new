@@ -1,0 +1,92 @@
+{
+  "at": "2026-11-29T01:31:20.817Z",
+  "action": "Close bet chooser; tap menu; no PLAY/START",
+  "data": {
+    "text": "PLAY\nEASY\nBALANCE\n20,000.00 DMO\nBET\n0.10 DMO",
+    "nodes": [
+      {
+        "tag": "INPUT",
+        "id": "bet-input",
+        "cls": "bet-value-input bet-input",
+        "text": ""
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "cls": "menu-div active",
+        "text": ""
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "cls": "menu-div-sub active",
+        "text": ""
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "game-help-bt",
+        "text": ""
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "game-sound-bt",
+        "text": ""
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "cls": "game-music-bt active",
+        "text": ""
+      }
+    ],
+    "soundDeclarations": [
+      {
+        "name": "Sound",
+        "bytes": 39,
+        "sha256": "ac6736a6cbd0c7ad6d5966510edbc250c509ad586cb0266e35bd2fdcef1e6cd5",
+        "mediaStrings": [],
+        "publicMediaPathExpressions": [],
+        "prototypeKeys": [
+          "init",
+          "create",
+          "reset",
+          "_errorListener",
+          "_loadListener",
+          "_endListener"
+        ]
+      },
+      {
+        "name": "mobileSound",
+        "bytes": 1151,
+        "sha256": "27e6bb2a4a70115799829ccb6d3eb0c318251db8a01f2a3851e893933a8e4fcb",
+        "mediaStrings": [],
+        "publicMediaPathExpressions": [],
+        "prototypeKeys": []
+      },
+      {
+        "name": "gameMobileSound",
+        "bytes": 35,
+        "sha256": "01693d7c0efafa4ca01c24e776c25f97c4668082f8909defc5be146d70c6e7ac",
+        "mediaStrings": [],
+        "publicMediaPathExpressions": [],
+        "prototypeKeys": []
+      }
+    ],
+    "howls": [
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Background.mp3",
+        "volume": 0.25
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/StatisticButton.mp3",
+        "volume": 0.25
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/BetArrow.mp3",
+        "volume": 0.3
+      }
+    ]
+  }
+}

@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 2,
+  "game": "PopX",
+  "status": "MOBILE_NATIVE_AUTO_OPEN_VERIFIED_BY_ROOT_FOLLOWUP",
+  "checkedAt": "2026-11-29T01:25:28.469Z",
+  "source": "Explicit public Token=DEMO/PortalName=DEMO launcher; separate mobile Playwright context",
+  "nativeFrame": {
+    "origin": "https://eu-server-w7.ssgportal.com",
+    "path": "/XGames/Mobile/XGames/PopX/Board.aspx"
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1,
+    "visual": {
+      "width": 390,
+      "height": 844,
+      "scale": 1,
+      "offsetLeft": 0,
+      "offsetTop": 0
+    }
+  },
+  "userAgentMode": "Android13 Pixel7/Chrome131 emulation, hasTouch:true, deviceScaleFactor:1",
+  "commandsSent": [],
+  "betClicks": 0,
+  "collectClicks": 0,
+  "startClicks": 0,
+  "successfulAutoOpenTouches": 0,
+  "initialReadiness": {
+    "bodyClass": "page mobile en is-assets-pending jurisdiction-ro is-assets-ready",
+    "balance": "",
+    "tickets": [
+      {
+        "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+        "autoplay": false,
+        "stake": ""
+      },
+      {
+        "className": "bet bet-button btn-bet btn-bet-lg place-bet",
+        "autoplay": false,
+        "stake": ""
+      }
+    ],
+    "button": {
+      "x": 162.5,
+      "y": 611,
+      "width": 20,
+      "height": 20,
+      "pointerEvents": "none",
+      "disabled": false
+    },
+    "childHit": {
+      "tag": "FORM",
+      "id": "form1",
+      "className": "",
+      "matches": false
+    },
+    "parentHit": {
+      "tag": "IFRAME",
+      "id": "game-frame",
+      "className": ""
+    },
+    "mainPageButtonBounds": {
+      "x": 162.5,
+      "y": 611,
+      "width": 20,
+      "height": 20
+    },
+    "iframeBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    }
+  },
+  "observedEvents": [
+    {
+      "method": "startCashoutsDelay",
+      "at": "2026-11-29T01:25:21.834Z"
+    },
+    {
+      "method": "response",
+      "at": "2026-11-29T01:25:23.297Z",
+      "finished": false,
+      "multiplier": 18.5
+    },
+    {
+      "method": "startCashoutsDelay",
+      "at": "2026-11-29T01:25:27.769Z"
+    }
+  ],
+  "audio": {
+    "userActivation": {
+      "active": true,
+      "hasBeenActive": true
+    },
+    "knownSounds": [
+      {
+        "id": "Background",
+        "loaded": true,
+        "playing": true,
+        "pending": false,
+        "volume": 0.4
+      },
+      {
+        "id": "GravityDrop",
+        "loaded": true,
+        "playing": false,
+        "pending": false,
+        "volume": 0.28
+      },
+      {
+        "id": "SymbolBurst3",
+        "loaded": true,
+        "playing": false,
+        "pending": false,
+        "volume": 0.32
+      },
+      {
+        "id": "LolliPop",
+        "loaded": true,
+        "playing": true,
+        "pending": false,
+        "volume": 0.32
+      },
+      {
+        "id": "TopMultiCount",
+        "loaded": true,
+        "playing": false,
+        "pending": false,
+        "volume": 0.32
+      },
+      {
+        "id": "StoredMultiAdd",
+        "loaded": true,
+        "playing": true,
+        "pending": false,
+        "volume": 0.32
+      },
+      {
+        "id": "CashoutTimer",
+        "loaded": true,
+        "playing": true,
+        "pending": false,
+        "volume": 0.28
+      },
+      {
+        "id": "Candy",
+        "loaded": true,
+        "playing": false,
+        "pending": false,
+        "volume": 0.34
+      }
+    ],
+    "loadedAudioPaths": [
+      "/cache/b4/XGames/Content/Sound/PopX/PopX%20New%201.mp3",
+      "/cache/b4/XGames/Content/Sound/PopX/CashoutTimer.mp3",
+      "/cache/b4/XGames/Content/Sound/PopX/GravityDrop.mp3",
+      "/cache/b4/XGames/Content/Sound/PopX/candy.mp3",
+      "/cache/b4/XGames/Content/Sound/PopX/TopMultiCount.mp3",
+      "/cache/b4/XGames/Content/Sound/PopX/SymbolBurst3.mp3",
+      "/cache/b4/XGames/Content/Sound/PopX/LolliPop%20.mp3",
+      "/cache/b4/XGames/Content/Sound/PopX/StoredMultiAdd.mp3"
+    ]
+  },
+  "sourcePins": [
+    {
+      "name": "PopX.js",
+      "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.js",
+      "bytes": 330050,
+      "sha256": "1d9dae686de1debb1e5a2cbd1590c9e0de15389d363f3f450285ac00518e3348"
+    },
+    {
+      "name": "PopX.board.js",
+      "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.board.js",
+      "bytes": 191825,
+      "sha256": "1a7b456b078e4b56714b488e978d4af8b1f08b9416d6a028e2892d08d52b61a5"
+    },
+    {
+      "name": "PopX.spine.js",
+      "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.spine.js",
+      "bytes": 164102,
+      "sha256": "29d0301e4fb135a5e0f36c6635fbdc900c7980eb5fbe36a5fad90ad590e5a2df"
+    }
+  ],
+  "symbolSizing": {
+    "PAD_FRAC": 0.04,
+    "H_GAP": 0.06,
+    "pad": "min(cellW,cellH)*.04",
+    "box": "min(cellW*(1-.12)-2*pad,cellH-2*pad)",
+    "nativePNGFallbackScale": "box/max(imageNaturalWidth,imageNaturalHeight)*1.35*BIG_SYMBOLS[id]*(scaleMul||1)*pngScale",
+    "ordinaryBigFactor": 1,
+    "coinBigFactor": 1.2,
+    "coinImageIds": [
+      9,
+      10
+    ],
+    "qualification": "Exact current public fallback formula; a complete live Spine attachment/animation equivalence is not established by this extraction."
+  },
+  "footerSemantics": {
+    "idle": "Liquid visible; poseFirstFrame(); ticker.stop(); render().",
+    "play": "Native window-open code calls PopXCashoutLoader.play(remaining); remaining is the remaining global cashout-window duration in milliseconds, not a wall-clock animation phase or a generic next-event duration.",
+    "timing": "Frame and liquid are authored for the same 2-second window and use the same retiming scale derived from that remaining window duration.",
+    "layers": "Loader_Liqued/Loader_Liquid is the back layer. Loader_Frame/Loader_Animation provides the front frame, Reflections and Loading_V2 flipbook; liquid is clipped to the capsule.",
+    "reactions": "Win/lose reaction owns the capsule. A queued timer resumes only when more than 250 ms remain; otherwise the native loader returns to idle.",
+    "sound": "CashoutTimer loops on window open and stops on hide.",
+    "constraint": "Do not infer a drain deadline from next_event_at, multiplier changes or allowed_actions. Native timing semantics are source-observed; full timing parity is not claimed.",
+    "sourceFiles": [
+      "PopX.board.js",
+      "PopX.spine.js"
+    ],
+    "authorityTimingAvailable": false,
+    "authorityLimitation": "The current application authority does not supply an explicitly validated global cashout-window deadline/duration. next_event_at is generic and allowed_actions does not establish the native timing clock.",
+    "approvedCandidateIdlePresentation": "Keep full liquid frame 00 and native Reflections while no authoritative global cashout-window timing contract is available."
+  },
+  "harness": {
+    "firstPass": "Desktop iframe pattern did not match actual mobile path; no action.",
+    "secondPass": "Locator touch timed out while the genuine native pointer gate was active; issued-demo-token exception text excluded.",
+    "diagnostic": "Actual mobile route,scale1 and form hit were recorded. Context was returned as retained, but a subsequent script invocation could not find the target.",
+    "conclusion": "Cross-invocation newContext lifetime is a harness limitation, not evidence of provider failure.",
+    "nextScript": "/workspace/scratch/468f357276da/popx-mobile-auto-one-invocation.js",
+    "nextScriptExecutedByThisAgent": false,
+    "resolution": {
+      "report": "official-mobile-autoplay-actual-touch-20261129.json",
+      "status": "MOBILE_NATIVE_AUTO_OPENED_BY_ACTUAL_TOUCH",
+      "note": "Root kept create, navigate, genuine readiness, actual touch, inspect and close in one invocation. This resolves the harness context-lifetime issue; the initial pending/form interception remains historical evidence, not a provider failure."
+    }
+  },
+  "captures": [
+    {
+      "file": "official-mobile-ready-before-auto-390x844.jpg",
+      "bytes": 10888,
+      "sha256": "17dddf1408ce98f607e0ae4e34c510f538b313abebb3a6c8b678fa809050646e",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": null,
+      "kind": "initial-readiness-observation"
+    },
+    {
+      "file": "official-mobile-cascade-01-390x844.jpg",
+      "bytes": 55274,
+      "sha256": "5e12d526117f7e0a1cfd25df75ae3653c8dff392d951d0f1d194a5d3ee71bfe7",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": "2026-11-29T01:25:23.369Z",
+      "kind": "passive-shared-cascade"
+    },
+    {
+      "file": "official-mobile-cascade-02-390x844.jpg",
+      "bytes": 55437,
+      "sha256": "33efdf7270339039b2d9799052779fea550d59b857baa93e44ea1a9647714498",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": "2026-11-29T01:25:24.307Z",
+      "kind": "passive-shared-cascade"
+    },
+    {
+      "file": "official-mobile-cascade-03-390x844.jpg",
+      "bytes": 51302,
+      "sha256": "826af262ed71c367d2dbda735087960effc1c9c2c49391cf742c534d1606d2cd",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": "2026-11-29T01:25:26.029Z",
+      "kind": "passive-shared-cascade"
+    },
+    {
+      "file": "official-mobile-cascade-04-390x844.jpg",
+      "bytes": 50223,
+      "sha256": "02118fb3b83746b793fa6faaa28a570ba96027d56799444a849f5b519e53ead6",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": "2026-11-29T01:25:27.705Z",
+      "kind": "passive-shared-cascade"
+    }
+  ],
+  "limitations": [
+    "The initial pass did not open AUTO and sampled readiness before the genuine pointer gate opened; root's later single-invocation actual touch successfully opened the native mobile popup after is-board-ready.",
+    "Native mobile AUTO geometry, initial infinity selection and skin are verified by the root follow-up report. Native stake editing, choice changes, advanced settings and Start were not exercised in that zero-bet pass.",
+    "Four timestamped shared-board frames are observational motion evidence; no personal ticket was placed during this mobile follow-up.",
+    "Loaded/playing flags and matching native audio URLs do not establish audible speaker output or full audio parity.",
+    "The application authority still lacks an explicit validated global cashout-window clock; native footer drain timing is not established for the candidate.",
+    "No full provider application JavaScript was copied into the repository."
+  ],
+  "frameDifferences": [
+    {
+      "from": "official-mobile-cascade-01-390x844.jpg",
+      "to": "official-mobile-cascade-02-390x844.jpg",
+      "region": [
+        0,
+        160,
+        390,
+        520
+      ],
+      "meanAbsoluteRGBDifference": 23.1142,
+      "fractionPixelsWithAnyChannelChangeOver15": 0.5239
+    },
+    {
+      "from": "official-mobile-cascade-02-390x844.jpg",
+      "to": "official-mobile-cascade-03-390x844.jpg",
+      "region": [
+        0,
+        160,
+        390,
+        520
+      ],
+      "meanAbsoluteRGBDifference": 27.8732,
+      "fractionPixelsWithAnyChannelChangeOver15": 0.5371
+    },
+    {
+      "from": "official-mobile-cascade-03-390x844.jpg",
+      "to": "official-mobile-cascade-04-390x844.jpg",
+      "region": [
+        0,
+        160,
+        390,
+        520
+      ],
+      "meanAbsoluteRGBDifference": 2.8033,
+      "fractionPixelsWithAnyChannelChangeOver15": 0.0468
+    }
+  ],
+  "historicalStatus": "MOBILE_NATIVE_OBSERVATION_AUTO_OPEN_UNVERIFIED",
+  "updatedFromFollowupAt": "2026-11-29T01:30:19.840Z",
+  "counterScope": "Top-level action counters and initialReadiness describe only the original browser_live_qa pass. The later successful root pass is recorded separately in successfulFollowup.",
+  "successfulFollowup": {
+    "report": "official-mobile-autoplay-actual-touch-20261129.json",
+    "bytes": 49887,
+    "sha256": "2034290d8474f0e1b6a53bdb3ba15990c19b77792c2e5079f4ab6c2dbc3cabc6",
+    "status": "MOBILE_NATIVE_AUTO_OPENED_BY_ACTUAL_TOUCH",
+    "checkedAt": "2026-11-29T01:30:19.840Z",
+    "elapsedMs": 7075,
+    "publicDemo": true,
+    "freshContext": true,
+    "readyBodyClass": "page mobile en jurisdiction-ro is-board-ready",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1,
+      "visual": {
+        "width": 390,
+        "height": 844,
+        "scale": 1
+      }
+    },
+    "actions": [
+      {
+        "type": "actual-touch-AUTO-open",
+        "at": "2026-11-29T01:30:19.314Z",
+        "point": {
+          "x": 172.5,
+          "y": 621
+        }
+      }
+    ],
+    "commandsSent": [],
+    "startClicks": 0,
+    "betClicks": 0,
+    "collectClicks": 0,
+    "amountEdits": 0,
+    "roundChoiceClicks": 0,
+    "balanceBefore": "$ 20,000.00",
+    "balanceAfter": "$ 20,000.00",
+    "balanceUnchanged": true,
+    "panel": {
+      "tag": "DIV",
+      "className": "game-modal__panel game-modal__panel--autoplay",
+      "rect": {
+        "x": 0,
+        "y": 472,
+        "width": 390,
+        "height": 372
+      },
+      "ariaLabel": null,
+      "ariaPressed": null,
+      "style": {
+        "background": "radial-gradient(103.42% 41.12% at 50% -21.4%, rgba(182, 175, 235, 0.22) 0%, rgba(253, 169, 199, 0.22) 50%, rgba(120, 67, 211, 0.22) 100%) repeat scroll 0% 0% / auto padding-box border-box, rgba(76, 71, 129, 0.8) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(255, 255, 255)",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "border": "0px none rgb(255, 255, 255)",
+        "borderRadius": "16px",
+        "padding": "0px",
+        "gap": "0px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "overflow": "hidden"
+      }
+    },
+    "header": {
+      "tag": "DIV",
+      "className": "game-modal__header",
+      "rect": {
+        "x": 0,
+        "y": 472,
+        "width": 390,
+        "height": 64
+      },
+      "ariaLabel": null,
+      "ariaPressed": null,
+      "style": {
+        "background": "rgba(0, 0, 0, 0.15) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(255, 255, 255)",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "normal",
+        "border": "0px none rgb(255, 255, 255)",
+        "borderRadius": "0px",
+        "padding": "16px 20px",
+        "gap": "16px",
+        "boxShadow": "rgba(255, 255, 255, 0.05) 0px -1px 0px 0px inset",
+        "opacity": "1",
+        "overflow": "visible"
+      }
+    },
+    "close": {
+      "tag": "BUTTON",
+      "className": "game-modal__icon-button",
+      "rect": {
+        "x": 338,
+        "y": 488,
+        "width": 32,
+        "height": 32
+      },
+      "text": "",
+      "ariaLabel": "Close Autoplay settings",
+      "ariaPressed": null,
+      "style": {
+        "background": "rgba(255, 255, 255, 0.1) none no-repeat scroll 50% 50% / 28px 28px padding-box border-box",
+        "color": "rgb(255, 255, 255)",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "normal",
+        "border": "0px none rgb(255, 255, 255)",
+        "borderRadius": "10000px",
+        "padding": "8px",
+        "gap": "normal",
+        "boxShadow": "rgba(0, 0, 0, 0.12) 0px 1px 2px 0px",
+        "opacity": "1",
+        "overflow": "visible"
+      }
+    },
+    "stakeInput": {
+      "tag": "INPUT",
+      "className": "bet-input-field inp",
+      "rect": {
+        "x": 230.390625,
+        "y": 574,
+        "width": 89.21875,
+        "height": 20
+      },
+      "value": "0.10",
+      "ariaLabel": "Bet amount",
+      "ariaPressed": null,
+      "style": {
+        "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(255, 255, 255)",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "20px",
+        "border": "0px none rgb(255, 255, 255)",
+        "borderRadius": "0px",
+        "padding": "0px",
+        "gap": "3.2px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "overflow": "clip"
+      }
+    },
+    "choices": [
+      {
+        "tag": "BUTTON",
+        "className": "autobet-selector",
+        "rect": {
+          "x": 36,
+          "y": 616,
+          "width": 73.5,
+          "height": 68
+        },
+        "text": "10 $ 1.00",
+        "ariaLabel": null,
+        "ariaPressed": "false",
+        "style": {
+          "background": "rgba(255, 255, 255, 0.1) none repeat scroll 0% 0% / auto padding-box border-box",
+          "color": "rgb(255, 255, 255)",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "border": "1px solid rgba(0, 0, 0, 0)",
+          "borderRadius": "8px",
+          "padding": "12px 0px",
+          "gap": "8px",
+          "boxShadow": "none",
+          "opacity": "1",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "autobet-selector",
+        "rect": {
+          "x": 117.5,
+          "y": 616,
+          "width": 73.5,
+          "height": 68
+        },
+        "text": "25 $ 2.50",
+        "ariaLabel": null,
+        "ariaPressed": "false",
+        "style": {
+          "background": "rgba(255, 255, 255, 0.1) none repeat scroll 0% 0% / auto padding-box border-box",
+          "color": "rgb(255, 255, 255)",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "border": "1px solid rgba(0, 0, 0, 0)",
+          "borderRadius": "8px",
+          "padding": "12px 0px",
+          "gap": "8px",
+          "boxShadow": "none",
+          "opacity": "1",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "autobet-selector",
+        "rect": {
+          "x": 199,
+          "y": 616,
+          "width": 73.5,
+          "height": 68
+        },
+        "text": "50 $ 5.00",
+        "ariaLabel": null,
+        "ariaPressed": "false",
+        "style": {
+          "background": "rgba(255, 255, 255, 0.1) none repeat scroll 0% 0% / auto padding-box border-box",
+          "color": "rgb(255, 255, 255)",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "border": "1px solid rgba(0, 0, 0, 0)",
+          "borderRadius": "8px",
+          "padding": "12px 0px",
+          "gap": "8px",
+          "boxShadow": "none",
+          "opacity": "1",
+          "overflow": "visible"
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "autobet-selector autobet-selector--selected",
+        "rect": {
+          "x": 280.5,
+          "y": 616,
+          "width": 73.5,
+          "height": 68
+        },
+        "text": "--",
+        "ariaLabel": null,
+        "ariaPressed": "true",
+        "style": {
+          "background": "rgba(221, 143, 205, 0.1) none repeat scroll 0% 0% / auto padding-box border-box",
+          "color": "rgb(255, 255, 255)",
+          "fontFamily": "Inter, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "lineHeight": "normal",
+          "border": "1px solid rgb(249, 136, 215)",
+          "borderRadius": "8px",
+          "padding": "12px 0px",
+          "gap": "8px",
+          "boxShadow": "none",
+          "opacity": "1",
+          "overflow": "visible"
+        }
+      }
+    ],
+    "initialSelection": "infinity",
+    "initialSelectionEvidence": "Infinity card has autobet-selector--selected and aria-pressed=true; no round choice was clicked.",
+    "start": {
+      "tag": "BUTTON",
+      "className": "btn btn-primary btn-lg autoplay-action",
+      "rect": {
+        "x": 203,
+        "y": 776,
+        "width": 167,
+        "height": 48
+      },
+      "text": "Start",
+      "ariaLabel": null,
+      "ariaPressed": null,
+      "style": {
+        "background": "rgb(249, 136, 215) none repeat scroll 0% 0% / auto padding-box border-box",
+        "color": "rgb(255, 255, 255)",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "22px",
+        "border": "0px none rgb(255, 255, 255)",
+        "borderRadius": "10000px",
+        "padding": "8px 20px",
+        "gap": "8px",
+        "boxShadow": "none",
+        "opacity": "1",
+        "overflow": "hidden"
+      }
+    },
+    "screens": [
+      {
+        "name": "official-mobile-ready-390x844",
+        "path": "reference-evidence/official-mobile-ready-390x844.jpg",
+        "bytes": 27261,
+        "sha256": "d5847cbe0a57ebe6e2570f79aea1774f7d037fdfe7e9117278dcbc40ac425bb2"
+      },
+      {
+        "name": "official-mobile-autoplay-390x844",
+        "path": "reference-evidence/official-mobile-autoplay-390x844.jpg",
+        "bytes": 19953,
+        "sha256": "4dfdd12a9b6d27124965803c14cff2e1629dee99d730e8a189f1bfefe13c7f8c"
+      }
+    ],
+    "scope": "Actual native mobile AUTO opening and initial composition observed; no native stake edit, choice selection, Start, Bet, Collect or advanced-settings interaction was performed."
+  }
+}

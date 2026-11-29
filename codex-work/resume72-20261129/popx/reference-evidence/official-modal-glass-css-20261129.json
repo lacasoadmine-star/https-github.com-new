@@ -1,0 +1,17 @@
+{
+  "schema": "zplay/popx-modal-glass-source/v1",
+  "checkedAt": "2026-11-29T01:36:38.107Z",
+  "source": {
+    "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Styles/PopX.new.css",
+    "status": 200,
+    "representation": "Playwright response.text() re-encoded as UTF-8",
+    "bytes": 391276,
+    "sha256": "4fed52e4673bbbb91678632d73fe038d3b0299a745dc9c163629cf969a84f90d"
+  },
+  "rules": [
+    "\r\n\r\n/* ------------------------------------------------------------\r\n   Autoplay settings (Figma Pop-X > Autoplay > Frame 21). Scoped to\r\n   #popup-autoplay and declared last: the shared .game-modal chrome and the\r\n   older image art (close.png, cube*.png, start/stop.png â€” some of it\r\n   !important, incl. the touch block) still style every other modal.\r\n   #popup-rules, #popup-how-to-play and #popup-my-bets share the glass\r\n   panel / header / close-button chrome so their palette matches autoplay\r\n   and the system alerts.\r\n   ------------------------------------------------------------ */\r\n:is(#popup-autoplay, #popup-rules, #popup-how-to-play, #popup-my-bets) .game-modal__panel {\r\n  border-radius: 16px;\r\n  background: var(--popx-panel-glass);\r\n  -webkit-backdrop-filter: blur(32px);\r\n  backdrop-filter: blur(32px);\r\n}",
+    "\r\n\r\n:is(#popup-autoplay, #popup-rules, #popup-how-to-play, #popup-my-bets) .game-modal__icon-button,\r\n:is(#popup-autoplay, #popup-rules, #popup-how-to-play, #popup-my-bets) .game-modal__icon-button:hover,\r\n:is(#popup-autoplay, #popup-rules, #popup-how-to-play, #popup-my-bets) .game-modal__icon-button:active {\r\n  width: 2rem;\r\n  height: 2rem;\r\n  padding: 0.5rem;\r\n  border-radius: var(--radius-max);\r\n  background-color: rgba(255, 255, 255, 0.1) !important;\r\n  background-image: none !important;\r\n  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.12);\r\n  -webkit-backdrop-filter: blur(16px);\r\n  backdrop-filter: blur(16px);\r\n  color: var(--Text-Icons-Primary);\r\n}"
+  ],
+  "finding": "Native popup panel blurs underlying artwork by32px; close control uses16px. The previously corrected candidate lacked both, leaving underlying phone ticket text visible through the glass.",
+  "productionTransactions": 0
+}

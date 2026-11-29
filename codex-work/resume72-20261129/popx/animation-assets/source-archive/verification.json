@@ -1,0 +1,52 @@
+{
+  "schema": "zplay/popx-animation-archive-verification/v1",
+  "productionTransactions": 0,
+  "reconstruction": {
+    "runs": 1,
+    "verified": 16,
+    "assets": 15,
+    "restored": 16,
+    "assetBytes": 1813556,
+    "manifestBytes": 13240,
+    "bytes": 1826796,
+    "manifestSha256": "da028931c2c582b00e4eebdb6c910c7529fd1851ae215bd98c5537b1dce9fffe",
+    "allOriginalBytesEqual": true
+  },
+  "refusal": {
+    "condition": "Mismatched existing final page with every other output file absent",
+    "error": "CHECKPOINT_EXISTING_MISMATCH:animation-assets/pomegranate-page-15.png",
+    "writes": 0,
+    "existingBytesPreserved": true
+  },
+  "original153CollectionUnchanged": true,
+  "original153CollectionSha256": "12a3a1d86841ad1118da8399d920591585608a626cabc35555abfc0f18e02a69",
+  "maximumPartBytes": 1800000,
+  "partsWithinLimit": true,
+  "archivePins": [
+    {
+      "file": "index.json",
+      "bytes": 4811,
+      "sha256": "e3fcd20d8375548516eb142903d9b927b6d94337b60c02188d411700f2177389"
+    },
+    {
+      "file": "pomegranate-part-01.json",
+      "bytes": 1776093,
+      "sha256": "c26d795a084d6703af11e5d868541d3fdef00b48cd44182d714aab389ac03cf4"
+    },
+    {
+      "file": "pomegranate-part-02.json",
+      "bytes": 663479,
+      "sha256": "05285f6878c42f79eb0e270c343c2446af091cec7d08ca4a8b36dd7e3be05893"
+    },
+    {
+      "file": "restore.mjs",
+      "bytes": 7414,
+      "sha256": "3bfb9c6679c04fbc7894a3cf3ddb9b31f6f8065a499e75213efbae984823fc13"
+    },
+    {
+      "file": "README.md",
+      "bytes": 1902,
+      "sha256": "e0a4c5d352be98ea5cb8c59c922314f667d97a9e4a9831652ae976d579e6ce8d"
+    }
+  ]
+}

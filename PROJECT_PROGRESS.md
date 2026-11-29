@@ -1,3 +1,29 @@
+# 2026-11-29 — PopX current mobile touch parity and next-game media preserved
+
+A fresh actual public PopX phone session opened AUTO with CDP touch at390×844. The complete native sheet,∞ default and START geometry were measured without Bet/Start/Collect commands. The own dedicated frontend now matches the measured372px bottom sheet,64px header,224px body,84px actions,48px buttons and current32px/16px glass blur. Actual R3 isolated touch/settlement/audio checks passed8 scenarios in7.133seconds. The narrower final R4 presentation check passed in4.211seconds with zeroPOSTs, no JavaScript/resource errors and unchanged synthetic balance; the final phone image was visually inspected. This replaces the earlier provisional mobile AUTO qualification, while retaining earlier evidence as history.
+
+Six composition/window tests pass. The optional authoritative cashout window supplies presentation timing only; ticket permissions still decide actions. Native bone/mesh/sequence evaluation remains separate unfinished work. Fifteen exact missing pomegranate texture pages were fetched successfully and locally hashed (1,813,556bytes); no missing sequence frames were fabricated. Original153 native media remain unchanged.
+
+Mine Island2, next after PopX, has83 verified native files/8,512,155bytes: all9 atlas pages, the actual4.2.43 binary skeleton, mobile controls/multiplier art,6 fonts and25 sounds. Eight390×844 images and actual AUTO/bet/mode/settings/help touch observations are saved. The nonredeemable DMO balance stayed unchanged, with zeroPLAY/START; jump/collect/portal animation timing is still unverified. The exact72 index now preserves individual routes, source identities, current versus inherited evidence and per-game folders.
+
+Player492 remains the last active deployment. Native PopX shared-round authority and retained backend/model integration remain unmounted; this is a source/media checkpoint, not a PopX release or completed72 claim. Queue remains Habesha → PopX → Mine Island2. Public/isolated images are archived losslessly; private Player session data and balances are excluded.
+
+---
+
+# 2026-11-29 — PopX mobile correction, actual UI receipts and preserved source
+
+The latest user prioritizes collecting and matching each game's own **mobile** media, animations, button/touch behavior, settings and sound. Exact72 order is retained. PopX remains the current build; Mine Island2 is next, with its reference/media preparation proceeding separately.
+
+GitHub checkpoint `60b838878053e8f856ea2a703e278648e6b25313` preserves the verified Player492 evidence, all153 PopX media files/11,431,208bytes in a hash-checking lossless archive, and the43-test unmounted server composition. Player492 remains the published Habesha R3 release from implementation source `99195a6beea85f51e65990a0c2c3ed9dee123bf6`; this source checkpoint is not a new live game release.
+
+Actual PopX Playwright on its isolated .invalid host passed7 scenarios in4.532seconds: AUTO selection is inert before START, correlated rejection recovers, independent tickets remain independent under delayed responses, native action permissions control accepted buttons, refund/cascade movement is receipt-driven, an old cashout receipt cannot overwrite a newer wallet, and real phone touch plus real blur stops future AUTO and all audio nodes. It loaded57 exact public media assets, made7 fixture POSTs and zero production transactions, with no JavaScript/resource errors. Local visual comparison still found AUTO skin/composition, ordinary-symbol size and footer timing gaps; passing mechanics was not treated as visual acceptance. Those material gaps are under correction from a current phone reference.
+
+Three focused cross-layer tests additionally passed through the actual client, JSON HTTP transport, authenticated handler, settlement service and canonical-wallet adapter with a synthetic database/authority. They verify two-ticket settlement, replay after a committed response is lost, and stale-response protection. Current official free-DEMO evidence independently records three accepted DMO tickets and one confirmed credit. No normal-wallet Player wager or PopX deployment is claimed.
+
+Full PopX release still requires native shared-round authority and retained backend/model integration. The exact account-test source boundary for current Habesha is recorded separately; its M20-only observed intersection is not a complete backend allowlist. No new DONE claim is made. Evidence is in `codex-work/resume72-20261129/popx/` and `release/account-test-source-boundary.json`.
+
+---
+
 # 2026-11-29 — Player492 published and actual AUTO controls verified
 
 Player492 is100% live: version `ba7caabb-619d-4876-82c5-1f29abe7971d`, deployment `7eda0c42-e8b1-4f16-8b81-8eeacaaed9f3`, source `99195a6beea85f51e65990a0c2c3ed9dee123bf6`. Atomic precheck and separate postactivation readback verified434 modules/66,960,170bytes,433 retained modules, all18 original bindings/runtime and four immutable resources. Inventory is `5fe85c487656818dd93fa50f6d6abd8728e90490b68392f4f8f103ddf1a36afe`. No repeat staging or activation is needed.
