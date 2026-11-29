@@ -7,7 +7,8 @@ export async function loadPopXMedia(manifest, { baseURL, fetcher = globalThis.fe
   function dispose() { for (const url of urls.values()) URL.revokeObjectURL(url); urls.clear(); images.clear(); bytes.clear(); }
   try {
     for (const asset of manifest.assets) {
-      if (!/^[A-Za-z0-9._-]+$/.test(asset.name ?? '') || names.has(asset.name) || !HASH.test(asset.sha256 ?? '') || !Number.isSafeInteger(asset.bytes) || asset.bytes < 1 || asset.bytes > 33554432 || !['image', 'audio', 'font'].includes(asset.kind)) throw fail('POPX_ART_PIN_INVALID');
+      if (!/^[A-Za-z0-9._-]+$/.test(asset.name ?? '') || names.has(asset.name) || !HASH.test(asset.sha256 ?? '') || !Number.isSafeInteger(asset.bytes) || asset.bytes < 1 || asset.bytes > 33554432 || !['image', 'audio', 'font', 'data'].includes(asset.kind)) throw fail('POPX_ART_PIN_INVALID');
+      if (asset.kind === 'data' && !/\.(json|atlas)$/.test(asset.name)) throw fail('POPX_NATIVE_DATA_KIND');
       names.add(asset.name);
     }
     // Four concurrent public media reads; decode completion is the ready gate.

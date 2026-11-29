@@ -1,0 +1,3292 @@
+{
+  "schema": "zplay/popx-native-animation-status/v2",
+  "status": "SUPPORTED_SUBSET_SOURCE_TESTED_NOT_INTEGRATED",
+  "checkedAt": "2026-11-29T02:10:11.916259+00:00",
+  "sourceFiles": [
+    {
+      "file": "native-animation.mjs",
+      "bytes": 60394,
+      "sha256": "80a16b72abe77f2a31f6a163006229bbc83746cd3652565c1b86b316bc5be9f9"
+    },
+    {
+      "file": "native-animation.test.mjs",
+      "bytes": 25207,
+      "sha256": "e2412e9f221b2edd262dbac4fa113e4e6728ec93719e0fca3e05a1e19eda4dbe"
+    }
+  ],
+  "reviewPending": false,
+  "capabilities": {
+    "version": "popx-native-subset/1",
+    "skeleton": "4.2",
+    "bones": [
+      "rotate",
+      "translate",
+      "scale",
+      "shear"
+    ],
+    "slots": [
+      "attachment",
+      "rgba"
+    ],
+    "attachments": [
+      "region",
+      "mesh",
+      "clipping"
+    ],
+    "attachmentTracks": [
+      "deform",
+      "sequence"
+    ],
+    "sequences": [
+      "hold",
+      "once",
+      "loop",
+      "onceReverse"
+    ],
+    "blends": [
+      "normal",
+      "additive",
+      "screen",
+      "multiply"
+    ],
+    "curves": [
+      "linear",
+      "stepped",
+      "absolute-channel-bezier"
+    ],
+    "drawOrder": true,
+    "unsupported": [
+      "constraints",
+      "non-normal bone inheritance",
+      "nonmonotonic Bezier time handles",
+      "linked meshes",
+      "two-color tint",
+      "animation mixing",
+      "physics",
+      "event/audio timelines"
+    ]
+  },
+  "priorRuntime": {
+    "file": "codex-work/native72-20261119/changes/dedicated-resume/shared/native-animation-runtime.mjs",
+    "skeleton": "3.8",
+    "decision": "Not used for pinned4.2.43 data. Own bounded evaluator; no provider application runtime copied."
+  },
+  "sourceCollection": {
+    "file": "asset-collection.json",
+    "sha256": "12a3a1d86841ad1118da8399d920591585608a626cabc35555abfc0f18e02a69",
+    "unchanged": true
+  },
+  "newAtlasPages": {
+    "manifest": "animation-assets/manifest.json",
+    "sha256": "da028931c2c582b00e4eebdb6c910c7529fd1851ae215bd98c5537b1dce9fffe",
+    "pages": 15,
+    "bytes": 1813556,
+    "archive": "animation-assets/pomegranate-pages.zip",
+    "archiveSha256": "f5c47cca3d33402eff1d99138f0510af23c3d1878e7f35cdcc0c40b130d91da1"
+  },
+  "formatReferences": [
+    "https://esotericsoftware.com/spine-json-format",
+    "https://esotericsoftware.com/spine-api-reference-4.2"
+  ],
+  "verification": {
+    "command": "node --test codex-work/resume72-20261129/popx/native-animation.test.mjs",
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "elapsedMs": 3032.111846,
+    "exactPinnedFiles": 36,
+    "supportedClipPoses": 390,
+    "productionCommands": 0,
+    "browserVisualValidation": false,
+    "rawSupportedClipPoses": 295,
+    "reconciledNewClipPoses": 95,
+    "actualCanvasRegression": "Opaque32x32 regions and meshes remain alpha255 across all900 interior pixels, including shared diagonals.",
+    "cpuFallback": "Actual local Canvas: opaque region/mesh interior alpha255; rejected2-sampleWebGL falls back pixel-identically under fractional transform, tint, alpha, screen blend and polygon clip; CPU-only selection and1536pixelLRU eviction verified."
+  },
+  "coverage": {
+    "raw": {
+      "nativeAnimations": 79,
+      "supportedAnimations": 59,
+      "blockedAnimations": 20,
+      "sets": [
+        {
+          "id": "symbols",
+          "spine": "4.2.43",
+          "json": "assets/spines-popx-symbols-the-sugar-x.json",
+          "atlas": "assets/spines-popx-symbols-the-sugar-x.atlas",
+          "pages": [
+            {
+              "name": "the Sugar X.png",
+              "width": 2033,
+              "height": 858,
+              "asset": "assets/spines-popx-symbols-the-sugar-x.png"
+            }
+          ],
+          "bones": 102,
+          "slots": 85,
+          "attachmentTypes": {
+            "region": 151,
+            "mesh": 36
+          },
+          "trackCounts": {
+            "bones.rotate": 612,
+            "bones.translate": 1271,
+            "bones.scale": 506,
+            "slots.attachment": 798,
+            "attachments.deform": 564,
+            "bones.shear": 112,
+            "slots.rgba": 660,
+            "attachments.sequence": 6,
+            "drawOrder": 18
+          },
+          "rawMissingDeclarations": [
+            {
+              "skin": "default",
+              "slot": "candy_effect_p1",
+              "attachment": "Dark Blue Solid 5 Comp 1_",
+              "declaredCount": 18,
+              "missingRegions": [
+                "Dark Blue Solid 5 Comp 1_00000"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "candy_effect_p2",
+              "attachment": "Dark Blue Solid 5 Comp 1_",
+              "declaredCount": 18,
+              "missingRegions": [
+                "Dark Blue Solid 5 Comp 1_00000"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00005",
+              "declaredCount": 1,
+              "missingRegions": [
+                "splashes_00005"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00006",
+              "declaredCount": 1,
+              "missingRegions": [
+                "splashes_00006"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00007",
+              "declaredCount": 1,
+              "missingRegions": [
+                "splashes_00007"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles",
+              "attachment": "particles_00018",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00018"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles",
+              "attachment": "particles_00019",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00019"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles8",
+              "attachment": "particles_00018",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00018"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles8",
+              "attachment": "particles_00019",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00019"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles9",
+              "attachment": "particles_00018",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00018"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles9",
+              "attachment": "particles_00019",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00019"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00052",
+              "declaredCount": 1,
+              "missingRegions": [
+                "slice_half_00052"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00053",
+              "declaredCount": 1,
+              "missingRegions": [
+                "slice_half_00053"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00054",
+              "declaredCount": 1,
+              "missingRegions": [
+                "slice_half_00054"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "swirl8",
+              "attachment": "swirl-effect_00019",
+              "declaredCount": 1,
+              "missingRegions": [
+                "swirl-effect_00019"
+              ]
+            }
+          ],
+          "clips": [
+            {
+              "animation": "Big_Red_Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Big_Red_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 45,
+              "usedAttachmentCount": 28,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "Dark Blue Solid 5 Comp 1_00000",
+                  "slot": "candy_effect_p1",
+                  "firstObservedTime": 0.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles8",
+                  "firstObservedTime": 1.3
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles8",
+                  "firstObservedTime": 1.3333
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Big_Red_second_bounce",
+              "durationSeconds": 0.6333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Big_White_Red_Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Big_White_Red_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 45,
+              "usedAttachmentCount": 28,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "Dark Blue Solid 5 Comp 1_00000",
+                  "slot": "candy_effect_p1",
+                  "firstObservedTime": 0.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles8",
+                  "firstObservedTime": 1.3
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles8",
+                  "firstObservedTime": 1.3333
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Big_White_Red_second_bounce",
+              "durationSeconds": 0.6333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Bluebarry_Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Bluebarry_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 69,
+              "usedAttachmentCount": 75,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "swirl-effect_00019",
+                  "slot": "swirl8",
+                  "firstObservedTime": 0.0333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00052",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00053",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00054",
+                  "slot": "slash",
+                  "firstObservedTime": 1.2
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles",
+                  "firstObservedTime": 1.2667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles",
+                  "firstObservedTime": 1.3
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Bluebarry_Pulse",
+              "durationSeconds": 1.0333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 3,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Bluebarry_second_bounce",
+              "durationSeconds": 1.1333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Cube_Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Cube_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 69,
+              "usedAttachmentCount": 75,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "swirl-effect_00019",
+                  "slot": "swirl8",
+                  "firstObservedTime": 0.0333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00052",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00053",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00054",
+                  "slot": "slash",
+                  "firstObservedTime": 1.2
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles",
+                  "firstObservedTime": 1.2667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles",
+                  "firstObservedTime": 1.3
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Cube_Pulse",
+              "durationSeconds": 1.0333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 3,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Cube_second_bounce",
+              "durationSeconds": 1.1333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Cylinder_Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Cylinder_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 69,
+              "usedAttachmentCount": 75,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "swirl-effect_00019",
+                  "slot": "swirl8",
+                  "firstObservedTime": 0.0333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00052",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00053",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00054",
+                  "slot": "slash",
+                  "firstObservedTime": 1.2
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles",
+                  "firstObservedTime": 1.2667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles",
+                  "firstObservedTime": 1.3
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Cylinder_Pulse",
+              "durationSeconds": 1.0333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 3,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Cylinder_second_bounce",
+              "durationSeconds": 1.1333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Flower_Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Flower_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 68,
+              "usedAttachmentCount": 74,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "swirl-effect_00019",
+                  "slot": "swirl8",
+                  "firstObservedTime": 0.0333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00052",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00053",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00054",
+                  "slot": "slash",
+                  "firstObservedTime": 1.2
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles",
+                  "firstObservedTime": 1.2667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles",
+                  "firstObservedTime": 1.3
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Flower_Pulse",
+              "durationSeconds": 1.0333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 3,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Flower_second_bounce",
+              "durationSeconds": 1.1333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Heart_Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Heart_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 69,
+              "usedAttachmentCount": 76,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "swirl-effect_00019",
+                  "slot": "swirl8",
+                  "firstObservedTime": 0.0333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00052",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00053",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00054",
+                  "slot": "slash",
+                  "firstObservedTime": 1.2
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles",
+                  "firstObservedTime": 1.2667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles",
+                  "firstObservedTime": 1.3
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Heart_Pulse",
+              "durationSeconds": 1.0333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 3,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Heart_second_bounce",
+              "durationSeconds": 1.1333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Kiwi_Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Kiwi_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 68,
+              "usedAttachmentCount": 74,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "swirl-effect_00019",
+                  "slot": "swirl8",
+                  "firstObservedTime": 0.0333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00052",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00053",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00054",
+                  "slot": "slash",
+                  "firstObservedTime": 1.2
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles",
+                  "firstObservedTime": 1.2667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles",
+                  "firstObservedTime": 1.3
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Kiwi_Pulse",
+              "durationSeconds": 1.0333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 3,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Kiwi_second_bounce",
+              "durationSeconds": 1.1333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Orange_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 69,
+              "usedAttachmentCount": 77,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "swirl-effect_00019",
+                  "slot": "swirl8",
+                  "firstObservedTime": 0.0333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00052",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00053",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00054",
+                  "slot": "slash",
+                  "firstObservedTime": 1.2
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles",
+                  "firstObservedTime": 1.2667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles",
+                  "firstObservedTime": 1.3
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Orange_Pulse",
+              "durationSeconds": 1.0333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Orange_second_bounce",
+              "durationSeconds": 1.1333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Orange__Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Rasperry_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 69,
+              "usedAttachmentCount": 77,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "swirl-effect_00019",
+                  "slot": "swirl8",
+                  "firstObservedTime": 0.0333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00052",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00053",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00054",
+                  "slot": "slash",
+                  "firstObservedTime": 1.2
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles",
+                  "firstObservedTime": 1.2667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles",
+                  "firstObservedTime": 1.3
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Rasperry_Pulse",
+              "durationSeconds": 1.0333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Rasperry_second_bounce",
+              "durationSeconds": 1.1333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Rasperry__Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Star_Drop",
+              "durationSeconds": 0.5333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Star_Explosion",
+              "durationSeconds": 1.5333,
+              "supported": false,
+              "requiredRegionCount": 69,
+              "usedAttachmentCount": 77,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "swirl-effect_00019",
+                  "slot": "swirl8",
+                  "firstObservedTime": 0.0333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00052",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1333
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00053",
+                  "slot": "slash",
+                  "firstObservedTime": 1.1667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "slice_half_00054",
+                  "slot": "slash",
+                  "firstObservedTime": 1.2
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles",
+                  "firstObservedTime": 1.2667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles",
+                  "firstObservedTime": 1.3
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Star_Pulse",
+              "durationSeconds": 1.0333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Star_second_bounce",
+              "durationSeconds": 1.1333,
+              "supported": true,
+              "requiredRegionCount": 2,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            }
+          ],
+          "dependencyMethod": "All discrete attachment/sequence boundaries with interior alpha samples; runtime still rejects every unresolved active region. No alias or missing-frame substitution."
+        },
+        {
+          "id": "footer",
+          "spine": "4.2.43",
+          "json": "assets/spines-loader-popx_ui.json",
+          "atlas": "assets/spines-loader-popx_ui.atlas",
+          "pages": [
+            {
+              "name": "Popx_UI.png",
+              "width": 2048,
+              "height": 1998,
+              "asset": "assets/spines-loader-popx_ui.png"
+            },
+            {
+              "name": "Popx_UI_2.png",
+              "width": 1758,
+              "height": 1751,
+              "asset": "assets/spines-loader-popx_ui_2.png"
+            }
+          ],
+          "bones": 6,
+          "slots": 16,
+          "attachmentTypes": {
+            "region": 13,
+            "mesh": 2
+          },
+          "trackCounts": {
+            "bones.translate": 24,
+            "bones.scale": 17,
+            "bones.shear": 6,
+            "bones.rotate": 5,
+            "slots.attachment": 68,
+            "slots.rgba": 56,
+            "attachments.sequence": 11,
+            "attachments.deform": 8
+          },
+          "rawMissingDeclarations": [
+            {
+              "skin": "default",
+              "slot": "New_loader_liqued",
+              "attachment": "Popx_UI-Loader_Liqued_",
+              "declaredCount": 60,
+              "missingRegions": [
+                "Popx_UI-Loader_Liqued_56",
+                "Popx_UI-Loader_Liqued_57",
+                "Popx_UI-Loader_Liqued_58",
+                "Popx_UI-Loader_Liqued_59"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "New_loader_liqued2",
+              "attachment": "Popx_UI-Loader_Liqued_",
+              "declaredCount": 60,
+              "missingRegions": [
+                "Popx_UI-Loader_Liqued_56",
+                "Popx_UI-Loader_Liqued_57",
+                "Popx_UI-Loader_Liqued_58",
+                "Popx_UI-Loader_Liqued_59"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "New_loader_liqued3",
+              "attachment": "Popx_UI-Loader_Liqued_",
+              "declaredCount": 60,
+              "missingRegions": [
+                "Popx_UI-Loader_Liqued_56",
+                "Popx_UI-Loader_Liqued_57",
+                "Popx_UI-Loader_Liqued_58",
+                "Popx_UI-Loader_Liqued_59"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "Particles",
+              "attachment": "particles_",
+              "declaredCount": 46,
+              "missingRegions": [
+                "particles_00000"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "Particles2",
+              "attachment": "particles_",
+              "declaredCount": 46,
+              "missingRegions": [
+                "particles_00000"
+              ]
+            }
+          ],
+          "clips": [
+            {
+              "animation": "Exquisite_Win",
+              "durationSeconds": 0.9333,
+              "supported": false,
+              "requiredRegionCount": 23,
+              "usedAttachmentCount": 12,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00000",
+                  "slot": "Particles",
+                  "firstObservedTime": 0
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Flavorful_Win",
+              "durationSeconds": 0.9333,
+              "supported": false,
+              "requiredRegionCount": 23,
+              "usedAttachmentCount": 12,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00000",
+                  "slot": "Particles",
+                  "firstObservedTime": 0
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Loader_Frame",
+              "durationSeconds": 2,
+              "supported": false,
+              "requiredRegionCount": 162,
+              "usedAttachmentCount": 6,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00000",
+                  "slot": "Particles",
+                  "firstObservedTime": 0
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "Popx_UI-Loader_Liqued_56",
+                  "slot": "New_loader_liqued",
+                  "firstObservedTime": 1.8648000000000002
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "Popx_UI-Loader_Liqued_57",
+                  "slot": "New_loader_liqued",
+                  "firstObservedTime": 1.8981000000000001
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "Popx_UI-Loader_Liqued_58",
+                  "slot": "New_loader_liqued",
+                  "firstObservedTime": 1.9314000000000002
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "Popx_UI-Loader_Liqued_59",
+                  "slot": "New_loader_liqued",
+                  "firstObservedTime": 1.9647000000000001
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Lose",
+              "durationSeconds": 1.1333,
+              "supported": false,
+              "requiredRegionCount": 5,
+              "usedAttachmentCount": 8,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00000",
+                  "slot": "Particles",
+                  "firstObservedTime": 0
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Sublime_Win",
+              "durationSeconds": 0.9333,
+              "supported": false,
+              "requiredRegionCount": 23,
+              "usedAttachmentCount": 12,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00000",
+                  "slot": "Particles",
+                  "firstObservedTime": 0
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "X_Sparkles",
+              "durationSeconds": 0.7,
+              "supported": false,
+              "requiredRegionCount": 19,
+              "usedAttachmentCount": 8,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00000",
+                  "slot": "Particles",
+                  "firstObservedTime": 0
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Yummy_Win",
+              "durationSeconds": 0.9333,
+              "supported": false,
+              "requiredRegionCount": 23,
+              "usedAttachmentCount": 12,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00000",
+                  "slot": "Particles",
+                  "firstObservedTime": 0
+                }
+              ],
+              "unsupportedTracks": []
+            }
+          ],
+          "dependencyMethod": "All discrete attachment/sequence boundaries with interior alpha samples; runtime still rejects every unresolved active region. No alias or missing-frame substitution."
+        },
+        {
+          "id": "logo",
+          "spine": "4.2.43",
+          "json": "assets/spines-logo-logo.json",
+          "atlas": "assets/spines-logo-logo.atlas",
+          "pages": [
+            {
+              "name": "Logo.png",
+              "width": 501,
+              "height": 220,
+              "asset": "assets/spines-logo-logo.png"
+            }
+          ],
+          "bones": 6,
+          "slots": 7,
+          "attachmentTypes": {
+            "mesh": 3,
+            "region": 4
+          },
+          "trackCounts": {
+            "bones.rotate": 5,
+            "bones.translate": 5,
+            "bones.scale": 5,
+            "slots.rgba": 1,
+            "attachments.deform": 2
+          },
+          "rawMissingDeclarations": [],
+          "clips": [
+            {
+              "animation": "Logo",
+              "durationSeconds": 1.9333,
+              "supported": true,
+              "requiredRegionCount": 6,
+              "usedAttachmentCount": 6,
+              "missing": [],
+              "unsupportedTracks": []
+            }
+          ],
+          "dependencyMethod": "All discrete attachment/sequence boundaries with interior alpha samples; runtime still rejects every unresolved active region. No alias or missing-frame substitution."
+        },
+        {
+          "id": "multiplier",
+          "spine": "4.2.43",
+          "json": "assets/spines-multiplier-multiplier.json",
+          "atlas": "assets/spines-multiplier-multiplier.atlas",
+          "pages": [
+            {
+              "name": "Multiplier.png",
+              "width": 2019,
+              "height": 1921,
+              "asset": "assets/spines-multiplier-multiplier.png"
+            },
+            {
+              "name": "Multiplier_2.png",
+              "width": 1954,
+              "height": 1842,
+              "asset": "assets/spines-multiplier-multiplier_2.png"
+            },
+            {
+              "name": "Multiplier_3.png",
+              "width": 1954,
+              "height": 1842,
+              "asset": "assets/spines-multiplier-multiplier_3.png"
+            },
+            {
+              "name": "Multiplier_4.png",
+              "width": 490,
+              "height": 232,
+              "asset": "assets/spines-multiplier-multiplier_4.png"
+            }
+          ],
+          "bones": 6,
+          "slots": 17,
+          "attachmentTypes": {
+            "region": 28,
+            "mesh": 5
+          },
+          "trackCounts": {
+            "bones.rotate": 27,
+            "bones.scale": 38,
+            "slots.attachment": 220,
+            "slots.rgba": 110,
+            "attachments.sequence": 52,
+            "attachments.deform": 13,
+            "drawOrder": 9,
+            "bones.translate": 19,
+            "bones.shear": 2
+          },
+          "rawMissingDeclarations": [],
+          "clips": [
+            {
+              "animation": "Level_1_End",
+              "durationSeconds": 0.3667,
+              "supported": true,
+              "requiredRegionCount": 10,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_1_Loop",
+              "durationSeconds": 3,
+              "supported": true,
+              "requiredRegionCount": 72,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_1_Start",
+              "durationSeconds": 0.3667,
+              "supported": true,
+              "requiredRegionCount": 12,
+              "usedAttachmentCount": 2,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_2_End",
+              "durationSeconds": 0.3667,
+              "supported": true,
+              "requiredRegionCount": 24,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_2_Loop",
+              "durationSeconds": 3,
+              "supported": true,
+              "requiredRegionCount": 154,
+              "usedAttachmentCount": 6,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_2_Start",
+              "durationSeconds": 0.3667,
+              "supported": true,
+              "requiredRegionCount": 19,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_3_End",
+              "durationSeconds": 0.3667,
+              "supported": true,
+              "requiredRegionCount": 20,
+              "usedAttachmentCount": 5,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_3_Loop",
+              "durationSeconds": 3,
+              "supported": true,
+              "requiredRegionCount": 154,
+              "usedAttachmentCount": 5,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_3_Start",
+              "durationSeconds": 0.3667,
+              "supported": true,
+              "requiredRegionCount": 20,
+              "usedAttachmentCount": 5,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_4_End",
+              "durationSeconds": 0.3667,
+              "supported": true,
+              "requiredRegionCount": 21,
+              "usedAttachmentCount": 8,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_4_Loop",
+              "durationSeconds": 3,
+              "supported": true,
+              "requiredRegionCount": 235,
+              "usedAttachmentCount": 8,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Level_4_Start",
+              "durationSeconds": 0.3667,
+              "supported": true,
+              "requiredRegionCount": 27,
+              "usedAttachmentCount": 8,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Orange_Change",
+              "durationSeconds": 0.8,
+              "supported": true,
+              "requiredRegionCount": 6,
+              "usedAttachmentCount": 7,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Orange_Loop",
+              "durationSeconds": 1.6667,
+              "supported": true,
+              "requiredRegionCount": 5,
+              "usedAttachmentCount": 5,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Orange_Reverse2",
+              "durationSeconds": 0.6,
+              "supported": true,
+              "requiredRegionCount": 6,
+              "usedAttachmentCount": 6,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Pink_Change",
+              "durationSeconds": 0.9333,
+              "supported": true,
+              "requiredRegionCount": 7,
+              "usedAttachmentCount": 7,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Pink_Loop",
+              "durationSeconds": 2,
+              "supported": true,
+              "requiredRegionCount": 5,
+              "usedAttachmentCount": 5,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Pink_Reverse3",
+              "durationSeconds": 0.6,
+              "supported": true,
+              "requiredRegionCount": 6,
+              "usedAttachmentCount": 6,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Red_Change",
+              "durationSeconds": 0.5667,
+              "supported": true,
+              "requiredRegionCount": 7,
+              "usedAttachmentCount": 7,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Red_Loop",
+              "durationSeconds": 1,
+              "supported": true,
+              "requiredRegionCount": 5,
+              "usedAttachmentCount": 5,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Red_Reverse",
+              "durationSeconds": 0.6,
+              "supported": true,
+              "requiredRegionCount": 6,
+              "usedAttachmentCount": 6,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Yellow_Change",
+              "durationSeconds": 0.6667,
+              "supported": true,
+              "requiredRegionCount": 6,
+              "usedAttachmentCount": 7,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Yellow_Loop",
+              "durationSeconds": 1.3333,
+              "supported": true,
+              "requiredRegionCount": 5,
+              "usedAttachmentCount": 5,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Yellow_Reverse",
+              "durationSeconds": 0.6,
+              "supported": true,
+              "requiredRegionCount": 6,
+              "usedAttachmentCount": 6,
+              "missing": [],
+              "unsupportedTracks": []
+            }
+          ],
+          "dependencyMethod": "All discrete attachment/sequence boundaries with interior alpha samples; runtime still rejects every unresolved active region. No alias or missing-frame substitution."
+        },
+        {
+          "id": "pomegranate",
+          "spine": "4.2.43",
+          "json": "assets/spines-popx-pomegranate-the-sugar-x.json",
+          "atlas": "assets/spines-popx-pomegranate-the-sugar-x.atlas",
+          "pages": [
+            {
+              "name": "the Sugar X.png",
+              "width": 2048,
+              "height": 1625,
+              "asset": "animation-assets/pomegranate-page-01.png"
+            },
+            {
+              "name": "the Sugar X_2.png",
+              "width": 1808,
+              "height": 1352,
+              "asset": "animation-assets/pomegranate-page-02.png"
+            },
+            {
+              "name": "the Sugar X_3.png",
+              "width": 1355,
+              "height": 2033,
+              "asset": "animation-assets/pomegranate-page-03.png"
+            },
+            {
+              "name": "the Sugar X_4.png",
+              "width": 1352,
+              "height": 2023,
+              "asset": "animation-assets/pomegranate-page-04.png"
+            },
+            {
+              "name": "the Sugar X_5.png",
+              "width": 1342,
+              "height": 2036,
+              "asset": "animation-assets/pomegranate-page-05.png"
+            },
+            {
+              "name": "the Sugar X_6.png",
+              "width": 1343,
+              "height": 2048,
+              "asset": "animation-assets/pomegranate-page-06.png"
+            },
+            {
+              "name": "the Sugar X_7.png",
+              "width": 1354,
+              "height": 2047,
+              "asset": "animation-assets/pomegranate-page-07.png"
+            },
+            {
+              "name": "the Sugar X_8.png",
+              "width": 1352,
+              "height": 2024,
+              "asset": "animation-assets/pomegranate-page-08.png"
+            },
+            {
+              "name": "the Sugar X_9.png",
+              "width": 1350,
+              "height": 2028,
+              "asset": "animation-assets/pomegranate-page-09.png"
+            },
+            {
+              "name": "the Sugar X_10.png",
+              "width": 1346,
+              "height": 1977,
+              "asset": "animation-assets/pomegranate-page-10.png"
+            },
+            {
+              "name": "the Sugar X_11.png",
+              "width": 1337,
+              "height": 2015,
+              "asset": "animation-assets/pomegranate-page-11.png"
+            },
+            {
+              "name": "the Sugar X_12.png",
+              "width": 1335,
+              "height": 1992,
+              "asset": "animation-assets/pomegranate-page-12.png"
+            },
+            {
+              "name": "the Sugar X_13.png",
+              "width": 1311,
+              "height": 1717,
+              "asset": "animation-assets/pomegranate-page-13.png"
+            },
+            {
+              "name": "the Sugar X_14.png",
+              "width": 1301,
+              "height": 1773,
+              "asset": "animation-assets/pomegranate-page-14.png"
+            },
+            {
+              "name": "the Sugar X_15.png",
+              "width": 1983,
+              "height": 1594,
+              "asset": "animation-assets/pomegranate-page-15.png"
+            }
+          ],
+          "bones": 29,
+          "slots": 28,
+          "attachmentTypes": {
+            "region": 102,
+            "mesh": 8,
+            "clipping": 1
+          },
+          "trackCounts": {
+            "bones.rotate": 27,
+            "bones.translate": 32,
+            "bones.scale": 28,
+            "bones.shear": 5,
+            "slots.attachment": 49,
+            "slots.rgba": 22,
+            "attachments.sequence": 2,
+            "attachments.deform": 8,
+            "drawOrder": 1
+          },
+          "rawMissingDeclarations": [
+            {
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00005",
+              "declaredCount": 1,
+              "missingRegions": [
+                "splashes_00005"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00006",
+              "declaredCount": 1,
+              "missingRegions": [
+                "splashes_00006"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00007",
+              "declaredCount": 1,
+              "missingRegions": [
+                "splashes_00007"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles",
+              "attachment": "particles_00018",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00018"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles",
+              "attachment": "particles_00019",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00019"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles9",
+              "attachment": "particles_00018",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00018"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "particles9",
+              "attachment": "particles_00019",
+              "declaredCount": 1,
+              "missingRegions": [
+                "particles_00019"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00052",
+              "declaredCount": 1,
+              "missingRegions": [
+                "slice_half_00052"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00053",
+              "declaredCount": 1,
+              "missingRegions": [
+                "slice_half_00053"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00054",
+              "declaredCount": 1,
+              "missingRegions": [
+                "slice_half_00054"
+              ]
+            },
+            {
+              "skin": "default",
+              "slot": "swirl8",
+              "attachment": "swirl-effect_00019",
+              "declaredCount": 1,
+              "missingRegions": [
+                "swirl-effect_00019"
+              ]
+            }
+          ],
+          "clips": [
+            {
+              "animation": "pomegranate_Fall",
+              "durationSeconds": 3.1333,
+              "supported": false,
+              "requiredRegionCount": 68,
+              "usedAttachmentCount": 31,
+              "missing": [
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00018",
+                  "slot": "particles9",
+                  "firstObservedTime": 2.4667
+                },
+                {
+                  "code": "MISSING_REACHABLE_REGION",
+                  "region": "particles_00019",
+                  "slot": "particles9",
+                  "firstObservedTime": 2.5
+                }
+              ],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Small_Pomegranate_Loop",
+              "durationSeconds": 1.1667,
+              "supported": true,
+              "requiredRegionCount": 3,
+              "usedAttachmentCount": 5,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Small_Pomegranate_Respawn",
+              "durationSeconds": 1.1667,
+              "supported": true,
+              "requiredRegionCount": 3,
+              "usedAttachmentCount": 4,
+              "missing": [],
+              "unsupportedTracks": []
+            },
+            {
+              "animation": "Small_Pomegranate_Shoot",
+              "durationSeconds": 1.1667,
+              "supported": false,
+              "requiredRegionCount": 4,
+              "usedAttachmentCount": 7,
+              "missing": [],
+              "unsupportedTracks": [
+                {
+                  "code": "NONMONOTONIC_BEZIER_TIME_HANDLES",
+                  "path": "bone66/rotate",
+                  "time": 0.5667,
+                  "end": 0.6,
+                  "handles": [
+                    0.671,
+                    1.88,
+                    0.59,
+                    0.58
+                  ]
+                },
+                {
+                  "code": "NONMONOTONIC_BEZIER_TIME_HANDLES",
+                  "path": "bone66/rotate",
+                  "time": 0.7333,
+                  "end": 0.7667,
+                  "handles": [
+                    0.837,
+                    1.88,
+                    0.756,
+                    -0.76
+                  ]
+                },
+                {
+                  "code": "NONMONOTONIC_BEZIER_TIME_HANDLES",
+                  "path": "bone66/rotate",
+                  "time": 0.8,
+                  "end": 0.8333,
+                  "handles": [
+                    0.904,
+                    3.23,
+                    0.823,
+                    -1.58
+                  ]
+                },
+                {
+                  "code": "NONMONOTONIC_BEZIER_TIME_HANDLES",
+                  "path": "bone66/rotate",
+                  "time": 0.8333,
+                  "end": 0.8667,
+                  "handles": [
+                    0.845,
+                    -1.58,
+                    0.275,
+                    2.44
+                  ]
+                }
+              ]
+            }
+          ],
+          "dependencyMethod": "All discrete attachment/sequence boundaries with interior alpha samples; runtime still rejects every unresolved active region. No alias or missing-frame substitution."
+        },
+        {
+          "id": "roundLoader",
+          "spine": "4.2.43",
+          "json": "assets/spines-roundloader-loader.json",
+          "atlas": "assets/spines-roundloader-loader.atlas",
+          "pages": [
+            {
+              "name": "Loader.png",
+              "width": 1906,
+              "height": 583,
+              "asset": "assets/spines-roundloader-loader.png"
+            }
+          ],
+          "bones": 1,
+          "slots": 1,
+          "attachmentTypes": {
+            "region": 1
+          },
+          "trackCounts": {
+            "slots.rgba": 1,
+            "attachments.sequence": 1
+          },
+          "rawMissingDeclarations": [],
+          "clips": [
+            {
+              "animation": "Loader",
+              "durationSeconds": 5,
+              "supported": true,
+              "requiredRegionCount": 90,
+              "usedAttachmentCount": 1,
+              "missing": [],
+              "unsupportedTracks": []
+            }
+          ],
+          "dependencyMethod": "All discrete attachment/sequence boundaries with interior alpha samples; runtime still rejects every unresolved active region. No alias or missing-frame substitution."
+        }
+      ]
+    },
+    "reconciled": {
+      "policy": "observed-popx-20261129",
+      "nativeAnimations": 79,
+      "supportedAnimations": 78,
+      "blockedAnimations": 1,
+      "sets": [
+        {
+          "id": "symbols",
+          "profile": "symbols",
+          "importChanges": [
+            {
+              "kind": "contiguous-native-sequence",
+              "skin": "default",
+              "slot": "candy_effect_p1",
+              "attachment": "Dark Blue Solid 5 Comp 1_",
+              "original": {
+                "count": 18,
+                "start": 0,
+                "digits": 5,
+                "setup": 5
+              },
+              "reconciled": {
+                "count": 17,
+                "start": 1,
+                "digits": 5,
+                "setup": 4
+              },
+              "leadingSkipped": 1,
+              "discardedTail": 0,
+              "firstRegion": "Dark Blue Solid 5 Comp 1_00001",
+              "lastRegion": "Dark Blue Solid 5 Comp 1_00017"
+            },
+            {
+              "kind": "contiguous-native-sequence",
+              "skin": "default",
+              "slot": "candy_effect_p2",
+              "attachment": "Dark Blue Solid 5 Comp 1_",
+              "original": {
+                "count": 18,
+                "start": 0,
+                "digits": 5,
+                "setup": 5
+              },
+              "reconciled": {
+                "count": 17,
+                "start": 1,
+                "digits": 5,
+                "setup": 4
+              },
+              "leadingSkipped": 1,
+              "discardedTail": 0,
+              "firstRegion": "Dark Blue Solid 5 Comp 1_00001",
+              "lastRegion": "Dark Blue Solid 5 Comp 1_00017"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00005",
+              "missingRegion": "splashes_00005"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00006",
+              "missingRegion": "splashes_00006"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00007",
+              "missingRegion": "splashes_00007"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles",
+              "attachment": "particles_00018",
+              "missingRegion": "particles_00018"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles",
+              "attachment": "particles_00019",
+              "missingRegion": "particles_00019"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles8",
+              "attachment": "particles_00018",
+              "missingRegion": "particles_00018"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles8",
+              "attachment": "particles_00019",
+              "missingRegion": "particles_00019"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles9",
+              "attachment": "particles_00018",
+              "missingRegion": "particles_00018"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles9",
+              "attachment": "particles_00019",
+              "missingRegion": "particles_00019"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00052",
+              "missingRegion": "slice_half_00052"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00053",
+              "missingRegion": "slice_half_00053"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00054",
+              "missingRegion": "slice_half_00054"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "swirl8",
+              "attachment": "swirl-effect_00019",
+              "missingRegion": "swirl-effect_00019"
+            }
+          ],
+          "supportedClips": [
+            "Big_Red_Drop",
+            "Big_Red_Explosion",
+            "Big_Red_second_bounce",
+            "Big_White_Red_Drop",
+            "Big_White_Red_Explosion",
+            "Big_White_Red_second_bounce",
+            "Bluebarry_Drop",
+            "Bluebarry_Explosion",
+            "Bluebarry_Pulse",
+            "Bluebarry_second_bounce",
+            "Cube_Drop",
+            "Cube_Explosion",
+            "Cube_Pulse",
+            "Cube_second_bounce",
+            "Cylinder_Drop",
+            "Cylinder_Explosion",
+            "Cylinder_Pulse",
+            "Cylinder_second_bounce",
+            "Flower_Drop",
+            "Flower_Explosion",
+            "Flower_Pulse",
+            "Flower_second_bounce",
+            "Heart_Drop",
+            "Heart_Explosion",
+            "Heart_Pulse",
+            "Heart_second_bounce",
+            "Kiwi_Drop",
+            "Kiwi_Explosion",
+            "Kiwi_Pulse",
+            "Kiwi_second_bounce",
+            "Orange_Explosion",
+            "Orange_Pulse",
+            "Orange_second_bounce",
+            "Orange__Drop",
+            "Rasperry_Explosion",
+            "Rasperry_Pulse",
+            "Rasperry_second_bounce",
+            "Rasperry__Drop",
+            "Star_Drop",
+            "Star_Explosion",
+            "Star_Pulse",
+            "Star_second_bounce"
+          ],
+          "unsupportedClips": [],
+          "clipDurations": {
+            "Big_Red_Drop": 0.5333,
+            "Big_Red_Explosion": 1.5333,
+            "Big_Red_second_bounce": 0.6333,
+            "Big_White_Red_Drop": 0.5333,
+            "Big_White_Red_Explosion": 1.5333,
+            "Big_White_Red_second_bounce": 0.6333,
+            "Bluebarry_Drop": 0.5333,
+            "Bluebarry_Explosion": 1.5333,
+            "Bluebarry_Pulse": 1.0333,
+            "Bluebarry_second_bounce": 1.1333,
+            "Cube_Drop": 0.5333,
+            "Cube_Explosion": 1.5333,
+            "Cube_Pulse": 1.0333,
+            "Cube_second_bounce": 1.1333,
+            "Cylinder_Drop": 0.5333,
+            "Cylinder_Explosion": 1.5333,
+            "Cylinder_Pulse": 1.0333,
+            "Cylinder_second_bounce": 1.1333,
+            "Flower_Drop": 0.5333,
+            "Flower_Explosion": 1.5333,
+            "Flower_Pulse": 1.0333,
+            "Flower_second_bounce": 1.1333,
+            "Heart_Drop": 0.5333,
+            "Heart_Explosion": 1.5333,
+            "Heart_Pulse": 1.0333,
+            "Heart_second_bounce": 1.1333,
+            "Kiwi_Drop": 0.5333,
+            "Kiwi_Explosion": 1.5333,
+            "Kiwi_Pulse": 1.0333,
+            "Kiwi_second_bounce": 1.1333,
+            "Orange_Explosion": 1.5333,
+            "Orange_Pulse": 1.0333,
+            "Orange_second_bounce": 1.1333,
+            "Orange__Drop": 0.5333,
+            "Rasperry_Explosion": 1.5333,
+            "Rasperry_Pulse": 1.0333,
+            "Rasperry_second_bounce": 1.1333,
+            "Rasperry__Drop": 0.5333,
+            "Star_Drop": 0.5333,
+            "Star_Explosion": 1.5333,
+            "Star_Pulse": 1.0333,
+            "Star_second_bounce": 1.1333
+          }
+        },
+        {
+          "id": "footer",
+          "profile": "footer",
+          "importChanges": [
+            {
+              "kind": "contiguous-native-sequence",
+              "skin": "default",
+              "slot": "New_loader_liqued",
+              "attachment": "Popx_UI-Loader_Liqued_",
+              "original": {
+                "count": 60,
+                "start": 0,
+                "digits": 2,
+                "setup": 0
+              },
+              "reconciled": {
+                "count": 56,
+                "start": 0,
+                "digits": 2,
+                "setup": 0
+              },
+              "leadingSkipped": 0,
+              "discardedTail": 4,
+              "firstRegion": "Popx_UI-Loader_Liqued_00",
+              "lastRegion": "Popx_UI-Loader_Liqued_55"
+            },
+            {
+              "kind": "contiguous-native-sequence",
+              "skin": "default",
+              "slot": "New_loader_liqued2",
+              "attachment": "Popx_UI-Loader_Liqued_",
+              "original": {
+                "count": 60,
+                "start": 0,
+                "digits": 2,
+                "setup": 0
+              },
+              "reconciled": {
+                "count": 56,
+                "start": 0,
+                "digits": 2,
+                "setup": 0
+              },
+              "leadingSkipped": 0,
+              "discardedTail": 4,
+              "firstRegion": "Popx_UI-Loader_Liqued_00",
+              "lastRegion": "Popx_UI-Loader_Liqued_55"
+            },
+            {
+              "kind": "contiguous-native-sequence",
+              "skin": "default",
+              "slot": "New_loader_liqued3",
+              "attachment": "Popx_UI-Loader_Liqued_",
+              "original": {
+                "count": 60,
+                "start": 0,
+                "digits": 2,
+                "setup": 0
+              },
+              "reconciled": {
+                "count": 56,
+                "start": 0,
+                "digits": 2,
+                "setup": 0
+              },
+              "leadingSkipped": 0,
+              "discardedTail": 4,
+              "firstRegion": "Popx_UI-Loader_Liqued_00",
+              "lastRegion": "Popx_UI-Loader_Liqued_55"
+            },
+            {
+              "kind": "contiguous-native-sequence",
+              "skin": "default",
+              "slot": "Particles",
+              "attachment": "particles_",
+              "original": {
+                "count": 46,
+                "start": 0,
+                "digits": 5,
+                "setup": 0
+              },
+              "reconciled": {
+                "count": 45,
+                "start": 1,
+                "digits": 5,
+                "setup": 0
+              },
+              "leadingSkipped": 1,
+              "discardedTail": 0,
+              "firstRegion": "particles_00001",
+              "lastRegion": "particles_00045"
+            },
+            {
+              "kind": "contiguous-native-sequence",
+              "skin": "default",
+              "slot": "Particles2",
+              "attachment": "particles_",
+              "original": {
+                "count": 46,
+                "start": 0,
+                "digits": 5,
+                "setup": 0
+              },
+              "reconciled": {
+                "count": 45,
+                "start": 1,
+                "digits": 5,
+                "setup": 0
+              },
+              "leadingSkipped": 1,
+              "discardedTail": 0,
+              "firstRegion": "particles_00001",
+              "lastRegion": "particles_00045"
+            }
+          ],
+          "supportedClips": [
+            "Exquisite_Win",
+            "Flavorful_Win",
+            "Loader_Frame",
+            "Lose",
+            "Sublime_Win",
+            "X_Sparkles",
+            "Yummy_Win"
+          ],
+          "unsupportedClips": [],
+          "clipDurations": {
+            "Exquisite_Win": 0.9333,
+            "Flavorful_Win": 0.9333,
+            "Loader_Frame": 2,
+            "Lose": 1.1333,
+            "Sublime_Win": 0.9333,
+            "X_Sparkles": 0.7,
+            "Yummy_Win": 0.9333
+          }
+        },
+        {
+          "id": "logo",
+          "profile": "logo",
+          "importChanges": [],
+          "supportedClips": [
+            "Logo"
+          ],
+          "unsupportedClips": [],
+          "clipDurations": {
+            "Logo": 1.9333
+          }
+        },
+        {
+          "id": "multiplier",
+          "profile": "multiplier",
+          "importChanges": [],
+          "supportedClips": [
+            "Level_1_End",
+            "Level_1_Loop",
+            "Level_1_Start",
+            "Level_2_End",
+            "Level_2_Loop",
+            "Level_2_Start",
+            "Level_3_End",
+            "Level_3_Loop",
+            "Level_3_Start",
+            "Level_4_End",
+            "Level_4_Loop",
+            "Level_4_Start",
+            "Orange_Change",
+            "Orange_Loop",
+            "Orange_Reverse2",
+            "Pink_Change",
+            "Pink_Loop",
+            "Pink_Reverse3",
+            "Red_Change",
+            "Red_Loop",
+            "Red_Reverse",
+            "Yellow_Change",
+            "Yellow_Loop",
+            "Yellow_Reverse"
+          ],
+          "unsupportedClips": [],
+          "clipDurations": {
+            "Level_1_End": 0.3667,
+            "Level_1_Loop": 3,
+            "Level_1_Start": 0.3667,
+            "Level_2_End": 0.3667,
+            "Level_2_Loop": 3,
+            "Level_2_Start": 0.3667,
+            "Level_3_End": 0.3667,
+            "Level_3_Loop": 3,
+            "Level_3_Start": 0.3667,
+            "Level_4_End": 0.3667,
+            "Level_4_Loop": 3,
+            "Level_4_Start": 0.3667,
+            "Orange_Change": 0.8,
+            "Orange_Loop": 1.6667,
+            "Orange_Reverse2": 0.6,
+            "Pink_Change": 0.9333,
+            "Pink_Loop": 2,
+            "Pink_Reverse3": 0.6,
+            "Red_Change": 0.5667,
+            "Red_Loop": 1,
+            "Red_Reverse": 0.6,
+            "Yellow_Change": 0.6667,
+            "Yellow_Loop": 1.3333,
+            "Yellow_Reverse": 0.6
+          }
+        },
+        {
+          "id": "pomegranate",
+          "profile": "pomegranate",
+          "importChanges": [
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00005",
+              "missingRegion": "splashes_00005"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00006",
+              "missingRegion": "splashes_00006"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "juice",
+              "attachment": "splashes_00007",
+              "missingRegion": "splashes_00007"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles",
+              "attachment": "particles_00018",
+              "missingRegion": "particles_00018"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles",
+              "attachment": "particles_00019",
+              "missingRegion": "particles_00019"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles9",
+              "attachment": "particles_00018",
+              "missingRegion": "particles_00018"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "particles9",
+              "attachment": "particles_00019",
+              "missingRegion": "particles_00019"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00052",
+              "missingRegion": "slice_half_00052"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00053",
+              "missingRegion": "slice_half_00053"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "slash",
+              "attachment": "slice_half_00054",
+              "missingRegion": "slice_half_00054"
+            },
+            {
+              "kind": "null-static-attachment",
+              "skin": "default",
+              "slot": "swirl8",
+              "attachment": "swirl-effect_00019",
+              "missingRegion": "swirl-effect_00019"
+            }
+          ],
+          "supportedClips": [
+            "pomegranate_Fall",
+            "Small_Pomegranate_Loop",
+            "Small_Pomegranate_Respawn"
+          ],
+          "unsupportedClips": [
+            {
+              "animation": "Small_Pomegranate_Shoot",
+              "durationSeconds": 1.1667,
+              "missing": [],
+              "unsupportedTracks": [
+                {
+                  "code": "NONMONOTONIC_BEZIER_TIME_HANDLES",
+                  "path": "bone66/rotate",
+                  "time": 0.5667,
+                  "end": 0.6,
+                  "handles": [
+                    0.671,
+                    1.88,
+                    0.59,
+                    0.58
+                  ]
+                },
+                {
+                  "code": "NONMONOTONIC_BEZIER_TIME_HANDLES",
+                  "path": "bone66/rotate",
+                  "time": 0.7333,
+                  "end": 0.7667,
+                  "handles": [
+                    0.837,
+                    1.88,
+                    0.756,
+                    -0.76
+                  ]
+                },
+                {
+                  "code": "NONMONOTONIC_BEZIER_TIME_HANDLES",
+                  "path": "bone66/rotate",
+                  "time": 0.8,
+                  "end": 0.8333,
+                  "handles": [
+                    0.904,
+                    3.23,
+                    0.823,
+                    -1.58
+                  ]
+                },
+                {
+                  "code": "NONMONOTONIC_BEZIER_TIME_HANDLES",
+                  "path": "bone66/rotate",
+                  "time": 0.8333,
+                  "end": 0.8667,
+                  "handles": [
+                    0.845,
+                    -1.58,
+                    0.275,
+                    2.44
+                  ]
+                }
+              ]
+            }
+          ],
+          "clipDurations": {
+            "pomegranate_Fall": 3.1333,
+            "Small_Pomegranate_Loop": 1.1667,
+            "Small_Pomegranate_Respawn": 1.1667,
+            "Small_Pomegranate_Shoot": 1.1667
+          }
+        },
+        {
+          "id": "roundLoader",
+          "profile": "roundLoader",
+          "importChanges": [],
+          "supportedClips": [
+            "Loader"
+          ],
+          "unsupportedClips": [],
+          "clipDurations": {
+            "Loader": 5
+          }
+        }
+      ]
+    }
+  },
+  "symbolMappings": [
+    {
+      "symbolId": "popx_blueberry",
+      "nativeIndex": 0,
+      "slot": "bluebarry",
+      "attachment": "bluebarry",
+      "drop": "Bluebarry_Drop",
+      "bounce": "Bluebarry_second_bounce",
+      "pulse": "Bluebarry_Pulse",
+      "pop": "Bluebarry_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Bluebarry_Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Bluebarry_second_bounce",
+          "durationSeconds": 1.1333
+        },
+        "pulse": {
+          "animation": "Bluebarry_Pulse",
+          "durationSeconds": 1.0333
+        },
+        "pop": {
+          "animation": "Bluebarry_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Bluebarry_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "bluebarry"
+      },
+      "neutralBounds": {
+        "x": 226.34000000000006,
+        "y": -275.06,
+        "width": 100.00000000000003,
+        "height": 106
+      },
+      "pivot": {
+        "x": 276.3400000000001,
+        "y": -222.06
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-0.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_raspberry",
+      "nativeIndex": 1,
+      "slot": "rasberry",
+      "attachment": "rasberry",
+      "drop": "Rasperry__Drop",
+      "bounce": "Rasperry_second_bounce",
+      "pulse": "Rasperry_Pulse",
+      "pop": "Rasperry_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Rasperry__Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Rasperry_second_bounce",
+          "durationSeconds": 1.1333
+        },
+        "pulse": {
+          "animation": "Rasperry_Pulse",
+          "durationSeconds": 1.0333
+        },
+        "pop": {
+          "animation": "Rasperry_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Rasperry_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "rasberry"
+      },
+      "neutralBounds": {
+        "x": 224.64000000000004,
+        "y": -273.73,
+        "width": 96,
+        "height": 99
+      },
+      "pivot": {
+        "x": 272.64000000000004,
+        "y": -224.23000000000002
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-1.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_orange",
+      "nativeIndex": 2,
+      "slot": "orange",
+      "attachment": "orange",
+      "drop": "Orange__Drop",
+      "bounce": "Orange_second_bounce",
+      "pulse": "Orange_Pulse",
+      "pop": "Orange_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Orange__Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Orange_second_bounce",
+          "durationSeconds": 1.1333
+        },
+        "pulse": {
+          "animation": "Orange_Pulse",
+          "durationSeconds": 1.0333
+        },
+        "pop": {
+          "animation": "Orange_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Orange_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "orange"
+      },
+      "neutralBounds": {
+        "x": 224.00000000000009,
+        "y": -274.48,
+        "width": 99.00000000000003,
+        "height": 97.00000000000003
+      },
+      "pivot": {
+        "x": 273.5000000000001,
+        "y": -225.98000000000002
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-2.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_kiwi",
+      "nativeIndex": 3,
+      "slot": "kiwi",
+      "attachment": "kiwi",
+      "drop": "Kiwi_Drop",
+      "bounce": "Kiwi_second_bounce",
+      "pulse": "Kiwi_Pulse",
+      "pop": "Kiwi_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Kiwi_Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Kiwi_second_bounce",
+          "durationSeconds": 1.1333
+        },
+        "pulse": {
+          "animation": "Kiwi_Pulse",
+          "durationSeconds": 1.0333
+        },
+        "pop": {
+          "animation": "Kiwi_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Kiwi_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "kiwi"
+      },
+      "neutralBounds": {
+        "x": 224.47,
+        "y": -275.24000000000007,
+        "width": 99.00000000000003,
+        "height": 98
+      },
+      "pivot": {
+        "x": 273.97,
+        "y": -226.24000000000007
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-3.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_heart",
+      "nativeIndex": 4,
+      "slot": "Heart",
+      "attachment": "Heart",
+      "drop": "Heart_Drop",
+      "bounce": "Heart_second_bounce",
+      "pulse": "Heart_Pulse",
+      "pop": "Heart_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Heart_Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Heart_second_bounce",
+          "durationSeconds": 1.1333
+        },
+        "pulse": {
+          "animation": "Heart_Pulse",
+          "durationSeconds": 1.0333
+        },
+        "pop": {
+          "animation": "Heart_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Heart_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "Heart2"
+      },
+      "neutralBounds": {
+        "x": 221.17000000000021,
+        "y": -276.44,
+        "width": 104.55999999999997,
+        "height": 92.66000000000003
+      },
+      "pivot": {
+        "x": 273.4500000000002,
+        "y": -230.10999999999999
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-4.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_cylinder",
+      "nativeIndex": 5,
+      "slot": "cylinder",
+      "attachment": "cylinder",
+      "drop": "Cylinder_Drop",
+      "bounce": "Cylinder_second_bounce",
+      "pulse": "Cylinder_Pulse",
+      "pop": "Cylinder_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Cylinder_Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Cylinder_second_bounce",
+          "durationSeconds": 1.1333
+        },
+        "pulse": {
+          "animation": "Cylinder_Pulse",
+          "durationSeconds": 1.0333
+        },
+        "pop": {
+          "animation": "Cylinder_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Cylinder_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "cylinder"
+      },
+      "neutralBounds": {
+        "x": 229.40000000000003,
+        "y": -268.65000000000003,
+        "width": 84.00000000000006,
+        "height": 83
+      },
+      "pivot": {
+        "x": 271.4000000000001,
+        "y": -227.15000000000003
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-5.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_cube",
+      "nativeIndex": 6,
+      "slot": "cube",
+      "attachment": "cube",
+      "drop": "Cube_Drop",
+      "bounce": "Cube_second_bounce",
+      "pulse": "Cube_Pulse",
+      "pop": "Cube_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Cube_Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Cube_second_bounce",
+          "durationSeconds": 1.1333
+        },
+        "pulse": {
+          "animation": "Cube_Pulse",
+          "durationSeconds": 1.0333
+        },
+        "pop": {
+          "animation": "Cube_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Cube_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "cube"
+      },
+      "neutralBounds": {
+        "x": 228.55000000000015,
+        "y": -271.09000000000003,
+        "width": 85.00000000000003,
+        "height": 85
+      },
+      "pivot": {
+        "x": 271.0500000000002,
+        "y": -228.59000000000003
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-6.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_star",
+      "nativeIndex": 7,
+      "slot": "star",
+      "attachment": "star",
+      "drop": "Star_Drop",
+      "bounce": "Star_second_bounce",
+      "pulse": "Star_Pulse",
+      "pop": "Star_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Star_Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Star_second_bounce",
+          "durationSeconds": 1.1333
+        },
+        "pulse": {
+          "animation": "Star_Pulse",
+          "durationSeconds": 1.0333
+        },
+        "pop": {
+          "animation": "Star_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Star_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "star"
+      },
+      "neutralBounds": {
+        "x": 229.7200000000001,
+        "y": -266.04,
+        "width": 89.00000000000003,
+        "height": 84
+      },
+      "pivot": {
+        "x": 274.22000000000014,
+        "y": -224.04000000000002
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-7.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_flower",
+      "nativeIndex": 8,
+      "slot": "flower",
+      "attachment": "flower",
+      "drop": "Flower_Drop",
+      "bounce": "Flower_second_bounce",
+      "pulse": "Flower_Pulse",
+      "pop": "Flower_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Flower_Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Flower_second_bounce",
+          "durationSeconds": 1.1333
+        },
+        "pulse": {
+          "animation": "Flower_Pulse",
+          "durationSeconds": 1.0333
+        },
+        "pop": {
+          "animation": "Flower_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Flower_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "flower"
+      },
+      "neutralBounds": {
+        "x": 226.59000000000003,
+        "y": -264.97,
+        "width": 88,
+        "height": 88
+      },
+      "pivot": {
+        "x": 270.59000000000003,
+        "y": -220.97000000000003
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-8.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_multiplier_coin_high",
+      "nativeIndex": 9,
+      "slot": "red_candy",
+      "attachment": "red_white_candy",
+      "drop": "Big_White_Red_Drop",
+      "bounce": "Big_White_Red_second_bounce",
+      "pulse": null,
+      "pop": "Big_White_Red_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Big_White_Red_Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Big_White_Red_second_bounce",
+          "durationSeconds": 0.6333
+        },
+        "pulse": null,
+        "pop": {
+          "animation": "Big_White_Red_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Big_White_Red_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "red_candy"
+      },
+      "neutralBounds": {
+        "x": 198.39000000000004,
+        "y": -302.61,
+        "width": 158,
+        "height": 151.00000000000003
+      },
+      "pivot": {
+        "x": 277.39000000000004,
+        "y": -227.11
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-9.png",
+        "width": 142,
+        "height": 131
+      }
+    },
+    {
+      "symbolId": "popx_multiplier_coin_low",
+      "nativeIndex": 10,
+      "slot": "red_candy",
+      "attachment": "red_candy",
+      "drop": "Big_Red_Drop",
+      "bounce": "Big_Red_second_bounce",
+      "pulse": null,
+      "pop": "Big_Red_Explosion",
+      "clips": {
+        "drop": {
+          "animation": "Big_Red_Drop",
+          "durationSeconds": 0.5333
+        },
+        "bounce": {
+          "animation": "Big_Red_second_bounce",
+          "durationSeconds": 0.6333
+        },
+        "pulse": null,
+        "pop": {
+          "animation": "Big_Red_Explosion",
+          "durationSeconds": 1.5333
+        }
+      },
+      "neutralReference": {
+        "animation": "Big_Red_second_bounce",
+        "timeSeconds": 0,
+        "source": "fixed native clip neutral primary-attachment pose",
+        "slot": "red_candy"
+      },
+      "neutralBounds": {
+        "x": 197.90000000000003,
+        "y": -302.24,
+        "width": 158.00000000000006,
+        "height": 152
+      },
+      "pivot": {
+        "x": 276.9000000000001,
+        "y": -226.24
+      },
+      "scale": "Fixed source-pixel scale must be chosen at integration. The retained native Spine excerpt exposes SYMBOL_FILL1.1 and coin factor1.2 but not the complete fit formula. Do not claim PNG fallback scaling is proven Spine scaling.",
+      "pngReference": {
+        "file": "assets/new-board-10.png",
+        "width": 142,
+        "height": 131
+      }
+    }
+  ],
+  "footer": {
+    "idle": {
+      "slots": [
+        "New_loader_liqued",
+        "Reflections",
+        "Frame"
+      ],
+      "regions": [
+        "Popx_UI-Loader_Liqued_00",
+        "Reflections",
+        "Frame"
+      ],
+      "framePivot": {
+        "x": 293.78999999999996,
+        "y": -137.27999999999997
+      },
+      "scope": "Native full-first-frame liquid/Reflections/Frame projection only; not the full exported Loader_Frame timeline."
+    },
+    "clock": {
+      "input": "round.cashout_window={opens_at,closes_at}, both nonnegative safe integer milliseconds; phase running; explicit serverNowMs in the same wire clock.",
+      "absence": "Native idle; no inference from next_event_at, multiplier or allowed_actions.",
+      "present": "With observed-popx-20261129 import, Loader_Frame is evaluable using actual frames00..55, particles01..45 and the declared native timing, including holding the final existing liquid frame. NativeAnimationPlayer durationMs may be set from planNativeCashoutWindow.remainingMs. Default strict raw import continues to reject the incomplete declared sequence.",
+      "nativeObservation": "Public window code calls PopXCashoutLoader.play(remaining cashout-window milliseconds). Frame/liquid have the same authored2-second duration and retiming. Win/lose owns capsule; queued native timer resumes only if>250ms remain.",
+      "authority": "Optional wire shape validated separately by root; live native outcome authority and a deployed global clock are still unavailable."
+    }
+  },
+  "integration": {
+    "writes": "Only new evaluator/test/status files and newly authorized animation-assets; no app/CSS/renderer/contract changes.",
+    "apis": [
+      "compileNativeAnimation({skeleton,atlas,pages,id,importPolicy:\"observed-popx-20261129\",profile}) (omit policy for strict raw audit)",
+      "evaluateNativePose(rig,{animation,timeSeconds,loop,skin,requireComplete})",
+      "nativeAttachmentPlacement(rig,{slot,attachment,neutralAnimation?,neutralTimeSeconds?}).transformTo(centerX,centerY,scale)",
+      "createNativePoseRenderer({images}).draw(context,pose,{transform,alpha})",
+      "NativeAnimationPlayer.play({event:{roundId,version,eventId,channel},animation,loop,durationMs}) / sample / pause / resume / dispose",
+      "planNativeCashoutWindow({phase,cashout_window,serverNowMs})",
+      "nativeFooterIdle(rig)"
+    ],
+    "placement": "For fixed neutral primary-attachment pivot P and cell center C use[s,0,0,-s,Cx-s*Px,Cy+s*Py]. Default symbol neutral reference is its native second_bounce at t0. This avoids hundreds of source pixels of setup-to-clip relocation. Use the same pivot throughout Drop/bounce/Pulse/pop; never fit each animated frame AABB. Tests keep primary-art centers within4sourcepx across Drop/bounce/Pulse endpoints; natural in-clip motion remains authored.",
+    "events": "Use explicit validated round-version/event IDs, with cell/channel disambiguation. Duplicate identities never restart; older versions are ignored; same key with a different clip fails. Pause/blur stops elapsed presentation time. No RNG, outcomes, wagers, wallet calls or timers are synthesized.",
+    "media": "Root is separately preparing all90resources in native-animated-art.json, including the36verified animation dependencies. This evaluator still expects already verified JSON/atlases and decoded image Map; no fetch or application mount occurs here.",
+    "selection": "Available clip names are exact native names. Choosing triggers for server movement or UI taps remains an explicit integration decision, not a claim that native event/audio choreography is reproduced."
+  },
+  "limitations": [
+    "Source evaluator only; root owns integration and a separate mobile browser probe. No deployment, wallet call, game command or new personal demo wager was initiated.",
+    "Raw source coverage is59/79. Explicit observed import reconciliation supports78/79, while preserving raw declarations and import-change evidence. This is data/evaluator coverage, not full native behavior parity.",
+    "Small_Pomegranate_Shoot remains rejected because four authored Bezier time curves have negative derivatives; no ambiguous time-curve interpretation is invented.",
+    "The import policy reproduces only the verified native atlas reconciliation/null-attachment semantics; additional native Pulse slot patches and application event orchestration are not reproduced.",
+    "Constraints, non-normal inheritance, linked meshes, two-color tint, animation mixing, physics and native event/audio timelines remain unsupported.",
+    "Coverage enumerates discrete attachment/sequence boundaries plus alpha interior samples; runtime checks every active region again. This is not a formal proof over all possible time values.",
+    "GPU acceleration has not yet been validated in an actual browser. No frame-rate/speedup, native GPU filtering equivalence or full animation parity is claimed. CPU fallback retains2x2 coverage and bilinear premultiplied sampling.",
+    "The explicit integer cashout-window input is presentation-only. A live native outcome authority/deployed global window clock is still unavailable; absent timing stays native idle."
+  ],
+  "publicImportObservation": {
+    "name": "observed-popx-20261129",
+    "sourceURL": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.spine.js",
+    "bytes": 164102,
+    "sha256": "29d0301e4fb135a5e0f36c6635fbdc900c7980eb5fbe36a5fad90ad590e5a2df",
+    "sequenceDefinitionOffsets": [
+      79505,
+      99476,
+      144418
+    ],
+    "guardedCallOffsets": [
+      81423,
+      101440,
+      146131
+    ],
+    "staticOnlyGuardOffsets": [
+      121948,
+      154688
+    ],
+    "checkedAt": "2026-11-29T01:46:56.838Z",
+    "status": 200,
+    "successfulPublicReads": 1,
+    "commands": [],
+    "definitionLengths": [
+      1411,
+      1212,
+      1206
+    ],
+    "semantics": [
+      "Find the first available region within the declared sequence; if none exists, omit that attachment.",
+      "Advance start past the missing leading portion, reduce count and subtract the leading gap from the setup index.",
+      "Keep the contiguous available run beginning at that start; truncate at the first following gap, then clamp the setup index into the retained run.",
+      "For missing non-sequence region/mesh paths, the observed guarded loader returns null.",
+      "No pixel frame is fabricated or aliased. This optional interpretation acts on a cloned import; pinned source JSON/atlases/images remain unchanged."
+    ],
+    "profiles": {
+      "symbols": "sequence reconciliation and null missing static paths",
+      "footer": "sequence reconciliation and null missing static paths",
+      "multiplier": "sequence reconciliation and null missing static paths",
+      "pomegranate": "null missing static paths only",
+      "roundLoader": "null missing static paths only",
+      "logo": "no observed reconciliation required; unchanged strict import"
+    },
+    "sourceStorage": "Full provider application JavaScript is not saved or executed by the evaluator; report retains source URL/hash/offsets and own semantic summary."
+  },
+  "nativeGlueFacts": {
+    "sourcePins": [
+      {
+        "file": "PopX.spine.js",
+        "sha256": "29d0301e4fb135a5e0f36c6635fbdc900c7980eb5fbe36a5fad90ad590e5a2df",
+        "bytes": 164102
+      },
+      {
+        "file": "PopX.board.js",
+        "sha256": "1a7b456b078e4b56714b488e978d4af8b1f08b9416d6a028e2892d08d52b61a5",
+        "bytes": 191825
+      }
+    ],
+    "observed": [
+      "ANIMS binds indices0..10 to the exact Drop/Explosion/second_bounce/Pulse names recorded above. Coins have no Pulse.",
+      "Coin index9 is white/red for value>=50x; index10 is red below50x. This is presentation-role mapping, not outcome mathematics.",
+      "Native Spine constants: SYMBOL_FILL1.1, BIG_SYMBOLS9/10=1.2, OFFSET_X=-1, OFFSET_Y=6, offsets tuned at board width836. The complete fitting formula was not retained.",
+      "Board cashout-pulse selection counts resting ordinary symbols, ignores coins and currently popping/removed/dropping/held cells, requires at least3 of the most common symbol, and selects at most2 tied kinds.",
+      "Retained public glue also patches Heart_Pulse attachment selection, removes duplicate Raspberry Pulse attachment and uses per-symbol Pulse masks. Those extra native glue patches are not part of the import-only reconciliation policy."
+    ],
+    "unobserved": [
+      "Exact Drop-to-bounce scheduling and retiming were not captured.",
+      "Multiplier theme/level thresholds and their event triggers were not captured.",
+      "Native event/audio/reaction queue orchestration remains separate and must not be invented."
+    ]
+  },
+  "review": {
+    "reviewer": "habesha_shared",
+    "status": "MATERIAL_RASTER_AND_ANCHOR_CORRECTIONS_VERIFIED",
+    "findingsResolved": [
+      "Raw setup primary pivots were unrelated to animation-space neutral positions; replaced with fixed authored neutral-clip pivots.",
+      "Independent antialiased triangle clips produced internal alpha seams; regions now use one affine image draw, meshes use unified2x2 subpixel coverage with top-left ownership and a single premultiplied composition."
+    ],
+    "actualCube": {
+      "clip": "Cube_Pulse",
+      "timeSeconds": 0,
+      "canvas": [
+        200,
+        200
+      ],
+      "center": [
+        100,
+        100
+      ],
+      "bounds": [
+        57.5,
+        57.5,
+        85,
+        85
+      ],
+      "pivot": [
+        271.05,
+        -228.59
+      ],
+      "referenceOpaquePixels": 5652,
+      "below240AlphaBefore": 1206,
+      "below240AlphaAfter": 1,
+      "maxAlphaLossBefore": 86,
+      "maxAlphaLossAfter": 11,
+      "note": "No diagonal seam pattern remains; one small filtering/boundary difference remains. This is a local Canvas probe, not native-browser parity."
+    },
+    "otherReviewed": "No additional current-data bug found in normal bone inheritance, absolute-channel curves, trim/rotation, sparse deform, draw order, sequence indexing or replay/pause behavior.",
+    "gpuPath": "Implementation awaits independent read-only review and root actual mobile browser counters/images/intervals."
+  },
+  "gpuAcceleration": {
+    "status": "implemented-awaiting-actual-browser-probe",
+    "default": "auto",
+    "explicitFallbackOption": {
+      "meshBackend": "cpu"
+    },
+    "method": "One coherent indexed triangle draw per mesh using WebGL1, premultiplied RGBA texture upload and source-over GPU blend, then one Canvas composite under existing clip, alpha and blend.",
+    "minimumAntialiasSamples": 4,
+    "fallbackConditions": [
+      "WebGL unavailable or initialization/compile/link failure",
+      "fewer than4MSAA samples",
+      "lost context or GPU draw error",
+      "texture/vertex/budget limits"
+    ],
+    "pixelBudget": {
+      "sharedRetainedPixels": 4194304,
+      "counts": [
+        "CPU untrimmed/tinted canvases",
+        "GPU texture copies",
+        "reused GPU drawing buffer"
+      ],
+      "perMeshRasterLimit": 1048576
+    },
+    "diagnostics": [
+      "cpuMeshDraws",
+      "webglMeshDraws",
+      "webglTextureUploads",
+      "webglSamples",
+      "webglUnavailableReason",
+      "cachedPixels",
+      "maxCachedPixels"
+    ],
+    "newImports": [],
+    "affineAlternativeAudit": {
+      "actualSymbolMeshSamples": 491,
+      "exactAffineSamples": 87,
+      "decision": "Rejected as primary performance solution; most native mesh samples still require deformation."
+    },
+    "cacheAlternative": "Exact device-phase cache rejected for measured63.1201667CSS column and51.31CSS row spacing; root separately caches settled board and identical poses.",
+    "performance": {
+      "priorActualPhoneFrameMs": [
+        122,
+        145
+      ],
+      "priorSource": "Root current390x844 fixture observation",
+      "newGPUFramesMeasured": 0,
+      "speedupClaimed": false
+    },
+    "readOnlyPeerReview": "Requested; original CPU seam/anchor review remains applicable only to fallback."
+  }
+}

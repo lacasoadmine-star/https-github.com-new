@@ -1,7 +1,7 @@
 /** Serialized by prepare-browser-fixture.mjs for Cloudflare Playwright.
  * Only pinned public GETs and a private .invalid receipt fixture are admitted.
  */
-export async function runPopXBrowserFixture({ browser }, data) {
+export async function runPopXBrowserFixture({ browser }, data, nativeAnimationProbe = null) {
   const need = (ok, message) => { if (!ok) throw Error(message); };
   need(data.origin === 'https://popx-resume72-qa.invalid' && data.productionTransactions === 0, 'FIXTURE_BOUNDARY');
   const started = Date.now(), report = { schema: 'zplay/popx-browser-fixture/v1', sourceOnly: true, checkedAt: new Date().toISOString(), productionTransactions: 0,
@@ -82,7 +82,14 @@ export async function runPopXBrowserFixture({ browser }, data) {
     const boot = await page.evaluate(() => ({ error: window.__POPX_QA_ERROR__ ?? null, connected: window.__POPX_QA__?.client.snapshot().connected }));
     need(!boot.error && boot.connected, 'APP_START:' + JSON.stringify(boot)); await page.bringToFront();
     const initial = await geometry(); need(initial.rendererCanvasMatchesBoard && initial.paintedPixels > 1000 && initial.buttons.length === 2 && !initial.overflow, 'NATIVE_BOARD_READY');
-    report.views.push(initial); if (data.mobilePresentationOnly !== true) await capture('ready-1280'); need(countPosts() === 0, 'LOAD_PLACED_BET');
+    report.views.push(initial); if (data.mobilePresentationOnly !== true && data.nativeAnimations !== true) await capture('ready-1280'); need(countPosts() === 0, 'LOAD_PLACED_BET');
+    if (data.nativeAnimations === true) {
+      need(typeof nativeAnimationProbe === 'function', 'NATIVE_ANIMATION_PROBE_REQUIRED');
+      await nativeAnimationProbe({ page, context, mediaPage, report, need, capture, geometry, fixture, snapshot, countPosts });
+      report.fixture = await fixture('diagnostics'); report.mode = 'native-animations';
+      need(report.fixture.productionTransactions === 0 && report.failures.length === 0 && report.blocked.length === 0, 'NATIVE_ANIMATION_RESOURCE_FAILURE');
+      report.pass = true; return report;
+    }
     if (data.mobilePresentationOnly === true) {
       await page.setViewportSize({ width: 390, height: 844 }); const cdp = await context.newCDPSession(page);
       await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });

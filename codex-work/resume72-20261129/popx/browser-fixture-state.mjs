@@ -95,7 +95,14 @@ export function createBrowserFixture({ origin = globalThis.location?.origin } = 
     need(ticket && Array.isArray(actions) && actions.every(action => action === 'cancel' && ticket.status === 'queued' || action === 'cashout' && ticket.status === 'active'), 'FIXTURE_TICKET_ACTIONS');
     current = { ...current, revision: current.revision + 1, tickets: current.tickets.map(value => value.slot === slot ? { ...value, version: value.version + 1, allowed_actions: [...actions] } : value) };
   }
-  return Object.freeze({ snapshot, action, running, cascade, nextRound, ticketActions, calls, model: FIXTURE_MODEL,
+  function cashoutWindow({ durationMs }) {
+    need(current.round.phase === 'running' && Number.isSafeInteger(durationMs) && durationMs > 0 && durationMs <= 60000, 'FIXTURE_PRESENTATION_WINDOW');
+    const now = Date.now(), { transition, ...round } = current.round;
+    current = { ...current, revision: current.revision + 1,
+      round: { ...round, version: round.version + 1, next_event_at: now + durationMs,
+        cashout_window: { opens_at: now, closes_at: now + durationMs } } };
+  }
+  return Object.freeze({ snapshot, action, running, cascade, nextRound, ticketActions, cashoutWindow, calls, model: FIXTURE_MODEL,
     behavior: value => { need(nextBehavior === null, 'FIXTURE_BEHAVIOR_ALREADY_SET'); nextBehavior = copy(value); },
     release: name => { need(deferred.has(name), 'FIXTURE_HOLD_MISSING'); deferred.get(name)(); deferred.delete(name); },
     externalBalance: value => { minor(value); changeWallet(value); },

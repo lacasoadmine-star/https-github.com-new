@@ -1,0 +1,279 @@
+{
+  "schema": "zplay.railway-source-recovery/v1",
+  "checkedAt": "2026-11-29T02:11:29.868637+00:00",
+  "objective": "Inspect normal Railway function/deployment source capabilities for the exact current backend, account-test-r1 and ways-r3 bundles without environment-value access.",
+  "result": "current_deployed_loader_retrieved_and_verified_exact_requested_module_bundles_not_exposed",
+  "completeForBoundedTask": true,
+  "context": {
+    "project": {
+      "id": "5e2d5a78-b695-4d10-a0f1-7d7ded24b7f7",
+      "name": "superwinbet-platform"
+    },
+    "service": {
+      "id": "f617aec9-d705-4dd3-b68b-dc058f9a0781",
+      "name": "superwin-native-family-engine"
+    },
+    "environment": {
+      "id": "7ae2354a-69f3-4214-8b95-bcd276a84b89",
+      "name": "staging"
+    },
+    "functionSource": {
+      "codeSource": "deployed",
+      "codeEqualsDeployed": true,
+      "runtime": "bun",
+      "version": "1.4.4@sha256",
+      "staged": null
+    },
+    "mostRecentDeployment": {
+      "id": "8cfee4e6-e6b5-4aeb-bde9-c1df5b34ff7c",
+      "status": "SUCCESS",
+      "createdAt": "2026-11-17T23:03:11.580Z",
+      "updatedAt": "2026-11-17T23:03:31.056Z",
+      "snapshotId": "f7f60093-a950-4299-914b-d3a8d971e2e3",
+      "serviceId": "f617aec9-d705-4dd3-b68b-dc058f9a0781",
+      "environmentId": "7ae2354a-69f3-4214-8b95-bcd276a84b89",
+      "meta": {
+        "reason": "deploy",
+        "image": "ghcr.io/railwayapp/function-bun:1.4.4@sha256:a7aa5bc4cac87bcc28c4b92682a3b9b75b2f07d16446336fd2f0cb214c72c4a8"
+      }
+    }
+  },
+  "purposeBuiltReadChain": [
+    {
+      "tool": "railway_list_projects",
+      "scope": "Resolve the existing superwinbet-platform project",
+      "outcome": "One accessible matching project"
+    },
+    {
+      "tool": "railway_list_services",
+      "scope": "Resolve the existing staging environment and native-family function service",
+      "outcome": "Exact known engine service selected; unrelated services were not read"
+    },
+    {
+      "tool": "railway_get_function_source_code",
+      "scope": "One explicit project/environment/service tuple",
+      "outcome": "Complete deployed single-file Bun source; no staged replacement"
+    },
+    {
+      "tool": "railway_list_deployments",
+      "scope": "Same service/environment,limit3",
+      "outcome": "Most recent returned deployment SUCCESS; two earlier entries REMOVED"
+    }
+  ],
+  "recoveredCurrentEntry": {
+    "bytes": 85234,
+    "sha256": "f7c346d5479734a72a80b8a0f13387408a24f106b171ac4e51767a7fa1e85f1c",
+    "path": "/workspace/scratch/468f357276da/railway-source-recovery-20261129/native-family-deployed-function.tsx"
+  },
+  "staticPackedBytes": 63578,
+  "verifiedDecodedLoader": {
+    "bytes": 101253,
+    "sha256": "65561fc4326b3b75f39b759229ca60027cd150f587b6873faed859d3bf133275",
+    "path": "/workspace/scratch/468f357276da/railway-source-recovery-20261129/native-family-deployed-loader.mjs",
+    "equalsPreviouslyRetainedLoader": true,
+    "priorRetainedPath": "/workspace/scratch/9a8b0ddfa7e7/live-recovery/railway-native-family-runtime.mjs",
+    "extractionRule": "Saved only after exact101253-byte size/SHA validation and byte-for-byte equality with the retained loader; source was not executed."
+  },
+  "bundleBoundary": [
+    {
+      "id": "REMAINING20_MODULES_R2",
+      "decodedBytes": 4003747,
+      "decodedSha256": "9ee32030df6adf8fc2233aab88daa870a986ae1fadef2a58fc433e91328e06ea",
+      "partCount": 15,
+      "encodedChars": 436264,
+      "parts": [
+        {
+          "name": "REMAINING20_MODULES_R2_00",
+          "encodedChars": 30000,
+          "sha256": "7a9ee18503c87f6db328efcb55d1ac1a666cec2943ce19c108bcdc35f031fe6d"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_01",
+          "encodedChars": 30000,
+          "sha256": "e7832d91a09d3d408eff6991f9263689a635a952be4f3d3cf2721bb47042e169"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_02",
+          "encodedChars": 30000,
+          "sha256": "d4f9138a0b28d932e5d1169e779dd0974f9df9eafd78b25c1178b4337724e6ee"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_03",
+          "encodedChars": 30000,
+          "sha256": "5f61a0b5d1537cbbc4c016eb9a955758b21ed9c83e1a372050f1ea5d6fa75ecb"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_04",
+          "encodedChars": 30000,
+          "sha256": "0a5e2c3acf81a77a92852baebae46ebacb9247228cf1142caf76a037876479b2"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_05",
+          "encodedChars": 30000,
+          "sha256": "195476669b0eadb8a1f2df6cf15d4b32851fcef86d27b97bbd70889d3e898e20"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_06",
+          "encodedChars": 30000,
+          "sha256": "2fe4efc6ccbe673b5b39743c875d8884b74bcc07d1cafcf8b5070c1134ad833b"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_07",
+          "encodedChars": 30000,
+          "sha256": "2c98bb804b6abbc143ac051c140bbc7cbd2641364cc2412d2c55fd85606c9c0e"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_08",
+          "encodedChars": 30000,
+          "sha256": "4af31769f7e9ef837bc58b6219e2f0029f515a94d1760a5bd7b3ee1784f7bfee"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_09",
+          "encodedChars": 30000,
+          "sha256": "9f00a25e8485e2c3127a2a4bb7112c5e6d5450af5b1315d3ef14934f45e6ece9"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_10",
+          "encodedChars": 30000,
+          "sha256": "aa656d7a64b556d32db0a488ef33383d9f8baa2001d9f9553f8cfecf3760b2a4"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_11",
+          "encodedChars": 30000,
+          "sha256": "ce5b345ba1827f7b468b871eed42148e248515f82c7c1fa98491a60c370a1fb3"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_12",
+          "encodedChars": 30000,
+          "sha256": "1742b25fffb02a4761276db66723a64aab1cd484c421a20a5833a0e5575c5018"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_13",
+          "encodedChars": 30000,
+          "sha256": "763ba3c64e29296576ad05c0d6ebdb7997693fcf4f319f036cde03336d638efd"
+        },
+        {
+          "name": "REMAINING20_MODULES_R2_14",
+          "encodedChars": 16264,
+          "sha256": "6a881e823d8970dc60ba260ab9b2f1d22505144e8172db9d9420501d4de80149"
+        }
+      ],
+      "loaderSourceLines": [
+        38,
+        39,
+        40,
+        57
+      ],
+      "source": "The loader reads each part with process.env[part.name], validates its length/SHA, joins and decompresses the payload, then validates the decoded bundle pin.",
+      "partValuesQueried": false,
+      "partValuesReturnedByFunctionSourceAPI": false,
+      "exactDecodedBundleRecovered": false
+    },
+    {
+      "id": "ZPLAY_ACCOUNT_TEST_R1",
+      "decodedBytes": 129248,
+      "decodedSha256": "b695cd2e4c07bfb3ad2c2e6dce8ab911226e3421e9fb3dcba18ab5b939e6546c",
+      "partCount": 2,
+      "encodedChars": 33768,
+      "parts": [
+        {
+          "name": "ZPLAY_ACCOUNT_TEST_R1_00",
+          "encodedChars": 24000,
+          "sha256": "cdc07ba71cf058936363d4a6127c787912a22e3d9a4a294c1528f5cf9392d452"
+        },
+        {
+          "name": "ZPLAY_ACCOUNT_TEST_R1_01",
+          "encodedChars": 9768,
+          "sha256": "8f89680dc68a609e2e92cf02b831bd724066c0d4f790ff88012183304b0d3eef"
+        }
+      ],
+      "loaderSourceLines": [
+        92,
+        93,
+        95
+      ],
+      "source": "The loader reads each part with process.env[part.name], validates its length/SHA, joins and decompresses the payload, then validates the decoded bundle pin.",
+      "partValuesQueried": false,
+      "partValuesReturnedByFunctionSourceAPI": false,
+      "exactDecodedBundleRecovered": false
+    },
+    {
+      "id": "ZPLAY_ACCOUNT_TEST_WAYS_R3",
+      "decodedBytes": 54646,
+      "decodedSha256": "ead26ed87faeeb0e20514b8972c4b4ded364d170d44e11a41a196521b103034b",
+      "partCount": 1,
+      "encodedChars": 12076,
+      "parts": [
+        {
+          "name": "ZPLAY_ACCOUNT_TEST_WAYS_R3_00",
+          "encodedChars": 12076,
+          "sha256": "01ecf3b1010fac56de8d2345a862c8f5d623faa31db912b174bf070f8900bbf0"
+        }
+      ],
+      "loaderSourceLines": [
+        114,
+        115,
+        117
+      ],
+      "source": "The loader reads each part with process.env[part.name], validates its length/SHA, joins and decompresses the payload, then validates the decoded bundle pin.",
+      "partValuesQueried": false,
+      "partValuesReturnedByFunctionSourceAPI": false,
+      "exactDecodedBundleRecovered": false
+    }
+  ],
+  "targetInstallerReferences": {
+    "accountTest": "account-test-r1/install.mjs / installNewMachineAccountTest(retainedApplication, app.existingLibraryDependencies)",
+    "ways": "account-test-ways-r3/install-ways.mjs / installWaysAccountTest(accountTestApplication, app.existingLibraryDependencies)",
+    "completeInternalModelRegistryRecovered": false,
+    "latestJetXSuccessorImplementationRecovered": false
+  },
+  "capabilityBoundary": {
+    "normalFunctionSourceReadAvailable": true,
+    "functionReadReturns": "The deployed/staged one-file Bun entry. Its compressed literal decodes to the pinned loader, not the separate environment-backed module payloads.",
+    "normalBuildArtifactSourceDownloadReadExposedInInstalledRailwayTools": false,
+    "discoveredSourceRelatedTools": [
+      "railway_get_function_source_code",
+      "railway_create_function",
+      "railway_update_function_source_code"
+    ],
+    "sourceMutationToolsUsed": false,
+    "runtimeImageMetadata": "The deployment names a generic Railway Bun function runtime image; the metadata response does not contain an application build artifact or requested bundle bytes.",
+    "exactBundleAbsentFromThisResponse": true,
+    "globalAbsenceClaim": false,
+    "redactionBoundary": "Existing OAuth environment values were previously redacted. This task did not call a variable-value API, SSH, a remote runtime evaluator, or any alternate path to those values."
+  },
+  "safeNextEvidence": "A normal authorized source/build artifact containing the exact4003747-byte base and/or supplied129248-byte account-test-r1 and54646-byte ways-r3 bundles. The current loader is now independently pinned to deployed function source, but it cannot establish the internal account-test model registry or enable current Habesha by itself.",
+  "priorContextReports": [
+    {
+      "path": "codex-work/resume72-20261129/release/account-test-source-boundary.json",
+      "bytes": 7938,
+      "sha256": "1d98e983dcb8bc1c0da39949c3045c094184d35afa35c80da290dbb19d6cf1f8",
+      "modifiedByThisTask": false
+    },
+    {
+      "path": "codex-work/resume72-20261129/release/library-source-recovery.json",
+      "bytes": 13250,
+      "sha256": "31f961906248d5c83417d165b0eb74835634ff3e8c78c31eeccdf1bac7a0714e",
+      "modifiedByThisTask": false
+    }
+  ],
+  "safeguards": {
+    "railwayReadCalls": 4,
+    "environmentValueQueries": 0,
+    "secretValuesDisclosed": false,
+    "variableToolsUsed": false,
+    "cliCalls": 0,
+    "sshCalls": 0,
+    "graphqlFallbackCalls": 0,
+    "sourceExecuted": false,
+    "libraryCalls": 0,
+    "gitCalls": 0,
+    "browserCalls": 0,
+    "deploymentsCreatedOrChanged": 0,
+    "configChanges": 0,
+    "backendMutations": 0,
+    "financialActions": 0
+  },
+  "repositoryChange": "Only this new release/railway-source-recovery.json report.",
+  "scratchArtifacts": "Exact current outer function, exact decoded loader and their validation metadata only; no environment payload values."
+}

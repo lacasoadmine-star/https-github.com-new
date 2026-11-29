@@ -1,0 +1,1178 @@
+{
+  "schema": "zplay.popx.native-spine-placement-reference/v1",
+  "purpose": "Reference facts for the existing dedicated PopX renderer's symbol sizing and placement. No provider application code is added to a product/runtime.",
+  "source": {
+    "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.spine.js",
+    "bytes": 164102,
+    "sha256": "29d0301e4fb135a5e0f36c6635fbdc900c7980eb5fbe36a5fad90ad590e5a2df",
+    "totalLines": 3828,
+    "observations": [
+      {
+        "at": "2026-11-29T01:53:56.799Z",
+        "status": 200,
+        "bytes": 164102,
+        "sha256": "29d0301e4fb135a5e0f36c6635fbdc900c7980eb5fbe36a5fad90ad590e5a2df"
+      },
+      {
+        "at": "2026-11-29T01:55:30.008Z",
+        "status": 200,
+        "bytes": 164102,
+        "sha256": "29d0301e4fb135a5e0f36c6635fbdc900c7980eb5fbe36a5fad90ad590e5a2df"
+      }
+    ],
+    "allPinsMatch": true
+  },
+  "scope": {
+    "knownNativeSymbolIds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "publicGetCount": 2,
+    "secondGetReason": "Explicitly authorized bounded follow-up because the first excerpt ended before the placement function's continuation.",
+    "furtherGets": 0,
+    "gameplayActions": 0,
+    "PlayerActions": 0,
+    "runtimeChanges": false,
+    "gitMutation": false
+  },
+  "constants": {
+    "symbolFill": 1.1,
+    "bigSymbols": {
+      "9": 1.2,
+      "10": 1.2
+    },
+    "offsetX": -1,
+    "offsetY": 6,
+    "tunedAtBoardWidth": 836,
+    "dropAnchorY": 1,
+    "sourceLines": [
+      146,
+      172
+    ]
+  },
+  "defaultTweaks": [
+    {
+      "id": 0,
+      "label": "blueberry",
+      "offsetX": -4,
+      "offsetY": -6,
+      "scale": 1.01,
+      "bigMultiplier": 1
+    },
+    {
+      "id": 1,
+      "label": "raspberry",
+      "offsetX": -3,
+      "offsetY": 1,
+      "scale": 0.9803,
+      "bigMultiplier": 1
+    },
+    {
+      "id": 2,
+      "label": "orange",
+      "offsetX": 5,
+      "offsetY": -11,
+      "scale": 1.0615,
+      "bigMultiplier": 1
+    },
+    {
+      "id": 3,
+      "label": "kiwi",
+      "offsetX": -4,
+      "offsetY": -2,
+      "scale": 1.051,
+      "bigMultiplier": 1
+    },
+    {
+      "id": 4,
+      "label": "heart",
+      "offsetX": 2,
+      "offsetY": 0,
+      "scale": 0.961,
+      "bigMultiplier": 1
+    },
+    {
+      "id": 5,
+      "label": "cylinder/gummy",
+      "offsetX": 1,
+      "offsetY": -4,
+      "scale": 0.9806,
+      "bigMultiplier": 1
+    },
+    {
+      "id": 6,
+      "label": "cube",
+      "offsetX": -1,
+      "offsetY": 0,
+      "scale": 0.9515,
+      "bigMultiplier": 1
+    },
+    {
+      "id": 7,
+      "label": "star",
+      "offsetX": -2,
+      "offsetY": -6,
+      "scale": 0.9421,
+      "bigMultiplier": 1
+    },
+    {
+      "id": 8,
+      "label": "flower",
+      "offsetX": -3,
+      "offsetY": 1,
+      "scale": 1.05,
+      "bigMultiplier": 1
+    },
+    {
+      "id": 9,
+      "label": "white-red multiplier coin",
+      "offsetX": -6,
+      "offsetY": -3,
+      "scale": 1.1267,
+      "bigMultiplier": 1.2
+    },
+    {
+      "id": 10,
+      "label": "red multiplier coin",
+      "offsetX": -6,
+      "offsetY": 8,
+      "scale": 1.1725,
+      "bigMultiplier": 1.2
+    }
+  ],
+  "tweakSelection": {
+    "priority": [
+      "layer.tweaks[symbolId]",
+      "BASE_TWEAKS[symbolId]",
+      "empty object"
+    ],
+    "globalSource": "window.PopXSpineTweaks",
+    "fieldFallbacks": {
+      "scale": "tweak.scale || 1",
+      "offsetX": "tweak.offsetX || 0",
+      "offsetY": "tweak.offsetY || 0"
+    },
+    "qualification": "This records declared defaults and selection precedence. Active global override values were not inspected by this public-source-only task.",
+    "sourceLines": [
+      197,
+      197,
+      455,
+      457
+    ]
+  },
+  "scale": {
+    "referenceAnchor": "A = anchorFor(symbolId, kind)",
+    "expression": "s = box * 1.1 * big * (tweak.scale || 1) / max(A.w, A.h)",
+    "big": "1.2 for native IDs9 and10;1 otherwise",
+    "application": "Uniform scale on both instance axes",
+    "fixedAcrossAnimationFrames": true,
+    "qualification": "Scale uses the selected cached anchor bounds. It is not recalculated from the live deformed bounds or PNG dimensions.",
+    "sourceLines": [
+      452,
+      459
+    ]
+  },
+  "units": {
+    "box": "Caller-supplied target size in the overlay's placement coordinate units.",
+    "cxCy": "Caller-supplied target center in the same overlay coordinate units as box.",
+    "bounds": "Actual Spine instance local bounds after the requested animation pose is applied and world transforms updated.",
+    "scale": "Converts Spine local coordinate units to overlay placement units.",
+    "offsets": "Tuned offsets are multiplied by k=max(1, boardEl.getBoundingClientRect().width)/836. getBoundingClientRect width is CSS pixels.",
+    "extraY": "Additional caller-supplied vertical translation; added directly, without another k factor.",
+    "cssUnitInference": "The overlay center/box being CSS-space is an inference from the native CSS-width tuning and same-unit addition; their actual cell geometry formula is external to the captured symbol API.",
+    "sourceLines": [
+      155,
+      157,
+      322,
+      334,
+      461,
+      465
+    ]
+  },
+  "anchorMeasurement": {
+    "procedure": [
+      "Resolve the named animation; return null if absent.",
+      "Create a separate Spine instance with autoUpdate=false.",
+      "Set animation track0, nonlooping.",
+      "When measuring an ending pose, advance by max(0,duration−0.001) seconds.",
+      "Apply animation state and update skeleton world transforms.",
+      "Read getLocalBounds and retain x/y/w/h plus duration.",
+      "Destroy the measurement instance."
+    ],
+    "times": {
+      "drop": "max(0,duration−0.001) seconds",
+      "pop": "0 seconds",
+      "bounce": "0 seconds",
+      "pulse": "0 seconds"
+    },
+    "validity": "Measurement returns null if bounds are absent, width is nonfinite, width<=0 or height<=0. The captured liveBounds helper additionally requires finite height and an attached instance.",
+    "sourceLines": [
+      322,
+      351,
+      501,
+      510
+    ]
+  },
+  "neutralAnchorSelection": {
+    "confirmed": "For drop, bounce and pulse, anchorFor first requests the same symbol's pop/explosion anchor and returns it when present.",
+    "meaning": "These known clips therefore share the pop/explosion frame0 measurement for scale fitting.",
+    "rawLookup": "anchorForRaw resolves the symbol's animation name for a kind and returns its measured layer.anchors entry.",
+    "sourceLines": [
+      200,
+      215
+    ],
+    "uncaptured": "The tail of anchorFor after line215 and the dropRestAnchor definition are outside the retained windows.",
+    "safeImplementationBoundary": "Require valid pop/explosion-frame0 and raw drop-duration−0.001 anchors for all11 known symbols; refuse an absent required anchor. Do not invent the unobserved provider fallback.",
+    "qualification": "This safe requirement is the parent's implementation decision, not a quotation of the uncaptured fallback."
+  },
+  "placement": {
+    "notation": {
+      "A": "selected sizing/reference anchor",
+      "R": "clip-specific rest anchor",
+      "L": "current live local bounds",
+      "k": "max(1, board CSS width)/836",
+      "dx": "tweak.offsetX ||0",
+      "dy": "tweak.offsetY ||0"
+    },
+    "baseX": "cx + (-1 + dx) * k - (A.x + A.w/2) * s",
+    "baseY": "cy + (6 + dy) * k - (A.y + A.h/2) * s + (extraY ||0)",
+    "dropBounceRestAnchor": {
+      "condition": "kind is drop or bounce",
+      "bounce": "R=anchorForRaw(symbolId,'bounce')",
+      "drop": "R=dropRestAnchor(symbolId); helper body not retained"
+    },
+    "clipRestCorrection": {
+      "condition": "drop or bounce, and R exists",
+      "subtractFromX": "((R.x + R.w/2) - (A.x + A.w/2)) * s",
+      "subtractFromY": "((R.y + R.h/2) - (A.y + A.h/2)) * s"
+    },
+    "liveBottomCorrection": {
+      "condition": "drop or bounce, not settled, DROP_ANCHOR_Y!==0.5, R exists and liveBounds returns L",
+      "dropAnchorY": 1,
+      "subtractFromY": "((L.y + L.h) - (R.y + R.h)) * s",
+      "purpose": "Keep the deforming pose registered to its rest bottom.",
+      "notAppliedTo": [
+        "settled/calibration ghosts",
+        "pop",
+        "pulse"
+      ]
+    },
+    "final": "Set instance position to the corrected x/y.",
+    "algebraicEquivalentWhenRValid": {
+      "x": "cx + (-1 + dx)*k - (R.x+R.w/2)*s",
+      "yBeforeLiveCorrection": "cy + (6 + dy)*k + (extraY||0) - (R.y+R.h/2)*s",
+      "qualification": "Algebraic simplification of the observed source, not a separate provider rule."
+    },
+    "sourceLines": [
+      452,
+      488
+    ]
+  },
+  "callerBoundary": {
+    "boxCalculatedByPlacement": false,
+    "sameFileCellBoxFormulaObserved": false,
+    "confirmedInputs": [
+      {
+        "function": "setResting(key,symbolId,cx,cy,box)",
+        "lines": [
+          736,
+          761
+        ],
+        "behavior": "Stores cx/cy/box and places a settled instance with extraY0."
+      },
+      {
+        "function": "relayoutResting(lookup)",
+        "lines": [
+          788,
+          795
+        ],
+        "behavior": "Accepts lookup result at.cx/at.cy/at.box and places settled instances."
+      },
+      {
+        "function": "play(kind,symbolId,cx,cy,box,...)",
+        "lines": [
+          889,
+          958
+        ],
+        "behavior": "Receives center/box. Uses caller fall.cellH/fromRows to compute an additional vertical offset; the ticker reapplies placement."
+      },
+      {
+        "function": "holdDrop(symbolId,cx,cy,box,fromRows,cellH,afterWin)",
+        "lines": [
+          1029,
+          1050
+        ],
+        "behavior": "Receives center/box and applies the same fall offset before live handoff."
+      },
+      {
+        "function": "public playDrop/playPop/playBounce",
+        "lines": [
+          1720,
+          1724
+        ],
+        "behavior": "Forwards caller cx/cy/box into play."
+      }
+    ],
+    "externalCellMetricsReference": {
+      "name": "window.PopXCellMetrics(c,r)",
+      "line": 1550
+    },
+    "qualification": "No min(cellWidth,cellHeight) or other cell-size formula is asserted from this source. The native caller supplies those values."
+  },
+  "relevantExactExcerpts": [
+    {
+      "label": "constants and declared per-symbol tuning",
+      "from": 146,
+      "to": 172,
+      "lines": [
+        {
+          "line": 146,
+          "text": "    var BIG_SYMBOLS = { 9: 1.2, 10: 1.2 };"
+        },
+        {
+          "line": 147,
+          "text": "    var SYMBOL_FILL = 1.1;"
+        },
+        {
+          "line": 148,
+          "text": "    var OFFSET_X = -1;"
+        },
+        {
+          "line": 149,
+          "text": "    var OFFSET_Y = 6;"
+        },
+        {
+          "line": 150,
+          "text": "    // Board CSS width the offsets above were tuned at — Board.png's native"
+        },
+        {
+          "line": 151,
+          "text": "    // width, matching POM_TUNED_AT_WIDTH."
+        },
+        {
+          "line": 152,
+          "text": "    var TUNED_AT_WIDTH = 836;"
+        },
+        {
+          "line": 153,
+          "text": ""
+        },
+        {
+          "line": 154,
+          "text": "    // Board scale relative to the width the offsets were tuned at."
+        },
+        {
+          "line": 155,
+          "text": "    function tuneScale() {"
+        },
+        {
+          "line": 156,
+          "text": "        var w = Math.max(1, boardEl.getBoundingClientRect().width);"
+        },
+        {
+          "line": 157,
+          "text": "        return w / TUNED_AT_WIDTH;"
+        },
+        {
+          "line": 158,
+          "text": "    }"
+        },
+        {
+          "line": 159,
+          "text": "    var DROP_ANCHOR_Y = 1;"
+        },
+        {
+          "line": 160,
+          "text": "    var BASE_TWEAKS = {"
+        },
+        {
+          "line": 161,
+          "text": "        0:  {offsetX: -4, offsetY: -6,  scale: 1.01},   // blueberry"
+        },
+        {
+          "line": 162,
+          "text": "        1:  {offsetX: -3, offsetY:  1,  scale: 0.9803}, // raspberry"
+        },
+        {
+          "line": 163,
+          "text": "        2:  {offsetX:  5, offsetY: -11, scale: 1.0615}, // orange"
+        },
+        {
+          "line": 164,
+          "text": "        3:  {offsetX: -4, offsetY: -2,  scale: 1.051},  // kiwi"
+        },
+        {
+          "line": 165,
+          "text": "        4:  {offsetX:  2, offsetY:  0,  scale: 0.961},  // heart"
+        },
+        {
+          "line": 166,
+          "text": "        5:  {offsetX:  1, offsetY: -4,  scale: 0.9806}, // gummy"
+        },
+        {
+          "line": 167,
+          "text": "        6:  {offsetX: -1, offsetY:  0,  scale: 0.9515}, // cube"
+        },
+        {
+          "line": 168,
+          "text": "        7:  {offsetX: -2, offsetY: -6,  scale: 0.9421}, // star"
+        },
+        {
+          "line": 169,
+          "text": "        8:  {offsetX: -3, offsetY:  1,  scale: 1.05},   // flower"
+        },
+        {
+          "line": 170,
+          "text": "        9:  {offsetX: -6, offsetY: -3,  scale:1.1267}, // swirl candy (big)"
+        },
+        {
+          "line": 171,
+          "text": "        10: {offsetX: -6, offsetY:  8,  scale:1.1725}  // red candy (big)"
+        },
+        {
+          "line": 172,
+          "text": "    };"
+        }
+      ]
+    },
+    {
+      "label": "raw lookup and confirmed pop-anchor preference; partial function",
+      "from": 200,
+      "to": 215,
+      "lines": [
+        {
+          "line": 200,
+          "text": "    function animName(symbolId, kind) {"
+        },
+        {
+          "line": 201,
+          "text": "        var conf = ANIMS[symbolId];"
+        },
+        {
+          "line": 202,
+          "text": "        return conf ? conf[kind] : null;"
+        },
+        {
+          "line": 203,
+          "text": "    }"
+        },
+        {
+          "line": 204,
+          "text": ""
+        },
+        {
+          "line": 205,
+          "text": "    // Raw anchor: the animation's OWN measured rest-pose bounds."
+        },
+        {
+          "line": 206,
+          "text": "    function anchorForRaw(symbolId, kind) {"
+        },
+        {
+          "line": 207,
+          "text": "        var name = animName(symbolId, kind);"
+        },
+        {
+          "line": 208,
+          "text": "        return name ? layer.anchors[name] : null;"
+        },
+        {
+          "line": 209,
+          "text": "    }"
+        },
+        {
+          "line": 210,
+          "text": ""
+        },
+        {
+          "line": 211,
+          "text": "    function anchorFor(symbolId, kind) {"
+        },
+        {
+          "line": 212,
+          "text": "        if (kind === 'drop' || kind === 'bounce' || kind === 'pulse') {"
+        },
+        {
+          "line": 213,
+          "text": "            var popAnchor = anchorForRaw(symbolId, 'pop');"
+        },
+        {
+          "line": 214,
+          "text": "            if (popAnchor) return popAnchor;"
+        },
+        {
+          "line": 215,
+          "text": "        }"
+        }
+      ]
+    },
+    {
+      "label": "measurement and animation sampling times",
+      "from": 322,
+      "to": 351,
+      "lines": [
+        {
+          "line": 322,
+          "text": "    function measureAnchor(name, atEnd, data) {"
+        },
+        {
+          "line": 323,
+          "text": "        data = data || layer.skeletonData;"
+        },
+        {
+          "line": 324,
+          "text": "        var animation = data.findAnimation(name);"
+        },
+        {
+          "line": 325,
+          "text": "        if (!animation) return null;"
+        },
+        {
+          "line": 326,
+          "text": "        var inst = new SPINE.Spine({ skeletonData: data, autoUpdate: false });"
+        },
+        {
+          "line": 327,
+          "text": "        try {"
+        },
+        {
+          "line": 328,
+          "text": "            inst.state.setAnimation(0, name, false);"
+        },
+        {
+          "line": 329,
+          "text": "            if (atEnd) inst.state.update(Math.max(0, animation.duration - 0.001));"
+        },
+        {
+          "line": 330,
+          "text": "            inst.state.apply(inst.skeleton);"
+        },
+        {
+          "line": 331,
+          "text": "            inst.skeleton.updateWorldTransform(SPINE.Physics ? SPINE.Physics.update : undefined);"
+        },
+        {
+          "line": 332,
+          "text": "            var b = inst.getLocalBounds();"
+        },
+        {
+          "line": 333,
+          "text": "            if (!b || !isFinite(b.width) || b.width <= 0 || b.height <= 0) return null;"
+        },
+        {
+          "line": 334,
+          "text": "            return { x: b.x, y: b.y, w: b.width, h: b.height, duration: animation.duration };"
+        },
+        {
+          "line": 335,
+          "text": "        } finally {"
+        },
+        {
+          "line": 336,
+          "text": "            inst.destroy();"
+        },
+        {
+          "line": 337,
+          "text": "        }"
+        },
+        {
+          "line": 338,
+          "text": "    }"
+        },
+        {
+          "line": 339,
+          "text": ""
+        },
+        {
+          "line": 340,
+          "text": "    function measureAnchors() {"
+        },
+        {
+          "line": 341,
+          "text": "        for (var id = 0; id < ANIMS.length; id++) {"
+        },
+        {
+          "line": 342,
+          "text": "            var conf = ANIMS[id];"
+        },
+        {
+          "line": 343,
+          "text": "            if (conf.drop && !(conf.drop in layer.anchors)) layer.anchors[conf.drop] = measureAnchor(conf.drop, true);"
+        },
+        {
+          "line": 344,
+          "text": "            if (conf.pop && !(conf.pop in layer.anchors)) layer.anchors[conf.pop] = measureAnchor(conf.pop, false);"
+        },
+        {
+          "line": 345,
+          "text": "            // FIRST frame: the bounce opens (and closes) on the candy's neutral"
+        },
+        {
+          "line": 346,
+          "text": "            // pose and departs from it mid-clip, so frame 0 is its rest box."
+        },
+        {
+          "line": 347,
+          "text": "            if (conf.bounce && !(conf.bounce in layer.anchors)) layer.anchors[conf.bounce] = measureAnchor(conf.bounce, false);"
+        },
+        {
+          "line": 348,
+          "text": "            // Pulse also opens on the neutral pose (frame 0 = rest box)."
+        },
+        {
+          "line": 349,
+          "text": "            if (conf.pulse && !(conf.pulse in layer.anchors)) layer.anchors[conf.pulse] = measureAnchor(conf.pulse, false);"
+        },
+        {
+          "line": 350,
+          "text": "        }"
+        },
+        {
+          "line": 351,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "label": "complete placement function",
+      "from": 452,
+      "to": 488,
+      "lines": [
+        {
+          "line": 452,
+          "text": "    function placeInstance(inst, symbolId, kind, cx, cy, box, extraY, settled) {"
+        },
+        {
+          "line": 453,
+          "text": "        var anchor = anchorFor(symbolId, kind);"
+        },
+        {
+          "line": 454,
+          "text": "        if (!anchor) return;"
+        },
+        {
+          "line": 455,
+          "text": "        var tweak = layer.tweaks[symbolId] || BASE_TWEAKS[symbolId] || {};"
+        },
+        {
+          "line": 456,
+          "text": "        var big = BIG_SYMBOLS[symbolId] || 1;"
+        },
+        {
+          "line": 457,
+          "text": "        var s = box * SYMBOL_FILL * big * (tweak.scale || 1) / Math.max(anchor.w, anchor.h);"
+        },
+        {
+          "line": 458,
+          "text": ""
+        },
+        {
+          "line": 459,
+          "text": "        inst.scale.set(s);"
+        },
+        {
+          "line": 460,
+          "text": ""
+        },
+        {
+          "line": 461,
+          "text": "        var k = tuneScale();"
+        },
+        {
+          "line": 462,
+          "text": "        var restX = cx + (OFFSET_X + (tweak.offsetX || 0)) * k"
+        },
+        {
+          "line": 463,
+          "text": "            - (anchor.x + anchor.w / 2) * s;"
+        },
+        {
+          "line": 464,
+          "text": "        var restY = cy + (OFFSET_Y + (tweak.offsetY || 0)) * k"
+        },
+        {
+          "line": 465,
+          "text": "            - (anchor.y + anchor.h / 2) * s + (extraY || 0);"
+        },
+        {
+          "line": 466,
+          "text": ""
+        },
+        {
+          "line": 467,
+          "text": "        if (kind === 'drop' || kind === 'bounce') {"
+        },
+        {
+          "line": 468,
+          "text": "            var clipRest = kind === 'bounce'"
+        },
+        {
+          "line": 469,
+          "text": "                ? anchorForRaw(symbolId, 'bounce')"
+        },
+        {
+          "line": 470,
+          "text": "                : dropRestAnchor(symbolId);"
+        },
+        {
+          "line": 471,
+          "text": "            if (clipRest) {"
+        },
+        {
+          "line": 472,
+          "text": "                restX -= ((clipRest.x + clipRest.w / 2) - (anchor.x + anchor.w / 2)) * s;"
+        },
+        {
+          "line": 473,
+          "text": "                restY -= ((clipRest.y + clipRest.h / 2) - (anchor.y + anchor.h / 2)) * s;"
+        },
+        {
+          "line": 474,
+          "text": "            }"
+        },
+        {
+          "line": 475,
+          "text": ""
+        },
+        {
+          "line": 476,
+          "text": "            // Vertical squash registration while the clip is deforming."
+        },
+        {
+          "line": 477,
+          "text": "            // Skipped for settled/calibration ghosts (already on the rest frame)."
+        },
+        {
+          "line": 478,
+          "text": "            if (!settled && DROP_ANCHOR_Y !== 0.5 && clipRest) {"
+        },
+        {
+          "line": 479,
+          "text": "                var live = liveBounds(inst);"
+        },
+        {
+          "line": 480,
+          "text": "                if (live) {"
+        },
+        {
+          "line": 481,
+          "text": "                    var f = DROP_ANCHOR_Y;"
+        },
+        {
+          "line": 482,
+          "text": "                    restY -= ((live.y + live.h * f) - (clipRest.y + clipRest.h * f)) * s;"
+        },
+        {
+          "line": 483,
+          "text": "                }"
+        },
+        {
+          "line": 484,
+          "text": "            }"
+        },
+        {
+          "line": 485,
+          "text": "        }"
+        },
+        {
+          "line": 486,
+          "text": ""
+        },
+        {
+          "line": 487,
+          "text": "        inst.position.set(restX, restY);"
+        },
+        {
+          "line": 488,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "label": "pose synchronization and live bounds; final catch continues after510",
+      "from": 490,
+      "to": 510,
+      "lines": [
+        {
+          "line": 490,
+          "text": "    function syncPose(inst) {"
+        },
+        {
+          "line": 491,
+          "text": "        if (!inst) return;"
+        },
+        {
+          "line": 492,
+          "text": "        if (inst.update) inst.update(0);"
+        },
+        {
+          "line": 493,
+          "text": "        if (inst._applyState) { inst._applyState(); return; }"
+        },
+        {
+          "line": 494,
+          "text": "        if (inst.state) inst.state.apply(inst.skeleton);"
+        },
+        {
+          "line": 495,
+          "text": "        if (inst.skeleton && inst.skeleton.updateWorldTransform) {"
+        },
+        {
+          "line": 496,
+          "text": "            inst.skeleton.updateWorldTransform("
+        },
+        {
+          "line": 497,
+          "text": "                SPINE.Physics ? SPINE.Physics.update : undefined);"
+        },
+        {
+          "line": 498,
+          "text": "        }"
+        },
+        {
+          "line": 499,
+          "text": "    }"
+        },
+        {
+          "line": 500,
+          "text": ""
+        },
+        {
+          "line": 501,
+          "text": "    function liveBounds(inst) {"
+        },
+        {
+          "line": 502,
+          "text": "        if (!inst || !inst.parent) return null;"
+        },
+        {
+          "line": 503,
+          "text": "        try {"
+        },
+        {
+          "line": 504,
+          "text": "            syncPose(inst);"
+        },
+        {
+          "line": 505,
+          "text": "            var b = inst.getLocalBounds();"
+        },
+        {
+          "line": 506,
+          "text": "            if (!b || !isFinite(b.width) || !isFinite(b.height) ||"
+        },
+        {
+          "line": 507,
+          "text": "                b.width <= 0 || b.height <= 0) return null;"
+        },
+        {
+          "line": 508,
+          "text": "            return { x: b.x, y: b.y, w: b.width, h: b.height };"
+        },
+        {
+          "line": 509,
+          "text": "        } catch (e) {"
+        },
+        {
+          "line": 510,
+          "text": "            return null;"
+        }
+      ]
+    },
+    {
+      "label": "settled placement call",
+      "from": 755,
+      "to": 761,
+      "lines": [
+        {
+          "line": 755,
+          "text": "        // Placement is re-applied every call so a board resize just works. The"
+        },
+        {
+          "line": 756,
+          "text": "        // board calls this for every settled cell on every 2D frame, so only a"
+        },
+        {
+          "line": 757,
+          "text": "        // real change may cost a Pixi render — otherwise any 2D animation (coin"
+        },
+        {
+          "line": 758,
+          "text": "        // counter, count-ups) would re-draw the whole overlay each frame."
+        },
+        {
+          "line": 759,
+          "text": "        slot.cx = cx; slot.cy = cy; slot.box = box;"
+        },
+        {
+          "line": 760,
+          "text": "        var p = slot.inst.position, px = p.x, py = p.y, ps = slot.inst.scale.x;"
+        },
+        {
+          "line": 761,
+          "text": "        placeInstance(slot.inst, symbolId, slot.kind, cx, cy, box, 0, true);"
+        }
+      ]
+    },
+    {
+      "label": "relayout input and settled call",
+      "from": 786,
+      "to": 795,
+      "lines": [
+        {
+          "line": 786,
+          "text": "    // Re-place every parked skeleton — called after a resize, when cx/cy/box"
+        },
+        {
+          "line": 787,
+          "text": "    // have all moved but the board's cell contents have not."
+        },
+        {
+          "line": 788,
+          "text": "    function relayoutResting(lookup) {"
+        },
+        {
+          "line": 789,
+          "text": "        for (var k in restingCells) {"
+        },
+        {
+          "line": 790,
+          "text": "            var slot = restingCells[k];"
+        },
+        {
+          "line": 791,
+          "text": "            var at = lookup && lookup(k);"
+        },
+        {
+          "line": 792,
+          "text": "            if (!at) continue;"
+        },
+        {
+          "line": 793,
+          "text": "            slot.cx = at.cx; slot.cy = at.cy; slot.box = at.box;"
+        },
+        {
+          "line": 794,
+          "text": "            placeInstance(slot.inst, slot.symbolId, slot.kind, at.cx, at.cy, at.box, 0, true);"
+        },
+        {
+          "line": 795,
+          "text": "        }"
+        }
+      ]
+    },
+    {
+      "label": "initial animation placement and fall data",
+      "from": 929,
+      "to": 940,
+      "lines": [
+        {
+          "line": 929,
+          "text": "        var fromRows = fall && fall.fromRows > 0 ? fall.fromRows : 0;"
+        },
+        {
+          "line": 930,
+          "text": "        var cellH = fall && fall.cellH > 0 ? fall.cellH : 0;"
+        },
+        {
+          "line": 931,
+          "text": "        var fallAfterWin = !!(fall && fall.afterWin);"
+        },
+        {
+          "line": 932,
+          "text": "        var fallStart = (fromRows && cellH) ? performance.now() : 0;"
+        },
+        {
+          "line": 933,
+          "text": "        if (fall && fallStart) fall.startedAt = fallStart;"
+        },
+        {
+          "line": 934,
+          "text": "        if (fall) fall.offsetY = fallStart ? fallOffsetPx(0, fromRows, cellH, fallAfterWin) : 0;"
+        },
+        {
+          "line": 935,
+          "text": "        // Pose the descent on the landed frame before the first placement, so"
+        },
+        {
+          "line": 936,
+          "text": "        // the very first painted frame already matches the PNG being replaced."
+        },
+        {
+          "line": 937,
+          "text": "        if (fallStart && kind === 'drop') freezeOnLandedFrame(inst, symbolId, entry);"
+        },
+        {
+          "line": 938,
+          "text": "        else syncPose(inst); // frame 0 of this clip, never the pooled leftovers"
+        },
+        {
+          "line": 939,
+          "text": "        placeInstance(inst, symbolId, kind, cx, cy, box,"
+        },
+        {
+          "line": 940,
+          "text": "            fallStart ? fallOffsetPx(0, fromRows, cellH, fallAfterWin) : 0);"
+        }
+      ]
+    },
+    {
+      "label": "live ticker re-placement",
+      "from": 947,
+      "to": 963,
+      "lines": [
+        {
+          "line": 947,
+          "text": "        var tracksPose = (kind === 'drop' || chainBounce) && DROP_ANCHOR_Y !== 0.5;"
+        },
+        {
+          "line": 948,
+          "text": "        if (fallStart || tracksPose) {"
+        },
+        {
+          "line": 949,
+          "text": "            fallTick = function () {"
+        },
+        {
+          "line": 950,
+          "text": "                // Bail if the drop was cancelled/finished (instance may have"
+        },
+        {
+          "line": 951,
+          "text": "                // been released back to the pool between clearTracks and here)."
+        },
+        {
+          "line": 952,
+          "text": "                if (finished || !owns(inst, lease) || inst.parent == null) { stopFall(); return; }"
+        },
+        {
+          "line": 953,
+          "text": "                var t = fallStart ? (performance.now() - fallStart) / 1000 : 0;"
+        },
+        {
+          "line": 954,
+          "text": "                var off = fallStart ? fallOffsetPx(t, fromRows, cellH, fallAfterWin) : 0;"
+        },
+        {
+          "line": 955,
+          "text": "                // Republish before placing, so a 2D reader always sees the same"
+        },
+        {
+          "line": 956,
+          "text": "                // offset this frame's skeleton was drawn at."
+        },
+        {
+          "line": 957,
+          "text": "                if (fall) fall.offsetY = off;"
+        },
+        {
+          "line": 958,
+          "text": "                placeInstance(inst, symbolId, placeKind, cx, cy, box, off);"
+        },
+        {
+          "line": 959,
+          "text": "                // Landed AND nothing left to track — the settle still needs"
+        },
+        {
+          "line": 960,
+          "text": "                // per-frame placement when the correction is engaged."
+        },
+        {
+          "line": 961,
+          "text": "                if (off === 0 && !tracksPose) stopFall();"
+        },
+        {
+          "line": 962,
+          "text": "            };"
+        },
+        {
+          "line": 963,
+          "text": "            layer.app.ticker.add(fallTick);"
+        }
+      ]
+    },
+    {
+      "label": "held-drop placement",
+      "from": 1044,
+      "to": 1051,
+      "lines": [
+        {
+          "line": 1044,
+          "text": "        // Same curve the drop itself will sample, so the parked pose is exactly"
+        },
+        {
+          "line": 1045,
+          "text": "        // where the fall starts — a different model here would step the symbol"
+        },
+        {
+          "line": 1046,
+          "text": "        // the moment it was released."
+        },
+        {
+          "line": 1047,
+          "text": "        var offY = (fromRows > 0 && cellH > 0)"
+        },
+        {
+          "line": 1048,
+          "text": "            ? fallOffsetPx(0, fromRows, cellH, !!afterWin)"
+        },
+        {
+          "line": 1049,
+          "text": "            : 0;"
+        },
+        {
+          "line": 1050,
+          "text": "        placeInstance(inst, symbolId, 'drop', cx, cy, box, offY);"
+        },
+        {
+          "line": 1051,
+          "text": "        renderSoon(); // on screen before the caller blanks its PNG"
+        }
+      ]
+    },
+    {
+      "label": "public geometry inputs",
+      "from": 1720,
+      "to": 1724,
+      "lines": [
+        {
+          "line": 1720,
+          "text": "        playDrop: function (symbolId, cx, cy, box, done, durationMs, fall, opts) { return play('drop', symbolId, cx, cy, box, done, durationMs, fall, opts); },"
+        },
+        {
+          "line": 1721,
+          "text": "        playPop: function (symbolId, cx, cy, box, done) { return play('pop', symbolId, cx, cy, box, done); },"
+        },
+        {
+          "line": 1722,
+          "text": "        // The settle on its own (no drop in front of it) — for previewing the"
+        },
+        {
+          "line": 1723,
+          "text": "        // clip and for idle wobbles on already-landed candies."
+        },
+        {
+          "line": 1724,
+          "text": "        playBounce: function (symbolId, cx, cy, box, done) { return play('bounce', symbolId, cx, cy, box, done); },"
+        }
+      ]
+    }
+  ],
+  "qualifications": [
+    "Exact source bytes were independently verified twice. Returned excerpt line endings are normalized from CRLF to LF; the source SHA identifies the unmodified response bytes.",
+    "No numeric local anchor rectangles were evaluated by this source-only task. Native media/evaluator fixtures must supply the actual valid measurements.",
+    "The complete main placement function is captured. Uncaptured anchor fallback/helper behavior is explicitly bounded; it is not guessed.",
+    "Per-symbol declared tuning matters in addition to SYMBOL_FILL and BIG_SYMBOLS. Runtime global overrides, if any, have precedence.",
+    "No full provider application JS file was persisted; this reference JSON contains scoped semantic facts and the needed source windows only.",
+    "No further GET, demo round, existing index/archive change or runtime/backend modification followed this task."
+  ]
+}

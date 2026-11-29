@@ -1,0 +1,509 @@
+{
+  "schema": "zplay.mineisland2.mobile-rounds-summary/v1",
+  "evidenceType": "current official nonredeemable public DEMO reference; not a released ZPLAY game",
+  "startedAt": "2026-11-29T01:49:05.246Z",
+  "finishedAt": "2026-11-29T01:50:21.719Z",
+  "elapsedMs": 76473,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "officialProductPage": "https://www.smartsoftgaming.com/games/mine-island2",
+  "launcher": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=MineIsland2&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+  "dedicatedMobileFrame": "https://eu-server.ssgportal.com/Games/Mobile/OtherGames/MineIsland2/Board.aspx",
+  "modeGuard": {
+    "currency": "DMO",
+    "launcherToken": "DEMO",
+    "initialBalance": "20,000.00",
+    "initialBet": "0.10",
+    "difficulty": "EASY",
+    "actualTouch": "CDP touchStart / 45ms hold / touchEnd at native hit-tested control center"
+  },
+  "limits": {
+    "acceptedRoundCap": 7,
+    "acceptedRounds": 6,
+    "attemptedPlayTouches": 6,
+    "reasonNoSeventh": "Time budget reached before another round",
+    "anotherRunStarted": false,
+    "noBonusHunting": true,
+    "queueAdvanced": false,
+    "done": false
+  },
+  "acceptedActions": {
+    "PLAY": 6,
+    "JUMP": 10,
+    "COLLECT": 3,
+    "total": 19,
+    "nativeRejected": 0,
+    "uncertain": 0,
+    "wireRequests": 19,
+    "wireResponses": 19
+  },
+  "rounds": [
+    {
+      "ordinal": 1,
+      "accepted": true,
+      "terminal": "collected",
+      "finalBalanceDMO": "20,000.05",
+      "actions": [
+        {
+          "label": "PLAY",
+          "nativeMethod": "bet",
+          "sentAt": "2026-11-29T01:49:13.037Z",
+          "acceptedAt": "2026-11-29T01:49:13.321Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 2,
+          "multiplier": 1.1,
+          "winAmountDMO": 0.11,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:49:16.323Z",
+          "acceptedAt": "2026-11-29T01:49:16.807Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 3,
+          "multiplier": 1.2,
+          "winAmountDMO": 0.12,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:49:19.359Z",
+          "acceptedAt": "2026-11-29T01:49:19.626Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 4,
+          "multiplier": 1.5,
+          "winAmountDMO": 0.15,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "COLLECT",
+          "nativeMethod": "cashout",
+          "sentAt": "2026-11-29T01:49:22.286Z",
+          "acceptedAt": "2026-11-29T01:49:22.570Z",
+          "outcome": "native_response_confirmed",
+          "isWin": null,
+          "positionIndex": null,
+          "multiplier": 1.5,
+          "winAmountDMO": 0.15,
+          "touch": {
+            "x": 195,
+            "y": 669.890625,
+            "heldMs": 45
+          }
+        }
+      ]
+    },
+    {
+      "ordinal": 2,
+      "accepted": true,
+      "terminal": "native_round_ended_before_collect",
+      "finalBalanceDMO": "19,999.95",
+      "actions": [
+        {
+          "label": "PLAY",
+          "nativeMethod": "bet",
+          "sentAt": "2026-11-29T01:49:27.462Z",
+          "acceptedAt": "2026-11-29T01:49:28.011Z",
+          "outcome": "native_response_confirmed",
+          "isWin": false,
+          "positionIndex": 2,
+          "multiplier": 1.1,
+          "winAmountDMO": 0,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        }
+      ]
+    },
+    {
+      "ordinal": 3,
+      "accepted": true,
+      "terminal": "native_round_ended_before_collect",
+      "finalBalanceDMO": "19,999.85",
+      "actions": [
+        {
+          "label": "PLAY",
+          "nativeMethod": "bet",
+          "sentAt": "2026-11-29T01:49:31.990Z",
+          "acceptedAt": "2026-11-29T01:49:32.229Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 2,
+          "multiplier": 1.1,
+          "winAmountDMO": 0.11,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:49:35.062Z",
+          "acceptedAt": "2026-11-29T01:49:35.547Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 3,
+          "multiplier": 1.2,
+          "winAmountDMO": 0.12,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:49:37.815Z",
+          "acceptedAt": "2026-11-29T01:49:38.479Z",
+          "outcome": "native_response_confirmed",
+          "isWin": false,
+          "positionIndex": 4,
+          "multiplier": 1.5,
+          "winAmountDMO": 0,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        }
+      ]
+    },
+    {
+      "ordinal": 4,
+      "accepted": true,
+      "terminal": "collected",
+      "finalBalanceDMO": "19,999.90",
+      "actions": [
+        {
+          "label": "PLAY",
+          "nativeMethod": "bet",
+          "sentAt": "2026-11-29T01:49:43.227Z",
+          "acceptedAt": "2026-11-29T01:49:43.695Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 2,
+          "multiplier": 1.1,
+          "winAmountDMO": 0.11,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:49:45.675Z",
+          "acceptedAt": "2026-11-29T01:49:45.909Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 3,
+          "multiplier": 1.2,
+          "winAmountDMO": 0.12,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:49:48.491Z",
+          "acceptedAt": "2026-11-29T01:49:48.718Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 4,
+          "multiplier": 1.5,
+          "winAmountDMO": 0.15,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "COLLECT",
+          "nativeMethod": "cashout",
+          "sentAt": "2026-11-29T01:49:51.495Z",
+          "acceptedAt": "2026-11-29T01:49:51.845Z",
+          "outcome": "native_response_confirmed",
+          "isWin": null,
+          "positionIndex": null,
+          "multiplier": 1.5,
+          "winAmountDMO": 0.15,
+          "touch": {
+            "x": 195,
+            "y": 669.890625,
+            "heldMs": 45
+          }
+        }
+      ]
+    },
+    {
+      "ordinal": 5,
+      "accepted": true,
+      "terminal": "collected",
+      "finalBalanceDMO": "19,999.95",
+      "actions": [
+        {
+          "label": "PLAY",
+          "nativeMethod": "bet",
+          "sentAt": "2026-11-29T01:49:56.562Z",
+          "acceptedAt": "2026-11-29T01:49:57.119Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 2,
+          "multiplier": 1.1,
+          "winAmountDMO": 0.11,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:49:59.295Z",
+          "acceptedAt": "2026-11-29T01:49:59.504Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 3,
+          "multiplier": 1.2,
+          "winAmountDMO": 0.12,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:50:01.662Z",
+          "acceptedAt": "2026-11-29T01:50:01.910Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 4,
+          "multiplier": 1.5,
+          "winAmountDMO": 0.15,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "COLLECT",
+          "nativeMethod": "cashout",
+          "sentAt": "2026-11-29T01:50:05.135Z",
+          "acceptedAt": "2026-11-29T01:50:05.731Z",
+          "outcome": "native_response_confirmed",
+          "isWin": null,
+          "positionIndex": null,
+          "multiplier": 1.5,
+          "winAmountDMO": 0.15,
+          "touch": {
+            "x": 195,
+            "y": 669.890625,
+            "heldMs": 45
+          }
+        }
+      ]
+    },
+    {
+      "ordinal": 6,
+      "accepted": true,
+      "terminal": "native_round_ended_before_collect",
+      "finalBalanceDMO": "19,999.85",
+      "actions": [
+        {
+          "label": "PLAY",
+          "nativeMethod": "bet",
+          "sentAt": "2026-11-29T01:50:10.663Z",
+          "acceptedAt": "2026-11-29T01:50:11.244Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 2,
+          "multiplier": 1.1,
+          "winAmountDMO": 0.11,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:50:13.894Z",
+          "acceptedAt": "2026-11-29T01:50:14.122Z",
+          "outcome": "native_response_confirmed",
+          "isWin": true,
+          "positionIndex": 3,
+          "multiplier": 2.2,
+          "winAmountDMO": 0.22,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        },
+        {
+          "label": "JUMP",
+          "nativeMethod": "makeMove",
+          "sentAt": "2026-11-29T01:50:16.815Z",
+          "acceptedAt": "2026-11-29T01:50:17.118Z",
+          "outcome": "native_response_confirmed",
+          "isWin": false,
+          "positionIndex": 4,
+          "multiplier": 2.8,
+          "winAmountDMO": 0,
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          }
+        }
+      ]
+    }
+  ],
+  "balanceReconciliation": {
+    "currency": "DMO",
+    "initialCents": 2000000,
+    "stakeCents": 60,
+    "acceptedCashoutCreditCents": 45,
+    "finalCents": 1999985,
+    "matches": true,
+    "cashoutCreditsConfirmedByNativeReplyAndLaterNativeBalance": true,
+    "paidETBActions": 0,
+    "PlayerActions": 0,
+    "autoplayStarts": 0
+  },
+  "nativeAudio": {
+    "observation": "Native Howler play/end callbacks and loaded/playing state; audible output was not independently listened to",
+    "eventCounts": {
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3": {
+        "native_play": 16,
+        "native_end": 16
+      },
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3": {
+        "native_play": 6,
+        "native_end": 6
+      },
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3": {
+        "native_play": 4,
+        "native_end": 4
+      },
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3": {
+        "native_play": 5,
+        "native_end": 5
+      },
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3": {
+        "native_play": 5,
+        "native_end": 5
+      },
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Win.mp3": {
+        "native_play": 3,
+        "native_end": 3
+      },
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Lose.mp3": {
+        "native_play": 3,
+        "native_end": 3
+      },
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/PlatformCrack.mp3": {
+        "native_play": 3,
+        "native_end": 3
+      },
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/AllCharge.mp3": {
+        "native_play": 1,
+        "native_end": 1
+      }
+    },
+    "playEvents": 46,
+    "endEvents": 46,
+    "loadedHowlsAtEnd": 10,
+    "backgroundStillPlayingInVisibleFinalState": [
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Background.mp3"
+    ]
+  },
+  "nativeAnimation": {
+    "observedTrackNames": [
+      "Jump1",
+      "Jump1frame",
+      "Jump2",
+      "Jump3",
+      "Jump3turn"
+    ],
+    "capturedNativeFrames": [
+      "round-1-play.jpg",
+      "round-1-collect.jpg",
+      "final-native-state.jpg"
+    ],
+    "frameObservations": [
+      "Round1 PLAY frame shows the native kangaroo airborne toward the1.1x platform and native DMO debit.",
+      "Round1 COLLECT frame shows native YOU WON0.15 DMO, YOUR BET0.10 DMO,1.50x and credited20,000.05 DMO.",
+      "Final frame shows native PLAY, no active round, own board/control artwork and19,999.85 DMO."
+    ]
+  },
+  "distinctNaturalObservation": {
+    "round": 6,
+    "facts": [
+      "Position3 returned2.2x/0.22 DMO; earlier accepted position3 replies in this run returned1.2x/0.12 DMO.",
+      "Native AllCharge.mp3 play/end occurred in round6.",
+      "Next position4 reply returned IsWin=false, WinAmount0, CurrentMultiplayerX2.8."
+    ],
+    "limitations": [
+      "Boosts/IsBoostActivated existed as response keys but their values were not retained by the bounded observer.",
+      "Do not infer the cause, probabilities or bonus rules from this sequence.",
+      "No portal activation was observed in the sampled action states; complete portal behavior remains unverified."
+    ]
+  },
+  "missingPublicAssetsDuringNativeLoadingOrActions": [],
+  "finalState": {
+    "canStart": true,
+    "activeRound": false,
+    "autoplayActive": false,
+    "label": "PLAY",
+    "balanceDMO": "19,999.85"
+  },
+  "boundaries": [
+    "This records six accepted rounds, not seven. The one script reached its time budget after all six had settled; no uncertain request was retried.",
+    "Three native losing outcomes were accepted round outcomes, not rejected commands.",
+    "Native promise observers returned the same original promise and never invoked game methods directly; all19 actions originated from actual touch handlers.",
+    "No Player session, paid action, wallet/backend/runtime or Git mutation was performed.",
+    "All previous mobile72 indexes, source media and archives remain frozen.",
+    "No game completion or queue advancement follows from these reference observations."
+  ],
+  "executionSource": {
+    "file": "run-mobile-rounds.mjs",
+    "sourceSha256": "b389a81e6655e338ea43140d93241e7be2ec75f5427c8ee05d176d8e87af86fe",
+    "executedFunctionSha256": "e36e85bd16c45cf9eda527068a50cd94e111a4cc859567985a43f745e4825e58"
+  },
+  "detailFile": "round-actions.json"
+}
