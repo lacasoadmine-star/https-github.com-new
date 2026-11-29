@@ -1,8 +1,15 @@
 // Independent presentation geometry. Outcome and wallet values stay server-owned.
+// The current 390px official portrait fits each untrimmed 200px symbol to
+// 149px, with source origins (71,118), an 82px column pitch and 74.5px row
+// pitch. Convert those measured pixels to the existing 420px cabinet space;
+// the 26px page header is outside the canvas.
+const portraitUnit=420/390;
+const portraitReels={x:71*portraitUnit,y:(118-26)*portraitUnit,columnStep:82*portraitUnit,rowStep:74.5*portraitUnit,width:149*portraitUnit,height:149*portraitUnit};
 export const HABESHA_PORTRAIT = Object.freeze({
  width:420,height:900,landscape:false,
- board:{x:86,y:105,width:315,height:315},
- grid:{x:100,y:151,width:288,height:235},
+ board:{x:86,y:102.3,width:315,height:315},
+ grid:{x:portraitReels.x+(portraitReels.width-portraitReels.columnStep)/2,y:portraitReels.y+(portraitReels.height-portraitReels.rowStep)/2,width:portraitReels.columnStep*3,height:portraitReels.rowStep*3},
+ reels:portraitReels,
  logo:{x:125,y:65,width:235,height:73},
  multiplier:{x:18,y:155,width:78,height:226},
  multiplierBorder:{x:20,y:158,width:74,height:220},
@@ -18,7 +25,14 @@ export const HABESHA_LANDSCAPE = Object.freeze({
  multiplierBorder:{x:312.25+15*510/811,y:149.25+20*510/811,width:219*510/811,height:532*510/811},
  values:{x:312.25+65*510/811,y:149.25+70*510/811,width:145*510/811,height:100*510/811,step:170*510/811}
 });
-export function habeshaLayout(width,height){return width>height?HABESHA_LANDSCAPE:HABESHA_PORTRAIT;}
+export function habeshaLayout(width,height){return width>height?HABESHA_LANDSCAPE:width>0&&height>0?{...HABESHA_PORTRAIT,height:HABESHA_PORTRAIT.width*height/width}:HABESHA_PORTRAIT;}
+
+// Extracted atlas PNGs retain their original sourceSize canvas. A trim is a
+// source offset, never a request to resize each symbol to fill a whole cell.
+export function habeshaSpriteRegion(meta,box){
+ const source=meta.sourceSize,trim=meta.spriteSourceSize,sx=box.width/source.w,sy=box.height/source.h;
+ return [trim.x,trim.y,trim.w,trim.h,box.x+trim.x*sx,box.y+trim.y*sy,trim.w*sx,trim.h*sy];
+}
 
 // Normal numbers and their glowing counterparts have different source sizes.
 // Both use the cabinet's source-pixel scale; each window clips its own layer.

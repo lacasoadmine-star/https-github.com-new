@@ -4,11 +4,16 @@ const decimalPattern='[0-9]+(?:\\.[0-9]{1,2})?';
 
 export function installOfficialAutoBetPresentation(document,gameId){
  if(gameId!=='habesha_fortune_5_native')return null;
- const win=document.defaultView,events=new AbortController();
+ const win=document.defaultView,events=new AbortController(),images=[];let disposed=false;
  const listen=(node,event,fn)=>node.addEventListener(event,fn,{signal:events.signal});
  const auto=document.getElementById('auto-dialog'),settings=document.getElementById('settings'),bets=document.getElementById('bets'),options=document.getElementById('bet-options'),machine=document.getElementById('machine');
  if(!auto||!settings||!bets||!options||!machine)return null;
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./official-auto-bet.css',import.meta.url).href;document.head.append(css);
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('./official-auto-bet.css',import.meta.url).href;
+ const stylesheetReady=new Promise((resolve,reject)=>{
+  listen(css,'load',resolve);listen(css,'error',()=>reject(Error('HABESHA_DIALOG_STYLES_UNAVAILABLE')));
+  events.signal.addEventListener('abort',()=>reject(Error('HABESHA_DIALOG_DISPOSED')),{once:true});
+ });
+ document.head.append(css);
  auto.classList.add('official-auto','official-auto-habesha');
  auto.setAttribute('aria-label','Autoplay');auto.replaceChildren();
  const stage=document.createElement('div');stage.className='official-auto-stage';stage.tabIndex=-1;stage.setAttribute('autofocus','');auto.append(stage);
@@ -59,10 +64,34 @@ export function installOfficialAutoBetPresentation(document,gameId){
  const resize=new win.ResizeObserver(fit);resize.observe(machine);listen(win,'resize',fit);
  listen(options,'click',event=>{if(event.target.closest('button[data-bet]:not(:disabled)'))settings.close();});
  for(const dialog of [auto,settings])listen(dialog,'click',event=>{if(event.target!==dialog)return;const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();});
- const ready=fetch(new URL('./habesha-art.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('HABESHA_DIALOG_ASSETS_UNAVAILABLE');return r.json();}).then(art=>{
-  const sprites=Object.values(art.sprites);
-  for(const entry of sprites.filter(s=>s.name.startsWith('AutoPlay/')))auto.style.setProperty('--native-'+entry.name.replace('AutoPlay/','').replace(/[A-Z]/g,(letter,index)=>(index?'-':'')+letter.toLowerCase()),'url("'+new URL(entry.path,import.meta.url).href+'")');
-  for(const name of ['Button','ButtonActive','Popup','Up','Down']){const entry=sprites.find(s=>s.name==='Bets/'+name);if(!entry)throw Error('HABESHA_BET_ASSET_MISSING:'+name);settings.style.setProperty('--native-bet-'+name.replace(/[A-Z]/g,(letter,index)=>(index?'-':'')+letter.toLowerCase()),'url("'+new URL(entry.path,import.meta.url).href+'")');}
+ // A hidden dialog does not fetch its CSS backgrounds merely because its URL
+ // variables are assigned. Decode every normal/active asset before boot can
+ // advertise ready, including controls revealed only after the first gesture.
+ const artworkReady=fetch(new URL('./habesha-art.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('HABESHA_DIALOG_ASSETS_UNAVAILABLE');return r.json();}).then(async art=>{
+  if(disposed)return;
+  const sprites=new Map(Object.values(art.sprites).map(entry=>[entry.name,entry])),pending=[];
+  const groups=[
+   [auto,'--native-','AutoPlay',['Popup','Close','CloseHover','Button','ButtonActive','Line','Checkbox','CheckboxActive','CheckboxIcon','CheckboxIconActive','Input','InputActive','Save','SaveHover']],
+   [settings,'--native-bet-','Bets',['Button','ButtonActive','Popup','Up','Down']]
+  ];
+  for(const [,,group,names]of groups)for(const name of names)if(!sprites.has(group+'/'+name))throw Error('HABESHA_'+(group==='AutoPlay'?'AUTO':'BET')+'_ASSET_MISSING:'+name);
+  for(const [target,prefix,group,names]of groups){
+   for(const name of names){
+    const entry=sprites.get(group+'/'+name);
+    const url=new URL(entry.path,import.meta.url).href;
+    target.style.setProperty(prefix+name.replace(/[A-Z]/g,(letter,index)=>(index?'-':'')+letter.toLowerCase()),'url("'+url+'")');
+    const image=new win.Image();images.push(image);image.src=url;
+    pending.push(image.decode().then(()=>{if(!image.naturalWidth||!image.naturalHeight)throw Error('HABESHA_DIALOG_IMAGE_UNAVAILABLE:'+entry.name);}));
+   }
+  }
+  await Promise.all(pending);
+ });
+ const fontsReady=stylesheetReady.then(()=>Promise.all(['Habesha Intro Caps','Habesha Intro Regular'].map(async family=>{
+  const loaded=await document.fonts.load('20px "'+family+'"');
+  if(!loaded.length)throw Error('HABESHA_DIALOG_FONT_UNAVAILABLE:'+family);
+ })));
+ const ready=Promise.all([artworkReady,fontsReady]).then(()=>{
+  if(disposed)return;
   auto.dataset.nativeDialogReady='true';settings.dataset.nativeBetReady='true';
  });
  fit();updateBetOptions();
@@ -76,5 +105,5 @@ export function installOfficialAutoBetPresentation(document,gameId){
    value[name]=input.value;
   }
   return value;
- },destroy(){events.abort();observer.disconnect();betObserver.disconnect();resize.disconnect();css.remove();}};
+ },destroy(){disposed=true;events.abort();observer.disconnect();betObserver.disconnect();resize.disconnect();css.remove();images.length=0;delete auto.dataset.nativeDialogReady;delete settings.dataset.nativeBetReady;}};
 }

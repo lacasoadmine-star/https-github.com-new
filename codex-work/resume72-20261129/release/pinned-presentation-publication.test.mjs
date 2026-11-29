@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 import {PINNED_PUBLICATION_TARGETS, PINNED_PUBLICATION_BASELINES, pinnedRuntimeConfiguration, hashPinnedModuleBase64, hashPinnedModuleBytes,
   parsePinnedWorkerMultipart, createPinnedModulePatchStream, stagePinnedPresentationUpdate,
   verifyPinnedPresentation, publishVerifiedPinnedPresentation, verifyPublishedPinnedPresentation}
@@ -37,6 +38,8 @@ const baselineId = '476e7cda-998a-4623-85ee-05f8573819d4';
 const baselineDeploymentId = '177cb820-60c8-4fac-8971-36e69c74b2ab';
 const verified489 = Object.freeze({id:'c709dac6-bafb-4255-a665-74abc332ec37',number:489,
   deploymentId:'908826dd-6ae5-4620-a2c3-0112ecf1b44b'});
+const verified490 = Object.freeze({id:'4e121f6e-c168-4c2c-a311-15efa80b8ed2',number:490,
+  deploymentId:'6f767b5d-c33c-461a-8d32-e8149a182e9c'});
 const stagedId = '11111111-2222-4333-8444-555555555555';
 const publishedId = '66666666-7777-4888-8999-aaaaaaaaaaaa';
 const otherId = 'bbbbbbbb-cccc-4ddd-8eee-ffffffffffff';
@@ -434,21 +437,62 @@ test('standalone verification is read-only and validates the full staged snapsho
   assert.equal(f.requests.every(request => request.method === 'GET'), true); checkNoActivation(f);
 });
 
-test('baseline allowlist contains only the historical 488 and independently verified 489 triples',()=>{
+test('baseline allowlist contains only the historical 488 and independently verified 489/490 triples',()=>{
   assert.deepEqual(PINNED_PUBLICATION_BASELINES,[
-    {id:baselineId,number:488,deploymentId:baselineDeploymentId},verified489,
+    {id:baselineId,number:488,deploymentId:baselineDeploymentId},verified489,verified490,
   ]);
   assert.ok(Object.isFrozen(PINNED_PUBLICATION_BASELINES));
   assert.ok(PINNED_PUBLICATION_BASELINES.every(Object.isFrozen));
 });
 
-test('verified baseline 489 progresses to 490 with full staging, activation and independent post-read proofs',async()=>{
-  const f=fixture(['native74nextpairr1/release-pins.mjs'],verified489),original=structuredClone(f.old);
+test('saved 490 baseline is exactly 489 plus the two independently published replacement pins',async()=>{
+  const [before,after,staged,activation,post]=await Promise.all([
+    'baseline-489.json','baseline-490.json','staged-490.json','activation-490.json','post-activation-490.json',
+  ].map(async name=>JSON.parse(await readFile(new URL(name,import.meta.url),'utf8'))));
+  const expectedInventorySha256='c18faa642675c5cc2bc1f2607254f76a0d96fc93bd7db5799e27893520331b9a';
+  const expectedConfigurationSha256='8350ac8a572c0de42a66d33ce4fe873d3adc129cfe67d67d3815706b9f804ff9';
+  const expectedEntrySha256='e2ec875958d25aac7d0eafc08cdedfc67f287c87b548c1b781e6201ed7e2b491';
+  assert.equal(before.baseline.id,verified489.id);assert.equal(before.baseline.number,489);
+  assert.equal(hash(JSON.stringify(before.inventory)),before.baseline.inventorySha256);
+  assert.equal(staged.baselineId,verified489.id);assert.equal(staged.baselineNumber,489);
+  assert.equal(staged.baselineDeploymentId,verified489.deploymentId);
+  assert.equal(staged.id,verified490.id);assert.equal(staged.number,490);
+  assert.equal(staged.maximumBytes,66967960);assert.equal(staged.changedModules,2);assert.equal(staged.retainedModules,432);
+  assert.deepEqual(staged.replacementPins.map(pin=>pin.name),[
+    'native74nextpairr1/handler.mjs','native74nextpairr1/release-pins.mjs',
+  ]);
+  const replacements=new Map(staged.replacementPins.map(pin=>[pin.name,pin]));
+  assert.deepEqual(after.inventory,before.inventory.map(pin=>replacements.get(pin.name)||pin));
+  assert.equal(after.inventory.length,434);assert.equal(new Set(after.inventory.map(pin=>pin.name)).size,434);
+  assert.deepEqual(after.inventory.map(pin=>pin.name),before.inventory.map(pin=>pin.name));
+  assert.equal(hash(JSON.stringify(after.inventory)),expectedInventorySha256);
+  assert.equal(after.inventory.reduce((sum,pin)=>sum+pin.bytes,0),66956367);
+  assert.equal(hash(JSON.stringify(before.inventory.filter(pin=>!replacements.has(pin.name)))),staged.retainedInventorySha256);
+  assert.deepEqual(after.baseline,{id:verified490.id,number:490,mainModule:main,moduleCount:434,totalBytes:66956367,
+    inventorySha256:expectedInventorySha256,configurationSha256:expectedConfigurationSha256,entrySha256:expectedEntrySha256});
+  assert.equal(before.baseline.configurationSha256,expectedConfigurationSha256);
+  assert.equal(before.baseline.entrySha256,expectedEntrySha256);
+  assert.equal(after.inventory.find(pin=>pin.name===main).sha256,expectedEntrySha256);
+  for(const [envelope,proof]of [[activation,activation.preActivationReadback],[post,post.postActivationReadback]]){
+    assert.equal(envelope.activated,true);assert.equal(envelope.trafficPercent,100);assert.equal(envelope.deploymentId,verified490.deploymentId);
+    assert.equal(proof.verified,true);assert.equal(proof.id,verified490.id);assert.equal(proof.version,490);
+    assert.equal(proof.moduleCount,434);assert.equal(proof.totalBytes,66956367);assert.equal(proof.retainedModuleCount,432);
+    assert.equal(proof.inventorySha256,expectedInventorySha256);assert.equal(proof.runtimeSha256,expectedConfigurationSha256);
+    assert.equal(proof.immutableResourcePinsVerified,staged.resources.length);assert.equal(proof.resourceSetSha256,staged.resourceSetSha256);
+  }
+  assert.equal(after.verifiedAt,post.postActivationReadback.verifiedAt);
+});
+
+for(const verified of [verified489,verified490]){
+const adjacent=verified===verified489?verified490:verified489;
+test('verified baseline '+verified.number+' progresses to '+(verified.number+1)+' with full staging, activation and independent post-read proofs',async()=>{
+  const target=verified===verified490?'native72dedicatedr1/release-pins.mjs':'native74nextpairr1/release-pins.mjs';
+  const f=fixture([target],verified),original=structuredClone(f.old);
   const start=digestStreams.length;
   f.staged=await stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan);
   assert.equal(digestStreams.length-start,434);
-  assert.equal(f.staged.baselineId,verified489.id);assert.equal(f.staged.baselineNumber,489);
-  assert.equal(f.staged.baselineDeploymentId,verified489.deploymentId);assert.equal(f.staged.number,490);
+  assert.equal(f.staged.baselineId,verified.id);assert.equal(f.staged.baselineNumber,verified.number);
+  assert.equal(f.staged.baselineDeploymentId,verified.deploymentId);assert.equal(f.staged.number,verified.number+1);
   assert.equal(f.staged.moduleCount,434);assert.equal(f.staged.changedModules,1);assert.equal(f.staged.retainedModules,433);
   assert.equal(f.staged.maximumBytes,66967960);assert.equal(f.staged.activated,false);
   assert.deepEqual(f.old,original);
@@ -457,71 +501,77 @@ test('verified baseline 489 progresses to 490 with full staging, activation and 
   assert.equal(f.requests.filter(request=>request.path.includes('/values/')).length,f.plan.resources.length);
   f.requests.length=0;
   const publication=await publish(f);
-  assert.equal(publication.preActivationReadback.version,490);assert.equal(publication.preActivationReadback.moduleCount,434);
+  assert.equal(publication.preActivationReadback.version,verified.number+1);assert.equal(publication.preActivationReadback.moduleCount,434);
   assert.equal(publication.preActivationReadback.retainedModuleCount,433);
   assert.equal(publication.preActivationReadback.immutableResourcePinsVerified,f.plan.resources.length);
   assert.equal(f.posts,1);assert.equal(publication.postActivationReadbackRequired,true);
-  assert.ok(f.requests.some(request=>request.path.endsWith('/versions/'+verified489.id)&&!request.query?.include),'omitted staged migration tag must be checked against baseline 489');
+  assert.ok(f.requests.some(request=>request.path.endsWith('/versions/'+verified.id)&&!request.query?.include),'omitted staged migration tag must be checked against the exact baseline');
   f.requests.length=0;
   const final=await verifyPublishedPinnedPresentation(f.cloudflare,'fixture-account',{staged:f.staged,deploymentId:publication.deploymentId});
-  assert.equal(final.postActivationReadback.version,490);assert.equal(final.postActivationReadback.verified,true);
+  assert.equal(final.postActivationReadback.version,verified.number+1);assert.equal(final.postActivationReadback.verified,true);
   assert.equal(final.postActivationReadback.inventorySha256,f.staged.inventorySha256);
   assert.equal(f.requests.filter(request=>request.query?.include==='modules').length,1);assert.equal(f.posts,1);
 });
 
-test('489 plan rejects unknown and mixed identity/number/deployment triples before any request',async()=>{
+test(verified.number+' plan rejects unknown and mixed identity/number/deployment triples before any request',async()=>{
   for(const change of [
     f=>{f.plan.baseline.id=otherId;},
-    f=>{f.plan.baseline.number=488;},
-    f=>{f.plan.baseline.number=490;},
+    f=>{f.plan.baseline.number=verified.number-1;},
+    f=>{f.plan.baseline.number=verified.number+1;},
     f=>{f.plan.deploymentId=baselineDeploymentId;},
     f=>{f.plan.deploymentId=otherId;},
     f=>{f.plan.baseline.id=baselineId;},
+    f=>{f.plan.baseline.id=adjacent.id;},
+    f=>{f.plan.deploymentId=adjacent.deploymentId;},
   ]){
-    const f=fixture(undefined,verified489);change(f);
+    const f=fixture(undefined,verified);change(f);
     await assert.rejects(()=>stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan),/PUBLICATION_PLAN/);
     assert.equal(f.requests.length,0);assert.equal(f.patches,0);checkNoActivation(f);
   }
 });
 
-test('489 progression retains full module, runtime, KV, byte-budget and live-lease stage guards',async()=>{
+test(verified.number+' progression retains full module, runtime, KV, byte-budget and live-lease stage guards',async()=>{
   for(const change of [
     f=>{f.old.modules[20].content_base64=Buffer.from('changed retained body').toString('base64');},
     f=>{f.old.modules.pop();},
     f=>{f.old.bindings[1].text='runtime changed';},
+    f=>{f.old.bindings.pop();},
     f=>{f.resources.delete(f.plan.resources[0].key);},
     f=>{f.plan.maximumBytes++;},
     f=>{f.activeId=baselineId;f.deploymentId=baselineDeploymentId;},
     f=>{f.old.number=488;},
   ]){
-    const f=fixture(undefined,verified489);change(f);
+    const f=fixture(undefined,verified);change(f);
     await assert.rejects(()=>stagePinnedPresentationUpdate(f.cloudflare,'fixture-account',f.plan));
     assert.equal(f.patches,0);checkNoActivation(f);
   }
 });
 
-test('489 expected records reject mismatched ancestry, baseline reuse and non-forward version numbers',async()=>{
+test(verified.number+' expected records reject mismatched ancestry, baseline reuse and non-forward version numbers',async()=>{
   for(const change of [
     f=>{f.staged.baselineNumber=488;},
     f=>{f.staged.baselineDeploymentId=baselineDeploymentId;},
     f=>{f.staged.baselineId=otherId;},
-    f=>{f.staged.id=verified489.id;},
-    f=>{f.staged.number=489;},
+    f=>{f.staged.id=verified.id;},
+    f=>{f.staged.number=verified.number;},
+    f=>{f.staged.baselineNumber=adjacent.number;},
+    f=>{f.staged.baselineDeploymentId=adjacent.deploymentId;},
   ]){
-    const f=await stagedFixture(verified489);change(f);
+    const f=await stagedFixture(verified);change(f);
     await assert.rejects(()=>publish(f),/PUBLICATION_EXPECTED/);
     assert.equal(f.requests.length,0);checkNoActivation(f);
   }
 });
 
-test('489 activation retains full retained-body, configuration, resource and current-baseline checks',async()=>{
+test(verified.number+' activation retains full retained-body, configuration, resource and current-baseline checks',async()=>{
   for(const change of [
     f=>{f.candidate.modules[30].content_base64=Buffer.from('altered retained body').toString('base64');},
     f=>{f.candidate.observability.enabled=false;},
     f=>{f.resources.set(f.staged.resources[0].key,'corrupt resource');},
     f=>{f.staged.baselineId=baselineId;f.staged.baselineNumber=488;f.staged.baselineDeploymentId=baselineDeploymentId;},
   ]){
-    const f=await stagedFixture(verified489);change(f);
+    const f=await stagedFixture(verified);change(f);
     await assert.rejects(()=>publish(f));checkNoActivation(f);
   }
 });
+}

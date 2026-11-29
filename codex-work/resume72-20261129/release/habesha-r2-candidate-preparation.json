@@ -1,0 +1,2095 @@
+{
+  "schema": "zplay/habesha-candidate-preparation/v1",
+  "release": "zplay-native-machines-20261129-habesha-r2",
+  "sourceRelease": "zplay-native-machines-20261129-habesha-r1",
+  "inputFile": "/workspace/scratch/468f357276da/habesha-candidate-v3/habesha-candidate-input-v3.json",
+  "scriptFile": "/workspace/scratch/468f357276da/habesha-candidate-v3/habesha-candidate-qa-v3.js",
+  "inputBytes": 462266,
+  "scriptBytes": 489860,
+  "scriptSha256": "6f7071e751475376e3bca12502f16b9bee171bcb337207189af498726f25e7cc",
+  "inputSha256": "f5ab70bd5b481d5910f17a590dcb6658c8c294159f3938a684fccbf049038de7",
+  "maximumScriptBytes": 524288,
+  "targetScriptBytes": 200000,
+  "inlineFiles": 39,
+  "inlineTextBytes": 100032,
+  "inlinePngBytes": 196007,
+  "encodedInlineBodyBytes": 361420,
+  "mappedPublicFiles": 216,
+  "manifestPin": {
+    "release": "zplay-native-machines-20261129-habesha-r2",
+    "size": 88597,
+    "sha256": "28ff11529f8f5e844fa4c1c6ed60616f56fac4504180bd508fb85528c53d7bd7"
+  },
+  "liveManifestPins": {
+    "habesha": {
+      "release": "zplay-native-machines-20261129-habesha-r1",
+      "size": 76210,
+      "sha256": "4e64eaff9e7eddb33e08af95d63e5a06c85fc222e62966faeb8ec326d60c84c6"
+    },
+    "shared": {
+      "release": "zplay-native-shared-20261129-r1",
+      "size": 2523,
+      "sha256": "6d2b45a1a8afc6da87441b2e510af7b18a64d5adbc2e3a8f814f3ba1f0bd60ca"
+    }
+  },
+  "budgetExplanation": "Exact changed candidate UTF-8 source and newly pinned PNG sprites exceed the 200 KB target; all other files use R1 GETs, and the complete script remains within the explicit 512 KiB ceiling.",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 360,
+      "height": 800
+    },
+    {
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "financialScenarioRuns": 1,
+  "expectedFixtureSpinPosts": 2,
+  "expectedAcceptedFixtureRounds": 1,
+  "productionTransactions": 0,
+  "networkCalls": 0,
+  "document": {
+    "size": 8557,
+    "sha256": "e1e3e9e035252b2198b3230d3c8100769ac47b1138d1b9abdb3984240505aac2",
+    "type": "text/html; charset=utf-8"
+  },
+  "mapping": [
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/contract.mjs",
+      "size": 434,
+      "sha256": "b2783a5748c76fe1c1601c2687d98a1dfd021babe01be720b4ac885294067ed2",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/contract.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/controller.mjs",
+      "size": 949,
+      "sha256": "208be874bee28e0226397e10ac4caabb566b52b13a19012174d3b6553bde8a3b",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/controller.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-00318ab306d474bd61f9b9e60168bd4cc06184ca829eb89584256db0a1380e32.txt",
+      "size": 34678,
+      "sha256": "00318ab306d474bd61f9b9e60168bd4cc06184ca829eb89584256db0a1380e32",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-00318ab306d474bd61f9b9e60168bd4cc06184ca829eb89584256db0a1380e32.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-0139d3c9130afe96495419e0edaedd7ffd8ac19cf24cbc9ba44c38ec529a355a.png",
+      "size": 11792,
+      "sha256": "0139d3c9130afe96495419e0edaedd7ffd8ac19cf24cbc9ba44c38ec529a355a",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-0139d3c9130afe96495419e0edaedd7ffd8ac19cf24cbc9ba44c38ec529a355a.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-04b2332894f67619570c0112a195f5f6a15bd28fe95f9c89c7f2ebb7f366f1f2.json",
+      "size": 42163,
+      "sha256": "04b2332894f67619570c0112a195f5f6a15bd28fe95f9c89c7f2ebb7f366f1f2",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-04b2332894f67619570c0112a195f5f6a15bd28fe95f9c89c7f2ebb7f366f1f2.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-05d568203bda4eac1dc994b939028dca81524e41fd7e87c530878e287de66fa5.png",
+      "size": 10706,
+      "sha256": "05d568203bda4eac1dc994b939028dca81524e41fd7e87c530878e287de66fa5",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-05d568203bda4eac1dc994b939028dca81524e41fd7e87c530878e287de66fa5.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-087bb191cbf9965e4f654a260708d50c53c6e0b7f07cca3900478c80492b564b.png",
+      "size": 20556,
+      "sha256": "087bb191cbf9965e4f654a260708d50c53c6e0b7f07cca3900478c80492b564b",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-087bb191cbf9965e4f654a260708d50c53c6e0b7f07cca3900478c80492b564b.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87.mp3",
+      "size": 28322,
+      "sha256": "09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-0af70a0e7e66d10bb0dc71a30112f142ff190dc7c2ee892e18a822b9d56d35fc.png",
+      "size": 26202,
+      "sha256": "0af70a0e7e66d10bb0dc71a30112f142ff190dc7c2ee892e18a822b9d56d35fc",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-0af70a0e7e66d10bb0dc71a30112f142ff190dc7c2ee892e18a822b9d56d35fc.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-0c4a32b1b43d1ee62a5416bc362d6bc56fb22edb19f8eff3fb14a69a1a7b4558.png",
+      "size": 69487,
+      "sha256": "0c4a32b1b43d1ee62a5416bc362d6bc56fb22edb19f8eff3fb14a69a1a7b4558",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-0c4a32b1b43d1ee62a5416bc362d6bc56fb22edb19f8eff3fb14a69a1a7b4558.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5.mp3",
+      "size": 2096626,
+      "sha256": "0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-0e452c7c7a1a67e54aee3bd31a7b57786eae7d9362a240b69ff04b12e60c8d1e.png",
+      "size": 5162,
+      "sha256": "0e452c7c7a1a67e54aee3bd31a7b57786eae7d9362a240b69ff04b12e60c8d1e",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-0e452c7c7a1a67e54aee3bd31a7b57786eae7d9362a240b69ff04b12e60c8d1e.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-1052bf1cc0e21dcb5450389b442d87e01fa3c88ceec2f033dfce810975005b4c.png",
+      "size": 4046,
+      "sha256": "1052bf1cc0e21dcb5450389b442d87e01fa3c88ceec2f033dfce810975005b4c",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-1052bf1cc0e21dcb5450389b442d87e01fa3c88ceec2f033dfce810975005b4c.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-134a7da911c1a9eb387073a0a9ea0c23b154462d06a36ebee02da01bb2dc2896.png",
+      "size": 14186,
+      "sha256": "134a7da911c1a9eb387073a0a9ea0c23b154462d06a36ebee02da01bb2dc2896",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-134a7da911c1a9eb387073a0a9ea0c23b154462d06a36ebee02da01bb2dc2896.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-13cd3f8362d4cfe42d8fb8b8a14dd332604ddd1c2180d582f68b0672bd4cf576.png",
+      "size": 603,
+      "sha256": "13cd3f8362d4cfe42d8fb8b8a14dd332604ddd1c2180d582f68b0672bd4cf576",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-13cd3f8362d4cfe42d8fb8b8a14dd332604ddd1c2180d582f68b0672bd4cf576.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-16eb70fa26d31512e81d7a593a43a862dbbcbfd6670139fcb875fd2acdbf4462.png",
+      "size": 1995,
+      "sha256": "16eb70fa26d31512e81d7a593a43a862dbbcbfd6670139fcb875fd2acdbf4462",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-16eb70fa26d31512e81d7a593a43a862dbbcbfd6670139fcb875fd2acdbf4462.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-1914c1a579315ed5502b5d321518c0b353751ecd30a08145bb7ff9ad747e1c43.png",
+      "size": 2418,
+      "sha256": "1914c1a579315ed5502b5d321518c0b353751ecd30a08145bb7ff9ad747e1c43",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-1914c1a579315ed5502b5d321518c0b353751ecd30a08145bb7ff9ad747e1c43.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-1b59144430ee57c0ae75672df9009dbecec6412c285a1ae17b2a933aab78e592.png",
+      "size": 38510,
+      "sha256": "1b59144430ee57c0ae75672df9009dbecec6412c285a1ae17b2a933aab78e592",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-1b59144430ee57c0ae75672df9009dbecec6412c285a1ae17b2a933aab78e592.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-1c9f4792bb335d66d807a27a98a7010e4879e58a5d590f047569874660d333c3.png",
+      "size": 788,
+      "sha256": "1c9f4792bb335d66d807a27a98a7010e4879e58a5d590f047569874660d333c3",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-1c9f4792bb335d66d807a27a98a7010e4879e58a5d590f047569874660d333c3.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-1f43c4655ae9218b0498cb9325f07ee352788f0fae2b5afe9f154c3e05ebfd75.png",
+      "size": 1892,
+      "sha256": "1f43c4655ae9218b0498cb9325f07ee352788f0fae2b5afe9f154c3e05ebfd75",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-1f43c4655ae9218b0498cb9325f07ee352788f0fae2b5afe9f154c3e05ebfd75.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-203cce34f5c3047989076f25b2c26048baf61244a15790b6f959093fcc6879bb.txt",
+      "size": 1326,
+      "sha256": "203cce34f5c3047989076f25b2c26048baf61244a15790b6f959093fcc6879bb",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-203cce34f5c3047989076f25b2c26048baf61244a15790b6f959093fcc6879bb.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-243bad3ee3d8c4ef4a9526b8cefda95162ccf92f1de6fa9c21d749f06313b0a5.json",
+      "size": 43102,
+      "sha256": "243bad3ee3d8c4ef4a9526b8cefda95162ccf92f1de6fa9c21d749f06313b0a5",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-243bad3ee3d8c4ef4a9526b8cefda95162ccf92f1de6fa9c21d749f06313b0a5.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-25d652d8a6c9abef75851b84b5dfdde1ca1f49cf97dcbecea28ce354f91efa1d.png",
+      "size": 6880,
+      "sha256": "25d652d8a6c9abef75851b84b5dfdde1ca1f49cf97dcbecea28ce354f91efa1d",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-25d652d8a6c9abef75851b84b5dfdde1ca1f49cf97dcbecea28ce354f91efa1d.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-2dbc2963abca2a80674dcc67b8e171a732a083193f2f9cd7897a75f2bf5c1dab.png",
+      "size": 11034,
+      "sha256": "2dbc2963abca2a80674dcc67b8e171a732a083193f2f9cd7897a75f2bf5c1dab",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-2dbc2963abca2a80674dcc67b8e171a732a083193f2f9cd7897a75f2bf5c1dab.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-2e4d93713c346d9e1cf932dab6273442fe32c4aa395ab78fe22679818e35565e.png",
+      "size": 7585,
+      "sha256": "2e4d93713c346d9e1cf932dab6273442fe32c4aa395ab78fe22679818e35565e",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-2e4d93713c346d9e1cf932dab6273442fe32c4aa395ab78fe22679818e35565e.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-2e4e06963280c60773c7169e0dd3dd55c6eb78a70f0f3a650710339f596626d3.png",
+      "size": 303,
+      "sha256": "2e4e06963280c60773c7169e0dd3dd55c6eb78a70f0f3a650710339f596626d3",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-2e4e06963280c60773c7169e0dd3dd55c6eb78a70f0f3a650710339f596626d3.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-2f443312cc5432a1d1a3f53f70fc32fbe466bb593affb147ea56c929f6783844.png",
+      "size": 473,
+      "sha256": "2f443312cc5432a1d1a3f53f70fc32fbe466bb593affb147ea56c929f6783844",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-2f443312cc5432a1d1a3f53f70fc32fbe466bb593affb147ea56c929f6783844.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-2f9e749f18f56f533b126067438b5aaea0dfa4955d2a83278fdf20051e99f7c7.mp3",
+      "size": 72036,
+      "sha256": "2f9e749f18f56f533b126067438b5aaea0dfa4955d2a83278fdf20051e99f7c7",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-2f9e749f18f56f533b126067438b5aaea0dfa4955d2a83278fdf20051e99f7c7.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-32ac284db454c9e6b0dc59cf00d6837f993fb18436ac5fe40ce78fa4d83932d9.png",
+      "size": 5621,
+      "sha256": "32ac284db454c9e6b0dc59cf00d6837f993fb18436ac5fe40ce78fa4d83932d9",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-32ac284db454c9e6b0dc59cf00d6837f993fb18436ac5fe40ce78fa4d83932d9.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-34e75ba14a62280ef257ba8d6a53792404021f717318dd88e3fea22082405854.png",
+      "size": 15345,
+      "sha256": "34e75ba14a62280ef257ba8d6a53792404021f717318dd88e3fea22082405854",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-34e75ba14a62280ef257ba8d6a53792404021f717318dd88e3fea22082405854.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-35cf63535bc49edf09bf8bac002d5aa8ef81f47bfd84c625ca8a7fc5c26ab618.png",
+      "size": 19139,
+      "sha256": "35cf63535bc49edf09bf8bac002d5aa8ef81f47bfd84c625ca8a7fc5c26ab618",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-35cf63535bc49edf09bf8bac002d5aa8ef81f47bfd84c625ca8a7fc5c26ab618.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-38d7dd5768983cd577cea1087d6fcc329e9dca5cb349c0617c7e2e924d37286f.png",
+      "size": 1966,
+      "sha256": "38d7dd5768983cd577cea1087d6fcc329e9dca5cb349c0617c7e2e924d37286f",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-38d7dd5768983cd577cea1087d6fcc329e9dca5cb349c0617c7e2e924d37286f.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-3d38069b5ff9c19d9526049242dc86ca8b2892c16c6ebd339f9961d9e0137f3b.png",
+      "size": 17249,
+      "sha256": "3d38069b5ff9c19d9526049242dc86ca8b2892c16c6ebd339f9961d9e0137f3b",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-3d38069b5ff9c19d9526049242dc86ca8b2892c16c6ebd339f9961d9e0137f3b.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-3de3b6da3082332d2cf0da98388c1f112e17b1a2ac649d64bdc9e6522905452f.png",
+      "size": 54702,
+      "sha256": "3de3b6da3082332d2cf0da98388c1f112e17b1a2ac649d64bdc9e6522905452f",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-3de3b6da3082332d2cf0da98388c1f112e17b1a2ac649d64bdc9e6522905452f.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-4082dde21495523ecc6ce3ba4163e06419d4fb811d82a6a51fcb388920a33073.png",
+      "size": 195232,
+      "sha256": "4082dde21495523ecc6ce3ba4163e06419d4fb811d82a6a51fcb388920a33073",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-4082dde21495523ecc6ce3ba4163e06419d4fb811d82a6a51fcb388920a33073.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-43a22ae3ae93be5cb08a3d6247bbbd4cdb220d2223f57417817313b23db0a70a.json",
+      "size": 16634,
+      "sha256": "43a22ae3ae93be5cb08a3d6247bbbd4cdb220d2223f57417817313b23db0a70a",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-43a22ae3ae93be5cb08a3d6247bbbd4cdb220d2223f57417817313b23db0a70a.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-454e0bfa4290448e269944656258d2f42e7efc7474bbc86156abfd67e6e5509d.png",
+      "size": 12677,
+      "sha256": "454e0bfa4290448e269944656258d2f42e7efc7474bbc86156abfd67e6e5509d",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-454e0bfa4290448e269944656258d2f42e7efc7474bbc86156abfd67e6e5509d.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-46b58abae1f105a76c1f4ca292d56fc21663c6adc58e80fd51d6732d721b54fc.png",
+      "size": 9723,
+      "sha256": "46b58abae1f105a76c1f4ca292d56fc21663c6adc58e80fd51d6732d721b54fc",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-46b58abae1f105a76c1f4ca292d56fc21663c6adc58e80fd51d6732d721b54fc.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-46bd360b22b628f29bb3991b4a01ecee8c52735241309e773c217e5cf2a2df0c.png",
+      "size": 357,
+      "sha256": "46bd360b22b628f29bb3991b4a01ecee8c52735241309e773c217e5cf2a2df0c",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-46bd360b22b628f29bb3991b4a01ecee8c52735241309e773c217e5cf2a2df0c.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-48a5adad816f0276ea8456c506e262ec4bf5d694fbe38acec8b4f51b13087b91.txt",
+      "size": 7173,
+      "sha256": "48a5adad816f0276ea8456c506e262ec4bf5d694fbe38acec8b4f51b13087b91",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-48a5adad816f0276ea8456c506e262ec4bf5d694fbe38acec8b4f51b13087b91.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-4aacdb120a2187c79f2e54be3cc9ca44a2013a823723f0fda126d24b6e8e2ef6.png",
+      "size": 6708,
+      "sha256": "4aacdb120a2187c79f2e54be3cc9ca44a2013a823723f0fda126d24b6e8e2ef6",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-4aacdb120a2187c79f2e54be3cc9ca44a2013a823723f0fda126d24b6e8e2ef6.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-4bb5483bc65e709f6972f21eae0dd458a2e8837248868b4f57a5577edb3d9ddd.png",
+      "size": 109783,
+      "sha256": "4bb5483bc65e709f6972f21eae0dd458a2e8837248868b4f57a5577edb3d9ddd",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-4bb5483bc65e709f6972f21eae0dd458a2e8837248868b4f57a5577edb3d9ddd.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-4dd9f6a2af9c48277182f9225795397e99cc1e943e875e217c3630ef39382b0c.png",
+      "size": 1550,
+      "sha256": "4dd9f6a2af9c48277182f9225795397e99cc1e943e875e217c3630ef39382b0c",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-4dd9f6a2af9c48277182f9225795397e99cc1e943e875e217c3630ef39382b0c.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-4feef6875f8dff18c5bc4e7823fdf9daddf349bb9e7a24e1d0ebe44466199fb2.json",
+      "size": 10415,
+      "sha256": "4feef6875f8dff18c5bc4e7823fdf9daddf349bb9e7a24e1d0ebe44466199fb2",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-4feef6875f8dff18c5bc4e7823fdf9daddf349bb9e7a24e1d0ebe44466199fb2.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-50e39d49dddf06200d582099ee43f3df603caa73e0a312019d568fb9b86a510b.png",
+      "size": 10705,
+      "sha256": "50e39d49dddf06200d582099ee43f3df603caa73e0a312019d568fb9b86a510b",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-50e39d49dddf06200d582099ee43f3df603caa73e0a312019d568fb9b86a510b.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-539c08758cecef3dd05772cb2ec88abfa1747aefa7d5e84929653eb0c2b76e07.json",
+      "size": 5601,
+      "sha256": "539c08758cecef3dd05772cb2ec88abfa1747aefa7d5e84929653eb0c2b76e07",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-539c08758cecef3dd05772cb2ec88abfa1747aefa7d5e84929653eb0c2b76e07.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-55bf47026f7093c001c7c707bf34a79850c967f979b6a89a381b766b4e546ae5.png",
+      "size": 481,
+      "sha256": "55bf47026f7093c001c7c707bf34a79850c967f979b6a89a381b766b4e546ae5",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-55bf47026f7093c001c7c707bf34a79850c967f979b6a89a381b766b4e546ae5.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-578b2a1c575b530537d8dce0d1ab99565eae82dd6f3d6da8c2d839eff00bc392.txt",
+      "size": 9468,
+      "sha256": "578b2a1c575b530537d8dce0d1ab99565eae82dd6f3d6da8c2d839eff00bc392",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-578b2a1c575b530537d8dce0d1ab99565eae82dd6f3d6da8c2d839eff00bc392.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-57c2f40b6f8887190e66c83bceb484bcb21bb15fa62573bf212c4387ce689898.png",
+      "size": 108141,
+      "sha256": "57c2f40b6f8887190e66c83bceb484bcb21bb15fa62573bf212c4387ce689898",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-57c2f40b6f8887190e66c83bceb484bcb21bb15fa62573bf212c4387ce689898.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-5c9447f536e219dd91f8dd4165bdf2178360e9c7983eb533ac151bce4ffc5610.txt",
+      "size": 5721,
+      "sha256": "5c9447f536e219dd91f8dd4165bdf2178360e9c7983eb533ac151bce4ffc5610",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-5c9447f536e219dd91f8dd4165bdf2178360e9c7983eb533ac151bce4ffc5610.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-5e5ee5c0ad147d89ad6f46928d51208ded5030acefcad721ebc497f1cfa9c19a.mp3",
+      "size": 48960,
+      "sha256": "5e5ee5c0ad147d89ad6f46928d51208ded5030acefcad721ebc497f1cfa9c19a",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-5e5ee5c0ad147d89ad6f46928d51208ded5030acefcad721ebc497f1cfa9c19a.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-61554e96624b69fea1273e03257e4cf00841aeb05a1f28c2d5b2ea85dcef2ebf.png",
+      "size": 216,
+      "sha256": "61554e96624b69fea1273e03257e4cf00841aeb05a1f28c2d5b2ea85dcef2ebf",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-61554e96624b69fea1273e03257e4cf00841aeb05a1f28c2d5b2ea85dcef2ebf.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-639af07b7e82118315bd12c9f219f6ec881823b40de56b303130cea6fca0385c.png",
+      "size": 7511,
+      "sha256": "639af07b7e82118315bd12c9f219f6ec881823b40de56b303130cea6fca0385c",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-639af07b7e82118315bd12c9f219f6ec881823b40de56b303130cea6fca0385c.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc.mp3",
+      "size": 17180,
+      "sha256": "63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-64866bdaa5741c298fb25761f9c8026e43e9b96f9dc083d7e9c12ab61d8b647b.png",
+      "size": 211236,
+      "sha256": "64866bdaa5741c298fb25761f9c8026e43e9b96f9dc083d7e9c12ab61d8b647b",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-64866bdaa5741c298fb25761f9c8026e43e9b96f9dc083d7e9c12ab61d8b647b.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-64e15175797759b6cf6344335371971885dfa9f57b3a73c3f966dfbc4b589b9d.png",
+      "size": 125456,
+      "sha256": "64e15175797759b6cf6344335371971885dfa9f57b3a73c3f966dfbc4b589b9d",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-64e15175797759b6cf6344335371971885dfa9f57b3a73c3f966dfbc4b589b9d.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-6507889a9ab190e810148a4f58ef13ef118737fd461cb0c080195c2d22207c8a.png",
+      "size": 413044,
+      "sha256": "6507889a9ab190e810148a4f58ef13ef118737fd461cb0c080195c2d22207c8a",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-6507889a9ab190e810148a4f58ef13ef118737fd461cb0c080195c2d22207c8a.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6.mp3",
+      "size": 48960,
+      "sha256": "654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-654517a71929c01e33334efe3c72d9da31a5307e103b5ff297a1713093827ed6.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-67b1e878698d4cc185e597fff20c078d7c4997ffe12fb2bf0baaf30c5442ecc4.png",
+      "size": 6069,
+      "sha256": "67b1e878698d4cc185e597fff20c078d7c4997ffe12fb2bf0baaf30c5442ecc4",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-67b1e878698d4cc185e597fff20c078d7c4997ffe12fb2bf0baaf30c5442ecc4.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-689fd8b34dfe7123c518dc223a6117962c5c0969bb575b81407a4a76525283f4.png",
+      "size": 21272,
+      "sha256": "689fd8b34dfe7123c518dc223a6117962c5c0969bb575b81407a4a76525283f4",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-689fd8b34dfe7123c518dc223a6117962c5c0969bb575b81407a4a76525283f4.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-6c07a9074bc6cbdb3c683746adef5a5508a0c38801f2e95121902626150c1e82.png",
+      "size": 15567,
+      "sha256": "6c07a9074bc6cbdb3c683746adef5a5508a0c38801f2e95121902626150c1e82",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-6c07a9074bc6cbdb3c683746adef5a5508a0c38801f2e95121902626150c1e82.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-6c53cf92c3efb5558da4f3edba34509b8d7e033947efb33f3ad0d52b308e68c5.json",
+      "size": 60413,
+      "sha256": "6c53cf92c3efb5558da4f3edba34509b8d7e033947efb33f3ad0d52b308e68c5",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-6c53cf92c3efb5558da4f3edba34509b8d7e033947efb33f3ad0d52b308e68c5.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-6d38550076e3ce5b59a7afe21b57a201655cd546907a70c5da484910b8ea83e4.png",
+      "size": 19881,
+      "sha256": "6d38550076e3ce5b59a7afe21b57a201655cd546907a70c5da484910b8ea83e4",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-6d38550076e3ce5b59a7afe21b57a201655cd546907a70c5da484910b8ea83e4.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-6e4af4ba621c0707f4c4ae85d9b889f11c27ea989a9a615a098f5b04b59367df.png",
+      "size": 25226,
+      "sha256": "6e4af4ba621c0707f4c4ae85d9b889f11c27ea989a9a615a098f5b04b59367df",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-6e4af4ba621c0707f4c4ae85d9b889f11c27ea989a9a615a098f5b04b59367df.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-6ecb91b7e8f047003f9991d2a6a23581e00a78b56e9a02209cb2e17220539955.png",
+      "size": 15791,
+      "sha256": "6ecb91b7e8f047003f9991d2a6a23581e00a78b56e9a02209cb2e17220539955",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-6ecb91b7e8f047003f9991d2a6a23581e00a78b56e9a02209cb2e17220539955.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-73c9da5c129dfe5408892923ffe848cfaaaebe24b59172e023d5f6626007e2a5.png",
+      "size": 1656,
+      "sha256": "73c9da5c129dfe5408892923ffe848cfaaaebe24b59172e023d5f6626007e2a5",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-73c9da5c129dfe5408892923ffe848cfaaaebe24b59172e023d5f6626007e2a5.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-7642ddb02fbc3c5edda4a7cca9604cea21c4c082d3b27f832d79d851067b2fac.png",
+      "size": 3468,
+      "sha256": "7642ddb02fbc3c5edda4a7cca9604cea21c4c082d3b27f832d79d851067b2fac",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-7642ddb02fbc3c5edda4a7cca9604cea21c4c082d3b27f832d79d851067b2fac.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-7689c3280783b1f8d3d37b5875622dea295f4cf2ea8b9aea1df259a5f4880645.png",
+      "size": 9535,
+      "sha256": "7689c3280783b1f8d3d37b5875622dea295f4cf2ea8b9aea1df259a5f4880645",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-7689c3280783b1f8d3d37b5875622dea295f4cf2ea8b9aea1df259a5f4880645.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-7706c1e2bfff10fc10125d304d6fcb2a8030e688cfd9230e6396ca04d73c88a9.json",
+      "size": 13450,
+      "sha256": "7706c1e2bfff10fc10125d304d6fcb2a8030e688cfd9230e6396ca04d73c88a9",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-7706c1e2bfff10fc10125d304d6fcb2a8030e688cfd9230e6396ca04d73c88a9.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-7815194c85cd88f09ea762a94804910f0582a23ec95a7b28de9f10f18e2e32d8.png",
+      "size": 3736,
+      "sha256": "7815194c85cd88f09ea762a94804910f0582a23ec95a7b28de9f10f18e2e32d8",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-7815194c85cd88f09ea762a94804910f0582a23ec95a7b28de9f10f18e2e32d8.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-78710e5f0b4ed9cad4a2ba8ae5d40eb4509688b332944fb2a9da7e3632bd793d.png",
+      "size": 38527,
+      "sha256": "78710e5f0b4ed9cad4a2ba8ae5d40eb4509688b332944fb2a9da7e3632bd793d",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-78710e5f0b4ed9cad4a2ba8ae5d40eb4509688b332944fb2a9da7e3632bd793d.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-78c9173cf26d669ecbe7206d8d252a7d21d5fd030f6a441212e94fdffb625171.png",
+      "size": 6584,
+      "sha256": "78c9173cf26d669ecbe7206d8d252a7d21d5fd030f6a441212e94fdffb625171",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-78c9173cf26d669ecbe7206d8d252a7d21d5fd030f6a441212e94fdffb625171.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-7a6c52fd9ccadcf8284fd8fd7d7daed3b6a4e16f5c1d06d1cec318fbdbfdb017.png",
+      "size": 16515,
+      "sha256": "7a6c52fd9ccadcf8284fd8fd7d7daed3b6a4e16f5c1d06d1cec318fbdbfdb017",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-7a6c52fd9ccadcf8284fd8fd7d7daed3b6a4e16f5c1d06d1cec318fbdbfdb017.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-7b609acd8d1c2f0915488c1238ff4bb98eecff67e23f98b5dbf3eab1997bc8fd.png",
+      "size": 6397,
+      "sha256": "7b609acd8d1c2f0915488c1238ff4bb98eecff67e23f98b5dbf3eab1997bc8fd",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-7b609acd8d1c2f0915488c1238ff4bb98eecff67e23f98b5dbf3eab1997bc8fd.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-7fff55549737739e7135fe4ce7914c2d5d8c5c17ecb72266fc3fa013f4d83fd0.json",
+      "size": 41495,
+      "sha256": "7fff55549737739e7135fe4ce7914c2d5d8c5c17ecb72266fc3fa013f4d83fd0",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-7fff55549737739e7135fe4ce7914c2d5d8c5c17ecb72266fc3fa013f4d83fd0.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-840bfba784ba641baa5acafdd4d5f6df7d1f3196dee1605a26bfd204d8a75c74.png",
+      "size": 17379,
+      "sha256": "840bfba784ba641baa5acafdd4d5f6df7d1f3196dee1605a26bfd204d8a75c74",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-840bfba784ba641baa5acafdd4d5f6df7d1f3196dee1605a26bfd204d8a75c74.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-8eb428627e8a76cb6cab47986ef9f3e5f2b7eef556c86425d30957a9c5245c83.png",
+      "size": 64144,
+      "sha256": "8eb428627e8a76cb6cab47986ef9f3e5f2b7eef556c86425d30957a9c5245c83",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-8eb428627e8a76cb6cab47986ef9f3e5f2b7eef556c86425d30957a9c5245c83.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-8ed3360ee2c837fbc89ce71e51e78755b943ebeacd3e07aa8e145f265a452c31.txt",
+      "size": 22546,
+      "sha256": "8ed3360ee2c837fbc89ce71e51e78755b943ebeacd3e07aa8e145f265a452c31",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-8ed3360ee2c837fbc89ce71e51e78755b943ebeacd3e07aa8e145f265a452c31.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-8fc23a5e5d1c2b5c7097deead24cafe9a738f416c257fa4f6dc3fabd33f47e90.png",
+      "size": 13228,
+      "sha256": "8fc23a5e5d1c2b5c7097deead24cafe9a738f416c257fa4f6dc3fabd33f47e90",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-8fc23a5e5d1c2b5c7097deead24cafe9a738f416c257fa4f6dc3fabd33f47e90.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-90b636bf1203ec1a55a4143e38859a62dc96b41afaf975da397c9690c81b8fd1.png",
+      "size": 24741,
+      "sha256": "90b636bf1203ec1a55a4143e38859a62dc96b41afaf975da397c9690c81b8fd1",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-90b636bf1203ec1a55a4143e38859a62dc96b41afaf975da397c9690c81b8fd1.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-913da2991669ececbaba2f3a9405f127330c0cbaf6ca25bcfec8b688c0648970.png",
+      "size": 21931,
+      "sha256": "913da2991669ececbaba2f3a9405f127330c0cbaf6ca25bcfec8b688c0648970",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-913da2991669ececbaba2f3a9405f127330c0cbaf6ca25bcfec8b688c0648970.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-97b82d0267e17257997473213ff76b2a2d84a0c86e9cd672ed1616b2cc929924.png",
+      "size": 24074,
+      "sha256": "97b82d0267e17257997473213ff76b2a2d84a0c86e9cd672ed1616b2cc929924",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-97b82d0267e17257997473213ff76b2a2d84a0c86e9cd672ed1616b2cc929924.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-981bc5b8316e2ffc5c8ee0887ef48da9be65c834dd69033c1782351a859a5c50.mp3",
+      "size": 42094,
+      "sha256": "981bc5b8316e2ffc5c8ee0887ef48da9be65c834dd69033c1782351a859a5c50",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-981bc5b8316e2ffc5c8ee0887ef48da9be65c834dd69033c1782351a859a5c50.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-98d0fed3e3837a63e60104a837aca60f1014f3d6158dbb70fec46ea4416fa350.png",
+      "size": 41566,
+      "sha256": "98d0fed3e3837a63e60104a837aca60f1014f3d6158dbb70fec46ea4416fa350",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-98d0fed3e3837a63e60104a837aca60f1014f3d6158dbb70fec46ea4416fa350.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-9b93452106c3809bb4901420945cb74c01d6e2d0f1421a49edba6eee6252f7ba.png",
+      "size": 7809,
+      "sha256": "9b93452106c3809bb4901420945cb74c01d6e2d0f1421a49edba6eee6252f7ba",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-9b93452106c3809bb4901420945cb74c01d6e2d0f1421a49edba6eee6252f7ba.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-a2c87bffb4b5b4e215c19f2aa5629b027bdbaf8a689a1399499f8bab5278854c.png",
+      "size": 39540,
+      "sha256": "a2c87bffb4b5b4e215c19f2aa5629b027bdbaf8a689a1399499f8bab5278854c",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-a2c87bffb4b5b4e215c19f2aa5629b027bdbaf8a689a1399499f8bab5278854c.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-a58491f5fee031548905ddc00749f557847d16ce4f2ff390cfb428325879e624.png",
+      "size": 40017,
+      "sha256": "a58491f5fee031548905ddc00749f557847d16ce4f2ff390cfb428325879e624",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-a58491f5fee031548905ddc00749f557847d16ce4f2ff390cfb428325879e624.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-a71331d251d9fabd1e868bc4cd2b4eac1b5b7d8129fb69539765d21a824dded0.json",
+      "size": 31299,
+      "sha256": "a71331d251d9fabd1e868bc4cd2b4eac1b5b7d8129fb69539765d21a824dded0",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-a71331d251d9fabd1e868bc4cd2b4eac1b5b7d8129fb69539765d21a824dded0.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-a8bd912dd87a03e92f8b3acf5cdc0cb4d4ac5f8b2fa5a53ee2a55fab253e41f2.png",
+      "size": 14458,
+      "sha256": "a8bd912dd87a03e92f8b3acf5cdc0cb4d4ac5f8b2fa5a53ee2a55fab253e41f2",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-a8bd912dd87a03e92f8b3acf5cdc0cb4d4ac5f8b2fa5a53ee2a55fab253e41f2.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-aac647d8e3331218d1a918e29950b13df8e89e7904ce8953e8adc27b28faa2c1.mp3",
+      "size": 42094,
+      "sha256": "aac647d8e3331218d1a918e29950b13df8e89e7904ce8953e8adc27b28faa2c1",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-aac647d8e3331218d1a918e29950b13df8e89e7904ce8953e8adc27b28faa2c1.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-ab772c4a2498a080691667b2582eb531a2cf72c8b8ff7565040dc69bd5039b8b.png",
+      "size": 2629,
+      "sha256": "ab772c4a2498a080691667b2582eb531a2cf72c8b8ff7565040dc69bd5039b8b",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-ab772c4a2498a080691667b2582eb531a2cf72c8b8ff7565040dc69bd5039b8b.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-ac9f706afe62e730f042c0564cced0e55274dcbf6e49512b0d9df9500ec546f3.png",
+      "size": 8520,
+      "sha256": "ac9f706afe62e730f042c0564cced0e55274dcbf6e49512b0d9df9500ec546f3",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-ac9f706afe62e730f042c0564cced0e55274dcbf6e49512b0d9df9500ec546f3.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-ad40fb8d71bdb6f4793af95f7588979256366667ab9b5a965981de42cd15e903.png",
+      "size": 6983,
+      "sha256": "ad40fb8d71bdb6f4793af95f7588979256366667ab9b5a965981de42cd15e903",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-ad40fb8d71bdb6f4793af95f7588979256366667ab9b5a965981de42cd15e903.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-art.json",
+      "size": 78267,
+      "sha256": "080aef715d8df60a40a243e34fc38094a38bbeea7b483bd00a2a52137d08aa5e",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-art.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-audio.json",
+      "size": 7035,
+      "sha256": "028bdf9a1cfadb4bc12b279bed569be5a9cd4456d40d98b5bcfdaf44597ea7e8",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-audio.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-audio.mjs",
+      "size": 5164,
+      "sha256": "633866979f46a2e3565a599e5b6a2c097f1197e162dc6e914f8f68cb29f1cc51",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-audio.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-b2af7baee4b2b407b74b460a38cadb94caba7eee7955a5a83a0a08c8c5d50afc.png",
+      "size": 44495,
+      "sha256": "b2af7baee4b2b407b74b460a38cadb94caba7eee7955a5a83a0a08c8c5d50afc",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-b2af7baee4b2b407b74b460a38cadb94caba7eee7955a5a83a0a08c8c5d50afc.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-b4e64cbf374da776e61e3918d3507952e7a7b1e6189de98408f11b3db3d7d8a5.png",
+      "size": 7721,
+      "sha256": "b4e64cbf374da776e61e3918d3507952e7a7b1e6189de98408f11b3db3d7d8a5",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-b4e64cbf374da776e61e3918d3507952e7a7b1e6189de98408f11b3db3d7d8a5.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-b84d211da6ba2aa319efea54525063ce29672660b0dae926579908d3ad2a44ef.png",
+      "size": 20239,
+      "sha256": "b84d211da6ba2aa319efea54525063ce29672660b0dae926579908d3ad2a44ef",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-b84d211da6ba2aa319efea54525063ce29672660b0dae926579908d3ad2a44ef.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-baa52175e8391968b1da2fc2090c2ccba2ee6b11c7b5d8bfa2481c0fa033bb9e.png",
+      "size": 1058,
+      "sha256": "baa52175e8391968b1da2fc2090c2ccba2ee6b11c7b5d8bfa2481c0fa033bb9e",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-baa52175e8391968b1da2fc2090c2ccba2ee6b11c7b5d8bfa2481c0fa033bb9e.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-bcb414e9328b3ad68694cdba3a5a158ca0d701b5c37b7a198a3b30f90e2f9b9b.txt",
+      "size": 5297,
+      "sha256": "bcb414e9328b3ad68694cdba3a5a158ca0d701b5c37b7a198a3b30f90e2f9b9b",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-bcb414e9328b3ad68694cdba3a5a158ca0d701b5c37b7a198a3b30f90e2f9b9b.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f.png",
+      "size": 70,
+      "sha256": "c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-c2153f77e11087fcb078ae38527fa83bef29791e3700e30cc87fec4405a66d0f.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-c6a6b361469e7833af15930b463365437f5cb5346365e9b7fb197da63c8b9171.png",
+      "size": 217403,
+      "sha256": "c6a6b361469e7833af15930b463365437f5cb5346365e9b7fb197da63c8b9171",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-c6a6b361469e7833af15930b463365437f5cb5346365e9b7fb197da63c8b9171.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-c81eab123636a87847377c0d1915d990a13e3940fc865b362e3070103e014b56.png",
+      "size": 8042,
+      "sha256": "c81eab123636a87847377c0d1915d990a13e3940fc865b362e3070103e014b56",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-c81eab123636a87847377c0d1915d990a13e3940fc865b362e3070103e014b56.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-c9dcc24fdc4a0a1096cc2e3fea9f64da9264c0ac41079897e2b15e3049367bbd.png",
+      "size": 540,
+      "sha256": "c9dcc24fdc4a0a1096cc2e3fea9f64da9264c0ac41079897e2b15e3049367bbd",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-c9dcc24fdc4a0a1096cc2e3fea9f64da9264c0ac41079897e2b15e3049367bbd.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-c9ea3f5b1dc53e7eca02e9d54823f4ab9f6a2f84d30b4841e6bfc8a1f686d729.png",
+      "size": 2338,
+      "sha256": "c9ea3f5b1dc53e7eca02e9d54823f4ab9f6a2f84d30b4841e6bfc8a1f686d729",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-c9ea3f5b1dc53e7eca02e9d54823f4ab9f6a2f84d30b4841e6bfc8a1f686d729.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-ca73f524e533fba3be77408e1fb018905aecaf40e958810f34348d32071ca68f.png",
+      "size": 3600,
+      "sha256": "ca73f524e533fba3be77408e1fb018905aecaf40e958810f34348d32071ca68f",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-ca73f524e533fba3be77408e1fb018905aecaf40e958810f34348d32071ca68f.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-ce0fd32efa35c6cfd7dd37a7c00e03e0fa5468fda55ed9c739909f19977d34d8.png",
+      "size": 5192,
+      "sha256": "ce0fd32efa35c6cfd7dd37a7c00e03e0fa5468fda55ed9c739909f19977d34d8",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-ce0fd32efa35c6cfd7dd37a7c00e03e0fa5468fda55ed9c739909f19977d34d8.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-ced8f12fb5258d54261b7534ef8f73173f73ba3c207bc25859b969aa4b6f2009.png",
+      "size": 4859,
+      "sha256": "ced8f12fb5258d54261b7534ef8f73173f73ba3c207bc25859b969aa4b6f2009",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-ced8f12fb5258d54261b7534ef8f73173f73ba3c207bc25859b969aa4b6f2009.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-d0245c6fc873f0eab41b559788bfe78693de02f93eb33db737f948b21ae2e25c.json",
+      "size": 42537,
+      "sha256": "d0245c6fc873f0eab41b559788bfe78693de02f93eb33db737f948b21ae2e25c",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-d0245c6fc873f0eab41b559788bfe78693de02f93eb33db737f948b21ae2e25c.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-d1918174af70c646462417ab617f27b6263e99b989a4e321ff04a0915ffc12e1.png",
+      "size": 16944,
+      "sha256": "d1918174af70c646462417ab617f27b6263e99b989a4e321ff04a0915ffc12e1",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-d1918174af70c646462417ab617f27b6263e99b989a4e321ff04a0915ffc12e1.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-d2f462a67d8ce9e95e1091bc5316c8fd59514840240a25a7151b744cbeec7654.png",
+      "size": 6330,
+      "sha256": "d2f462a67d8ce9e95e1091bc5316c8fd59514840240a25a7151b744cbeec7654",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-d2f462a67d8ce9e95e1091bc5316c8fd59514840240a25a7151b744cbeec7654.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946.mp3",
+      "size": 22080,
+      "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-d6fc6bea94365043408ce73cbdc2dae42108debd964e04175f149f822ee83798.png",
+      "size": 1103,
+      "sha256": "d6fc6bea94365043408ce73cbdc2dae42108debd964e04175f149f822ee83798",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-d6fc6bea94365043408ce73cbdc2dae42108debd964e04175f149f822ee83798.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-e07a82a4530813fd69d0d6942343b5ca2ccb89a29bfbd9714b0bfacf30bf6624.txt",
+      "size": 702,
+      "sha256": "e07a82a4530813fd69d0d6942343b5ca2ccb89a29bfbd9714b0bfacf30bf6624",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-e07a82a4530813fd69d0d6942343b5ca2ccb89a29bfbd9714b0bfacf30bf6624.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-e307df946557b84422aeb72c505c638ddaec0383e6d50acababaaef67dcd558d.png",
+      "size": 423530,
+      "sha256": "e307df946557b84422aeb72c505c638ddaec0383e6d50acababaaef67dcd558d",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-e307df946557b84422aeb72c505c638ddaec0383e6d50acababaaef67dcd558d.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-e4f366030731f3031ef9b4e7808c4e453b0cc658e62ac60997b0697ca8edd68d.png",
+      "size": 3594,
+      "sha256": "e4f366030731f3031ef9b4e7808c4e453b0cc658e62ac60997b0697ca8edd68d",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-e4f366030731f3031ef9b4e7808c4e453b0cc658e62ac60997b0697ca8edd68d.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-e74125a3b722bf91357c8b75a5b3f660e48b63721ce71d82e8bc681cece147ba.jpg",
+      "size": 260397,
+      "sha256": "e74125a3b722bf91357c8b75a5b3f660e48b63721ce71d82e8bc681cece147ba",
+      "type": "image/jpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-e74125a3b722bf91357c8b75a5b3f660e48b63721ce71d82e8bc681cece147ba.jpg",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-e8227436228f1cbfa5e7597043c1c440aafaa94b78e393712dfae19a5122fd4a.png",
+      "size": 13169,
+      "sha256": "e8227436228f1cbfa5e7597043c1c440aafaa94b78e393712dfae19a5122fd4a",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-e8227436228f1cbfa5e7597043c1c440aafaa94b78e393712dfae19a5122fd4a.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-e9a95951bf046b82b0a94cdc0c5730a095f46f8219a2cb0b58012481dc711b60.png",
+      "size": 18968,
+      "sha256": "e9a95951bf046b82b0a94cdc0c5730a095f46f8219a2cb0b58012481dc711b60",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-e9a95951bf046b82b0a94cdc0c5730a095f46f8219a2cb0b58012481dc711b60.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003.mp3",
+      "size": 10493,
+      "sha256": "ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-ee6fb288a4e5e6dc0650c4f3926f8f29a814c5163ccdf8ce700bd2a6296b736c.txt",
+      "size": 6405,
+      "sha256": "ee6fb288a4e5e6dc0650c4f3926f8f29a814c5163ccdf8ce700bd2a6296b736c",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-ee6fb288a4e5e6dc0650c4f3926f8f29a814c5163ccdf8ce700bd2a6296b736c.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-f160a89acc5a267aaadcfa918792527034a54bfa8b385b21354d82b68a59a9c9.png",
+      "size": 1940,
+      "sha256": "f160a89acc5a267aaadcfa918792527034a54bfa8b385b21354d82b68a59a9c9",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-f160a89acc5a267aaadcfa918792527034a54bfa8b385b21354d82b68a59a9c9.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-f3e74425408d175e866ad7c03a5954c069c4007c54f66141a9c99ea8085a4649.png",
+      "size": 7490,
+      "sha256": "f3e74425408d175e866ad7c03a5954c069c4007c54f66141a9c99ea8085a4649",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-f3e74425408d175e866ad7c03a5954c069c4007c54f66141a9c99ea8085a4649.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-f76ce4ece8d65973c117de554074e2edfa12e4679e71aea96f0d4596963c6d1c.png",
+      "size": 13416,
+      "sha256": "f76ce4ece8d65973c117de554074e2edfa12e4679e71aea96f0d4596963c6d1c",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-f76ce4ece8d65973c117de554074e2edfa12e4679e71aea96f0d4596963c6d1c.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-f7d633f01736781f07aca6242d3303b5942caa11fd70a9ab09624473a487a78c.png",
+      "size": 201879,
+      "sha256": "f7d633f01736781f07aca6242d3303b5942caa11fd70a9ab09624473a487a78c",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-f7d633f01736781f07aca6242d3303b5942caa11fd70a9ab09624473a487a78c.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-f84c898c3eba36feb84c41b022d349c16f676c083082159b9e7145c2c5d5c03a.mp3",
+      "size": 70404,
+      "sha256": "f84c898c3eba36feb84c41b022d349c16f676c083082159b9e7145c2c5d5c03a",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-f84c898c3eba36feb84c41b022d349c16f676c083082159b9e7145c2c5d5c03a.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-f8de1cd7e845c067d9e2b16a2dc4ae9c0f8c0e41716ce8a8d652742630486c2e.png",
+      "size": 6920,
+      "sha256": "f8de1cd7e845c067d9e2b16a2dc4ae9c0f8c0e41716ce8a8d652742630486c2e",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-f8de1cd7e845c067d9e2b16a2dc4ae9c0f8c0e41716ce8a8d652742630486c2e.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-f902f7a96f385811c099ac11f478b90df201b1d7390bd1beab4587ad12c4f25a.png",
+      "size": 8121,
+      "sha256": "f902f7a96f385811c099ac11f478b90df201b1d7390bd1beab4587ad12c4f25a",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-f902f7a96f385811c099ac11f478b90df201b1d7390bd1beab4587ad12c4f25a.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-f95f962c773e0d860f1012c69ba7beeeefde66e66ebac8b0fa607f735133e937.png",
+      "size": 17529,
+      "sha256": "f95f962c773e0d860f1012c69ba7beeeefde66e66ebac8b0fa607f735133e937",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-f95f962c773e0d860f1012c69ba7beeeefde66e66ebac8b0fa607f735133e937.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-f983c8f0cd1d0efb461b680be33b01d5aefca3fcc7a7d85b0d466b8f7f2909a9.png",
+      "size": 2304,
+      "sha256": "f983c8f0cd1d0efb461b680be33b01d5aefca3fcc7a7d85b0d466b8f7f2909a9",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-f983c8f0cd1d0efb461b680be33b01d5aefca3fcc7a7d85b0d466b8f7f2909a9.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-fb89a41715e75dfa0494dacdc31377eb52134cfb78ac41d01e8eb5b71b7776fe.png",
+      "size": 208186,
+      "sha256": "fb89a41715e75dfa0494dacdc31377eb52134cfb78ac41d01e8eb5b71b7776fe",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-fb89a41715e75dfa0494dacdc31377eb52134cfb78ac41d01e8eb5b71b7776fe.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-fb9c3bbd47e21e8601fa7e30a08b4a306b7d3f2113b979f590591288d26b4509.txt",
+      "size": 7278,
+      "sha256": "fb9c3bbd47e21e8601fa7e30a08b4a306b7d3f2113b979f590591288d26b4509",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-fb9c3bbd47e21e8601fa7e30a08b4a306b7d3f2113b979f590591288d26b4509.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-fd2b015539e8c56fd278986db798838693e8bc3863867f5a0a4f8956823a7489.png",
+      "size": 13915,
+      "sha256": "fd2b015539e8c56fd278986db798838693e8bc3863867f5a0a4f8956823a7489",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-fd2b015539e8c56fd278986db798838693e8bc3863867f5a0a4f8956823a7489.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-fe6e63ebba93f0819b417b0c56a0c5401b1e1000ca5760a7938ff29542065497.mp3",
+      "size": 22195,
+      "sha256": "fe6e63ebba93f0819b417b0c56a0c5401b1e1000ca5760a7938ff29542065497",
+      "type": "audio/mpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-fe6e63ebba93f0819b417b0c56a0c5401b1e1000ca5760a7938ff29542065497.mp3",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-ff7bf7fd558ef3b091e08dac98796e779aa64b8f6ba86b3519592cfd3bd6c8ba.png",
+      "size": 623,
+      "sha256": "ff7bf7fd558ef3b091e08dac98796e779aa64b8f6ba86b3519592cfd3bd6c8ba",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-ff7bf7fd558ef3b091e08dac98796e779aa64b8f6ba86b3519592cfd3bd6c8ba.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-gamble-assets.mjs",
+      "size": 8523,
+      "sha256": "3b2d2540a986479ee3b68a7205cbd57710866100bb30aa9ba74fc553e84e43a5",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-gamble-assets.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-gamble-layout.mjs",
+      "size": 2749,
+      "sha256": "f8ca4aaf1acc73fe043ff03c28b8116c52d8bd17d97b7f7d88c47b5f5b164518",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-gamble-layout.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-intro-caps-33e4ace2ca2b16d6e9d2dece292e599e0afdc10196a13987a47a11d9c0dc69d9.otf",
+      "size": 48796,
+      "sha256": "33e4ace2ca2b16d6e9d2dece292e599e0afdc10196a13987a47a11d9c0dc69d9",
+      "type": "font/otf",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-intro-caps-33e4ace2ca2b16d6e9d2dece292e599e0afdc10196a13987a47a11d9c0dc69d9.otf",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-intro-regular-8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+      "size": 90504,
+      "sha256": "8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390",
+      "type": "font/otf",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-intro-regular-8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-00f585dd39abaa7b30dfa584f52afa5313a7a24b4d7e8068e310945d114a88d2.png",
+      "size": 810,
+      "sha256": "00f585dd39abaa7b30dfa584f52afa5313a7a24b4d7e8068e310945d114a88d2",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-00f585dd39abaa7b30dfa584f52afa5313a7a24b4d7e8068e310945d114a88d2.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-1021262a5cb09267e330352674a38783aaedad5e48c6608218fdb2482e5bc820.png",
+      "size": 22134,
+      "sha256": "1021262a5cb09267e330352674a38783aaedad5e48c6608218fdb2482e5bc820",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-1021262a5cb09267e330352674a38783aaedad5e48c6608218fdb2482e5bc820.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-1074646a88da269afa245860edf13fe43acd9eea29b92a7624a63cd2e43f8136.png",
+      "size": 68616,
+      "sha256": "1074646a88da269afa245860edf13fe43acd9eea29b92a7624a63cd2e43f8136",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-1074646a88da269afa245860edf13fe43acd9eea29b92a7624a63cd2e43f8136.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-14b7784ef4b9f07720a66d643688317fe9045728cefafcf95ed815c0974333ab.png",
+      "size": 2546,
+      "sha256": "14b7784ef4b9f07720a66d643688317fe9045728cefafcf95ed815c0974333ab",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-14b7784ef4b9f07720a66d643688317fe9045728cefafcf95ed815c0974333ab.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-1bb0e628136eae36c83e6e1597bb512395a9928c671cadccdd9d457095102eb8.png",
+      "size": 32613,
+      "sha256": "1bb0e628136eae36c83e6e1597bb512395a9928c671cadccdd9d457095102eb8",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-1bb0e628136eae36c83e6e1597bb512395a9928c671cadccdd9d457095102eb8.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-1bbaadd40d8d2057ba75d0c4a0b31b82fd8109b7d896e51923ebd07ff44eedf5.png",
+      "size": 154,
+      "sha256": "1bbaadd40d8d2057ba75d0c4a0b31b82fd8109b7d896e51923ebd07ff44eedf5",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-1bbaadd40d8d2057ba75d0c4a0b31b82fd8109b7d896e51923ebd07ff44eedf5.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-280f0fc2338a741449bbfe67ba70eb2119a4daca863ba7a0553e4a18dc1b2f22.png",
+      "size": 33898,
+      "sha256": "280f0fc2338a741449bbfe67ba70eb2119a4daca863ba7a0553e4a18dc1b2f22",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-280f0fc2338a741449bbfe67ba70eb2119a4daca863ba7a0553e4a18dc1b2f22.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-334662a8797fbf308c76390f5b382592a4d0460e943bbc64915a90754b17ae48.png",
+      "size": 41397,
+      "sha256": "334662a8797fbf308c76390f5b382592a4d0460e943bbc64915a90754b17ae48",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-334662a8797fbf308c76390f5b382592a4d0460e943bbc64915a90754b17ae48.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-3a92fc2eabf8c4f2204cd1bedaff96d9761d11c6f32dd9aac1903fcf5a75244c.png",
+      "size": 2939,
+      "sha256": "3a92fc2eabf8c4f2204cd1bedaff96d9761d11c6f32dd9aac1903fcf5a75244c",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-3a92fc2eabf8c4f2204cd1bedaff96d9761d11c6f32dd9aac1903fcf5a75244c.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-3b92d32e94bbfcd01e5f9d590e2ebac6dd3bbbefa22dada0f7c1f7550cd2ef0e.png",
+      "size": 759,
+      "sha256": "3b92d32e94bbfcd01e5f9d590e2ebac6dd3bbbefa22dada0f7c1f7550cd2ef0e",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-3b92d32e94bbfcd01e5f9d590e2ebac6dd3bbbefa22dada0f7c1f7550cd2ef0e.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-42325a84b52382961387a1502aa93659e0f29c04bf1a9c1ef500d46f8463ae7e.png",
+      "size": 69660,
+      "sha256": "42325a84b52382961387a1502aa93659e0f29c04bf1a9c1ef500d46f8463ae7e",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-42325a84b52382961387a1502aa93659e0f29c04bf1a9c1ef500d46f8463ae7e.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-42f5ad58f49609f826dbaaf4e300cab4f25d73aa2dc6a7197b4e5fadbaf9cf77.png",
+      "size": 8162,
+      "sha256": "42f5ad58f49609f826dbaaf4e300cab4f25d73aa2dc6a7197b4e5fadbaf9cf77",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-42f5ad58f49609f826dbaaf4e300cab4f25d73aa2dc6a7197b4e5fadbaf9cf77.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-44e4132742316a593901bc23241a4a0e72677690b3591e10ad50b0600e5f205e.png",
+      "size": 14138,
+      "sha256": "44e4132742316a593901bc23241a4a0e72677690b3591e10ad50b0600e5f205e",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-44e4132742316a593901bc23241a4a0e72677690b3591e10ad50b0600e5f205e.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-4f4e2e1ef3a33e8eeecbf6091d18d70031a0134311d35a2f770e2444154c48a5.png",
+      "size": 11687,
+      "sha256": "4f4e2e1ef3a33e8eeecbf6091d18d70031a0134311d35a2f770e2444154c48a5",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-4f4e2e1ef3a33e8eeecbf6091d18d70031a0134311d35a2f770e2444154c48a5.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-4feb33dbcdd1ccea3a95aabc61af5a01cd244d40cbf81b5a718427dbceea52b3.png",
+      "size": 67801,
+      "sha256": "4feb33dbcdd1ccea3a95aabc61af5a01cd244d40cbf81b5a718427dbceea52b3",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-4feb33dbcdd1ccea3a95aabc61af5a01cd244d40cbf81b5a718427dbceea52b3.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-5063e7faff03d257f307a8a03a8c508573b1030e89d1b990eabd2fcba84c442e.png",
+      "size": 56432,
+      "sha256": "5063e7faff03d257f307a8a03a8c508573b1030e89d1b990eabd2fcba84c442e",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-5063e7faff03d257f307a8a03a8c508573b1030e89d1b990eabd2fcba84c442e.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-50d9918ee27d2da86cb736267da8d916dd5d6242928b5c9cd0bd9868c85b99f4.png",
+      "size": 76838,
+      "sha256": "50d9918ee27d2da86cb736267da8d916dd5d6242928b5c9cd0bd9868c85b99f4",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-50d9918ee27d2da86cb736267da8d916dd5d6242928b5c9cd0bd9868c85b99f4.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-59267f0a2a8449218461e79639da26372a58fbb5c8e5c42dec338871a2ccf716.png",
+      "size": 9142,
+      "sha256": "59267f0a2a8449218461e79639da26372a58fbb5c8e5c42dec338871a2ccf716",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-59267f0a2a8449218461e79639da26372a58fbb5c8e5c42dec338871a2ccf716.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-59fa80f36460d1f1cd86479aa53db6455a95457717154ae6d4bba20ede78f817.png",
+      "size": 9807,
+      "sha256": "59fa80f36460d1f1cd86479aa53db6455a95457717154ae6d4bba20ede78f817",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-59fa80f36460d1f1cd86479aa53db6455a95457717154ae6d4bba20ede78f817.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-64f6b8ac8153b421432c4d0c63824c86207b017d74e7ae25a01a15f7f98031be.png",
+      "size": 47514,
+      "sha256": "64f6b8ac8153b421432c4d0c63824c86207b017d74e7ae25a01a15f7f98031be",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-64f6b8ac8153b421432c4d0c63824c86207b017d74e7ae25a01a15f7f98031be.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-66cbc3d7bee8b91036867ba37289cb1b985a06c02059c983f89ae7f311fee357.png",
+      "size": 26137,
+      "sha256": "66cbc3d7bee8b91036867ba37289cb1b985a06c02059c983f89ae7f311fee357",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-66cbc3d7bee8b91036867ba37289cb1b985a06c02059c983f89ae7f311fee357.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-67fefd9553b6e21a346eb9665614bd3a1bc2ebba1fc8d3206c208c3dd1c4dd00.png",
+      "size": 12252,
+      "sha256": "67fefd9553b6e21a346eb9665614bd3a1bc2ebba1fc8d3206c208c3dd1c4dd00",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-67fefd9553b6e21a346eb9665614bd3a1bc2ebba1fc8d3206c208c3dd1c4dd00.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-6a32257c4a41b87ca2709f1a23288e52156619c25661e752981c3c51956a6ea0.png",
+      "size": 36614,
+      "sha256": "6a32257c4a41b87ca2709f1a23288e52156619c25661e752981c3c51956a6ea0",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-6a32257c4a41b87ca2709f1a23288e52156619c25661e752981c3c51956a6ea0.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-6bc1e50ba5ddcec4ca52f16bfaa1bafe12cff5863ca12d8ed11b8aa4934c747d.png",
+      "size": 47346,
+      "sha256": "6bc1e50ba5ddcec4ca52f16bfaa1bafe12cff5863ca12d8ed11b8aa4934c747d",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-6bc1e50ba5ddcec4ca52f16bfaa1bafe12cff5863ca12d8ed11b8aa4934c747d.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-6cbb076be6ae7812a5fbc75aceaa8cea9ad32bcb2a2a1169537cf36298a98daa.png",
+      "size": 63552,
+      "sha256": "6cbb076be6ae7812a5fbc75aceaa8cea9ad32bcb2a2a1169537cf36298a98daa",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-6cbb076be6ae7812a5fbc75aceaa8cea9ad32bcb2a2a1169537cf36298a98daa.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-703e7c83112f87ce0ef6dc4cfd083404bd5fa32842288b6d8140ad991aadfe91.png",
+      "size": 5480,
+      "sha256": "703e7c83112f87ce0ef6dc4cfd083404bd5fa32842288b6d8140ad991aadfe91",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-703e7c83112f87ce0ef6dc4cfd083404bd5fa32842288b6d8140ad991aadfe91.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-74fdee4755eb0029eab7a48b0dc86a7883256fc587811b83e619169a6c470032.png",
+      "size": 43495,
+      "sha256": "74fdee4755eb0029eab7a48b0dc86a7883256fc587811b83e619169a6c470032",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-74fdee4755eb0029eab7a48b0dc86a7883256fc587811b83e619169a6c470032.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-8684dd0bf06d828eb90ce6959338e4976f9383324aab92735d28132372b3378e.png",
+      "size": 130,
+      "sha256": "8684dd0bf06d828eb90ce6959338e4976f9383324aab92735d28132372b3378e",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-8684dd0bf06d828eb90ce6959338e4976f9383324aab92735d28132372b3378e.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-88fef49dda9b8e4d85f6207c181abc91491e9d3e43fcb02aea528d5874361783.png",
+      "size": 30779,
+      "sha256": "88fef49dda9b8e4d85f6207c181abc91491e9d3e43fcb02aea528d5874361783",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-88fef49dda9b8e4d85f6207c181abc91491e9d3e43fcb02aea528d5874361783.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-8bc88647c70849daa53463d5715c2c98a628da71bbb0b19978bbcfe2c668a7d4.jpg",
+      "size": 844413,
+      "sha256": "8bc88647c70849daa53463d5715c2c98a628da71bbb0b19978bbcfe2c668a7d4",
+      "type": "image/jpeg",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-8bc88647c70849daa53463d5715c2c98a628da71bbb0b19978bbcfe2c668a7d4.jpg",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-9e16e6eb5c1c35b5df1ff063199b542e26a0baac1722ee8ceb62e9fdac91a95b.png",
+      "size": 11248,
+      "sha256": "9e16e6eb5c1c35b5df1ff063199b542e26a0baac1722ee8ceb62e9fdac91a95b",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-9e16e6eb5c1c35b5df1ff063199b542e26a0baac1722ee8ceb62e9fdac91a95b.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-a6f01b296403f1c2fe0f905aec0d4c67afed2ee60d1dfc4668788d968762380a.png",
+      "size": 31256,
+      "sha256": "a6f01b296403f1c2fe0f905aec0d4c67afed2ee60d1dfc4668788d968762380a",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-a6f01b296403f1c2fe0f905aec0d4c67afed2ee60d1dfc4668788d968762380a.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-art.json",
+      "size": 15924,
+      "sha256": "6980a57a9f206c88af3502331498f155219a4f11adf7382026a57d1a37fae319",
+      "type": "application/json; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-art.json",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-b319fa369613a19fefb12e8fd1cfc2a0ad670f87f146221e2bfbe34dd8481f86.png",
+      "size": 54466,
+      "sha256": "b319fa369613a19fefb12e8fd1cfc2a0ad670f87f146221e2bfbe34dd8481f86",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-b319fa369613a19fefb12e8fd1cfc2a0ad670f87f146221e2bfbe34dd8481f86.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-b480c33d80537e00a5cca307e23b819a859cf8d1f89ad1e85e895e42e80ed7e8.png",
+      "size": 19219,
+      "sha256": "b480c33d80537e00a5cca307e23b819a859cf8d1f89ad1e85e895e42e80ed7e8",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-b480c33d80537e00a5cca307e23b819a859cf8d1f89ad1e85e895e42e80ed7e8.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-ba32d0551c1e0279771f81ca92daa2ffe6a7604b45b8fe5e01015f2bf58fa123.png",
+      "size": 9446,
+      "sha256": "ba32d0551c1e0279771f81ca92daa2ffe6a7604b45b8fe5e01015f2bf58fa123",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-ba32d0551c1e0279771f81ca92daa2ffe6a7604b45b8fe5e01015f2bf58fa123.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-baea47ceaaddbd1cdcf6014a64544cb2bb20263c71453bd4e2ceade08b300bb5.png",
+      "size": 55272,
+      "sha256": "baea47ceaaddbd1cdcf6014a64544cb2bb20263c71453bd4e2ceade08b300bb5",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-baea47ceaaddbd1cdcf6014a64544cb2bb20263c71453bd4e2ceade08b300bb5.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-bfc3ae66400f3f493546ee0b62c0f6c661a23f9d2e133f74f19f8e43069388c9.png",
+      "size": 7576,
+      "sha256": "bfc3ae66400f3f493546ee0b62c0f6c661a23f9d2e133f74f19f8e43069388c9",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-bfc3ae66400f3f493546ee0b62c0f6c661a23f9d2e133f74f19f8e43069388c9.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-bfeee6ce6059c68a1dd75632f60d5f973b704f215e672b6245de7654c56b6849.png",
+      "size": 11107,
+      "sha256": "bfeee6ce6059c68a1dd75632f60d5f973b704f215e672b6245de7654c56b6849",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-bfeee6ce6059c68a1dd75632f60d5f973b704f215e672b6245de7654c56b6849.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-c608fa46db10f11ea583335ac7760ee61b5061998ed7cb04db84cfcad3562613.png",
+      "size": 10776,
+      "sha256": "c608fa46db10f11ea583335ac7760ee61b5061998ed7cb04db84cfcad3562613",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-c608fa46db10f11ea583335ac7760ee61b5061998ed7cb04db84cfcad3562613.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-c6718f622c82c52453e198a6faed7e1e72d25fb939bc9f59ada8a02f41b07346.png",
+      "size": 55707,
+      "sha256": "c6718f622c82c52453e198a6faed7e1e72d25fb939bc9f59ada8a02f41b07346",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-c6718f622c82c52453e198a6faed7e1e72d25fb939bc9f59ada8a02f41b07346.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-cb1b77e1bd3f49962a29d59f2895d3d73bf79c9825de3938ea4d003d917f86aa.png",
+      "size": 1048,
+      "sha256": "cb1b77e1bd3f49962a29d59f2895d3d73bf79c9825de3938ea4d003d917f86aa",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-cb1b77e1bd3f49962a29d59f2895d3d73bf79c9825de3938ea4d003d917f86aa.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-cc092a3921f8f670fe19174734338c162510cb16bc1caf807001bc3606abeaf8.png",
+      "size": 62906,
+      "sha256": "cc092a3921f8f670fe19174734338c162510cb16bc1caf807001bc3606abeaf8",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-cc092a3921f8f670fe19174734338c162510cb16bc1caf807001bc3606abeaf8.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-cc8c8d7cd44edd24659b4cf98e20ffc48541939c4b2b608b0dc0565591118f94.png",
+      "size": 3578,
+      "sha256": "cc8c8d7cd44edd24659b4cf98e20ffc48541939c4b2b608b0dc0565591118f94",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-cc8c8d7cd44edd24659b4cf98e20ffc48541939c4b2b608b0dc0565591118f94.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-cf7b75235012c266ed7be7c86377bdc87ebd1dff68eb49256b04c22f0bc7ced8.png",
+      "size": 16503,
+      "sha256": "cf7b75235012c266ed7be7c86377bdc87ebd1dff68eb49256b04c22f0bc7ced8",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-cf7b75235012c266ed7be7c86377bdc87ebd1dff68eb49256b04c22f0bc7ced8.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-d223b6a87ede833ffd8fd0bc881953e4a9c47eff7778237d702f5493101170b8.png",
+      "size": 4856,
+      "sha256": "d223b6a87ede833ffd8fd0bc881953e4a9c47eff7778237d702f5493101170b8",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-d223b6a87ede833ffd8fd0bc881953e4a9c47eff7778237d702f5493101170b8.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-d3bfe0f9b5550e88f8faddeea96cd9d42765f5aac6781c93e8e16ba6f1784343.png",
+      "size": 39071,
+      "sha256": "d3bfe0f9b5550e88f8faddeea96cd9d42765f5aac6781c93e8e16ba6f1784343",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-d3bfe0f9b5550e88f8faddeea96cd9d42765f5aac6781c93e8e16ba6f1784343.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-d83056b7e2eb64261d037ce8a4e3fb7f71cd180eed0ffb3a5342db9ba4e08a85.png",
+      "size": 25467,
+      "sha256": "d83056b7e2eb64261d037ce8a4e3fb7f71cd180eed0ffb3a5342db9ba4e08a85",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-d83056b7e2eb64261d037ce8a4e3fb7f71cd180eed0ffb3a5342db9ba4e08a85.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-d9a10ee25b3d7516c8a42458a9e5d64914c2ca952bed4816d31ec714d8b6f0ae.png",
+      "size": 10250,
+      "sha256": "d9a10ee25b3d7516c8a42458a9e5d64914c2ca952bed4816d31ec714d8b6f0ae",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-d9a10ee25b3d7516c8a42458a9e5d64914c2ca952bed4816d31ec714d8b6f0ae.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-e0dd682012eba47d145b5dfe3ac994d92080391228b1fe7eed3d7896c35d1d02.png",
+      "size": 772,
+      "sha256": "e0dd682012eba47d145b5dfe3ac994d92080391228b1fe7eed3d7896c35d1d02",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-e0dd682012eba47d145b5dfe3ac994d92080391228b1fe7eed3d7896c35d1d02.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-e8a445f91c990b5f7f383d0c0e0e6aaf875d887ac9adda4901c2c03e747b4c22.png",
+      "size": 63667,
+      "sha256": "e8a445f91c990b5f7f383d0c0e0e6aaf875d887ac9adda4901c2c03e747b4c22",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-e8a445f91c990b5f7f383d0c0e0e6aaf875d887ac9adda4901c2c03e747b4c22.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-eb1f9ac90adfbb83cc6e08f86c0cff7f8efb2b9bb0d44c10950b9611487d10c3.png",
+      "size": 37536,
+      "sha256": "eb1f9ac90adfbb83cc6e08f86c0cff7f8efb2b9bb0d44c10950b9611487d10c3",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-eb1f9ac90adfbb83cc6e08f86c0cff7f8efb2b9bb0d44c10950b9611487d10c3.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-ecc46af76a9bc7f3e74390717e86996fecd833d9cf5514bcaf72c1f07c5e0de0.png",
+      "size": 574533,
+      "sha256": "ecc46af76a9bc7f3e74390717e86996fecd833d9cf5514bcaf72c1f07c5e0de0",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-ecc46af76a9bc7f3e74390717e86996fecd833d9cf5514bcaf72c1f07c5e0de0.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-landscape-fbd0183ca073298548f2c87ef3c3d1aa2c051d91e67914cbf886ba3c0e7d307a.png",
+      "size": 11043,
+      "sha256": "fbd0183ca073298548f2c87ef3c3d1aa2c051d91e67914cbf886ba3c0e7d307a",
+      "type": "image/png",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-landscape-fbd0183ca073298548f2c87ef3c3d1aa2c051d91e67914cbf886ba3c0e7d307a.png",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-layout.mjs",
+      "size": 5185,
+      "sha256": "d48fbffe1d7375420f6f69482dfbf75970e97678c1f3557d2d85fdf4951eddb7",
+      "type": "application/javascript; charset=utf-8",
+      "transport": "inline",
+      "encoding": "utf8"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-menu-assets.mjs",
+      "size": 119294,
+      "sha256": "f00d8986a71bb5305741ae6bfcbcf5a0e0c397721be3bab4b5a5114c2ea3d127",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-menu-assets.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-model.mjs",
+      "size": 2744,
+      "sha256": "5a44f4d3fddae4fb01ab2d11c1d0673cff470caec7a90be08de1daecac6a8042",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-model.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-renderer.mjs",
+      "size": 17372,
+      "sha256": "b34047a57cd242476e67a545dbb1dd50173f899aaac55a6eeb9ff8b08dd874df",
+      "type": "application/javascript; charset=utf-8",
+      "transport": "inline",
+      "encoding": "utf8"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-startup-assets.mjs",
+      "size": 140677,
+      "sha256": "4729e4e1c3e9f22867442dbd22069cdd5226d70596bfb3b8374e6c45a8674047",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/habesha-startup-assets.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-audio-controls.mjs",
+      "size": 3201,
+      "sha256": "5d14f4d585562f832abc641b53e462f74954ce0aa07d61e36d2d500a5f5ec153",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-audio-controls.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-auto-bet-presentation.mjs",
+      "size": 9519,
+      "sha256": "9f515b9f48bcb6a269d680bd494f9cd2d7c302081a55454d4f1569bebc118490",
+      "type": "application/javascript; charset=utf-8",
+      "transport": "inline",
+      "encoding": "utf8"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-auto-bet.css",
+      "size": 8648,
+      "sha256": "870061ba6e6fe19ba0b887855b982dbb5be37e00c3f15ce2c14020ba3797974c",
+      "type": "text/css; charset=utf-8",
+      "transport": "inline",
+      "encoding": "utf8"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-gamble-presentation.mjs",
+      "size": 15142,
+      "sha256": "8577ba821232cbeb8590e9b394ba3edc0ea53de9fbba5d0d8cac003a53833f34",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-gamble-presentation.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-gamble.css",
+      "size": 7724,
+      "sha256": "75e663093aadea0cebbf20a86e3038377ec2fbd6d58bece8cf5832d26842b023",
+      "type": "text/css; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-gamble.css",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-help-presentation.mjs",
+      "size": 14198,
+      "sha256": "f57b6dc927bdb400cce2ec59a32fc7a17d42aec04b68075f2857f9a5951efe02",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-help-presentation.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-help.css",
+      "size": 22931,
+      "sha256": "a7cebadfdd6cb44f038ed160cd7c89b5d9539498ecece76151bb818c52b969e5",
+      "type": "text/css; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-help.css",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-startup-critical.css",
+      "size": 611,
+      "sha256": "3ecac7d87cc8d1ea18f0f90f6f068fee8c30c67b85bf270a0501486779f8bf1b",
+      "type": "text/css; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-startup-critical.css",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-startup-guard.js",
+      "size": 1352,
+      "sha256": "bbd3db2db5f54a4598dc56697164a096ee3cc1546488dbaab67d8ff5d9084323",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-startup-guard.js",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-startup-logo.gif",
+      "size": 46937,
+      "sha256": "4d5662742ebb6a6c564a9c225040c034062c1fdc7d4e12e0b1f227350ad26c99",
+      "type": "image/gif",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-startup-logo.gif",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-startup.css",
+      "size": 3475,
+      "sha256": "5d83f9d37f0cc683289fe9a96105297c2fcbe0a20062cd3ff1a0a2f23dd35c44",
+      "type": "text/css; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-startup.css",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/official-startup.mjs",
+      "size": 8159,
+      "sha256": "d4803781a231051949b569e535b2cd5e1afc0c9bb347ec21df832a3aab50f18a",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-machines-20261129-habesha-r1/official-startup.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/registry.mjs",
+      "size": 563,
+      "sha256": "802aeff996f1f338e0b70c5f6d93e4afdda43b68ef86c82a39b0a4a6229f8c32",
+      "type": "application/javascript; charset=utf-8",
+      "transport": "inline",
+      "encoding": "utf8"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/style.css",
+      "size": 22322,
+      "sha256": "75fb0feeb88b2e42a0e455f85de7e4ba610e0b4102f740e3da213d316f8b3b10",
+      "type": "text/css; charset=utf-8",
+      "transport": "inline",
+      "encoding": "utf8"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-win-summary.mjs",
+      "size": 3698,
+      "sha256": "87c1eb0c80aee441c7a329e4c2949f5f76a5c42416765e002ffd1009071003c4",
+      "type": "application/javascript; charset=utf-8",
+      "transport": "inline",
+      "encoding": "utf8"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/habesha-win-art.json",
+      "size": 24168,
+      "sha256": "65503d406392eb0ff42179bbdc26ca5bafde50e7229c9319a7d928f0ee4ee458",
+      "type": "application/json; charset=utf-8",
+      "transport": "inline",
+      "encoding": "utf8"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-footer-win.png",
+      "size": 35350,
+      "sha256": "9f1e156a06f901bc6e7d8cb05da9dff6c7e51c07e93be37ff8ccb785e3e5ede6",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-icon-0.png",
+      "size": 2681,
+      "sha256": "b8c1963038ab657228bdd6d7a339f54a613090ba2e47ee2c6417a2e564488a6b",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-icon-1.png",
+      "size": 2947,
+      "sha256": "337ff591b429b2d41df2d880eaf0cd63f08b5c9a1ac0e7ac68d6c8a31f543ac7",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-icon-2.png",
+      "size": 4069,
+      "sha256": "49d55450f683166e7289740afceb631e7cff3c8e69f5610efd978a3ea3eada07",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-icon-3.png",
+      "size": 3403,
+      "sha256": "a9ae802cf64346b42fb1417c3db9950634ac63a3c2593e455cd5d876400541bb",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-icon-4.png",
+      "size": 2805,
+      "sha256": "74344f330c42a64781197a37ae0a25a0c84ba50c42c077eeca833f95ea7e75fd",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-icon-5.png",
+      "size": 3498,
+      "sha256": "f163dcfa21583f085642de836125cae09a58887b5a4e5c234e6930bfedb7e0e2",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-icon-6.png",
+      "size": 4593,
+      "sha256": "76cad5a47b5d5416a268d7b0f7c738727d539086b072e7080bad0b786d23bb94",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-icon-7.png",
+      "size": 4485,
+      "sha256": "c9d1bf6974fe887dba27c8f00a2bf764dd989cee8a16fcc5c629b95c8c429c09",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-icon-8.png",
+      "size": 4070,
+      "sha256": "9db07bf480e5a88c15d970224ed70cabaf7ddb4ebf683a9c9647e6ba356cab6c",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-line-1.png",
+      "size": 4997,
+      "sha256": "9090ee510f1c132e4bf079773504879e8d004b1b55cf4957130440317bda38cf",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-line-2.png",
+      "size": 4238,
+      "sha256": "81d5dbc41c98f6a78bef9811b471f30633612e9c066da86913167a91282facf0",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-line-3.png",
+      "size": 4243,
+      "sha256": "9d7a5908b6cd2d8a7fbd79d0eb13a99c49fa5c9bf7ceef6ac8f1be62a113fade",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-line-4.png",
+      "size": 32419,
+      "sha256": "6e758e31276c065d0800ed31cdeccf3d8d5a7861a04b70401fea3adc0aa9f6fb",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/desktop-line-5.png",
+      "size": 24380,
+      "sha256": "957a7a161b7d957aff876d06a96ea4968c7d8ad7b57691a08f5b14104e41e397",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/footer-win.png",
+      "size": 9646,
+      "sha256": "8a3b7b4891c1b0c7e2c768e52dcef4af9aa2cfca4b0cc423f83a0e91e1bb2bbf",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/icon-0.png",
+      "size": 1833,
+      "sha256": "063757a5441b40e205806b9806d6b35c5dee687fc861ffde9fe9321425818c2c",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/icon-1.png",
+      "size": 1777,
+      "sha256": "09386bbfe514ae402b4a9a1727d142fa5308bd55e3169baecb850d82a40da4b4",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/icon-2.png",
+      "size": 2553,
+      "sha256": "edebf924d7dde8aafa4ec739d3f7a0af4095f60824a2191950b041212ead8ba2",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/icon-3.png",
+      "size": 2108,
+      "sha256": "2644ea43bee6fdd2d723a9f6af0b21f68a6fdecba125f227ff298b9636fbd201",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/icon-4.png",
+      "size": 1821,
+      "sha256": "4d373a973349c074af34fdb58225810e4834f917d5d0cb2e0feae808ecf7cf49",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/icon-5.png",
+      "size": 2186,
+      "sha256": "6e2b0fb0d0a34a8f384cec60f35bb02a43db4524103cdf172620d88ef01b4a6d",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/icon-6.png",
+      "size": 2467,
+      "sha256": "50453b23acfe4775050a6018dba970246324ac7adeefd8fca52e1ff04e3f5649",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/icon-7.png",
+      "size": 2765,
+      "sha256": "bef2411431e89c1a0c786babbce795b8bd295a426f234f7eefed076f00b28140",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/icon-8.png",
+      "size": 2497,
+      "sha256": "2b1ccf49f5e9817c6e21384ae37c726bea12896aeb93ac184cc70dcd333690c9",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/line-1.png",
+      "size": 1516,
+      "sha256": "9d00cf2d21491666357ff748dbebd12375ec6e7c5748823c11d7cdf7ef738ae5",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/line-2.png",
+      "size": 1367,
+      "sha256": "7975160cc4850e40aa527c90edc00da62bb09ca804df7baab34a49b6be66f283",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/line-3.png",
+      "size": 1374,
+      "sha256": "e012afb3293963924f43652281800c515ce3148ea53245b67276e005c4ea1250",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/line-4.png",
+      "size": 13951,
+      "sha256": "4d2c28eadc1ccad97d062767ce0de067424f0224fa4a26dcf599df2f448ed664",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-machines-20261129-habesha-r2/assets/current-win/line-5.png",
+      "size": 9968,
+      "sha256": "04d3a8ef511ec72040bb1387ccff17f7ea4a663f69b8afc7a2a3852bd7b31632",
+      "type": "image/png",
+      "transport": "inline",
+      "encoding": "base64"
+    },
+    {
+      "path": "/zplay-native-shared-20261129-r1/contract-core.mjs",
+      "size": 12660,
+      "sha256": "b7504a894271b140b70ce55e457f83bf89643593e6a685fa44ad6e6923499dfe",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-shared-20261129-r1/contract-core.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-shared-20261129-r1/controller-core.mjs",
+      "size": 37862,
+      "sha256": "ceb96915f6e4efedefe24f082c6e0564195567fee67dfbb602bb90b163a3a65b",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-shared-20261129-r1/controller-core.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-shared-20261129-r1/lifecycle.mjs",
+      "size": 1238,
+      "sha256": "5a17f2b54363131914b6a781409044bea599e43b5c30924bdb150df219c31f51",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-shared-20261129-r1/lifecycle.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-shared-20261129-r1/motion.mjs",
+      "size": 2134,
+      "sha256": "c1661afbdd8bbef6d50677fef898e29cca053984094beaf352341c51696708a6",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-shared-20261129-r1/motion.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-shared-20261129-r1/native-animation-LICENSES.txt",
+      "size": 2640,
+      "sha256": "81f176122458976abd6e99c054e9df478126c827e0b272941f32afe4af36664d",
+      "type": "text/plain; charset=utf-8",
+      "sourcePath": "/zplay-native-shared-20261129-r1/native-animation-LICENSES.txt",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-shared-20261129-r1/native-animation-runtime.mjs",
+      "size": 983617,
+      "sha256": "828a0fe7a0378cb76a119ec8c62daf264cdcb4f8ad4cf8f8a7ecd25cdc6ec096",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-shared-20261129-r1/native-animation-runtime.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-shared-20261129-r1/native-audio.mjs",
+      "size": 15481,
+      "sha256": "8e252d8625b151773704426e670b7aa32ff00c06c2cc38207c5e9434b5d93fab",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-shared-20261129-r1/native-audio.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-shared-20261129-r1/registry-core.mjs",
+      "size": 2176,
+      "sha256": "de438a158cb831868c3cf3fa73e87035b72787bc8f97775f1b41d31e86e50dc1",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-shared-20261129-r1/registry-core.mjs",
+      "transport": "public-r1"
+    },
+    {
+      "path": "/zplay-native-shared-20261129-r1/wallet.mjs",
+      "size": 7125,
+      "sha256": "def04d83099eac4a928066c6cbaba7dec03d406172a11792cb77ab64422b0465",
+      "type": "application/javascript; charset=utf-8",
+      "sourcePath": "/zplay-native-shared-20261129-r1/wallet.mjs",
+      "transport": "public-r1"
+    }
+  ],
+  "status": "PREPARED_NOT_BROWSER_ACCEPTED"
+}

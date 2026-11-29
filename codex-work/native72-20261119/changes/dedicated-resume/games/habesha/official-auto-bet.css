@@ -1,17 +1,21 @@
 /* Dedicated Habesha presentation; inherited active rules retain source order. */
+@font-face{font-family:'Habesha Intro Caps';src:url('./habesha-intro-caps-33e4ace2ca2b16d6e9d2dece292e599e0afdc10196a13987a47a11d9c0dc69d9.otf') format('opentype');font-weight:400;font-display:block}
+@font-face{font-family:'Habesha Intro Regular';src:url('./habesha-intro-regular-8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf') format('opentype');font-weight:400;font-display:block}
 .official-auto{padding:0;border:0;border-radius:0;max-width:none;max-height:none;overflow:visible;box-shadow:none;color:#fff;background:transparent;font-family:Arial,sans-serif}
 .official-auto button{padding:0;border:0;border-radius:0;min-height:0;box-shadow:none;color:inherit;background:transparent}
 .official-auto h2,.official-auto h3,.official-auto p{margin:0}
 .official-auto-stage:focus{outline:none}
 .official-auto::backdrop,.official-bet-habesha::backdrop{background:rgba(0,12,15,.85)}
-.official-auto-habesha{width:calc(var(--dialog-machine-width) * .94);container-type:inline-size;font-family:'Foxy Intro regular',Arial,sans-serif}
+.official-auto-habesha{width:calc(var(--dialog-machine-width) * .94);container-type:inline-size;font-family:'Habesha Intro Regular',Arial,sans-serif}
+/* The portrait reference displays the 730px popup at .7 of its 560px canvas. */
+@media (orientation:portrait){.official-auto-habesha{position:fixed;inset:calc(var(--dialog-machine-top) + var(--dialog-machine-height) * .5) auto auto calc(var(--dialog-machine-left) + var(--dialog-machine-width) * .5);width:calc(var(--dialog-machine-width) * .9125);margin:0;transform:translate(-50%,-50%)}}
 .official-auto-habesha .official-auto-stage{position:relative;width:100%;aspect-ratio:730/753;background:var(--native-popup) center/100% 100% no-repeat}
 .official-auto-habesha .official-auto-close{position:absolute;left:86.43836%;top:2.12483%;width:11.50685%;height:11.15538%;background:var(--native-close) center/100% 100% no-repeat}
 .official-auto-habesha .official-auto-close:hover{background-image:var(--native-close-hover)}
 .official-auto-habesha .official-auto-counts{position:absolute;left:3.69863%;top:15.67065%;width:92.73973%;height:11.02257%;display:flex;gap:1.18168%}
-.official-auto-habesha .official-auto-count{width:19.05465%;height:100%;flex:none;background:var(--native-button) center/100% 100% no-repeat;color:#fff9;font:5.47945cqw 'Foxy Intro caps',Arial,sans-serif}
+.official-auto-habesha .official-auto-count{width:19.05465%;height:100%;flex:none;background:var(--native-button) center/100% 100% no-repeat;color:#fff9;font:5.47945cqw 'Habesha Intro Caps',Arial,sans-serif}
 .official-auto-habesha .official-auto-count[aria-pressed=true]{background-image:var(--native-button-active);color:#fff}
-.official-auto-habesha .official-auto-stop-title{position:absolute;top:30.54449%;width:100%;font:3.0137cqw 'Foxy Intro caps',Arial,sans-serif;text-align:center;color:rgba(6,240,149,.6)}
+.official-auto-habesha .official-auto-stop-title{position:absolute;top:31.87251%;width:100%;font:3.28767cqw 'Habesha Intro Caps',Arial,sans-serif;text-align:center;color:#ffeaa8}
 .official-auto-habesha .official-auto-row{position:absolute;left:.95890%;top:calc((278 + var(--row) * 80) / 753 * 100%);width:98.90411%;height:10.62417%;background:var(--native-line) left top/100% 16.25% no-repeat}
 .official-auto-habesha .official-auto-label{position:absolute;left:14.68144%;top:38.75%;color:#fff9;font-size:3.28767cqw;line-height:1;white-space:nowrap}
 .official-auto-habesha .official-auto-row.active .official-auto-label{color:#fff}
@@ -24,16 +28,25 @@
 .official-auto-check:focus-visible+.official-auto-toggle-face{outline:2px solid #fff}
 .official-auto-habesha .official-auto-input-box{position:absolute;left:65.92798%;top:3.75%;width:33.241%;height:108.75%;background:var(--native-input) center/100% 100% no-repeat}
 .official-auto-habesha .official-auto-row.active .official-auto-input-box{background-image:var(--native-input-active)}
-.official-auto-habesha .official-auto-input{position:absolute;left:14.58333%;top:22.98851%;width:54.16667%;height:40.22989%;padding:0;border:0;border-radius:0;outline-offset:0;background:transparent;color:#fff;font:3.28767cqw 'Foxy Intro caps',Arial,sans-serif;min-width:0}
-.official-auto-habesha .official-auto-currency{position:absolute;left:70.83333%;top:39.08046%;font:2.46575cqw 'Foxy Intro caps',Arial,sans-serif;line-height:1;color:#0f6d58}
-.official-auto-habesha .official-auto-row.active .official-auto-currency{color:#18c08d}
-.official-auto-habesha .official-auto-start{position:absolute;left:20.41096%;top:81.93891%;width:59.45205%;height:15.13944%;background:var(--native-save) center/100% 100% no-repeat;font:3.28767cqw 'Foxy Intro caps',Arial,sans-serif}
+.official-auto-habesha .official-auto-input{position:absolute;left:14.58333%;top:22.98851%;width:54.16667%;height:40.22989%;padding:0;border:0;border-radius:0;outline-offset:0;background:transparent;color:#fff;font:3.28767cqw 'Habesha Intro Caps',Arial,sans-serif;min-width:0}
+.official-auto-habesha .official-auto-currency{position:absolute;left:70.83333%;top:39.08046%;font:2.46575cqw 'Habesha Intro Caps',Arial,sans-serif;line-height:1;color:#6e5f1c}
+.official-auto-habesha .official-auto-row.active .official-auto-currency{color:#da9f01}
+.official-auto-habesha .official-auto-start{position:absolute;left:20.41096%;top:83.00133%;width:59.45205%;height:15.13944%;background:var(--native-save) center/100% 100% no-repeat;font:3.28767cqw 'Habesha Intro Caps',Arial,sans-serif}
 .official-auto-habesha .official-auto-start:hover{background-image:var(--native-save-hover)}
+/* Current portrait rows use 100 source pixels, with native-size tracks/inputs. */
+@media (orientation:portrait){
+ .official-auto-habesha .official-auto-row{left:.68493%;top:calc((306 + var(--row) * 100) / 753 * 100%);width:98.63014%;height:13.28021%;background-size:100% 13%}
+ .official-auto-habesha .official-auto-label{left:15.27778%;top:52%}
+ .official-auto-habesha .official-auto-toggle{left:1.80556%;top:35%;width:12.77778%;height:58%}
+ .official-auto-habesha .official-auto-toggle-face::after{left:-2.17391%;top:-8.62069%;width:82.60870%;height:131.03448%}
+ .official-auto-habesha .official-auto-check:checked+.official-auto-toggle-face::after{left:29.34783%}
+ .official-auto-habesha .official-auto-input-box{left:65.55556%;top:23%;width:31.25%;height:71%}
+}
 .official-bet-habesha{position:fixed;inset:auto auto var(--dialog-machine-bottom) calc(var(--dialog-machine-left) + var(--dialog-machine-width) * .01795);width:calc(var(--dialog-machine-width) * .9641);height:auto;aspect-ratio:590/615;container-type:inline-size;margin:0;padding:0;max-width:none;max-height:none;overflow:hidden;border:0;border-radius:0;box-shadow:none;background:var(--native-bet-popup) center/100% 100% no-repeat;color:white}
 .official-bet-habesha>header,.official-bet-habesha>nav,.official-bet-habesha>footer,.official-bet-habesha #bets>h3,.official-bet-habesha #bet-note{display:none}
 .official-bet-habesha #bets{position:absolute;inset:0;line-height:1}
 .official-bet-habesha #bet-options{position:absolute;inset:0 .67797%;display:flex;flex-direction:column;gap:0}
-.official-bet-habesha #bet-options>button{flex:none;width:100%;height:20%;min-height:0;display:flex;justify-content:center;align-items:center;gap:1.8cqw;padding:0;border:0;border-radius:0;background:var(--native-bet-button) center/100% 100% no-repeat;color:white;outline:0;font-family:'Foxy Intro caps',Arial,sans-serif}
+.official-bet-habesha #bet-options>button{flex:none;width:100%;height:20%;min-height:0;display:flex;justify-content:center;align-items:center;gap:1.8cqw;padding:0;border:0;border-radius:0;background:var(--native-bet-button) center/100% 100% no-repeat;color:white;outline:0;font-family:'Habesha Intro Caps',Arial,sans-serif}
 .official-bet-habesha #bet-options>button:hover,.official-bet-habesha #bet-options>button:focus-visible{background-image:var(--native-bet-button-active)}
 .official-bet-habesha .official-bet-amount{font-size:9.15254cqw;line-height:1}
 .official-bet-habesha .official-bet-currency{display:inline;font-size:5.76271cqw;line-height:1}

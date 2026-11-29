@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 import {dirname,resolve} from 'node:path';
 import {habeshaLayout,pendingReelPhase,settledReelPhase,reelPhaseAt,habeshaMultiplierGeometry,INITIAL_MULTIPLIER_VALUES,multiplierNeighbors,multiplierTrack} from '../games/habesha/habesha-layout.mjs';
 import {HabeshaLifecycle} from '../games/habesha/habesha-lifecycle.mjs';
+import {HABESHA_WIN_SPRITES,drawHabeshaWinSummary,habeshaWinAmount} from '../games/habesha/habesha-win-summary.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
 const base=resolve(root,'live-frontend/zplay-native-machines-20261119-habesha-r4');
@@ -17,7 +18,7 @@ const context=vm.createContext({URL,Map,Set,Math,Number,Promise,console,performa
 const modules=new Map();
 const stubs={
  'registry.mjs':{gameConfig(){},gameConfigForReceipt(){},isLegacyModel(){},presentationGameId(){}},
- 'native-animation-runtime.mjs':{createNativeAnimation(){}},
+ 'native-animation-runtime.mjs':{createNativeAnimation(){return {destroy(){},draw(){}};}},
  'audio-banks.mjs':{getAudioSamples:()=>({})},
  'audio-samples.mjs':{audioSamples:{}},
  'audio-loop.mjs':{seamlessBuffer:(_context,buffer)=>buffer},
@@ -50,6 +51,119 @@ test('landscape uses a wide board composition while portrait stays independent',
  for(const layout of [wide,portrait])for(const key of ['grid','board','multiplier','logo']){
   const box=layout[key];assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=layout.width&&box.y+box.height<=layout.height,key+' must fit');
  }
+});
+
+test('portrait keeps uniform source scale at the two measured full-width phone canvases',()=>{
+ for(const [width,height]of [[390,817.59375],[360,774]]){
+  const layout=habeshaLayout(width,height);
+  assert.ok(Math.abs(width/layout.width-height/layout.height)<1e-12,'the portrait must not stretch source pixels to fill a fixed aspect ratio');
+  assert.equal(layout.landscape,false);
+  const {reels}=layout,scale=width/layout.width;
+  assert.ok(Math.abs(reels.width*scale-149*width/390)<1e-9);
+  assert.ok(Math.abs(reels.columnStep*scale-82*width/390)<1e-9);
+  assert.ok(Math.abs(reels.rowStep*scale-74.5*width/390)<1e-9);
+ }
+});
+
+test('actual portrait draws preserve all nine atlas offsets and the independently fitted source canvases',async()=>{
+ const manifest=JSON.parse(await readFile(resolve(base,'habesha-art.json'),'utf8'));
+ const entries=new Map(Object.values(manifest.sprites).map(entry=>[entry.name,entry]));
+ // Source-origin fits from the current official 390x844 portrait, not cropped
+ // sprite boxes: cup, bottle, jug, hat, instrument, bus, woman, animal, monument.
+ const observed=[[0,1,0,70,192,150],[1,1,2,235,193,148],[2,2,1,153,267,149],[3,2,0,71,267,149],
+  [4,0,0,72,119,147],[5,0,2,235,118,149],[6,0,1,153,118,149],[7,2,2,235,267,149],[8,1,1,152,192,150]];
+ const {renderer}=makeRenderer(),draws=[];renderer.layout=habeshaLayout(390,817.59375);renderer.spriteMeta=entries;
+ renderer.atlas=new Map(Array.from({length:9},(_,i)=>['symbol_'+i,{symbol:i}]));
+ const scale=390/renderer.layout.width,reels=renderer.layout.reels;
+ for(const [symbol,row,col,originX,originY,fullSize]of observed){
+  renderer.drawSymbol({drawImage:(...args)=>draws.push(args)},'symbol_'+symbol,reels.x+col*reels.columnStep,reels.y+row*reels.rowStep,reels.width,reels.height);
+  const [image,sx,sy,sw,sh,dx,dy,dw,dh]=draws.at(-1),entry=entries.get('Box/'+symbol),trim=entry.spriteSourceSize;
+  assert.equal(image.symbol,symbol);assert.deepEqual([sx,sy,sw,sh],[trim.x,trim.y,trim.w,trim.h]);
+  const sourceScaleX=dw/sw,sourceScaleY=dh/sh;
+  assert.ok(Math.abs(sourceScaleX-sourceScaleY)<1e-12,'trim shape cannot change the common source scale');
+  assert.ok(Math.abs((dx-sx*sourceScaleX)*scale-originX)<=2,'source x '+symbol);
+  assert.ok(Math.abs((dy-sy*sourceScaleY)*scale+26-originY)<=2,'source y '+symbol);
+  assert.ok(Math.abs(entry.sourceSize.w*sourceScaleX*scale-fullSize)<=2,'source width '+symbol);
+ }
+});
+
+function loadingFixture(){
+ const entries=new Map(),decodes=new Map(),styles=new Map();
+ const entry=name=>({name,path:name.replaceAll('/','-')+'.png',sourceSize:{w:200,h:200},spriteSourceSize:{x:0,y:0,w:200,h:200}});
+ const names=['Vertical/Box/Background','Multiplier/Background','Multiplier/BackgroundBorder',
+  ...Array.from({length:9},(_,i)=>'Box/'+i),...Array.from({length:9},(_,i)=>'Box/Blur/'+i),
+  ...Array.from({length:5},(_,i)=>'Multiplier/'+(i+1)),...Array.from({length:5},(_,i)=>'Multiplier/Active-'+(i+1)),
+  'Buttons/Spin','Buttons/AutoPlay','Buttons/Bet'];
+ const sprites=Object.fromEntries(names.map(name=>[name,entry(name)])),rawAssets=[];
+ for(const folder of ['Start/Logo',...Array.from({length:9},(_,i)=>'Spine/Box/'+i)]){
+  const stem=folder==='Start/Logo'?'logo':'symbol';
+  for(const file of [stem+'.json',stem+'.atlas.txt','page.png'])rawAssets.push({sourceUrl:'https://official.invalid/'+folder+'/'+file,path:folder.replaceAll('/','-')+'-'+file});
+ }
+ rawAssets.push({sourceUrl:'https://official.invalid/Vertical/background.jpg',path:'background.jpg'});
+ const landscape={background:{path:'wide-background.jpg'},sprites:Object.fromEntries([
+  ...Array.from({length:9},(_,i)=>'Box/'+i),...Array.from({length:9},(_,i)=>'Box/Blur/'+i),'Box/Background','Buttons/Spin','Buttons/AutoPlay','Buttons/Bet','Start/Footer'
+ ].map(name=>[name,{...entry(name),path:'wide-'+entry(name).path}]))};
+ const manifest={sprites,rawAssets};
+ class LoadedImage{
+  set src(url){this.url=String(url);entries.set(this.url,this);queueMicrotask(()=>this.onload());}
+  decode(){if(this.url.includes('/win-')||!/Buttons-|Start-Footer/.test(this.url))return Promise.resolve();return new Promise((resolve,reject)=>decodes.set(this.url,{resolve,reject}));}
+ }
+ const renderer=Object.create(HabeshaRenderer.prototype);
+ Object.assign(renderer,{canvas:{ownerDocument:{body:{style:{setProperty:(key,value)=>styles.set(key,value)}}}},atlas:new Map(),sprites:new Map(),spriteBounds:new Map(),spriteMeta:new Map(),symbolAnimations:new Map(),landscapeSprites:new Map(),landscapeSymbolMeta:new Map(),controlImages:new Map(),winSprites:new Map()});
+ const winArt={sprites:Object.fromEntries(HABESHA_WIN_SPRITES.map(name=>[name,{...entry(name),path:'win-'+entry(name).path}]))};
+ return {renderer,entries,decodes,styles,Image:LoadedImage,fetch:async url=>({ok:true,json:async()=>String(url).endsWith('/habesha-art.json')?manifest:String(url).endsWith('/habesha-landscape-art.json')?landscape:String(url).endsWith('/habesha-win-art.json')?winArt:{},text:async()=>'page.png\n'})};
+}
+
+test('win summary uses the validated line, native symbol and credited total without altering the receipt',()=>{
+ const line=Object.freeze({line:3,symbol:'symbol_7',count:3,baseWin:'0.1250',win:'0.5000'});
+ const result=Object.freeze({finalWin:'0.49',wheelMultiplier:4,winLines:Object.freeze([line])});
+ const sprites=new Map(HABESHA_WIN_SPRITES.map(name=>[name,{name}])),draws=[],texts=[];
+ const c={save(){},restore(){},drawImage:(...x)=>draws.push(x),fillText:(...x)=>texts.push(x),measureText:s=>({width:s.length*5})};
+ drawHabeshaWinSummary(c,{layout:habeshaLayout(360,774),result,activeLine:line,sprites,currency:'ETB',elapsed:0});
+ assert.deepEqual(texts.map(t=>t[0]),['WIN','0.49',' ETB','LINE 3','0.125 X 4 = 0.50 ETB']);
+ assert.equal(draws[0][0].name,'Vertical/Box/Line/3');
+ assert.deepEqual(draws.slice(2).map(x=>x[0].name),Array(3).fill('Vertical/Lines/7'));
+ const banner=draws[1],scale=360/420;
+ assert.ok(Math.abs(banner[1]*scale-135)<.01);assert.ok(Math.abs(banner[2]*scale+26-360.29)<.01);
+ assert.ok(Math.abs(banner[3]*scale-143.55)<.01,'current official 360px banner fit');
+ assert.equal(result.finalWin,'0.49','do not replace credited total with the sum of line values');
+});
+
+test('win labels preserve four-decimal line precision and hide the native line after its flash',()=>{
+ assert.equal(habeshaWinAmount('1.2300'),'1.23');assert.equal(habeshaWinAmount('1.2345'),'1.2345');
+ assert.throws(()=>habeshaWinAmount('1e2'),/HABESHA_WIN_AMOUNT/);
+ const draws=[],texts=[],c={save(){},restore(){},drawImage:(...x)=>draws.push(x),fillText:(...x)=>texts.push(x),measureText:s=>({width:s.length*5})};
+ const result={finalWin:'0.10',wheelMultiplier:1},line={line:1,symbol:'symbol_0',baseWin:'0.1000',win:'0.1000'};
+ drawHabeshaWinSummary(c,{layout:habeshaLayout(1280,720),result,activeLine:line,sprites:new Map(HABESHA_WIN_SPRITES.map(name=>[name,{name}])),elapsed:500});
+ assert.equal(draws.length,4);assert.equal(draws[0][0].name,'Start/FooterWin');
+ assert.deepEqual(draws.slice(1).map(x=>x[0].name),Array(3).fill('Lines/0'));
+ drawHabeshaWinSummary(c,{layout:habeshaLayout(390,818),result:{finalWin:'0.00'},activeLine:line});
+ assert.equal(draws.length,4,'a losing round cannot retain the previous winning overlay');
+});
+
+test('renderer ready waits for the actual CSS control images to decode',async t=>{
+ const fixture=loadingFixture(),before={Image:context.Image,fetch:context.fetch};Object.assign(context,{Image:fixture.Image,fetch:fixture.fetch});
+ t.after(()=>Object.assign(context,before));
+ const ready=fixture.renderer.load();let resolved=false;ready.then(()=>{resolved=true;});
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(fixture.decodes.size,7,'both orientations and the desktop footer have explicit image ownership');
+ assert.equal(resolved,false);assert.equal(fixture.renderer.ready,undefined);assert.equal(fixture.styles.size,0);
+ const last=[...fixture.decodes.keys()].at(-1);
+ for(const [url,decode]of fixture.decodes)if(url!==last)decode.resolve();
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(resolved,false,'one undecoded CSS background must keep artReady pending');
+ fixture.decodes.get(last).resolve();await ready;
+ assert.equal(fixture.renderer.ready,true);assert.equal(fixture.renderer.controlImages.size,7);assert.equal(fixture.styles.size,7);
+ assert.equal(fixture.renderer.atlas.officialSymbolCount,9);assert.equal(fixture.renderer.symbolAnimations.size,9);
+});
+
+test('a required CSS control decode failure cannot produce a ready cabinet',async t=>{
+ const fixture=loadingFixture(),before={Image:context.Image,fetch:context.fetch};Object.assign(context,{Image:fixture.Image,fetch:fixture.fetch});
+ t.after(()=>Object.assign(context,before));
+ const rejected=assert.rejects(fixture.renderer.load(),/HABESHA_IMAGE_DECODE_UNAVAILABLE/);
+ await new Promise(resolve=>setImmediate(resolve));
+ const [first,...rest]=fixture.decodes.values();first.reject(Error('decode failed'));for(const decode of rest)decode.resolve();
+ await rejected;assert.equal(fixture.renderer.ready,undefined);assert.equal(fixture.renderer.officialArt,undefined);
 });
 
 test('every pending phase lands on the server stop without a discontinuous grid swap',()=>{
