@@ -1,6 +1,6 @@
 {
   "schema": "zplay/execution72/v1",
-  "updatedAt": "2026-11-29T00:54:57.052150+00:00",
+  "updatedAt": "2026-11-29T01:05:16.106373+00:00",
   "scope": 72,
   "executionOrder": [
     "Habesha Fortune 5",
@@ -79,20 +79,24 @@
   "currentAcceptanceGame": "Habesha Fortune 5",
   "nextGame": "PopX",
   "followingGame": "Mine Island2",
-  "publishedWorker": 491,
-  "publishedSource": "59b060a0d27d4ff0130617cad4098f4cc1c710d3",
+  "publishedWorker": 492,
+  "publishedSource": "99195a6beea85f51e65990a0c2c3ed9dee123bf6",
   "completionClaim": false,
   "games": [
     {
       "ordinal": 1,
       "name": "Habesha Fortune 5",
-      "state": "PUBLISHED_R2_CONTROLS_VERIFIED_R3_DESKTOP_AUTO_READY",
-      "done": false
+      "state": "PUBLISHED_R3_LIVE_CONTROLS_VERIFIED",
+      "done": false,
+      "evidence": [
+        "release/post-activation-492.json",
+        "release/live-controls-492.json"
+      ]
     },
     {
       "ordinal": 2,
       "name": "PopX",
-      "state": "DEDICATED_CLIENT_AND_ASSETS_IN_PROGRESS",
+      "state": "DEDICATED_CLIENT_RENDERER_SERVER_IN_PROGRESS_NATIVE_MEDIA_PINNED",
       "done": false
     },
     {
@@ -521,5 +525,6 @@
     "The source inventory covers particular directories; source absent there can still exist in retained Worker or historical repository.",
     "No production financial test transactions by this continuation.",
     "Standing source/deployment authorization persists; no credentials in chat."
-  ]
+  ],
+  "currentBuildGame": "PopX"
 }

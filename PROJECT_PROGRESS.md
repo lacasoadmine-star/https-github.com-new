@@ -1,3 +1,15 @@
+# 2026-11-29 — Player492 published and actual AUTO controls verified
+
+Player492 is100% live: version `ba7caabb-619d-4876-82c5-1f29abe7971d`, deployment `7eda0c42-e8b1-4f16-8b81-8eeacaaed9f3`, source `99195a6beea85f51e65990a0c2c3ed9dee123bf6`. Atomic precheck and separate postactivation readback verified434 modules/66,960,170bytes,433 retained modules, all18 original bindings/runtime and four immutable resources. Inventory is `5fe85c487656818dd93fa50f6d6abd8728e90490b68392f4f8f103ddf1a36afe`. No repeat staging or activation is needed.
+
+Actual authenticated dashboard cover → Play Now opened `zplay-native-machines-20261129-habesha-r3`. Canonical GET/HEAD and all three changed CSS/registry files passed exact response/hash/size checks. Play Demo count0. At1280×800 the AUTO panel,100px source row spacing and#172019/.85 backdrop matched the prepared source; at390×844 actual touchStart/touchEnd opened the unchanged portrait popup. Both views had no overflow, no JavaScript errors, no spin requests and no balance or round change. Two masked captures were inspected. The preceding491 controls, rejection/delay isolation, artwork and audio lifecycle evidence is retained;492 is a scoped presentation correction, not new paid-round acceptance or an all72 completion claim.
+
+PopX is the current implementation task, followed by Mine Island2 in the saved exact72 order. Its153 current public media files/11,431,208bytes are independently pinned with URLs, media roles and hashes. Dedicated two-panel client/renderer/autoplay and canonical-wallet server composition are being completed separately. Native ordinary symbols0–8 and multiplier coins9–10 are distinct roles; the legacy11 ordinary-symbol model must not be disguised as current native coin behavior. No account gate was enabled and no provider private odds were invented.
+
+Evidence: `codex-work/resume72-20261129/release/{staged-492,activation-492,post-activation-492,live-controls-492}.json`. Full game acceptance remains recorded independently from deployed fixes.
+
+---
+
 # 2026-11-29 — Player491 verified live; scoped desktop AUTO follow-up ready
 
 Player491 is100% active: version `f2144ab1-cb5d-4b67-9479-117ea1678291`, deployment `1a4c08ea-13c9-4851-8c2f-d5c978569365`, source `59b060a0d27d4ff0130617cad4098f4cc1c710d3`. Independent full post-readback verifies434 modules/66,959,729bytes,433 retained modules, all18 original bindings/runtime,39 immutable pins and inventory `c852ff8dfd971c3cee45d995409a20fca5de3becd35c8aae49d63064f5fa540c`. Actual live canonical GET/HEAD and37 changed assets plus retained R1 CSS passed40/40 checks. No repeat publication is needed for491.
