@@ -34,3 +34,25 @@ export function createM40ReferenceQuote(paylinePaths){
    publicArithmeticOnly:true,providerProbabilitiesVerified:false,liveGameCompleted:false});
  };
 }
+
+/** Checks an ordinary public DEMO reply. Provider line.Win already includes
+ * BetPerLine; treating it as a coefficient would multiply the stake twice. */
+export function verifyM40PublicDemoReceipt(receipt,paths){
+ valid(receipt?.LinePlay===40&&receipt.FoundationBet===1&&receipt.ChipCoef===0.01&&
+  Number.isSafeInteger(receipt.BetPerLine)&&receipt.BetPerLine>0&&
+  Number.isSafeInteger(receipt.TotalWin)&&receipt.TotalWin>=0&&Array.isArray(receipt.WinLinesStrips));
+ const stake=40n*BigInt(receipt.BetPerLine),grid=decodeM40ReferenceGrid(receipt.Baraban);
+ const result=createM40ReferenceQuote(paths)({grid,betMinor:stake,wheel:receipt.Multiplier});
+ valid(result.exactWinMinor!==null&&BigInt(result.exactWinMinor)===BigInt(receipt.TotalWin));
+ valid(receipt.WinLinesStrips.length===result.lines.length);
+ const seen=new Set();
+ for(const raw of receipt.WinLinesStrips){
+  valid(Number.isInteger(raw.LineNumber)&&raw.LineNumber>=0&&raw.LineNumber<40&&!seen.has(raw.LineNumber));seen.add(raw.LineNumber);
+  const line=result.lines.find(l=>l.lineId===raw.LineNumber+1);
+  valid(line&&M40_SYMBOLS[raw.Strip]===line.symbol&&raw.StripCount===line.count&&
+   Number.isSafeInteger(raw.Win)&&BigInt(raw.Win)===BigInt(line.coefficient)*BigInt(receipt.BetPerLine)&&
+   JSON.stringify(raw.Indexes)===JSON.stringify(line.path.slice(0,line.count).map((row,col)=>row*5+col)));
+ }
+ return frozen({betMinor:String(stake),winMinor:result.exactWinMinor,wheel:receipt.Multiplier,
+  winningLines:result.lines.length,completeLineArithmeticVerified:true,providerProbabilitiesVerified:false});
+}
