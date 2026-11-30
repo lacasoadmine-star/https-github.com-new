@@ -118,6 +118,41 @@ test('renderer paints distinct native coin skins from validated values and never
   renderer.setSnapshot(broken); assert.ok(errors.includes('POPX_COIN_VALUE_REQUIRED')); assert.equal(canvas.context.stack.length, 0);
 });
 
+test('renderer accepts absent rounds and resets stale session board state without using old revisions', () => {
+  const errors = [], canvas = fakeCanvas();
+  const renderer = new PopXRenderer(canvas, { media, model: FIXTURE_MODEL, reducedMotion: true, onError: error => errors.push(error.code) });
+  renderer.resize(390, 515, 1);
+  const fixture = createBrowserFixture({ origin: FIXTURE_ORIGIN });
+  const initial = fixture.snapshot();
+  renderer.setSnapshot(initial);
+  const noRound = structuredClone(initial);
+  noRound.revision += 1;
+  noRound.round = null;
+  noRound.bet_window = null;
+  noRound.tickets = [];
+  renderer.setSnapshot(noRound);
+  assert.equal(renderer.snapshot.round, null, 'an authenticated account can have no active round');
+  const sameSessionRound = structuredClone(initial);
+  sameSessionRound.revision = noRound.revision + 1;
+  renderer.setSnapshot(sameSessionRound);
+  assert.equal(renderer.snapshot.round.round_id, initial.round.round_id, 'a round can appear after an empty snapshot');
+  renderer.boardCache = { key: 'old-account-board', canvas: {}, x: 0, y: 0 };
+  const differentSession = structuredClone(initial);
+  differentSession.account_scope = 'e'.repeat(64);
+  differentSession.sessionId = 'f'.repeat(64);
+  differentSession.revision = 0;
+  differentSession.round = null;
+  differentSession.bet_window = null;
+  differentSession.tickets = [];
+  renderer.setSnapshot(differentSession);
+  assert.equal(renderer.snapshot.sessionId, differentSession.sessionId);
+  assert.equal(renderer.snapshot.revision, 0, 'new session revisions need not exceed the old session');
+  assert.equal(renderer.boardCache, null, 'the old Player board cannot be reused');
+  assert.deepEqual(errors, []);
+  assert.equal(canvas.context.stack.length, 0);
+  renderer.dispose();
+});
+
 test('footer holds native full liquid and reflections without a fabricated wall-clock drain', () => {
   let now = 0;
   const canvas = fakeCanvas(), renderer = new PopXRenderer(canvas, { media, model: FIXTURE_MODEL, clock: () => now, reducedMotion: false });
