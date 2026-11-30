@@ -7,11 +7,12 @@ export function fitM40Viewport(width,height){if(!(width>0&&height>0))throw Error
 const validGrid=grid=>Array.isArray(grid)&&grid.length===4&&grid.every(row=>Array.isArray(row)&&row.length===5&&row.every(s=>Object.hasOwn(M40_SYMBOL_FRAME,s)));
 // No requests, RNG, credits or settlements occur here. The host verifies a
 // receipt before present(); a STOP click changes presentation duration only.
-export function createM40Renderer({canvas,art,requestFrame=requestAnimationFrame,cancelFrame=cancelAnimationFrame,reducedMotion=false,decorations={},onPresented=()=>{},onReelStop=()=>{}}){
+export function createM40Renderer({canvas,art,requestFrame=requestAnimationFrame,cancelFrame=cancelAnimationFrame,reducedMotion=false,decorations={},onPresented=()=>{},onReelStop=()=>{},now=()=>performance.now()}){
  const context=canvas.getContext('2d');if(!context)throw Error('M40_CANVAS');
- let grid=null,result=null,phase='IDLE',started=0,raf=null,closed=false,fast=false,reportedStops=0,wheelFrom=0,wheelTarget=0,displayAngle=0,completedAt=0;
+ let grid=null,result=null,phase='IDLE',started=0,raf=null,closed=false,fast=false,reportedStops=0,wheelFrom=0,wheelTarget=0,displayAngle=0,completedAt=0,pausedAt=null,pausedTotal=0;
+ const clock=()=>(pausedAt??now())-pausedTotal;
  const state={balance:'—',bet:'—',win:'0.00',wheel:2,muted:true,hover:null};
- function queue(){if(raf!==null||closed)return;raf=requestFrame(time=>{raf=null;paint(time);});}
+ function queue(){if(raf!==null||closed||pausedAt!==null)return;raf=requestFrame(time=>{raf=null;paint(time);});}
  function text(value,x,y,size=18,color='#fff'){context.font='bold '+size+'px "M40 Native",Arial';context.textAlign='center';context.textBaseline='middle';context.fillStyle=color;context.fillText(value,x,y);}
  function ring(name,angle,centerY){context.save();context.translate(671,centerY);context.rotate(angle);art.draw(context,name,{x:-334,y:-334,width:668,height:668});context.restore();}
  function wheel(time){
@@ -24,8 +25,8 @@ export function createM40Renderer({canvas,art,requestFrame=requestAnimationFrame
   context.save();context.beginPath();context.rect(615,50,114,112);context.clip();ring('Multiplier/Light',displayAngle,365);context.restore();context.restore();
  }
  function symbol(name,box,blur=false){const key=M40_SYMBOL_FRAME[name],frame=blur?key.replace('Box/','Box/Blur/'):key;art.draw(context,frame,box);}
- function paint(time=performance.now()){
-  if(closed)return;const rect=canvas.getBoundingClientRect(),dpr=Math.min(2,globalThis.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+ function paint(time=now()){
+  if(closed||pausedAt!==null)return;time-=pausedTotal;const rect=canvas.getBoundingClientRect(),dpr=Math.min(2,globalThis.devicePixelRatio||1),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}context.setTransform(1,0,0,1,0,0);context.clearRect(0,0,w,h);const fit=fitM40Viewport(w,h);context.translate(fit.x,fit.y);context.scale(fit.scale,fit.scale);art.background(context,M40_SCENE);wheel(time);
   art.draw(context,'Box/Background',{x:372,y:12,width:596,height:634});
   const box=M40_SCENE.grid,cw=box.width/5,ch=box.height/4,age=Math.max(0,time-started),active=phase==='REQUESTING'||phase==='SETTLING';let finished=0;
@@ -53,11 +54,13 @@ export function createM40Renderer({canvas,art,requestFrame=requestAnimationFrame
  function assertReceipt(receipt){if(!validGrid(receipt?.grid)||!Number.isInteger(receipt.wheelMultiplier)||receipt.wheelMultiplier<1||receipt.wheelMultiplier>5)throw Error('M40_VALIDATED_RECEIPT_REQUIRED');}
  function restore(receipt){assertReceipt(receipt);if(phase!=='IDLE')throw Error('M40_PRESENTATION_BUSY');grid=structuredClone(receipt.grid);state.wheel=receipt.wheelMultiplier;state.win=receipt.finalWin;wheelTarget=-M40_WHEEL_ORDER.indexOf(state.wheel)*2*Math.PI/14;displayAngle=wheelTarget;paint();}
  function preview(cells){if(closed||phase!=='IDLE'||result||!validGrid(cells))throw Error('M40_PREVIEW_PHASE');grid=structuredClone(cells);state.win='0.00';paint();}
- function beginSpin(){if(closed||phase!=='IDLE'||!grid)throw Error('M40_PRESENTATION_BUSY');phase='REQUESTING';result=null;fast=false;wheelFrom=displayAngle;started=performance.now();queue();}
- function present(receipt){if(closed||phase==='SETTLING')throw Error('M40_PRESENTATION_BUSY');assertReceipt(receipt);if(!grid)grid=structuredClone(receipt.grid);phase='SETTLING';result=receipt;reportedStops=0;started=performance.now();wheelFrom=displayAngle;const target=-M40_WHEEL_ORDER.indexOf(receipt.wheelMultiplier)*2*Math.PI/14;wheelTarget=target+Math.ceil((wheelFrom-target)/(2*Math.PI))*2*Math.PI+(fast?0:4*Math.PI);queue();}
+ function beginSpin(){if(closed||phase!=='IDLE'||!grid)throw Error('M40_PRESENTATION_BUSY');phase='REQUESTING';result=null;fast=false;wheelFrom=displayAngle;started=clock();queue();}
+ function present(receipt){if(closed||phase==='SETTLING')throw Error('M40_PRESENTATION_BUSY');assertReceipt(receipt);if(!grid)grid=structuredClone(receipt.grid);phase='SETTLING';result=receipt;reportedStops=0;started=clock();wheelFrom=displayAngle;const target=-M40_WHEEL_ORDER.indexOf(receipt.wheelMultiplier)*2*Math.PI/14;wheelTarget=target+Math.ceil((wheelFrom-target)/(2*Math.PI))*2*Math.PI+(fast?0:4*Math.PI);queue();}
  function accelerate(){if(!['REQUESTING','SETTLING'].includes(phase))return false;fast=true;return true;}
  function cancelRequest(){if(phase!=='REQUESTING')return false;phase='IDLE';displayAngle=wheelTarget;paint();return true;}
  function hit(clientX,clientY){const r=canvas.getBoundingClientRect(),fit=fitM40Viewport(r.width,r.height),x=(clientX-r.left-fit.x)/fit.scale,y=(clientY-r.top-fit.y)/fit.scale;return Object.entries(M40_SCENE.controls).find(([,b])=>x>=b.x&&x<=b.x+b.width&&y>=b.y&&y<=b.y+b.height)?.[0]??null;}
+ function pause(){if(closed||pausedAt!==null)return;pausedAt=now();cancelFrame(raf);raf=null;}
+ function resume(){if(closed||pausedAt===null)return;pausedTotal+=Math.max(0,now()-pausedAt);pausedAt=null;paint();}
  function close(){if(closed)return;closed=true;cancelFrame(raf);raf=null;grid=null;result=null;}
- return Object.freeze({paint,setAccount,restore,preview,beginSpin,present,accelerate,cancelRequest,hit,close,get phase(){return phase;}});
+ return Object.freeze({paint,setAccount,restore,preview,beginSpin,present,accelerate,cancelRequest,hit,pause,resume,close,get phase(){return phase;}});
 }

@@ -1,3 +1,4 @@
+import {installNativePresentationLifecycle} from '../lifecycle.mjs';
 import {WalletAdapter} from '../../public/wallet.mjs';
 import {loadM40NativeArt} from './native-art.mjs';
 import {createM40Sound} from './audio.mjs';
@@ -15,12 +16,12 @@ export const M40_IDLE=Object.freeze([
  ['watermelon','cherry','lemon','grapes','cherry'],
  ['watermelon','cherry','lemon','grapes','cherry'],
 ].map(Object.freeze));
-export async function createM40Cabinet({root,model,retainedModels=[],readPin,onSettings,onAuto,onQuick,onState=()=>{},onError=()=>{},api=new WalletAdapter(),signal}){
+export async function createM40Cabinet({root,model,retainedModels=[],readPin,onSettings,onAuto,onQuick,stopAuto=()=>{},onState=()=>{},onError=()=>{},api=new WalletAdapter(),signal}){
  verifyM40Model(model);if([onSettings,onAuto,onQuick].some(f=>typeof f!=='function'))throw Error('M40_PER_TITLE_CONTROL_CONTRACT_REQUIRED');
  const document=root.ownerDocument,canvas=document.createElement('canvas');canvas.setAttribute('role','img');Object.assign(canvas.style,{position:'absolute',inset:'0',width:'100%',height:'100%',touchAction:'none'});root.style.position='relative';root.style.overflow='hidden';root.append(canvas);
- let art,audio,renderer,rounds,bets,inputs,startup,observer,disposed=false;
+ let art,audio,renderer,rounds,bets,inputs,startup,observer,lifecycle,disposed=false;
  const fault=error=>onError(error);
- async function close(){if(disposed)return;disposed=true;observer?.disconnect();inputs?.close();bets?.close();startup?.close();rounds?.close();if(!rounds){api.close();renderer?.close();}if(audio)await audio.close();art?.close();canvas.remove();}
+ async function close(){if(disposed)return;disposed=true;observer?.disconnect();lifecycle?.close();inputs?.close();bets?.close();startup?.close();rounds?.close();if(!rounds){api.close();renderer?.close();}if(audio)await audio.close();art?.close();canvas.remove();}
  signal?.addEventListener('abort',()=>{void close();},{once:true});
  startup=createM40Startup({root,audio:{choose:enabled=>audio.choose(enabled)},document});
  try{
@@ -29,7 +30,7 @@ export async function createM40Cabinet({root,model,retainedModels=[],readPin,onS
   renderer=createM40Renderer({canvas,art,decorations:{logo,winBox},
    onReelStop:index=>void audio.play('stop'+index).catch(fault),
    onPresented:roundId=>{if(rounds?.presented(roundId)){void audio.play('wheel').catch(fault);const result=rounds.snapshot().lastRound;if(result&&Number(result.finalWin)>0)void audio.play('win').catch(fault);}}
-  });renderer.preview(M40_IDLE);
+  });renderer.preview(M40_IDLE);lifecycle=installNativePresentationLifecycle({document,window:document.defaultView,audio,renderer,stopAuto,stopHold:()=>inputs?.stopHold()});
   rounds=createM40NativeRoundController({model,retainedModels,view:renderer,onState,onError,api});
   bets=createM40BetPopup({root,art,betLevels:model.betLevels,onSelect:rounds.selectBet});
   await startup.begin((async()=>{

@@ -20,5 +20,5 @@ export function bindM40Inputs({root,canvas,rounds,renderer,bets,audio,onSettings
  win.addEventListener('blur',stopHold,{signal:events.signal});
  canvas.tabIndex=0;canvas.setAttribute('aria-label','Multi Hot40 cabinet. Press Space to spin; press again to stop the current animation.');
  canvas.addEventListener('keydown',event=>{if(event.code==='Space'&&!event.repeat){event.preventDefault();spin();}},{signal:events.signal});
- return Object.freeze({close(){if(closed)return;closed=true;stopHold();events.abort();}});
+ return Object.freeze({stopHold,close(){if(closed)return;closed=true;stopHold();events.abort();}});
 }
