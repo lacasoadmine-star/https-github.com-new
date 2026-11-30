@@ -15,19 +15,21 @@ export function createM40RoundControls({host,view,readSession,onState=()=>{},onE
  const emit=()=>{if(!closed)onState({...host.snapshot(),confirming});};
  async function connect(){const run=++generation;const state=await host.connect();if(closed||run!==generation)return false;const account=await readSession();if(closed||run!==generation)return false;amount(account.balance);view.setAccount({balance:account.balance,bet:state.bet});emit();return true;}
  function selectBet(bet){if(closed||confirming||!host.selectBet(bet))return false;view.setAccount({bet});emit();return true;}
- async function spin(){
+ async function spin(){return dispatch(false);}
+ async function retry(){return dispatch(true);}
+ async function dispatch(explicitRetry){
   if(closed)return false;
   if(confirming||host.snapshot().phase==='PRESENTING'){if(!confirming&&view.phase==='IDLE'&&lastReceipt)view.present(lastReceipt);else view.accelerate();return false;}
-  const phase=host.snapshot().phase;if(!['READY','RECOVERY_REQUIRED'].includes(phase))return false;
+  const phase=host.snapshot().phase;if(!(explicitRetry?['RECOVERY_REQUIRED','WAITING_FOR_OTHER_GAME']:['READY','RECOVERY_REQUIRED']).includes(phase))return false;
   const run=generation;confirming=true;
   try{view.beginSpin();emit();
-   const receipt=await (phase==='RECOVERY_REQUIRED'?host.recover():host.spin());if(closed||run!==generation)return false;
+   const receipt=await (phase==='READY'?host.spin():host.recover());if(closed||run!==generation)return false;
    lastReceipt=receipt;const wallet=receipt.walletReceipt;
    const charged=amount(wallet.balanceBefore)-amount(wallet.chargedStake);view.setAccount({balance:money(charged),bet:receipt.bet});view.present(receipt);return true;
-  }catch(error){if(!closed&&run===generation){view.cancelRequest();onError(error,{recoverable:host.snapshot().phase==='RECOVERY_REQUIRED'});}return false;}
+  }catch(error){if(!closed&&run===generation){view.cancelRequest();onError(error,{recoverable:['RECOVERY_REQUIRED','WAITING_FOR_OTHER_GAME'].includes(host.snapshot().phase),blockedByOtherGame:host.snapshot().phase==='WAITING_FOR_OTHER_GAME',message:error.userMessage||error.message});}return false;}
   finally{if(!closed&&run===generation){confirming=false;emit();}}
  }
  function presented(roundId){if(closed||lastReceipt?.roundId!==roundId||!host.finishPresentation(roundId))return false;view.setAccount({balance:lastReceipt.walletReceipt.balanceAfter,win:lastReceipt.finalWin});emit();return true;}
  function close(){if(closed)return;closed=true;generation++;host.close();view.close();}
- return Object.freeze({connect,spin,selectBet,presented,close,snapshot:()=>host.snapshot()});
+ return Object.freeze({connect,spin,retry,selectBet,presented,close,snapshot:()=>host.snapshot()});
 }

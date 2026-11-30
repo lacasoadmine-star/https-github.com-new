@@ -28,3 +28,10 @@ test('closing M40 suppresses a late accepted presentation and account display',a
  const f=fixture();const pending=f.controls.spin();f.controls.close();f.wait.resolve(f.receipt);await pending;
  assert.equal(f.stats().closed,true);assert.equal(f.stats().presented,0);assert.equal(f.displays.length,0);
 });
+
+test('another active game blocks SPIN and permits only explicit saved-request Retry',async()=>{
+ const f=fixture('WAITING_FOR_OTHER_GAME');
+ assert.equal(await f.controls.spin(),false);assert.equal(f.stats().spins,0);assert.equal(f.stats().replays,0);
+ const retry=f.controls.retry();f.wait.resolve(f.receipt);assert.equal(await retry,true);
+ assert.equal(f.stats().spins,0);assert.equal(f.stats().replays,1);
+});
