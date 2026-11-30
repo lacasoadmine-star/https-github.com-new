@@ -2,7 +2,7 @@ name: SmartSoft72 first M40 current official static reference
 on:
   push:
     branches: [work/smartsoft72-pr25-20261130]
-    paths: ['reference-tools/ssg72-m40-observe.mjs', '.github/workflows/smartsoft72-m40-reference.yml']
+    paths: ['reference-tools/ssg72-m40-observe.mjs', 'player-machines/ssg72/multi-hot-40/decode-lines.mjs', '.github/workflows/smartsoft72-m40-reference.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/ssg72-reference/node_modules
           SSG72_REFERENCE_OUTPUT: ${{ runner.temp }}/ssg72-m40-reference
         run: |
-          npm install --prefix "$RUNNER_TEMP/ssg72-reference" --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          npm install --prefix "$RUNNER_TEMP/ssg72-reference" --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.62.1 pngjs@7.0.0
           export SSG72_BROWSER_BIN="$(command -v google-chrome || command -v chromium)"
           test -n "$SSG72_BROWSER_BIN"
           node reference-tools/ssg72-m40-observe.mjs
