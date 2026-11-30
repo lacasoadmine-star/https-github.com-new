@@ -1,0 +1,126 @@
+{
+  "schema": "zplay/popx-layout-correction/v1",
+  "sourceOnly": true,
+  "productionTransactions": 0,
+  "reference": {
+    "path": "reference-evidence/official-layout-parameters.json",
+    "sha256": "a9831ffc954942129568172a20f5e70e636d4cba216f3245d34da05c11446b93"
+  },
+  "views": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "stage": {
+        "x": 0,
+        "y": 106,
+        "width": 912,
+        "height": 510.8125
+      },
+      "measuredFrame": {
+        "x": 218.125,
+        "y": 198.109375,
+        "width": 475.734375,
+        "height": 402.6875
+      },
+      "calculatedFrame": {
+        "x": 218.1296060866844,
+        "y": 198.11852605226102,
+        "width": 475.7407878266312,
+        "height": 402.693973947739
+      },
+      "absoluteDelta": {
+        "x": 0.00460608668439022,
+        "y": 0.009151052261017867,
+        "width": 0.006412826631219559,
+        "height": 0.006473947738982133
+      }
+    },
+    {
+      "name": "phone",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "stage": {
+        "x": 0,
+        "y": 75.984375,
+        "width": 390,
+        "height": 523.015625
+      },
+      "measuredFrame": {
+        "x": -11.6875,
+        "y": 166.53125,
+        "width": 413.390625,
+        "height": 349.90625
+      },
+      "calculatedFrame": {
+        "x": -11.700000000000017,
+        "y": 166.52958907480314,
+        "width": 413.40000000000003,
+        "height": 349.9251968503937
+      },
+      "absoluteDelta": {
+        "x": 0.012500000000017053,
+        "y": 0.0016609251968588978,
+        "width": 0.009375000000034106,
+        "height": 0.018946850393717796
+      }
+    }
+  ],
+  "validation": {
+    "presentationTests": 9,
+    "passed": 9,
+    "browserFollowup": "PENDING_ROOT_OWNED_RUN",
+    "rootHeightFix": "mountPopX adds .popx-root for every host element"
+  },
+  "limitations": [
+    "Coordinate calculation is not a rendered screenshot acceptance.",
+    "Current native red/green active colors not independently measured.",
+    "Full Spine mesh/timeline fidelity and native social feed not implemented."
+  ],
+  "pins": [
+    {
+      "file": "popx-app.mjs",
+      "bytes": 22673,
+      "sha256": "d49c03113798c6dc8fa2e44e7fbb1c3248551e75a441323628bb65b8d348ba1b"
+    },
+    {
+      "file": "popx.css",
+      "bytes": 14702,
+      "sha256": "e7b4302da899da749279530b9fb5746573d4831008bba75aeac1fbff93d501ea"
+    },
+    {
+      "file": "popx-renderer.mjs",
+      "bytes": 8001,
+      "sha256": "35c64d0a081aefc8fece2344314a9643fcef635df04cd075f2473a4fb07626a2"
+    },
+    {
+      "file": "popx-presentation.mjs",
+      "bytes": 5058,
+      "sha256": "e44757e3fa07769f42161f55fb5346454f1b2fcac76fb0d1e684107071eff8e4"
+    },
+    {
+      "file": "build-native-art.mjs",
+      "bytes": 11018,
+      "sha256": "3004c0f7fb28413ab71f5c9601a8e5d4f607759afdf65310f374354a3b378746"
+    },
+    {
+      "file": "native-art.json",
+      "bytes": 63039,
+      "sha256": "e50c9d45d16719a6b94f6f59712a24115a08d5a2dbb7bf42a07880b30ae7204f"
+    },
+    {
+      "file": "popx-presentation.test.mjs",
+      "bytes": 10176,
+      "sha256": "a679e283305445333f2d66664c811e09663ddbedd9042a8d7c60d3760ba69c84"
+    },
+    {
+      "file": "FRONTEND_STATUS.md",
+      "bytes": 7265,
+      "sha256": "ba30857ec70eaaa1ed2830ec306110f6845c36eab3814785b2fb3f68d99bc31d"
+    }
+  ]
+}

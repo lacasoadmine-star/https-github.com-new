@@ -1,0 +1,72 @@
+{
+  "schema": "zplay/popx-composition-verification/v1",
+  "recordedAt": "2026-11-29T01:22:13.926414+00:00",
+  "command": "node --test codex-work/resume72-20261129/popx/integration.test.mjs",
+  "result": {
+    "exitCode": 0,
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "durationMs": 290.319513
+  },
+  "coverage": [
+    "Actual client + JSON HTTP transport + authenticated HTTP handler + PopX service + canonical wallet adapter compose independent two-ticket placement, authority-permitted cancellation and quoted cashout.",
+    "An accepted HTTP response lost in transit retains its journal and replays the same receipt after reconnect, without another debit.",
+    "A delayed first-panel canonical receipt cannot replace the newer two-panel wallet balance and revision."
+  ],
+  "isolation": {
+    "origin": "https://popx-composition.invalid",
+    "networkFallback": false,
+    "productionTransactions": 0,
+    "synthetic": [
+      "in-memory canonical database",
+      "scripted native round authority",
+      "fixture authenticated subject"
+    ]
+  },
+  "limitations": [
+    "Does not establish a deployed PostgreSQL integration, installed native shared-round mathematics, live Player settlement or game completion."
+  ],
+  "sourcePins": [
+    {
+      "file": "integration.test.mjs",
+      "bytes": 6117,
+      "sha256": "8a2e9a19106e64c697e1776b9330271a1fe3806de245de861e9d912eb4cfcf5d"
+    },
+    {
+      "file": "shared-round-client.mjs",
+      "bytes": 13025,
+      "sha256": "3adc0ac4986ef84cbbade076d745f8777917c20ee26a86d6de274479e1d9ded0"
+    },
+    {
+      "file": "shared-round-transport.mjs",
+      "bytes": 4019,
+      "sha256": "59ee9854a1a277d246fcba39a076e2b08b3ae7a2cdda4186cc56a2039ccfd88e"
+    },
+    {
+      "file": "shared-round-contract.mjs",
+      "bytes": 14714,
+      "sha256": "141ac520feee677b57c4f060a9ac3b5cb2a7c8a1b7486bd8eee7041dd26a2c95"
+    },
+    {
+      "file": "server/http.mjs",
+      "bytes": 3578,
+      "sha256": "354c291b58df073bd1256805c0ff59973b6655de47d68de1d336a5993155882b"
+    },
+    {
+      "file": "server/service.mjs",
+      "bytes": 20175,
+      "sha256": "c4fb40f9c2350805c34e0a2cd7b58da0dcf9b3f39b3b812d84f91076fab71d78"
+    },
+    {
+      "file": "server/canonical-wallet.mjs",
+      "bytes": 1972,
+      "sha256": "035cfca2321db453e212202fb77f3ea550f9f87ad62cba4673977b44d3149580"
+    },
+    {
+      "file": "server/fixture.mjs",
+      "bytes": 11892,
+      "sha256": "2fdd4c13f0433bd6e5a7f34c70b46f87ae0f569cffe2cbc311a56b6872b6d824"
+    }
+  ]
+}

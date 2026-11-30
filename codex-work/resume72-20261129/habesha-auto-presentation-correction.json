@@ -1,0 +1,236 @@
+{
+  "status": "SOURCE_CORRECTION_READY_FOR_CANDIDATE_CAPTURE_NOT_PARITY_ACCEPTANCE",
+  "reference": "Current official free-demo AUTO screenshot at390x844; existing local PNG sprites only.",
+  "evidence": [
+    {
+      "path": "codex-work/resume72-20261129/reference-evidence/habesha-official-current-auto-390x844.jpg",
+      "bytes": 44656,
+      "sha256": "d274bcffd1cc014a0f0aff1c3bacc786f5c99b216f68b39baa50c4f8a56309ad"
+    },
+    {
+      "path": "codex-work/resume72-20261129/reference-evidence/habesha-live-current-auto-masked-390x844.jpg",
+      "bytes": 41640,
+      "sha256": "d9ce7d4ad446cdc0c707056c49a72b630d7d7f7a66dba1191cbe0712624dbc3e"
+    },
+    {
+      "path": "codex-work/resume72-20261129/habesha-current-auto-comparison.json",
+      "bytes": 6643,
+      "sha256": "9218debc4ce7448b833ccb88029c6e9f4b55b3fc2ee01ae97dc826fac46c208a"
+    }
+  ],
+  "confirmedCauses": [
+    "nativeControls.ready previously resolved after assigning background URLs, before the hidden dialog requested or decoded its artwork.",
+    "AUTO/BET CSS requested undefined Foxy font families; the Habesha font assets already exist.",
+    "The portrait native dialog was window-centered and used0.94 of the old narrow machine width.",
+    "Portrait stop-condition rows used80 source-pixel steps and stretched native tracks/inputs, while the current official uses100 source-pixel steps."
+  ],
+  "readinessCorrection": {
+    "requiredImagesDecodedBeforeReady": 19,
+    "requiresStylesheetLoad": true,
+    "fontFacesDeclaredInOwnStylesheet": [
+      "Habesha Intro Caps",
+      "Habesha Intro Regular"
+    ],
+    "fontLoadsAwaitedAfterOwnStylesheet": true,
+    "dependsOnHelpStylesheetFontRegistration": false,
+    "missingRequiredSpriteOrDecodeFailureRejectsReady": true,
+    "imagesRetainedUntilDestroy": true
+  },
+  "measuredReference": {
+    "viewport": [
+      390,
+      844
+    ],
+    "officialCanvas": {
+      "x": 0,
+      "y": 26,
+      "width": 390,
+      "height": 817.59375,
+      "logicalWidth": 560,
+      "logicalHeight": 1174
+    },
+    "paintedOuterGoldBounds": {
+      "x": 19,
+      "y": 252,
+      "width": 352,
+      "height": 364,
+      "method": "Parent connected-component measurement on the fresh screenshot."
+    },
+    "liveBaselineDialog": {
+      "x": 15.15625,
+      "y": 236.484375,
+      "width": 359.6875,
+      "height": 371.015625
+    },
+    "officialSeparatorPeaksY": [
+      404,
+      453,
+      501
+    ],
+    "liveBaselineSeparatorPeaksY": [
+      376,
+      416,
+      455
+    ],
+    "separatorMeasurement": "Mean(R+G-0.8B) overx78..247, with the first/third live separators also confirmed overx34..350; local peaks in each separator band.",
+    "inputBorderPeaks": {
+      "firstRowX": [
+        254,
+        355
+      ],
+      "firstRowY": [
+        416,
+        443
+      ],
+      "secondRowY": [
+        465,
+        492
+      ],
+      "thirdRowY": [
+        514,
+        541
+      ]
+    },
+    "inputMeasurement": "Horizontal color-strength peaks overx270..315; vertical peaks overfirst-row y425..433. Native Input edge peaks atsource x9/216 andy9/63.",
+    "checkboxBorderPeaksY": [
+      [
+        421,
+        439
+      ],
+      [
+        470,
+        488
+      ],
+      [
+        518,
+        537
+      ]
+    ],
+    "checkboxMeasurement": "Color-strength peaks overx48..57. Native Checkbox edge peaks aty7/45."
+  },
+  "portraitGeometry": {
+    "popupSourceSize": [
+      730,
+      753
+    ],
+    "popupGoldSourceBounds": [
+      4,
+      2,
+      726,
+      747
+    ],
+    "popupWidthOverMachineWidth": 0.9125,
+    "derivation": "730*0.7/560=0.9125; at390px this gives uniform sprite scale0.4875 and352px of painted gold width.",
+    "center": "Actual machine rect, including its top offset; never window center.",
+    "rowRelativeToPopup": {
+      "x": 5,
+      "firstY": 306,
+      "stepY": 100,
+      "width": 720,
+      "height": 100,
+      "separatorHeight": 13
+    },
+    "inputRelativeToRow": {
+      "x": 472,
+      "y": 23,
+      "width": 225,
+      "height": 71
+    },
+    "toggleRelativeToRow": {
+      "x": 13,
+      "y": 35,
+      "width": 92,
+      "height": 58
+    },
+    "knobRelativeToToggle": {
+      "x": -2,
+      "checkedX": 27,
+      "y": -5,
+      "width": 76,
+      "height": 76
+    },
+    "labelRelativeToRow": {
+      "x": 110,
+      "y": 52
+    },
+    "portraitOverridesOnly": true,
+    "landscapeGeometryChanged": false,
+    "startButtonGeometryChangedInThisStep": false,
+    "expectedCandidateAt390x844": {
+      "machine": [
+        0,
+        26,
+        390,
+        818
+      ],
+      "dialog": [
+        17.0625,
+        251.45625,
+        355.875,
+        367.0875
+      ],
+      "paintedGoldBounds": [
+        19.0125,
+        252.43125,
+        351.97499999999997,
+        363.1875
+      ],
+      "separatorStep": 48.75,
+      "separatorPeaksY": [
+        404.04375,
+        452.79375,
+        501.54375
+      ],
+      "firstInputRect": [
+        249.6,
+        411.84375,
+        109.6875,
+        34.6125
+      ],
+      "firstToggleRect": [
+        25.8375,
+        417.69375,
+        44.85,
+        28.275
+      ],
+      "firstLabelOrigin": [
+        73.125,
+        425.98125000000005
+      ],
+      "notes": "Expected geometric coordinates, not a rendered-candidate result. The new818px machine height differs from the official817.59375px height by0.40625px; centering contributes0.203125px."
+    }
+  },
+  "behaviorPreserved": [
+    "AUTO count selection requires explicit START PLAY",
+    "All existing stop-option validation",
+    "Controller-authorized bet levels",
+    "Same game ID, ETB session, wallet and model",
+    "No production request or financial action"
+  ],
+  "verification": {
+    "command": "node --test codex-work/native72-20261119/changes/dedicated-resume/tests/deluxe-controls.test.mjs",
+    "passed": 6,
+    "failed": 0,
+    "diffCheck": "passed",
+    "newBrowserCalls": 0,
+    "productionTransactions": 0,
+    "freshCandidateCapture": "Pending parent review; no visual parity pass claimed."
+  },
+  "sourceFiles": [
+    {
+      "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-auto-bet-presentation.mjs",
+      "bytes": 9519,
+      "sha256": "9f515b9f48bcb6a269d680bd494f9cd2d7c302081a55454d4f1569bebc118490"
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/dedicated-resume/games/habesha/official-auto-bet.css",
+      "bytes": 8648,
+      "sha256": "870061ba6e6fe19ba0b887855b982dbb5be37e00c3f15ce2c14020ba3797974c"
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/dedicated-resume/tests/deluxe-controls.test.mjs",
+      "bytes": 10181,
+      "sha256": "2765e9b58ec8658bffb18e421f3bf95b7d0f66a4c3a8aa6cd66921fdd1ce7a56"
+    }
+  ]
+}

@@ -1,3 +1,145 @@
+# Execution recovery checkpoint — 29 November 2026
+
+The execution environment became unavailable, then the root exec runtime was replaced and its in-memory values were lost before the new animation runtime reached GitHub. This commit preserves continuity evidence only. Last complete source/media checkpoint remains `f46d6abcc300513d6eec1cf1b455c9a997e3489f`; last verified live release remains Player492/Habesha R3. No new runtime deployment or completed-game claim was made.
+
+Read `codex-work/resume72-20261129/release/runtime-recovery-20261129.json` first. It records exact workspace paths, source hashes, the actual R2 functional browser outcome, the unresolved moving-frame performance issue, missing backend bundles and all known unarchived work. Workspace files were inaccessible; deletion was not observed. Do not restart or repeat old releases. Recover the same workspace and preserve the exact R2 script before editing.
+
+PopX R2 passed four actual390×844 touch/receipt/window/blur scenarios in18.618seconds with zero production transactions. The new GPU path still sampled117.5–141.5ms moving frames; the proposed single-composite board batch is NOT implemented. Four R2 screenshots returned to the lost store were not visually reviewed or saved, so visual/performance acceptance is still open. Mine Island2 preparation recorded6 official DMO rounds,10 JUMPs and3 COLLECTs; it is not complete. Queue remains Habesha → PopX → Mine Island2 → remaining exact72.
+
+GitHub/deployment standing authorization remains; this is an executor/source availability boundary, not a request for approval or credentials. Library and normal Railway source inspection confirmed only the retained loader, not the full current backend modules. Never bypass environment redaction, alter approval flags, substitute another model or overwrite the live backend.
+
+---
+
+# 2026-11-29 — PopX current mobile touch parity and next-game media preserved
+
+A fresh actual public PopX phone session opened AUTO with CDP touch at390×844. The complete native sheet,∞ default and START geometry were measured without Bet/Start/Collect commands. The own dedicated frontend now matches the measured372px bottom sheet,64px header,224px body,84px actions,48px buttons and current32px/16px glass blur. Actual R3 isolated touch/settlement/audio checks passed8 scenarios in7.133seconds. The narrower final R4 presentation check passed in4.211seconds with zeroPOSTs, no JavaScript/resource errors and unchanged synthetic balance; the final phone image was visually inspected. This replaces the earlier provisional mobile AUTO qualification, while retaining earlier evidence as history.
+
+Six composition/window tests pass. The optional authoritative cashout window supplies presentation timing only; ticket permissions still decide actions. Native bone/mesh/sequence evaluation remains separate unfinished work. Fifteen exact missing pomegranate texture pages were fetched successfully and locally hashed (1,813,556bytes); no missing sequence frames were fabricated. Original153 native media remain unchanged.
+
+Mine Island2, next after PopX, has83 verified native files/8,512,155bytes: all9 atlas pages, the actual4.2.43 binary skeleton, mobile controls/multiplier art,6 fonts and25 sounds. Eight390×844 images and actual AUTO/bet/mode/settings/help touch observations are saved. The nonredeemable DMO balance stayed unchanged, with zeroPLAY/START; jump/collect/portal animation timing is still unverified. The exact72 index now preserves individual routes, source identities, current versus inherited evidence and per-game folders.
+
+Player492 remains the last active deployment. Native PopX shared-round authority and retained backend/model integration remain unmounted; this is a source/media checkpoint, not a PopX release or completed72 claim. Queue remains Habesha → PopX → Mine Island2. Public/isolated images are archived losslessly; private Player session data and balances are excluded.
+
+---
+
+# 2026-11-29 — PopX mobile correction, actual UI receipts and preserved source
+
+The latest user prioritizes collecting and matching each game's own **mobile** media, animations, button/touch behavior, settings and sound. Exact72 order is retained. PopX remains the current build; Mine Island2 is next, with its reference/media preparation proceeding separately.
+
+GitHub checkpoint `60b838878053e8f856ea2a703e278648e6b25313` preserves the verified Player492 evidence, all153 PopX media files/11,431,208bytes in a hash-checking lossless archive, and the43-test unmounted server composition. Player492 remains the published Habesha R3 release from implementation source `99195a6beea85f51e65990a0c2c3ed9dee123bf6`; this source checkpoint is not a new live game release.
+
+Actual PopX Playwright on its isolated .invalid host passed7 scenarios in4.532seconds: AUTO selection is inert before START, correlated rejection recovers, independent tickets remain independent under delayed responses, native action permissions control accepted buttons, refund/cascade movement is receipt-driven, an old cashout receipt cannot overwrite a newer wallet, and real phone touch plus real blur stops future AUTO and all audio nodes. It loaded57 exact public media assets, made7 fixture POSTs and zero production transactions, with no JavaScript/resource errors. Local visual comparison still found AUTO skin/composition, ordinary-symbol size and footer timing gaps; passing mechanics was not treated as visual acceptance. Those material gaps are under correction from a current phone reference.
+
+Three focused cross-layer tests additionally passed through the actual client, JSON HTTP transport, authenticated handler, settlement service and canonical-wallet adapter with a synthetic database/authority. They verify two-ticket settlement, replay after a committed response is lost, and stale-response protection. Current official free-DEMO evidence independently records three accepted DMO tickets and one confirmed credit. No normal-wallet Player wager or PopX deployment is claimed.
+
+Full PopX release still requires native shared-round authority and retained backend/model integration. The exact account-test source boundary for current Habesha is recorded separately; its M20-only observed intersection is not a complete backend allowlist. No new DONE claim is made. Evidence is in `codex-work/resume72-20261129/popx/` and `release/account-test-source-boundary.json`.
+
+---
+
+# 2026-11-29 — Player492 published and actual AUTO controls verified
+
+Player492 is100% live: version `ba7caabb-619d-4876-82c5-1f29abe7971d`, deployment `7eda0c42-e8b1-4f16-8b81-8eeacaaed9f3`, source `99195a6beea85f51e65990a0c2c3ed9dee123bf6`. Atomic precheck and separate postactivation readback verified434 modules/66,960,170bytes,433 retained modules, all18 original bindings/runtime and four immutable resources. Inventory is `5fe85c487656818dd93fa50f6d6abd8728e90490b68392f4f8f103ddf1a36afe`. No repeat staging or activation is needed.
+
+Actual authenticated dashboard cover → Play Now opened `zplay-native-machines-20261129-habesha-r3`. Canonical GET/HEAD and all three changed CSS/registry files passed exact response/hash/size checks. Play Demo count0. At1280×800 the AUTO panel,100px source row spacing and#172019/.85 backdrop matched the prepared source; at390×844 actual touchStart/touchEnd opened the unchanged portrait popup. Both views had no overflow, no JavaScript errors, no spin requests and no balance or round change. Two masked captures were inspected. The preceding491 controls, rejection/delay isolation, artwork and audio lifecycle evidence is retained;492 is a scoped presentation correction, not new paid-round acceptance or an all72 completion claim.
+
+PopX is the current implementation task, followed by Mine Island2 in the saved exact72 order. Its153 current public media files/11,431,208bytes are independently pinned with URLs, media roles and hashes. Dedicated two-panel client/renderer/autoplay and canonical-wallet server composition are being completed separately. Native ordinary symbols0–8 and multiplier coins9–10 are distinct roles; the legacy11 ordinary-symbol model must not be disguised as current native coin behavior. No account gate was enabled and no provider private odds were invented.
+
+Evidence: `codex-work/resume72-20261129/release/{staged-492,activation-492,post-activation-492,live-controls-492}.json`. Full game acceptance remains recorded independently from deployed fixes.
+
+---
+
+# 2026-11-29 — Player491 verified live; scoped desktop AUTO follow-up ready
+
+Player491 is100% active: version `f2144ab1-cb5d-4b67-9479-117ea1678291`, deployment `1a4c08ea-13c9-4851-8c2f-d5c978569365`, source `59b060a0d27d4ff0130617cad4098f4cc1c710d3`. Independent full post-readback verifies434 modules/66,959,729bytes,433 retained modules, all18 original bindings/runtime,39 immutable pins and inventory `c852ff8dfd971c3cee45d995409a20fca5de3becd35c8aae49d63064f5fa540c`. Actual live canonical GET/HEAD and37 changed assets plus retained R1 CSS passed40/40 checks. No repeat publication is needed for491.
+
+Authenticated dashboard cover → Play Now opened the actual R2 controller; Play Demo count was0. Real touch events at390/360 and mouse clicks at1280 verified AUTO selection without START, BET changes/restoration, unchanged balance/round identity, visible control hitboxes and no horizontal overflow. Paytable preview did not change the wager. Sound Effects toggled both controls; event-time blur suspended playback and removed all audio nodes, and focus restored one node. Browser focus emulation had to be disabled to observe genuine focus events; the earlier sequential pause snapshot is not used as evidence. Original audio preferences were restored. Public/demo and masked screenshots are saved; no private session or unmasked balance is committed. No paid Player round was initiated. The existing separate account-test endpoint confirms test mode for Multi Hot20 only, not Habesha's normal slots transport.
+
+A final desktop AUTO comparison found old278/80 row coordinates despite current native305/100 configuration. The scoped R3 correction preserves the canvas and all portrait rules, uses native popup/row/input/checkbox/close/START dimensions, and changes only the current desktop AUTO backdrop to#172019/.85. Its exact CSS candidate matched the official painted panel and START border, with row dividers within1px; current amount input geometry differs by under.06px. Minor glyph placements remain documented, not claimed pixel-identical. The final palette-only delta does not change geometry or behavior. R3 is prepared, not active at this checkpoint: final manifest `bf88c9158b2fcb7cde04dafb4e095cd60bc256713e300da4951a664ce0ba640c`, pin module35,135bytes/SHA `fdfd4d943b275876ad917185582058b9686f7c218fa844912031f0539a24dfce`. Shared/Deluxe and all historical release routes remain byte-identical. Nine package guards and87 publication guards pass; all existing budget/runtime/lease guards remain enforced.
+
+The exact72 queue is preserved, Habesha then PopX then Mine Island2. PopX's retained Worker has a real single-player6×5 cascade evaluator and virtual demo transport; its account gate remains deliberately closed. The current official game needs shared rounds and two independent tickets. New dedicated client/transport work and current asset collection are in progress, with source-only zero-charge tests; authenticated integration and full parity are not complete. Exact existing LibraryService and canonical wallet source have been recovered from the authorized repository for integration work. Do not confuse the old three-line stub with all retained source, or mark PopX DONE from client tests.
+
+Evidence: current task release/{post-activation-491,live-http-491,live-controls-491,live-menus-491,live-audio-lifecycle-491,desktop-auto-comparison-491,habesha-r3-css-candidate}.json. The previously reviewed85 media files have verified Git blobs/archive maps;30 newer reviewed captures are preserved losslessly in evidence-media/habesha491-and-r3.json with a hash-checking restore script. No full-game DONE claim is made by this checkpoint.
+
+---
+
+# 2026-11-29 — Player490 live; Habesha r2 candidate prepared from current demo
+
+Player490 is verified at100%, version `4e121f6e-c168-4c2c-a311-15efa80b8ed2`, deployment `6f767b5d-c33c-461a-8d32-e8149a182e9c`, source `011700720aa0e02fd784aa8356d6d398e56f0d8e`. Its two next-pair presentation replacements retain432 modules, all18 bindings/runtime and the main entry. The independent post-readback confirms434 modules /66,956,367bytes and inventory `c18faa642675c5cc2bc1f2607254f76a0d96fc93bd7db5799e27893520331b9a`. M10 and Safari own r2 paths passed19 actual canonical/asset checks and 360/390/1280 screenshots. Their phone notices no longer intersect controls; Safari uses its own pinned effective stylesheet. M10 AUTO defaults to100 and still waits for START.
+
+The user completed normal Player login and returned control. The real dashboard cover→Play Now→Habesha route opened, with Play Demo absent. Authenticated AUTO selection/close changed neither accepted round nor visible authoritative balance. No assistant paid Player SPIN was made. The user's main page later moved to Deluxe, so future probes must inspect the current URL first. Private session/credentials, live-view URLs and unmasked balances are excluded from saved evidence.
+
+Habesha current official free-DEMO and the V3 isolated fixture exposed persistent visual differences. Source corrections now preserve full200px symbol canvases, fill the phone width below the26px header, place SPIN/AUTO/BET at native dimensions, wait for decoded CSS artwork, and correct TAKE's accidentally overridden X2 image. AUTO/BET uses its own registered fonts and measured100-source-pixel row spacing. Fresh source atlases supplied30 missing WIN/line/thumbnail sprites for both orientations. The new summary displays validated receipt values and never computes or changes a wallet award.23 focused renderer/audio checks and6 focused controls checks pass. R2 source is frozen in `release/habesha-r2-inputs.json`; the actual candidate completed in17.138s with nine views (390/360/1280 ready/AUTO/settled),210 verified public files and39 verified inline files, no asset/JavaScript errors, two fixture POSTs and one accepted synthetic round. The final CSS-only delta aligns STOP/START positions and gold currency/title colors with the current official configuration; its final AUTO view will be checked live. Publication remains pending at this checkpoint.
+
+The live R1 V3 browser completed a definite rejected round, a395ms delayed accepted round, duplicate-tap/STOP handling and a held stale balance snapshot, with two .invalid POSTs, one accepted synthetic round and zero production transactions. Its150 actual public resources matched byte/hash pins. That success was not called visual parity: its screenshots directly informed the r2 corrections. Current official desktop/mobile evidence and the exact72 queue remain saved. PopX then Mine Island2 are next; their separate old references/routes are preserved, and absent renderer/settlement implementations remain explicitly pending.
+
+---
+
+# 2026-11-29 — Player489 published; current references and isolated round recovery
+
+Player489 is100% live: version `c709dac6-bafb-4255-a665-74abc332ec37`, deployment `908826dd-6ae5-4620-a2c3-0112ecf1b44b`, source checkpoint `6fbd3d681a59589773006ecff8e9c4b08363d609` on `resume/zplay-20261127`. The guarded raw multipart publisher verified434 modules /66,955,434 bytes, all428 unchanged modules, the six intended replacements, original18 bindings/runtime configuration and immutable resources. Full verification passed before activation and again in an independent postactivation call. The existing accounts, wallet, financial APIs and game mathematics were retained. Do not deploy the old repository main branch over this Worker.
+
+Actual in-page live HTTP checks returned the correct fresh20261129r1 header and exact HTML for Habesha, Deluxe, Multi Hot10 and Safari Simba on both GET and HEAD. Of389 route/resource checks,388 matched their pins. The one mismatch was Safari's legacy external stylesheet: an older wrapper appended808 bytes of touch CSS to the pinned base. It was a200 response, not a missing file. The unpublished r2 package gives Safari its own effective stylesheet and fixes the measured mobile status notice overlaps in M10/Safari. Keep that pending follow-up distinct from the active489 release.
+
+Actual dashboard cover → modal → Play Now opened Habesha's new canonical release, with no Play Demo action. The current browser was signed out: the game correctly settled into its ordinary sign-in state, kept SPIN disabled, and fitted390×844 and1280×800 without horizontal overflow. No authenticated live balance or current paid-round acceptance is inferred from this signed-out check. A normal Player Login and the official free demo are open in the user's Cloudflare browser for manual login. Private credentials and live-view capability URLs are not stored in source or reports; do not touch that browser while the user has control.
+
+Current official Habesha and Deluxe controls were observed independently on desktop and Android portrait, including AUTO choices/START separation, paytable preview and paired sound switches. Seven accepted Habesha free-DEMO rounds were recorded with moving reels, multiplier changes and audio-source activity. Audio-source instrumentation establishes engine activity, not human-audible parity. Isolated M10/Safari checks used current public modules and models on a nonproduction hostname:1ETB minimum, zero requests before START, definite/delayed refusal recovery, no duplicate request on repeated SPIN, and protection against a late999.00 receipt overwriting a fresh2500.00 synthetic snapshot. No production non-GET or real wallet charge occurred. Dedicated Habesha/Deluxe candidate browser acceptance is still being completed; no game is marked DONE from HTTP or fixture totals alone.
+
+Cloudflare's `context.request` browser helper produced synthetic404 responses with empty headers even for valid URLs. Those responses are invalid as origin evidence. Actual `page.goto` and same-origin in-page fetch proved the real status and bytes. The older restored PopX/Mine Island2 routes are200; their reserved `/new-games72/` paths are404. The exact72 queue and independent next-game references are saved. PopX and Mine Island2 still need their own implementation and server composition; cards, reference images and NOT_IMPLEMENTED stubs are not completed games.
+
+Evidence: `codex-work/resume72-20261129/release/{staged-489,activation-489,post-activation-489,live-http-489,browser-request-context-diagnostic}.json`, current official reports, `live-next-pair-evidence/`, and `roster-source-audit.json`. The raw streaming publisher passed71 targeted guard tests. A whole-bundle JSON upload exhausted connector memory; the successful publisher uses one raw multipart buffer, bounded streaming digests and a streamed request body. Preserve exact module/runtime/resource/lease checks on every publication.
+
+---
+
+# 2026-11-29 — Habesha-first72 continuation and recovered live routing
+
+Current instruction resumes the existing72-game project, Habesha first, then the remaining71 with separate identities/assets/mechanics. The user's standing GitHub/Cloudflare/Railway publication permission is reaffirmed. MultiHot5 and FoxyHot20 remain protected. Current official demos are being inspected; screenshots are comparison evidence, never runtime gameplay. Source/fixture counts alone cannot mark DONE.
+
+Read-only Cloudflare Browser and API verification found Player488 at100% (`476e7cda-998a-4623-85ee-05f8573819d4`, deployment `177cb820-60c8-4fac-8971-36e69c74b2ab`). Its434-module graph retained the dedicated Habesha/Deluxe and M10/Safari packages but the later MH40r3 entry delegated directly to Habesha7, bypassing both. Actual PLAY served Habesha r7 and the old20261121 Deluxe renderer; M10/Safari also served the earlier bootstrap. This is a routing regression, not evidence that the newer source was live.
+
+Prepared correction reconnects the verified retained chain, gives all four games fresh20261129 release URLs, preserves legacy asset URLs, and limits the historical Deluxe wrapper to its own immutable assets. It leaves the existing financial API, auth, bindings, math and protected original routes unchanged. Shared fixes close stale gamble views on session expiry and prevent interrupted audio from queuing obsolete cues. Deluxe retries failed sound downloads and retains paused samples; M10/Safari keep their own session adapters,1–40000ETB bounds, original uncertain-action recovery and explicit START PLAY gating.
+
+The exact source/artwork baseline was recovered by hash. Habesha/Deluxe local HTTP verified321 resources /23,826,075bytes. The dedicated foundation/launcher suite,71 recovered M10/Safari checks,50 guarded publication tests and9 composed routing checks passed without production transactions. Fresh public official Habesha AUTO and paytable flow has been observed separately. Detailed parity and authenticated current-release acceptance remain pending; no new game is marked DONE.59 immutable code/manifests were uploaded, but traffic activation is not yet claimed at this checkpoint.
+
+Release evidence and the exact72 roster audit are in `codex-work/resume72-20261129/`. Publication must use the pinned baseline/inventory/runtime checks and fresh postactivation readback, then assert each canonical PLAY response has its20261129 release header and HTML URLs;200 alone is insufficient. The remaining queue is preserved. Continue actual current-demo/live validation, and record the real deployed version before showing a publication success marker.
+
+---
+
+# 2026-11-28 — resumed first-pair publication: Player484
+
+Interrupted game source `e5418faca5bbee221e017f55a7c91645c6be2e23` is now live as
+Player484 (`c487b348-3709-4a9e-8a0b-6fe54927112e`), deployment
+`69da5e77-3668-4cd4-ac8b-323e8c27c41d`, at 100%. The five compiled resources were
+already present, but 22 newly pinned media resources were missing. The exact
+official bytes were recovered, hash/size checked and uploaded to immutable keys.
+Full independent post-readback passed: 434 modules / 66,967,954 bytes, 430 retained
+modules, original runtime configuration, 31 resource pins. Staging and publication
+each exceeded connector memory after their remote mutation succeeded; state
+readback prevented duplicate mutations. The atomic precheck passed before traffic
+activation. A separate complete post-activation readback passed afterward.
+
+Actual dashboard refresh: **Ciyaaraha cusub** contains M100/M20 with `✅ CUSUB`;
+74 old cards remain and none has the new badge. Actual PLAY opened M20's new
+`c5e0a6fa…` app, then requested normal sign-in. Both deployed builds passed
+Cloudflare Playwright on an isolated hostname at 360/390/430/1280: native media,
+SPIN → STOP → TAKE, visible control hitboxes, menus/settings, no JS/asset failures.
+M20 sent one fixture spin and M100 one start plus one collect per viewport.
+M20 BET/AUTO selection did not start AUTO. These synthetic-host checks are not
+new authenticated live settlement proof. No additional production wager occurred.
+72 release tests, 78 component/catalogue tests and all three portal builds passed;
+eight updated publication tests cover staged migration metadata and separating
+large post-readback into a fresh connector call. Local Chromium was unavailable;
+actual browser fixtures ran in Cloudflare Browser with the deployed public assets.
+
+The current official M20 desktop was observed again and its Android portrait sound
+prompt opened. Full audiovisual parity remains unclaimed. First-pair status stays
+FIXED_PENDING_TEST for remaining acceptance, not COMPLETED. The latest user now
+explicitly says continue without depending on Player login: use isolated fixtures
+and official demos, keep normal production authentication, and advance the next
+70 one by one. M40 is next. Do not repeat the already completed paid first-pair
+rounds. Evidence: `codex-work/requested20-20261126/pair-release-484-20261128.json`.
+
+---
+
 # 2026-11-23 — independent verification of new 1–90 directive
 
 User's latest directive requires exactly 90 **new** distinct games, excludes MultiHot5, FoxyHot20 and HabeshaFortune5, and requires BOTH (a) real Player launch with functioning controls/media and (b) seven genuine authenticated ETB-server rounds with unique round IDs, settlement and idempotency evidence before COMPLETED. Batch order: 1–10 through 81–90. Preserve all earlier games and account/ledger/session/Telebirr data; never simulate production ETB or execute financial spins against real customer accounts.

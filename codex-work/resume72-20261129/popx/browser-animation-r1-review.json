@@ -1,0 +1,51 @@
+{
+  "schema": "zplay/popx-native-animation-r1-review/v1",
+  "browserReport": "browser-animation-r1.json",
+  "acceptedAsRelease": false,
+  "observed": {
+    "actualPhone": "390x844 CDP touch",
+    "productionTransactions": 0,
+    "fixturePlaceAccepted": 1,
+    "cascadeRemoved": 6,
+    "cascadeSurvivors": 24,
+    "distinctMotionHashes": 6,
+    "nativeClipKinds": [
+      "Explosion",
+      "Drop",
+      "second_bounce"
+    ],
+    "repeatedSnapshotEventsStable": true,
+    "javascriptAndResourceErrors": 0
+  },
+  "concreteFault": {
+    "assertion": "ANIMATION_NATIVE_WINDOW_CLIP",
+    "rendererFault": "NATIVE_CASHOUT_WINDOW_INVALID",
+    "cause": "The strict integer-millisecond window planner received a fractional performance.now delta.",
+    "correction": "Floor the elapsed monotonic delta before adding it to the authoritative server timestamp. No action permission or financial rule changes."
+  },
+  "performance": {
+    "sampleIntervalsMs": [
+      122.7999999821186,
+      131.40000000596046,
+      125.69999998807907,
+      122.80000001192093,
+      145.0
+    ],
+    "meanSampleIntervalMs": 129.5399999976158,
+    "interpretation": "Cloudflare emulated phone trace, not a physical-device FPS guarantee. The slow moving meshes require a measured improvement before acceptance."
+  },
+  "visualReview": {
+    "capturesInspected": [
+      "browser-evidence/animation-r1-native-ready-390.jpg",
+      "browser-evidence/animation-r1-native-motion-390.jpg",
+      "browser-evidence/animation-r1-native-settled-390.jpg"
+    ],
+    "currentReference": "reference-evidence/official-mobile-cascade-02-390x844.jpg",
+    "observations": [
+      "Native per-symbol placement no longer jumps between PNG and bone/mesh phases.",
+      "Symbols, coin labels and the native full idle footer are actually drawn from their separate verified assets.",
+      "Top circle/award celebration rules remain unbound and are not claimed equal to the official scene."
+    ]
+  },
+  "next": "Correct integer window clock, reuse identical evaluated poses and settled board, optimize coherent moving-mesh draw, then one focused phone rerun."
+}

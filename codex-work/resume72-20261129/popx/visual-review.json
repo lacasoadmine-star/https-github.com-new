@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "game": "PopX",
+  "checkedAt": "2026-11-29T01:21:05.903599+00:00",
+  "status": "MATERIAL_VISUAL_GAPS_REMAIN",
+  "method": "Local-only inspection of frozen native/candidate images, existing DOM measurements, candidate renderer source and isolated same-symbol color extents. No browser actions or runtime edits.",
+  "candidateFunctionalEvidence": {
+    "report": "browser-corrected.json",
+    "pass": true,
+    "scenarios": 7,
+    "elapsedMs": 4532,
+    "productionTransactions": 0,
+    "note": "Reported by existing fixture; not rerun and not live acceptance."
+  },
+  "reviewedImages": [
+    {
+      "file": "browser-evidence/corrected-cascade-1280.jpg",
+      "sha256": "12004a3c4b12d65ca7630b187c670e1d3fb3597a0c3c8d815ef78ba53cb90de0"
+    },
+    {
+      "file": "browser-evidence/corrected-ready-390.jpg",
+      "sha256": "99f48240f804321346afb9086b817e3b93dc58cb3fc538fc20bb9dac02faf13a"
+    },
+    {
+      "file": "browser-evidence/corrected-autoplay-390.jpg",
+      "sha256": "26e4602233ea4d296835b953a762a8683a74ef704394e8eb92709af7eb0b7988"
+    },
+    {
+      "file": "reference-evidence/official-desktop-ready-1280x800.jpg",
+      "sha256": "d89b61db85077602d188892fe57803db3d2984301762cb5efea250bc3f8716d6"
+    },
+    {
+      "file": "reference-evidence/official-desktop-autoplay-1280x800.jpg",
+      "sha256": "c9e0dd4e77f7dd633496f1234b3ca0a88765e0811cf50b36824d8482b132bb83"
+    },
+    {
+      "file": "reference-evidence/official-demo-collect-window-1280x800.jpg",
+      "sha256": "002dd7a78e24487d8ee92b2011811f404803bf155297613bbf680f021cc3ae30"
+    },
+    {
+      "file": "reference-evidence/official-demo-pair-terminal-390x844.jpg",
+      "sha256": "a4df69e42293cf0f78e6702d042a14f5c46683b4fb55a453ab6dd3ac4b139f39"
+    },
+    {
+      "file": "reference-evidence/official-demo-post-collect-390x844.jpg",
+      "sha256": "a807b5c64ae21cb48f249f6f0167863b3cb0173e93eeb116a90ded2def88c183"
+    }
+  ],
+  "geometry": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "candidateFrame": {
+        "x": 218.03645751838522,
+        "y": 198.1483335941167,
+        "width": 475.92708496322956,
+        "height": 402.8516664058833
+      },
+      "nativeFrame": {
+        "x": 218.125,
+        "y": 198.109375,
+        "width": 475.734375,
+        "height": 402.6875
+      },
+      "delta": {
+        "x": -0.0885424816147804,
+        "y": 0.03895859411670699,
+        "width": 0.1927099632295608,
+        "height": 0.164166405883293
+      },
+      "candidateButtons": [
+        {
+          "x": 259,
+          "y": 688,
+          "width": 187,
+          "height": 72,
+          "label": "ETB 1.00Bet",
+          "disabled": false
+        },
+        {
+          "x": 665.5,
+          "y": 688,
+          "width": 186.5,
+          "height": 72,
+          "label": "ETB 1.00Bet",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "candidateFrame": {
+        "x": -11.700000000000017,
+        "y": 166.53740157480314,
+        "width": 413.40000000000003,
+        "height": 349.9251968503937
+      },
+      "nativeFrame": {
+        "x": -11.6875,
+        "y": 166.53125,
+        "width": 413.390625,
+        "height": 349.90625
+      },
+      "delta": {
+        "x": -0.012500000000017053,
+        "y": 0.006151574803141102,
+        "width": 0.009375000000034106,
+        "height": 0.018946850393717796
+      },
+      "candidateButtons": [
+        {
+          "x": 12,
+          "y": 727,
+          "width": 170.5,
+          "height": 64,
+          "label": "ETB 1.00Bet",
+          "disabled": false
+        },
+        {
+          "x": 207.5,
+          "y": 727,
+          "width": 170.5,
+          "height": 64,
+          "label": "ETB 2.00Bet",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "matchedPresentation": [
+    "Board frame/stage geometry now aligns within0.2 CSS pixel across measured1280 and390 views.",
+    "Phone Bet hitbox matches native x12,y727,w170.5,h64; desktop is approximately1.2px lower.",
+    "Native board/decorations, background framing, desktop tint and gold Bet glass are recognizable and substantially aligned."
+  ],
+  "findings": [
+    {
+      "id": "AUTO_NATIVE_COMPOSITION",
+      "severity": "material",
+      "observation": "Candidate390 AUTO has gold START, a large title in one body, no Bet-amount stepper, and no per-choice stake totals. Captured current native desktop AUTO has a distinct header, Bet-amount stepper, per-choice totals and pink Start.",
+      "qualification": "At the original local review only desktop AUTO was frozen. Root has since opened native mobile AUTO with one actual touch on the ready 390x844 public DEMO: bottom sheet x0,y472,w390,h372; Bet-amount stepper; costs1.00/2.50/5.00/--; initial infinity selected; pink Start. See reference-evidence/official-mobile-autoplay-actual-touch-20261129.json. This resolves the native mobile reference gap; comparison of the later corrected candidate remains separate.",
+      "candidate": "browser-evidence/corrected-autoplay-390.jpg",
+      "reference": "reference-evidence/official-desktop-autoplay-1280x800.jpg",
+      "followupReference": "reference-evidence/official-mobile-autoplay-390x844.jpg"
+    },
+    {
+      "id": "ORDINARY_SYMBOL_SCALE",
+      "severity": "material",
+      "observation": "Ordinary candidate symbols are visibly smaller in the same-scale board. An isolated green-cube saturated interior measures38x38px in candidate versus43x43px native, approximately12% smaller per axis.",
+      "measurement": {
+        "nativeImage": "reference-evidence/official-desktop-ready-1280x800.jpg",
+        "nativeROI": [
+          245,
+          426,
+          305,
+          486
+        ],
+        "nativeExtent": [
+          254,
+          433,
+          43,
+          43
+        ],
+        "candidateImage": "browser-evidence/corrected-cascade-1280.jpg",
+        "candidateROI": [
+          245,
+          307,
+          305,
+          367
+        ],
+        "candidateExtent": [
+          256,
+          319,
+          38,
+          38
+        ],
+        "mask": "PIL HSV hue45..105, saturation>=130, value>=120"
+      },
+      "qualification": "The bounded visible-size measure applies to the listed historical candidate. The later native-source extraction establishes the PNG fallback padding and 1.35 compensation formula in reference-evidence/official-mobile-observation-20261129.json; complete live Spine animation equivalence remains unclaimed."
+    },
+    {
+      "id": "FOOTER_FILL_PHASE",
+      "severity": "material-source-confirmed-for-reviewed-candidate",
+      "observation": "Candidate cascade footer is mostly transparent with a small remaining liquid wedge; frozen native captures show the filled purple capsule. Candidate layer() selects the56 liquid frames continuously from wall-clock time, independent of accepted cashout-window state.",
+      "qualification": "Later current-source inspection confirms idle full first-frame liquid with stopped ticker and separate native Reflections. Native drain uses PopXCashoutLoader.play(remaining cashout-window milliseconds), with frame/liquid retimed together. Our authority lacks that explicit global window clock, so approved candidate behavior is full liquid00 plus Reflections until such a contract exists; no generic next_event_at inference or full timeline-parity claim.",
+      "candidate": "browser-evidence/corrected-cascade-1280.jpg",
+      "reference": "reference-evidence/official-demo-collect-window-1280x800.jpg"
+    }
+  ],
+  "excludedFromParityJudgment": [
+    "Synthetic balance and stake values",
+    "Fixture countdown values",
+    "Shared social-data and history placeholders",
+    "Different random boards/multiplier outcomes"
+  ],
+  "remainingLimits": [
+    "Source-only isolated candidate; not published/live or DONE.",
+    "Audio audibility, motion timing and full native mobile input behavior cannot be established from this local screenshot review.",
+    "No runtime, Git or deployment mutation performed."
+  ],
+  "updatedFromFollowupAt": "2026-11-29T01:30:19.840Z",
+  "reviewScope": "Historical local comparison of the listed corrected candidate images; later native mobile evidence is attached below. This update does not certify a newer candidate or live publication.",
+  "nativeMobileFollowup": {
+    "report": "reference-evidence/official-mobile-autoplay-actual-touch-20261129.json",
+    "sha256": "2034290d8474f0e1b6a53bdb3ba15990c19b77792c2e5079f4ab6c2dbc3cabc6",
+    "status": "MOBILE_NATIVE_AUTO_OPENED_BY_ACTUAL_TOUCH",
+    "actualTouch": {
+      "type": "actual-touch-AUTO-open",
+      "at": "2026-11-29T01:30:19.314Z",
+      "point": {
+        "x": 172.5,
+        "y": 621
+      }
+    },
+    "commandsSent": [],
+    "balanceUnchanged": true
+  }
+}

@@ -20,7 +20,13 @@ export class HabeshaAudio extends SoundEngine {
    this.pausedSamples=[...this.nodes].filter(n=>n.sample&&n.group!=='background'&&!n.osc.loop).map(n=>({name:n.sample,group:n.group,volume:n.baseVolume,offset:(n.offset||0)+Math.max(0,now-n.startedAt)})).filter(n=>n.offset<(this.samples.get(n.name)?.duration||0));
   }
   super.setSuspended(value);
-  if(!value){const pending=this.pausedSamples;this.pausedSamples=[];for(const sample of pending){if(sample.group==='reels'&&[...this.nodes].some(node=>node.group==='reels'))continue;this.playSample(sample.name,sample);}}
+  if(!value)this.resumePausedSamples();
+ }
+ resumePausedSamples(){
+  if(this.muted){this.pausedSamples=[];return;}
+  if(this.disposed||this.playbackSuspended||this.context?.state!=='running')return;
+  const pending=this.pausedSamples;this.pausedSamples=[];
+  for(const sample of pending){if(sample.group==='reels'&&[...this.nodes].some(node=>node.group==='reels'))continue;this.playSample(sample.name,sample);}
  }
  reelLoop(){
   if(!this.reelWanted||this.reelSampleEnded||this.muted||this.playbackSuspended||this.disposed||[...this.nodes].some(node=>node.group==='reels'))return;

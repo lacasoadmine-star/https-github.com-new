@@ -1,0 +1,548 @@
+{
+  "schema": "zplay.mobile72.game-index/v1",
+  "executionOrdinal": 20,
+  "requestedOrdinal": 19,
+  "name": "Multi Hot 10",
+  "sourceKey": "multihot10",
+  "collectionFolder": "codex-work/resume72-20261129/mobile72/games/20-multihot10",
+  "done": false,
+  "executionStateAtIndex": "QUEUED",
+  "indexStatus": "EXISTING_PHONE_EVIDENCE_LINKED",
+  "gameIds": {
+    "historicalBackend": "fresh_multihot10",
+    "reservedNew": "zplay72_multi_hot_10_v1"
+  },
+  "routes": {
+    "historicalAccount": "/zplay74/multi-hot-10/",
+    "reservedNew": "/new-games72/multi-hot-10/",
+    "reservedRouteIsDeployedClaim": false
+  },
+  "officialReference": {
+    "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-10-2",
+    "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot10&Token=DEMO&PortalName=demo",
+    "currentDemoReopened": false,
+    "basis": "Current official page/Google redirect was observed in live-next-pair-evidence/current-official-next-pair-findings.json; not freshly reopened by this indexer.",
+    "retainedSnapshotCurrentDemoReopened": false,
+    "currentDemoReopenedByThisCollection": false,
+    "currentVerification": null,
+    "retainedUrlsAreNotFreshVerification": true
+  },
+  "sourcePackages": [
+    {
+      "path": "codex-work/new-games72-20261121/games/multi-hot-10",
+      "kind": "reserved_new_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/backend/contract.mjs",
+          "bytes": 3488,
+          "sha256": "9b076eb3c1430a2f1b6654c79802e28c3bd712c3a987c11e5f54d129eee91110"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/backend/deferred-client.mjs",
+          "bytes": 17826,
+          "sha256": "810b5eefdcef228ec35a19ec6cdfa9f2b05ebd64596e83900fb0a0463a5fa60b"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/backend/deferred-controller.mjs",
+          "bytes": 9321,
+          "sha256": "f236dbab2aeb45752e0f7d545b5a217c81ea8ab8e6cf758e2c8087f026a10954"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/backend/deferred-protocol.mjs",
+          "bytes": 11731,
+          "sha256": "c6af7c25f971be963df20e3b5e27f08632565b67d2714f9f356bb611a2de23dd"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/controls.mjs",
+          "bytes": 16083,
+          "sha256": "8e5e2eebd5bbdff1bf1a7259c66371a7a1ca73618dc7a3513a98921ed494e663"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/dialog-bets.test.mjs",
+          "bytes": 6421,
+          "sha256": "5d31d7af03a1d701a657cce03b428647683bd3593ea153eccc35ad50fc70cad6"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/evaluator.mjs",
+          "bytes": 7146,
+          "sha256": "c7e6cdda7714295b4747a42a7823b42bf9ea44fecdf400af69e048605a7cc7d6"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/evaluator.test.mjs",
+          "bytes": 11369,
+          "sha256": "62836cf9b85c0c6a4e26212183e818c15e5ee57f5f6b8ff931ea6392637e2368"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/index.html",
+          "bytes": 660,
+          "sha256": "4635c0e07e8235c6baf83757877cab9689ee7e287accba7a16e7ad3987a3e8b2"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/main-entry.test.mjs",
+          "bytes": 6123,
+          "sha256": "eb271572439a8aa40a5f892b1bdeb7b501f6e3c928243156670d5a7591a1e08b"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/main.mjs",
+          "bytes": 15118,
+          "sha256": "0a401c8bd05b6f59661ff2ab41287bbdc95a0f052af97a5e8029c3da473bc5ed"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/render/atlas.mjs",
+          "bytes": 3218,
+          "sha256": "7c9c9773337a253e4ccd2556940374788846afe052ecf085adf4eede9437abb8"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/render/audio.mjs",
+          "bytes": 3222,
+          "sha256": "9ce455c6d81ca47c5bd4d337eac5b3d0683dc017bbd1f7aba5cdffec3d04d4dc"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/render/dialogs.mjs",
+          "bytes": 14884,
+          "sha256": "1aa8502722508dc68a550e592b7f81e433ac0b776ee7f42d2f299318b81cbf28"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/render/layout.mjs",
+          "bytes": 2021,
+          "sha256": "101457a2f5c2c5a148ed796b88f9a1c6e5c50c247d285dbbdaffacb16cee8c1b"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/render/logo.mjs",
+          "bytes": 3520,
+          "sha256": "b6edb9bb9c213d6d77183a5525f0ac8e28c2c40fcd8db98a0af52ae691a0ab3f"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/render/renderer.mjs",
+          "bytes": 23422,
+          "sha256": "613cc032e81754f1ce3d4d73a2f62535dcbbba9742a6a5c3a53ef6823dbb3fb6"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/render-responsive.test.mjs",
+          "bytes": 8807,
+          "sha256": "b4066a478488c901ed3447abb56fd10bd86281c78b8dc3e978e5f690f8c61508"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/style.css",
+          "bytes": 17528,
+          "sha256": "5572d8ee72e4a8587f0adf3af0f3441d2c95a206d060efb47b2359fa61c33ddc"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/tests/dialog-fixture.mjs",
+          "bytes": 4046,
+          "sha256": "d686cef45de31488ad25afe12624be7e5eb46bf25af5bb6ea16f3a6669991e6a"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/tests/main-entry-harness.mjs",
+          "bytes": 8842,
+          "sha256": "1b6ec528c23dfd3e7f383f712cc2de5d0f241016bceaeb19d6163d54c4600ea7"
+        }
+      ],
+      "localMediaFiles": [
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/runtime/Images-0.png",
+          "bytes": 1454591,
+          "sha256": "2bd8564ff47fd6014c45323d98c30c3d97371a45cd1295babd20da1c4ebf8d41",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/runtime/Images-1.png",
+          "bytes": 1290631,
+          "sha256": "bd91bf9e894efce13122ca9bcb9d55c481ef980eac657882686e9070d4cfd125",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/runtime/Images-2.png",
+          "bytes": 2169404,
+          "sha256": "424c694c166350fb01c35a57d6a9d4bc70abcc4bdba8d59ff10690c51595b37b",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/runtime/Images-3.png",
+          "bytes": 1111119,
+          "sha256": "1816f3fdc0d7862cc4a3235b714bdc9ce67af8f00396b5b0ebffca5b9c1f30d3",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/runtime/background.png",
+          "bytes": 1797452,
+          "sha256": "87b4e66861db2f1740601f8638a9c0a1d8ddb4f6b81c139272871d38639819c5",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/runtime/logo.png",
+          "bytes": 345874,
+          "sha256": "e166afe417f96d5882b47622c28f1dbd4b7841c1f7ddb54f3860f5df586b866e",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/button.mp3",
+          "bytes": 10493,
+          "sha256": "ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/multiplier-win.mp3",
+          "bytes": 80640,
+          "sha256": "e511cc791eca3fe7b9f836c8f7701b94eae754d2ef7267423cac27962b4a44aa",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/music.mp3",
+          "bytes": 2096626,
+          "sha256": "0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/quick-stop.mp3",
+          "bytes": 17180,
+          "sha256": "63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/reel-motion.mp3",
+          "bytes": 25121,
+          "sha256": "92ba19d0b1e60221f80e3cc87e02b7a357c2d5bafef16648049264602bb959ce",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/reel-stop-1.mp3",
+          "bytes": 22080,
+          "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/reel-stop-2.mp3",
+          "bytes": 22080,
+          "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/reel-stop-3.mp3",
+          "bytes": 22080,
+          "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/reel-stop-4.mp3",
+          "bytes": 22080,
+          "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/reel-stop-5.mp3",
+          "bytes": 22080,
+          "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/spin.mp3",
+          "bytes": 28322,
+          "sha256": "09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/take-win.mp3",
+          "bytes": 22195,
+          "sha256": "fe6e63ebba93f0819b417b0c56a0c5401b1e1000ca5760a7938ff29542065497",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/win-counter.mp3",
+          "bytes": 22195,
+          "sha256": "fe6e63ebba93f0819b417b0c56a0c5401b1e1000ca5760a7938ff29542065497",
+          "usageClass": "source_media_usage_unverified"
+        },
+        {
+          "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets/sound/win.mp3",
+          "bytes": 37242,
+          "sha256": "b57af677432d4840de8c2d6f908e4afabcec906b96305d0263ad8cfaaf48ef52",
+          "usageClass": "source_media_usage_unverified"
+        }
+      ],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/multihot10-r2",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/multihot10-r2/app.mjs",
+          "bytes": 9423,
+          "sha256": "e2e212545266237340e6e9196b4c1f5340865e75ecb4d817c6e51151c18171ff"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot10-r2/audio.mjs",
+          "bytes": 1912,
+          "sha256": "2cb6d223b942e5a0bb12d7a562ff5ec127aef5b08b56e885306c1e9f50a79586"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot10-r2/portrait.mjs",
+          "bytes": 693,
+          "sha256": "58106f7b9bce3208a8af02c6b48f21009545d102045a668696f98a0896a2a658"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot10-r2/presentation.mjs",
+          "bytes": 7733,
+          "sha256": "6b7a86a402b34ff791a168c7c9b247f2943c23c3e968e2b79084a59010c4266a"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot10-r2/qa.test.mjs",
+          "bytes": 4822,
+          "sha256": "129d4f3577c3f1cdb475672c1e0de14542fd78a85ea28ded7527da6f859f974b"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/multihot10-r2/reels.mjs",
+          "bytes": 1421,
+          "sha256": "51b50a0b8af0fc7c1d57039b072f28c7b7a638f5ba7fd0e92ad773a5c889bcf2"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/app.css",
+          "bytes": 3343,
+          "sha256": "365c9d8eb8afdc42daa640fb470ddff6435e9bbcf2ff8646f24f6b85ca19c7ca"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/app.mjs",
+          "bytes": 15297,
+          "sha256": "98e5ad976e19ce5d1afc245822d768ccc479f9b360acd6c747d0002d1e7f6909"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/atlas.mjs",
+          "bytes": 1008,
+          "sha256": "2f9edb82e9a79c4a72e71745b5b807f754b6f60ad51dff972059039c03c2d0b9"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/audio.mjs",
+          "bytes": 2994,
+          "sha256": "f1b14c8a611d32709eb5fdb76507edc38f581481971b11a13bc043823f8b1528"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/index.html",
+          "bytes": 914,
+          "sha256": "0d284cbcd2e7da6dabfdd6f42acd68daea85b59640932ebc9d7f1f005a3182b4"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/portrait.mjs",
+          "bytes": 693,
+          "sha256": "58106f7b9bce3208a8af02c6b48f21009545d102045a668696f98a0896a2a658"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/presentation.mjs",
+          "bytes": 9199,
+          "sha256": "a6f84d77fc6aa7b7c164ff07131e70a0e2b8643220b3246291d9f968ba647e38"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/reels.mjs",
+          "bytes": 1421,
+          "sha256": "51b50a0b8af0fc7c1d57039b072f28c7b7a638f5ba7fd0e92ad773a5c889bcf2"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/session-core.mjs",
+          "bytes": 16005,
+          "sha256": "73c81658b9f4fd2502005084ea8f6999f5a193d1f03c5b0ae0ed185ef7fd7e32"
+        },
+        {
+          "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/session.mjs",
+          "bytes": 36,
+          "sha256": "ceaf4205a36c8f5f860a1e0b61b5e8bfa78eb9d037b9864e443155f464c277f3"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    }
+  ],
+  "nativeAssetInventories": [
+    {
+      "path": "codex-work/new-games72-20261121/games/multi-hot-10/assets-manifest.json",
+      "bytes": 605,
+      "sha256": "22b52650b9884cbcb46b58b11a2acf538b01c0d74b80bc70b9809de01e10e10d",
+      "exists": true,
+      "mediaEntries": [],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    },
+    {
+      "path": "codex-work/resume72-20261129/retained-next-pair/mh10-manifest.json",
+      "bytes": 8894,
+      "sha256": "eebe214bfe4b459c3f1223da35fa2eb590e758fe7ccd84994197ee053d700654",
+      "exists": true,
+      "mediaEntries": [
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87.mp3",
+          "name": "/zplay74/multi-hot-10/assets/09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87.mp3",
+          "sha256": "09f3c156b5af5a4d739f0d0ca1009acea9f275b8bff9e26d9f30ae108bee7f87",
+          "size": 28322,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5.mp3",
+          "name": "/zplay74/multi-hot-10/assets/0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5.mp3",
+          "sha256": "0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5",
+          "size": 2096626,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/1816f3fdc0d7862cc4a3235b714bdc9ce67af8f00396b5b0ebffca5b9c1f30d3.png",
+          "name": "/zplay74/multi-hot-10/assets/1816f3fdc0d7862cc4a3235b714bdc9ce67af8f00396b5b0ebffca5b9c1f30d3.png",
+          "sha256": "1816f3fdc0d7862cc4a3235b714bdc9ce67af8f00396b5b0ebffca5b9c1f30d3",
+          "size": 1111119,
+          "type": "image/png",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/2bd8564ff47fd6014c45323d98c30c3d97371a45cd1295babd20da1c4ebf8d41.png",
+          "name": "/zplay74/multi-hot-10/assets/2bd8564ff47fd6014c45323d98c30c3d97371a45cd1295babd20da1c4ebf8d41.png",
+          "sha256": "2bd8564ff47fd6014c45323d98c30c3d97371a45cd1295babd20da1c4ebf8d41",
+          "size": 1454591,
+          "type": "image/png",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/424c694c166350fb01c35a57d6a9d4bc70abcc4bdba8d59ff10690c51595b37b.png",
+          "name": "/zplay74/multi-hot-10/assets/424c694c166350fb01c35a57d6a9d4bc70abcc4bdba8d59ff10690c51595b37b.png",
+          "sha256": "424c694c166350fb01c35a57d6a9d4bc70abcc4bdba8d59ff10690c51595b37b",
+          "size": 2169404,
+          "type": "image/png",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc.mp3",
+          "name": "/zplay74/multi-hot-10/assets/63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc.mp3",
+          "sha256": "63a970209db2dfd356c2f8ed596a1a5e8d2b9256526e8194ace0dad0c7c56cbc",
+          "size": 17180,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/86c389b42fd8f0ff62a4d1a6e0789cda7a212f8d37297ea499bf19b9a9e0e5a7.mp3",
+          "name": "/zplay74/multi-hot-10/assets/86c389b42fd8f0ff62a4d1a6e0789cda7a212f8d37297ea499bf19b9a9e0e5a7.mp3",
+          "sha256": "86c389b42fd8f0ff62a4d1a6e0789cda7a212f8d37297ea499bf19b9a9e0e5a7",
+          "size": 32644,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/87b4e66861db2f1740601f8638a9c0a1d8ddb4f6b81c139272871d38639819c5.png",
+          "name": "/zplay74/multi-hot-10/assets/87b4e66861db2f1740601f8638a9c0a1d8ddb4f6b81c139272871d38639819c5.png",
+          "sha256": "87b4e66861db2f1740601f8638a9c0a1d8ddb4f6b81c139272871d38639819c5",
+          "size": 1797452,
+          "type": "image/png",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+          "name": "/zplay74/multi-hot-10/assets/8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390.otf",
+          "sha256": "8b0279e2a3b54cbd3b30f3bdf369d2abe5c0369c7fc554add136e6d4edff5390",
+          "size": 90504,
+          "type": "font/otf",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/bd91bf9e894efce13122ca9bcb9d55c481ef980eac657882686e9070d4cfd125.png",
+          "name": "/zplay74/multi-hot-10/assets/bd91bf9e894efce13122ca9bcb9d55c481ef980eac657882686e9070d4cfd125.png",
+          "sha256": "bd91bf9e894efce13122ca9bcb9d55c481ef980eac657882686e9070d4cfd125",
+          "size": 1290631,
+          "type": "image/png",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946.mp3",
+          "name": "/zplay74/multi-hot-10/assets/d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946.mp3",
+          "sha256": "d6b01ee2afe2dadd5363d53fc31b96eefba14a0ecabc9e84060aa8e71ea1c946",
+          "size": 22080,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/e166afe417f96d5882b47622c28f1dbd4b7841c1f7ddb54f3860f5df586b866e.png",
+          "name": "/zplay74/multi-hot-10/assets/e166afe417f96d5882b47622c28f1dbd4b7841c1f7ddb54f3860f5df586b866e.png",
+          "sha256": "e166afe417f96d5882b47622c28f1dbd4b7841c1f7ddb54f3860f5df586b866e",
+          "size": 345874,
+          "type": "image/png",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/e511cc791eca3fe7b9f836c8f7701b94eae754d2ef7267423cac27962b4a44aa.mp3",
+          "name": "/zplay74/multi-hot-10/assets/e511cc791eca3fe7b9f836c8f7701b94eae754d2ef7267423cac27962b4a44aa.mp3",
+          "sha256": "e511cc791eca3fe7b9f836c8f7701b94eae754d2ef7267423cac27962b4a44aa",
+          "size": 80640,
+          "type": "audio/mpeg",
+          "source": "kv"
+        },
+        {
+          "pointer": "/externalDependencies//zplay74/multi-hot-10/assets/ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003.mp3",
+          "name": "/zplay74/multi-hot-10/assets/ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003.mp3",
+          "sha256": "ea24786693c8e574ed7739bbbc9b8193aa57d0bcaa01c7003cf5292f21b39003",
+          "size": 10493,
+          "type": "audio/mpeg",
+          "source": "kv"
+        }
+      ],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    }
+  ],
+  "phoneObservations": [
+    {
+      "path": "codex-work/resume72-20261129/live-next-pair-evidence/current-official-next-pair-findings.json",
+      "bytes": 7834,
+      "sha256": "de74932ad7897dbe1e0731a7973e60b8de7094a3226b54f806c5882f02d8a6aa",
+      "verification": "inherited_current_task_observation"
+    }
+  ],
+  "features": {
+    "artwork": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "symbols": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "reels_or_board": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "multipliers": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "buttons": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "tap_animation": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "audio": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "settings": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "startup": {
+      "state": "reported_current_phone_observation",
+      "detail": "Android-selected Mobile/Slots frame and Would you like sound prompt observed.",
+      "evidence": "codex-work/resume72-20261129/live-next-pair-evidence/current-official-next-pair-findings.json",
+      "independentlyReopenedByThisIndexer": false
+    },
+    "autoplay": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "rules": {
+      "state": "not_verified_for_current_mobile"
+    }
+  },
+  "gaps": [
+    "No game is accepted from this index, asset counts, cards or unit tests.",
+    "Desktop AUTO default100 is verified reference evidence; it is not a full current phone/audio parity result."
+  ],
+  "providerRuntimeSourceCopiedByThisCollection": false,
+  "sourceIdentityRule": "No name-derived IDs, guessed endpoints, or other-game media substitution."
+}

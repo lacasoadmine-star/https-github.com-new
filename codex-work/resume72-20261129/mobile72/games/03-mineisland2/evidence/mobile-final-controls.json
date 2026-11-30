@@ -1,0 +1,149 @@
+{
+  "at": "2026-11-29T01:34:35.511Z",
+  "autoTouch": {
+    "before": {
+      "className": "autoplay-icon sprite main-button",
+      "transform": "none",
+      "backgroundPosition": "-1199px -788px"
+    },
+    "during": {
+      "className": "autoplay-icon sprite main-button",
+      "transform": "none",
+      "backgroundPosition": "-1199px -788px"
+    },
+    "afterText": "PLAY\nMEDIUM\nBALANCE\n20,000.00 DMO\nBET\n0.10 DMO\nAUTOPLAY\n10\n20\n50\n100\n500\nSTEP TO CASHOUT\n5\nCoefficient\n5 X\nWin\n0.50 DMO\nSTART",
+    "action": "AUTO icon touchStart held120ms then touchEnd; no START"
+  },
+  "modeChangeObserved": {
+    "initial": "EASY",
+    "final": "MEDIUM",
+    "after": "Touching the open mode chooser",
+    "roundStarted": false
+  },
+  "help": {
+    "opened": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "screenshots": [
+      "mobile-help.jpg"
+    ],
+    "summary": "Phone help displays instructions for the island-jump/collect flow, three modes, Boost and Portal features, ten steps, Auto and disconnect behavior. Descriptions are reference-only; no probabilities or server authority were inferred.",
+    "autoplayReferenceDiscrepancy": {
+      "actualControlCounts": [
+        10,
+        20,
+        50,
+        100,
+        500
+      ],
+      "helpListedCounts": [
+        10,
+        25,
+        50,
+        100,
+        500
+      ],
+      "actualStartLabel": "START",
+      "helpStartLabel": "OK"
+    }
+  },
+  "finalResourceCheck": {
+    "at": "2026-11-29T01:35:22.088Z",
+    "mode": "MEDIUM",
+    "balance": "20,000.00",
+    "bet": "0.10",
+    "howls": [
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Background.mp3",
+        "state": "loaded",
+        "playing": true
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/StatisticButton.mp3",
+        "state": "loaded",
+        "playing": false
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/BetArrow.mp3",
+        "state": "loaded",
+        "playing": false
+      }
+    ],
+    "candidateMissingResources": [
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/bet-arrow.png",
+        "initiator": "fetch",
+        "responseStatus": 404
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/spritePng/menu-icon-hover.png",
+        "initiator": "fetch",
+        "responseStatus": 404
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/bet-scroll-arrow.png",
+        "initiator": "fetch",
+        "responseStatus": 404
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/Selected.png",
+        "initiator": "fetch",
+        "responseStatus": 404
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/ChooseTshirt.mp3",
+        "initiator": "fetch",
+        "responseStatus": 404
+      }
+    ],
+    "helpResources": [
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/sprite.png",
+        "initiator": "css",
+        "responseStatus": 0
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/choose-mode-button.png",
+        "initiator": "css",
+        "responseStatus": 0
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/easy-icon.png",
+        "initiator": "css",
+        "responseStatus": 0
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/Mobile/spritePng/menu-icon.png",
+        "initiator": "css",
+        "responseStatus": 0
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/choose-mode-button-easy.png",
+        "initiator": "css",
+        "responseStatus": 0
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/choose-mode-button-medium.png",
+        "initiator": "css",
+        "responseStatus": 0
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/choose-mode-button-hard.png",
+        "initiator": "css",
+        "responseStatus": 0
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/medium-icon.png",
+        "initiator": "css",
+        "responseStatus": 0
+      },
+      {
+        "url": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Images/hard-icon.png",
+        "initiator": "css",
+        "responseStatus": 0
+      }
+    ]
+  }
+}

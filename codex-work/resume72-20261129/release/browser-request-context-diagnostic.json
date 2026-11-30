@@ -1,0 +1,25 @@
+{
+  "schema": "zplay/browser-transport-diagnostic/v1",
+  "checkedAt": "2026-11-28T23:28:06.296Z",
+  "transport": "unsupported-request-context",
+  "originResponse": false,
+  "acceptanceEvidence": false,
+  "correction": "Same URL was independently confirmed 200 with actual live-page fetch and real Cloudflare response headers. These synthetic 404s are not origin findings.",
+  "reportedChecks": 389,
+  "synthetic404": 389,
+  "representative": {
+    "kind": "launch",
+    "method": "GET",
+    "path": "/games/habesha_fortune_5_native",
+    "status": 404,
+    "release": null,
+    "size": 21,
+    "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f",
+    "issues": [
+      "HTTP_STATUS",
+      "RELEASE_MISMATCH",
+      "SIZE_MISMATCH",
+      "HASH_MISMATCH"
+    ]
+  }
+}

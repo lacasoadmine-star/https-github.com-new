@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "game": "PopX",
+  "status": "CONFIGURATION_ONLY_REFERENCE",
+  "capturedAt": "2026-11-29T00:58:45.385Z",
+  "reference": {
+    "launcher": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=PopX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+    "board": "https://eu-server-w7.ssgportal.com/XGames/XGames/PopX/Board.aspx",
+    "publicDemoVerified": true,
+    "mode": "Public nonredeemable DEMO; not a Player session",
+    "currency": "DMO",
+    "currencyVerifiedBy": "cashout server response and later native player.currency.currencyCode",
+    "sourcePins": [
+      {
+        "name": "PopX.js",
+        "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.js",
+        "bytes": 330050,
+        "sha256": "1d9dae686de1debb1e5a2cbd1590c9e0de15389d363f3f450285ac00518e3348"
+      },
+      {
+        "name": "hub.js",
+        "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/hub.js",
+        "bytes": 19514,
+        "sha256": "44db737b13ed12ed5d6999790b7bfa650ddd6eda0e99d7f068c51807ebf942b8"
+      },
+      {
+        "name": "PopX.board.js",
+        "url": "https://static.ssg-public.com/cache/b4/XGames/Content/Scripts/PopX/PopX.board.js",
+        "bytes": 191825,
+        "sha256": "1a7b456b078e4b56714b488e978d4af8b1f08b9416d6a028e2892d08d52b61a5"
+      }
+    ]
+  },
+  "action": {
+    "selector": "#auto-bet-button-0",
+    "type": "click",
+    "startClicks": 0,
+    "betClicks": 0
+  },
+  "unchanged": {
+    "balance": true,
+    "buttonClass": true,
+    "autoUnchecked": true
+  },
+  "autoplay": {
+    "backdropRect": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 800
+    },
+    "open": true,
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "",
+        "label": "Close Autoplay settings",
+        "x": 584,
+        "y": 230,
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "",
+        "label": "Decrease bet",
+        "x": 464,
+        "y": 312.8125,
+        "width": 26.390625,
+        "height": 26.390625
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "id": "autoplay-bet",
+        "text": "",
+        "label": "Bet amount",
+        "x": 490.390625,
+        "y": 316,
+        "width": 75.21875,
+        "height": 20
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "",
+        "label": "Increase bet",
+        "x": 565.609375,
+        "y": 312.8125,
+        "width": 26.390625,
+        "height": 26.390625
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "10\n                    $ 1.00",
+        "label": null,
+        "x": 312,
+        "y": 358,
+        "width": 66,
+        "height": 68
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "25\n                    $ 2.50",
+        "label": null,
+        "x": 386,
+        "y": 358,
+        "width": 66,
+        "height": 68
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "50\n                    $ 5.00",
+        "label": null,
+        "x": 460,
+        "y": 358,
+        "width": 66,
+        "height": 68
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "--",
+        "label": null,
+        "x": 534,
+        "y": 358,
+        "width": 66,
+        "height": 68
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "Advanced settings",
+        "label": null,
+        "x": 312,
+        "y": 466,
+        "width": 288,
+        "height": 20
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "text": "",
+        "label": null,
+        "checked": false,
+        "x": 316,
+        "y": 496,
+        "width": 0,
+        "height": 0
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "",
+        "label": "Decrease cash decrease limit",
+        "x": 320,
+        "y": 516.796875,
+        "width": 26.390625,
+        "height": 26.390625
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "id": "autoplay-decrease",
+        "text": "",
+        "label": "Cash decrease limit",
+        "x": 442.171875,
+        "y": 519.5,
+        "width": 40.828125,
+        "height": 20
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "",
+        "label": "Increase cash decrease limit",
+        "x": 565.609375,
+        "y": 516.796875,
+        "width": 26.390625,
+        "height": 26.390625
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "text": "",
+        "label": null,
+        "checked": false,
+        "x": 316,
+        "y": 568,
+        "width": 0,
+        "height": 0
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "",
+        "label": "Decrease cash increase limit",
+        "x": 320,
+        "y": 588.796875,
+        "width": 26.390625,
+        "height": 26.390625
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "id": "autoplay-increase",
+        "text": "",
+        "label": "Cash increase limit",
+        "x": 442.171875,
+        "y": 591.5,
+        "width": 40.828125,
+        "height": 20
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "",
+        "label": "Increase cash increase limit",
+        "x": 565.609375,
+        "y": 588.796875,
+        "width": 26.390625,
+        "height": 26.390625
+      },
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "id": "",
+        "text": "",
+        "label": null,
+        "checked": false,
+        "x": 316,
+        "y": 640,
+        "width": 0,
+        "height": 0
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "",
+        "label": "Decrease single win limit",
+        "x": 320,
+        "y": 660.796875,
+        "width": 26.390625,
+        "height": 26.390625
+      },
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "id": "autoplay-win",
+        "text": "",
+        "label": "Single win limit",
+        "x": 442.171875,
+        "y": 663.5,
+        "width": 40.828125,
+        "height": 20
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "",
+        "label": "Increase single win limit",
+        "x": 565.609375,
+        "y": 660.796875,
+        "width": 26.390625,
+        "height": 26.390625
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "Stop",
+        "label": null,
+        "x": 296,
+        "y": 518,
+        "width": 152,
+        "height": 48
+      },
+      {
+        "tag": "BUTTON",
+        "type": "button",
+        "id": "",
+        "text": "Start",
+        "label": null,
+        "x": 464,
+        "y": 518,
+        "width": 152,
+        "height": 48
+      }
+    ],
+    "roundChoices": [
+      10,
+      25,
+      50,
+      "unlimited"
+    ],
+    "startClicked": false,
+    "notes": [
+      "The repeat-arrow opens per-ticket Autoplay Settings.",
+      "The unlimited choice renders an infinity graphic although its extracted DOM text was two hyphens.",
+      "Advanced conditions concern balance decrease, balance increase and single-win amount."
+    ]
+  },
+  "rulesObserved": {
+    "source": "Current visible native Rules modal",
+    "ordinarySymbols": 9,
+    "board": {
+      "columns": 6,
+      "rows": 5,
+      "minimumMatchingCount": 8,
+      "matching": "anywhere"
+    },
+    "ticketsPerSharedRound": 2,
+    "minStakeShownDMO": 0.1,
+    "maxStakeShownDMO": 1000,
+    "collectRuleMinimumShown": 1.05,
+    "currentServerMinimumObserved": 1.01,
+    "multiplierCoins": {
+      "image9": "red-white swirl for value>=50",
+      "image10": "red candy for0<value<50",
+      "ordinaryMatchSymbols": false
+    },
+    "pomegranate": "A conditional safety outcome for still-active tickets after prior winning progression; not a guaranteed base-symbol win."
+  },
+  "sourceMediaLimitations": [
+    "Current public UI-loader Spine JSON references60 frames while its fetched atlas contains56 verified frames00..55; missing56..59 were not fabricated.",
+    "Config-only captures preceded personal bets and are not counted as accepted rounds."
+  ],
+  "evidence": [
+    "official-desktop-ready-1280x800.jpg",
+    "official-desktop-autoplay-1280x800.jpg",
+    "official-desktop-rules-1280x800.jpg"
+  ]
+}

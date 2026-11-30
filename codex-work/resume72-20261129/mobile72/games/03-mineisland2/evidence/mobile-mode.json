@@ -1,0 +1,214 @@
+{
+  "at": "2026-11-29T01:32:01.736Z",
+  "action": "Sound and music toggled and restored; opened mode chooser; no PLAY/START",
+  "data": {
+    "text": "PLAY\nEASY\nBALANCE\n20,000.00 DMO\nBET\n0.10 DMO",
+    "nodes": [
+      {
+        "tag": "DIV",
+        "id": "",
+        "cls": "choose-mode-button main-button active",
+        "text": "EASY"
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "cls": "choose-mode-button-hit",
+        "text": ""
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "cls": "choosen-text",
+        "text": "EASY"
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "cls": "choose-mode-option",
+        "text": ""
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "cls": "choose-mode-option",
+        "text": ""
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "cls": "choose-mode-option",
+        "text": ""
+      }
+    ],
+    "scripts": [
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Scripts/resources.js",
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Scripts/mixpanel.js",
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Scripts/hub.js",
+      "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Scripts/index.js"
+    ],
+    "mediaStrings": [
+      "undefined",
+      "game-sound-bt",
+      "game-music-bt",
+      "active",
+      "Sound",
+      "sound.on",
+      "sound.off",
+      "game-sound-bt",
+      "active",
+      "sound-popup",
+      "none",
+      "sound-popup-on",
+      "*",
+      "sound-popup-off",
+      "*",
+      "bg-music",
+      "game-music-bt",
+      "active",
+      "*"
+    ],
+    "soundStaticKeys": [
+      "length",
+      "name",
+      "prototype"
+    ]
+  },
+  "audio": [
+    {
+      "step": "before",
+      "state": {
+        "sound": "game-sound-bt",
+        "music": "game-music-bt active",
+        "howls": [
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Background.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": true
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/StatisticButton.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": false
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/BetArrow.mp3",
+            "volume": 0.3,
+            "muted": false,
+            "playing": false
+          }
+        ]
+      }
+    },
+    {
+      "step": "sound_toggle_1",
+      "state": {
+        "sound": "game-sound-bt active",
+        "music": "game-music-bt",
+        "howls": [
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Background.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": false
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/StatisticButton.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": false
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/BetArrow.mp3",
+            "volume": 0.3,
+            "muted": false,
+            "playing": false
+          }
+        ]
+      }
+    },
+    {
+      "step": "sound_restored",
+      "state": {
+        "sound": "game-sound-bt",
+        "music": "game-music-bt active",
+        "howls": [
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Background.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": true
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/StatisticButton.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": false
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/BetArrow.mp3",
+            "volume": 0.3,
+            "muted": false,
+            "playing": false
+          }
+        ]
+      }
+    },
+    {
+      "step": "music_toggle_1",
+      "state": {
+        "sound": "game-sound-bt",
+        "music": "game-music-bt",
+        "howls": [
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Background.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": false
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/StatisticButton.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": false
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/BetArrow.mp3",
+            "volume": 0.3,
+            "muted": false,
+            "playing": false
+          }
+        ]
+      }
+    },
+    {
+      "step": "music_restored",
+      "state": {
+        "sound": "game-sound-bt",
+        "music": "game-music-bt active",
+        "howls": [
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Background.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": true
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/StatisticButton.mp3",
+            "volume": 0.25,
+            "muted": false,
+            "playing": false
+          },
+          {
+            "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/BetArrow.mp3",
+            "volume": 0.3,
+            "muted": false,
+            "playing": false
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "capturedAt": "2026-11-28T23:36:10.207Z",
+  "game": "Multi Hot 10",
+  "scope": "Account notice and sign-in layout only",
+  "productionMutated": false,
+  "liveReference": {
+    "release": "zplay-mh10-20261129-r1",
+    "url": "https://superwin-player.apdiy61.workers.dev/zplay74/multi-hot-10/"
+  },
+  "method": "Actual canonical page; current external app.css locally replaced through Playwright response interception. CSP retained. All production non-GET requests aborted. Source CSS appended only after rendered verification.",
+  "changeFile": "/workspace/scratch/eeacf644c110/zplay/codex-work/native72-20261119/changes/next-pair-20261119/mh10/app.css",
+  "browserChecks": [
+    {
+      "capturedAt": "2026-11-28T23:34:01.471Z",
+      "before": {
+        "scrollWidth": 390,
+        "scrollHeight": 877,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "elements": {
+          "game": {
+            "hidden": false,
+            "display": "block",
+            "text": "",
+            "rect": {
+              "x": 0,
+              "y": 26,
+              "width": 390,
+              "height": 818,
+              "bottom": 844,
+              "right": 390
+            }
+          },
+          "status": {
+            "hidden": false,
+            "display": "block",
+            "text": "Loading…",
+            "rect": {
+              "x": 0,
+              "y": 844,
+              "width": 390,
+              "height": 33,
+              "bottom": 877,
+              "right": 390
+            }
+          },
+          "signin": {
+            "hidden": true,
+            "display": "none",
+            "text": "Sign in to ZPLAY",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "bottom": 0,
+              "right": 0
+            }
+          },
+          "recover": {
+            "hidden": true,
+            "display": "none",
+            "text": "Check pending round",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "bottom": 0,
+              "right": 0
+            }
+          }
+        }
+      },
+      "after": {
+        "scrollWidth": 390,
+        "scrollHeight": 844,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "elements": {
+          "game": {
+            "hidden": false,
+            "display": "block",
+            "text": "",
+            "rect": {
+              "x": 0,
+              "y": 26,
+              "width": 390,
+              "height": 818,
+              "bottom": 844,
+              "right": 390
+            }
+          },
+          "status": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in through ZPLAY to play.",
+            "rect": {
+              "x": 16,
+              "y": 555,
+              "width": 358,
+              "height": 33,
+              "bottom": 588,
+              "right": 374
+            }
+          },
+          "signin": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in to ZPLAY",
+            "rect": {
+              "x": 16,
+              "y": 594,
+              "width": 358,
+              "height": 44,
+              "bottom": 638,
+              "right": 374
+            }
+          },
+          "recover": {
+            "hidden": true,
+            "display": "none",
+            "text": "Check pending round",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "bottom": 0,
+              "right": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "status": 200,
+      "release": "zplay-mh10-20261129-r1",
+      "before": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "scrollWidth": 360,
+        "scrollHeight": 865,
+        "elements": {
+          "game": {
+            "hidden": false,
+            "display": "block",
+            "text": "",
+            "rect": {
+              "x": 0,
+              "y": 26,
+              "width": 360,
+              "height": 774,
+              "bottom": 800,
+              "right": 360
+            }
+          },
+          "status": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in through ZPLAY to play.",
+            "rect": {
+              "x": 0,
+              "y": 800,
+              "width": 360,
+              "height": 33,
+              "bottom": 833,
+              "right": 360
+            }
+          },
+          "signin": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in to ZPLAY",
+            "rect": {
+              "x": 0,
+              "y": 841,
+              "width": 360,
+              "height": 16,
+              "bottom": 857,
+              "right": 360
+            }
+          },
+          "recover": {
+            "hidden": true,
+            "display": "none",
+            "text": "Check pending round",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "bottom": 0,
+              "right": 0
+            }
+          }
+        },
+        "controls": {
+          "spin": {
+            "x": 125.53846153846153,
+            "y": 628.3076923076923,
+            "width": 108.92307692307692,
+            "height": 108.92307692307692
+          },
+          "auto": {
+            "x": 62.76923076923077,
+            "y": 659.6923076923077,
+            "width": 53.53846153846154,
+            "height": 53.53846153846154
+          },
+          "bet": {
+            "x": 245.53846153846155,
+            "y": 659.6923076923077,
+            "width": 53.53846153846154,
+            "height": 53.53846153846154
+          },
+          "turbo": {
+            "x": 239.07692307692307,
+            "y": 610.1538461538462,
+            "width": 44,
+            "height": 44
+          },
+          "menu": {
+            "x": 1.5384615384615397,
+            "y": 744.7692307692307,
+            "width": 44,
+            "height": 44
+          },
+          "sound": {
+            "x": 316,
+            "y": 747.0769230769231,
+            "width": 44,
+            "height": 44
+          },
+          "gamble": {
+            "x": 16.615384615384617,
+            "y": 609.8461538461538,
+            "width": 42.46153846153846,
+            "height": 42.46153846153846
+          },
+          "collect": {
+            "x": 300.9230769230769,
+            "y": 609.8461538461538,
+            "width": 42.46153846153846,
+            "height": 42.46153846153846
+          }
+        },
+        "overlaps": []
+      },
+      "after": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "scrollWidth": 360,
+        "scrollHeight": 800,
+        "elements": {
+          "game": {
+            "hidden": false,
+            "display": "block",
+            "text": "",
+            "rect": {
+              "x": 0,
+              "y": 26,
+              "width": 360,
+              "height": 774,
+              "bottom": 800,
+              "right": 360
+            }
+          },
+          "status": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in through ZPLAY to play.",
+            "rect": {
+              "x": 16,
+              "y": 525.3125,
+              "width": 328,
+              "height": 33,
+              "bottom": 558.3125,
+              "right": 344
+            }
+          },
+          "signin": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in to ZPLAY",
+            "rect": {
+              "x": 16,
+              "y": 564.3125,
+              "width": 328,
+              "height": 44,
+              "bottom": 608.3125,
+              "right": 344
+            }
+          },
+          "recover": {
+            "hidden": true,
+            "display": "none",
+            "text": "Check pending round",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "bottom": 0,
+              "right": 0
+            }
+          }
+        },
+        "controls": {
+          "spin": {
+            "x": 125.53846153846153,
+            "y": 628.3076923076923,
+            "width": 108.92307692307692,
+            "height": 108.92307692307692
+          },
+          "auto": {
+            "x": 62.76923076923077,
+            "y": 659.6923076923077,
+            "width": 53.53846153846154,
+            "height": 53.53846153846154
+          },
+          "bet": {
+            "x": 245.53846153846155,
+            "y": 659.6923076923077,
+            "width": 53.53846153846154,
+            "height": 53.53846153846154
+          },
+          "turbo": {
+            "x": 239.07692307692307,
+            "y": 610.1538461538462,
+            "width": 44,
+            "height": 44
+          },
+          "menu": {
+            "x": 1.5384615384615397,
+            "y": 744.7692307692307,
+            "width": 44,
+            "height": 44
+          },
+          "sound": {
+            "x": 316,
+            "y": 747.0769230769231,
+            "width": 44,
+            "height": 44
+          },
+          "gamble": {
+            "x": 16.615384615384617,
+            "y": 609.8461538461538,
+            "width": 42.46153846153846,
+            "height": 42.46153846153846
+          },
+          "collect": {
+            "x": 300.9230769230769,
+            "y": 609.8461538461538,
+            "width": 42.46153846153846,
+            "height": 42.46153846153846
+          }
+        },
+        "overlaps": []
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "status": 200,
+      "release": "zplay-mh10-20261129-r1",
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "scrollWidth": 1280,
+        "scrollHeight": 811,
+        "elements": {
+          "game": {
+            "hidden": false,
+            "display": "block",
+            "text": "",
+            "rect": {
+              "x": 0,
+              "y": 26,
+              "width": 1280,
+              "height": 720,
+              "bottom": 746,
+              "right": 1280
+            }
+          },
+          "status": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in through ZPLAY to play.",
+            "rect": {
+              "x": 0,
+              "y": 746,
+              "width": 1280,
+              "height": 33,
+              "bottom": 779,
+              "right": 1280
+            }
+          },
+          "signin": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in to ZPLAY",
+            "rect": {
+              "x": 0,
+              "y": 787,
+              "width": 1280,
+              "height": 16,
+              "bottom": 803,
+              "right": 1280
+            }
+          },
+          "recover": {
+            "hidden": true,
+            "display": "none",
+            "text": "Check pending round",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "bottom": 0,
+              "right": 0
+            }
+          }
+        },
+        "controls": {
+          "spin": {
+            "x": 1066,
+            "y": 303,
+            "width": 150,
+            "height": 145
+          },
+          "auto": {
+            "x": 1104,
+            "y": 217,
+            "width": 77,
+            "height": 77
+          },
+          "bet": {
+            "x": 1104,
+            "y": 467,
+            "width": 77,
+            "height": 77
+          },
+          "menu": {
+            "x": 38,
+            "y": 662,
+            "width": 32,
+            "height": 21
+          },
+          "sound": {
+            "x": 1214,
+            "y": 658,
+            "width": 34,
+            "height": 34
+          },
+          "turbo": {
+            "x": 1200,
+            "y": 279,
+            "width": 34,
+            "height": 45
+          },
+          "gamble": {
+            "x": 1113,
+            "y": 143,
+            "width": 60,
+            "height": 60
+          },
+          "collect": {
+            "x": 1113,
+            "y": 553,
+            "width": 60,
+            "height": 60
+          }
+        },
+        "overlaps": []
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "scrollWidth": 1280,
+        "scrollHeight": 800,
+        "elements": {
+          "game": {
+            "hidden": false,
+            "display": "block",
+            "text": "",
+            "rect": {
+              "x": 0,
+              "y": 26,
+              "width": 1280,
+              "height": 720,
+              "bottom": 746,
+              "right": 1280
+            }
+          },
+          "status": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in through ZPLAY to play.",
+            "rect": {
+              "x": 0,
+              "y": 746,
+              "width": 1280,
+              "height": 24,
+              "bottom": 770,
+              "right": 1280
+            }
+          },
+          "signin": {
+            "hidden": false,
+            "display": "block",
+            "text": "Sign in to ZPLAY",
+            "rect": {
+              "x": 0,
+              "y": 772,
+              "width": 1280,
+              "height": 16,
+              "bottom": 788,
+              "right": 1280
+            }
+          },
+          "recover": {
+            "hidden": true,
+            "display": "none",
+            "text": "Check pending round",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "bottom": 0,
+              "right": 0
+            }
+          }
+        },
+        "controls": {
+          "spin": {
+            "x": 1066,
+            "y": 303,
+            "width": 150,
+            "height": 145
+          },
+          "auto": {
+            "x": 1104,
+            "y": 217,
+            "width": 77,
+            "height": 77
+          },
+          "bet": {
+            "x": 1104,
+            "y": 467,
+            "width": 77,
+            "height": 77
+          },
+          "menu": {
+            "x": 38,
+            "y": 662,
+            "width": 32,
+            "height": 21
+          },
+          "sound": {
+            "x": 1214,
+            "y": 658,
+            "width": 34,
+            "height": 34
+          },
+          "turbo": {
+            "x": 1200,
+            "y": 279,
+            "width": 34,
+            "height": 45
+          },
+          "gamble": {
+            "x": 1113,
+            "y": 143,
+            "width": 60,
+            "height": 60
+          },
+          "collect": {
+            "x": 1113,
+            "y": 553,
+            "width": 60,
+            "height": 60
+          }
+        },
+        "overlaps": []
+      }
+    }
+  ],
+  "screenshots": [
+    "mh10-proposed-layout-390x844.jpg",
+    "mh10-proposed-layout-360x800.jpg",
+    "mh10-proposed-layout-1280x800.jpg"
+  ],
+  "notes": [
+    "390 baseline was captured while loading. Its settled old sign-in overflow was separately observed before this proposal.",
+    "Canvas bounds and known hitboxes retained; status and sign-in action overlap no controls at 360x800 and 1280x800.",
+    "Current live R1 is unchanged. Parent owns immutable R2 build/publication.",
+    "Financial settlement and authenticated live play remain untested in this report."
+  ]
+}

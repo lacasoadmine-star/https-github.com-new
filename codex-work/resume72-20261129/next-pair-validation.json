@@ -1,0 +1,165 @@
+{
+  "schema": "zplay/next-pair-candidate-validation/v1",
+  "recordedAt": "2026-11-28T22:50:28.867956+00:00",
+  "sourceBaseCommit": "880c82c7746aa5b8089dd538ea2180c5a35e55f0",
+  "ownedSourceDirectory": "codex-work/native72-20261119/changes/next-pair-20261119",
+  "changes": [
+    "Recover dedicated per-game lifecycle/session implementations absent from current checkout, without restoring historical deployment scripts.",
+    "Filter server-advertised new stakes to inclusive1\u201340000 ETB; no invented eligible values.",
+    "Explicit per-game identity on raw account refresh requests.",
+    "Keep historical pending/replay identity unchanged regardless of current selection range.",
+    "Require current active account and originating AUTO modal for START PLAY; count choices alone remain inert.",
+    "Preserve existing M10 sign-in route and return URL.",
+    "Merge current branch M10 and Safari mobile target placement without reverting recovered presentation pause/cancellation."
+  ],
+  "tests": {
+    "command": "node --experimental-vm-modules --test codex-work/native72-20261119/changes/next-pair-20261119/tests/*.test.mjs",
+    "passed": 71,
+    "failed": 0,
+    "networkCalls": 0,
+    "realETBWagers": 0,
+    "scope": "Actual adapter, controller, audio and renderer code with isolated synthetic receipts/DOM/timing; no current browser visual or live settlement acceptance claimed."
+  },
+  "packages": [
+    {
+      "name": "mh10",
+      "release": "zplay-mh10-20261129-r1",
+      "route": "/zplay74/multi-hot-10/",
+      "manifestSha256": "32ae7c437153ef520a59480c1c4b7a54c93197dd740c5d969679064b57db753b",
+      "sourceFiles": 9,
+      "sourceBytes": 49126,
+      "externalAssets": 16,
+      "externalAssetsUnchanged": true,
+      "sourceHtmlPin": {
+        "size": 954,
+        "sha256": "38581c66117ea01e919055107b5466ee89cded97b1760793b11e97d0114fdade"
+      }
+    },
+    {
+      "name": "safari",
+      "release": "zplay-safari-20261129-r1",
+      "route": "/new74/037-safari-simba/",
+      "manifestSha256": "c80153e46b479f1bd0bb0d3e927c2df3ea61406ce9adf55fb1703549f797433e",
+      "sourceFiles": 5,
+      "sourceBytes": 44427,
+      "externalAssets": 30,
+      "externalAssetsUnchanged": true,
+      "sourceHtmlPin": {
+        "size": 1380,
+        "sha256": "3f7a1c74e1cc88a08f209cc2e9dca5d4c68554fdd523e80485a256bd62e00e57"
+      }
+    }
+  ],
+  "uploadCount": 16,
+  "uploadBytes": 114708,
+  "currentDeploymentPerformedByThisTask": false,
+  "completionClaim": false,
+  "files": [
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/app.css",
+      "sha256": "77281417c69b22df5011cb7f555c4f2a0ead0a171969db8af348ac56cee8975a",
+      "bytes": 2474
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/app.mjs",
+      "sha256": "f7cb94d97bdf2390ec455add5eb4be9a245727a3b26171982ec7801e6c4debd6",
+      "bytes": 15296
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/atlas.mjs",
+      "sha256": "2f9edb82e9a79c4a72e71745b5b807f754b6f60ad51dff972059039c03c2d0b9",
+      "bytes": 1008
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/audio.mjs",
+      "sha256": "f1b14c8a611d32709eb5fdb76507edc38f581481971b11a13bc043823f8b1528",
+      "bytes": 2994
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/index.html",
+      "sha256": "0d284cbcd2e7da6dabfdd6f42acd68daea85b59640932ebc9d7f1f005a3182b4",
+      "bytes": 914
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/portrait.mjs",
+      "sha256": "58106f7b9bce3208a8af02c6b48f21009545d102045a668696f98a0896a2a658",
+      "bytes": 693
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/presentation.mjs",
+      "sha256": "a6f84d77fc6aa7b7c164ff07131e70a0e2b8643220b3246291d9f968ba647e38",
+      "bytes": 9199
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/reels.mjs",
+      "sha256": "51b50a0b8af0fc7c1d57039b072f28c7b7a638f5ba7fd0e92ad773a5c889bcf2",
+      "bytes": 1421
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/session-core.mjs",
+      "sha256": "73c81658b9f4fd2502005084ea8f6999f5a193d1f03c5b0ae0ed185ef7fd7e32",
+      "bytes": 16005
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/session.mjs",
+      "sha256": "ceaf4205a36c8f5f860a1e0b61b5e8bfa78eb9d037b9864e443155f464c277f3",
+      "bytes": 36
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/expansion.mjs",
+      "sha256": "37d868bf71793432ca1a13cf8f43786330ab12b1b59f5699174f5f000bc655aa",
+      "bytes": 526
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/game.mjs",
+      "sha256": "78c7737288727c569323c1ba870e3891cfa16c06b121f8dfa3e4699bdd3e8389",
+      "bytes": 27416
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/session-core.mjs",
+      "sha256": "e418d59c080963d75ba918c7beeb9a75e88c2d6b404c855da1d9cf6aafe53184",
+      "bytes": 15768
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/session.mjs",
+      "sha256": "ceaf4205a36c8f5f860a1e0b61b5e8bfa78eb9d037b9864e443155f464c277f3",
+      "bytes": 36
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/safari/startup.mjs",
+      "sha256": "f72878112a994edf9a3912b301e6279ed02d5473710913ece41c1736c4e5768a",
+      "bytes": 681
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/tests/mh10-app.test.mjs",
+      "sha256": "4ced3b49c6be41903c79e1edae12cb8c533d312be8cade1f424b9936a3b10bea",
+      "bytes": 15829
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/tests/mh10-audio.test.mjs",
+      "sha256": "cfb072b0528d392939f729b8df4364d9365456d2a68596104015922f4d4f5236",
+      "bytes": 4197
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/tests/presentation.test.mjs",
+      "sha256": "e9d1e2fad0ef9b4336a28623229a36923afeeca9907fa48d8c7224b4de9d56ff",
+      "bytes": 10565
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/tests/safari-auto.test.mjs",
+      "sha256": "79e267cb4f38d253587502cc0c2535f1c206cac5a8fd9415a4046af7343fef39",
+      "bytes": 2935
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/next-pair-20261119/tests/session.test.mjs",
+      "sha256": "a5655cd11cd12d562a9e197f9bcc9e87eb13f6a04a05b768d7dfafb722d151b5",
+      "bytes": 17415
+    }
+  ],
+  "remainingAcceptance": [
+    "Release owner must reconcile active route wrapper graph and exact parent HTML.",
+    "Fresh pin upload and source/media integrity readback.",
+    "Live nonfinancial route/controls/assets verification on current release.",
+    "Current official-demo audiovisual parity and operator settlement acceptance."
+  ]
+}

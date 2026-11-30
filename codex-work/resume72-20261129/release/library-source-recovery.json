@@ -1,0 +1,354 @@
+{
+  "schema": "zplay/library-source-recovery/v1",
+  "objective": "Recover exact deployed backend account-test and ways bundles without changing runtime or accessing credentials.",
+  "targets": [
+    {
+      "id": "account-test-r1",
+      "bytes": 129248,
+      "sha256": "b695cd2e4c07bfb3ad2c2e6dce8ab911226e3421e9fb3dcba18ab5b939e6546c",
+      "requiredSymbols": [
+        "account-test-r1/install.mjs",
+        "installNewMachineAccountTest",
+        "retainedApplication",
+        "existingLibraryDependencies"
+      ]
+    },
+    {
+      "id": "ways-r3",
+      "bytes": 54646,
+      "sha256": "ead26ed87faeeb0e20514b8972c4b4ded364d170d44e11a41a196521b103034b"
+    }
+  ],
+  "knownBoundaryFromParent": "Historical canonical14 modules recovered from9f13cc4 are already known. Current full backend approximately4MB, REMAINING20_MODULES_R2 and JetX successors remain the recovery target.",
+  "search": {
+    "source": "User Library",
+    "queries": [
+      "ZPLAY",
+      "Superwin",
+      "REMAINING20_MODULES_R2",
+      "account-test-r1",
+      "\"installNewMachineAccountTest\"",
+      "\"b695cd2e4c07bfb3ad2c2e6dce8ab911226e3421e9fb3dcba18ab5b939e6546c\"",
+      "\"REMAINING20_MODULES_R2\"",
+      "\"ways-r3\""
+    ],
+    "format": "metadata_only",
+    "resultLimitPerBatch": 30,
+    "inventoryItems": 219,
+    "inventoryComplete": true,
+    "inventoryOrder": "size descending",
+    "externalConnectorsAccessed": false,
+    "failedFilterAttempt": {
+      "error": "INVALID_ARGUMENT / schema_validation / argument_binding",
+      "effect": "No result; no content read"
+    },
+    "relevantInventory": [
+      {
+        "name": "MultiHot5_FoxyHot20_R13_20261107_Source.zip",
+        "path": "/MultiHot5_FoxyHot20_R13_20261107_Source.zip",
+        "library_file_id": "libfile_611741563b40819185534cc01651862f",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 67793572
+      },
+      {
+        "name": "ZPLAY_FRESH_DEMO_EVIDENCE_20261113(1).zip",
+        "path": "/ZPLAY_FRESH_DEMO_EVIDENCE_20261113(1).zip",
+        "library_file_id": "libfile_e42ea27881c481918d500e4565a17651",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 47956340
+      },
+      {
+        "name": "ZPLAY_FRESH_DEMO_EVIDENCE_20261113-1.zip",
+        "path": "/ZPLAY_FRESH_DEMO_EVIDENCE_20261113-1.zip",
+        "library_file_id": "libfile_8e626f267008819184b245b4cd524bfc",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 47956340
+      },
+      {
+        "name": "ZPLAY_FRESH_DEMO_EVIDENCE_20261113.zip",
+        "path": "/ZPLAY_FRESH_DEMO_EVIDENCE_20261113.zip",
+        "library_file_id": "libfile_5568a10905688191a11b56d5ef76fba4",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 47956340
+      },
+      {
+        "name": "superwin-player-v423-original-backup-20261116.tar.gz",
+        "path": "/superwin-player-v423-original-backup-20261116.tar.gz",
+        "library_file_id": "libfile_f7b52d0bb0e08191bf5ef17263e1a547",
+        "version_id": null,
+        "mime_type": "application/x-tar",
+        "bytes": 45227847
+      },
+      {
+        "name": "ZPLAY_74_CODE_WORKSPACE_20261116.zip",
+        "path": "/ZPLAY_74_CODE_WORKSPACE_20261116.zip",
+        "library_file_id": "libfile_f40306ae87dc81919206c078417ceefb",
+        "version_id": "6",
+        "mime_type": "application/zip",
+        "bytes": 6722508
+      },
+      {
+        "name": "ZPLAY_FRESH_PARTIAL_20261113.zip",
+        "path": "/ZPLAY_FRESH_PARTIAL_20261113.zip",
+        "library_file_id": "libfile_a7014e4b785c8191be9b92aec3d54779",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 1117074
+      },
+      {
+        "name": "ZPLAY_74_WORKSPACE_AUDIT_20261116.zip",
+        "path": "/ZPLAY_74_WORKSPACE_AUDIT_20261116.zip",
+        "library_file_id": "libfile_4894c1cde5a0819180e33bddf124c431",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 429156
+      },
+      {
+        "name": "zplay-expansion26-qa-checkpoint-20261116.zip",
+        "path": "/zplay-expansion26-qa-checkpoint-20261116.zip",
+        "library_file_id": "libfile_6d3d00e70c7c8191b37ee884e0457e49",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 361204
+      },
+      {
+        "name": "zplay71-engines.zip",
+        "path": "/zplay71-engines.zip",
+        "library_file_id": "libfile_af0532edbde881918989f70ea7639700",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 180578
+      },
+      {
+        "name": "fresh74-observation-manifest.json",
+        "path": "/fresh74-observation-manifest.json",
+        "library_file_id": "libfile_6d750fc5376881919dca47557440431f",
+        "version_id": null,
+        "mime_type": "application/json",
+        "bytes": 40913
+      },
+      {
+        "name": "ZPLAY_74_DEMO_REFERENCES_20261113(2).md",
+        "path": "/ZPLAY_74_DEMO_REFERENCES_20261113(2).md",
+        "library_file_id": "libfile_e46108fdaa248191a070b8d0d98598ce",
+        "version_id": null,
+        "mime_type": "text/markdown",
+        "bytes": 26679
+      },
+      {
+        "name": "ZPLAY_74_DEMO_REFERENCES_20261113(1).md",
+        "path": "/ZPLAY_74_DEMO_REFERENCES_20261113(1).md",
+        "library_file_id": "libfile_7fe3aed7a8fc81918e2db52349ea0788",
+        "version_id": null,
+        "mime_type": "text/markdown",
+        "bytes": 26679
+      },
+      {
+        "name": "ZPLAY_74_DEMO_REFERENCES_20261113-1.md",
+        "path": "/ZPLAY_74_DEMO_REFERENCES_20261113-1.md",
+        "library_file_id": "libfile_4759746a824c819193f1978a41e104c1",
+        "version_id": null,
+        "mime_type": "text/markdown",
+        "bytes": 26679
+      },
+      {
+        "name": "ZPLAY_74_DEMO_REFERENCES_20261113.md",
+        "path": "/ZPLAY_74_DEMO_REFERENCES_20261113.md",
+        "library_file_id": "libfile_34a91ada470c819188f5899ffad9baf5",
+        "version_id": null,
+        "mime_type": "text/markdown",
+        "bytes": 26679
+      },
+      {
+        "name": "MultiHot5_FoxyHot20_R13_Habka.txt",
+        "path": "/MultiHot5_FoxyHot20_R13_Habka.txt",
+        "library_file_id": "libfile_2b79b5612b188191b6acb51483b762b8",
+        "version_id": null,
+        "mime_type": "text/plain",
+        "bytes": 20263
+      },
+      {
+        "name": "Pasted text.txt",
+        "path": "/Pasted text.txt",
+        "library_file_id": "libfile_75e54cde038c8191a19683f012134c7e",
+        "version_id": null,
+        "mime_type": "text/plain",
+        "bytes": 17092
+      },
+      {
+        "name": "superwin-demo-prototype.zip",
+        "path": "/superwin-demo-prototype.zip",
+        "library_file_id": "libfile_777b7feb87ac8191bd962f3c30e37639",
+        "version_id": "1",
+        "mime_type": "application/zip",
+        "bytes": 7399
+      },
+      {
+        "name": "README-CURRENT.md",
+        "path": "/README-CURRENT.md",
+        "library_file_id": "libfile_6dc2d8ad338c8191b401e86d409de0af",
+        "version_id": null,
+        "mime_type": "text/markdown",
+        "bytes": 4794
+      },
+      {
+        "name": "zplay-game1-practice.zip",
+        "path": "/zplay-game1-practice.zip",
+        "library_file_id": "libfile_d3543ef6bb3c819190f6987a1d5275e1",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 4683
+      },
+      {
+        "name": "zplay-game1-practice-updated.zip",
+        "path": "/zplay-game1-practice-updated.zip",
+        "library_file_id": "libfile_28a82451c66881919476284443bade39",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 4469
+      },
+      {
+        "name": "index.html",
+        "path": "/index.html",
+        "library_file_id": "libfile_6a1074a657f88191ad1cc404fbeab139",
+        "version_id": null,
+        "mime_type": "text/html",
+        "bytes": 4466
+      },
+      {
+        "name": "zplay-video-reference.zip",
+        "path": "/zplay-video-reference.zip",
+        "library_file_id": "libfile_955ab3a1ab388191a8bb422c7bf007b5",
+        "version_id": null,
+        "mime_type": "application/zip",
+        "bytes": 1948
+      }
+    ]
+  },
+  "reportEvidence": [
+    {
+      "library_file_id": "libfile_6dc2d8ad338c8191b401e86d409de0af",
+      "name": "README-CURRENT.md",
+      "readLines": [
+        1,
+        51
+      ],
+      "finding": "November13 checkpoint describes fresh presentation modules; states no new backend or wallet and production adapter integration unfinished."
+    },
+    {
+      "library_file_id": "libfile_2b79b5612b188191b6acb51483b762b8",
+      "name": "MultiHot5_FoxyHot20_R13_Habka.txt",
+      "readLines": [
+        [
+          1,
+          55
+        ],
+        [
+          176,
+          187
+        ]
+      ],
+      "finding": "Line184 explicitly states recovered frontend, client models and media do not include canonical backend source, generator tree or full database transaction implementation."
+    },
+    {
+      "library_file_id": "libfile_75e54cde038c8191a19683f012134c7e",
+      "name": "Pasted text.txt",
+      "findPattern": "installNewMachineAccountTest|account-test|REMAINING20|ways-r3|existingLibraryDependencies|b695cd2e4c07bfb3",
+      "matches": 0,
+      "wholeContentRead": false
+    }
+  ],
+  "excludedArtifacts": [
+    {
+      "name": "MultiHot5_FoxyHot20_R13_20261107_Source.zip",
+      "reason": "Companion report explicitly identifies frontend/media-only recovery and missing canonical backend. Avoided67MB duplicate irrelevant transfer."
+    },
+    {
+      "name": "ZPLAY_FRESH_DEMO_EVIDENCE_20261113 variants / demo references / videos / images",
+      "reason": "Reference media are not backend source; no visual/private account media inspected."
+    },
+    {
+      "name": "ZPLAY_74_WORKSPACE_AUDIT_20261116.zip",
+      "reason": "Audit artifact; corresponding code-workspace v6 inspected directly."
+    }
+  ],
+  "safeguards": {
+    "gitOperations": 0,
+    "browserOperations": 0,
+    "deploymentChanges": 0,
+    "productionTransactions": 0,
+    "credentialsExtracted": false,
+    "environmentValuesRead": false,
+    "archiveMembersExecuted": false,
+    "unmatchedSourceExtracted": false
+  },
+  "checkedAt": "2026-11-29T02:00:18.818990+00:00",
+  "archives": [
+    {
+      "name": "ZPLAY_74_CODE_WORKSPACE_20261116.zip",
+      "localPath": "/workspace/scratch/468f357276da/library-source-recovery-20261129/ZPLAY_74_CODE_WORKSPACE_20261116.zip",
+      "bytes": 6722508,
+      "sha256": "02784e17268e1b8aa635ec7c89266d0113ae47d8d79d599701900fc8ff41ec5e",
+      "memberCount": 351,
+      "uncompressedBytes": 7607664,
+      "codeMembersHashed": 65,
+      "codeBytesHashed": 104039,
+      "markerMatches": [],
+      "exactMatches": [],
+      "excludedMetadataAndCredentialFiles": 0,
+      "backendNamedMembers": []
+    },
+    {
+      "name": "superwin-player-v423-original-backup-20261116.tar.gz",
+      "localPath": "/workspace/scratch/468f357276da/library-source-recovery-20261129/superwin-player-v423-original-backup-20261116.tar.gz",
+      "bytes": 45227847,
+      "sha256": "de312ac5f877a0a1baf988da9acb86c24009fd6504a17731e97494ef3c966077",
+      "memberCount": 330,
+      "uncompressedBytes": 66073523,
+      "codeMembersHashed": 240,
+      "codeBytesHashed": 31496939,
+      "markerMatches": [],
+      "exactMatches": [],
+      "excludedMetadataAndCredentialFiles": 5,
+      "backendNamedMembers": []
+    },
+    {
+      "name": "zplay-expansion26-qa-checkpoint-20261116.zip",
+      "localPath": "/workspace/scratch/468f357276da/library-source-recovery-20261129/zplay-expansion26-qa-checkpoint-20261116.zip",
+      "bytes": 361204,
+      "sha256": "616400aaeb8cfeb623c161c56931e50380ca7d1178b6b671cbfcfb5460b115ef",
+      "memberCount": 14,
+      "uncompressedBytes": 403456,
+      "codeMembersHashed": 7,
+      "codeBytesHashed": 47841,
+      "markerMatches": [],
+      "exactMatches": [],
+      "excludedMetadataAndCredentialFiles": 0,
+      "backendNamedMembers": []
+    },
+    {
+      "name": "zplay71-engines.zip",
+      "localPath": "/workspace/scratch/468f357276da/library-source-recovery-20261129/zplay71-engines.zip",
+      "bytes": 180578,
+      "sha256": "52c4982bfba66fa0154bccc6fbfa4be304dc9f95a100dcbfa8d317501b3105d8",
+      "memberCount": 157,
+      "uncompressedBytes": 353713,
+      "codeMembersHashed": 10,
+      "codeBytesHashed": 35766,
+      "markerMatches": [],
+      "exactMatches": [],
+      "excludedMetadataAndCredentialFiles": 0,
+      "backendNamedMembers": []
+    }
+  ],
+  "exactRecovered": [],
+  "codeMembersHashed": 322,
+  "result": "exact-requested-bundles-not-found",
+  "completeForBoundedTask": true,
+  "conclusion": "No exact target bundle or requested installer/dependency marker was recovered from the four relevant available source/checkpoint archives. The original backup is historical Player423, not the current full backend. Library search does not resolve the current REMAINING20_MODULES_R2/JetX successor source boundary.",
+  "nextRequiredEvidence": "Exact current backend source/build artifact containing account-test-r1/install.mjs, retainedApplication and app.existingLibraryDependencies, or the two supplied SHA-pinned deployed bundles. Do not substitute historical frontend wrappers or infer model availability."
+}

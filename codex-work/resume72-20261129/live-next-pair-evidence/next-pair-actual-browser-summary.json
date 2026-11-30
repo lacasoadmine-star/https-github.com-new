@@ -1,0 +1,225 @@
+{
+  "capturedAt": "2026-11-28T23:43:50.114Z",
+  "games": [
+    "fresh_multihot10",
+    "fresh_safarisimba"
+  ],
+  "liveR1": {
+    "desktop": {
+      "results": [
+        {
+          "game": "mh10",
+          "capturedAt": "2026-11-28T23:28:41.968Z",
+          "url": "https://superwin-player.apdiy61.workers.dev/zplay74/multi-hot-10/",
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store",
+            "content-type": "text/html; charset=utf-8",
+            "x-zplay-observed-build": "mh10-r1",
+            "x-zplay-release": "zplay-mh10-20261129-r1"
+          },
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "errors": [],
+          "bodyText": "‹ ZPLAY\nMulti Hot 10\nSign in through ZPLAY to play.\nSign in to ZPLAY",
+          "scripts": [
+            "https://superwin-player.apdiy61.workers.dev/zplay-mh10-20261129-r1/app.mjs"
+          ]
+        },
+        {
+          "game": "safari",
+          "capturedAt": "2026-11-28T23:28:46.562Z",
+          "url": "https://superwin-player.apdiy61.workers.dev/new74/037-safari-simba/",
+          "status": 200,
+          "headers": {
+            "cache-control": "no-store",
+            "content-type": "text/html; charset=utf-8",
+            "x-zplay-new74": "20261115-native-r3",
+            "x-zplay-promotion": "presentation-20261117-r3",
+            "x-zplay-release": "zplay-safari-20261129-r1"
+          },
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "errors": [],
+          "bodyText": "AUTO\nSPIN\nBET\nTURBO\nMENU\nSOUND\n\nConnecting to ZPLAY…",
+          "scripts": [
+            "https://superwin-player.apdiy61.workers.dev/zplay-safari-20261129-r1/startup.mjs"
+          ]
+        }
+      ],
+      "blocked": []
+    },
+    "mobile": {
+      "results": [
+        {
+          "game": "mh10",
+          "capturedAt": "2026-11-28T23:29:12.539Z",
+          "url": "https://superwin-player.apdiy61.workers.dev/zplay74/multi-hot-10/",
+          "status": 200,
+          "release": "zplay-mh10-20261129-r1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "errors": [],
+          "geometry": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "scrollHeight": 909,
+            "clientHeight": 844,
+            "elements": [
+              {
+                "id": "game",
+                "text": "",
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 26,
+                  "width": 390,
+                  "height": 818
+                }
+              },
+              {
+                "id": "status",
+                "text": "Sign in through ZPLAY to play.",
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 844,
+                  "width": 390,
+                  "height": 33
+                }
+              },
+              {
+                "id": "signin",
+                "text": "Sign in to ZPLAY",
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 885,
+                  "width": 390,
+                  "height": 16
+                }
+              }
+            ]
+          }
+        },
+        {
+          "game": "safari",
+          "capturedAt": "2026-11-28T23:29:14.852Z",
+          "url": "https://superwin-player.apdiy61.workers.dev/new74/037-safari-simba/",
+          "status": 200,
+          "release": "zplay-safari-20261129-r1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "errors": [],
+          "geometry": {
+            "scrollWidth": 390,
+            "clientWidth": 390,
+            "scrollHeight": 844,
+            "clientHeight": 844,
+            "elements": [
+              {
+                "id": "screen",
+                "text": "",
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 390,
+                  "height": 844
+                }
+              },
+              {
+                "id": "status",
+                "text": "Connecting to ZPLAY…",
+                "hidden": false,
+                "rect": {
+                  "x": 31.1875,
+                  "y": 711.734375,
+                  "width": 327.625,
+                  "height": 31
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "blocked": []
+    },
+    "safariSettledMessage": "Sign in to your ZPLAY account to play."
+  },
+  "changedSource": [
+    {
+      "file": "codex-work/native72-20261119/changes/next-pair-20261119/mh10/app.css",
+      "sha256": "365c9d8eb8afdc42daa640fb470ddff6435e9bbcf2ff8646f24f6b85ca19c7ca",
+      "evidence": "mh10-notice-layout-proposal.json"
+    },
+    {
+      "file": "codex-work/native72-20261119/changes/next-pair-20261119/safari/style.css",
+      "sha256": "54770b64e87bcd3d68d233af6695d6b2895d954a0959db73938484abb472e679",
+      "evidence": "safari-notice-layout-proposal.json"
+    }
+  ],
+  "isolatedBrowserResults": [
+    {
+      "game": "fresh_multihot10",
+      "origin": "https://mh10.isolated.invalid",
+      "exactPublicModelIdentity": {
+        "mathVersion": "fresh-mh10-20261111-v1",
+        "engineVersion": "zplay-fresh-slot-v1",
+        "mathSha256": "383b2348149f8eb50c14f26edfa6a1b3dc7816130d5d2ea1244d9b6ce855700a"
+      },
+      "minimumOk": true,
+      "beforeStartPosts": 0,
+      "definiteRejectionReset": true,
+      "delayedRejectionReset": true,
+      "duplicateSuppressed": true,
+      "freshBalancePreserved": true,
+      "originalPendingRetained": true,
+      "syntheticPosts": 3,
+      "productionNonGetSent": 0,
+      "browserErrors": []
+    },
+    {
+      "game": "fresh_safarisimba",
+      "origin": "https://safari.isolated.invalid",
+      "exactPublicModelIdentity": {
+        "mathVersion": "fresh-safari-simba-etb1-100-v1",
+        "engineVersion": "zplay-native-safari-v1",
+        "mathSha256": "cd275b597eae33a881048441d86b4cb039db2fecb58657dd5adc8807c2ec69f5"
+      },
+      "minimumOk": true,
+      "beforeStartPosts": 0,
+      "definiteRejectionReset": true,
+      "delayedRejectionReset": true,
+      "duplicateSuppressed": true,
+      "freshBalancePreserved": true,
+      "originalPendingRetained": true,
+      "syntheticPosts": 3,
+      "productionNonGetSent": 0,
+      "browserErrors": []
+    }
+  ],
+  "reportFiles": [
+    "mh10-isolated-browser-probe.json",
+    "safari-isolated-browser-probe.json",
+    "current-public-models.json",
+    "mh10-notice-layout-proposal.json",
+    "safari-notice-layout-proposal.json",
+    "current-official-next-pair-findings.json"
+  ],
+  "limitations": [
+    "Source CSS corrections are proposed for parent R2. No build/deployment/publication performed by this agent.",
+    "First-open default100 was fixed by habesha_shared separately, not part of this agent's CSS source work.",
+    "All account balances, guards and receipts in isolated probes are synthetic; no production financial calls are sent.",
+    "Own current canonical pages were unauthenticated. Financial settlement and current authenticated acceptance remain unverified.",
+    "Current official Safari rendered reference and remaining M10 visual/audio gaps remain open."
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "schema": "zplay.mobile72.game-index/v1",
+  "executionOrdinal": 34,
+  "requestedOrdinal": 33,
+  "name": "Balloon",
+  "sourceKey": "balloon",
+  "collectionFolder": "codex-work/resume72-20261129/mobile72/games/34-balloon",
+  "done": false,
+  "executionStateAtIndex": "QUEUED",
+  "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+  "gameIds": {
+    "historicalBackend": null,
+    "reservedNew": "zplay72_balloon_v1"
+  },
+  "routes": {
+    "historicalAccount": "/games/balloon_native",
+    "reservedNew": "/new-games72/balloon/",
+    "reservedRouteIsDeployedClaim": false
+  },
+  "officialReference": {
+    "officialPage": "https://www.smartsoftgaming.com/games/balloon",
+    "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=Balloon&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+    "currentDemoReopened": false,
+    "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+    "retainedSnapshotCurrentDemoReopened": false,
+    "currentDemoReopenedByThisCollection": false,
+    "currentVerification": null,
+    "retainedUrlsAreNotFreshVerification": true
+  },
+  "sourcePackages": [
+    {
+      "path": "codex-work/new-games72-20261121/games/balloon",
+      "kind": "reserved_new_implementation",
+      "existsNow": false,
+      "moduleFiles": [],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/live-balloon-state-fix-20261121",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/attempts/v465/balloon.js",
+          "bytes": 23050,
+          "sha256": "e341d1b4e3bc6d6b312fdca9b6fb12c7fd0ba034d7ebcdee24b58d1b4fa6f5ed"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/attempts/v465/entry.mjs",
+          "bytes": 3008,
+          "sha256": "d2f70f50ca74d470acaa1f07ebdf03d999a1a8a75fa81b14ea1c98ac56cba492"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/baseline/balloon-assets-20261108.mjs",
+          "bytes": 58600,
+          "sha256": "83f5b55ca75c9c5af44692932716501c8825ac14e7072b9161bda1ea63574ff8"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/baseline/balloon-worker-20261108.mjs",
+          "bytes": 8339,
+          "sha256": "497606663471e6ffafcdebbbdf2263f49321a3e7ddaad8db71b9196ec65d3ec6"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/baseline/existing-new-wager-client-index-r1.mjs",
+          "bytes": 1857,
+          "sha256": "5b5beb868722962722dbff6817e2cb1e57850c6797026362aabab1534aff7b2f"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/baseline/existing-new-wager-client-worker-r1.mjs",
+          "bytes": 4175,
+          "sha256": "63b06aede739955ab11d03ee5447383964719309a50b621b2f3c3d9ffb9158d3"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/candidate/balloon.js",
+          "bytes": 23399,
+          "sha256": "a957319895ffca907db5a828608af684df1dd0ce4e78ebf1e81ebc31508761b9"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/candidate/wager-profile-client.mjs",
+          "bytes": 1661,
+          "sha256": "34ce4a93a0ec5b530cdff846a26eb62364bcc789a5cdfc8d7a1ac0e7e1965b79"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/deployment/entry.mjs",
+          "bytes": 3349,
+          "sha256": "eebe62bcc88b883697d027810e412b593eb3bf756315098f72bc19431ea16c63"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/deployment/route.test.mjs",
+          "bytes": 9759,
+          "sha256": "a4a95dd6edfb407ba6691ee732fb542b7c32f1b1fc69e3f9ed24ff326161b52f"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/fixture.mjs",
+          "bytes": 10741,
+          "sha256": "c8a2a0bd688c92475edac60e101bb3925dde31c3929129e78937280492824c98"
+        },
+        {
+          "path": "codex-work/live-balloon-state-fix-20261121/state-polling.test.mjs",
+          "bytes": 7280,
+          "sha256": "5b78585d022e7326071badc60f10cd319b1ad38678d50716530cef15913b29a6"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    }
+  ],
+  "nativeAssetInventories": [
+    {
+      "path": "codex-work/live-balloon-state-fix-20261121/baseline/actual-served-assets.json",
+      "bytes": 26057,
+      "sha256": "ebb56fca448ffbab79f6699d3cd6b8cea54e664a22d7a1870d34c8d7e040e0c1",
+      "exists": true,
+      "mediaEntries": [],
+      "assessment": "Inherited manifest claims; current collection is identified separately."
+    }
+  ],
+  "phoneObservations": [],
+  "features": {
+    "artwork": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "symbols": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "reels_or_board": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "multipliers": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "buttons": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "tap_animation": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "audio": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "settings": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "startup": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "autoplay": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "rules": {
+      "state": "not_verified_for_current_mobile"
+    }
+  },
+  "gaps": [
+    "No game is accepted from this index, asset counts, cards or unit tests.",
+    "Current mobile demo/control/audio observation is not linked in this bounded index.",
+    "No native media inventory found in the inspected mapped packages."
+  ],
+  "providerRuntimeSourceCopiedByThisCollection": false,
+  "sourceIdentityRule": "No name-derived IDs, guessed endpoints, or other-game media substitution."
+}

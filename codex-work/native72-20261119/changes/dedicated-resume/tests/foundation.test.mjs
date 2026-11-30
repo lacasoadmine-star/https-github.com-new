@@ -96,6 +96,26 @@ for(const [label,definition,pin] of cases){
  test(label+': delayed session lookup cannot sign out a newer session',async()=>{
   const response=deferred(),h=harness(definition,{sessionResponse:()=>response.promise});try{vm.runInContext(extractFunction(source,'sameSession'),h.context);const check=h.context.sameSession();await until(()=>h.calls.length);h.context.epoch++;h.api.bind(sessionB,definition.id);h.context.setBalance('777.00');response.resolve(Response.json({authenticated:false}));assert.equal(await check,false);assert.equal(h.context.signedIn,true);assert.equal(h.context.balance,'777.00');}finally{h.close();}
  });
+ test(label+': session expiry closes stale gamble presentation but preserves the original recovery request',async()=>{
+  const h=harness(definition);try{
+   const pending={gameId:definition.id,bet:'1.00',roundId:'retained-round',choice:'RED',roundToken:crypto.randomUUID(),sessionId:sessionA,expectedStake:'5.00',expectedAttempt:1};
+   h.storage.setItem(h.api.actionKey,JSON.stringify(pending));
+   h.context.startupView={fail(){}};h.context.stopAuto=()=>{h.context.auto=0;};
+   let cancelled=0;h.context.gambleView={close(){cancelled++;}};
+   h.context.gambleValue='5.00';h.context.gambleAttempt=1;h.context.canGamble=true;
+   h.context.lastRound={roundId:pending.roundId};h.context.lastRoundModel=h.context.g;
+   h.context.$('gamble-dialog').open=true;
+   vm.runInContext(extractFunction(source,'signOut'),h.context);
+   h.context.signOut('Your session expired.');
+   assert.equal(h.context.$('gamble-dialog').open,false);
+   assert.equal(cancelled,1,'pending reveal callbacks are cancelled with the old view');
+   assert.equal(h.context.gambleValue,'0.00');assert.equal(h.context.gambleAttempt,0);
+   assert.equal(h.context.lastRound,null);assert.equal(h.context.lastRoundModel,null);
+   assert.equal(h.context.canGamble,false);assert.equal(h.state.value,'signedout');
+   assert.deepEqual(h.api.pending(h.api.actionKey),pending,'the same accepted-or-uncertain action must remain recoverable');
+   assert.equal(h.calls.length,0,'closing the expired view cannot send a wager or collect request');
+  }finally{h.close();}
+ });
  test(label+': late gamble response leaves newer action and balance intact',async()=>{
   const response=deferred(),h=harness(definition,{gambleResponse:()=>response.promise});try{h.context.lastRound=receiptFor(definition);h.context.lastRoundModel=h.context.g;h.context.canGamble=true;h.context.gambleValue=h.context.lastRound.finalWin;const action=h.context.gamble('RED');await until(()=>h.api.pending(h.api.actionKey));const newer={...h.api.pending(h.api.actionKey),roundToken:crypto.randomUUID()};h.storage.setItem(h.api.actionKey,JSON.stringify(newer));response.resolve(Response.json({}));await action;assert.equal(h.api.pending(h.api.actionKey).roundToken,newer.roundToken);assert.equal(h.context.balance,'1000.00');assert.equal(h.context.actionBusy,false);}finally{h.close();}
  });

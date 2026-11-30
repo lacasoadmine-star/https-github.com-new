@@ -95,3 +95,29 @@ test('dismissing the sound dialog chooses No once and never starts a round',asyn
   const cancel=new Event('cancel',{cancelable:true});f.dialog.dispatchEvent(cancel);await tick();
   assert.equal(cancel.defaultPrevented,true);assert.deepEqual(choices,[false]);assert.equal(f.dialog.open,false);
 });
+
+test('a late sound completion cannot close a newer startup dialog',async t=>{
+ const f=documentFixture(),{createOfficialStartup}=await load(),choice=pending();
+ const startup=createOfficialStartup({document:f.document,gameId:'multi_hot_5_deluxe_native',onSoundChoice:()=>choice.promise});
+ t.after(()=>startup.destroy());
+ startup.begin();await startup.complete();f.body.dataset.state='ready';await startup.askSound();
+ f.yes.dispatchEvent(new Event('click'));
+ startup.fail('session-changed');startup.begin();await startup.complete();await startup.askSound();
+ assert.equal(f.dialog.open,true);
+ choice.resolve();await tick();
+ assert.equal(f.dialog.open,true);assert.equal(startup.diagnostics().choiceMade,false);
+ assert.equal(f.yes.disabled,false);assert.equal(f.no.disabled,false);
+});
+
+test('a rejected sound callback from the old startup cannot unlock a current choice',async t=>{
+ const f=documentFixture(),{createOfficialStartup}=await load(),old=pending(),current=pending();
+ let calls=0;
+ const startup=createOfficialStartup({document:f.document,gameId:'multi_hot_5_deluxe_native',onSoundChoice:()=>++calls===1?old.promise:current.promise});
+ t.after(()=>startup.destroy());
+ startup.begin();await startup.complete();f.body.dataset.state='ready';await startup.askSound();
+ f.yes.dispatchEvent(new Event('click'));
+ startup.fail('session-changed');startup.begin();await startup.complete();await startup.askSound();
+ f.no.dispatchEvent(new Event('click'));old.reject(Error('old audio failed'));await tick();
+ assert.equal(f.yes.disabled,true);assert.equal(f.no.disabled,true);
+ current.resolve();await tick();assert.equal(f.dialog.open,false);
+});

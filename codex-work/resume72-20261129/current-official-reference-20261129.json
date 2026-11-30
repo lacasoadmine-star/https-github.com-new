@@ -1,0 +1,1376 @@
+{
+  "schemaVersion": 1,
+  "title": "Current official Habesha Fortune 5 and Multi Hot 5 Deluxe rendered reference observations",
+  "observer": "queue_mh10_safari",
+  "sourceType": "Official SmartSoft catalogue followed to provider DEMO loader",
+  "capturedUTCInterval": {
+    "start": "2026-11-28T22:51:00Z",
+    "end": "2026-11-28T23:03:24.500Z",
+    "startPrecision": "minute"
+  },
+  "purpose": "Review evidence for dedicated game implementation; screenshots are not production gameplay assets.",
+  "status": "REFERENCE_OBSERVED_NOT_LIVE_PARITY_ACCEPTED",
+  "sources": {
+    "HabeshaFortune5": {
+      "catalogue": "https://www.smartsoftgaming.com/games/hab",
+      "demo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=HabeshaFortune5&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en"
+    },
+    "MultiHot5Deluxe": {
+      "catalogue": "https://www.smartsoftgaming.com/games/multi-hot-5-deluxe",
+      "demo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot5Deluxe&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en"
+    }
+  },
+  "method": {
+    "browser": "Separate Cloudflare Browser Rendering Playwright session, unrelated to root session",
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "emulation": "Desktop browser"
+    },
+    "portrait": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "emulation": "Android user-agent and touch enabled during official loader navigation"
+    },
+    "importantViewportCaveat": "Each Browser Rendering script reattaches with a default viewport and user-agent. Required viewport was set explicitly before accepted captures. Early 1280x720 exploratory screenshots are excluded from 1280x800 acceptance. A 390x844 desktop-UA capture rendered a small landscape game; true portrait captures use the Android-selected Mobile/Slots frame.",
+    "security": "Official DEMO token only. No account login, production game request, paid action, or wallet access. No provider JavaScript/source downloaded."
+  },
+  "observed": {
+    "HabeshaFortune5": {
+      "desktopReady": "Dedicated Ethiopian landscape, wooden 3x3 cabinet and left 3X/5X/1X multiplier stack. Reels initially instrument/woman/bus, coffee/monument/honey, basket/jug/goat. Right vertical AUTO, SPIN, BET and turbo; bottom menu, balance and bet, sound. Demo balance20000.00 DMO, bet0.05 DMO.",
+      "mobileReady": "Portrait dedicated layout: cabinet approx x93..366 y156..405, multiplier stack x19..94, header/logo above; AUTO/SPIN/BET around y690; balance and bet near y792. Landscape background fills viewport.",
+      "startup": "Android navigation displayed a black SmartSoft loader then Would you like sound? with Yes and No. Yes was selected. Desktop proceeded directly to ready; a desktop sound prompt was not observed.",
+      "auto": "AUTO opens own green/yellow dialog. Counts25,50,100,500,1000; default100. Choosing50 on desktop left the dialog open, reels unchanged, balance20000.00 DMO unchanged after1.2s. START PLAY is a separate visible control; it was not pressed.",
+      "bet": "Mobile BET opens vertically stacked green/yellow selector; first five visible choices0.05,0.10,0.20,0.30,0.40 DMO. Reference denomination is not our authenticated ETB min/max rule.",
+      "paytable": "Desktop modal is approx900x602; portrait uses nearly full viewport. Rules/settings/history tabs at bottom. Preview plus changed preview0.05 to0.10 DMO; close left actual game bet0.05 DMO unchanged.",
+      "soundSettings": "Desktop Sound Effects OFF visibly turns both Sound Effects and Background Music switches off. Turning Sound Effects ON restores both switches. Audibility was not measured."
+    },
+    "MultiHot5Deluxe": {
+      "desktopReady": "Dedicated dark green clover background, gold rectangular3x3 cabinet, left3X/5X/1X stack, fruit/bell/dollar/7 symbols, own flaming logo. Demo balance20000.00 DMO and bet0.05 DMO.",
+      "mobileReady": "Portrait gold cabinet approx x99..352,y142..397; multiplier stack left, logo above; controls around y690; balance and bet near y792.",
+      "startup": "Android initial navigation stalled on SmartSoft loader; reload produced rendered game behind Would you like sound? Yes/No. Yes selected. Desktop loader reached ready directly.",
+      "auto": "Dedicated orange/gold dialog. Counts25,50,100,500,1000; default100. Selecting50 on desktop did not spin; same balance and reels after1.1s, panel stayed open. START PLAY visible and not pressed.",
+      "bet": "Mobile BET selector is orange/gold with first five visible0.05,0.10,0.20,0.30,0.40 DMO.",
+      "paytable": "Distinct fruit/bell/dollar/7 paytable with 3-of-kind labels, multiplier reel section, preview selector, rules/settings/history tabs. Portrait paytable captured; preview mutation behavior was not tested for Deluxe in this observation run.",
+      "soundSettings": "Mobile Sound Effects OFF visibly turned both sound and music switches off, and ON restored both. Audibility was not measured."
+    }
+  },
+  "limitations": [
+    "No current ZPLAY live comparison or acceptance is asserted by this reference report.",
+    "No spins were performed; win/lose animation, gamble behavior, reel motion and animation timing remain unobserved in this run.",
+    "START PLAY presence and inert count selection were observed; executing autoplay was not tested.",
+    "Background audio volume, immediate pause on blur/hidden, and restoration cannot be established from screenshots.",
+    "Public resource inventory is only what was observed while loading/interacting, not an exhaustive provider manifest.",
+    "Reference itself returned some missing optional assets and provider errors; they are retained in diagnostics rather than described as clean."
+  ],
+  "diagnostics": {
+    "deluxeAndroidReload": {
+      "capturedAt": "2026-11-28T23:01:21.238Z",
+      "errors": [
+        "slot is not defined"
+      ],
+      "failed": [
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Help/Styles/MultiHot5Deluxe.css",
+          "failure": {
+            "errorText": "net::ERR_BLOCKED_BY_ORB"
+          }
+        },
+        {
+          "url": "https://www.google-analytics.com/g/collect",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          }
+        },
+        {
+          "url": "https://www.google-analytics.com/g/collect",
+          "failure": {
+            "errorText": "net::ERR_ABORTED"
+          }
+        }
+      ],
+      "bad": [
+        {
+          "url": "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/Close.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/BetBackground.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/AmountBackground.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/CloseHover.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/Plus.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/PlusHover.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/Minus.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/MinusHover.png",
+          "status": 404
+        },
+        {
+          "url": "https://eu-server-wp.ssgportal.com/GamesLobby/api/v1/games-lobby/info",
+          "status": 403
+        }
+      ],
+      "frames": [
+        "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx",
+        "https://eu-server-w3.ssgportal.com/SlotsDemo/Mobile/Slots/MultiHot5Deluxe/Game.aspx",
+        "about:blank",
+        "about:blank",
+        "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css",
+        "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css"
+      ]
+    },
+    "habeshaAndroidAssetProbe": {
+      "capturedAt": "2026-11-28T23:03:24.500Z",
+      "errors": [],
+      "bad": [
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/BetBackground.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/Close.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/CloseHover.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/AmountBackground.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/Plus.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/PlusHover.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/Minus.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/MinusHover.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css",
+          "status": 404
+        },
+        {
+          "url": "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css",
+          "status": 404
+        },
+        {
+          "url": "https://eu-server-wp.ssgportal.com/GamesLobby/api/v1/games-lobby/info",
+          "status": 403
+        }
+      ]
+    }
+  },
+  "resourceObservations": {
+    "deluxeDesktop": [
+      {
+        "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx",
+        "assets": []
+      },
+      {
+        "url": "https://eu-server-w3.ssgportal.com/SlotsDemo/Slots/MultiHot5Deluxe/Game.aspx",
+        "assets": [
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Images/Buttons/Delay.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Images/Buttons/DelayFull.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Images/Buttons/Lobby.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Images/Buttons/LobbyActive.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Images/Buttons/LobbyDisabled.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Images/Buttons/LobbyHover.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/BuyFeature/BetBackground.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/BuyFeature/Close.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/BuyFeature/CloseHover.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/BuyFeature/AmountBackground.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/BuyFeature/Plus.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/BuyFeature/PlusHover.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/BuyFeature/Minus.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/BuyFeature/MinusHover.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Win/Number/Comma.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Multiplier/Active-1.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Multiplier/Active-2.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Multiplier/Active-3.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Multiplier/Active-4.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Multiplier/Active-5.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Start/LogoNumber/Comma.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Sprites/Images-2.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Sprites/Images-3.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Sprites/Images-1.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Images/Sprites/Images-0.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Sprite/BoxWaiting.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Spine/WinCoins/coins.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Spine/Multiplayer/multiplayer.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Spine/Logo/multihot5%20new%20logo.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Spine/Wins/Wins.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Spine/Symbols/All%20Symbols.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Spine/WinCoins/coins2.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Spine/Wins/Wins2.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Spine/Symbols/All%20Symbols2.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Spine/Symbols/All%20Symbols3.png",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Sound/MultiHot5Deluxe/Start/Background.mp3",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Sound/MultiHot5Deluxe/Buttons/AutoplayStart.mp3",
+          "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Sound/MultiHot5Deluxe/Buttons/Button.mp3"
+        ]
+      },
+      {
+        "url": "about:blank",
+        "assets": []
+      },
+      {
+        "url": "about:blank",
+        "assets": []
+      },
+      {
+        "url": "about:blank",
+        "assets": []
+      },
+      {
+        "url": "",
+        "assets": []
+      }
+    ],
+    "deluxeMobile": [
+      {
+        "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx",
+        "assets": []
+      },
+      {
+        "url": "https://eu-server-w3.ssgportal.com/SlotsDemo/Mobile/Slots/MultiHot5Deluxe/Game.aspx",
+        "assets": [
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/Delay.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/DelayFull.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/Lobby.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/LobbyActive.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/LobbyDisabled.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/LobbyHover.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/BetBackground.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/Close.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/CloseHover.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/AmountBackground.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/Plus.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/PlusHover.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/Minus.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/BuyFeature/MinusHover.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Win/Number/Comma.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Multiplier/Active-1.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Multiplier/Active-2.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Multiplier/Active-3.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Multiplier/Active-4.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Multiplier/Active-5.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Start/LogoNumber/Comma.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Sprites/Images-2.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Sprites/Images-0.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Images/Sprites/Images-1.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Sprite/BoxWaiting.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Spine/WinCoins/coins.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Spine/Wins/Wins.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Spine/Multiplayer/multiplayer.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Spine/Logo/multihot5%20new%20logo.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Spine/Symbols/All%20Symbols.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Spine/WinCoins/coins2.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Spine/Wins/Wins2.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Spine/Symbols/All%20Symbols2.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot5Deluxe/Mobile/Spine/Symbols/All%20Symbols3.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Sound/MultiHot5Deluxe/Start/Background.mp3",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Sound/MultiHot5Deluxe/Buttons/AutoplayStart.mp3",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Sound/MultiHot5Deluxe/Buttons/Button.mp3",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          }
+        ]
+      },
+      {
+        "url": "",
+        "assets": []
+      },
+      {
+        "url": "about:blank",
+        "assets": []
+      },
+      {
+        "url": "about:blank",
+        "assets": []
+      },
+      {
+        "url": "",
+        "assets": []
+      }
+    ],
+    "habeshaMobile": [
+      {
+        "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx",
+        "assets": []
+      },
+      {
+        "url": "https://eu-server-w3.ssgportal.com/SlotsDemo/Mobile/Slots/HabeshaFortune5/Game.aspx",
+        "assets": [
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/Delay.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/DelayFull.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/Lobby.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/LobbyActive.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/LobbyDisabled.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Images/Buttons/LobbyHover.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/BetBackground.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/Close.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/CloseHover.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/AmountBackground.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/Plus.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/PlusHover.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/Minus.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/BuyFeature/MinusHover.png",
+            "responseStatus": 404,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Multiplier/Active-1.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Multiplier/Active-2.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Multiplier/Active-3.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Multiplier/Active-4.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Multiplier/Active-5.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-0.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Images/Sprites/Images-1.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Sprite/BoxWaiting.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Multiplayer/multiplayer.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Start/Logo/logo.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Spine/WinCoins/coins.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/0/cup.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/1/bottle.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/2/teapot.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/3/storage.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/4/instrument.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/5/bus.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/7/deer.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/8/lion.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/6/char_01_edit.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/2/teapot2.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton2.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/Common/Mobile/Spine/WinCoins/coins2.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Box/2/teapot3.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton3.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton4.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton5.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton6.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton7.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton8.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton9.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton10.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton11.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton12.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton13.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton14.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/HabeshaFortune5/Mobile/Spine/Wins/skeleton15.png",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          },
+          {
+            "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Sound/HabeshaFortune5/Start/Background.mp3",
+            "responseStatus": 200,
+            "transferSize": 0,
+            "decodedBodySize": 0
+          }
+        ]
+      },
+      {
+        "url": "about:blank",
+        "assets": []
+      },
+      {
+        "url": "about:blank",
+        "assets": []
+      },
+      {
+        "url": "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css",
+        "assets": []
+      },
+      {
+        "url": "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css",
+        "assets": []
+      }
+    ]
+  },
+  "captures": {
+    "habesha_desktop_loaded": {
+      "capturedAt": "2026-11-28T22:52:50.283Z",
+      "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=HabeshaFortune5&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+      "viewport": null
+    },
+    "habesha_auto1280": {
+      "capturedAt": "2026-11-28T22:53:30.384Z",
+      "url": null,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    "habesha_desktop_controls": {
+      "capturedAt": "2026-11-28T22:53:51.970Z",
+      "url": null,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    "habesha_paytable_current": {
+      "capturedAt": "2026-11-28T22:54:13.065Z",
+      "url": null,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    "habesha_preview": {
+      "capturedAt": "2026-11-28T22:54:31.080Z",
+      "url": null,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    "habesha_settings": {
+      "capturedAt": "2026-11-28T22:55:57.602Z",
+      "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=HabeshaFortune5&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+      "viewport": null
+    },
+    "habesha_sound_toggle": {
+      "capturedAt": "2026-11-28T22:56:13.906Z",
+      "url": null,
+      "viewport": null
+    },
+    "habesha_mobile_start": {
+      "capturedAt": "2026-11-28T22:56:41.736Z",
+      "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=HabeshaFortune5&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "habesha_android_ready": {
+      "capturedAt": "2026-11-28T22:57:11.301Z",
+      "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=HabeshaFortune5&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "habesha_android_actual_ready": {
+      "capturedAt": "2026-11-28T22:57:26.608Z",
+      "url": null,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "habesha_android_auto": {
+      "capturedAt": "2026-11-28T22:57:41.378Z",
+      "url": null,
+      "viewport": null
+    },
+    "habesha_android_bet": {
+      "capturedAt": "2026-11-28T22:57:56.502Z",
+      "url": null,
+      "viewport": null
+    },
+    "habesha_android_paytable": {
+      "capturedAt": "2026-11-28T22:58:19.075Z",
+      "url": null,
+      "viewport": null
+    },
+    "deluxe_official_lookup": {
+      "capturedAt": "2026-11-28T22:58:35.259Z",
+      "url": "https://www.smartsoftgaming.com/games/multi-hot-5-deluxe",
+      "viewport": null
+    },
+    "deluxe_desktop_start": {
+      "capturedAt": "2026-11-28T22:58:55.062Z",
+      "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot5Deluxe&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      }
+    },
+    "deluxe_desktop_auto": {
+      "capturedAt": "2026-11-28T22:59:11.405Z",
+      "url": null,
+      "viewport": null
+    },
+    "deluxe_desktop_controls": {
+      "capturedAt": "2026-11-28T22:59:44.545Z",
+      "url": null,
+      "viewport": null
+    },
+    "deluxe_android_start": {
+      "capturedAt": "2026-11-28T23:00:09.985Z",
+      "url": null,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "deluxe_android_diagnostic": {
+      "capturedAt": "2026-11-28T23:00:53.121Z",
+      "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot5Deluxe&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+      "viewport": null
+    },
+    "deluxe_android_retry": {
+      "capturedAt": "2026-11-28T23:01:21.238Z",
+      "url": null,
+      "viewport": null
+    },
+    "deluxe_android_ready_auto": {
+      "capturedAt": "2026-11-28T23:01:38.923Z",
+      "url": null,
+      "viewport": null
+    },
+    "deluxe_android_bet": {
+      "capturedAt": "2026-11-28T23:01:55.952Z",
+      "url": null,
+      "viewport": null
+    },
+    "deluxe_android_paytable": {
+      "capturedAt": "2026-11-28T23:02:11.206Z",
+      "url": null,
+      "viewport": null
+    },
+    "deluxe_android_settings": {
+      "capturedAt": "2026-11-28T23:02:41.571Z",
+      "url": null,
+      "viewport": null
+    },
+    "deluxe_sound_toggle": {
+      "capturedAt": "2026-11-28T23:03:00.484Z",
+      "url": null,
+      "viewport": null
+    },
+    "habesha_android_assets": {
+      "capturedAt": "2026-11-28T23:03:24.500Z",
+      "url": null,
+      "viewport": null
+    }
+  },
+  "screenshots": [
+    {
+      "filename": "deluxe-android-390x844-auto.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-auto.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-auto.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "58851cb743c52fbd0eca80294e12cb807dc78a5f91b16e6b1cdd4cc66ab2a4df",
+      "bytes": 35944,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-android-390x844-bet.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-bet.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-bet.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "bdeb672db7ec6f3db4cbf45cf1ef9b07aeb0ca8974cfb0083e293c5cc0875125",
+      "bytes": 34046,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-android-390x844-loading-diagnostic.jpg",
+      "path": "/workspace/scratch/468f357276da/official-reference-20261129/deluxe-android-390x844-loading-diagnostic.jpg",
+      "repositoryPath": null,
+      "width": 390,
+      "height": 844,
+      "sha256": "7a1a2545631675f38f1d6a6b85795711c7b74da0d08e26649cde1766606de404",
+      "bytes": 7322,
+      "status": "EXPLORATORY_OR_DIAGNOSTIC_ONLY"
+    },
+    {
+      "filename": "deluxe-android-390x844-loading-recheck.jpg",
+      "path": "/workspace/scratch/468f357276da/official-reference-20261129/deluxe-android-390x844-loading-recheck.jpg",
+      "repositoryPath": null,
+      "width": 390,
+      "height": 844,
+      "sha256": "7a1a2545631675f38f1d6a6b85795711c7b74da0d08e26649cde1766606de404",
+      "bytes": 7322,
+      "status": "EXPLORATORY_OR_DIAGNOSTIC_ONLY"
+    },
+    {
+      "filename": "deluxe-android-390x844-paytable.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-paytable.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-paytable.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "3e070555ce0c4396f52c6db762cb0228627469b4b31437d2a2a470b5c0c27e2c",
+      "bytes": 35798,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-android-390x844-ready.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-ready.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-ready.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "98ed83eb05657edf769f0e7d8194420d072ca7ed8638a785e2dc1a5800cc6411",
+      "bytes": 73119,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-android-390x844-settings.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-settings.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-settings.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "27cd97f560d3a3932e36f3612ad5822846d8c7ea0205f4593878ee71301caa8d",
+      "bytes": 12474,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-android-390x844-sound-off.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-sound-off.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-sound-off.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "b8c3ac630f5fe424d9b7d3c72fb784b0259d76050b985bb32bc993692d30b858",
+      "bytes": 11626,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-android-390x844-sound-on.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-sound-on.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-sound-on.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "9e181eb16873b4a27dff7d2fc17a19658e2a849e001b5df4d6b179cc8030fcc2",
+      "bytes": 12019,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-android-390x844-sound-prompt.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-sound-prompt.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-sound-prompt.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "7442540e8674f7f1481d13c78fc06825dc272ebc24e4c943f8b87f85d2d2ac48",
+      "bytes": 38564,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-android-390x844-startup.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-startup.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-android-390x844-startup.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "a2664621772c5fa6dc6a3a2f53c524c12458529f04673f5cb23e6a4772641bb0",
+      "bytes": 7311,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-desktop-auto.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-desktop-auto.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-desktop-auto.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "ee7c2c539a52d447fe6a5c857fddc07fdf43ce50904d7b671482d832766f6071",
+      "bytes": 68011,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-desktop-paytable.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-desktop-paytable.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-desktop-paytable.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "85edbc3789e7a4785806702acc63d2390efc67a2ed8413e73e49b6f8312419c6",
+      "bytes": 78826,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-desktop-ready.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-desktop-ready.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-desktop-ready.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "ccf481a474a4fe413facda7905f6ec5893f9a12c1b978c367d5f1f3f6da737c1",
+      "bytes": 174505,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-desktop-selected.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-desktop-selected.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-desktop-selected.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "2d00679328adbbf15575714fe63ff0949bc9f39566f7fdf25bc46871f49c66e9",
+      "bytes": 63630,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "deluxe-desktop-startup.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/deluxe-desktop-startup.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/deluxe-desktop-startup.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "f834e932cb26f2a1215b2cdb2dac92917a7b5dca9e293080edab6462fa9f26c0",
+      "bytes": 11458,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-android-390x844-auto.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-auto.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-auto.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "ceae05873787308a7f289ce3288d2a34e44e0e1c34d1267df50cbe5fb090d80a",
+      "bytes": 36080,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-android-390x844-bet.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-bet.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-bet.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "b815793b61d360e716955304dedb868e985c061a626177cc58632889ebfc02a8",
+      "bytes": 34625,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-android-390x844-paytable.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-paytable.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-paytable.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "94edac9532d44085da5076f7b16c553bfd8f6388209396fbef6f7f33f7f85c2b",
+      "bytes": 36636,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-android-390x844-ready.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-ready.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-ready.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "ddd6db6c6af096cb514cebc01c3a783b43c433937822ed8514fa74161d30956f",
+      "bytes": 63932,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-android-390x844-sound-prompt.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-sound-prompt.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-android-390x844-sound-prompt.jpg",
+      "width": 390,
+      "height": 844,
+      "sha256": "dc20f402da54a4b7bca233c00104818e6d7744390feb494206a502feedff026e",
+      "bytes": 10463,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-after-paytable.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-after-paytable.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-after-paytable.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "5940c2f022c1842993c0f24c2adb8225c777c1b991c544c59e14a4284500d3d8",
+      "bytes": 149264,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-auto-1280x800.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-auto-1280x800.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-auto-1280x800.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "9b005f2181a9759dd523998110fefc57d0a21d1a547f06825e160cecd242c7a0",
+      "bytes": 63855,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-auto-selected-1280x800.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-auto-selected-1280x800.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-auto-selected-1280x800.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "ef921b837a3ea40d808baaf301d30ebdf1acbc338dcb81e5b0f01bed144e262d",
+      "bytes": 63933,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-auto.jpg",
+      "path": "/workspace/scratch/468f357276da/official-reference-20261129/habesha-desktop-auto.jpg",
+      "repositoryPath": null,
+      "width": 1280,
+      "height": 720,
+      "sha256": "8e858023d6169c18ff86e6a8ea13cc7f549037ad8cb73a78ed668e993015fcba",
+      "bytes": 61140,
+      "status": "EXPLORATORY_OR_DIAGNOSTIC_ONLY"
+    },
+    {
+      "filename": "habesha-desktop-menu-1280x800.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-menu-1280x800.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-menu-1280x800.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "4e89a3cb8d656360a431db311a8006a4a1ba317ee238b15fb57a843f16d70a4c",
+      "bytes": 69559,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-paytable-preview.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-paytable-preview.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-paytable-preview.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "6a0c8b3c478845e6b576c01df60802f9a93f620abcbe81be6260b8c2a5301da4",
+      "bytes": 70142,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-ready-1280x800.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-ready-1280x800.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-ready-1280x800.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "2b511afc024510dead68b6c52cc96bf18e85edb18c20bb85610349e69efa9724",
+      "bytes": 149282,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-ready.jpg",
+      "path": "/workspace/scratch/468f357276da/official-reference-20261129/habesha-desktop-ready.jpg",
+      "repositoryPath": null,
+      "width": 1280,
+      "height": 720,
+      "sha256": "26c61ee17ca93edbcae74f41cddc3f684216722001e322126b6d861e8e4ddfe0",
+      "bytes": 144300,
+      "status": "EXPLORATORY_OR_DIAGNOSTIC_ONLY"
+    },
+    {
+      "filename": "habesha-desktop-settings.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-settings.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-settings.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "eba27f468043a15273aafbfe3fc2982eeba37c8c7b84f3c23b0078cb44c27461",
+      "bytes": 48123,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-sound-off.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-sound-off.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-sound-off.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "b978a0fb35692d5977baf2c0bc41c0002ac608707663b9668d35f27d3e8ece1d",
+      "bytes": 44900,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-sound-on.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-sound-on.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-sound-on.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "3720265fc708eb965d9222d70243ae41db4d09a59a9a15b32b77ef139886b3c1",
+      "bytes": 45234,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-desktop-startup.jpg",
+      "path": "/workspace/scratch/eeacf644c110/zplay/codex-work/resume72-20261129/reference-evidence/habesha-desktop-startup.jpg",
+      "repositoryPath": "codex-work/resume72-20261129/reference-evidence/habesha-desktop-startup.jpg",
+      "width": 1280,
+      "height": 800,
+      "sha256": "ccbbd2a09457fe7065928c3c22b6385e068f4c7dd2bd968596f8c5c37aa2cbe3",
+      "bytes": 12067,
+      "status": "CURRENT_REFERENCE_SCREENSHOT_VIEWED"
+    },
+    {
+      "filename": "habesha-mobile-ready.jpg",
+      "path": "/workspace/scratch/468f357276da/official-reference-20261129/habesha-mobile-ready.jpg",
+      "repositoryPath": null,
+      "width": 390,
+      "height": 844,
+      "sha256": "04d9e2ded8ab61b0ca02613e20f81f26cccf16382dda3b33c66f272ab19fa6ff",
+      "bytes": 31977,
+      "status": "EXPLORATORY_OR_DIAGNOSTIC_ONLY"
+    },
+    {
+      "filename": "habesha-mobile-startup.jpg",
+      "path": "/workspace/scratch/468f357276da/official-reference-20261129/habesha-mobile-startup.jpg",
+      "repositoryPath": null,
+      "width": 390,
+      "height": 844,
+      "sha256": "2c50c80a95e283fe4a0c1db3b91b2a5eceb9eed4b747150ddd4b70be93c43fb6",
+      "bytes": 7593,
+      "status": "EXPLORATORY_OR_DIAGNOSTIC_ONLY"
+    }
+  ],
+  "screenshotCount": 35,
+  "acceptedReferenceScreenshotCount": 29
+}

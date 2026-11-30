@@ -1,0 +1,4731 @@
+{
+  "schema": "zplay.mineisland2.public-mobile-rounds/v1",
+  "startedAt": "2026-11-29T01:49:05.246Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "referenceMode": "official public DEMO",
+  "requestedMaximumAcceptedRounds": 7,
+  "fixedPlan": "For each accepted round: PLAY, up to two additional JUMPs while available, then COLLECT. No bonus hunting or autoplay.",
+  "rounds": [
+    {
+      "ordinal": 1,
+      "accepted": true,
+      "actions": [
+        {
+          "label": "PLAY",
+          "methodExpected": "bet",
+          "before": {
+            "at": "2026-11-29T01:49:11.463Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "20,000.00",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold",
+            "collectClass": "collect-button sprite",
+            "collectValue": "0",
+            "canStart": true,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": true,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": false,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 0.2,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "bet",
+            "at": "2026-11-29T01:49:13.037Z",
+            "context": {
+              "round": 1,
+              "action": 1,
+              "label": "PLAY"
+            },
+            "status": "resolved",
+            "stake": 0.1,
+            "completedAt": "2026-11-29T01:49:13.321Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.11,
+              "CurrentPosition": {
+                "Index": 2,
+                "CurrentMultiplayerX": 1.1,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.11
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:13.784Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "20,000.00",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold disable-main-button",
+            "collectClass": "collect-button sprite disable-collect-button",
+            "collectValue": "0",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": false,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 1.8000000000000005,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:49:15.125Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.90",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 2,
+              "currentWinValue": 0.11,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:49:16.323Z",
+            "context": {
+              "round": 1,
+              "action": 2,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:49:16.807Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.12,
+              "CurrentPosition": {
+                "Index": 3,
+                "CurrentMultiplayerX": 1.2,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.12
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:16.916Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.90",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 2,
+              "currentWinValue": 0.11,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1",
+                  "trackTime": 2.2999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:49:18.144Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.90",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.12",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.12,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:49:19.359Z",
+            "context": {
+              "round": 1,
+              "action": 3,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:49:19.626Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.15,
+              "CurrentPosition": {
+                "Index": 4,
+                "CurrentMultiplayerX": 1.5,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.15
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:20.094Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.90",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.12",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 4,
+              "currentWinValue": 0.15,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump3",
+                  "trackTime": 0.30000000000000004,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "COLLECT",
+          "methodExpected": "cashout",
+          "before": {
+            "at": "2026-11-29T01:49:20.878Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.90",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 4,
+              "currentWinValue": 0.15,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump3",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 669.890625,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "cashout",
+            "at": "2026-11-29T01:49:22.286Z",
+            "context": {
+              "round": 1,
+              "action": 4,
+              "label": "COLLECT"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:49:22.570Z",
+            "response": {
+              "keys": [
+                "PlayerInfo",
+                "BetAmount",
+                "WinAmount",
+                "Multiplayer"
+              ],
+              "BetAmount": 0.1,
+              "WinAmount": 0.15,
+              "Multiplayer": 1.5,
+              "PlayerInfo": {
+                "AvailableAmount": 20000.05
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:23.026Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.90",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": true,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 4,
+              "currentWinValue": 0.15,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump3turn",
+                  "trackTime": 1.3,
+                  "animationEnd": 0.2666666805744171,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        }
+      ],
+      "terminal": "collected",
+      "final": {
+        "at": "2026-11-29T01:49:26.300Z",
+        "dmo": true,
+        "mode": "EASY",
+        "balance": "20,000.05",
+        "bet": "0.10",
+        "label": "PLAY",
+        "startClass": "start-button sprite press-and-hold",
+        "collectClass": "collect-button sprite",
+        "collectValue": "0.15",
+        "canStart": true,
+        "canMove": false,
+        "canCollect": false,
+        "native": {
+          "betIsActive": false,
+          "betIsavailable": true,
+          "isAvailableMakeMove": false,
+          "isJumpButton": false,
+          "currentPositionIndex": 1,
+          "currentWinValue": 0,
+          "isCashout": true,
+          "isWin": false,
+          "isActiveAutoplay": false,
+          "portalAnimationActive": false,
+          "isMaxWin": false
+        },
+        "animation": {
+          "timeScale": 1,
+          "tracks": [
+            {
+              "name": "Jump1frame",
+              "trackTime": 0.1,
+              "animationEnd": 0,
+              "loop": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ordinal": 2,
+      "accepted": true,
+      "actions": [
+        {
+          "label": "PLAY",
+          "methodExpected": "bet",
+          "before": {
+            "at": "2026-11-29T01:49:26.412Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "20,000.05",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold",
+            "collectClass": "collect-button sprite",
+            "collectValue": "0.15",
+            "canStart": true,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": true,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": true,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 0.2,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "bet",
+            "at": "2026-11-29T01:49:27.462Z",
+            "context": {
+              "round": 2,
+              "action": 1,
+              "label": "PLAY"
+            },
+            "status": "resolved",
+            "stake": 0.1,
+            "completedAt": "2026-11-29T01:49:28.011Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": false,
+              "BetAmount": 0.1,
+              "WinAmount": 0,
+              "CurrentPosition": {
+                "Index": 2,
+                "CurrentMultiplayerX": 1.1,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.11
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:28.116Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "20,000.05",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold disable-main-button",
+            "collectClass": "collect-button sprite disable-collect-button",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": true,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 1.6997999999999995,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        }
+      ],
+      "terminal": "native_round_ended_before_collect",
+      "final": {
+        "at": "2026-11-29T01:49:31.025Z",
+        "dmo": true,
+        "mode": "EASY",
+        "balance": "19,999.95",
+        "bet": "0.10",
+        "label": "PLAY",
+        "startClass": "start-button sprite press-and-hold",
+        "collectClass": "collect-button sprite",
+        "collectValue": "0.15",
+        "canStart": true,
+        "canMove": false,
+        "canCollect": false,
+        "native": {
+          "betIsActive": false,
+          "betIsavailable": true,
+          "isAvailableMakeMove": false,
+          "isJumpButton": false,
+          "currentPositionIndex": 1,
+          "currentWinValue": 0,
+          "isCashout": false,
+          "isWin": false,
+          "isActiveAutoplay": false,
+          "portalAnimationActive": false,
+          "isMaxWin": false
+        },
+        "animation": {
+          "timeScale": 1,
+          "tracks": [
+            {
+              "name": "Jump1frame",
+              "trackTime": 0.1,
+              "animationEnd": 0,
+              "loop": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ordinal": 3,
+      "accepted": true,
+      "actions": [
+        {
+          "label": "PLAY",
+          "methodExpected": "bet",
+          "before": {
+            "at": "2026-11-29T01:49:31.133Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.95",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold",
+            "collectClass": "collect-button sprite",
+            "collectValue": "0.15",
+            "canStart": true,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": true,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": false,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 0.2,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "bet",
+            "at": "2026-11-29T01:49:31.990Z",
+            "context": {
+              "round": 3,
+              "action": 1,
+              "label": "PLAY"
+            },
+            "status": "resolved",
+            "stake": 0.1,
+            "completedAt": "2026-11-29T01:49:32.229Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.11,
+              "CurrentPosition": {
+                "Index": 2,
+                "CurrentMultiplayerX": 1.1,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.11
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:32.623Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.95",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold disable-main-button",
+            "collectClass": "collect-button sprite disable-collect-button",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": false,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 1.3999000000000017,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:49:33.806Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 2,
+              "currentWinValue": 0.11,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:49:35.062Z",
+            "context": {
+              "round": 3,
+              "action": 2,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:49:35.547Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.12,
+              "CurrentPosition": {
+                "Index": 3,
+                "CurrentMultiplayerX": 1.2,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.12
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:35.660Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 2,
+              "currentWinValue": 0.11,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1",
+                  "trackTime": 2.2999000000000023,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:49:36.679Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.12",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.12,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:49:37.815Z",
+            "context": {
+              "round": 3,
+              "action": 3,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:49:38.479Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": false,
+              "BetAmount": 0.1,
+              "WinAmount": 0,
+              "CurrentPosition": {
+                "Index": 4,
+                "CurrentMultiplayerX": 1.5,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.15
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:38.615Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.12",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.12,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 2.3000000000000007,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        }
+      ],
+      "terminal": "native_round_ended_before_collect",
+      "final": {
+        "at": "2026-11-29T01:49:41.988Z",
+        "dmo": true,
+        "mode": "EASY",
+        "balance": "19,999.85",
+        "bet": "0.10",
+        "label": "PLAY",
+        "startClass": "start-button sprite press-and-hold",
+        "collectClass": "collect-button sprite",
+        "collectValue": "0.12",
+        "canStart": true,
+        "canMove": false,
+        "canCollect": false,
+        "native": {
+          "betIsActive": false,
+          "betIsavailable": true,
+          "isAvailableMakeMove": false,
+          "isJumpButton": false,
+          "currentPositionIndex": 1,
+          "currentWinValue": 0,
+          "isCashout": false,
+          "isWin": false,
+          "isActiveAutoplay": false,
+          "portalAnimationActive": false,
+          "isMaxWin": false
+        },
+        "animation": {
+          "timeScale": 1,
+          "tracks": [
+            {
+              "name": "Jump1frame",
+              "trackTime": 0.1,
+              "animationEnd": 0,
+              "loop": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ordinal": 4,
+      "accepted": true,
+      "actions": [
+        {
+          "label": "PLAY",
+          "methodExpected": "bet",
+          "before": {
+            "at": "2026-11-29T01:49:42.101Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold",
+            "collectClass": "collect-button sprite",
+            "collectValue": "0.12",
+            "canStart": true,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": true,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": false,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 0.2,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "bet",
+            "at": "2026-11-29T01:49:43.227Z",
+            "context": {
+              "round": 4,
+              "action": 1,
+              "label": "PLAY"
+            },
+            "status": "resolved",
+            "stake": 0.1,
+            "completedAt": "2026-11-29T01:49:43.695Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.11,
+              "CurrentPosition": {
+                "Index": 2,
+                "CurrentMultiplayerX": 1.1,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.11
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:43.805Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold disable-main-button",
+            "collectClass": "collect-button sprite disable-collect-button",
+            "collectValue": "0.12",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": false,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 1.6000000000000003,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:49:44.830Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.75",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 2,
+              "currentWinValue": 0.11,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:49:45.675Z",
+            "context": {
+              "round": 4,
+              "action": 2,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:49:45.909Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.12,
+              "CurrentPosition": {
+                "Index": 3,
+                "CurrentMultiplayerX": 1.2,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.12
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:46.274Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.75",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.12,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 0.1,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:49:47.129Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.75",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.12",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.12,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:49:48.491Z",
+            "context": {
+              "round": 4,
+              "action": 3,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:49:48.718Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.15,
+              "CurrentPosition": {
+                "Index": 4,
+                "CurrentMultiplayerX": 1.5,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.15
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:49.198Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.75",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.12",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.12,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 2.4999000000000025,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "COLLECT",
+          "methodExpected": "cashout",
+          "before": {
+            "at": "2026-11-29T01:49:50.359Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.75",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 4,
+              "currentWinValue": 0.15,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump3",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 669.890625,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "cashout",
+            "at": "2026-11-29T01:49:51.495Z",
+            "context": {
+              "round": 4,
+              "action": 4,
+              "label": "COLLECT"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:49:51.845Z",
+            "response": {
+              "keys": [
+                "PlayerInfo",
+                "BetAmount",
+                "WinAmount",
+                "Multiplayer"
+              ],
+              "BetAmount": 0.1,
+              "WinAmount": 0.15,
+              "Multiplayer": 1.5,
+              "PlayerInfo": {
+                "AvailableAmount": 19999.9
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:52.255Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.75",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": true,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 4,
+              "currentWinValue": 0.15,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump3turn",
+                  "trackTime": 1.0999999999999999,
+                  "animationEnd": 0.2666666805744171,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        }
+      ],
+      "terminal": "collected",
+      "final": {
+        "at": "2026-11-29T01:49:55.531Z",
+        "dmo": true,
+        "mode": "EASY",
+        "balance": "19,999.90",
+        "bet": "0.10",
+        "label": "PLAY",
+        "startClass": "start-button sprite press-and-hold",
+        "collectClass": "collect-button sprite",
+        "collectValue": "0.15",
+        "canStart": true,
+        "canMove": false,
+        "canCollect": false,
+        "native": {
+          "betIsActive": false,
+          "betIsavailable": true,
+          "isAvailableMakeMove": false,
+          "isJumpButton": false,
+          "currentPositionIndex": 1,
+          "currentWinValue": 0,
+          "isCashout": true,
+          "isWin": false,
+          "isActiveAutoplay": false,
+          "portalAnimationActive": false,
+          "isMaxWin": false
+        },
+        "animation": {
+          "timeScale": 1,
+          "tracks": [
+            {
+              "name": "Jump1frame",
+              "trackTime": 0.1,
+              "animationEnd": 0,
+              "loop": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ordinal": 5,
+      "accepted": true,
+      "actions": [
+        {
+          "label": "PLAY",
+          "methodExpected": "bet",
+          "before": {
+            "at": "2026-11-29T01:49:55.536Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.90",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold",
+            "collectClass": "collect-button sprite",
+            "collectValue": "0.15",
+            "canStart": true,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": true,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": true,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 0.1,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "bet",
+            "at": "2026-11-29T01:49:56.562Z",
+            "context": {
+              "round": 5,
+              "action": 1,
+              "label": "PLAY"
+            },
+            "status": "resolved",
+            "stake": 0.1,
+            "completedAt": "2026-11-29T01:49:57.119Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.11,
+              "CurrentPosition": {
+                "Index": 2,
+                "CurrentMultiplayerX": 1.1,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.11
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:57.232Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.90",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold disable-main-button",
+            "collectClass": "collect-button sprite disable-collect-button",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": true,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 1.5999000000000017,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:49:58.328Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.80",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 2,
+              "currentWinValue": 0.11,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:49:59.295Z",
+            "context": {
+              "round": 5,
+              "action": 2,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:49:59.504Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.12,
+              "CurrentPosition": {
+                "Index": 3,
+                "CurrentMultiplayerX": 1.2,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.12
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:49:59.952Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.80",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.12,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 0.3999000000000015,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:50:00.438Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.80",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.12",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.12,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 0.7998000000000028,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:50:01.662Z",
+            "context": {
+              "round": 5,
+              "action": 3,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:50:01.910Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.15,
+              "CurrentPosition": {
+                "Index": 4,
+                "CurrentMultiplayerX": 1.5,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.15
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:50:02.192Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.80",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.12",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.12,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 2.1998000000000038,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "COLLECT",
+          "methodExpected": "cashout",
+          "before": {
+            "at": "2026-11-29T01:50:03.605Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.80",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 4,
+              "currentWinValue": 0.15,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump3",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 669.890625,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "cashout",
+            "at": "2026-11-29T01:50:05.135Z",
+            "context": {
+              "round": 5,
+              "action": 4,
+              "label": "COLLECT"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:50:05.731Z",
+            "response": {
+              "keys": [
+                "PlayerInfo",
+                "BetAmount",
+                "WinAmount",
+                "Multiplayer"
+              ],
+              "BetAmount": 0.1,
+              "WinAmount": 0.15,
+              "Multiplayer": 1.5,
+              "PlayerInfo": {
+                "AvailableAmount": 19999.95
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:50:05.902Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.80",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": true,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 4,
+              "currentWinValue": 0.15,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump3turn",
+                  "trackTime": 1.4000000000000001,
+                  "animationEnd": 0.2666666805744171,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        }
+      ],
+      "terminal": "collected",
+      "final": {
+        "at": "2026-11-29T01:50:09.376Z",
+        "dmo": true,
+        "mode": "EASY",
+        "balance": "19,999.95",
+        "bet": "0.10",
+        "label": "PLAY",
+        "startClass": "start-button sprite press-and-hold",
+        "collectClass": "collect-button sprite",
+        "collectValue": "0.15",
+        "canStart": true,
+        "canMove": false,
+        "canCollect": false,
+        "native": {
+          "betIsActive": false,
+          "betIsavailable": true,
+          "isAvailableMakeMove": false,
+          "isJumpButton": false,
+          "currentPositionIndex": 1,
+          "currentWinValue": 0,
+          "isCashout": true,
+          "isWin": false,
+          "isActiveAutoplay": false,
+          "portalAnimationActive": false,
+          "isMaxWin": false
+        },
+        "animation": {
+          "timeScale": 1,
+          "tracks": [
+            {
+              "name": "Jump1frame",
+              "trackTime": 0.1,
+              "animationEnd": 0,
+              "loop": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ordinal": 6,
+      "accepted": true,
+      "actions": [
+        {
+          "label": "PLAY",
+          "methodExpected": "bet",
+          "before": {
+            "at": "2026-11-29T01:50:09.492Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.95",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold",
+            "collectClass": "collect-button sprite",
+            "collectValue": "0.15",
+            "canStart": true,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": true,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": true,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 0.2,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "bet",
+            "at": "2026-11-29T01:50:10.663Z",
+            "context": {
+              "round": 6,
+              "action": 1,
+              "label": "PLAY"
+            },
+            "status": "resolved",
+            "stake": 0.1,
+            "completedAt": "2026-11-29T01:50:11.244Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.11,
+              "CurrentPosition": {
+                "Index": 2,
+                "CurrentMultiplayerX": 1.1,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.11
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:50:11.358Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.95",
+            "bet": "0.10",
+            "label": "PLAY",
+            "startClass": "start-button sprite press-and-hold disable-main-button",
+            "collectClass": "collect-button sprite disable-collect-button",
+            "collectValue": "0.15",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": false,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": false,
+              "currentPositionIndex": 1,
+              "currentWinValue": 0,
+              "isCashout": true,
+              "isWin": false,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1frame",
+                  "trackTime": 1.8000000000000005,
+                  "animationEnd": 0,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:50:12.620Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 2,
+              "currentWinValue": 0.11,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump1",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:50:13.894Z",
+            "context": {
+              "round": 6,
+              "action": 2,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:50:14.122Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": true,
+              "BetAmount": 0.1,
+              "WinAmount": 0.22,
+              "CurrentPosition": {
+                "Index": 3,
+                "CurrentMultiplayerX": 2.2,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.22
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:50:14.474Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.11",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.22,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 0.1,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        },
+        {
+          "label": "JUMP",
+          "methodExpected": "makeMove",
+          "before": {
+            "at": "2026-11-29T01:50:15.378Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump",
+            "collectClass": "collect-button sprite active",
+            "collectValue": "0.22",
+            "canStart": false,
+            "canMove": true,
+            "canCollect": true,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.22,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 0.7999999999999999,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "touch": {
+            "x": 195,
+            "y": 744.6875,
+            "heldMs": 45
+          },
+          "receipt": {
+            "method": "makeMove",
+            "at": "2026-11-29T01:50:16.815Z",
+            "context": {
+              "round": 6,
+              "action": 3,
+              "label": "JUMP"
+            },
+            "status": "resolved",
+            "completedAt": "2026-11-29T01:50:17.118Z",
+            "response": {
+              "keys": [
+                "BetAmount",
+                "CurrentPosition",
+                "IsWin",
+                "IsMaxWinStep",
+                "AvailableAmount",
+                "WinAmount",
+                "Boosts",
+                "IsBoostActivated",
+                "Multipliers",
+                "IsGift",
+                "GiftSpinCount",
+                "GiftSpinAmount",
+                "GiftSpinTotalWin",
+                "GiftSpinTotalCreditWin",
+                "GiftSpinsStartAmount",
+                "GiftStarted",
+                "DisableCashGame"
+              ],
+              "IsWin": false,
+              "BetAmount": 0.1,
+              "WinAmount": 0,
+              "CurrentPosition": {
+                "Index": 4,
+                "CurrentMultiplayerX": 2.8,
+                "OriginalMultiplayerX": 0,
+                "BetAmount": 0.1,
+                "CurrentWinValue": 0.28
+              }
+            }
+          },
+          "during": {
+            "at": "2026-11-29T01:50:17.626Z",
+            "dmo": true,
+            "mode": "EASY",
+            "balance": "19,999.85",
+            "bet": "0.10",
+            "label": "JUMP",
+            "startClass": "start-button sprite press-and-hold jump disable-main-button",
+            "collectClass": "collect-button sprite active disable-collect-button",
+            "collectValue": "0.22",
+            "canStart": false,
+            "canMove": false,
+            "canCollect": false,
+            "native": {
+              "betIsActive": true,
+              "betIsavailable": false,
+              "isAvailableMakeMove": false,
+              "isJumpButton": true,
+              "currentPositionIndex": 3,
+              "currentWinValue": 0.22,
+              "isCashout": false,
+              "isWin": true,
+              "isActiveAutoplay": false,
+              "portalAnimationActive": false,
+              "isMaxWin": false
+            },
+            "animation": {
+              "timeScale": 1,
+              "tracks": [
+                {
+                  "name": "Jump2",
+                  "trackTime": 2.400000000000001,
+                  "animationEnd": 0.9000000357627869,
+                  "loop": false
+                }
+              ]
+            }
+          },
+          "outcome": "native_response_confirmed"
+        }
+      ],
+      "terminal": "native_round_ended_before_collect",
+      "final": {
+        "at": "2026-11-29T01:50:20.747Z",
+        "dmo": true,
+        "mode": "EASY",
+        "balance": "19,999.85",
+        "bet": "0.10",
+        "label": "PLAY",
+        "startClass": "start-button sprite press-and-hold",
+        "collectClass": "collect-button sprite",
+        "collectValue": "0.22",
+        "canStart": true,
+        "canMove": false,
+        "canCollect": false,
+        "native": {
+          "betIsActive": false,
+          "betIsavailable": true,
+          "isAvailableMakeMove": false,
+          "isJumpButton": false,
+          "currentPositionIndex": 1,
+          "currentWinValue": 0,
+          "isCashout": false,
+          "isWin": false,
+          "isActiveAutoplay": false,
+          "portalAnimationActive": false,
+          "isMaxWin": false
+        },
+        "animation": {
+          "timeScale": 1,
+          "tracks": [
+            {
+              "name": "Jump1frame",
+              "trackTime": 0.1,
+              "animationEnd": 0,
+              "loop": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "round-1-play",
+      "at": "2026-11-29T01:49:13.788Z",
+      "context": {
+        "at": "2026-11-29T01:49:13.784Z",
+        "dmo": true,
+        "mode": "EASY",
+        "balance": "20,000.00",
+        "bet": "0.10",
+        "label": "PLAY",
+        "startClass": "start-button sprite press-and-hold disable-main-button",
+        "collectClass": "collect-button sprite disable-collect-button",
+        "collectValue": "0",
+        "canStart": false,
+        "canMove": false,
+        "canCollect": false,
+        "native": {
+          "betIsActive": false,
+          "betIsavailable": false,
+          "isAvailableMakeMove": false,
+          "isJumpButton": false,
+          "currentPositionIndex": 1,
+          "currentWinValue": 0,
+          "isCashout": false,
+          "isWin": false,
+          "isActiveAutoplay": false,
+          "portalAnimationActive": false,
+          "isMaxWin": false
+        },
+        "animation": {
+          "timeScale": 1,
+          "tracks": [
+            {
+              "name": "Jump1frame",
+              "trackTime": 1.8000000000000005,
+              "animationEnd": 0,
+              "loop": false
+            }
+          ]
+        }
+      },
+      "file": "round-1-play.jpg",
+      "encodedChars": 71704
+    },
+    {
+      "name": "round-1-collect",
+      "at": "2026-11-29T01:49:23.031Z",
+      "context": {
+        "at": "2026-11-29T01:49:23.026Z",
+        "dmo": true,
+        "mode": "EASY",
+        "balance": "19,999.90",
+        "bet": "0.10",
+        "label": "JUMP",
+        "startClass": "start-button sprite press-and-hold jump disable-main-button",
+        "collectClass": "collect-button sprite active disable-collect-button",
+        "collectValue": "0.15",
+        "canStart": false,
+        "canMove": false,
+        "canCollect": false,
+        "native": {
+          "betIsActive": true,
+          "betIsavailable": true,
+          "isAvailableMakeMove": false,
+          "isJumpButton": true,
+          "currentPositionIndex": 4,
+          "currentWinValue": 0.15,
+          "isCashout": false,
+          "isWin": true,
+          "isActiveAutoplay": false,
+          "portalAnimationActive": false,
+          "isMaxWin": false
+        },
+        "animation": {
+          "timeScale": 1,
+          "tracks": [
+            {
+              "name": "Jump3turn",
+              "trackTime": 1.3,
+              "animationEnd": 0.2666666805744171,
+              "loop": false
+            }
+          ]
+        }
+      },
+      "file": "round-1-collect.jpg",
+      "encodedChars": 64108
+    },
+    {
+      "name": "final-native-state",
+      "at": "2026-11-29T01:50:20.981Z",
+      "context": {
+        "at": "2026-11-29T01:50:20.860Z",
+        "dmo": true,
+        "mode": "EASY",
+        "balance": "19,999.85",
+        "bet": "0.10",
+        "label": "PLAY",
+        "startClass": "start-button sprite press-and-hold",
+        "collectClass": "collect-button sprite",
+        "collectValue": "0.22",
+        "canStart": true,
+        "canMove": false,
+        "canCollect": false,
+        "native": {
+          "betIsActive": false,
+          "betIsavailable": true,
+          "isAvailableMakeMove": false,
+          "isJumpButton": false,
+          "currentPositionIndex": 1,
+          "currentWinValue": 0,
+          "isCashout": false,
+          "isWin": false,
+          "isActiveAutoplay": false,
+          "portalAnimationActive": false,
+          "isMaxWin": false
+        },
+        "animation": {
+          "timeScale": 1,
+          "tracks": [
+            {
+              "name": "Jump1frame",
+              "trackTime": 0.2,
+              "animationEnd": 0,
+              "loop": false
+            }
+          ]
+        }
+      },
+      "file": "final-native-state.jpg",
+      "encodedChars": 78100
+    }
+  ],
+  "transport": [
+    {
+      "at": "2026-11-29T01:49:13.039Z",
+      "direction": "request",
+      "method": "Bet",
+      "invocationCounter": "1",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:13.326Z",
+      "direction": "response",
+      "method": "Bet",
+      "invocationCounter": "1",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:16.326Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "2",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:16.811Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "2",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:19.364Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "3",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:19.631Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "3",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:22.291Z",
+      "direction": "request",
+      "method": "Cashout",
+      "invocationCounter": "4",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:22.578Z",
+      "direction": "response",
+      "method": "Cashout",
+      "invocationCounter": "4",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "PlayerInfo",
+        "BetAmount",
+        "WinAmount",
+        "Multiplayer"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:27.465Z",
+      "direction": "request",
+      "method": "Bet",
+      "invocationCounter": "5",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:28.017Z",
+      "direction": "response",
+      "method": "Bet",
+      "invocationCounter": "5",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:31.990Z",
+      "direction": "request",
+      "method": "Bet",
+      "invocationCounter": "6",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:32.230Z",
+      "direction": "response",
+      "method": "Bet",
+      "invocationCounter": "6",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:35.068Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "7",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:35.550Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "7",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:37.819Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "8",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:38.485Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "8",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:43.336Z",
+      "direction": "request",
+      "method": "Bet",
+      "invocationCounter": "9",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:43.698Z",
+      "direction": "response",
+      "method": "Bet",
+      "invocationCounter": "9",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:45.678Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "10",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:45.917Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "10",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:48.497Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "11",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:48.723Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "11",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:51.501Z",
+      "direction": "request",
+      "method": "Cashout",
+      "invocationCounter": "12",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:51.851Z",
+      "direction": "response",
+      "method": "Cashout",
+      "invocationCounter": "12",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "PlayerInfo",
+        "BetAmount",
+        "WinAmount",
+        "Multiplayer"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:56.566Z",
+      "direction": "request",
+      "method": "Bet",
+      "invocationCounter": "13",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:57.125Z",
+      "direction": "response",
+      "method": "Bet",
+      "invocationCounter": "13",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:49:59.297Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "14",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:49:59.506Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "14",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:50:01.669Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "15",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:50:01.917Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "15",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:50:05.142Z",
+      "direction": "request",
+      "method": "Cashout",
+      "invocationCounter": "16",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:50:05.740Z",
+      "direction": "response",
+      "method": "Cashout",
+      "invocationCounter": "16",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "PlayerInfo",
+        "BetAmount",
+        "WinAmount",
+        "Multiplayer"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:50:10.670Z",
+      "direction": "request",
+      "method": "Bet",
+      "invocationCounter": "17",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:50:11.255Z",
+      "direction": "response",
+      "method": "Bet",
+      "invocationCounter": "17",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:50:13.902Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "18",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:50:14.128Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "18",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    },
+    {
+      "at": "2026-11-29T01:50:16.821Z",
+      "direction": "request",
+      "method": "MakeMove",
+      "invocationCounter": "19",
+      "transport": "websocket"
+    },
+    {
+      "at": "2026-11-29T01:50:17.124Z",
+      "direction": "response",
+      "method": "MakeMove",
+      "invocationCounter": "19",
+      "transport": "websocket",
+      "hasResult": true,
+      "hasError": false,
+      "resultKeys": [
+        "BetAmount",
+        "CurrentPosition",
+        "IsWin",
+        "IsMaxWinStep",
+        "AvailableAmount",
+        "WinAmount",
+        "Boosts",
+        "IsBoostActivated",
+        "Multipliers",
+        "IsGift",
+        "GiftSpinCount",
+        "GiftSpinAmount",
+        "GiftSpinTotalWin",
+        "GiftSpinTotalCreditWin",
+        "GiftSpinsStartAmount",
+        "GiftStarted",
+        "DisableCashGame"
+      ]
+    }
+  ],
+  "missingPublicAssets": [],
+  "acceptedRounds": 6,
+  "attemptedPlayTouches": 6,
+  "stopReason": "Time budget reached before another round",
+  "playerActions": 0,
+  "paidActions": 0,
+  "autoplayStartActions": 0,
+  "launcher": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=MineIsland2&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+  "framePath": "https://eu-server.ssgportal.com/Games/Mobile/OtherGames/MineIsland2/Board.aspx",
+  "initial": {
+    "at": "2026-11-29T01:49:11.337Z",
+    "dmo": true,
+    "mode": "EASY",
+    "balance": "20,000.00",
+    "bet": "0.10",
+    "label": "PLAY",
+    "startClass": "start-button sprite press-and-hold",
+    "collectClass": "collect-button sprite",
+    "collectValue": "0",
+    "canStart": true,
+    "canMove": false,
+    "canCollect": false,
+    "native": {
+      "betIsActive": false,
+      "betIsavailable": true,
+      "isAvailableMakeMove": false,
+      "isJumpButton": false,
+      "currentPositionIndex": 1,
+      "currentWinValue": 0,
+      "isCashout": false,
+      "isWin": false,
+      "isActiveAutoplay": false,
+      "portalAnimationActive": false,
+      "isMaxWin": false
+    },
+    "animation": {
+      "timeScale": 1,
+      "tracks": [
+        {
+          "name": "Jump1frame",
+          "trackTime": 0.1,
+          "animationEnd": 0,
+          "loop": false
+        }
+      ]
+    }
+  },
+  "final": {
+    "at": "2026-11-29T01:50:20.860Z",
+    "dmo": true,
+    "mode": "EASY",
+    "balance": "19,999.85",
+    "bet": "0.10",
+    "label": "PLAY",
+    "startClass": "start-button sprite press-and-hold",
+    "collectClass": "collect-button sprite",
+    "collectValue": "0.22",
+    "canStart": true,
+    "canMove": false,
+    "canCollect": false,
+    "native": {
+      "betIsActive": false,
+      "betIsavailable": true,
+      "isAvailableMakeMove": false,
+      "isJumpButton": false,
+      "currentPositionIndex": 1,
+      "currentWinValue": 0,
+      "isCashout": false,
+      "isWin": false,
+      "isActiveAutoplay": false,
+      "portalAnimationActive": false,
+      "isMaxWin": false
+    },
+    "animation": {
+      "timeScale": 1,
+      "tracks": [
+        {
+          "name": "Jump1frame",
+          "trackTime": 0.2,
+          "animationEnd": 0,
+          "loop": false
+        }
+      ]
+    }
+  },
+  "nativeAudit": {
+    "invocations": [
+      {
+        "method": "bet",
+        "at": "2026-11-29T01:49:13.037Z",
+        "context": {
+          "round": 1,
+          "action": 1,
+          "label": "PLAY"
+        },
+        "status": "resolved",
+        "stake": 0.1,
+        "completedAt": "2026-11-29T01:49:13.321Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:49:16.323Z",
+        "context": {
+          "round": 1,
+          "action": 2,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:49:16.807Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:49:19.359Z",
+        "context": {
+          "round": 1,
+          "action": 3,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:49:19.626Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "cashout",
+        "at": "2026-11-29T01:49:22.286Z",
+        "context": {
+          "round": 1,
+          "action": 4,
+          "label": "COLLECT"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:49:22.570Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "bet",
+        "at": "2026-11-29T01:49:27.462Z",
+        "context": {
+          "round": 2,
+          "action": 1,
+          "label": "PLAY"
+        },
+        "status": "resolved",
+        "stake": 0.1,
+        "completedAt": "2026-11-29T01:49:28.011Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "bet",
+        "at": "2026-11-29T01:49:31.990Z",
+        "context": {
+          "round": 3,
+          "action": 1,
+          "label": "PLAY"
+        },
+        "status": "resolved",
+        "stake": 0.1,
+        "completedAt": "2026-11-29T01:49:32.229Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:49:35.062Z",
+        "context": {
+          "round": 3,
+          "action": 2,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:49:35.547Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:49:37.815Z",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:49:38.479Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "bet",
+        "at": "2026-11-29T01:49:43.227Z",
+        "context": {
+          "round": 4,
+          "action": 1,
+          "label": "PLAY"
+        },
+        "status": "resolved",
+        "stake": 0.1,
+        "completedAt": "2026-11-29T01:49:43.695Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:49:45.675Z",
+        "context": {
+          "round": 4,
+          "action": 2,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:49:45.909Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:49:48.491Z",
+        "context": {
+          "round": 4,
+          "action": 3,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:49:48.718Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "cashout",
+        "at": "2026-11-29T01:49:51.495Z",
+        "context": {
+          "round": 4,
+          "action": 4,
+          "label": "COLLECT"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:49:51.845Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "bet",
+        "at": "2026-11-29T01:49:56.562Z",
+        "context": {
+          "round": 5,
+          "action": 1,
+          "label": "PLAY"
+        },
+        "status": "resolved",
+        "stake": 0.1,
+        "completedAt": "2026-11-29T01:49:57.119Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:49:59.295Z",
+        "context": {
+          "round": 5,
+          "action": 2,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:49:59.504Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:50:01.662Z",
+        "context": {
+          "round": 5,
+          "action": 3,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:50:01.910Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "cashout",
+        "at": "2026-11-29T01:50:05.135Z",
+        "context": {
+          "round": 5,
+          "action": 4,
+          "label": "COLLECT"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:50:05.731Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "bet",
+        "at": "2026-11-29T01:50:10.663Z",
+        "context": {
+          "round": 6,
+          "action": 1,
+          "label": "PLAY"
+        },
+        "status": "resolved",
+        "stake": 0.1,
+        "completedAt": "2026-11-29T01:50:11.244Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:50:13.894Z",
+        "context": {
+          "round": 6,
+          "action": 2,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:50:14.122Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      },
+      {
+        "method": "makeMove",
+        "at": "2026-11-29T01:50:16.815Z",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        },
+        "status": "resolved",
+        "completedAt": "2026-11-29T01:50:17.118Z",
+        "responseRecordedIn": "rounds.actions.receipt"
+      }
+    ],
+    "sounds": [
+      {
+        "at": "2026-11-29T01:49:14.369Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 1,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:14.982Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 1,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:15.370Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 1,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:15.370Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3",
+        "context": {
+          "round": 1,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:16.081Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 1,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:16.082Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3",
+        "context": {
+          "round": 1,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:17.023Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 1,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:17.668Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 1,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:18.531Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 1,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:18.895Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 1,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:19.628Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 1,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:20.095Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 1,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:21.025Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 1,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:21.645Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 1,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:23.621Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Win.mp3",
+        "context": {
+          "round": 1,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:24.679Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Win.mp3",
+        "context": {
+          "round": 1,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:28.500Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 2,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:28.894Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 2,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:29.139Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 2,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:29.865Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 2,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:29.866Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Lose.mp3",
+        "context": {
+          "round": 2,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:31.133Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Lose.mp3",
+        "context": {
+          "round": 2,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:33.011Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 3,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:33.256Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 3,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:33.806Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 3,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:33.806Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3",
+        "context": {
+          "round": 3,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:34.351Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 3,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:34.590Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3",
+        "context": {
+          "round": 3,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:35.779Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 3,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:36.119Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 3,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:36.517Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 3,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:36.926Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/PlatformCrack.mp3",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:36.926Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:38.615Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/PlatformCrack.mp3",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:38.976Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:39.233Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:39.835Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:40.238Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:40.523Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Lose.mp3",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:41.676Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Lose.mp3",
+        "context": {
+          "round": 3,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:43.910Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 4,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:44.237Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 4,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:44.830Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 4,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:44.830Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3",
+        "context": {
+          "round": 4,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:44.830Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/PlatformCrack.mp3",
+        "context": {
+          "round": 4,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:45.437Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 4,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:45.908Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3",
+        "context": {
+          "round": 4,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:46.155Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/PlatformCrack.mp3",
+        "context": {
+          "round": 4,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:46.155Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 4,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:46.623Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 4,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:47.127Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 4,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:47.491Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 4,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:49.442Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 4,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:49.682Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 4,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:50.226Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 4,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:50.784Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 4,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:52.538Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Win.mp3",
+        "context": {
+          "round": 4,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:53.651Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Win.mp3",
+        "context": {
+          "round": 4,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:57.660Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 5,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:57.876Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 5,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:58.328Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 5,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:58.735Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 5,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:49:59.506Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 5,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:00.077Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 5,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:00.437Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 5,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:00.904Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 5,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:02.458Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 5,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:03.041Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 5,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:03.603Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 5,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:03.603Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/PlatformCrack.mp3",
+        "context": {
+          "round": 5,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:04.027Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 5,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:05.006Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/PlatformCrack.mp3",
+        "context": {
+          "round": 5,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:05.905Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Win.mp3",
+        "context": {
+          "round": 5,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:07.295Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Win.mp3",
+        "context": {
+          "round": 5,
+          "action": 4,
+          "label": "COLLECT"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:11.831Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 6,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:12.253Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 6,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:12.493Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 6,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:12.493Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3",
+        "context": {
+          "round": 6,
+          "action": 1,
+          "label": "PLAY"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:13.319Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "context": {
+          "round": 6,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:13.630Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3",
+        "context": {
+          "round": 6,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:14.360Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 6,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:14.998Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 6,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:15.377Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 6,
+          "action": 2,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:15.805Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/AllCharge.mp3",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:15.953Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:17.626Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/AllCharge.mp3",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:17.761Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:18.177Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:18.777Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:19.068Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:19.226Z",
+        "event": "native_play",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Lose.mp3",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        }
+      },
+      {
+        "at": "2026-11-29T01:50:20.501Z",
+        "event": "native_end",
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Lose.mp3",
+        "context": {
+          "round": 6,
+          "action": 3,
+          "label": "JUMP"
+        }
+      }
+    ],
+    "loadedAudio": [
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Background.mp3",
+        "state": "loaded",
+        "playing": true
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Jump.mp3",
+        "state": "loaded",
+        "playing": false
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 1.mp3",
+        "state": "loaded",
+        "playing": false
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Charge.mp3",
+        "state": "loaded",
+        "playing": false
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 2.mp3",
+        "state": "loaded",
+        "playing": false
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Platform 3.mp3",
+        "state": "loaded",
+        "playing": false
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Win.mp3",
+        "state": "loaded",
+        "playing": false
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/Lose.mp3",
+        "state": "loaded",
+        "playing": false
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/PlatformCrack.mp3",
+        "state": "loaded",
+        "playing": false
+      },
+      {
+        "src": "https://static.ssg-public.com/cache/b27/Games/Content/MineIsland2/Sound/AllCharge.mp3",
+        "state": "loaded",
+        "playing": false
+      }
+    ]
+  },
+  "finishedAt": "2026-11-29T01:50:21.719Z",
+  "elapsedMs": 76473
+}

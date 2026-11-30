@@ -1,0 +1,107 @@
+{
+  "schema": "zplay.mineisland2.rounds-images-verification/v1",
+  "checkedAt": "2026-11-29T02:04:31.561783+00:00",
+  "allChecksPassed": true,
+  "checks": [
+    {
+      "name": "prevalidate_archive_and_all_three_members",
+      "passed": true,
+      "decodedBytes": 160433
+    },
+    {
+      "name": "full_restore_is_byte_identical_to_all_three_original_JPEGs",
+      "passed": true,
+      "writtenFiles": 3
+    },
+    {
+      "name": "identical_existing_files_are_unchanged",
+      "passed": true,
+      "writtenFiles": 0,
+      "unchangedFiles": 3
+    },
+    {
+      "name": "all_targets_preflighted_before_writing_and_mismatch_refused",
+      "passed": true,
+      "mismatchLeftUnchanged": true,
+      "earlierMissingFileNotCreated": true
+    },
+    {
+      "name": "all_eight_original_round_evidence_files_unchanged",
+      "passed": true
+    },
+    {
+      "name": "frozen_exact72_index_and_original_Mine_media_ZIP_unchanged",
+      "passed": true
+    }
+  ],
+  "facts": {
+    "acceptedRounds": 6,
+    "acceptedPlayActions": 6,
+    "acceptedJumpActions": 10,
+    "acceptedCollectActions": 3,
+    "nativeRejectedActions": 0,
+    "uncertainActions": 0,
+    "currency": "DMO",
+    "initialBalanceCents": 2000000,
+    "stakeCents": 60,
+    "cashoutCreditCents": 45,
+    "finalBalanceCents": 1999985,
+    "allRoundsSettled": true,
+    "finalNativeLabel": "PLAY",
+    "playerActions": 0,
+    "paidETBActions": 0,
+    "autoplayStarts": 0,
+    "portalBehaviorVerified": false,
+    "done": false,
+    "queueAdvanced": false,
+    "stopReason": "Time budget reached before another round"
+  },
+  "archive": {
+    "path": "mineisland2-six-round-images.json",
+    "bytes": 215765,
+    "sha256": "df4ac044e840806039475024748ad2ae764fe787c9d3f37288266a6070085f47",
+    "expectedGitBlobSha1": "ab8f231725e3892d2c8b52c17617081acb2cd12c"
+  },
+  "filePins": [
+    {
+      "path": "mineisland2-six-round-images.json",
+      "bytes": 215765,
+      "sha256": "df4ac044e840806039475024748ad2ae764fe787c9d3f37288266a6070085f47",
+      "expectedGitBlobSha1": "ab8f231725e3892d2c8b52c17617081acb2cd12c"
+    },
+    {
+      "path": "index.json",
+      "bytes": 2581,
+      "sha256": "39ec739b1bee0eb0bb3f763e5540d72de74af3fff7d3311eccbffe6848f0e67f",
+      "expectedGitBlobSha1": "199e2d6db80b0bff955402e121a2f36dcbd66a4f"
+    },
+    {
+      "path": "restore.mjs",
+      "bytes": 7923,
+      "sha256": "97ad193360778a89f016945d980265baa6a9eff6938192ea94853c3a603fbc1e",
+      "expectedGitBlobSha1": "2da81e82027905b3e018ff4f15f6960c24a43ab1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2071,
+      "sha256": "8f733997ed90ce02861a0cb009c5a69ee3c23b2ab6841daef5dea4d8d1243f24",
+      "expectedGitBlobSha1": "aae9401e08c12e8176954f37efd8bd6717724de3"
+    }
+  ],
+  "retainedSourcePins": [
+    {
+      "path": "index.json",
+      "bytes": 109441,
+      "sha256": "7c07d379f47539b61a416e2f37890799ae59e382f4ff768ec710443242a7c921"
+    },
+    {
+      "path": "source-archives/mineisland2/mineisland2-public-media.zip",
+      "bytes": 8170127,
+      "sha256": "f74bdbf4cfb72c8a712707c09478bc74442b7ce3276457837f90c27c684c2c05"
+    }
+  ],
+  "temporaryVerificationFilesRemoved": true,
+  "browserActions": 0,
+  "gitCalls": 0,
+  "scope": "Only new rounds-evidence/git-media/ files were created."
+}

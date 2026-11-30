@@ -1,0 +1,166 @@
+{
+  "schema": "zplay.account-test.source-boundary/v1",
+  "recorded_at": "2026-11-29T01:14:28.344095+00:00",
+  "repository": "lacasoadmine-star/https-github.com-new",
+  "result": "exact_account_test_backend_source_not_found_within_bounded_authorized_search",
+  "scope": "Read-only repository branch/commit searches and exact identifier/hash default-branch artifact searches. No new broad recursive history/tree scan; no environment values, backend calls, or remote mutations.",
+  "searches": [
+    {
+      "kind": "branch",
+      "query": "account-test",
+      "status": "fulfilled",
+      "is_error": false,
+      "count": 0,
+      "cursor": null,
+      "scope": "repository branches or indexed commit messages"
+    },
+    {
+      "kind": "branch",
+      "query": "NewMachineAccountTest",
+      "status": "fulfilled",
+      "is_error": false,
+      "count": 0,
+      "cursor": null,
+      "scope": "repository branches or indexed commit messages"
+    },
+    {
+      "kind": "commit",
+      "query": "\"account-test\"",
+      "status": "fulfilled",
+      "is_error": false,
+      "count": 0,
+      "cursor": null,
+      "scope": "repository branches or indexed commit messages"
+    },
+    {
+      "kind": "commit",
+      "query": "NewMachineAccountTest",
+      "status": "fulfilled",
+      "is_error": false,
+      "count": 0,
+      "cursor": null,
+      "scope": "repository branches or indexed commit messages"
+    },
+    {
+      "kind": "commit",
+      "query": "\"account test\"",
+      "status": "fulfilled",
+      "is_error": false,
+      "count": 0,
+      "cursor": null,
+      "scope": "repository branches or indexed commit messages"
+    },
+    {
+      "kind": "code",
+      "query": "installNewMachineAccountTest",
+      "status": "fulfilled",
+      "is_error": false,
+      "count": 0,
+      "cursor": null,
+      "scope": "default branch"
+    },
+    {
+      "kind": "code",
+      "query": "b695cd2e4c07bfb3ad2c2e6dce8ab911226e3421e9fb3dcba18ab5b939e6546c",
+      "status": "fulfilled",
+      "is_error": false,
+      "count": 0,
+      "cursor": null,
+      "scope": "default branch"
+    }
+  ],
+  "search_limits": [
+    "Commit search matches indexed commit messages, not arbitrary historic file contents.",
+    "Default-branch code search does not establish absence from every historical ref.",
+    "No search result supplied an exact candidate branch, commit or artifact for a further tree/source read.",
+    "Prior cached 103-branch inventory was filtered locally by name only; this task did not rescan those refs."
+  ],
+  "gateway": {
+    "scratch_path": "/workspace/scratch/468f357276da/read-only-player-source/account-test-gateway.mjs",
+    "scratch_bytes": 11306,
+    "scratch_sha256": "8a4bbcff13f9f7684e85e64f70a9f5326ea8a7de27138bec4eb09337ef8e2089",
+    "actual_worker_bytes": 11305,
+    "actual_worker_sha256": "8c10d116aa4684ced64055f26953dcaeb49b19cd80e72910a36a533c09d87988",
+    "newline_caveat": "Scratch capture appends exactly one LF; removing only that final byte reproduces the parent-supplied actual Worker module pin. This task did not fetch the live module again.",
+    "release": "account-test-20261118-r1",
+    "api_prefix": "/api/account-test/",
+    "backend_prefix": "/v2/account-test/",
+    "default_enabled_games": [
+      "zplay_multi_hot_20_native"
+    ],
+    "allowlist_behavior": "Health lists the Worker enabled set. Session returns the intersection of that set with upstream data.games. Open/action/state/history reject game IDs outside the Worker enabled set.",
+    "inference_limit": "An M20-only Worker health/session result does not prove the complete backend allowlist is M20-only."
+  },
+  "retained_backend_loader": {
+    "path": "/workspace/scratch/9a8b0ddfa7e7/live-recovery/railway-native-family-runtime.mjs",
+    "bytes": 101253,
+    "sha256": "65561fc4326b3b75f39b759229ca60027cd150f587b6873faed859d3bf133275",
+    "account_test_r1": {
+      "decoded_bundle_bytes": 129248,
+      "decoded_bundle_sha256": "b695cd2e4c07bfb3ad2c2e6dce8ab911226e3421e9fb3dcba18ab5b939e6546c",
+      "entry": "account-test-r1/install.mjs",
+      "installer": "installNewMachineAccountTest(retainedApplication, app.existingLibraryDependencies)",
+      "source_parts": [
+        {
+          "name": "ZPLAY_ACCOUNT_TEST_R1_00",
+          "encoded_chars": 24000,
+          "sha256": "cdc07ba71cf058936363d4a6127c787912a22e3d9a4a294c1528f5cf9392d452"
+        },
+        {
+          "name": "ZPLAY_ACCOUNT_TEST_R1_01",
+          "encoded_chars": 9768,
+          "sha256": "8f89680dc68a609e2e92cf02b831bd724066c0d4f790ff88012183304b0d3eef"
+        }
+      ]
+    },
+    "account_test_ways_r3": {
+      "decoded_bundle_bytes": 54646,
+      "decoded_bundle_sha256": "ead26ed87faeeb0e20514b8972c4b4ded364d170d44e11a41a196521b103034b",
+      "entry": "account-test-ways-r3/install-ways.mjs",
+      "installer": "installWaysAccountTest(accountTestApplication, app.existingLibraryDependencies)"
+    },
+    "boundary": "The wrapper exposes bundle pins and installer entry names. Its source does not expose the unpacked account-test module manifest/model registry. Source-part values were not accessed."
+  },
+  "existing_read_only_session_evidence": {
+    "path": "codex-work/resume72-20261129/release/account-test-discovery-491.json",
+    "mode": "test",
+    "currency": "ETB",
+    "cashWalletUsed": false,
+    "visible_game_intersection": [
+      "zplay_multi_hot_20_native"
+    ],
+    "financial_mutations": 0
+  },
+  "habesha_model_identity": {
+    "current_game_id": "habesha_fortune_5_native",
+    "math_version": "2026-11-19-habesha-native-v1",
+    "engine_version": "superwin-native72-line-v1",
+    "math_sha256": "9b9ce28d00e73c55df5bfc6c36fb856c7c9f0e754480c64be16bb96a43c02881",
+    "different_retained_native_family_id": "habeshafortune5_native",
+    "different_retained_native_family_version": "superwin-habeshafortune5-2-etb1-40000-v1",
+    "identity_rule": "These are distinct model identities. Renaming/substituting the native-family model does not establish current native72 compatibility."
+  },
+  "actionable_boundary": {
+    "can_open_current_habesha_now": "Not established: existing Worker list excludes current Habesha and exact backend account-test model registry/source is not recovered.",
+    "next_safe_source_step": "Obtain the already-existing source artifact whose decoded bytes match the pinned 129248-byte account-test bundle, including its internal manifest. Inspect its model registry, spin/gamble contract and test-account isolation before proposing any code change.",
+    "conditional_extension": "If exact current Habesha model support is present, align the existing backend and Worker allowlists. If absent, implement and verify a dedicated adapter inside the existing account-test service, preserving the current native math and test accounting. No extension has been implemented or deployed.",
+    "not_sufficient": "Changing only the Worker allowlist, relabeling another Habesha model, or interpreting current normal slots balance as test credit."
+  },
+  "changes": {
+    "local_artifact_only": "codex-work/resume72-20261129/release/account-test-source-boundary.json",
+    "source_edits": 0,
+    "environment_value_reads": 0,
+    "remote_mutations": 0,
+    "paid_rounds": 0,
+    "popx_server_changed": false,
+    "publisher_changed": false
+  },
+  "continuitySourceFollowup": {
+    "checkedAt": "2026-11-29T01:26:04.839432+00:00",
+    "method": "Targeted personal-context search for the exact account-test-r1/ways-r3 installer and bundle pin, plus a native nine-symbol-plus-coin PopX shared-round authority.",
+    "exactSourceRecovered": false,
+    "outcome": "Retrieved prior project references and constraints, but no exact source artifact, commit/path or restore location for those modules. Earlier default-branch/commit/branch searches remain bounded evidence, not proof of absence from all history.",
+    "newAccessBypass": false,
+    "credentialValuesRetrieved": false
+  }
+}

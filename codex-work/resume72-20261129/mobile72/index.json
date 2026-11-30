@@ -1,0 +1,2494 @@
+{
+  "schema": "zplay.mobile72.source-index/v1",
+  "scope": "Exact existing 72-game queue; preparation does not advance acceptance.",
+  "inputPins": [
+    {
+      "path": "codex-work/resume72-20261129/roster-source-audit.json",
+      "bytes": 237010,
+      "sha256": "790e4cbc944d3b49a854a40433fbbb084bc8314546150fb0599c8c57e71b859c"
+    },
+    {
+      "path": "codex-work/resume72-20261129/execution-ledger.json",
+      "bytes": 11400,
+      "sha256": "dec3a94c4e291366ac4f2b9d18a1a9d7c0af64a6b9ab54288fe8b4d5ccab1ab1"
+    },
+    {
+      "path": "codex-work/resume72-20261129/next-queue-source-inventory.json",
+      "bytes": 4895,
+      "sha256": "aa710bd7a594eeda2e4640b2ae6529673896b4d0b81dac5ca5de046bb721eb07"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/source-overrides.json",
+      "bytes": 7475,
+      "sha256": "e080f30a1969bbd05c09a1e8500bbc91023dffbec8afb4627fc17ac609653cea"
+    }
+  ],
+  "executionOrder": [
+    "Habesha Fortune 5",
+    "PopX",
+    "Mine Island2",
+    "New Era of JetX",
+    "BalloonX",
+    "Plinko X Classic",
+    "Propel X",
+    "World Champion X",
+    "Power of Tiger",
+    "Multi Fruits Charging Wilds",
+    "Gems Crown Charging Wilds",
+    "Gates of Merlyn",
+    "Chicken Ways",
+    "Dice Jungle",
+    "Multi Hot 5 Wild",
+    "Cheesy Road",
+    "Fortune Catch",
+    "Multi Hot 20",
+    "Cheesy Road Classic",
+    "Multi Hot 10",
+    "Multi Hot 40",
+    "Coins Of Atlantis",
+    "Multi Hot 100",
+    "Multi Hot Wild Ways",
+    "Bottle Mania",
+    "Multi Hot 5 Burn Wilds",
+    "Chicken Highway",
+    "Multi Hot 5 Deluxe",
+    "CarX",
+    "Cai Balao Cappadocia",
+    "Multi Hot Wheel",
+    "Jingle Bell Bonanza",
+    "Multi Hot 5 Super Wilds",
+    "Balloon",
+    "Plinko X",
+    "Helicopter X",
+    "Safari Simba",
+    "Mine Island",
+    "Multi Hot Ways",
+    "Football X",
+    "Burning Ice 40",
+    "Mariachi Coins",
+    "4 Bonuses Bonanza",
+    "Cricket X",
+    "Burning Ice",
+    "CricketerX",
+    "Wheel Of Destiny",
+    "Wild Multi Stars",
+    "Crash Duel",
+    "Genie’s Bonanza",
+    "Bonus Time",
+    "Farm’s Fortune",
+    "Mad Slot",
+    "AviaStar",
+    "Smash X",
+    "Tower X",
+    "Hot Samba",
+    "Wilds and Gods",
+    "Bao Slot 5X",
+    "Jungle Sisters",
+    "Boka Jamba 10",
+    "Jungle Sisters Deluxe",
+    "Dragon’s Code",
+    "Dracula’s Fortune",
+    "Book of Futuria",
+    "Book of Bonanza",
+    "Sugar Fiesta",
+    "Vampires",
+    "Burning Ice 10",
+    "Roll X",
+    "Double X",
+    "Samurai"
+  ],
+  "activeAcceptanceGameAtIndex": "Habesha Fortune 5",
+  "activeNextGameAtIndex": "PopX",
+  "completionClaim": false,
+  "games": [
+    {
+      "executionOrdinal": 1,
+      "requestedOrdinal": 42,
+      "name": "Habesha Fortune 5",
+      "sourceKey": "habeshafortune5",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/01-habeshafortune5",
+      "done": false,
+      "executionStateAtIndex": "PUBLISHED_R3_LIVE_CONTROLS_VERIFIED",
+      "indexStatus": "EXISTING_PHONE_EVIDENCE_LINKED",
+      "gameIds": {
+        "historicalBackend": "habesha_fortune_5_native",
+        "reservedNew": null
+      },
+      "routes": {
+        "historicalAccount": "/games/habesha_fortune_5_native",
+        "reservedNew": null,
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/hab",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=HabeshaFortune5&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 1,
+      "nativeInventoryCount": 1,
+      "phoneEvidenceCount": 2,
+      "detail": "codex-work/resume72-20261129/mobile72/games/01-habeshafortune5/index.json"
+    },
+    {
+      "executionOrdinal": 2,
+      "requestedOrdinal": 1,
+      "name": "PopX",
+      "sourceKey": "popx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/02-popx",
+      "done": false,
+      "executionStateAtIndex": "DEDICATED_UI_AND_SETTLEMENT_TESTED_MOBILE_VISUAL_CORRECTION_IN_PROGRESS",
+      "indexStatus": "EXISTING_PHONE_EVIDENCE_LINKED",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_popx_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/popx/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/popx",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=PopX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 1,
+      "nativeInventoryCount": 3,
+      "phoneEvidenceCount": 2,
+      "detail": "codex-work/resume72-20261129/mobile72/games/02-popx/index.json"
+    },
+    {
+      "executionOrdinal": 3,
+      "requestedOrdinal": 2,
+      "name": "Mine Island2",
+      "sourceKey": "mineisland2",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/03-mineisland2",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "CURRENT_MOBILE_MEDIA_COLLECTED",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_mine_island2_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/mine-island2/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/mine-island2",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=MineIsland2&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": true,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": true,
+        "currentVerification": {
+          "page": "https://www.smartsoftgaming.com/games/mine-island2",
+          "pageVerified": "2026-11-29",
+          "webReference": "turn494913532view0",
+          "demoLinkObservedOnPage": true,
+          "launcher": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=MineIsland2&Lang=en&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Token=DEMO",
+          "mobileFrame": "https://eu-server.ssgportal.com/Games/Mobile/OtherGames/MineIsland2/Board.aspx"
+        },
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 1,
+      "phoneEvidenceCount": 2,
+      "detail": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/index.json"
+    },
+    {
+      "executionOrdinal": 4,
+      "requestedOrdinal": 3,
+      "name": "New Era of JetX",
+      "sourceKey": "neweraofjetx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/04-neweraofjetx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_new_era_of_jetx_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/new-era-of-jetx/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/jetx",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=JetXNew&GameName=JetX&Token=DEMO_EXH&PortalName=DEMO",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/04-neweraofjetx/index.json"
+    },
+    {
+      "executionOrdinal": 5,
+      "requestedOrdinal": 4,
+      "name": "BalloonX",
+      "sourceKey": "balloonx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/05-balloonx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_balloonx_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/balloonx/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/balloonx",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameName=BalloonX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/05-balloonx/index.json"
+    },
+    {
+      "executionOrdinal": 6,
+      "requestedOrdinal": 5,
+      "name": "Plinko X Classic",
+      "sourceKey": "plinkoxclassic",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/06-plinkoxclassic",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_plinko_x_classic_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/plinko-x-classic/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/plinko-x-classic",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=PlinkoXClassic&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/06-plinkoxclassic/index.json"
+    },
+    {
+      "executionOrdinal": 7,
+      "requestedOrdinal": 6,
+      "name": "Propel X",
+      "sourceKey": "propelx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/07-propelx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_propel_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/propel-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/propel-x",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=PropelX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/07-propelx/index.json"
+    },
+    {
+      "executionOrdinal": 8,
+      "requestedOrdinal": 7,
+      "name": "World Champion X",
+      "sourceKey": "worldchampionx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/08-worldchampionx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_world_champion_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/world-champion-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/world-champion-x",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=WorldChampionX&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/08-worldchampionx/index.json"
+    },
+    {
+      "executionOrdinal": 9,
+      "requestedOrdinal": 8,
+      "name": "Power of Tiger",
+      "sourceKey": "poweroftiger",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/09-poweroftiger",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_power_of_tiger_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/power-of-tiger/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/power-of-tiger",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=PowerOfTiger&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/09-poweroftiger/index.json"
+    },
+    {
+      "executionOrdinal": 10,
+      "requestedOrdinal": 9,
+      "name": "Multi Fruits Charging Wilds",
+      "sourceKey": "multifruitschargingwilds",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/10-multifruitschargingwilds",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_fruits_charging_wilds_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/multi-fruits-charging-wilds/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-fruits-charging-wilds",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiFruitsChargingWilds&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/10-multifruitschargingwilds/index.json"
+    },
+    {
+      "executionOrdinal": 11,
+      "requestedOrdinal": 10,
+      "name": "Gems Crown Charging Wilds",
+      "sourceKey": "gemscrownchargingwilds",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/11-gemscrownchargingwilds",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_gems_crown_charging_wilds_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/gems-crown-charging-wilds/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/gems-crown-charging-wilds",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=GemsCrownChargingWilds&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/11-gemscrownchargingwilds/index.json"
+    },
+    {
+      "executionOrdinal": 12,
+      "requestedOrdinal": 11,
+      "name": "Gates of Merlyn",
+      "sourceKey": "gatesofmerlyn",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/12-gatesofmerlyn",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_gates_of_merlyn_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/gates-of-merlyn/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/gates-of-merlyn",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=GatesOfMerlyn&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/12-gatesofmerlyn/index.json"
+    },
+    {
+      "executionOrdinal": 13,
+      "requestedOrdinal": 12,
+      "name": "Chicken Ways",
+      "sourceKey": "chickenways",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/13-chickenways",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_chicken_ways_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/chicken-ways/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/chicken-ways",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=Chickenways&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/13-chickenways/index.json"
+    },
+    {
+      "executionOrdinal": 14,
+      "requestedOrdinal": 13,
+      "name": "Dice Jungle",
+      "sourceKey": "dicejungle",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/14-dicejungle",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_dice_jungle_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/dice-jungle/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/dice-jungle",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=DiceJungle&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/14-dicejungle/index.json"
+    },
+    {
+      "executionOrdinal": 15,
+      "requestedOrdinal": 14,
+      "name": "Multi Hot 5 Wild",
+      "sourceKey": "multihot5wild",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/15-multihot5wild",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_hot_5_wild_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/multihot5wild_native",
+        "reservedNew": "/new-games72/multi-hot-5-wild/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-5-wild",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MultiHot5Wild&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 1,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/15-multihot5wild/index.json"
+    },
+    {
+      "executionOrdinal": 16,
+      "requestedOrdinal": 15,
+      "name": "Cheesy Road",
+      "sourceKey": "cheesyroad",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/16-cheesyroad",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_cheesy_road_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/cheesy-road/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/cheesy-road",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=CheesyRoad&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/16-cheesyroad/index.json"
+    },
+    {
+      "executionOrdinal": 17,
+      "requestedOrdinal": 16,
+      "name": "Fortune Catch",
+      "sourceKey": "fortunecatch",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/17-fortunecatch",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_fortune_catch_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/fortune-catch/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/fortune-catch",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=FortuneCatch&Token=DEMO&PortalName=DEMO",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/17-fortunecatch/index.json"
+    },
+    {
+      "executionOrdinal": 18,
+      "requestedOrdinal": 17,
+      "name": "Multi Hot 20",
+      "sourceKey": "multihot20",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/18-multihot20",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_hot_20_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/multi-hot-20/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-20",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot20&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 4,
+      "nativeInventoryCount": 2,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/18-multihot20/index.json"
+    },
+    {
+      "executionOrdinal": 19,
+      "requestedOrdinal": 18,
+      "name": "Cheesy Road Classic",
+      "sourceKey": "cheesyroadclassic",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/19-cheesyroadclassic",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_cheesy_road_classic_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/cheesy-road-classic/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/cheesy-road-classic",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=CheesyRoadClassic&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/19-cheesyroadclassic/index.json"
+    },
+    {
+      "executionOrdinal": 20,
+      "requestedOrdinal": 19,
+      "name": "Multi Hot 10",
+      "sourceKey": "multihot10",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/20-multihot10",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "EXISTING_PHONE_EVIDENCE_LINKED",
+      "gameIds": {
+        "historicalBackend": "fresh_multihot10",
+        "reservedNew": "zplay72_multi_hot_10_v1"
+      },
+      "routes": {
+        "historicalAccount": "/zplay74/multi-hot-10/",
+        "reservedNew": "/new-games72/multi-hot-10/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-10-2",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot10&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Current official page/Google redirect was observed in live-next-pair-evidence/current-official-next-pair-findings.json; not freshly reopened by this indexer.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 3,
+      "nativeInventoryCount": 1,
+      "phoneEvidenceCount": 1,
+      "detail": "codex-work/resume72-20261129/mobile72/games/20-multihot10/index.json"
+    },
+    {
+      "executionOrdinal": 21,
+      "requestedOrdinal": 20,
+      "name": "Multi Hot 40",
+      "sourceKey": "multihot40",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/21-multihot40",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_hot_40_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/multihot40_native",
+        "reservedNew": "/new-games72/multi-hot-40/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-40",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot40&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 1,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/21-multihot40/index.json"
+    },
+    {
+      "executionOrdinal": 22,
+      "requestedOrdinal": 21,
+      "name": "Coins Of Atlantis",
+      "sourceKey": "coinsofatlantis",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/22-coinsofatlantis",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_coins_of_atlantis_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/coins-of-atlantis/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/coins-of-atlantis",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=CoinsOfAtlantis&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/22-coinsofatlantis/index.json"
+    },
+    {
+      "executionOrdinal": 23,
+      "requestedOrdinal": 22,
+      "name": "Multi Hot 100",
+      "sourceKey": "multihot100",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/23-multihot100",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_hot_100_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/multihot100_native",
+        "reservedNew": "/new-games72/multi-hot-100/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-100",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot100&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 1,
+      "nativeInventoryCount": 1,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/23-multihot100/index.json"
+    },
+    {
+      "executionOrdinal": 24,
+      "requestedOrdinal": 23,
+      "name": "Multi Hot Wild Ways",
+      "sourceKey": "multihotwildways",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/24-multihotwildways",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_hot_wild_ways_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/multihotwildways_native",
+        "reservedNew": "/new-games72/multi-hot-wild-ways/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-wild-ways",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MultiHotWildWays&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 1,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/24-multihotwildways/index.json"
+    },
+    {
+      "executionOrdinal": 25,
+      "requestedOrdinal": 24,
+      "name": "Bottle Mania",
+      "sourceKey": "bottlemania",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/25-bottlemania",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_bottle_mania_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/bottle-mania/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/bottle-mania",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/loader.aspx?GameCategory=&GameName=BottleMania&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/25-bottlemania/index.json"
+    },
+    {
+      "executionOrdinal": 26,
+      "requestedOrdinal": 25,
+      "name": "Multi Hot 5 Burn Wilds",
+      "sourceKey": "multihot5burnwilds",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/26-multihot5burnwilds",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_hot_5_burn_wilds_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/multi-hot-5-burn-wilds/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-5-burn-wilds",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MultiHot5BurnWilds&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 2,
+      "nativeInventoryCount": 1,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/26-multihot5burnwilds/index.json"
+    },
+    {
+      "executionOrdinal": 27,
+      "requestedOrdinal": 26,
+      "name": "Chicken Highway",
+      "sourceKey": "chickenhighway",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/27-chickenhighway",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_chicken_highway_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/chicken-highway/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/chicken-highway",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=ChickenHighway&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/27-chickenhighway/index.json"
+    },
+    {
+      "executionOrdinal": 28,
+      "requestedOrdinal": 27,
+      "name": "Multi Hot 5 Deluxe",
+      "sourceKey": "multihot5deluxe",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/28-multihot5deluxe",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "EXISTING_PHONE_EVIDENCE_LINKED",
+      "gameIds": {
+        "historicalBackend": "multi_hot_5_deluxe_native",
+        "reservedNew": "zplay72_multi_hot_5_deluxe_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/multi_hot_5_deluxe_native",
+        "reservedNew": "/new-games72/multi-hot-5-deluxe/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-5-deluxe",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot5Deluxe&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 2,
+      "nativeInventoryCount": 1,
+      "phoneEvidenceCount": 1,
+      "detail": "codex-work/resume72-20261129/mobile72/games/28-multihot5deluxe/index.json"
+    },
+    {
+      "executionOrdinal": 29,
+      "requestedOrdinal": 28,
+      "name": "CarX",
+      "sourceKey": "carx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/29-carx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_carx_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/carx/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/carx",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=CarX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/29-carx/index.json"
+    },
+    {
+      "executionOrdinal": 30,
+      "requestedOrdinal": 29,
+      "name": "Cai Balao Cappadocia",
+      "sourceKey": "caibalaocappadocia",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/30-caibalaocappadocia",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_cai_balao_cappadocia_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/cai-balao-cappadocia/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/cai-balao-cappadocia",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=CaiBalaoCappadocia&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/30-caibalaocappadocia/index.json"
+    },
+    {
+      "executionOrdinal": 31,
+      "requestedOrdinal": 30,
+      "name": "Multi Hot Wheel",
+      "sourceKey": "multihotwheel",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/31-multihotwheel",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_hot_wheel_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/multi-hot-wheel/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-wheel",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=MultiHotWheel&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/31-multihotwheel/index.json"
+    },
+    {
+      "executionOrdinal": 32,
+      "requestedOrdinal": 31,
+      "name": "Jingle Bell Bonanza",
+      "sourceKey": "jinglebellbonanza",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/32-jinglebellbonanza",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_jingle_bell_bonanza_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/jingle-bell-bonanza/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/jingle-bell-bonanza",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=JingleBellBonanza&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/32-jinglebellbonanza/index.json"
+    },
+    {
+      "executionOrdinal": 33,
+      "requestedOrdinal": 32,
+      "name": "Multi Hot 5 Super Wilds",
+      "sourceKey": "multihot5superwilds",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/33-multihot5superwilds",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_hot_5_super_wilds_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/multihot5superwilds_native",
+        "reservedNew": "/new-games72/multi-hot-5-super-wilds/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-5-super-wilds",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MultiHot5SuperWilds&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 2,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/33-multihot5superwilds/index.json"
+    },
+    {
+      "executionOrdinal": 34,
+      "requestedOrdinal": 33,
+      "name": "Balloon",
+      "sourceKey": "balloon",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/34-balloon",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_balloon_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/balloon_native",
+        "reservedNew": "/new-games72/balloon/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/balloon",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=Balloon&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 1,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/34-balloon/index.json"
+    },
+    {
+      "executionOrdinal": 35,
+      "requestedOrdinal": 34,
+      "name": "Plinko X",
+      "sourceKey": "plinkox",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/35-plinkox",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_plinko_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/plinko-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/plinkox",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=PlinkoX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/35-plinkox/index.json"
+    },
+    {
+      "executionOrdinal": 36,
+      "requestedOrdinal": 35,
+      "name": "Helicopter X",
+      "sourceKey": "helicopterx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/36-helicopterx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_helicopter_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/helicopter-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/helicopter-x",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&GameName=HelicopterX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/36-helicopterx/index.json"
+    },
+    {
+      "executionOrdinal": 37,
+      "requestedOrdinal": 36,
+      "name": "Safari Simba",
+      "sourceKey": "safarisimba",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/37-safarisimba",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "EXISTING_PHONE_EVIDENCE_LINKED",
+      "gameIds": {
+        "historicalBackend": "fresh_safarisimba",
+        "reservedNew": "zplay72_safari_simba_v1"
+      },
+      "routes": {
+        "historicalAccount": "/new74/037-safari-simba/",
+        "reservedNew": "/new-games72/safari-simba/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/safari-simba-2",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=SafariSimba&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 3,
+      "nativeInventoryCount": 2,
+      "phoneEvidenceCount": 1,
+      "detail": "codex-work/resume72-20261129/mobile72/games/37-safarisimba/index.json"
+    },
+    {
+      "executionOrdinal": 38,
+      "requestedOrdinal": 37,
+      "name": "Mine Island",
+      "sourceKey": "mineisland",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/38-mineisland",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_mine_island_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/mine-island/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/mine-island",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=MineIsland&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/38-mineisland/index.json"
+    },
+    {
+      "executionOrdinal": 39,
+      "requestedOrdinal": 38,
+      "name": "Multi Hot Ways",
+      "sourceKey": "multihotways",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/39-multihotways",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_multi_hot_ways_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/multi-hot-ways/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-ways",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHotWays&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/39-multihotways/index.json"
+    },
+    {
+      "executionOrdinal": 40,
+      "requestedOrdinal": 39,
+      "name": "Football X",
+      "sourceKey": "footballx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/40-footballx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_football_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/football-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/fotballx",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=FootballX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/40-footballx/index.json"
+    },
+    {
+      "executionOrdinal": 41,
+      "requestedOrdinal": 40,
+      "name": "Burning Ice 40",
+      "sourceKey": "burningice40",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/41-burningice40",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_burning_ice_40_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/burningice40_native",
+        "reservedNew": "/new-games72/burning-ice-40/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/burning-ice-40",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BlazingHot40&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/41-burningice40/index.json"
+    },
+    {
+      "executionOrdinal": 42,
+      "requestedOrdinal": 41,
+      "name": "Mariachi Coins",
+      "sourceKey": "mariachicoins",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/42-mariachicoins",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_mariachi_coins_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/mariachi-coins/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/mariachi-coins",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MariachiCoins&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/42-mariachicoins/index.json"
+    },
+    {
+      "executionOrdinal": 43,
+      "requestedOrdinal": 43,
+      "name": "4 Bonuses Bonanza",
+      "sourceKey": "4bonusesbonanza",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/43-4bonusesbonanza",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_4_bonuses_bonanza_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/4-bonuses-bonanza/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/4-bonuses-bonanza",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=PlinkoJoker&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/43-4bonusesbonanza/index.json"
+    },
+    {
+      "executionOrdinal": 44,
+      "requestedOrdinal": 44,
+      "name": "Cricket X",
+      "sourceKey": "cricketx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/44-cricketx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_cricket_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/cricket-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/cricket-x",
+        "officialDemo": "http://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&GameName=CricketX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/44-cricketx/index.json"
+    },
+    {
+      "executionOrdinal": 45,
+      "requestedOrdinal": 45,
+      "name": "Burning Ice",
+      "sourceKey": "burningice",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/45-burningice",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_burning_ice_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/burningice_native",
+        "reservedNew": "/new-games72/burning-ice/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/burning-ice-41",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BlazingHot&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/45-burningice/index.json"
+    },
+    {
+      "executionOrdinal": 46,
+      "requestedOrdinal": 46,
+      "name": "CricketerX",
+      "sourceKey": "cricketerx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/46-cricketerx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_cricketerx_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/cricketerx/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/cricketerx",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=CricketerX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/46-cricketerx/index.json"
+    },
+    {
+      "executionOrdinal": 47,
+      "requestedOrdinal": 47,
+      "name": "Wheel Of Destiny",
+      "sourceKey": "wheelofdestiny",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/47-wheelofdestiny",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_wheel_of_destiny_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/wheel-of-destiny/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/wheel-of-destiny",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=WheelofDestiny&Token=DEMO&PortalName=demo&ReturnUrl=http%3A%2F%2Fgoogle.com5",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/47-wheelofdestiny/index.json"
+    },
+    {
+      "executionOrdinal": 48,
+      "requestedOrdinal": 48,
+      "name": "Wild Multi Stars",
+      "sourceKey": "wildmultistars",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/48-wildmultistars",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_wild_multi_stars_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/wild_multi_stars",
+        "reservedNew": "/new-games72/wild-multi-stars/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/wild-multi-stars",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=WildMultiStars&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/48-wildmultistars/index.json"
+    },
+    {
+      "executionOrdinal": 49,
+      "requestedOrdinal": 49,
+      "name": "Crash Duel",
+      "sourceKey": "crashduel",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/49-crashduel",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_crash_duel_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/crash-duel/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/crash-duel",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&GameName=TugOfWar&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/49-crashduel/index.json"
+    },
+    {
+      "executionOrdinal": 50,
+      "requestedOrdinal": 50,
+      "name": "Genie’s Bonanza",
+      "sourceKey": "geniesbonanza",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/50-geniesbonanza",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_genie_s_bonanza_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/genie-s-bonanza/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/genies-bonanza",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=GeniesBonanza&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/50-geniesbonanza/index.json"
+    },
+    {
+      "executionOrdinal": 51,
+      "requestedOrdinal": 51,
+      "name": "Bonus Time",
+      "sourceKey": "bonustime",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/51-bonustime",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_bonus_time_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/bonus-time/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/bonus-time",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=BonusTime&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/51-bonustime/index.json"
+    },
+    {
+      "executionOrdinal": 52,
+      "requestedOrdinal": 52,
+      "name": "Farm’s Fortune",
+      "sourceKey": "farmsfortune",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/52-farmsfortune",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_farm_s_fortune_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/farm-s-fortune/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/farms-fortune-6n0s6",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=FarmsFortune&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/52-farmsfortune/index.json"
+    },
+    {
+      "executionOrdinal": 53,
+      "requestedOrdinal": 53,
+      "name": "Mad Slot",
+      "sourceKey": "madslot",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/53-madslot",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_mad_slot_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/mad-slot/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/mad-slot",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MadSlot&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/53-madslot/index.json"
+    },
+    {
+      "executionOrdinal": 54,
+      "requestedOrdinal": 54,
+      "name": "AviaStar",
+      "sourceKey": "aviastar",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/54-aviastar",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_aviastar_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/aviastar/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/aviastar",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&GameName=JetX3&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/54-aviastar/index.json"
+    },
+    {
+      "executionOrdinal": 55,
+      "requestedOrdinal": 55,
+      "name": "Smash X",
+      "sourceKey": "smashx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/55-smashx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_smash_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/smash-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/smash-x",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=SmashX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/55-smashx/index.json"
+    },
+    {
+      "executionOrdinal": 56,
+      "requestedOrdinal": 56,
+      "name": "Tower X",
+      "sourceKey": "towerx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/56-towerx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_tower_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/tower-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/tower-x",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&GameName=TowerX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/56-towerx/index.json"
+    },
+    {
+      "executionOrdinal": 57,
+      "requestedOrdinal": 57,
+      "name": "Hot Samba",
+      "sourceKey": "hotsamba",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/57-hotsamba",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_hot_samba_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/hot-samba/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/hot-samba",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=HotSamba&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/57-hotsamba/index.json"
+    },
+    {
+      "executionOrdinal": 58,
+      "requestedOrdinal": 58,
+      "name": "Wilds and Gods",
+      "sourceKey": "wildsandgods",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/58-wildsandgods",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_wilds_and_gods_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/wilds-and-gods/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/wilds-and-gods",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=WildsAndGods&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/58-wildsandgods/index.json"
+    },
+    {
+      "executionOrdinal": 59,
+      "requestedOrdinal": 59,
+      "name": "Bao Slot 5X",
+      "sourceKey": "baoslot5x",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/59-baoslot5x",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_bao_slot_5x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/bao-slot-5x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/bao-slot-5",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BaoSlot5X&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/59-baoslot5x/index.json"
+    },
+    {
+      "executionOrdinal": 60,
+      "requestedOrdinal": 60,
+      "name": "Jungle Sisters",
+      "sourceKey": "junglesisters",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/60-junglesisters",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_jungle_sisters_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/jungle-sisters/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/jungle-sisters",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=JungleSisters&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/60-junglesisters/index.json"
+    },
+    {
+      "executionOrdinal": 61,
+      "requestedOrdinal": 61,
+      "name": "Boka Jamba 10",
+      "sourceKey": "bokajamba10",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/61-bokajamba10",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_boka_jamba_10_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/boka-jamba-10/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/boca-jamba-10",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BokaJamba10&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/61-bokajamba10/index.json"
+    },
+    {
+      "executionOrdinal": 62,
+      "requestedOrdinal": 62,
+      "name": "Jungle Sisters Deluxe",
+      "sourceKey": "junglesistersdeluxe",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/62-junglesistersdeluxe",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_jungle_sisters_deluxe_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/jungle-sisters-deluxe/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/jungle-sisters-deluxe",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=JungleSistersDeluxe&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/62-junglesistersdeluxe/index.json"
+    },
+    {
+      "executionOrdinal": 63,
+      "requestedOrdinal": 63,
+      "name": "Dragon’s Code",
+      "sourceKey": "dragonscode",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/63-dragonscode",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_dragon_s_code_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/dragon-s-code/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/dragons-code",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=DragonsCode&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/63-dragonscode/index.json"
+    },
+    {
+      "executionOrdinal": 64,
+      "requestedOrdinal": 64,
+      "name": "Dracula’s Fortune",
+      "sourceKey": "draculasfortune",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/64-draculasfortune",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_dracula_s_fortune_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/dracula-s-fortune/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/draculas-fortune-2",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=DraculasFortune&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/64-draculasfortune/index.json"
+    },
+    {
+      "executionOrdinal": 65,
+      "requestedOrdinal": 65,
+      "name": "Book of Futuria",
+      "sourceKey": "bookoffuturia",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/65-bookoffuturia",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_book_of_futuria_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/book-of-futuria/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/book-of-futuria",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BookOfFuturia&Token=DEMO&PortalName=demo",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/65-bookoffuturia/index.json"
+    },
+    {
+      "executionOrdinal": 66,
+      "requestedOrdinal": 66,
+      "name": "Book of Bonanza",
+      "sourceKey": "bookofbonanza",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/66-bookofbonanza",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_book_of_bonanza_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/book-of-bonanza/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/book-of-bonanza",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BookOfBonanza&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/66-bookofbonanza/index.json"
+    },
+    {
+      "executionOrdinal": 67,
+      "requestedOrdinal": 67,
+      "name": "Sugar Fiesta",
+      "sourceKey": "sugarfiesta",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/67-sugarfiesta",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_sugar_fiesta_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/sugar-fiesta/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/sugar-fiesta",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=SugarFiesta&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/67-sugarfiesta/index.json"
+    },
+    {
+      "executionOrdinal": 68,
+      "requestedOrdinal": 68,
+      "name": "Vampires",
+      "sourceKey": "vampires",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/68-vampires",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_vampires_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/vampires/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/vampires",
+        "officialDemo": "http://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=Vampires&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/68-vampires/index.json"
+    },
+    {
+      "executionOrdinal": 69,
+      "requestedOrdinal": 69,
+      "name": "Burning Ice 10",
+      "sourceKey": "burningice10",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/69-burningice10",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_burning_ice_10_v1"
+      },
+      "routes": {
+        "historicalAccount": "/games/burningice10_native",
+        "reservedNew": "/new-games72/burning-ice-10/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/blazing-hot-10",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BlazingHot10&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/69-burningice10/index.json"
+    },
+    {
+      "executionOrdinal": 70,
+      "requestedOrdinal": 70,
+      "name": "Roll X",
+      "sourceKey": "rollx",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/70-rollx",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_roll_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/roll-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/rollx",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=RollX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 1,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/70-rollx/index.json"
+    },
+    {
+      "executionOrdinal": 71,
+      "requestedOrdinal": 71,
+      "name": "Double X",
+      "sourceKey": "doublex",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/71-doublex",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_double_x_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/double-x/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/doublex",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&GameName=SlicerX&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/71-doublex/index.json"
+    },
+    {
+      "executionOrdinal": 72,
+      "requestedOrdinal": 72,
+      "name": "Samurai",
+      "sourceKey": "samurai",
+      "collectionFolder": "codex-work/resume72-20261129/mobile72/games/72-samurai",
+      "done": false,
+      "executionStateAtIndex": "QUEUED",
+      "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+      "gameIds": {
+        "historicalBackend": null,
+        "reservedNew": "zplay72_samurai_v1"
+      },
+      "routes": {
+        "historicalAccount": null,
+        "reservedNew": "/new-games72/samurai/",
+        "reservedRouteIsDeployedClaim": false
+      },
+      "officialReference": {
+        "officialPage": "https://www.smartsoftgaming.com/games/samurai-deluxe",
+        "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=Samurai&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com&Lang=en",
+        "currentDemoReopened": false,
+        "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+        "retainedSnapshotCurrentDemoReopened": false,
+        "currentDemoReopenedByThisCollection": false,
+        "currentVerification": null,
+        "retainedUrlsAreNotFreshVerification": true
+      },
+      "modulePackageCount": 0,
+      "nativeInventoryCount": 0,
+      "phoneEvidenceCount": 0,
+      "detail": "codex-work/resume72-20261129/mobile72/games/72-samurai/index.json"
+    }
+  ],
+  "summary": {
+    "games": 72,
+    "doneByThisIndex": 0,
+    "currentMediaCollections": 1,
+    "gamesWithLinkedPhoneEvidence": 6
+  }
+}

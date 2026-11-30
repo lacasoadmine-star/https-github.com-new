@@ -1,0 +1,38 @@
+{
+  "schema": "zplay/account-test-discovery/v1",
+  "release": 491,
+  "methods": [
+    "GET"
+  ],
+  "health": {
+    "status": 200,
+    "body": {
+      "release": "account-test-20261118-r1",
+      "accountMode": "test",
+      "currency": "ETB",
+      "games": [
+        "zplay_multi_hot_20_native"
+      ],
+      "cashWalletUsed": false
+    }
+  },
+  "session": {
+    "status": 200,
+    "keys": [
+      "authenticated",
+      "accountMode",
+      "currency",
+      "sessionId",
+      "games"
+    ],
+    "authenticated": true,
+    "accountMode": "test",
+    "currency": "ETB",
+    "games": [
+      "zplay_multi_hot_20_native"
+    ]
+  },
+  "scope": "Read-only existing account-test transport. Health declares cashWalletUsed:false; authenticated session confirms accountMode:test and enables only zplay_multi_hot_20_native. Normal Habesha slots classification is not determined by this result.",
+  "mutatingRequests": 0,
+  "privateSessionFieldsRecorded": false
+}

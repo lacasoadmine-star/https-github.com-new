@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-29T01:09:53.206063+00:00",
+  "status": "source-composition-tested-unmounted",
+  "game": "zplay72_popx_v1",
+  "sourceFiles": [
+    {
+      "path": "SERVER_CONTRACT.md",
+      "bytes": 14330,
+      "sha256": "141a17859b672461ecefad923940967515061b39d5d6bda84e5773c6b5a2ddd1"
+    },
+    {
+      "path": "authority.mjs",
+      "bytes": 6534,
+      "sha256": "bc7f769ab914634295d0e82f389c11a337daf3099f9342be4c223159b6574ee9"
+    },
+    {
+      "path": "backend-source-provenance.json",
+      "bytes": 11103,
+      "sha256": "0fd28f434ce648002d129003df1e0f889ee06b8c13b45d6d0e18f8a3c14931ec"
+    },
+    {
+      "path": "canonical-wallet.mjs",
+      "bytes": 1972,
+      "sha256": "035cfca2321db453e212202fb77f3ea550f9f87ad62cba4673977b44d3149580"
+    },
+    {
+      "path": "fixture.mjs",
+      "bytes": 11892,
+      "sha256": "2fdd4c13f0433bd6e5a7f34c70b46f87ae0f569cffe2cbc311a56b6872b6d824"
+    },
+    {
+      "path": "http.mjs",
+      "bytes": 3578,
+      "sha256": "354c291b58df073bd1256805c0ff59973b6655de47d68de1d336a5993155882b"
+    },
+    {
+      "path": "http.test.mjs",
+      "bytes": 3831,
+      "sha256": "6fe3dec36613aee01d82aab580a2041504f47d0f8ffc8c03075586ce5f496799"
+    },
+    {
+      "path": "schema.sql",
+      "bytes": 2270,
+      "sha256": "8e5096ae3425600d50e8d9dbf7622b40a0e08bede31ffee1df9c86fdc3163db5"
+    },
+    {
+      "path": "service.mjs",
+      "bytes": 20175,
+      "sha256": "c4fb40f9c2350805c34e0a2cd7b58da0dcf9b3f39b3b812d84f91076fab71d78"
+    },
+    {
+      "path": "service.test.mjs",
+      "bytes": 23771,
+      "sha256": "8d870008bb3e9c934a4f98f17fd78dca9dfc6f41d7ad71f8bac2d20888148718"
+    },
+    {
+      "path": "store.mjs",
+      "bytes": 4374,
+      "sha256": "50829b420f96b7eacbd7a928b4f630e13bc6db59165677908ab7c391e8dc1869"
+    },
+    {
+      "path": "test-results.txt",
+      "bytes": 4299,
+      "sha256": "52abe88e8ebd38d3b28fe0c8f8a1c763cf5e17f3f2a85606abbf2cbcc244b28a"
+    }
+  ],
+  "tests": {
+    "command": "node --test codex-work/resume72-20261129/popx/server/service.test.mjs codex-work/resume72-20261129/popx/server/http.test.mjs",
+    "passed": 43,
+    "failed": 0,
+    "durationMs": 430.648061,
+    "environment": "synthetic in-memory canonical transaction adapter; .invalid HTTP Request objects; no network",
+    "rawResults": "test-results.txt"
+  },
+  "realWalletCharges": 0,
+  "productionCalls": 0,
+  "schemaExecuted": false,
+  "gateEnabled": false,
+  "deployed": false,
+  "nativeAuthorityImplemented": false,
+  "readyForLivePlay": false,
+  "remaining": [
+    "Actual installed native9+multiplier-coin shared-round authority with approved server math and restart-safe events",
+    "Complete retained backend composition and immutable model routing",
+    "Existing Player auth/session mounting and reciprocal cross-game guards",
+    "Verification of canonical live_revisions across all wallet changes",
+    "Review and installation of additive schema, host-owned recovery scheduler, and live/reference acceptance"
+  ],
+  "referenceControlQualification": "Current official DEMO browser QA observed disabled Bet Accepted without cancel and a separately gated cashout window. Unit cancellation/collect success is synthetic authority-permitted behavior, not a claimed native accepted collect."
+}

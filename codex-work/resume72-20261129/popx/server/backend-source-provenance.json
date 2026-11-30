@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "task": "Read-only recovery of original existing backend composition for the current PopX work",
+  "repository": "lacasoadmine-star/https-github.com-new",
+  "sourceCommit": "9f13cc4b19735144804e002df658dff065551fd5",
+  "sourceArtifact": {
+    "path": "game-expansion/continuation/deployment/expansion-backend.tsx",
+    "gitBlobSha": "060b3b91fd2c63e2cb50c591cf48a83890dc3c4e",
+    "bytes": 81368
+  },
+  "searched": {
+    "branchRefs": 103,
+    "uniqueTipCommits": 89,
+    "recursiveTreesTruncated": false,
+    "localArchivesReviewed": 4,
+    "githubPackedBackendSourceArtifactsDecoded": 3,
+    "historyQueries": [
+      "game-expansion/continuation/backend-baseline/jetx-service.mjs @ work/zplay-title-resources-20261110",
+      "game-expansion/games/jetx/service.mjs @ work/zplay-title-resources-20261110",
+      "game-expansion/continuation/remaining20 @ work/zplay-title-resources-20261110",
+      "game-expansion @ resume/zplay-20261127"
+    ]
+  },
+  "expectedBase": {
+    "bytes": 4003747,
+    "sha256": "9ee32030df6adf8fc2233aab88daa870a986ae1fadef2a58fc433e91328e06ea",
+    "partCount": 15,
+    "status": "not located within reviewed local archives, named source files, existing branch tips, or bounded relevant history"
+  },
+  "scope": {
+    "repositoryFilesChanged": 0,
+    "backendCalls": 0,
+    "environmentValuesRead": 0,
+    "credentialValuesRead": 0,
+    "releaseGuardsChanged": 0,
+    "sourceModulesExecuted": 0,
+    "productionMutations": 0
+  },
+  "interfaces": {
+    "exactCanonicalWallet": "native-family-preserved.mjs exports sharedWallet, verifyNative, readNativeBody, engineSecret, engineEnabled, engineReady, acceptingRounds. sharedWallet.transaction takes per-player advisory lock and verifies active Player; balance returns BigInt; move uses idempotent transfer IDs and sw_rebuild double-entry ledger; changed persists account events.",
+    "exactLibrary": "LibraryService(shared,{registry,now,seed,id,accepting,autoTimers,...}) exposes state(user,gameId), action(user,body), reconcile(), recoverTimers(). Uses canonical shared.transaction/balance/move/changed.",
+    "exactLibraryHTTP": "installLibrary(previous,{service,verifyNative,readNativeBody,engineSecret,resolveSessionUser}) signs and authenticates /v2/library/state and /v2/library/action, preserving prior handler for unrelated routes.",
+    "exactLibraryRequest": "start: request_id,type:'start',game_id,model_version,stake,options. action: request_id,type:'action',game_id,model_version,round_id,expected_version,action,input. Replay resolves stored request and returns current_balance.",
+    "exactLibraryConstraint": "Unique partial index library_one_active_round_per_player on active sw_native_library.rounds; cross-guards with native-family and JetX. This is not a ready shared two-ticket PopX service.",
+    "jetxPredecessorOnly": "The recovered 19,188-byte JetX predecessor has shared sw_jetx_native.boards with a short advisory board lock, per-player tickets, SSE feed, timers and settlement through canonical sharedWallet. Its SHA does not match the 19,238-byte current pin.",
+    "exactExpansion": "Original 1,529-byte source exactly matches wrapper entry.before. Only the explicit wrapper import/registry/export hooks produce exact deployed 2,026-byte expansion-entry.mjs; it exports existingLibraryService and existingLibraryDependencies from that inner module."
+  },
+  "remainingLimits": [
+    "Exact later JetX service and rules not recovered.",
+    "Complete 61-module composition and 4,003,747-byte R2 base not recovered.",
+    "No source artifact or fixture establishes an existing shared-round PopX authority.",
+    "No backend build, integration, migration, authentication, or gateway change was made."
+  ],
+  "rootHandoff": "Source copies remain in GitHub and tool-memory; only this review/provenance JSON is written. Read the pinned Git artifact, decompress the gzip JSON as data, apply only documented expansion-entry hooks, and validate each module SHA against the retained runtime before integrating any recovered source.",
+  "createdAt": "2026-11-29T00:54:52.188415+00:00",
+  "retainedRuntime": {
+    "path": "/workspace/scratch/9a8b0ddfa7e7/live-recovery/railway-native-family-runtime.mjs",
+    "bytes": 101253,
+    "sha256": "65561fc4326b3b75f39b759229ca60027cd150f587b6873faed859d3bf133275"
+  },
+  "decodedRepositoryBundle": {
+    "bytes": 248758,
+    "sha256": "156821ae935f97bb6de5a1bc5c9291487b8296b65dcd46bc768ee2f335c8c0a5",
+    "modules": 16
+  },
+  "moduleEvidence": [
+    {
+      "path": "native-family-preserved.mjs",
+      "bytes": 84418,
+      "sha256": "cbf26301daa40cccc9a349456a3e21f65fba038111ecc7e791e8bb303133eda5",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 84418,
+        "sha256": "cbf26301daa40cccc9a349456a3e21f65fba038111ecc7e791e8bb303133eda5"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "jetx-rules.mjs",
+      "bytes": 4625,
+      "sha256": "563682a5b094949055d25d30e8b81450e0c66520664ef93e31267a494d4b6b1a",
+      "matchesCurrentPin": false,
+      "expectedCurrentPin": {
+        "bytes": 4698,
+        "sha256": "d7b19b7288ee452b605fae6ae8042d40f1f3974f518b584ff63d6983b99167bb"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "jetx-auth.mjs",
+      "bytes": 954,
+      "sha256": "878e77e1c6646053d85c4c5881c6454be2c69c3b9a198e76208580cfc5f91416",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 954,
+        "sha256": "878e77e1c6646053d85c4c5881c6454be2c69c3b9a198e76208580cfc5f91416"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "jetx-service.mjs",
+      "bytes": 19188,
+      "sha256": "5cf8ff11d6a9aefc173f11a11af2564bd6c814888d4e794b704fb60a3dd0ebf0",
+      "matchesCurrentPin": false,
+      "expectedCurrentPin": {
+        "bytes": 19238,
+        "sha256": "cbfd346bc50a82bc6f0bf15e435584d0267b2c0ee7dc6bc333403bf94b0af3df"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "jetx-railway-entry.mjs",
+      "bytes": 4581,
+      "sha256": "0879c5f0e87b2ee18deb2fab1b64db90dee2e74d77f1e2bbb93e14a871410fa9",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 4581,
+        "sha256": "0879c5f0e87b2ee18deb2fab1b64db90dee2e74d77f1e2bbb93e14a871410fa9"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "library-service.mjs",
+      "bytes": 18323,
+      "sha256": "8b30b859efcde0830c5097d75841bedbeee29f9c3c4833c904319a7a0a74e325",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 18323,
+        "sha256": "8b30b859efcde0830c5097d75841bedbeee29f9c3c4833c904319a7a0a74e325"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "library-backend.mjs",
+      "bytes": 3182,
+      "sha256": "d4995e5a8d1e23c42560a41e677cdf7e9c9d84fc9e9d75ab9b3a588fb18167ce",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 3182,
+        "sha256": "d4995e5a8d1e23c42560a41e677cdf7e9c9d84fc9e9d75ab9b3a588fb18167ce"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "balloon-rules.mjs",
+      "bytes": 3977,
+      "sha256": "c862dd7a39622205dae85fc4b371c85069d1f522cfd94375841dce4e0ece92b5",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 3977,
+        "sha256": "c862dd7a39622205dae85fc4b371c85069d1f522cfd94375841dce4e0ece92b5"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "balloon-entry.mjs",
+      "bytes": 1098,
+      "sha256": "224767428bc09591bdc7309632163b693b69ac6640c00bc85d8ad8ee1cfecd53",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 1098,
+        "sha256": "224767428bc09591bdc7309632163b693b69ac6640c00bc85d8ad8ee1cfecd53"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "smartsoft-slots.mjs",
+      "bytes": 16034,
+      "sha256": "c26b3d4208f9eee6b3598d7963a960290dc560f6dd2ef9920bb33400a8bb74a3",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 16034,
+        "sha256": "c26b3d4208f9eee6b3598d7963a960290dc560f6dd2ef9920bb33400a8bb74a3"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "smartsoft-slots.data.json",
+      "bytes": 7575,
+      "sha256": "751d13a8690ca4580ab7e0c08a1f967c18a9369e7c85f35677272ee9a585062a",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 7575,
+        "sha256": "751d13a8690ca4580ab7e0c08a1f967c18a9369e7c85f35677272ee9a585062a"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "multihot40-rules.mjs",
+      "bytes": 17230,
+      "sha256": "2bebaaa407af6bc1e9025d67619f31d7ca712943d17562c3a11a036eb8c0291c",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 17230,
+        "sha256": "2bebaaa407af6bc1e9025d67619f31d7ca712943d17562c3a11a036eb8c0291c"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "expansion-entry.mjs",
+      "bytes": 2026,
+      "sha256": "26c0bef2e8b573e9d9be95204c01eb48060feefdc6942656947173469a45e52d",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 2026,
+        "sha256": "26c0bef2e8b573e9d9be95204c01eb48060feefdc6942656947173469a45e52d"
+      },
+      "derivation": "documented retained-runtime hooks applied to exact before source"
+    },
+    {
+      "path": "expansion-history.mjs",
+      "bytes": 2096,
+      "sha256": "5296b6e6e79c828a6640760ca086d985651ed5d11bed79d67f055931e0f435d3",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 2096,
+        "sha256": "5296b6e6e79c828a6640760ca086d985651ed5d11bed79d67f055931e0f435d3"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "release-policy.mjs",
+      "bytes": 913,
+      "sha256": "c4118fd293b1849dc22af2a95dcf18dd4585f1725fe930d663fa70b91500565d",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 913,
+        "sha256": "c4118fd293b1849dc22af2a95dcf18dd4585f1725fe930d663fa70b91500565d"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    },
+    {
+      "path": "release-readiness.json",
+      "bytes": 55745,
+      "sha256": "3cd7151b61fc8d0f1d522b4d3113c77710fd3f764ef35cc8819e424dd7ef2694",
+      "matchesCurrentPin": true,
+      "expectedCurrentPin": {
+        "bytes": 55745,
+        "sha256": "3cd7151b61fc8d0f1d522b4d3113c77710fd3f764ef35cc8819e424dd7ef2694"
+      },
+      "derivation": "verbatim module from repository gzip source map"
+    }
+  ],
+  "exactCurrentModulesRecovered": 14,
+  "currentPinnedModuleCount": 61
+}

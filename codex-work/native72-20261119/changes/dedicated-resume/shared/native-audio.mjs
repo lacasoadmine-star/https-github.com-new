@@ -10,10 +10,14 @@ export class SoundEngine {
    }
    // A denied or stalled browser audio request must never hold up SPIN.
    // Safari may report interruption after a call or a backgrounded tab.
-   if(['suspended','interrupted'].includes(this.context.state))void Promise.resolve(this.context.resume()).then(()=>this.backgroundLoop()).catch(()=>{});
+   const context=this.context;
+   if(['suspended','interrupted'].includes(context.state))void Promise.resolve(context.resume()).then(()=>{
+    if(context!==this.context||context.state!=='running'||this.disposed||this.muted||this.playbackSuspended)return;
+    this.backgroundLoop();if(this.reelWanted)this.reelLoop();this.resumePausedSamples?.();
+   }).catch(()=>{});
    void this.preload();
    void this.preloadBackground();this.backgroundLoop();
-   if(this.reelWanted)this.reelLoop();
+   if(this.reelWanted)this.reelLoop();this.resumePausedSamples?.();
   }catch{
    if(!this.audioReady){const context=this.context;this.context=null;this.master=null;this.limiter=null;try{void context?.close()?.catch(()=>{});}catch{}}
   }
@@ -44,7 +48,9 @@ export class SoundEngine {
  }
  clipVolume(coefficient){return coefficient;}
  playSample(name,{loop=false,group='effect',volume,offset=0}={}){volume=volume??(this.nativeBank?this.nativeBank.volumes?.[name]:undefined)??1;if(this.nativeBank)volume=this.clipVolume(volume);
-  const context=this.context,buffer=this.samples.get(name);if(!buffer||!context||context.state==='closed'||this.muted||this.disposed||this.playbackSuspended)return false;
+  // Scheduling on a suspended/interrupted clock queues old cues to play when
+  // the browser eventually resumes. Only current running presentation may play.
+  const context=this.context,buffer=this.samples.get(name);if(!buffer||!context||context.state!=='running'||this.muted||this.disposed||this.playbackSuspended)return false;
   let node;try{
    const osc=context.createBufferSource(),gain=context.createGain(),now=context.currentTime,duration=buffer.duration;node={osc,gain,group,sample:name,baseVolume:volume,buffer,startedAt:now,offset};osc.buffer=buffer;osc.loop=loop;gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(volume,now+(loop ? .012 : .004));if(!loop&&duration>.02){gain.gain.setValueAtTime(volume,now+duration-.008);gain.gain.linearRampToValueAtTime(0,now+duration);}osc.connect(gain).connect(this.master);this.nodes.add(node);osc.onended=()=>{if(group==='reels'&&!loop&&!node.cancelled){this.reelSampleEnded=true;this.reelPhase=1;}this.release(node);};osc.start(now,offset);return true;
   }catch{if(node)this.release(node);return false;}
@@ -68,13 +74,13 @@ export class SoundEngine {
  wantReels(){if(!this.reelWanted){this.reelPhase=0;this.reelElapsed=0;this.reelSampleEnded=false;this.reelClock=this.context?.currentTime||0;this.reelElapsedClock=this.reelClock;this.reelPeriod=0;}this.reelWanted=true;}
  remainingWinMs(){if(this.muted||this.playbackSuspended||this.disposed||!this.context)return 0;const now=this.context.currentTime;let remaining=0;for(const node of this.nodes)if(node.group==='win'){const end=node.buffer?.duration?node.startedAt+node.buffer.duration:(node.endsAt||now);remaining=Math.max(remaining,end-now);}return Math.max(0,Math.ceil(remaining*1000));}
  tone(frequency,when,duration=.09,volume=.12,type='sine',end=frequency,group='effect'){
-  if(this.nativeAudio||!this.context||this.context.state==='closed'||this.muted||this.disposed||this.playbackSuspended)return;const ctx=this.context,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(frequency,when);osc.frequency.exponentialRampToValueAtTime(Math.max(20,end),when+duration);gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(volume,when+.009);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain).connect(this.master);const node={osc,gain,group,endsAt:when+duration+.025};this.nodes.add(node);osc.onended=()=>this.release(node);osc.start(when);osc.stop(when+duration+.025);
+  if(this.nativeAudio||!this.context||this.context.state!=='running'||this.muted||this.disposed||this.playbackSuspended)return;const ctx=this.context,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(frequency,when);osc.frequency.exponentialRampToValueAtTime(Math.max(20,end),when+duration);gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(volume,when+.009);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain).connect(this.master);const node={osc,gain,group,endsAt:when+duration+.025};this.nodes.add(node);osc.onended=()=>this.release(node);osc.start(when);osc.stop(when+duration+.025);
  }
  reelLoop(){
   this.wantReels();
   // The official MH5 asset list deliberately has no moving-reel sound.
   if((this.nativeBank?.oneShotReels&&this.reelSampleEnded))return;
-  const ctx=this.context;if(!ctx||ctx.state==='closed'||this.muted||this.disposed||this.playbackSuspended||!ctx.createBufferSource||[...this.nodes].some(n=>n.group==='reels'))return;
+  const ctx=this.context;if(!ctx||ctx.state!=='running'||this.muted||this.disposed||this.playbackSuspended||!ctx.createBufferSource||[...this.nodes].some(n=>n.group==='reels'))return;
   const phase=this.currentReelPhase(),sample=this.samples.get('reel-loop');if(this.nativeBank?.oneShotReels&&phase>=1){this.reelSampleEnded=true;return;}if(sample){this.reelPeriod=sample.duration;if(this.playSample('reel-loop',{loop:!this.nativeBank?.oneShotReels,group:'reels',offset:Number.isFinite(sample.duration)?phase*sample.duration:0}))return;}
   if(this.nativeAudio)return;
   if(!this.noise){this.noise=ctx.createBuffer(1,Math.round(ctx.sampleRate*.4),ctx.sampleRate);const pcm=this.noise.getChannelData(0);let seed=731;for(let i=0;i<pcm.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const noise=seed/4294967296*2-1,t=i/ctx.sampleRate;pcm[i]=noise*.3+Math.sin(t*Math.PI*2*(this.root/4))*.13;}}

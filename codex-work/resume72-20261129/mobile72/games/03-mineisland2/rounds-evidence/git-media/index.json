@@ -1,0 +1,75 @@
+{
+  "schema": "zplay.mineisland2.rounds-images-index/v1",
+  "transport": "Commit the archive as ordinary UTF8 JSON text. Each member inside it is canonical base64; do not base64-wrap the JSON file itself.",
+  "archive": {
+    "path": "mineisland2-six-round-images.json",
+    "bytes": 215765,
+    "sha256": "df4ac044e840806039475024748ad2ae764fe787c9d3f37288266a6070085f47",
+    "expectedGitBlobSha1": "ab8f231725e3892d2c8b52c17617081acb2cd12c"
+  },
+  "members": [
+    {
+      "path": "final-native-state.jpg",
+      "bytes": 58575,
+      "sha256": "3c783f8ccf5f951f1432182986e2af6158986ed95a21f260601de0ff2f787e22",
+      "mediaType": "image/jpeg"
+    },
+    {
+      "path": "round-1-collect.jpg",
+      "bytes": 48081,
+      "sha256": "47573188809cdc82cbf075aaa0d4a254121b90560afdd134859df3e1c23f768c",
+      "mediaType": "image/jpeg"
+    },
+    {
+      "path": "round-1-play.jpg",
+      "bytes": 53777,
+      "sha256": "22f21dc853fd8e0dc6f8ec99e9f409f27c26268430ef04bbc24452d3c70742e7",
+      "mediaType": "image/jpeg"
+    }
+  ],
+  "facts": {
+    "acceptedRounds": 6,
+    "acceptedPlayActions": 6,
+    "acceptedJumpActions": 10,
+    "acceptedCollectActions": 3,
+    "nativeRejectedActions": 0,
+    "uncertainActions": 0,
+    "currency": "DMO",
+    "initialBalanceCents": 2000000,
+    "stakeCents": 60,
+    "cashoutCreditCents": 45,
+    "finalBalanceCents": 1999985,
+    "allRoundsSettled": true,
+    "finalNativeLabel": "PLAY",
+    "playerActions": 0,
+    "paidETBActions": 0,
+    "autoplayStarts": 0,
+    "portalBehaviorVerified": false,
+    "done": false,
+    "queueAdvanced": false,
+    "stopReason": "Time budget reached before another round"
+  },
+  "sourceEvidencePins": {
+    "summary.json": "c0fda75e708358b9b692c47956d8fdfcd81aeabb877ac6812f875ee799832122",
+    "round-actions.json": "ff0748a35c9c4b3e95ff06ecda52b37d761a05d7c31d7cf4dadfd7a2915b9941",
+    "evidence-index.json": "742229d4b1df41755045cae6fdb40a8cabda2062e6a60964c3addb58ba46e3d2"
+  },
+  "originalSourceFilesModified": false,
+  "frozen72InventoryModified": false,
+  "existingSourceArchivesModified": false,
+  "helpers": [
+    {
+      "path": "restore.mjs",
+      "bytes": 7923,
+      "sha256": "97ad193360778a89f016945d980265baa6a9eff6938192ea94853c3a603fbc1e",
+      "expectedGitBlobSha1": "2da81e82027905b3e018ff4f15f6960c24a43ab1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2071,
+      "sha256": "8f733997ed90ce02861a0cb009c5a69ee3c23b2ab6841daef5dea4d8d1243f24",
+      "expectedGitBlobSha1": "aae9401e08c12e8176954f37efd8bd6717724de3"
+    }
+  ],
+  "verificationFile": "verification.json"
+}

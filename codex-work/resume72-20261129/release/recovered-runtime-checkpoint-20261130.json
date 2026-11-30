@@ -1,0 +1,419 @@
+{
+  "schema": "zplay/recovered-runtime-checkpoint-plan/v1",
+  "recordedClientDate": "2026-11-30",
+  "comparedAgainstCommit": "40eb15ffb1ece47bd8ee6ece107be697e46025d3",
+  "comparedAgainstTree": "403cd9fb8c0e20681305daeb74fe92752117b96f",
+  "purpose": "Preserve intact source and existing evidence after executor recovery. No runtime code changed during this inventory.",
+  "counts": {
+    "files": 39,
+    "bytes": 1652650,
+    "modified": 5,
+    "new": 34
+  },
+  "files": [
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/README.md",
+      "bytes": 2357,
+      "sha256": "4fa0fa6136c0510cdcb3337007529e19cc88934fb963e38cd41c3a49c2af4438",
+      "gitBlobSha": "cec2dbb7ac8441d936878bce0168b7bfe9c046f1",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/evidence-index.json",
+      "bytes": 1433,
+      "sha256": "742229d4b1df41755045cae6fdb40a8cabda2062e6a60964c3addb58ba46e3d2",
+      "gitBlobSha": "05474eba7eed80372f7000a3aed04101ef0e35e4",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/git-media/README.md",
+      "bytes": 2071,
+      "sha256": "8f733997ed90ce02861a0cb009c5a69ee3c23b2ab6841daef5dea4d8d1243f24",
+      "gitBlobSha": "aae9401e08c12e8176954f37efd8bd6717724de3",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/git-media/index.json",
+      "bytes": 2581,
+      "sha256": "39ec739b1bee0eb0bb3f763e5540d72de74af3fff7d3311eccbffe6848f0e67f",
+      "gitBlobSha": "199e2d6db80b0bff955402e121a2f36dcbd66a4f",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/git-media/mineisland2-six-round-images.json",
+      "bytes": 215765,
+      "sha256": "df4ac044e840806039475024748ad2ae764fe787c9d3f37288266a6070085f47",
+      "gitBlobSha": "ab8f231725e3892d2c8b52c17617081acb2cd12c",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/git-media/restore.mjs",
+      "bytes": 7923,
+      "sha256": "97ad193360778a89f016945d980265baa6a9eff6938192ea94853c3a603fbc1e",
+      "gitBlobSha": "2da81e82027905b3e018ff4f15f6960c24a43ab1",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/git-media/verification.json",
+      "bytes": 3272,
+      "sha256": "a2a9cf93e9a3f02f6aaddb6828b890c856392cd8cba879c16e6f44ac9de52b14",
+      "gitBlobSha": "fc297fef0b9ecc631a52d61cadf42fb10c52d554",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/round-actions.json",
+      "bytes": 140051,
+      "sha256": "ff0748a35c9c4b3e95ff06ecda52b37d761a05d7c31d7cf4dadfd7a2915b9941",
+      "gitBlobSha": "a046f11a6337ecf75904aaff21177688f988ff5a",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/run-mobile-rounds.mjs",
+      "bytes": 15174,
+      "sha256": "b389a81e6655e338ea43140d93241e7be2ec75f5427c8ee05d176d8e87af86fe",
+      "gitBlobSha": "6fecab118a6de3ece10eb52f44995bce568b49f4",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/rounds-evidence/summary.json",
+      "bytes": 15755,
+      "sha256": "c0fda75e708358b9b692c47956d8fdfcd81aeabb877ac6812f875ee799832122",
+      "gitBlobSha": "9c09c58168a399c67f6828e59ff97998117957dc",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/animation-evidence-media/README.md",
+      "bytes": 1023,
+      "sha256": "85dcccedfe7d55d6fdd81f962525c8a38cc64668804e19cdd4527623aa41871f",
+      "gitBlobSha": "2d4ac5b7c7127f94ab9add225b9691e3ca427ff5",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/animation-evidence-media/images-01.json",
+      "bytes": 277609,
+      "sha256": "2945b2099cbd00da7c486b33211a555e5c19935aefb1be7e837d0ef2449fe9d8",
+      "gitBlobSha": "5e5de39407da92e79b9558610738f014f6d9e0dd",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/animation-evidence-media/index.json",
+      "bytes": 951,
+      "sha256": "e650af4006ccf6e29a154ad4ebdd2eaa1c56d38c31427e03b706123e4ac30092",
+      "gitBlobSha": "b48f914d03442628032a59be155caa680cbf041c",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/animation-evidence-media/restore.mjs",
+      "bytes": 2565,
+      "sha256": "0ee9adb5f7d280542bd713944b8a3f383c9c3578d1fa3d48c5e81dbbfa76af38",
+      "gitBlobSha": "983ca369ab23a1ba48632a7e03a33d0a3b618347",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-animation-probe.mjs",
+      "bytes": 16288,
+      "sha256": "d595b92273574e4c1f32240c407a571dc18c95d0d2e197f576ae1e30549204c3",
+      "gitBlobSha": "5096c783ed16ee7c24dfb0b47781c44765c56979",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-animation-r1-preparation.json",
+      "bytes": 32697,
+      "sha256": "6cc340c8b6b24d35e151484dee1a39a123ce7d1c167577ef7747add763bde3bd",
+      "gitBlobSha": "df3865e3808dad406bd556ec7c5179f99f8d6812",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-animation-r1-review.json",
+      "bytes": 2119,
+      "sha256": "4cb077f574aef23f13952ced99d20c20f9f6f338d69e485a6f8fca7483f0bc2b",
+      "gitBlobSha": "068d204fa929a193ef1918f22ca8d28fc9384913",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-animation-r1.json",
+      "bytes": 54038,
+      "sha256": "47bbb64b6e4ee80152808a8c1ca9b0741a4f924a6496bd0368cf6db922fdbe59",
+      "gitBlobSha": "b3e9232d2608c172815a9e6914b0cb93b594ce82",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-animation-r2-executed.js",
+      "bytes": 379434,
+      "sha256": "15601beacd09277f2a0a08cfb8752c8fb8cde7c2f0059abf1603f93bccd1afe5",
+      "gitBlobSha": "21a80558283a0b546add2d16e2ee5f19657cc43b",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-animation-r2-preparation.json",
+      "bytes": 32697,
+      "sha256": "30fdadcfa9edadc432923a614fdeae222e9a399b4b7204c161fd5e7d17f01ee2",
+      "gitBlobSha": "a96e0bef73adf1462c46934d605079cfd673a5ca",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-fixture-runner.mjs",
+      "bytes": 22332,
+      "sha256": "b113a3c851024612f8179e5a6debd02fbd127ba35c32ea8d6b355aa3f84cdcc5",
+      "gitBlobSha": "ededc119282b9ae25fcf7feb8d98e404461e3b50",
+      "operation": "modify"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-fixture-state.mjs",
+      "bytes": 9925,
+      "sha256": "86508e016eb8a5124f5d7ff6f3fbfa1d05227862867e3aa6687576b2acd75dca",
+      "gitBlobSha": "31e4be6d306f2bd95b9815f40935943e47b81899",
+      "operation": "modify"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/build-native-animation-art.mjs",
+      "bytes": 6641,
+      "sha256": "52353e7b589d9b709c1d3a7a67328cc45f0be59ebb312e317fac88af903fcf6c",
+      "gitBlobSha": "ac9ee9fee7157db2e101ac87cd8fe68e15de9aef",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-animated-art.json",
+      "bytes": 84578,
+      "sha256": "a4d245850a7c24421af3d0fe1f708616fce1b3726cc37f41352181d1364c2cd6",
+      "gitBlobSha": "ac8759535bb6a2e69221c3585efa77d0e3a83e7f",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-animation-status.json",
+      "bytes": 111222,
+      "sha256": "85559ea7bf9853d026517d80382aa4479eeb9bd28d1f4422f27df53df20c7642",
+      "gitBlobSha": "6e90d627eba1aec6c4eae0c212c53c77cf137036",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-animation.mjs",
+      "bytes": 60394,
+      "sha256": "80a16b72abe77f2a31f6a163006229bbc83746cd3652565c1b86b316bc5be9f9",
+      "gitBlobSha": "0046fbb0cddb3ec1e89f15aceffedc056a6b2bb1",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-animation.test.mjs",
+      "bytes": 25207,
+      "sha256": "e2412e9f221b2edd262dbac4fa113e4e6728ec93719e0fca3e05a1e19eda4dbe",
+      "gitBlobSha": "1b3c135f0c36bf3e8abedd7fc61bec96b272e499",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-symbol-placement-verification.json",
+      "bytes": 1428,
+      "sha256": "7be5e16873aaa65a44966cb86d85425a794c544f5c5aff890b068ea23539e031",
+      "gitBlobSha": "9ca3f6840b92fc151f4710eaa79bf43fd82e04f3",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-symbol-placement.mjs",
+      "bytes": 3541,
+      "sha256": "3db47ad066c42a939517fb7ab729cf8af99e7af9a7145cb220995a0323b31665",
+      "gitBlobSha": "e09a6274ebd02cf250a95455bcc3bdd6fb6fef4a",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-symbol-placement.test.mjs",
+      "bytes": 15011,
+      "sha256": "e377ce5a8bddf48fa50609eb5b33cc8fe8ac40a2784e8fbd171af7af2898eff2",
+      "gitBlobSha": "c342a5fbb7c71c23320ece1e193fa71059cf3a43",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/pack-animation-evidence.mjs",
+      "bytes": 2284,
+      "sha256": "98fc6ac271126b10582e4af88c2b9344e797626b8ac85334f28d8c17706d6246",
+      "gitBlobSha": "b8ba23b1a457578fb62350fcc7d464373f8f88a2",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-animation-set.mjs",
+      "bytes": 3210,
+      "sha256": "3daa664fff896f03ae48cbe51c7b9c32f4fe102829555cd48691b3a4deb57296",
+      "gitBlobSha": "8c3a80e44bf4dcc3cab85a11edce0ee44c1504dd",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-media.mjs",
+      "bytes": 5301,
+      "sha256": "0c41d150f788352a4ebe1e6c2058280dc0f70c1f55267d3310a803a45c222517",
+      "gitBlobSha": "fc81751eca0e8669ad616f09b565ea9d091f97ba",
+      "operation": "modify"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-renderer.mjs",
+      "bytes": 15606,
+      "sha256": "0858d1cddcf3c76104b4581d6230e619d9fffa5237b26d91a132b7aff1e14cf5",
+      "gitBlobSha": "dbcb2c6114ec2a2e0285d54305a4e1a447b7d629",
+      "operation": "modify"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/prepare-browser-fixture.mjs",
+      "bytes": 7004,
+      "sha256": "aacfb9da69244e65db3ff3ed87fb68987f645e2444a290238402fba7f0866c84",
+      "gitBlobSha": "cfbcdfabdda653d6bf50ab8209998397be91093b",
+      "operation": "modify"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/native-mobile-cell-metrics-20261129.json",
+      "bytes": 13709,
+      "sha256": "0b2722abf9f88b1667b9ab3f48c21c73c0abc806d9b02bde7e4934135ecf299c",
+      "gitBlobSha": "fdc264bd5e860a8b42780e0bbe5937a442c02d04",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/native-spine-placement-20261129.json",
+      "bytes": 34723,
+      "sha256": "24c74296f86abfb2439ae5e7b810cfd8a7d6022af588d553c8e4bc431afac6d4",
+      "gitBlobSha": "a0de8c9f768d9a8d376a7b5578e4b6d9607f7bf7",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/release/library-source-recovery.json",
+      "bytes": 13250,
+      "sha256": "31f961906248d5c83417d165b0eb74835634ff3e8c78c31eeccdf1bac7a0714e",
+      "gitBlobSha": "68d31876dec32736c403a5a3bb8b7f6c440acaed",
+      "operation": "add"
+    },
+    {
+      "path": "codex-work/resume72-20261129/release/railway-source-recovery.json",
+      "bytes": 11481,
+      "sha256": "f4f4abde98daf74cf8601bcd4860cd3e69d72aef09e68ef0e972aad20fabe265",
+      "gitBlobSha": "d59e32e64d3f0d5cff54d0a4eeb2d85673416cee",
+      "operation": "add"
+    }
+  ],
+  "recoveryPinChecks": [
+    {
+      "path": "codex-work/resume72-20261129/popx/native-animation.mjs",
+      "bytes": 60394,
+      "sha256": "80a16b72abe77f2a31f6a163006229bbc83746cd3652565c1b86b316bc5be9f9",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-animation.test.mjs",
+      "bytes": 25207,
+      "sha256": "e2412e9f221b2edd262dbac4fa113e4e6728ec93719e0fca3e05a1e19eda4dbe",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-animation-status.json",
+      "bytes": 111222,
+      "sha256": "85559ea7bf9853d026517d80382aa4479eeb9bd28d1f4422f27df53df20c7642",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-symbol-placement.mjs",
+      "bytes": 3541,
+      "sha256": "3db47ad066c42a939517fb7ab729cf8af99e7af9a7145cb220995a0323b31665",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-symbol-placement.test.mjs",
+      "bytes": 15011,
+      "sha256": "e377ce5a8bddf48fa50609eb5b33cc8fe8ac40a2784e8fbd171af7af2898eff2",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-renderer.mjs",
+      "bytes": 15606,
+      "sha256": "0858d1cddcf3c76104b4581d6230e619d9fffa5237b26d91a132b7aff1e14cf5",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-animation-set.mjs",
+      "bytes": 3210,
+      "sha256": "3daa664fff896f03ae48cbe51c7b9c32f4fe102829555cd48691b3a4deb57296",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/popx-media.mjs",
+      "bytes": 5301,
+      "sha256": "0c41d150f788352a4ebe1e6c2058280dc0f70c1f55267d3310a803a45c222517",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-fixture-state.mjs",
+      "bytes": 9925,
+      "sha256": "86508e016eb8a5124f5d7ff6f3fbfa1d05227862867e3aa6687576b2acd75dca",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/native-animated-art.json",
+      "bytes": 84578,
+      "sha256": "a4d245850a7c24421af3d0fe1f708616fce1b3726cc37f41352181d1364c2cd6",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/browser-animation-probe.mjs",
+      "bytes": 16288,
+      "sha256": "d595b92273574e4c1f32240c407a571dc18c95d0d2e197f576ae1e30549204c3",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/native-spine-placement-20261129.json",
+      "bytes": 34723,
+      "sha256": "24c74296f86abfb2439ae5e7b810cfd8a7d6022af588d553c8e4bc431afac6d4",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/popx/reference-evidence/native-mobile-cell-metrics-20261129.json",
+      "bytes": 13709,
+      "sha256": "0b2722abf9f88b1667b9ab3f48c21c73c0abc806d9b02bde7e4934135ecf299c",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/release/library-source-recovery.json",
+      "bytes": 13250,
+      "sha256": "31f961906248d5c83417d165b0eb74835634ff3e8c78c31eeccdf1bac7a0714e",
+      "matchesRecovery": true
+    },
+    {
+      "path": "codex-work/resume72-20261129/release/railway-source-recovery.json",
+      "bytes": 11481,
+      "sha256": "f4f4abde98daf74cf8601bcd4860cd3e69d72aef09e68ef0e972aad20fabe265",
+      "matchesRecovery": true
+    }
+  ],
+  "r2Script": {
+    "preservedAs": "codex-work/resume72-20261129/popx/browser-animation-r2-executed.js",
+    "path": "/workspace/scratch/468f357276da/popx-browser-animation-r2/popx-browser-fixture.js",
+    "bytes": 379434,
+    "sha256": "15601beacd09277f2a0a08cfb8752c8fb8cde7c2f0059abf1603f93bccd1afe5",
+    "contains": "Exact executed harness and all18 runtime sources plus the90-asset mapping."
+  },
+  "unpersistedEvidence": [
+    "PopX R2 raw browser response/report",
+    "PopX R2 four returned JPEG captures; never visually reviewed"
+  ],
+  "excludedFromThisCheckpoint": [
+    "All raw PopX assets already losslessly preserved in source-assets and animation-assets/source-archive at f46d6ab",
+    "Prior public or isolated images already preserved in their existing archives",
+    "All authenticated Player screenshots, unmasked balances, credentials and session state",
+    "User-uploaded 49664.mp4 and its derived private bug-report frames"
+  ],
+  "preservation": {
+    "popxR1Images": 3,
+    "popxR1Bytes": 207612,
+    "popxR1ArchiveVerified": true,
+    "mineImageArchiveSha256": "df4ac044e840806039475024748ad2ae764fe787c9d3f37288266a6070085f47",
+    "nativeArtBaseNotOverwritten": true,
+    "testsRerun": false,
+    "deploymentPerformed": false,
+    "gitRefsMutated": false,
+    "r2EmbeddedSources": {
+      "total": 18,
+      "existingFileMatches": 17,
+      "generatedFixtureHtmlEmbeddedOnly": 1,
+      "manifestAlias": "The fixture native-art.json source is native-animated-art.json; base native-art.json is untouched."
+    }
+  },
+  "rootInstructions": [
+    "Use fresh remote ref as parent; do not push divergent local Git history.",
+    "Keep the remote 40eb AGENTS.md, PROJECT_PROGRESS.md and execution-ledger.json headers; local copies predate that recovery commit.",
+    "Include this plan file itself if saving the checkpoint; it is deliberately absent from its own digest list.",
+    "Do not treat the recovered R2 script or concise prior result as recovered raw screenshots."
+  ]
+}

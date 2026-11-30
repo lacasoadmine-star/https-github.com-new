@@ -1,0 +1,357 @@
+{
+  "schema": "zplay.mobile72.game-index/v1",
+  "executionOrdinal": 33,
+  "requestedOrdinal": 32,
+  "name": "Multi Hot 5 Super Wilds",
+  "sourceKey": "multihot5superwilds",
+  "collectionFolder": "codex-work/resume72-20261129/mobile72/games/33-multihot5superwilds",
+  "done": false,
+  "executionStateAtIndex": "QUEUED",
+  "indexStatus": "PREPARED_SOURCE_INDEX_ONLY",
+  "gameIds": {
+    "historicalBackend": null,
+    "reservedNew": "zplay72_multi_hot_5_super_wilds_v1"
+  },
+  "routes": {
+    "historicalAccount": "/games/multihot5superwilds_native",
+    "reservedNew": "/new-games72/multi-hot-5-super-wilds/",
+    "reservedRouteIsDeployedClaim": false
+  },
+  "officialReference": {
+    "officialPage": "https://www.smartsoftgaming.com/games/multi-hot-5-super-wilds",
+    "officialDemo": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MultiHot5SuperWilds&Token=DEMO&PortalName=DEMO&ReturnUrl=https%3A%2F%2Fwww.smartsoftgaming.com%2F",
+    "currentDemoReopened": false,
+    "basis": "Retained dated source metadata; revalidate each exact current official demo before visual acceptance.",
+    "retainedSnapshotCurrentDemoReopened": false,
+    "currentDemoReopenedByThisCollection": false,
+    "currentVerification": null,
+    "retainedUrlsAreNotFreshVerification": true
+  },
+  "sourcePackages": [
+    {
+      "path": "codex-work/new-games72-20261121/games/multi-hot-5-super-wilds",
+      "kind": "reserved_new_implementation",
+      "existsNow": false,
+      "moduleFiles": [],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/native72-20261119/changes/batch01/audio-r3/multihot5superwilds",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/native72-20261119/changes/batch01/audio-r3/multihot5superwilds/game.mjs",
+          "bytes": 49105,
+          "sha256": "180060153bca6d01540a49f9935d389dbfebf52639efa238ac5d0d45877ed65e"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    },
+    {
+      "path": "codex-work/new-games90-20261123/superwilds",
+      "kind": "retained_distinct_implementation",
+      "existsNow": true,
+      "moduleFiles": [
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/build-page.mjs",
+          "bytes": 4134,
+          "sha256": "57a7057cd15fcc6814f5f283e0344ed96231506320805d78636c42f59408106e"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/audio.mjs",
+          "bytes": 3732,
+          "sha256": "edc7a02fdf1245a2d7e39dc5a2d8657a99a94449ca0bd1d0b9ba8fe11b42cb98"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/audio.test.mjs",
+          "bytes": 3975,
+          "sha256": "79ef6b606cec6db3240fe222a0220fbbc1d6f4d47e4a3406d5b12fd38426911c"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/bootstrap.mjs",
+          "bytes": 2341,
+          "sha256": "28eac86e029a82f15f460ad0fc39fa45c0cc987d3ef6e511a31eb8ac283f1068"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/browser-qa.mjs",
+          "bytes": 32877,
+          "sha256": "99bddee9870798ea25e60e1a31a72c65bc9bf39eda761275e1c89f83c36c1ea1"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/controller.mjs",
+          "bytes": 14966,
+          "sha256": "04feb42ad96b074f6f7666603c6555ed4c81d3f2270ac5694dad09b6b91c0ddb"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/controller.test.mjs",
+          "bytes": 11282,
+          "sha256": "94ea8884b8a58cc93172c738fe0d1177c02394076beec30a8925e93c9432ffd3"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/gamble.test.mjs",
+          "bytes": 9029,
+          "sha256": "53d4b837dcc85cc0db74f35d46028b6c97f25e293cd1bbc294e599a53c7c0729"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/http-transport.mjs",
+          "bytes": 2004,
+          "sha256": "8ca9aaf77bda923086ab712c3c773c7ae0dee1c44a6b0d08abae834fa03ebc50"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/main.mjs",
+          "bytes": 26187,
+          "sha256": "f2434c7db6e1e6c4d86860ef72d353f24a985c5bc3c1917eef9d572081036d55"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/official-auto.test.mjs",
+          "bytes": 6855,
+          "sha256": "a848595580a8e35949180316b588199911abea59b6a0ccad6e9420040cbc26ee"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/client/style.css",
+          "bytes": 10364,
+          "sha256": "1d9b0ea89e61f8210e5ea6836b610ffe6961bc363cbb93cbcab8ce0392aef724"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/page-worker.mjs",
+          "bytes": 3861,
+          "sha256": "87051dcfb91483a6e6ef6623f0c3ff2633db75c5ec2bdaec37e837dd2b0f38eb"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/page-worker.test.mjs",
+          "bytes": 3687,
+          "sha256": "3c4bbb5f38d0cca9e7f3aee81defe711e70cebb067a2c76cdbc560f5745bc0d5"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/render/artwork.mjs",
+          "bytes": 7339,
+          "sha256": "87ffb130d7ac40a3b3d547fd2e69a72fff1c396162c075de521ec51a511ee47f"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/render/layout.mjs",
+          "bytes": 3548,
+          "sha256": "3dfcefee8fa5002e8b9a22f07ac574d30b11d886afdf2a01a57c33151fb00b0a"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/render/renderer.mjs",
+          "bytes": 16674,
+          "sha256": "e248a25f942f060712805e578757da69fa3a4865a755e33727df6d4849234558"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/render/renderer.test.mjs",
+          "bytes": 12678,
+          "sha256": "8ad8a6d6690d9d3fb7f2b98b5b99e7620860a9b0d9d09ca1628e65945dbd703a"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/rules.mjs",
+          "bytes": 3550,
+          "sha256": "75004f17a2e94083dcbd3c3def2ddcc3a8557f1b382f221063696fbc62ac7c91"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/rules.test.mjs",
+          "bytes": 2942,
+          "sha256": "c9e6b8f70db85ff8f6dac51b4ddaff3413058769cdd1e01c2e2c5fdb83f9e132"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/build-runtime.mjs",
+          "bytes": 14509,
+          "sha256": "28fc302e2578535e2cfa3fbfec1273af22507c4e1823fb7e1894b43370e0db09"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/contract.mjs",
+          "bytes": 1049,
+          "sha256": "3e80243aeccca6abcf71fdcb7ac288a82453ba25f125fa9dea7bbb6979ccd5ed"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/gamble-model.mjs",
+          "bytes": 2972,
+          "sha256": "bfccd562626a12717209299a1b0380a56dbd098d237ab2d070b6879ba5b4916d"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/gamble-state.mjs",
+          "bytes": 3009,
+          "sha256": "818637b55a0597b6287eca95b4f0cd5ea50e6543102309b21460a0867a253fe6"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/gamble.test.mjs",
+          "bytes": 12363,
+          "sha256": "1d60c4a151076e78847c2c2b246ac224e13a89bf09e88158d41cac9854faa6b3"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/host-integration.mjs",
+          "bytes": 3117,
+          "sha256": "a0dc41befed1540114238d19da97c3853a355d151d9e1ffaef05ed1514c54994"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/http.mjs",
+          "bytes": 4089,
+          "sha256": "d544e7dea42bf61bd0d69dd5b293f0c73d111a69c07e2f32d5a8f8b6bcfbd2fd"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/http.test.mjs",
+          "bytes": 9199,
+          "sha256": "9108bbdba8c751995a744d70e1661c21bbefd6dccab3094b23b897c855b84e43"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/lifecycle.mjs",
+          "bytes": 27622,
+          "sha256": "cba96d6fbea0e74ec075861451ba09a1bfee20c8e3943a0be2c734f226b2c8ca"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/lifecycle.test.mjs",
+          "bytes": 12053,
+          "sha256": "c74b6c1bdab1de7786e11d1c98ad1cd5f4ffbe874c08bb5e6e5fa51430034dec"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/own-model.mjs",
+          "bytes": 11208,
+          "sha256": "f73e06c56b5d2ce0ff078cfe11f4ad48d2f92869c4972508b261c96921bb4eb4"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/own-model.test.mjs",
+          "bytes": 9127,
+          "sha256": "2c9ebe4b890f705485e338f0ef36a90d86ee3eda647dbf0350e7dd148dd91fd3"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/ownership.mjs",
+          "bytes": 20116,
+          "sha256": "76c2a132e0f29a983234beddefd4be757a74e50ea8caa0a6d341524cc6a66eef"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/ownership.test.mjs",
+          "bytes": 22995,
+          "sha256": "bce2ef9aaaad4aba43023d9b745e03d028ea8a5094045776157bc16a3202bd39"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/postgres/host-support.mjs",
+          "bytes": 11502,
+          "sha256": "bae709e410bf9e25d8d3ba97cb3df7f7e4fea9dab05c373c8eacee47e7401dd9"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/postgres/host-tests.mjs",
+          "bytes": 23478,
+          "sha256": "d6bcdbdd2fcbffbaf9c7cd28e91cfdceb9d64d744f10b23acc81d867d1f26312"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/postgres/run-tests.mjs",
+          "bytes": 10850,
+          "sha256": "12c6003f83be0348c6e36211f546d45804564387b71d905f4e791a1db3fca61a"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/postgres/support.mjs",
+          "bytes": 15037,
+          "sha256": "07e279916a791fa9ed25821812e1dd001543d6040bde5c6126b89b24ed360025"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/postgres.mjs",
+          "bytes": 7231,
+          "sha256": "9d64fb075568c4a6ef16cd349bc9a9d1d5fc6fbd13364915618a20d21cafaed9"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/postgres.test.mjs",
+          "bytes": 5942,
+          "sha256": "7e9316ec1a62b26fafccd2cc6bb92a0144d4ad27f08de804d76f503828bcfacd"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/reservations.mjs",
+          "bytes": 16269,
+          "sha256": "4c83a336c4171887cbf040ff71ebeec5779231393756314765eaa61486468e12"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/runtime-entry.mjs",
+          "bytes": 1102,
+          "sha256": "97161ac863361504078fb766de923ec02ab545969c50b4cfd14f09ce9ac96f4b"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/runtime-host.mjs",
+          "bytes": 7426,
+          "sha256": "75128ab561c97e64248f4ffbd7d62890f4d2006a556e321f70a5c34e8b501128"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/runtime-integration.test.mjs",
+          "bytes": 6477,
+          "sha256": "e88095efc11a28b5a2b6264bbce4468f221a230181ee4faa627593e1021afbff"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/runtime-release.mjs",
+          "bytes": 3693,
+          "sha256": "83d1c26aa4c7d9a4b6aaf3113be6a2ba14afceba52c09dbbfdc94fcac44204f3"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/runtime-schema.mjs",
+          "bytes": 4613,
+          "sha256": "3efe212eaed19bb4102053b557fc84adbbf12a9351b803929f982f9977318557"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/runtime-transform.mjs",
+          "bytes": 9899,
+          "sha256": "1cda24f63fc7290ea1cf584c5922df81b2a58145042e4b3c8090c9d75d4a80f1"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/test-support.mjs",
+          "bytes": 7905,
+          "sha256": "0f8ff42d57b353c6dd547bd4fbe82c57dabc4bb4a81a45bcb4dcfb585948a94d"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/transport.mjs",
+          "bytes": 9361,
+          "sha256": "70eba376442d6bd049d7e5a4c182788f7901454ebf631e14638a2a7317f8f900"
+        },
+        {
+          "path": "codex-work/new-games90-20261123/superwilds/server/transport.test.mjs",
+          "bytes": 4647,
+          "sha256": "74361c6dc5f27ee07c3162c0eff4ceee4db2ce41c83cb0868c19d830c75f1c0c"
+        }
+      ],
+      "localMediaFiles": [],
+      "interpretation": "Source/media presence only; no current visual parity or release claim."
+    }
+  ],
+  "nativeAssetInventories": [],
+  "phoneObservations": [],
+  "features": {
+    "artwork": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "symbols": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "reels_or_board": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "multipliers": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "buttons": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "tap_animation": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "audio": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "settings": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "startup": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "autoplay": {
+      "state": "not_verified_for_current_mobile"
+    },
+    "rules": {
+      "state": "not_verified_for_current_mobile"
+    }
+  },
+  "gaps": [
+    "No game is accepted from this index, asset counts, cards or unit tests.",
+    "Current mobile demo/control/audio observation is not linked in this bounded index.",
+    "No native media inventory found in the inspected mapped packages."
+  ],
+  "providerRuntimeSourceCopiedByThisCollection": false,
+  "sourceIdentityRule": "No name-derived IDs, guessed endpoints, or other-game media substitution."
+}

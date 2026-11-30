@@ -66,6 +66,9 @@ export class BurnWildsController{
     return this.submit({action:'DOUBLE',gameId:BURN_WILDS_GAME_ID,requestKey:this.key(),roundId:this.host.round.roundId,
       choice,expectedStakeMinor:this.host.pendingWinMinor});
   }
+  assertOwnership(saved){
+    if(this.storage.getItem(BURN_WILDS_PENDING_KEY)!==JSON.stringify(saved))throw fail('BURN_WILDS_PENDING_CHANGED');
+  }
   async submit(intent){
     if(this.disposed||this.pending||this.status!=='READY'||!id(intent.requestKey))throw fail('BURN_WILDS_BUSY');
     this.status='PREPARING';this.error=null;this.emit();const version=this.generation;let stored=false;
@@ -74,17 +77,24 @@ export class BurnWildsController{
       if(action.gameId!==BURN_WILDS_GAME_ID||action.action!==intent.action||action.requestKey!==intent.requestKey)throw fail('BURN_WILDS_PREPARED_IDENTITY_CHANGED');
       for(const property of ['betMinor','auto','collectRoundId','roundId','choice','expectedStakeMinor'])if(property in intent&&action[property]!==intent[property])throw fail('BURN_WILDS_PREPARED_ACTION_CHANGED');
       this.pending=freeze({gameId:BURN_WILDS_GAME_ID,subject:this.host.subject,action});
+      if(this.storage.getItem(BURN_WILDS_PENDING_KEY)!==null)throw fail('BURN_WILDS_PENDING_CHANGED');
       this.storage.setItem(BURN_WILDS_PENDING_KEY,JSON.stringify(this.pending));stored=true;
+      this.assertOwnership(this.pending);
       if(action.action==='SPIN')this.scene.start({requestKey:action.requestKey,quick:this.quick});
-    }catch(error){this.pending=null;if(stored)this.storage.removeItem(BURN_WILDS_PENDING_KEY);this.status='READY';this.error=error.code||error.message;this.emit();throw error;}
+    }catch(error){
+      if(version!==this.generation||this.disposed)throw error;
+      if(stored&&this.storage.getItem(BURN_WILDS_PENDING_KEY)===JSON.stringify(this.pending))this.storage.removeItem(BURN_WILDS_PENDING_KEY);
+      this.pending=null;this.status=error.code==='BURN_WILDS_PENDING_CHANGED'?'BLOCKED':'READY';this.error=error.code||error.message;this.emit();throw error;}
     return this.send(false);
   }
   async send(recover){
     const saved=this.pending,action=saved?.action;if(!saved||this.disposed)throw fail('BURN_WILDS_ORIGINAL_ACTION_REQUIRED');
     this.status='SENDING';this.emit();const version=this.generation;let result;
     try{
+      this.assertOwnership(saved);
       result=await this.transport[recover?'recover':'dispatch'](clone(action));
       if(version!==this.generation||this.disposed)throw fail('BURN_WILDS_STALE_SESSION');
+      this.assertOwnership(saved);
       if(result?.gameId!==BURN_WILDS_GAME_ID||(result.requestKey||result.clientToken)!==action.requestKey||!id(result.roundId)||
         action.action==='SPIN'&&result.clientToken!==undefined&&result.clientToken!==action.requestKey)throw fail('BURN_WILDS_RESPONSE_IDENTITY');
       minor(result.balanceMinor);minor(result.pendingWinMinor);
@@ -111,6 +121,9 @@ export class BurnWildsController{
     }catch(error){
       if(version!==this.generation||this.disposed)throw error;
       this.stopAuto();
+      if(this.storage.getItem(BURN_WILDS_PENDING_KEY)!==JSON.stringify(saved)){
+        this.status='BLOCKED';this.error='BURN_WILDS_PENDING_CHANGED';this.emit();throw error;
+      }
       if(error.definitiveRejection===true){
         if(action.action==='SPIN'&&this.scene.snapshot().phase==='SPINNING')this.scene.reject(action.requestKey);
         this.storage.removeItem(BURN_WILDS_PENDING_KEY);this.pending=null;this.status='READY';

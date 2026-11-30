@@ -1,0 +1,43 @@
+{
+  "schema": "zplay/popx-mobile-glass-correction/v1",
+  "recordedAt": "2026-11-29T01:40:47.282790+00:00",
+  "source": "reference-evidence/official-modal-glass-css-20261129.json",
+  "actualReference": "reference-evidence/official-mobile-autoplay-actual-touch-20261129.json",
+  "changes": {
+    "panelBackdropFilter": "blur(32px)",
+    "closeBackdropFilter": "blur(16px)"
+  },
+  "verification": {
+    "report": "browser-mobile-r4.json",
+    "passed": true,
+    "elapsedMs": 4211,
+    "fixturePosts": 0,
+    "productionTransactions": 0,
+    "viewport": [
+      390,
+      844
+    ],
+    "sheet": [
+      0,
+      472,
+      390,
+      372
+    ],
+    "start": [
+      203,
+      776,
+      167,
+      48
+    ],
+    "selected": "infinite",
+    "rootVisualReview": "Final phone screenshot inspected; no underlying ticket-label ghosting through the sheet."
+  },
+  "sourcePins": {
+    "popx.css": "ce42e4083252f4d217da595c0cbf1c1f0972de8bacf4064198122f4eafe4d810",
+    "popx-app.mjs": "b0034a794c1eb3b4d416870c785a2c605b29415c379ffe77d4ec3e8bd4877c6e",
+    "popx-renderer.mjs": "6b72dd81720c682d308085eb14de0989c153477ff14520001c4e032b21153944",
+    "popx-autoplay.mjs": "a47036d53e1810857139d269e9fc1610eb3c43540576949f4f85cd7927596c52",
+    "shared-round-contract.mjs": "d572e4aa7354eb14b8a4997ecbd34dd739aac42fa3b401b4afe2992382f0d0c8"
+  },
+  "deployed": false
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "zplay.mobile72.verification/v1",
+  "verifiedAt": "2026-11-29T01:39:10.851768+00:00",
+  "status": "FROZEN_PREPARATORY_CHECKPOINT_NOT_GAME_COMPLETION",
+  "scope": "Only codex-work/resume72-20261129/mobile72/ created or edited.",
+  "index": {
+    "exactGames": 72,
+    "orderVerifiedAgainstRosterAndLedger": true,
+    "separateGameFolders": 72,
+    "doneClaims": 0,
+    "linkedPhoneEvidenceGames": 6,
+    "linkedPhoneEvidenceCaveat": "Evidence scope differs per title; linked reports are not six full phone parity acceptances.",
+    "newCurrentPublicMediaCollections": 1,
+    "currentReopenVsRetainedSnapshotExplicit": true
+  },
+  "mineIsland2": {
+    "executionOrdinal": 3,
+    "mediaFiles": 83,
+    "mediaBytes": 8512155,
+    "nativeAtlasPages": 9,
+    "nativeBinarySkeletonVersion": "4.2.43",
+    "fonts": 6,
+    "declaredAudioFiles": 26,
+    "collectedAudioFiles": 25,
+    "screenshots": 8,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "all83LocalAssetPinsVerified": true,
+    "probed404References": {
+      "loadedCssReferences": 4,
+      "declaredAudioReferences": 1,
+      "observedNativeRenderedRequestsForThese404Urls": 0
+    },
+    "officialFreeRoundsStarted": 0,
+    "paidRounds": 0,
+    "playerTabUsed": false
+  },
+  "validation": {
+    "nodeSyntaxCheck": {
+      "file": "collect-public-assets.mjs",
+      "passed": true
+    },
+    "provenanceBoundaryChecks": {
+      "passed": 6,
+      "failed": 0
+    },
+    "indexAndAssetVerification": {
+      "passed": true,
+      "games": 72,
+      "assetPins": 83
+    },
+    "archiveMemberHashes": {
+      "passed": true,
+      "members": 109
+    },
+    "archiveReassembly": {
+      "passed": true,
+      "parts": 40,
+      "maxPartBytes": 204800
+    }
+  },
+  "archive": {
+    "path": "codex-work/resume72-20261129/mobile72/source-archives/mineisland2/mineisland2-public-media.zip",
+    "bytes": 8170127,
+    "sha256": "f74bdbf4cfb72c8a712707c09478bc74442b7ce3276457837f90c27c684c2c05"
+  },
+  "archiveIndex": {
+    "path": "codex-work/resume72-20261129/mobile72/source-archives/mineisland2/archive.json",
+    "bytes": 46730,
+    "sha256": "e855419e39bb1ad0f449c11268193080d117ed0025bd60fbf221394473325b97"
+  },
+  "readyFiles": [
+    {
+      "path": "codex-work/resume72-20261129/mobile72/index.json",
+      "bytes": 109441,
+      "sha256": "7c07d379f47539b61a416e2f37890799ae59e382f4ff768ec710443242a7c921"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/README.md",
+      "bytes": 4106,
+      "sha256": "60ffb9339016f5815c3d07a0ee117c6ccfcb50413ab08fa0e408726e5270f1d0"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/checkpoint.py",
+      "bytes": 16198,
+      "sha256": "cc2239e833954635d3dbbfa83f905a587c217d52e932e4e0c723c6c6f34b0830"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/collect-public-assets.mjs",
+      "bytes": 3037,
+      "sha256": "84bde60debc029fa575af7116ca4c8c04ebb3cd273d7a2f201245e52af75fc37"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/archive.py",
+      "bytes": 3419,
+      "sha256": "3cc59838afeaca0867a79ae564f32b00a3f3f5646b39406a0c1214fef313eb1b"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/source-overrides.json",
+      "bytes": 7475,
+      "sha256": "e080f30a1969bbd05c09a1e8500bbc91023dffbec8afb4627fc17ac609653cea"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/phone-observation.json",
+      "bytes": 13315,
+      "sha256": "3607fbd659741009b8416e71276481f37e7ef962820ba5582e5f5f0094a1f6f0"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/assets-manifest.json",
+      "bytes": 86299,
+      "sha256": "07dad019a28cd5a02dc40d9b7d7f158c07c2e09ab142bd58ef24c841ff48db32"
+    },
+    {
+      "path": "codex-work/resume72-20261129/mobile72/games/03-mineisland2/observed-public-urls.json",
+      "bytes": 30896,
+      "sha256": "b7a061599bc5ee1a46af2634788b3e2a9d713a23555b6f16af1393fd80fa2674"
+    }
+  ],
+  "remaining": [
+    "The other games have indexed sources/evidence only; current mobile asset collection is not claimed for every game.",
+    "Mine Island2 dedicated runtime/server integration and actual Jump/Collect/Boost/Portal gameplay remain outside this preparation.",
+    "Only390\u00d7844 was freshly inspected; no current second-width/live Player validation.",
+    "No public JSON skeleton was observed; the native binary skeleton and all atlas texture pages are retained."
+  ],
+  "remoteMutationPerformed": false,
+  "gitUploadPerformed": false,
+  "productionRuntimeBackendGateOrLedgerChanged": false
+}

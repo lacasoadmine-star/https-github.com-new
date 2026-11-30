@@ -1,0 +1,44 @@
+{
+  "schema": "zplay/popx-explicit-window-contract/v1",
+  "recordedAt": "2026-11-29T01:37:58.897851+00:00",
+  "field": "round.cashout_window",
+  "value": {
+    "opens_at": "nonnegative integer server timestamp",
+    "closes_at": "integer timestamp strictly greater than opens_at"
+  },
+  "optional": true,
+  "phase": "running",
+  "purpose": "Only native loader animation timing. It grants no ticket action and changes no wager or payout.",
+  "requirements": [
+    "Only exact opens_at/closes_at keys are accepted.",
+    "Changes require an authoritative round-version increase.",
+    "Older snapshots cannot rewind a newer clock.",
+    "Absent timing retains the native full idle capsule; next_event_at and per-ticket actions are not substitutes."
+  ],
+  "nativeAuthorityInstalled": false,
+  "verification": {
+    "command": "node --test codex-work/resume72-20261129/popx/cashout-window.test.mjs codex-work/resume72-20261129/popx/integration.test.mjs",
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "durationMs": 272.328788,
+    "productionTransactions": 0
+  },
+  "sourcePins": [
+    {
+      "file": "shared-round-contract.mjs",
+      "bytes": 15252,
+      "sha256": "d572e4aa7354eb14b8a4997ecbd34dd739aac42fa3b401b4afe2992382f0d0c8"
+    },
+    {
+      "file": "cashout-window.test.mjs",
+      "bytes": 3559,
+      "sha256": "d97665de0ac28ce7021e788382b0ac121be9737b3f4a7941a2d3efac25a9d440"
+    },
+    {
+      "file": "integration.test.mjs",
+      "bytes": 6117,
+      "sha256": "8a2e9a19106e64c697e1776b9330271a1fe3806de245de861e9d912eb4cfcf5d"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "game": "PopX",
+  "captures": [
+    {
+      "file": "official-mobile-ready-before-auto-390x844.jpg",
+      "bytes": 10888,
+      "sha256": "17dddf1408ce98f607e0ae4e34c510f538b313abebb3a6c8b678fa809050646e",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": null,
+      "kind": "initial-readiness-observation"
+    },
+    {
+      "file": "official-mobile-cascade-01-390x844.jpg",
+      "bytes": 55274,
+      "sha256": "5e12d526117f7e0a1cfd25df75ae3653c8dff392d951d0f1d194a5d3ee71bfe7",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": "2026-11-29T01:25:23.369Z",
+      "kind": "passive-shared-cascade"
+    },
+    {
+      "file": "official-mobile-cascade-02-390x844.jpg",
+      "bytes": 55437,
+      "sha256": "33efdf7270339039b2d9799052779fea550d59b857baa93e44ea1a9647714498",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": "2026-11-29T01:25:24.307Z",
+      "kind": "passive-shared-cascade"
+    },
+    {
+      "file": "official-mobile-cascade-03-390x844.jpg",
+      "bytes": 51302,
+      "sha256": "826af262ed71c367d2dbda735087960effc1c9c2c49391cf742c534d1606d2cd",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": "2026-11-29T01:25:26.029Z",
+      "kind": "passive-shared-cascade"
+    },
+    {
+      "file": "official-mobile-cascade-04-390x844.jpg",
+      "bytes": 50223,
+      "sha256": "02118fb3b83746b793fa6faaa28a570ba96027d56799444a849f5b519e53ead6",
+      "dimensions": [
+        390,
+        844
+      ],
+      "capturedAt": "2026-11-29T01:25:27.705Z",
+      "kind": "passive-shared-cascade"
+    }
+  ],
+  "frameDifferences": [
+    {
+      "from": "official-mobile-cascade-01-390x844.jpg",
+      "to": "official-mobile-cascade-02-390x844.jpg",
+      "region": [
+        0,
+        160,
+        390,
+        520
+      ],
+      "meanAbsoluteRGBDifference": 23.1142,
+      "fractionPixelsWithAnyChannelChangeOver15": 0.5239
+    },
+    {
+      "from": "official-mobile-cascade-02-390x844.jpg",
+      "to": "official-mobile-cascade-03-390x844.jpg",
+      "region": [
+        0,
+        160,
+        390,
+        520
+      ],
+      "meanAbsoluteRGBDifference": 27.8732,
+      "fractionPixelsWithAnyChannelChangeOver15": 0.5371
+    },
+    {
+      "from": "official-mobile-cascade-03-390x844.jpg",
+      "to": "official-mobile-cascade-04-390x844.jpg",
+      "region": [
+        0,
+        160,
+        390,
+        520
+      ],
+      "meanAbsoluteRGBDifference": 2.8033,
+      "fractionPixelsWithAnyChannelChangeOver15": 0.0468
+    }
+  ]
+}

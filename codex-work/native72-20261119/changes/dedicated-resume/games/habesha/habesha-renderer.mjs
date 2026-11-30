@@ -3,16 +3,17 @@
 import {gridFromStops} from './contract.mjs';
 import {ReelMotion,Particles} from '/zplay-native-shared-20261119-r1/motion.mjs';
 import {createNativeAnimation} from '/zplay-native-shared-20261119-r1/native-animation-runtime.mjs';
-import {habeshaLayout,pendingReelPhase,settledReelPhase,reelPhaseAt,habeshaMultiplierGeometry,INITIAL_MULTIPLIER_VALUES,multiplierNeighbors,multiplierTrack,multiplierValueAt,settleMultiplierTrack} from './habesha-layout.mjs';
+import {habeshaLayout,habeshaSpriteRegion,pendingReelPhase,settledReelPhase,reelPhaseAt,habeshaMultiplierGeometry,INITIAL_MULTIPLIER_VALUES,multiplierNeighbors,multiplierTrack,multiplierValueAt,settleMultiplierTrack} from './habesha-layout.mjs';
+import {HABESHA_WIN_SPRITES,drawHabeshaWinSummary} from './habesha-win-summary.mjs';
 const base=new URL('./',import.meta.url);
-const image=src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error('HABESHA_IMAGE_UNAVAILABLE'));i.src=src;});
+const image=src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=async()=>{try{if(i.decode)await i.decode();resolve(i);}catch{reject(Error('HABESHA_IMAGE_DECODE_UNAVAILABLE'));}};i.onerror=()=>reject(Error('HABESHA_IMAGE_UNAVAILABLE'));i.src=src;});
 export class HabeshaRenderer {
  constructor(canvas,game,audio,{chooseMultiplierIndex=null}={}){
   this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});if(!this.ctx)throw Error('CANVAS_UNAVAILABLE');
-  this.game=game;this.machineId=game.id;this.audio=audio;this.atlas=new Map();this.sprites=new Map();this.spriteBounds=new Map();this.symbolAnimations=new Map();
+  this.game=game;this.machineId=game.id;this.audio=audio;this.atlas=new Map();this.sprites=new Map();this.spriteBounds=new Map();this.spriteMeta=new Map();this.symbolAnimations=new Map();
   this.grid=gridFromStops(game,[0,0,0]);this.stops=[0,0,0];this.wheel=5;this.result=null;this.pendingSpin=null;
   this.chooseMultiplierIndex=chooseMultiplierIndex;this.wheelValues=[...INITIAL_MULTIPLIER_VALUES];this.wheelTrack=multiplierTrack(this.wheelValues,'initial');
-  this.landscapeSprites=new Map();this.landscapeSymbolMeta=new Map();
+  this.landscapeSprites=new Map();this.landscapeSymbolMeta=new Map();this.controlImages=new Map();this.winSprites=new Map();
   this.motion=new ReelMotion({duration:950,stagger:190,startStagger:0,travel:12,wheelEnd:950},3);
   this.particles=new Particles();this.stats={frames:0,draws:0,slowFrames:0,maxDelta:0};
   this.reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;this.presentedAt=0;this.presentationClock=0;this.nativeWinSkipClock=null;
@@ -21,27 +22,33 @@ export class HabeshaRenderer {
  }
  async load(){
   const response=await fetch(new URL('habesha-art.json',base));if(!response.ok)throw Error('HABESHA_MANIFEST_UNAVAILABLE');
-  const manifest=await response.json();const sprites=Object.values(manifest.sprites);for(const entry of sprites)this.spriteBounds.set(entry.name,entry.spriteSourceSize);
-  for(const entry of sprites.filter(s=>s.name.startsWith('Buttons/'))){
-   const key=entry.name.slice('Buttons/'.length).replace(/[A-Z]/g,c=>'-'+c.toLowerCase()).replace(/^-/,'');
-   this.canvas.ownerDocument.body.style.setProperty('--habesha-'+key,'url("'+new URL(entry.path,base).href+'")');
-  }
+  const manifest=await response.json();const sprites=Object.values(manifest.sprites);for(const entry of sprites){this.spriteBounds.set(entry.name,entry.spriteSourceSize);this.spriteMeta.set(entry.name,entry);}
   const landscapeResponse=await fetch(new URL('habesha-landscape-art.json',base));if(!landscapeResponse.ok)throw Error('HABESHA_LANDSCAPE_UNAVAILABLE');
   const landscape=await landscapeResponse.json();
-  await Promise.all(Array.from({length:9},async(_,index)=>{
+  const winResponse=await fetch(new URL('habesha-win-art.json',base));if(!winResponse.ok)throw Error('HABESHA_WIN_MANIFEST_UNAVAILABLE');
+  const winArt=await winResponse.json();
+  await Promise.all(HABESHA_WIN_SPRITES.map(async name=>{const entry=winArt.sprites?.[name];if(!entry)throw Error('HABESHA_WIN_SPRITE_MISSING:'+name);const decoded=await image(new URL(entry.path,base));if(!this.disposed)this.winSprites.set(name,decoded);}));
+  const controlEntries=[];
+  for(const [prefix,entries]of [['--habesha-',sprites.map(entry=>[entry.name,entry])],['--habesha-landscape-',Object.entries(landscape.sprites)]])for(const [name,entry]of entries)if(name.startsWith('Buttons/')){
+   const key=name.slice('Buttons/'.length).replace(/[A-Z]/g,c=>'-'+c.toLowerCase()).replace(/^-/,'');controlEntries.push([prefix+key,entry]);
+  }
+  controlEntries.push(['--habesha-landscape-footer',landscape.sprites['Start/Footer']]);
+  // CSS backgrounds have no load event on their button. Decode and retain the
+  // actual images before publishing their URLs or resolving the ready gate.
+  const controlsReady=Promise.all(controlEntries.map(async([property,entry])=>{
+   if(!entry)throw Error('HABESHA_CONTROL_MISSING:'+property);
+   const url=new URL(entry.path,base),decoded=await image(url);if(this.disposed)return;
+   this.controlImages.set(property,decoded);this.canvas.ownerDocument.body.style.setProperty(property,'url("'+url.href+'")');
+  }));
+  await Promise.all([controlsReady,...Array.from({length:9},async(_,index)=>{
    for(const name of ['Box/'+index,'Box/Blur/'+index]){
     const entry=landscape.sprites[name];if(!entry)throw Error('HABESHA_DESKTOP_SYMBOL_MISSING:'+name);
     this.landscapeSprites.set(name,await image(new URL(entry.path,base)));
     if(name==='Box/'+index)this.landscapeSymbolMeta.set('symbol_'+index,entry);
    }
-  }));
-  for(const [name,entry] of Object.entries(landscape.sprites))if(name.startsWith('Buttons/')){
-   const key=name.slice('Buttons/'.length).replace(/[A-Z]/g,c=>'-'+c.toLowerCase()).replace(/^-/,'');
-   this.canvas.ownerDocument.body.style.setProperty('--habesha-landscape-'+key,'url("'+new URL(entry.path,base).href+'")');
-  }
+  })]);
   const [landscapeBackground,landscapeBoard]=await Promise.all([image(new URL(landscape.background.path,base)),image(new URL(landscape.sprites['Box/Background'].path,base))]);
   this.landscapeBackground=landscapeBackground;this.landscapeBoard=landscapeBoard;
-  this.canvas.ownerDocument.body.style.setProperty('--habesha-landscape-footer','url("'+new URL(landscape.sprites['Start/Footer'].path,base).href+'")');
   const names=['Vertical/Box/Background','Multiplier/Background','Multiplier/BackgroundBorder',...Array.from({length:9},(_,i)=>'Box/'+i),...Array.from({length:9},(_,i)=>'Box/Blur/'+i),...Array.from({length:5},(_,i)=>'Multiplier/'+(i+1)),...Array.from({length:5},(_,i)=>'Multiplier/Active-'+(i+1))];
   await Promise.all(names.map(async name=>{const entry=sprites.find(s=>s.name===name);if(!entry)throw Error('HABESHA_SPRITE_MISSING:'+name);this.sprites.set(name,await image(new URL(entry.path,base)));}));
   for(let i=0;i<9;i++)this.atlas.set('symbol_'+i,this.sprites.get('Box/'+i));
@@ -128,10 +135,8 @@ export class HabeshaRenderer {
     if(!this.reducedMotion&&activeLine?.positions.some(([r,k])=>r===row&&k===col)&&animation){
      const meta=this.landscapeSymbolMeta.get(symbol),content=l.landscape?meta?.contentBounds:meta?.portraitContentBounds;
      let box={x:x+col*cw,y:y+row*ch,width:cw,height:ch};
-     if(content&&l.landscape)box={x:reels.x+col*reels.columnStep+content.x*reels.width/500,y:reels.y+row*reels.rowStep+content.y*reels.height/500,width:content.width*reels.width/500,height:content.height*reels.height/500};
-     else if(content){
-      const bounds=this.spriteBounds.get('Box/'+symbol.slice(7));
-      if(bounds){const scale=Math.min(cw/bounds.w,ch/bounds.h);box={x:box.x+(cw-bounds.w*scale)/2+(content.x-bounds.x)*scale,y:box.y+(ch-bounds.h*scale)/2+(content.y-bounds.y)*scale,width:content.width*scale,height:content.height*scale};}
+     if(content){const source=l.landscape?meta.sourceSize:this.spriteMeta.get('Box/'+symbol.slice(7)).sourceSize;
+      box={x:reels.x+col*reels.columnStep+content.x*reels.width/source.w,y:reels.y+row*reels.rowStep+content.y*reels.height/source.h,width:content.width*reels.width/source.w,height:content.height*reels.height/source.h};
      }
      if(!l.landscape&&meta?.portraitMotionBounds&&meta?.animationReferenceBounds){
       // Keep the original animated cap/horns inside the cabinet throughout
@@ -158,11 +163,8 @@ export class HabeshaRenderer {
    c.restore();
   };
   layer(false,[geometry.masks[0],geometry.masks[2]]);layer(true,[geometry.masks[1]]);
-  if(!this.motion.active&&!this.pendingSpin&&this.presentedAt&&this.result?.winLines.length){
-   const wins=this.result.winLines,win=wins[Math.floor((now-this.presentedAt)/1100)%wins.length];
-   c.strokeStyle='#ffe26b';c.lineWidth=3;c.beginPath();win.rows.forEach((row,col)=>{const px=x+(col+.5)*cw,py=y+(row+.5)*ch;col?c.lineTo(px,py):c.moveTo(px,py);});c.stroke();
-  }
+  if(winning)drawHabeshaWinSummary(c,{layout:l,result:this.result,activeLine,sprites:this.winSprites,currency:this.game.currency,elapsed:now-this.presentedAt});
  }
- drawSymbol(c,symbol,x,y,w,h){if(this.layout?.landscape){c.drawImage(this.landscapeSprites.get('Box/'+symbol.slice(7)),x,y,w,h);return;}const image=this.atlas.get(symbol),b=this.spriteBounds.get('Box/'+symbol.slice(7));if(!b){c.drawImage(image,x,y,w,h);return;}const scale=Math.min(w/b.w,h/b.h);c.drawImage(image,b.x,b.y,b.w,b.h,x+(w-b.w*scale)/2,y+(h-b.h*scale)/2,b.w*scale,b.h*scale);}
- dispose(){this.disposed=true;this.pause();this.cancelPresentation();this.logo?.destroy();for(const animation of this.symbolAnimations.values())animation.destroy();this.symbolAnimations.clear();this.atlas.clear();this.sprites.clear();this.landscapeSprites.clear();this.landscapeSymbolMeta.clear();}
+ drawSymbol(c,symbol,x,y,w,h){if(this.layout?.landscape){c.drawImage(this.landscapeSprites.get('Box/'+symbol.slice(7)),x,y,w,h);return;}const image=this.atlas.get(symbol),meta=this.spriteMeta?.get('Box/'+symbol.slice(7));if(!meta){c.drawImage(image,x,y,w,h);return;}c.drawImage(image,...habeshaSpriteRegion(meta,{x,y,width:w,height:h}));}
+ dispose(){this.disposed=true;this.pause();this.cancelPresentation();this.logo?.destroy();for(const animation of this.symbolAnimations.values())animation.destroy();this.symbolAnimations.clear();this.atlas.clear();this.sprites.clear();this.spriteMeta.clear();this.landscapeSprites.clear();this.landscapeSymbolMeta.clear();this.controlImages.clear();this.winSprites.clear();}
 }

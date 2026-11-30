@@ -1,0 +1,315 @@
+{
+  "schema": "zplay/execution-environment-recovery/v1",
+  "recordedAt": "2026-11-29T03:16:55.800Z",
+  "lastVerifiedSourceCheckpoint": "f46d6abcc300513d6eec1cf1b455c9a997e3489f",
+  "lastVerifiedSourceTree": "f74e2af1226a2264d0a3f65a55a5a8bf111cac01",
+  "scope": "Continuity evidence only. This checkpoint does not publish the unarchived animation runtime or activate a Worker.",
+  "interruption": {
+    "executor": "unavailable",
+    "observedError": "No usable execution environment is available. Wait for an environment to become available before using this tool.",
+    "subsequentRuntimeEvent": "The exec runtime was replaced. Stored values and running cells were lost.",
+    "filesystemDeleted": false,
+    "filesystemDeletionQualification": "The files became inaccessible; deletion was not observed.",
+    "githubRuntimeTreeCreatedBeforeReplacement": false
+  },
+  "lastVerifiedDeployment": {
+    "worker": "superwin-player",
+    "version": 492,
+    "versionId": "ba7caabb-619d-4876-82c5-1f29abe7971d",
+    "deploymentId": "7eda0c42-e8b1-4f16-8b81-8eeacaaed9f3",
+    "implementationSource": "99195a6beea85f51e65990a0c2c3ed9dee123bf6",
+    "newDeployment": false
+  },
+  "queue": {
+    "currentAcceptance": "Habesha Fortune 5",
+    "currentBuild": "PopX",
+    "next": "Mine Island2",
+    "total": 72,
+    "newDoneClaims": 0
+  },
+  "mobileReference": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "dpr": 1
+    },
+    "board": {
+      "x": -11.6875,
+      "y": 166.53125,
+      "width": 413.390625,
+      "height": 349.90625
+    },
+    "firstCell": {
+      "cx": 48.49308333333333,
+      "cy": 70.305,
+      "box": 47.205200000000005,
+      "cellH": 51.31
+    },
+    "rightCellCx": 111.61324999999998,
+    "belowCellCy": 121.61500000000001,
+    "spineOverrides": 0,
+    "scope": "One actual public DEMO measurement, no Bet/Start/Collect. Cell centers are board-local and already contain the vertical nudge; canvas headroom is not another offset."
+  },
+  "nativeAnimation": {
+    "rawSupported": 59,
+    "observedImportSupported": 78,
+    "totalClips": 79,
+    "unsupported": "Small_Pomegranate_Shoot",
+    "loadedRuntimeAssets": 90,
+    "loadedRuntimeAssetBytes": 11024772,
+    "rigs": 6,
+    "placementTests": {
+      "passed": 8,
+      "failed": 0,
+      "durationMs": 1065.44838
+    },
+    "painterTests": {
+      "passed": 19,
+      "failed": 0,
+      "durationMs": 3032
+    },
+    "fullProviderParityClaimed": false
+  },
+  "browserR1": {
+    "passed": false,
+    "elapsedMs": 11433,
+    "probeElapsedMs": 3633,
+    "fault": "ANIMATION_NATIVE_WINDOW_CLIP",
+    "rendererFault": "NATIVE_CASHOUT_WINDOW_INVALID",
+    "correction": "Floor the fractional monotonic elapsed delta before adding it to the integer server timestamp.",
+    "motionSampleIntervalsMs": [
+      122.8,
+      131.4,
+      125.7,
+      122.8,
+      145
+    ],
+    "productionTransactions": 0,
+    "sourceAndThreeImagesLastSavedLocally": true
+  },
+  "browserR2": {
+    "passed": true,
+    "elapsedMs": 18618,
+    "probeElapsedMs": 3615,
+    "scenarios": [
+      "phone-touch-bet-and-native-authoritative-cascade",
+      "explicit-window-native-footer-frames",
+      "phone-collect-deduplicates-and-preserves-newer-wallet-revision",
+      "actual-blur-freezes-native-frames-and-audio-without-commands"
+    ],
+    "javascriptAndResourceFailures": 0,
+    "productionTransactions": 0,
+    "fixture": {
+      "acceptedCommands": 2,
+      "posts": 2,
+      "startBalance": "100.00",
+      "stake": "1.00",
+      "payout": "2.00",
+      "finalBalance": "101.00",
+      "heldReceiptWalletRevision": 3,
+      "newerWalletRevision": 4,
+      "finalWalletRevision": 4
+    },
+    "cascade": {
+      "removed": 6,
+      "survivors": 24,
+      "spawned": 6
+    },
+    "motionSampleIntervalsMs": [
+      117.5,
+      141.5,
+      136.4,
+      124.6,
+      133.4
+    ],
+    "windowSampleIntervalsMs": [
+      5.8,
+      17.4,
+      17.5,
+      16.3
+    ],
+    "painter": {
+      "cpuMeshDraws": 0,
+      "webglMeshDraws": 1592,
+      "webglTextureUploads": 22,
+      "webglSamples": 4,
+      "webglUnavailableReason": null,
+      "lastObservedCachedPixels": 3812460,
+      "maxCachedPixels": 4194304
+    },
+    "blur": {
+      "active": false,
+      "audioSuspended": true,
+      "audioNodes": 0,
+      "autoplay": [
+        false,
+        false
+      ],
+      "frameCount": 63,
+      "pausedFrameCount": 63
+    },
+    "screenshotsReturned": 4,
+    "screenshotsVisuallyReviewed": false,
+    "rawReportAndImagePersistence": "Held only in the root exec store when it was replaced; not saved to disk or Git. The concise observed result above remains in conversation.",
+    "speedupClaimed": false,
+    "remainingPerformanceIssue": "96 individual GPU-to-Canvas mesh composites per sampled moving frame. A single board batch was proposed but not implemented."
+  },
+  "recoverFromExistingWorkspace": {
+    "repository": "/workspace/scratch/eeacf644c110/zplay",
+    "r2Script": {
+      "path": "/workspace/scratch/468f357276da/popx-browser-animation-r2/popx-browser-fixture.js",
+      "bytes": 379434,
+      "sha256": "15601beacd09277f2a0a08cfb8752c8fb8cde7c2f0059abf1603f93bccd1afe5",
+      "contains": "Exact executed harness and all18 runtime sources plus the90-asset mapping."
+    },
+    "r2Preparation": "/workspace/scratch/468f357276da/popx-browser-animation-r2/popx-browser-preparation.json",
+    "unarchivedPins": [
+      {
+        "path": "popx/native-animation.mjs",
+        "bytes": 60394,
+        "sha256": "80a16b72abe77f2a31f6a163006229bbc83746cd3652565c1b86b316bc5be9f9"
+      },
+      {
+        "path": "popx/native-animation.test.mjs",
+        "bytes": 25207,
+        "sha256": "e2412e9f221b2edd262dbac4fa113e4e6728ec93719e0fca3e05a1e19eda4dbe"
+      },
+      {
+        "path": "popx/native-animation-status.json",
+        "bytes": 111222,
+        "sha256": "85559ea7bf9853d026517d80382aa4479eeb9bd28d1f4422f27df53df20c7642"
+      },
+      {
+        "path": "popx/native-symbol-placement.mjs",
+        "bytes": 3541,
+        "sha256": "3db47ad066c42a939517fb7ab729cf8af99e7af9a7145cb220995a0323b31665"
+      },
+      {
+        "path": "popx/native-symbol-placement.test.mjs",
+        "bytes": 15011,
+        "sha256": "e377ce5a8bddf48fa50609eb5b33cc8fe8ac40a2784e8fbd171af7af2898eff2"
+      },
+      {
+        "path": "popx/popx-renderer.mjs",
+        "bytes": 15606,
+        "sha256": "0858d1cddcf3c76104b4581d6230e619d9fffa5237b26d91a132b7aff1e14cf5"
+      },
+      {
+        "path": "popx/popx-animation-set.mjs",
+        "bytes": 3210,
+        "sha256": "3daa664fff896f03ae48cbe51c7b9c32f4fe102829555cd48691b3a4deb57296"
+      },
+      {
+        "path": "popx/popx-media.mjs",
+        "bytes": 5301,
+        "sha256": "0c41d150f788352a4ebe1e6c2058280dc0f70c1f55267d3310a803a45c222517"
+      },
+      {
+        "path": "popx/browser-fixture-state.mjs",
+        "bytes": 9925,
+        "sha256": "86508e016eb8a5124f5d7ff6f3fbfa1d05227862867e3aa6687576b2acd75dca"
+      },
+      {
+        "path": "popx/native-animated-art.json",
+        "bytes": 84578,
+        "sha256": "a4d245850a7c24421af3d0fe1f708616fce1b3726cc37f41352181d1364c2cd6"
+      },
+      {
+        "path": "popx/browser-animation-probe.mjs",
+        "bytes": 16288,
+        "sha256": "d595b92273574e4c1f32240c407a571dc18c95d0d2e197f576ae1e30549204c3"
+      },
+      {
+        "path": "popx/reference-evidence/native-spine-placement-20261129.json",
+        "bytes": 34723,
+        "sha256": "24c74296f86abfb2439ae5e7b810cfd8a7d6022af588d553c8e4bc431afac6d4"
+      },
+      {
+        "path": "popx/reference-evidence/native-mobile-cell-metrics-20261129.json",
+        "bytes": 13709,
+        "sha256": "0b2722abf9f88b1667b9ab3f48c21c73c0abc806d9b02bde7e4934135ecf299c"
+      },
+      {
+        "path": "release/library-source-recovery.json",
+        "bytes": 13250,
+        "sha256": "31f961906248d5c83417d165b0eb74835634ff3e8c78c31eeccdf1bac7a0714e"
+      },
+      {
+        "path": "release/railway-source-recovery.json",
+        "bytes": 11481,
+        "sha256": "f4f4abde98daf74cf8601bcd4860cd3e69d72aef09e68ef0e972aad20fabe265"
+      }
+    ],
+    "otherUnarchivedLocalWork": [
+      "popx/build-native-animation-art.mjs",
+      "popx/prepare-browser-fixture.mjs",
+      "popx/browser-fixture-runner.mjs",
+      "popx/browser-animation-r1.json",
+      "popx/browser-animation-r1-preparation.json",
+      "popx/browser-animation-r1-review.json",
+      "popx/browser-evidence/animation-r1-native-ready-390.jpg",
+      "popx/browser-evidence/animation-r1-native-motion-390.jpg",
+      "popx/browser-evidence/animation-r1-native-settled-390.jpg",
+      "popx/native-symbol-placement-verification.json",
+      "popx/pack-animation-evidence.mjs",
+      "popx/animation-evidence-media/restore.mjs",
+      "mobile72/games/03-mineisland2/rounds-evidence/"
+    ]
+  },
+  "mineIsland2": {
+    "acceptedDemoRounds": 6,
+    "jumps": 10,
+    "collects": 3,
+    "finalNonredeemableDMOBalance": "19999.85",
+    "productionTransactions": 0,
+    "portalVerified": false,
+    "imageArchiveBytes": 215765,
+    "imageArchiveSha256": "df4ac044e840806039475024748ad2ae764fe787c9d3f37288266a6070085f47",
+    "decodedImages": 3,
+    "decodedImageBytes": 160433,
+    "archiveExpectedGitBlob": "ab8f231725e3892d2c8b52c17617081acb2cd12c",
+    "archiveCreatedLocallyButNotInF46": true
+  },
+  "backendBoundary": {
+    "libraryFilesInventoried": 219,
+    "archivesInspected": 4,
+    "codeAndDocumentMembersChecked": 322,
+    "railwayPurposeBuiltReads": 4,
+    "returnedDeployedEntry": {
+      "bytes": 85234,
+      "sha256": "f7c346d5479734a72a80b8a0f13387408a24f106b171ac4e51767a7fa1e85f1c"
+    },
+    "decodedLoader": {
+      "bytes": 101253,
+      "sha256": "65561fc4326b3b75f39b759229ca60027cd150f587b6873faed859d3bf133275"
+    },
+    "notReturnedBySourceAPI": [
+      {
+        "bundle": "REMAINING20_MODULES_R2",
+        "parts": 15,
+        "bytes": 4003747
+      },
+      {
+        "bundle": "account-test-r1",
+        "parts": 2,
+        "bytes": 129248,
+        "sha256": "b695cd2e4c07bfb3ad2c2e6dce8ab911226e3421e9fb3dcba18ab5b939e6546c"
+      },
+      {
+        "bundle": "account-test-ways-r3",
+        "parts": 1,
+        "bytes": 54646,
+        "sha256": "ead26ed87faeeb0e20514b8972c4b4ded364d170d44e11a41a196521b103034b"
+      }
+    ],
+    "environmentValuesQueried": false,
+    "conclusion": "Only the current retained loader was recovered. Full backend/model registry and native shared-round authority remain unavailable; do not deploy an old replacement or change admission flags to compensate."
+  },
+  "resumeOrder": [
+    "Restore access to the same workspace and recover the R2 script and exact unarchived source/test/reference pins above.",
+    "Preserve recovered files in a source checkpoint without overwriting native-art.json with the separate native-animated-art.json.",
+    "Finish the single-composite mobile symbol batch and perform a focused actual-phone render/touch verification; raw R2 images still need visual acceptance.",
+    "Recover the current backend build/source artifact through authorized source access, retain existing wallet/auth and install the correct native authority.",
+    "Only then publish/verify actual Player gameplay and advance the exact72 acceptance queue."
+  ]
+}

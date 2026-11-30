@@ -67,7 +67,15 @@ function update(){
  $('bet-note').textContent=free?'The bet is locked while your free spins remain.':saved?'Confirm the saved round before changing the bet.':'Select a stake before the next spin.';
 }
 function stopAuto(){if(auto)audio.autoStopped?.();auto=0;autoEpoch++;update();}
-function signOut(message='Sign in to your existing Player account.'){epoch++;startupView?.fail('signedout');signedIn=false;balance=null;canGamble=false;displayPendingWin=false;renderer.cancelPresentation();stopAuto();audio.stop();$('balance').textContent='—';$('win').textContent='—';if(state.value!=='signedout')setState('signedout');notice(message,false,true);}
+function signOut(message='Sign in to your existing Player account.'){
+ epoch++;startupView?.fail('signedout');signedIn=false;balance=null;canGamble=false;displayPendingWin=false;
+ // Session checks can expire outside boot(). Cancel the previous account's
+ // dialog/reveal callbacks while retaining its original recovery journal.
+ gambleView?.close();const dialog=$('gamble-dialog');if(dialog?.open)dialog.close();
+ gambleValue='0.00';gambleAttempt=0;lastRound=null;lastRoundModel=null;
+ renderer.cancelPresentation();stopAuto();audio.stop();$('balance').textContent='—';$('win').textContent='—';
+ if(state.value!=='signedout')setState('signedout');notice(message,false,true);
+}
 async function boot(){
  {gambleView?.close();const dialog=$('gamble-dialog');if(dialog?.open)dialog.close();}
  const run=++epoch;actionBusy=false;clearTimeout(refreshTimer);signedIn=false;canGamble=false;lastRound=null;lastRoundModel=null;latestKnown=null;lastWin='0.00';free=0;gambleValue='0.00';displayPendingWin=false;gambleAttempt=0;if(state.value!=='loading')setState('loading');notice('Checking your account…');startupView?.begin();

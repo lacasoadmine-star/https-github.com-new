@@ -12,10 +12,12 @@ const baselineRoot=path.resolve(option('--baseline',path.resolve(root,'../../../
 const outputRoot=path.resolve(option('--out',path.resolve(root,'../../../local-qa-built')));
 const sourceRoot=path.resolve(option('--source',path.join(root,'changes/dedicated-resume')));
 const sharedRelease='zplay-native-shared-20261119-r1',sharedPrefix='/'+sharedRelease+'/';
+const selected=option('--game',null);
+if(selected!==null&&!['habesha','deluxe'].includes(selected))throw Error('UNKNOWN_GAME_SELECTION');
 const specs=[
  {name:'habesha',gameId:'habesha_fortune_5_native',release:'zplay-native-machines-20261119-habesha-r8',previous:'zplay-native-machines-20261119-habesha-r7',model:'habesha-model.mjs'},
  {name:'deluxe',gameId:'multi_hot_5_deluxe_native',release:'zplay-native-machines-20261119-mh5deluxe-r2',previous:'zplay-native-machines-20261119-mh5deluxe-r1',model:'mh5deluxe-model.mjs'}
-];
+].filter(spec=>selected===null||spec.name===selected);
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const exists=async file=>{try{return(await stat(file)).isFile();}catch{return false;}};
 const mime=name=>({mjs:'application/javascript; charset=utf-8',js:'application/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',txt:'text/plain; charset=utf-8',html:'text/html; charset=utf-8',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',mp3:'audio/mpeg',otf:'font/otf',woff:'font/woff',woff2:'font/woff2'}[name.split('.').at(-1)]||'application/octet-stream');

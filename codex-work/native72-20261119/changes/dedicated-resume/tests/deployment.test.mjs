@@ -73,6 +73,47 @@ function fixture({ mutatePins, read, production = createProductionHandler } = {}
   return { worker, env, previous, calls, reads, request, values, manifests, pins };
 }
 
+test('new PLAY routes use fresh releases while retained immutable asset URLs remain exact', async () => {
+  const f = fixture();
+  const fresh = Object.fromEntries(Object.entries(f.manifests).map(([name, manifest]) => {
+    const release = manifest.release + '-fresh';
+    return [name, pinFor({ ...manifest, release, ...(manifest.htmlTemplate ? {
+      htmlTemplate: manifest.htmlTemplate.replaceAll('/' + manifest.release + '/', '/' + release + '/'),
+    } : {}) })];
+  }));
+  const worker = installDedicatedReleases(f.previous, {
+    shared: fresh.shared, games: [fresh.habesha, fresh.deluxe],
+    retained: { shared: f.pins.shared, games: [f.pins.habesha, f.pins.deluxe] },
+    presencePath, createProductionHandler,
+  });
+  for (const name of ['habesha', 'deluxe']) {
+    const response = await worker.fetch(f.request('/games/' + fresh[name].gameId), f.env, {});
+    assert.equal(response.headers.get('x-zplay-release'), fresh[name].release);
+    assert.match(await response.text(), new RegExp(fresh[name].release));
+    for (const release of [fresh[name].release, f.pins[name].release]) {
+      const asset = await worker.fetch(f.request('/' + release + '/controller.mjs'), f.env, {});
+      assert.equal(asset.status, 200);
+      assert.equal(await asset.text(), `export const game = '${name}';`);
+    }
+  }
+  const shared = await worker.fetch(f.request('/' + f.pins.shared.release + '/wallet.mjs'), f.env, {});
+  assert.equal(shared.status, 200);
+  assert.equal(f.calls.length, 0);
+});
+
+test('retained releases cannot duplicate an active prefix or add another game owner', () => {
+  const f = fixture();
+  assert.throws(() => installDedicatedReleases(f.previous, {
+    shared: f.pins.shared, games: [f.pins.habesha, f.pins.deluxe],
+    retained: { shared: f.pins.shared, games: [] }, presencePath, createProductionHandler,
+  }), /DUPLICATE_RELEASE/);
+  assert.throws(() => installDedicatedReleases(f.previous, {
+    shared: f.pins.shared, games: [f.pins.habesha], retained: { shared: pinFor({
+      ...f.manifests.shared, release: f.pins.shared.release + '-old',
+    }), games: [f.pins.deluxe] }, presencePath, createProductionHandler,
+  }), /UNOWNED_RETAINED_GAME/);
+});
+
 test('retains all event handlers, property descriptors and original method receiver', async () => {
   const f = fixture(), event = {}, ctx = {};
   assert.equal(f.worker.nonEnumerable, 42);

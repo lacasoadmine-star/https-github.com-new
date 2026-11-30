@@ -1,0 +1,171 @@
+{
+  "capturedAt": "2026-11-28T23:43:49.977Z",
+  "scope": "Current M10 official first-open AUTO and startup observation; no official or paid spins.",
+  "game": "Multi Hot 10",
+  "primaryPage": "https://www.smartsoftgaming.com/games/multi-hot-10-2",
+  "primaryWebRef": "turn314401673view0",
+  "officialDemoProvenance": "The current primary page links a Google redirect. Its explicit target is the current provider DEMO loader below; no URL was guessed.",
+  "redirectWebRef": "turn652950465view1",
+  "demoUrl": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot10&Token=DEMO&PortalName=demo",
+  "observations": {
+    "desktopStart": {
+      "capturedAt": "2026-11-28T23:40:35.684Z",
+      "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot10&Token=DEMO&PortalName=demo",
+      "status": 200,
+      "frames": [
+        {
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot10&Token=DEMO&PortalName=demo",
+          "text": "",
+          "controls": []
+        },
+        {
+          "url": "https://eu-server-w3.ssgportal.com/SlotsDemo/Slots/MultiHot10/Game.aspx",
+          "text": "test\ntest\ntest\ntest\ntest\ntest\n110",
+          "controls": []
+        },
+        {
+          "url": "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css",
+          "text": "\nNot Found\nThe requested URL was not found on this server.\n\n",
+          "controls": []
+        }
+      ],
+      "errors": [],
+      "bad": [
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot10/Images/BuyFeature/BetBackground.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot10/Images/BuyFeature/Plus.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot10/Images/BuyFeature/Close.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot10/Images/BuyFeature/CloseHover.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot10/Images/BuyFeature/AmountBackground.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot10/Images/BuyFeature/PlusHover.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot10/Images/BuyFeature/Minus.png",
+          "status": 404
+        },
+        {
+          "url": "https://static.static-ssgmrr17.xyz/cache/b5/Themes/Default/JetX/Styles/fonts.css",
+          "status": 404
+        },
+        {
+          "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot10/Images/BuyFeature/MinusHover.png",
+          "status": 404
+        },
+        {
+          "url": "https://eu-server-wp.ssgportal.com/GamesLobby/api/v1/games-lobby/info?PortalName=demo&ClientId=fa8aeb22-ed81-4645-84da-473e4a06f187",
+          "status": 403
+        }
+      ]
+    },
+    "additional": [
+      {
+        "view": "desktop-auto",
+        "capturedAt": "2026-11-28T23:41:09.738Z",
+        "frames": [
+          {
+            "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx",
+            "text": "23\n:\n41\n:\n10"
+          },
+          {
+            "url": "https://eu-server-w3.ssgportal.com/SlotsDemo/Slots/MultiHot10/Game.aspx",
+            "text": "test\ntest\ntest\ntest\ntest\ntest\n110"
+          }
+        ]
+      },
+      {
+        "view": "android-start",
+        "capturedAt": "2026-11-28T23:41:17.596Z",
+        "frames": [
+          {
+            "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx",
+            "text": ""
+          },
+          {
+            "url": "https://eu-server-w3.ssgportal.com/SlotsDemo/Mobile/Slots/MultiHot10/Game.aspx",
+            "text": "test\ntest\ntest\ntest\ntest\ntest\nWould you like sound?\nYes No"
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "m10_auto_initial_default",
+      "status": "SOURCE_FIX_ACCEPTED_BY_PARENT_NOT_LIVE_VERIFIED",
+      "observed": "Official first-open desktop AUTO selects100. Current R1 isolated app initially selected25.",
+      "scope": "Only first-open was observed; reset on reopening was not observed.",
+      "evidence": [
+        "mh10-official-desktop-auto.jpg",
+        "mh10-isolated-browser-probe.json"
+      ],
+      "followup": "habesha_shared changed autoChoice to100 in source for root R2."
+    },
+    {
+      "id": "m10_auto_visual_panel",
+      "status": "OPEN",
+      "observed": "Official desktop AUTO uses its own compact green/gold framed panel, game-art count buttons, three switch rows, currency-labelled stop amounts, and separate START PLAY. Current dedicated app uses a plain HTML dialog and controls; the390px isolated screenshot shows the current unstyled-equivalent visual gap.",
+      "evidence": [
+        "mh10-official-desktop-auto.jpg",
+        "mh10-isolated-autoScreenshot.jpg"
+      ],
+      "limitation": "No current official mobile AUTO view was captured in this bounded pass."
+    },
+    {
+      "id": "m10_mobile_sound_prompt",
+      "status": "OPEN",
+      "observed": "Current official Android390x844 startup visibly asks 'Would you like sound?' with Yes/No. The dedicated current R1 app loads directly in the isolated authenticated fixture with sound initially off and has a sound toggle, but no matching startup prompt.",
+      "evidence": [
+        "mh10-official-android-start.jpg",
+        "browser-no-charge-probe.mjs"
+      ],
+      "limitation": "No sound option was pressed during this official mobile observation. Audible output and actual hide/blur cessation were not newly measured here."
+    },
+    {
+      "id": "m10_remaining_visual_geometry",
+      "status": "OPEN_MEASUREMENT_REQUIRED",
+      "observed": "Current official and current dedicated desktop both show this game's own5x3 fruit reels, upper multiplier arch and green artwork, but the current renders have visible differences in arch and symbol sizing/vertical placement.",
+      "evidence": [
+        "mh10-official-desktop-start.jpg",
+        "mh10-live-desktop-1280x800.jpg"
+      ],
+      "limitation": "This finding is visual observation only; exact alignment measurements were not completed."
+    },
+    {
+      "id": "official_optional_resource_errors",
+      "status": "REFERENCE_SITE_OBSERVATION",
+      "observed": "The official M10 page rendered despite optional BuyFeature image404s, one font-frame404, and a provider lobby403.",
+      "evidence": [
+        "mh10-official-desktop-start.jpg"
+      ],
+      "limitation": "These are provider demo errors, not evidence of errors on ZPLAY."
+    }
+  ],
+  "safari": {
+    "primaryPage": "https://www.smartsoftgaming.com/games/safari-simba-2",
+    "primaryWebRef": "turn314401673view1",
+    "demoLinkWebRef": "turn652950465view0",
+    "currentDemoUrl": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=SafariSimba&Lang=en&PortalName=DEMO&ReturnUrl=https://www.smartsoftgaming.com&Token=DEMO",
+    "status": "PRIMARY_PAGE_AND_OFFICIAL_DEMO_LINK_REVERIFIED; CURRENT_RENDERED_DEMO_NOT_INSPECTED_IN_THIS_BOUNDED_PASS"
+  },
+  "limitations": [
+    "No new official spins, real-money spins, paid settlement or live authenticated account acceptance occurred.",
+    "Neither title is DONE or full visual/audio parity verified.",
+    "Current own rendered loading, layouts and isolated refusal/delay handling are separately evidenced."
+  ]
+}

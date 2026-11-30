@@ -1,0 +1,34 @@
+{
+  "schema": "zplay/popx-symbol-placement-verification/v1",
+  "command": "node --test codex-work/resume72-20261129/popx/native-symbol-placement.test.mjs",
+  "tests": 8,
+  "pass": 8,
+  "fail": 0,
+  "durationMs": 1065.44838,
+  "runner": "root exact R2 source verification",
+  "testFile": "native-symbol-placement.test.mjs",
+  "testSha256": "e377ce5a8bddf48fa50609eb5b33cc8fe8ac40a2784e8fbd171af7af2898eff2",
+  "sourceFiles": [
+    {
+      "file": "native-symbol-placement.mjs",
+      "sha256": "3db47ad066c42a939517fb7ab729cf8af99e7af9a7145cb220995a0323b31665"
+    },
+    {
+      "file": "popx-renderer.mjs",
+      "sha256": "0858d1cddcf3c76104b4581d6230e619d9fffa5237b26d91a132b7aff1e14cf5"
+    },
+    {
+      "file": "native-animation.mjs",
+      "sha256": "80a16b72abe77f2a31f6a163006229bbc83746cd3652565c1b86b316bc5be9f9"
+    }
+  ],
+  "cases": [
+    "11 symbol roles across168phase poses with fixed scale",
+    "measured board-local phone coordinates without double headroom/nudge",
+    "drop/bounce bottom registration versus settled/pop/pulse",
+    "coin labels track actual primary mesh",
+    "malformed offset constants rejected",
+    "fractional monotonic clock converted to integer presentation milliseconds"
+  ],
+  "qualification": "Local data/geometry and contract tests; native anchors are computed from pinned data, not separately measured browser bounds. Actual phone animation acceptance is a separate report."
+}

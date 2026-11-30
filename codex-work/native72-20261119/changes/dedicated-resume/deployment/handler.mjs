@@ -182,18 +182,27 @@ function retainedHandlers(previous, fetch) {
   return Object.create(Object.getPrototypeOf(previous), descriptors);
 }
 
-export function installDedicatedReleases(previous, { shared, games, presencePath, createProductionHandler }) {
+export function installDedicatedReleases(previous, { shared, games, retained, presencePath, createProductionHandler }) {
   if (typeof previous?.fetch !== 'function' || typeof createProductionHandler !== 'function'
     || !Array.isArray(games) || games.length < 1 || games.length > MAX_DEDICATED_GAMES) fail('INVALID_INSTALLATION');
-  const releases = [validateReleasePin(shared), ...games.map(pin => validateReleasePin(pin, { game: true }))];
-  const gameReleases = releases.filter(item => item.gameId);
+  const active = [validateReleasePin(shared), ...games.map(pin => validateReleasePin(pin, { game: true }))];
+  if (retained !== undefined && (!isRecord(retained) || !Array.isArray(retained.games)
+    || retained.games.length > MAX_DEDICATED_GAMES)) fail('INVALID_RETAINED_RELEASES');
+  const archived = retained ? [validateReleasePin(retained.shared),
+    ...retained.games.map(pin => validateReleasePin(pin, { game: true }))] : [];
+  const releases = [...active, ...archived];
+  const gameReleases = active.filter(item => item.gameId);
+  if (archived.some(item => item.gameId && !gameReleases.some(game => game.gameId === item.gameId))) {
+    fail('UNOWNED_RETAINED_GAME');
+  }
   if (new Set(releases.map(item => item.release)).size !== releases.length
     || new Set(gameReleases.map(item => item.gameId)).size !== gameReleases.length
     || new Set(gameReleases.map(item => item.accountPath)).size !== gameReleases.length) {
     fail('DUPLICATE_RELEASE');
   }
   const launchRoutes = new Map(gameReleases.map(item => [item.accountPath, item]));
-  const pages = new Map(releases.filter(item => item.gameId).map(item => [item.gameId,
+  // Retain immutable asset URLs for open tabs, but only current releases own PLAY.
+  const pages = new Map(gameReleases.map(item => [item.gameId,
     createProductionHandler({
       // Assets are handled above the retained HTML handler so every GET and HEAD
       // receives the same byte, MIME and hash checks under the new prefixes.
