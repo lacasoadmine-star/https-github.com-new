@@ -28,14 +28,16 @@ export async function decodeM40LineArt(reference,readAtlas){
   return image.data[(py*image.width+px)*4+3];
  }
  function measure(image,f,column){
-  const samples=[];let weight=0;
-  for(let y=0;y<height;y++){let amount=0;for(let dx=-2;dx<=2;dx++){const x=Math.round(column)+dx;const a=alpha(image,f,x,y);if(a>=96)amount+=a;}
-   if(amount){samples.push([y,amount]);weight+=amount;}}
-  if(!weight)throw Error('M40_LINE_COLUMN_EMPTY');let cumulative=0,centre=null;
+  const observations=[];let maximumAlpha=0;
+  for(let y=0;y<height;y++)for(let dx=-12;dx<=12;dx++){const a=alpha(image,f,Math.round(column)+dx,y);if(a){observations.push([y,a]);maximumAlpha=Math.max(maximumAlpha,a);}}
+  const threshold=Math.max(2,Math.ceil(maximumAlpha*.45)),byRow=new Map();let weight=0;
+  for(const[y,a]of observations)if(a>=threshold){byRow.set(y,(byRow.get(y)||0)+a);weight+=a;}
+  const samples=[...byRow].sort((a,b)=>a[0]-b[0]);
+  if(!weight)throw Error('M40_LINE_COLUMN_EMPTY:'+f.name+':'+Math.round(column)+':alpha='+maximumAlpha);let cumulative=0,centre=null;
   for(const[y,w]of samples){cumulative+=w;if(cumulative>=weight/2){centre=y;break;}}
   const distances=rows.map(y=>Math.abs(y-centre)),distance=Math.min(...distances),row=distances.indexOf(distance);
   if(distance>gap*.22||distances.filter(d=>d===distance).length!==1)throw Error('M40_LINE_AMBIGUOUS_ROW');
-  return{row,y:centre,distance};
+  return{row,y:centre,distance,maximumAlpha,threshold};
  }
  const paths=[],measurements=[];let maximumDeviationPixels=0;
  for(let id=1;id<=40;id++){const frame=lines.get(id);if(frame.sourceSize.w!==width||frame.sourceSize.h!==height)throw Error('M40_LINE_SOURCE_SIZE');

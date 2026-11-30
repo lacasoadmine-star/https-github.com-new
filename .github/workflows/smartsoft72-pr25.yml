@@ -16,14 +16,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 1
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - name: Preserve the published PR25 method and old machines byte for byte
-        run: git diff --exit-code 228f426025322c1c01e65c5cba6612ccfe4db3d0 HEAD -- player-machines/public player-machines/worker server-fixes
+        run: |
+          git fetch --no-tags --depth=1 origin 228f426025322c1c01e65c5cba6612ccfe4db3d0
+          git diff --exit-code 228f426025322c1c01e65c5cba6612ccfe4db3d0 HEAD -- player-machines/public player-machines/worker server-fixes
       - name: New identities, original wallet recovery and per-title M40 public arithmetic
         run: node --test player-machines/ssg72/test/*.test.mjs
       - name: Original PR25 native machine regression checks
