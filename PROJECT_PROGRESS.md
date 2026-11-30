@@ -1,3 +1,17 @@
+# Player494 — current Habesha R5 verified live, 30 November2026
+
+Player494 is100% active: version `a25c6d84-b66c-48b9-9330-c20cb9c11e65`, deployment `389185bc-167d-4ce7-8eee-f1530541de66`, implementation source `9ee1e13658abffccf8c7bfed4deb4942e625c49a`. Independent pre/post readbacks verify434 modules,433 unchanged, all18 bindings/runtime,66,964,048bytes and inventory`bbd2f9411e1e45186a0a16fb1f1c1ff53eb7572c5dc0db333dd0e63dfea4daf7`. Current canonical HTML servesR5 and250/250 public assets match byte/hash pins. Never repeat this activation or replace the Worker with an old main/PR25 bundle.
+
+Fresh official free-DEMO rendering supplied exact560px portrait geometry and the415x62 rotated atlas footer. R5 losslessly decodes that native texture (RGBA`38b6ce64fd3ad3af790aa98387a51d91daf295c71356a3a8f8cf4e52bdab781d`), replaces generic footer boxes/icons with native assets, corrects menu/sound/meters/SPIN/AUTO positions and uses native Intro fonts. R4's request recovery and all247 other current assets remain pinned. Desktop CSS and all financial/authentication/game-model APIs remain unchanged.
+
+The corrected-MIME isolated browser candidate passes refusal→same-token Retry→600ms delayed verified receipt→STOP→ready, with no errors, one canvas and0 production financial actions. All6 target boxes differ by under0.014px from the observed native logical geometry in the candidate canvas. At1280x800, BET displays the first5 stakes, choosing the current stake closes the native selector, and selecting50 AUTO spins leaves SPIN idle until START PLAY; closing returns ready with0 open dialogs and0 POSTs.98 publication/recovery checks,65 existing Habesha checks, all3 portal builds and9 disposable-backend tests pass.
+
+Use CDP device metrics before viewport measurement/capture and detach only after capture; detach resets emulation. Cloudflare route fixtures must use explicit isolated-host patterns and correct CSS MIME. Capturing a ready fixture without styles is not visual acceptance; that failed attempt was corrected and rerun. No production wallet was charged by any internal fixture.
+
+The current live game remains correctly signed out after the previously authenticated Player session expired. Existing original tabs were inspected without exporting credentials; no journal/account/old active round was deleted and no paid round was automatically settled. No new credential prompt was sent. Normal authenticated current-release cash acceptance is still unverified. The published presentation fix does not establish complete provider parity or72 completed games. Preserve the exact72 roster and PR43 additive work; continue the next verified shared components and per-title integration.
+
+---
+
 # Habesha R4 recovery is live — 30 November 2026
 
 Player493 is100% active: version `f303409a-4dc2-4814-bbf0-01dee3d2861a`, deployment `38d357cb-59a9-48c3-a310-fcdff6d8b27a`, source `2ef075f433dd2d4174605b2025e745c17e549e5c`. Independent pre/post readbacks verified434 modules,433 unchanged modules, all18 bindings/runtime,66,962,400bytes and the exact entry.249 public Habesha asset responses matched their size/SHA pins; canonical GET servesR4. Never repeat this activation or replace it with a historical main/PR25 Worker.
