@@ -1,0 +1,43 @@
+name: SmartSoft72 PR25 additive source checks
+on:
+  push:
+    branches: [work/smartsoft72-pr25-20261130]
+    paths: ['player-machines/ssg72/**', '.github/workflows/smartsoft72-pr25.yml', 'AGENTS.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: smartsoft72-pr25-source
+  cancel-in-progress: true
+jobs:
+  preserve-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Preserve the published PR25 method and old machines byte for byte
+        run: |
+          git fetch --no-tags --depth=1 origin 228f426025322c1c01e65c5cba6612ccfe4db3d0
+          git diff --exit-code 228f426025322c1c01e65c5cba6612ccfe4db3d0 HEAD -- player-machines/public player-machines/worker server-fixes
+      - name: New identities, original wallet recovery and per-title M40 public arithmetic
+        run: node --test player-machines/ssg72/test/*.test.mjs
+      - name: Original PR25 native machine regression checks
+        run: npm test --prefix player-machines
+      - name: Install existing portal dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build Player, Agent and Admin
+        run: npm run build --workspaces
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing backend checks use their own disposable SQLite database
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -q tests/test_platform.py

@@ -1,0 +1,41 @@
+{
+  "schema": "superwin/ssg72-pr25-source-checkpoint/v1",
+  "recordedAtUTC": "2026-11-30T00:05:12Z",
+  "referenceCommit": "228f426025322c1c01e65c5cba6612ccfe4db3d0",
+  "originalSourceUnchanged": true,
+  "hostChecks": {
+    "schema": "superwin/ssg72-pr25-host-isolated-checks/v1",
+    "checks": 8,
+    "reports": [
+      "72 distinct reserved identities retain every protected original",
+      "first-page stake selection makes no financial request",
+      "one accepted round and presentation-only completion",
+      "uncertain response reuses its original UUID without a second debit",
+      "foreign-machine receipt retains the original recovery journal",
+      "changed signed-in account cannot dispatch a new wager",
+      "old machine model cannot be attached to a new identity",
+      "close during acceptance preserves the journal and rejects late delivery"
+    ],
+    "fixtureOnly": true,
+    "productionFinancialActions": 0,
+    "completedGames": 0
+  },
+  "m40PublicArithmeticChecks": {
+    "schema": "superwin/m40-public-arithmetic-isolated/v1",
+    "checks": 4,
+    "reports": [
+      "M40 decodes its20 row-major symbol cells without borrowing another title map",
+      "all40 seven lines with5x yield2500 times stake without payout clipping",
+      "fractional public-line amount requires an explicit operator rounding policy",
+      "M40 requires its complete distinct paths and valid wheel, cells and denomination"
+    ],
+    "syntheticPaths": true,
+    "productionFinancialActions": 0,
+    "completedGames": 0
+  },
+  "scope": "Isolated JS fixtures only; not native media, provider probability or live gameplay evidence",
+  "newGamesCompleted": 0,
+  "newGamesDeployed": 0,
+  "latestObservedLiveVersion": 492,
+  "oldGamesAndAccountsMutated": false
+}
