@@ -40,12 +40,16 @@ export class PopXRenderer {
   }
   setSnapshot(raw) {
     const next = validateSnapshot(raw, this.model), before = this.snapshot;
-    if (before && next.account_scope === before.account_scope && next.revision < before.revision) return;
-    if (before && next.account_scope === before.account_scope && before.round?.round_id === next.round?.round_id && next.round.version < before.round.version) return;
+    const sameSession = !!before && next.account_scope === before.account_scope && next.sessionId === before.sessionId;
+    if (sameSession && next.revision < before.revision) return;
+    // Either side may legitimately have no active round (e.g. a new Player session).
+    if (sameSession && before.round && next.round && before.round.round_id === next.round.round_id && next.round.version < before.round.version) return;
+    // Never reuse a rendered board or animate a transition across Player sessions.
+    if (before && !sameSession) this.boardCache = null;
     this.serverObservedAt = this.clock();
-    if (before && next.account_scope === before.account_scope && same(before.round, next.round)) { this.snapshot = next; this.render(); return; }
+    if (sameSession && same(before.round, next.round)) { this.snapshot = next; this.render(); return; }
     this.motion = null;
-    if (!this.reducedMotion && before && next.round && before.round && next.round.version !== before.round.version) {
+    if (!this.reducedMotion && sameSession && next.round && before.round && next.round.version !== before.round.version) {
       try { this.motion = cascadeMotion(before.round, next.round); } catch (error) { this.onError(error); }
     }
     this.snapshot = next; this.startedAt = this.clock();
