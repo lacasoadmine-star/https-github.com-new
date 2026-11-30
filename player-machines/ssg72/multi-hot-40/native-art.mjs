@@ -23,6 +23,7 @@ export async function loadM40NativeArt({readPin=async pin=>{const response=await
   for(const pin of related.filter(p=>p.url.endsWith('.png'))){const objectURL=URL.createObjectURL(new Blob([await bytes(pin)],{type:'image/png'}));urls.push(objectURL);pages[decodeURIComponent(new URL(pin.url).pathname.split('/').pop())]=objectURL;}
   const {createNativeAnimation}=await import('../../public/native-animation-runtime.mjs');if(disposed)throw Error('M40_ASSETS_DISPOSED');const instance=await createNativeAnimation({skeleton:JSON.parse(new TextDecoder().decode(skeleton)),atlas:new TextDecoder().decode(atlasBytes),pages});if(disposed){instance.destroy();throw Error('M40_ASSETS_DISPOSED');}timelines.add(instance);return instance;
  }
+ async function loadFonts(document){if(typeof FontFace==='undefined')return;const pin=M40_ASSETS.find(p=>p.url.endsWith('/font1/fontmt1-regular-webfont.woff2'));if(!pin)throw Error('M40_FONT_PIN_MISSING');const raw=await bytes(pin),font=await new FontFace('M40 Native',raw).load();if(disposed)throw Error('M40_ASSETS_DISPOSED');document.fonts.add(font);}
  function close(){if(disposed)return;disposed=true;for(const image of images.values())image.close?.();for(const url of urls)URL.revokeObjectURL(url);for(const t of timelines)t.destroy();images.clear();data.clear();timelines.clear();}
- return Object.freeze({draw,background,nativeSpine,readVerified:bytes,close});
+ return Object.freeze({draw,background,nativeSpine,loadFonts,readVerified:bytes,close});
 }
