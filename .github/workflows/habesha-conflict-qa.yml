@@ -25,8 +25,8 @@ jobs:
           cache: npm
       - name: Verify rejected, delayed and replayed requests without real wallet charges
         run: |
-          node --test codex-work/habesha-conflict-20261130/*.test.mjs
-          node --test codex-work/native72-20261119/changes/dedicated-resume/tests/foundation.test.mjs codex-work/native72-20261119/changes/dedicated-resume/tests/habesha-audio-settings.test.mjs codex-work/native72-20261119/changes/dedicated-resume/tests/habesha-startup-flow.test.mjs codex-work/native72-20261119/changes/dedicated-resume/tests/habesha-help-paytable.test.mjs
+          node --experimental-vm-modules --test codex-work/habesha-conflict-20261130/*.test.mjs
+          node --experimental-vm-modules --test codex-work/native72-20261119/changes/dedicated-resume/tests/foundation.test.mjs codex-work/native72-20261119/changes/dedicated-resume/tests/habesha-audio-settings.test.mjs codex-work/native72-20261119/changes/dedicated-resume/tests/habesha-startup-flow.test.mjs codex-work/native72-20261119/changes/dedicated-resume/tests/habesha-help-paytable.test.mjs
           node codex-work/habesha-conflict-20261130/build-release.mjs "$RUNNER_TEMP/habesha-conflict-release"
       - name: Build existing Player, Agent and Admin
         run: |
