@@ -36,9 +36,11 @@ test('M40 model admission rejects reused three-row math, Foxy features and unsup
  const {M40_SYMBOLS,M40_COEFFICIENTS}=await import('../multi-hot-40/public-quote.mjs');
  const model={id:'ssg72_multi_hot_40_v1',currency:'ETB',reels:5,rows:4,paylines:40,linePaths:M40_LINE_PATHS,
   paytable:Object.fromEntries(M40_SYMBOLS.map((s,i)=>[s,Object.fromEntries(M40_COEFFICIENTS[i].map((v,j)=>[j+3,v]))])),
-  rules:{scatter:null,wildSymbols:[]},features:{freeSpins:{spins:0}},strips:Array.from({length:5},()=>[...M40_SYMBOLS]),betLevels:['0.40','0.80']};
+  symbols:[...M40_SYMBOLS],wheel:{values:[1,2,3,4,5]},maxWinMultiplier:2500,rules:{lineDirection:'left_to_right',minimumMatch:3,betAllocation:'total_bet_divided_by_lines',scatter:null,wildSymbols:[]},features:{freeSpins:{spins:0}},strips:Array.from({length:5},()=>[...M40_SYMBOLS]),betLevels:['0.40','0.80']};
  assert.equal(verifyM40Model(model),model);
  for(const change of [m=>m.rows=3,m=>m.paytable.seven[5]=2000,m=>m.rules.wildSymbols=['fox'],m=>m.strips[0][0]='wild',m=>m.betLevels=['1.00'],m=>m.betLevels=['0.00']]){
   const wrong=structuredClone(model);change(wrong);assert.throws(()=>verifyM40Model(wrong));
  }
 });
+
+test('M40 startup, BET, native audio and cabinet assembly modules load beside the unchanged PR25 modules',async()=>{await Promise.all([import('../multi-hot-40/startup.mjs'),import('../multi-hot-40/bets.mjs'),import('../multi-hot-40/inputs.mjs'),import('../multi-hot-40/cabinet.mjs')]);});

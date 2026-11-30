@@ -52,11 +52,12 @@ export function createM40Renderer({canvas,art,requestFrame=requestAnimationFrame
  function setAccount(view){if(closed)return;for(const k of ['balance','bet','win','muted','hover'])if(k in view)state[k]=view[k];paint();}
  function assertReceipt(receipt){if(!validGrid(receipt?.grid)||!Number.isInteger(receipt.wheelMultiplier)||receipt.wheelMultiplier<1||receipt.wheelMultiplier>5)throw Error('M40_VALIDATED_RECEIPT_REQUIRED');}
  function restore(receipt){assertReceipt(receipt);if(phase!=='IDLE')throw Error('M40_PRESENTATION_BUSY');grid=structuredClone(receipt.grid);state.wheel=receipt.wheelMultiplier;state.win=receipt.finalWin;wheelTarget=-M40_WHEEL_ORDER.indexOf(state.wheel)*2*Math.PI/14;displayAngle=wheelTarget;paint();}
+ function preview(cells){if(closed||phase!=='IDLE'||result||!validGrid(cells))throw Error('M40_PREVIEW_PHASE');grid=structuredClone(cells);state.win='0.00';paint();}
  function beginSpin(){if(closed||phase!=='IDLE'||!grid)throw Error('M40_PRESENTATION_BUSY');phase='REQUESTING';result=null;fast=false;wheelFrom=displayAngle;started=performance.now();queue();}
  function present(receipt){if(closed||phase==='SETTLING')throw Error('M40_PRESENTATION_BUSY');assertReceipt(receipt);if(!grid)grid=structuredClone(receipt.grid);phase='SETTLING';result=receipt;reportedStops=0;started=performance.now();wheelFrom=displayAngle;const target=-M40_WHEEL_ORDER.indexOf(receipt.wheelMultiplier)*2*Math.PI/14;wheelTarget=target+Math.ceil((wheelFrom-target)/(2*Math.PI))*2*Math.PI+(fast?0:4*Math.PI);queue();}
  function accelerate(){if(!['REQUESTING','SETTLING'].includes(phase))return false;fast=true;return true;}
  function cancelRequest(){if(phase!=='REQUESTING')return false;phase='IDLE';displayAngle=wheelTarget;paint();return true;}
  function hit(clientX,clientY){const r=canvas.getBoundingClientRect(),fit=fitM40Viewport(r.width,r.height),x=(clientX-r.left-fit.x)/fit.scale,y=(clientY-r.top-fit.y)/fit.scale;return Object.entries(M40_SCENE.controls).find(([,b])=>x>=b.x&&x<=b.x+b.width&&y>=b.y&&y<=b.y+b.height)?.[0]??null;}
  function close(){if(closed)return;closed=true;cancelFrame(raf);raf=null;grid=null;result=null;}
- return Object.freeze({paint,setAccount,restore,beginSpin,present,accelerate,cancelRequest,hit,close,get phase(){return phase;}});
+ return Object.freeze({paint,setAccount,restore,preview,beginSpin,present,accelerate,cancelRequest,hit,close,get phase(){return phase;}});
 }

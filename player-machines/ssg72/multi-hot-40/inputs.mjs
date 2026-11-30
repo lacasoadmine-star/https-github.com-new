@@ -5,12 +5,13 @@ export function bindM40Inputs({root,canvas,rounds,renderer,bets,audio,onSettings
  const stopHold=()=>{win.clearInterval(hold);hold=null;};
  const emitError=error=>root.dispatchEvent(new CustomEvent('m40-control-error',{detail:{message:error.message}}));
  const invoke=fn=>Promise.resolve().then(fn).catch(emitError);
- const spin=()=>invoke(()=>rounds.spin());
+ const spin=()=>invoke(()=>{void audio.play(rounds.snapshot().phase==='READY'?'spin':'tap').catch(emitError);return rounds.spin();});
  canvas.addEventListener('pointerdown',event=>{
   if(closed||event.button!==0)return;const name=renderer.hit(event.clientX,event.clientY),phase=rounds.snapshot().phase;
   if(name==='sound'){void audio.choose(audio.muted).then(()=>renderer.setAccount({muted:audio.muted})).catch(emitError);return;}
   if(name==='spin'){event.preventDefault();spin();stopHold();hold=win.setInterval(spin,1200);canvas.setPointerCapture?.(event.pointerId);return;}
   if(phase!=='READY')return;
+  void audio.play('tap').catch(emitError);
   if(name==='bet')bets.show(rounds.snapshot().bet);
   if(name==='menu')invoke(onSettings);if(name==='auto')invoke(onAuto);if(name==='quick')invoke(onQuick);
  },{signal:events.signal});
