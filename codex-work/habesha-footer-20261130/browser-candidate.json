@@ -1,0 +1,106 @@
+{
+  "first": {
+    "state": "ready",
+    "notice": ""
+  },
+  "blocked": {
+    "state": "pending",
+    "blocked": true,
+    "spinDisabled": true,
+    "label": "WAIT",
+    "pendingVisual": false,
+    "auto": 0,
+    "balanceUnchanged": true,
+    "notice": true
+  },
+  "after": {
+    "state": "ready",
+    "blocked": false,
+    "balanceMatchesReceipt": true,
+    "spinEnabled": true,
+    "overflow": false,
+    "canvases": 1
+  },
+  "requestsBeforeRetry": 1,
+  "fixturePosts": 2,
+  "sameToken": true,
+  "errors": [],
+  "unexpected": [],
+  "assetErrors": [],
+  "productionFinancialActions": 0,
+  "visual": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "deltas": [
+      {
+        "selector": "#spin",
+        "x": 134.40625,
+        "y": 628.796875,
+        "width": 120.46875,
+        "height": 119.78125,
+        "maxError": 0.013392857142846992
+      },
+      {
+        "selector": "#auto",
+        "x": 66.84375,
+        "y": 657.359375,
+        "width": 65.453125,
+        "height": 65.453125,
+        "maxError": 0.013392857142861203
+      },
+      {
+        "selector": "#bet-quick",
+        "x": 257.671875,
+        "y": 658.046875,
+        "width": 65.453125,
+        "height": 65.453125,
+        "maxError": 0.011160714285708195
+      },
+      {
+        "selector": ".meters",
+        "x": 48.75,
+        "y": 770.171875,
+        "width": 289.015625,
+        "height": 43.171875,
+        "maxError": 0.006696428571444812
+      },
+      {
+        "selector": "#menu",
+        "x": 11.140625,
+        "y": 780.625,
+        "width": 25.765625,
+        "height": 17.40625,
+        "maxError": 0.004464285714284699
+      },
+      {
+        "selector": "#sound",
+        "x": 349.59375,
+        "y": 782.015625,
+        "width": 25.765625,
+        "height": 18.796875,
+        "maxError": 0.013392857142832781
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Habesha Intro Caps",
+        "status": "loaded"
+      },
+      {
+        "family": "Habesha Intro Regular",
+        "status": "loaded"
+      },
+      {
+        "family": "Habesha Intro Caps",
+        "status": "loaded"
+      },
+      {
+        "family": "Habesha Intro Regular",
+        "status": "loaded"
+      }
+    ],
+    "footerImage": true
+  }
+}

@@ -15,6 +15,8 @@ export const PINNED_PUBLICATION_TARGETS = Object.freeze([
 // These identity/number/deployment triples are inseparable; recognizing an ID
 // alone must never allow an arbitrary deployment or a future unverified number.
 export const PINNED_PUBLICATION_BASELINES = Object.freeze([
+  Object.freeze({id: 'f303409a-4dc2-4814-bbf0-01dee3d2861a', number: 493,
+    deploymentId: '38d357cb-59a9-48c3-a310-fcdff6d8b27a'}),
   Object.freeze({id: 'ba7caabb-619d-4876-82c5-1f29abe7971d', number: 492,
     deploymentId: '7eda0c42-e8b1-4f16-8b81-8eeacaaed9f3'}),
   Object.freeze({id: '476e7cda-998a-4623-85ee-05f8573819d4', number: 488,
