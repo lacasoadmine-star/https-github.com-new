@@ -1,0 +1,37 @@
+name: SmartSoft72 first M40 current official static reference
+on:
+  push:
+    branches: [work/smartsoft72-pr25-20261130]
+    paths: ['reference-tools/ssg72-m40-observe.mjs', '.github/workflows/smartsoft72-m40-reference.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: smartsoft72-m40-static-reference
+  cancel-in-progress: true
+jobs:
+  current-official-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Use the existing runner browser with one bounded public-demo observation
+        env:
+          NODE_PATH: ${{ runner.temp }}/ssg72-reference/node_modules
+          SSG72_REFERENCE_OUTPUT: ${{ runner.temp }}/ssg72-m40-reference
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ssg72-reference" --no-package-lock --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          export SSG72_BROWSER_BIN="$(command -v google-chrome || command -v chromium)"
+          test -n "$SSG72_BROWSER_BIN"
+          node reference-tools/ssg72-m40-observe.mjs
+      - name: Retain sanitized public visual metadata only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ssg72-m40-public-static-metadata
+          path: ${{ runner.temp }}/ssg72-m40-reference/static-reference.json
