@@ -4,20 +4,20 @@ import { readFile } from 'node:fs/promises';
 const code = await readFile(new URL('../apps/player/src/pages/csa-catalogue.js', import.meta.url), 'utf8');
 const { prepareCatalogue, filterCatalogue } = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 const row = (id, studio='other', extra={}) => ({game_id:String(id), name:'Test '+id, studio, studio_name:studio, category:'slots', ...extra});
-test('2,000 target preserves every priority title', () => {
-  const games = Array.from({length:2400}, (_,i)=>row(i));
+test('4,000 target preserves every priority title', () => {
+  const games = Array.from({length:4400}, (_,i)=>row(i));
   games.push(row('s','smartsoft'),row('p','pragmaticplay'));
-  const r = prepareCatalogue({total:2402,games});
-  assert.equal(r.games.length,2000);
-  assert.equal(r.available,2402);
+  const r = prepareCatalogue({total:4402,games});
+  assert.equal(r.games.length,4000);
+  assert.equal(r.available,4402);
   assert.equal(r.priorityCount,2);
   assert.deepEqual(r.games.slice(0,2).map(g=>g.game_id),['s','p']);
 });
 test('never discards priority titles even when target is exceeded', () => {
-  const games=Array.from({length:2001},(_,i)=>row(i,'pragmaticplay'));
+  const games=Array.from({length:4001},(_,i)=>row(i,'pragmaticplay'));
   games.push(row('other'));
   const r=prepareCatalogue({games});
-  assert.equal(r.games.length,2001);
+  assert.equal(r.games.length,4001);
   assert.ok(r.games.every(g=>g.studio==='pragmaticplay'));
 });
 test('invalid records and duplicate IDs do not create cards', () => {
@@ -38,4 +38,17 @@ test('provider, category, search and demo flags are exact', () => {
   assert.equal(filterCatalogue(r.games,'','smartsoft','slots').length,0);
   assert.equal(r.games[0].demo,true);
   assert.equal(r.games[1].demo,false);
+});
+
+test('discovery claims cannot enable play', () => {
+  const r=prepareCatalogue({games:[row('local:one','smartsoft',{id_kind:'local_discovery',status:'active',demo:true,source_url:'https://www.smartsoftgaming.com/games/jetx'})]});
+  assert.equal(r.games[0].status,'pending_review');
+  assert.equal(r.games[0].id_kind,'local_discovery');
+});
+test('bundled discovery metadata is unique and pending review', async () => {
+  const p=JSON.parse(await readFile(new URL('../apps/player/public/catalogues/provider-discovery.json',import.meta.url),'utf8'));
+  assert.equal(p.total,p.games.length);
+  assert.equal(new Set(p.games.map(g=>g.game_id)).size,p.total);
+  assert.ok(p.games.every(g=>g.status==='pending_review' && g.id_kind==='local_discovery' && g.demo===false));
+  assert.equal(prepareCatalogue(p).games.length,p.total);
 });
