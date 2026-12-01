@@ -21,3 +21,49 @@ td, th { text-align: left; padding: 8px; border-bottom: 1px solid #2c3a2e; }
 .error { color: #ffb4a8; }
 #live { list-style: none; padding: 0; }
 #live li { background: #243126; border-radius: 12px; padding: 8px 10px; margin: 6px 0; }
+.eyebrow { color: #b6ce9b; font-size: .72rem; font-weight: 700; letter-spacing: .12em; margin: 0 0 8px; }
+.catalog-summary { padding: 24px; border-radius: 18px; background: #243126; margin: 20px 0; border: 1px solid #4c6135; }
+.catalog-summary h2 { font-size: 2rem; margin: 8px 0; }
+.catalog-summary p { max-width: 680px; line-height: 1.5; }
+.status-chip { display: inline-block; color: #e6ce94; border: 1px solid #665a34; border-radius: 999px; padding: 7px 12px; font-size: .8rem; }
+.practice-card { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; border: 1px solid #5d643b; border-radius: 18px; background: #252b1c; padding: 20px; margin: 20px 0 32px; }
+.practice-card h2 { margin: 6px 0; }
+.practice-art { display: grid; place-items: center; min-height: 130px; color: #f4d271; background: #312642; border-radius: 14px; font-size: 2rem; letter-spacing: .15em; }
+.button-link { display: inline-block; background: #d6ff4a; color: #14200f; border-radius: 999px; padding: 10px 14px; font-weight: 700; text-decoration: none; }
+button:disabled { cursor: not-allowed; background: #323c2d; color: #afbaa7; }
+button:focus-visible, a:focus-visible { outline: 3px solid #f4d271; outline-offset: 4px; }
+.catalog-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.catalog-heading h2 { margin: 6px 0; }
+.secondary { background: #243126; color: #d6ff4a; border: 1px solid #4c6135; }
+.catalog-filters { display: grid; grid-template-columns: 2fr 1fr auto; align-items: end; gap: 14px; margin: 14px 0; }
+.catalog-filters label { margin: 0; font-size: .85rem; }
+.catalog-filters input, .catalog-filters select { margin-top: 8px; }
+.catalog-filters button { min-height: 42px; }
+.catalog-note { color: #afbaa7; font-size: .85rem; }
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.game-card { overflow: hidden; background: #1b241c; border: 1px solid #34432b; border-radius: 16px; display: flex; flex-direction: column; }
+.game-card img, .game-art { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; background: #2b382a; }
+.game-art { display: grid; place-items: center; color: #bed68c; font-size: 3rem; font-weight: 700; }
+.game-details { padding: 14px; display: flex; flex: 1; flex-direction: column; }
+.game-details h3 { margin: 3px 0 6px; font-size: 1.05rem; }
+.game-details > p:not(.eyebrow) { font-size: .8rem; color: #afbaa7; }
+.game-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: auto; }
+.game-actions button { font-size: .8rem; padding: 10px 6px; }
+.etb-pending span { display: block; font-size: .65rem; margin-top: 3px; }
+.catalog-empty { border: 1px dashed #4c6135; border-radius: 16px; padding: 28px; line-height: 1.5; margin: 16px 0; }
+.catalog-pagination { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 24px 0; }
+.catalog-pagination span { font-size: .85rem; }
+.local-catalog { margin-top: 28px; padding: 16px; border-top: 1px solid #34432b; color: #afbaa7; }
+.local-catalog summary { cursor: pointer; }
+.local-catalog a { color: #d6ff4a; }
+@media (max-width: 600px) {
+  main { padding: 16px; }
+  .catalog-filters { grid-template-columns: 1fr; }
+  .practice-card { grid-template-columns: 1fr; gap: 16px; }
+  .practice-art { min-height: 95px; }
+  .catalog-summary h2 { font-size: 1.6rem; }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .game-details { padding: 10px; }
+  .game-details h3 { overflow-wrap: anywhere; }
+  .game-actions { grid-template-columns: 1fr; }
+}

@@ -1,5 +1,42 @@
 // @ts-nocheck
 const TOKEN_KEY = "superwin.admin.token";
+const catalogFilter = { page: 1, q: "", provider: "" };
+let drawing = 0;
+
+async function demoDashboardCard() {
+  try {
+    const status = await api("/api/v1/slotegrator/status");
+    return `<article class="card">Slotegrator <strong>${esc(Number(status.imported) || 0)} / 2,000</strong><p>${status.syncing ? "Syncing catalog" : status.configured ? "API configured" : "API sugaya"}</p><a href="/admin/casino">Manage demo catalog</a><p>Play ETB · API sugaya</p></article>`;
+  } catch (_error) {
+    return `<article class="card"><a href="/admin/casino">Slotegrator demo catalog</a><p>Catalog status unavailable</p></article>`;
+  }
+}
+
+async function demoCatalog(tier) {
+  try {
+    const data = await api(`/api/v1/slotegrator/games?page=${catalogFilter.page}&per_page=24&q=${encodeURIComponent(catalogFilter.q)}&provider=${encodeURIComponent(catalogFilter.provider)}`);
+    const status = data.status || {};
+    const imported = Number(status.imported) || 0;
+    const options = (data.providers || []).map((provider) => `<option value="${esc(provider)}" ${provider === catalogFilter.provider ? "selected" : ""}>${esc(provider)}</option>`).join("");
+    const rows = (data.items || []).map((game) => `<tr><td>${esc(game.name)}</td><td>${esc(game.provider)}</td><td>${esc(game.type)}</td><td>${game.demo_status === "available" ? "Available" : game.demo_status === "unsupported" ? "Unsupported" : "Unverified"}</td><td>API sugaya</td></tr>`).join("");
+    const current = Number(data.page) || 1;
+    const pages = Math.max(1, Number(data.page_count) || 1);
+    const missing = (status.missing_config || []).map((name) => `<code>${esc(name)}</code>`).join(", ");
+    return `<section class="catalog-panel" aria-labelledby="slotegrator-title"><p class="eyebrow">SLOTEGRATOR · DEMO INTEGRATION</p><h2 id="slotegrator-title"><output id="catalog-imported">${esc(imported.toLocaleString())}</output> / <span id="catalog-target">2,000</span> games imported</h2><p>${status.syncing ? "Catalog sync is running. Refresh to check its progress." : status.configured ? "API configured. Import the actual catalog assigned to your merchant." : "API sugaya. Provider access is required before importing or launching demos."}</p>${missing ? `<p class="catalog-note">Server configuration needed: ${missing}</p>` : ""}<p>Play ETB · API sugaya</p><div class="catalog-controls">${tier === "superadmin" ? `<button type="button" id="catalog-sync" ${!status.configured || status.syncing ? "disabled" : ""}>${status.syncing ? "Importing…" : "Import up to 2,000 games"}</button>` : "<p>Only a superadmin can import the catalog.</p>"}<button type="button" id="catalog-refresh">Refresh status</button></div><p class="catalog-note">${status.last_synced ? `Last sync: ${esc(status.last_synced)}` : "No successful sync yet."} Demo support is verified when a provider accepts a launch.</p>${status.last_error ? `<p class="error">${esc(status.last_error)}</p>` : ""}</section><form data-action="catalog-search" class="catalog-filters"><label>Game name<input name="q" value="${esc(catalogFilter.q)}" maxlength="120"></label><label>Provider<select name="provider"><option value="">All providers</option>${options}</select></label><button>Search</button></form><p role="status">${esc(Number(data.total) || 0)} matching games</p>${rows ? `<div class="catalog-table"><table><thead><tr><th>Game</th><th>Provider</th><th>Type</th><th>Demo</th><th>ETB</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="catalog-empty">${imported ? "No matching games. Change the filters." : "No provider games imported. The 2,000-game target is awaiting API access."}</div>`}<div class="catalog-pagination"><button type="button" data-catalog-page="${current - 1}" ${current <= 1 ? "disabled" : ""}>Previous</button><span>Page ${current} / ${pages}</span><button type="button" data-catalog-page="${current + 1}" ${current >= pages ? "disabled" : ""}>Next</button></div>`;
+  } catch (err) {
+    return `<section class="catalog-empty"><h2>Slotegrator catalog unavailable</h2><p class="error">${esc(err.message)}</p><button type="button" id="catalog-refresh">Retry</button><p>Play ETB · API sugaya</p></section>`;
+  }
+}
+
+async function savedLocalCatalog() {
+  try {
+    const data = await api("/api/admin/casino");
+    const rows = (data.items || []).map((row) => `<tr><td>${esc(row.code)}</td><td>${esc(row.name)}</td><td>${esc(row.kind)}</td></tr>`).join("");
+    return rows ? `<details class="local-catalog"><summary>Existing local catalog</summary><table><tr><th>Code</th><th>Game</th><th>Type</th></tr>${rows}</table></details>` : "";
+  } catch (_error) {
+    return "";
+  }
+}
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -65,6 +102,7 @@ function connectLive() {
 }
 
 async function draw() {
+  const drawVersion = ++drawing;
   const current = page();
   const tier = sessionStorage.getItem("superwin.admin.tier");
   document.querySelectorAll("nav a").forEach((link) => {
@@ -82,7 +120,7 @@ async function draw() {
     html = shell("Sign in required", `<p><a href="/admin/login">Open the admin login</a></p>`);
   } else if (current === "/admin/dashboard") {
     const data = await api("/api/admin/dashboard");
-    html = shell("Admin dashboard", `<div class="cards"><article class="card">Players ${esc(data.players)}</article><article class="card">Agents ${esc(data.agents)}</article><article class="card">Pending ${esc(data.pending_withdrawals)}</article><article class="card">House ${esc(data.house_balance)}</article><article class="card">Open events ${esc(data.open_events)}</article></div>`);
+    html = shell("Admin dashboard", `<div class="cards"><article class="card">Players ${esc(data.players)}</article><article class="card">Agents ${esc(data.agents)}</article><article class="card">Pending ${esc(data.pending_withdrawals)}</article><article class="card">House ${esc(data.house_balance)}</article><article class="card">Open events ${esc(data.open_events)}</article>${await demoDashboardCard()}</div>`);
   } else if (current === "/admin/players") {
     const data = await api("/api/admin/players");
     const rows = data.items.map((row) => `<tr><td>${esc(row.username)}</td><td>${esc(row.email)}</td><td>${esc(row.balance)}</td><td>${esc(row.agent_id)}</td></tr>`).join("");
@@ -108,9 +146,9 @@ async function draw() {
     const rows = data.items.map((row) => `<tr><td>${esc(row.name)}</td><td>${esc(row.status)}</td><td>${esc(row.result || "")}</td><td>${row.status === "open" ? `<button data-settle="${row.id}" data-result="home">Home</button> <button data-settle="${row.id}" data-result="away">Away</button> <button data-settle="${row.id}" data-result="draw">Draw</button>` : ""}</td></tr>`).join("");
     html = shell("Sports control", `<table>${rows}</table>`);
   } else if (current === "/admin/casino") {
-    const data = await api("/api/admin/casino");
-    const rows = data.items.map((row) => `<tr><td>${esc(row.code)}</td><td>${esc(row.name)}</td><td>${esc(row.kind)}</td></tr>`).join("");
-    html = shell("Casino catalog", `<table>${rows}</table>`);
+    document.getElementById("view").innerHTML = shell("Casino catalog", `<p role="status">Loading catalog…</p>`);
+    const [catalog, local] = await Promise.all([demoCatalog(tier), savedLocalCatalog()]);
+    html = shell("Casino catalog", catalog + local);
   } else if (current === "/admin/providers") {
     const data = await api("/api/admin/providers");
     const rows = data.items.map((row) => `<tr><td>${esc(row.name)}</td><td>${esc(row.kind)}</td><td>${esc(row.status)}</td></tr>`).join("");
@@ -150,6 +188,7 @@ async function draw() {
   } else {
     html = shell("Superwin Control", `<p>Unknown control page.</p>`);
   }
+  if (drawVersion !== drawing) return;
   document.getElementById("view").innerHTML = html;
   connectLive();
 }
@@ -161,6 +200,13 @@ document.getElementById("view").addEventListener("submit", async (event) => {
   const body = Object.fromEntries(new FormData(form).entries());
   const error = document.getElementById("error");
   try {
+    if (form.dataset.action === "catalog-search") {
+      catalogFilter.q = String(body.q || "").trim();
+      catalogFilter.provider = String(body.provider || "");
+      catalogFilter.page = 1;
+      await draw();
+      return;
+    }
     if (form.dataset.action === "login") {
       const data = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ ...body, portal: "admin" }) });
       sessionStorage.setItem(TOKEN_KEY, data.token);
@@ -190,6 +236,30 @@ document.getElementById("view").addEventListener("submit", async (event) => {
 document.getElementById("view").addEventListener("click", async (event) => {
   const error = document.getElementById("error");
   try {
+    const catalogPage = event.target.closest("[data-catalog-page]");
+    if (catalogPage && !catalogPage.disabled) {
+      catalogFilter.page = Math.max(1, Number(catalogPage.dataset.catalogPage) || 1);
+      await draw();
+      return;
+    }
+    if (event.target.id === "catalog-refresh") {
+      await draw();
+      return;
+    }
+    if (event.target.id === "catalog-sync" && !event.target.disabled) {
+      const button = event.target;
+      button.disabled = true;
+      button.textContent = "Starting import…";
+      try {
+        await api("/api/v1/slotegrator/sync", { method: "POST" });
+        await draw();
+      } catch (err) {
+        button.disabled = false;
+        button.textContent = "Import up to 2,000 games";
+        throw err;
+      }
+      return;
+    }
     const approve = event.target.closest("[data-approve]");
     if (approve) {
       await api(`/api/admin/withdrawals/${approve.dataset.approve}/approve`, { method: "POST" });
@@ -221,8 +291,11 @@ document.getElementById("view").addEventListener("click", async (event) => {
       location.href = "/admin/login";
     }
   } catch (err) {
-    if (error) error.textContent = err.message;
+    const currentError = document.getElementById("error");
+    if (currentError) currentError.textContent = err.message;
   }
 });
 
-draw().then(refreshWho);
+draw().then(refreshWho).catch((err) => {
+  document.getElementById("view").innerHTML = shell("Superwin Control", `<p class="error">${esc(err.message)}</p>`);
+});

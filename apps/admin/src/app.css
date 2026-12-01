@@ -18,3 +18,27 @@ button { cursor: pointer; }
 label { display: block; margin: 8px 0; }
 .error { color: #fda4af; }
 #live { list-style: square; }
+a { color: #67e8f9; }
+button:disabled { cursor: not-allowed; color: #7c92a5; border-color: #33465a; }
+button:focus-visible, a:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.catalog-panel { border: 1px solid #24506a; padding: 22px; background: #101c33; margin: 20px 0; }
+.catalog-panel h2 { font-size: 1.5rem; margin: 10px 0; }
+.eyebrow { color: #8fb4c9; letter-spacing: .09em; font-size: .75rem; }
+.catalog-note { color: #8fb4c9; font-size: .85rem; overflow-wrap: anywhere; }
+.catalog-controls { display: flex; flex-wrap: wrap; gap: 10px; }
+.catalog-filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.catalog-filters label { display: flex; flex: 1; min-width: 150px; flex-direction: column; gap: 7px; margin: 0; }
+.catalog-filters button { min-height: 35px; }
+.catalog-table { overflow-x: auto; }
+.catalog-empty { border: 1px dashed #24506a; padding: 24px; line-height: 1.5; }
+.catalog-pagination { display: flex; align-items: center; gap: 16px; margin: 22px 0; }
+.local-catalog { margin-top: 28px; border-top: 1px solid #24506a; padding-top: 16px; }
+.local-catalog summary { cursor: pointer; padding: 8px 0; }
+@media (max-width: 700px) {
+  .frame { grid-template-columns: 1fr; }
+  nav { flex-direction: row; overflow-x: auto; }
+  nav a { flex-shrink: 0; }
+  .bar { flex-wrap: wrap; gap: 8px; }
+  main { min-width: 0; padding: 14px; }
+  .catalog-panel { padding: 16px; }
+}

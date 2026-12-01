@@ -19,6 +19,7 @@ from app.api.v1.agent_routes import router as agent_router
 from app.api.v1.emit import emit
 from app.api.v1.player_routes import router as player_router
 from app.api.v1.schemas import LoginIn, RegisterIn
+from app.api.v1.slotegrator_routes import router as slotegrator_router
 from app.core.models import User
 from app.core.payments import integration_flags
 from app.core.realtime import hub, redis_status
@@ -42,6 +43,7 @@ app.include_router(player_router)
 app.include_router(agent_router)
 app.include_router(admin_router)
 app.include_router(casino_router)
+app.include_router(slotegrator_router)
 
 HOST_HOME = {
     "superwin.bet": "/player",
