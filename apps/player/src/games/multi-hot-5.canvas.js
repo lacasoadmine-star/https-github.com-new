@@ -18,7 +18,7 @@ export function mountMultiHot5(root, {roundProvider} = {}) {
     ctx.font='15px sans-serif';ctx.fillText('Game #1 • '+state.status,195,70);
     ctx.fillStyle='#33203c';ctx.fillRect(14,93,362,325);
     for(let c=0;c<3;c++)for(let r=0;r<3;r++){const x=24+c*118,y=106+r*100;ctx.fillStyle='#fff6dd';ctx.fillRect(x,y,106,90);ctx.fillStyle='#151019';ctx.font='48px sans-serif';ctx.fillText(state.reels[c][r],x+53,y+63)}
-    ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('BET '+state.bet+' ETB   |   WIN '+state.win,195,445);
+    ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('PRACTICE '+state.bet+'   |   WIN '+state.win,195,445);
     for(const b of buttons){ctx.fillStyle=b.name==='SPIN'?'#257e56':'#64426c';ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle='#fff';ctx.font='bold 13px sans-serif';ctx.fillText(b.name,b.x+b.w/2,b.y+b.h/2+5)}
     if(state.settings){ctx.fillStyle='rgba(0,0,0,.9)';ctx.fillRect(30,165,330,160);ctx.fillStyle='white';ctx.font='17px sans-serif';ctx.fillText('Settings • Practice only',195,215);ctx.fillText('Tap SETTINGS to close',195,260)}
   }
@@ -27,9 +27,10 @@ export function mountMultiHot5(root, {roundProvider} = {}) {
     if(state.busy||destroyed)return;
     state.busy=true;state.stopped=false;state.win=0;state.status='SPINNING';draw();beep(300);
     const id=setInterval(randomize,65);timer=id;
+    let result=null;
     try{
       // No local random outcome is ever used for cash settlement.
-      const result=roundProvider?await roundProvider({bet:state.bet,game:'multi-hot-5',mode:'practice'}):null;
+      result=roundProvider?await roundProvider({bet:state.bet,game:'multi-hot-5',mode:'practice'}):null;
       await new Promise(resolve=>{const start=performance.now();const tick=()=>{if(destroyed||state.stopped||performance.now()-start>=950)resolve();else requestAnimationFrame(tick)};tick()});
       if(destroyed)return;
       if(result?.reels){if(!Array.isArray(result.reels)||result.reels.length!==3||result.reels.some(col=>!Array.isArray(col)||col.length!==3))throw Error('Invalid reels');state.reels=result.reels;state.win=Number.isFinite(Number(result.win))&&Number(result.win)>=0?Number(result.win):0;state.status='SERVER PRACTICE RESULT'}

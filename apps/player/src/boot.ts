@@ -1,6 +1,54 @@
-import { mountMultiHot5 } from "./games/multi-hot-5.canvas.js";
 // @ts-nocheck
+import { mountMultiHot5 } from "./games/multi-hot-5.canvas.js";
 const TOKEN_KEY = "superwin.player.token";
+const catalogFilter = { page: 1, q: "", provider: "" };
+let drawing = 0;
+
+function catalogSummary(status = {}) {
+  const imported = Number(status.imported) || 0;
+  return `<div class="catalog-summary"><p class="eyebrow">SLOTEGRATOR · DEMO CATALOG</p><h2><output id="catalog-imported">${esc(imported.toLocaleString())}</output> / <span id="catalog-target">2,000</span> ciyaarood</h2><p>${status.syncing ? "Ciyaaraha waa la soo dejinayaa. Dib u cusboonaysii si aad u aragto tirada cusub." : status.configured ? "Ciyaaraha la soo dejiyey ayaa halkan ka muuqda. Demo wuxuu ku xiran yahay taageerada provider-ka." : "Ciyaaraha Slotegrator waxay sugayaan API-ga. Demo-ga Superwin ee hoose waad furi kartaa."}</p><span class="status-chip">Play ETB · API sugaya</span></div>`;
+}
+
+function localDemoCard() {
+  return `<article class="practice-card"><div class="practice-art" aria-hidden="true">★ 7 ★</div><div><p class="eyebrow">SUPERWIN · LOCAL PRACTICE</p><h2>Multi Hot 5</h2><p>Demo muuqaal ah oo hadda la furi karo. Lacag lagama jaro wallet-ka.</p><div class="row"><a class="button-link" href="/player/games/multi-hot-5">Play Demo</a><button type="button" disabled title="API sugaya">Play ETB · API sugaya</button></div></div></article>`;
+}
+
+async function casinoCatalog() {
+  try {
+    const data = await api(`/api/v1/slotegrator/games?page=${catalogFilter.page}&per_page=24&q=${encodeURIComponent(catalogFilter.q)}&provider=${encodeURIComponent(catalogFilter.provider)}`);
+    const status = data.status || {};
+    const options = (data.providers || []).map((provider) => `<option value="${esc(provider)}" ${provider === catalogFilter.provider ? "selected" : ""}>${esc(provider)}</option>`).join("");
+    const games = (data.items || []).map((game) => {
+      const localImage = typeof game.image === "string" && /^\/api\/v1\/slotegrator\/images\/[a-zA-Z0-9._-]+$/.test(game.image);
+      const disabled = !status.configured || game.demo_status === "unsupported";
+      return `<article class="game-card">${localImage ? `<img src="${esc(game.image)}" alt="" loading="lazy" width="320" height="180">` : `<div class="game-art" aria-hidden="true">${esc(String(game.name || "G").slice(0, 1))}</div>`}<div class="game-details"><p class="eyebrow">${esc(game.provider)}</p><h3>${esc(game.name)}</h3><p>${esc(game.type)} · ${game.demo_status === "unsupported" ? "Demo lama taageero" : game.demo_status === "available" ? "Demo diyaar" : "Demo: isku day furitaanka"}</p><div class="game-actions"><button type="button" data-demo="${esc(game.uuid)}" data-mobile="${game.is_mobile ? "1" : "0"}" ${disabled ? "disabled" : ""}>Play Demo</button><button type="button" class="etb-pending" disabled title="API sugaya">Play ETB<span>API sugaya</span></button></div></div></article>`;
+    }).join("");
+    const current = Number(data.page) || 1;
+    const pages = Math.max(1, Number(data.page_count) || 1);
+    return `${catalogSummary(status)}${localDemoCard()}<section aria-labelledby="provider-games"><div class="catalog-heading"><div><p class="eyebrow">PROVIDER GAMES</p><h2 id="provider-games">Raadi ciyaar</h2></div><button type="button" id="catalog-refresh" class="secondary">Refresh</button></div><form data-action="catalog-search" class="catalog-filters"><label>Game name<input name="q" value="${esc(catalogFilter.q)}" placeholder="Raadi magaca ciyaarta" maxlength="120"></label><label>Provider<select name="provider"><option value="">All providers</option>${options}</select></label><button>Search</button></form><p class="catalog-note" role="status">${esc(Number(data.total) || 0)} ciyaarood ayaa ku habboon raadinta.${status.syncing ? " Soo dejintu way socotaa." : ""}</p>${games ? `<div class="game-grid">${games}</div>` : `<div class="catalog-empty"><h3>${status.imported ? "Ciyaar la waayey" : "Catalog-ku weli waa madhan yahay"}</h3><p>${status.imported ? "Beddel magaca ama provider-ka aad raadineyso." : "Marka API-ga Slotegrator la diyaariyo, admin-ku wuxuu soo dejin karaa ilaa 2,000 ciyaarood oo dhab ah."}</p></div>`}<div class="catalog-pagination"><button type="button" data-catalog-page="${current - 1}" ${current <= 1 ? "disabled" : ""}>Previous</button><span>Page ${current} / ${pages}</span><button type="button" data-catalog-page="${current + 1}" ${current >= pages ? "disabled" : ""}>Next</button></div>${status.last_error ? `<p class="error">${esc(status.last_error)}</p>` : ""}</section>`;
+  } catch (err) {
+    return `${localDemoCard()}<section class="catalog-empty"><h2>Catalog-ka lama soo qaadin</h2><p class="error">${esc(err.message)}</p><button type="button" id="catalog-refresh">Retry</button><p>Play ETB · API sugaya</p></section>`;
+  }
+}
+
+async function demoDashboardCard() {
+  try {
+    const status = await api("/api/v1/slotegrator/status");
+    return `<article class="card"><h2>Demo games</h2><p>${esc(Number(status.imported) || 0)} / 2,000 provider games</p><p>${status.configured ? "Slotegrator catalog" : "Slotegrator · API sugaya"}</p><a class="button-link" href="/player/casino">Open demo catalog</a></article>`;
+  } catch (_error) {
+    return `<article class="card"><h2>Demo games</h2><p>Play Demo · Play ETB API sugaya</p><a class="button-link" href="/player/casino">Open demo catalog</a></article>`;
+  }
+}
+
+async function savedLocalCatalog() {
+  try {
+    const data = await api("/api/player/casino");
+    const games = (data.items || []).map((game) => `<li>${esc(game.name)} · ${esc(game.kind)}</li>`).join("");
+    return games ? `<details class="local-catalog"><summary>Existing local catalog</summary><ul>${games}</ul><p>Demo-ga la furi karo: <a href="/player/games/multi-hot-5">Multi Hot 5</a>. Play ETB · API sugaya.</p></details>` : "";
+  } catch (_error) {
+    return "";
+  }
+}
 
 function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -70,6 +118,7 @@ function connectLive() {
 
 let activeGame = null;
 async function draw() {
+  const drawVersion = ++drawing;
   activeGame?.destroy(); activeGame = null;
   const view = document.getElementById("view");
   const current = page();
@@ -85,7 +134,7 @@ async function draw() {
     html = shell("Sign in required", `<p><a href="/player/login">Open the player login</a></p>`);
   } else if (current === "/player") {
     const data = await api("/api/player/dashboard");
-    html = shell("Player dashboard", `<div class="cards"><article class="card"><h2>Balance</h2><p id="balance">${esc(data.balance)}</p></article><article class="card"><h2>Open bets</h2><p>${esc(data.open_bets)}</p></article><article class="card"><h2>Unread</h2><p>${esc(data.unread)}</p></article></div>`);
+    html = shell("Player dashboard", `<div class="cards"><article class="card"><h2>Balance</h2><p id="balance">${esc(data.balance)}</p></article><article class="card"><h2>Open bets</h2><p>${esc(data.open_bets)}</p></article><article class="card"><h2>Unread</h2><p>${esc(data.unread)}</p></article>${await demoDashboardCard()}</div>`);
   } else if (current === "/player/sports" || current === "/player/live") {
     const data = await api(current === "/player/live" ? "/api/player/sports?live=true" : "/api/player/sports?live=false");
     const rows = data.items.map((item) => `<tr><td>${esc(item.name)}</td><td>${esc(item.league)}</td><td><button class="odds" data-bet="${item.id}" data-selection="home">${esc(item.odds.home)}</button> <button class="odds" data-bet="${item.id}" data-selection="away">${esc(item.odds.away)}</button> <button class="odds" data-bet="${item.id}" data-selection="draw">${esc(item.odds.draw)}</button></td></tr>`).join("");
@@ -96,11 +145,11 @@ async function draw() {
     const casino = data.casino.map((row) => `<tr><td>${esc(row.game)}</td><td>${esc(row.stake)}</td><td>${esc(row.payout)}</td></tr>`).join("");
     html = shell("My bets", `<h2>Sports</h2><table>${sports}</table><h2>Casino</h2><table>${casino}</table>`);
   } else if (current === "/player/games/multi-hot-5") {
-    html = shell("Multi Hot 5 — Game #1", `<p>Original Canvas game • practice visuals only • no real ETB deduction</p><div id="multi-hot-5-root"></div><p><a href="/player/casino">Back to casino</a></p>`);
+    html = shell("Multi Hot 5 · Superwin practice", `<p>Demo muuqaal ah · lacag lagama jaro wallet-ka.</p><div id="multi-hot-5-root"></div><p><a href="/player/casino">Back to demo catalog</a></p>`);
   } else if (current === "/player/casino") {
-    const data = await api("/api/player/casino");
-    const rows = data.items.map((item) => `<tr><td>${esc(item.name)}</td><td>${esc(item.kind)}</td><td>${/multi.?hot.?5/i.test(item.name + " " + item.code) ? `<a href="/player/games/multi-hot-5">Play Now</a>` : `<button data-play="${esc(item.code)}">Play</button>`}</td></tr>`).join("");
-    html = shell("Casino", `<label>Stake<input id="stake" value="5"></label><table>${rows}</table>`);
+    view.innerHTML = shell("Casino demos", `${localDemoCard()}<p role="status">Catalog-ka waa la soo qaadayaa…</p>`);
+    const [catalog, local] = await Promise.all([casinoCatalog(), savedLocalCatalog()]);
+    html = shell("Casino demos", catalog + local);
   } else if (current === "/player/wallet") {
     const data = await api("/api/player/wallet");
     const rows = data.items.map((row) => `<tr><td>${esc(row.direction)}</td><td>${esc(row.reason)}</td><td>${esc(row.amount)}</td></tr>`).join("");
@@ -124,6 +173,7 @@ async function draw() {
   } else {
     html = shell("Superwin", `<p>This page is not on the player board.</p>`);
   }
+  if (drawVersion !== drawing) return;
   view.innerHTML = html;
   if (current === "/player/games/multi-hot-5" && sessionStorage.getItem(TOKEN_KEY)) {
     activeGame = mountMultiHot5(document.getElementById("multi-hot-5-root"));
@@ -138,6 +188,13 @@ document.getElementById("view").addEventListener("submit", async (event) => {
   const body = Object.fromEntries(new FormData(form).entries());
   const error = document.getElementById("error");
   try {
+    if (form.dataset.action === "catalog-search") {
+      catalogFilter.q = String(body.q || "").trim();
+      catalogFilter.provider = String(body.provider || "");
+      catalogFilter.page = 1;
+      await draw();
+      return;
+    }
     if (form.dataset.action === "login") {
       const data = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ ...body, portal: "player" }) });
       sessionStorage.setItem(TOKEN_KEY, data.token);
@@ -176,12 +233,46 @@ document.getElementById("view").addEventListener("click", async (event) => {
       error.textContent = "Bet accepted. Balance " + data.balance;
       await refreshWho();
     }
-    const play = event.target.closest("[data-play]");
-    if (play) {
-      const stake = document.getElementById("stake").value;
-      const data = await api("/api/player/casino/play", { method: "POST", body: JSON.stringify({ game_code: play.dataset.play, stake }) });
-      error.textContent = "Payout " + data.payout + ". Balance " + data.balance;
-      await refreshWho();
+    const demo = event.target.closest("[data-demo]");
+    if (demo && !demo.disabled) {
+      demo.disabled = true;
+      const oldLabel = demo.textContent;
+      demo.textContent = "Opening demo…";
+      let popup = null;
+      try {
+        const mobile = demo.dataset.mobile === "1" || Boolean(window.matchMedia?.("(max-width: 700px)").matches);
+        if (mobile) {
+          popup = window.open("about:blank", "_blank");
+          if (!popup) throw new Error("Oggolow pop-ups si demo-gu tab cusub ugu furmo.");
+          popup.opener = null;
+        }
+        const data = await api("/api/v1/slotegrator/launch-demo", { method: "POST", body: JSON.stringify({ game_uuid: demo.dataset.demo, device: mobile ? "mobile" : "desktop", language: "en" }) });
+        const url = new URL(data.url);
+        if (url.protocol !== "https:" || url.username || url.password) throw new Error("Demo URL-ga lama aqoonsan.");
+        if (popup) {
+          popup.location.href = url.href;
+          error.textContent = "Demo-ga wuxuu ku furmay tab cusub.";
+        } else {
+          location.href = url.href;
+        }
+      } catch (err) {
+        popup?.close();
+        throw err;
+      } finally {
+        demo.disabled = false;
+        demo.textContent = oldLabel;
+      }
+      return;
+    }
+    const catalogPage = event.target.closest("[data-catalog-page]");
+    if (catalogPage && !catalogPage.disabled) {
+      catalogFilter.page = Math.max(1, Number(catalogPage.dataset.catalogPage) || 1);
+      await draw();
+      return;
+    }
+    if (event.target.id === "catalog-refresh") {
+      await draw();
+      return;
     }
     if (event.target.id === "mark-read") {
       await api("/api/player/notifications/read", { method: "POST" });
@@ -192,8 +283,11 @@ document.getElementById("view").addEventListener("click", async (event) => {
       location.href = "/player/login";
     }
   } catch (err) {
-    if (error) error.textContent = err.message;
+    const currentError = document.getElementById("error");
+    if (currentError) currentError.textContent = err.message;
   }
 });
 
-draw().then(refreshWho);
+draw().then(refreshWho).catch((err) => {
+  document.getElementById("view").innerHTML = shell("Superwin", `<p class="error">${esc(err.message)}</p>`);
+});
