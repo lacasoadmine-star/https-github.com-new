@@ -6,6 +6,7 @@ export const PLAYER_ROUTES = [
   "/player/live",
   "/player/bets",
   "/player/casino",
+  "/player/csa-catalogue",
   "/player/wallet",
   "/player/deposit",
   "/player/withdraw",
