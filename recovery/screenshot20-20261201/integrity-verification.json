@@ -1,0 +1,26 @@
+{
+  "schema": "superwin/source-integrity-proof/v1",
+  "baseline": {
+    "schema": "superwin/source-integrity-result/v1",
+    "baselineCommit": "042f06e4425a6257cda332e626abaa6ec538f657",
+    "passed": true,
+    "expectedFiles": 661,
+    "verifiedFiles": 661,
+    "expectedBytes": 175323170,
+    "verifiedBytes": 175323170,
+    "changed": [],
+    "missing": [],
+    "extra": [],
+    "unexpectedTypes": [],
+    "unreadable": []
+  },
+  "isolatedFixture": {
+    "sourceFile": "backend/app/main.py",
+    "cleanCopyPassed": true,
+    "changedBytesRejected": true,
+    "addedRuntimeRejected": true,
+    "missingSourceRejected": true,
+    "symbolicLinkRejected": true,
+    "productionFilesMutated": false
+  }
+}

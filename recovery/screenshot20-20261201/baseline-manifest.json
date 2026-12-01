@@ -1,0 +1,4001 @@
+{
+  "schema": "superwin/screenshot20-source-baseline/v1",
+  "repository": "lacasoadmine-star/https-github.com-new",
+  "baselineCommit": "042f06e4425a6257cda332e626abaa6ec538f657",
+  "fileCount": 661,
+  "totalBytes": 175323170,
+  "protectedRoots": [
+    "apps",
+    "backend",
+    "player-machines/public",
+    "player-machines/worker",
+    "player-machines/portal",
+    "player-machines/native-portal",
+    "server-fixes"
+  ],
+  "ignoredGeneratedDirectories": [
+    "node_modules",
+    "dist",
+    "__pycache__",
+    ".pytest_cache",
+    ".venv",
+    ".git"
+  ],
+  "ignoredLocalNames": [
+    ".env",
+    ".env.*",
+    "*.pyc",
+    "*.pyo",
+    "*.db",
+    "*.db-wal",
+    "*.db-shm"
+  ],
+  "files": [
+    {
+      "path": ".cursorrules",
+      "bytes": 1459,
+      "sha256": "10ccff913ed8f85d6838cb4d5dcacf81a3ed915f7e7a70e33b3026a2a5c3170e",
+      "gitMode": "100644"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 307,
+      "sha256": "28338ba55e88d136ada5e38bc18fb2be13ac69a953f054f3f4eba8d5490f8451",
+      "gitMode": "100644"
+    },
+    {
+      "path": ".github/workflows/deploy.yml",
+      "bytes": 2646,
+      "sha256": "371365edcec99786a5b5943ef754b5ff6ab426012b4dc69889c3b0ab2b12e08f",
+      "gitMode": "100644"
+    },
+    {
+      "path": ".github/workflows/frontend-security.yml",
+      "bytes": 1579,
+      "sha256": "378eaa24eb92ae4ed45a342e7e247c394f6359b3f2defe81f6f37826fc74f4fb",
+      "gitMode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 93,
+      "sha256": "634c6ee7139eb6f79546ff57d3d23d3b699884ae87a0a7f19811dbcd264ef464",
+      "gitMode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 792,
+      "sha256": "344aa1bf87ff8f5701dfcb9caf9317a213aff887a51e468081e643fbff828a76",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/admin/index.html",
+      "bytes": 1535,
+      "sha256": "6859941e86f5b4442d8f39faebb6d9b2033aa9b782752622031e98ecc189d625",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/admin/package.json",
+      "bytes": 209,
+      "sha256": "7d7291f28531dba9b2873bd4f89596dc962646e416daf0b540705d3babba61c1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/admin/src/app.css",
+      "bytes": 1387,
+      "sha256": "3345d2eb429f197929435aafcc4454cd642f5ad92285139026ee1cdbf66a8813",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/admin/src/boot.ts",
+      "bytes": 13322,
+      "sha256": "ed901ad608f6c1bbf58ccf78f66e7aba9f5ea6d0f8fc65f52e81d04ef8df586c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/admin/src/components/format.ts",
+      "bytes": 214,
+      "sha256": "d1333a1f9da95ec478e62ff2303a58aa12c59ebdb7f973fece9587327de147f9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/admin/src/main.ts",
+      "bytes": 279,
+      "sha256": "9748996625325b2f85bc899afc591c101eeef1f5b6aea16900dc4d3207d8ccd9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/admin/src/pages/routes.ts",
+      "bytes": 480,
+      "sha256": "377693735dbfb4912079fd741b8705e14af7267369b117add5029846d8d136ba",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/admin/tsconfig.json",
+      "bytes": 232,
+      "sha256": "e134e690547151e1643fc9aaf61613e5d62419166675525cee90d0bfe1f0be11",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/admin/vite.config.ts",
+      "bytes": 91,
+      "sha256": "8607d1ceda57e331b4c45ec08214e77c6d2f199a8e313a23ebf30f98fe94e801",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/agent/index.html",
+      "bytes": 1415,
+      "sha256": "bc71d2e04273a92860a7d621b7802e00888b48a129fbdbed7d7757676c95ad0c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/agent/package.json",
+      "bytes": 209,
+      "sha256": "086e7f114dac06f070850a86e1a3f5051e434dd0a85ec2db4eaceac389c8c3a7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/agent/src/app.css",
+      "bytes": 1427,
+      "sha256": "57fff70f363aaf3aaa1bbaa7c9b9d0b440d23d67186dd7a8ade02f3907fa8075",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/agent/src/boot.ts",
+      "bytes": 10114,
+      "sha256": "77588e664e799b9f48e89d0f617e69cdb792886209062f44d59542be70681d52",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/agent/src/components/format.ts",
+      "bytes": 214,
+      "sha256": "d1333a1f9da95ec478e62ff2303a58aa12c59ebdb7f973fece9587327de147f9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/agent/src/main.ts",
+      "bytes": 279,
+      "sha256": "2a21eecc4b9c977768f6722ef8a7326da305b0acf3ab12f121b4b14f83053bc9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/agent/src/pages/routes.ts",
+      "bytes": 442,
+      "sha256": "316f4a4186ba7a1af3f50e69f5dbf1ec5ceabfba80d6b20d3fa8891528ad8b71",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/agent/tsconfig.json",
+      "bytes": 232,
+      "sha256": "e134e690547151e1643fc9aaf61613e5d62419166675525cee90d0bfe1f0be11",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/agent/vite.config.ts",
+      "bytes": 91,
+      "sha256": "b69aa12f420743900aa67b677ab7bfa6b5eb371ff30fba41a0477d4ab8b355e1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/player/index.html",
+      "bytes": 1081,
+      "sha256": "fe3036760fe12ecdaab4546222e9aa99b0d9d1e2d83b952136d21859215248ae",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/player/package.json",
+      "bytes": 210,
+      "sha256": "b5f1972022d2c0a07c8837cfa96ffc342bf6bc7b2aff20c04ee2fcb83dd63a12",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/player/src/app.css",
+      "bytes": 1728,
+      "sha256": "9f7880a08e99663bfc4b0a10b39048a88e52a11f91f58575210d0eef0aa8051e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/player/src/boot.ts",
+      "bytes": 10517,
+      "sha256": "0a785483e901df4d8274d368100b75ae196f9a1fe4070a6054e57a93035b527e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/player/src/components/format.ts",
+      "bytes": 214,
+      "sha256": "d1333a1f9da95ec478e62ff2303a58aa12c59ebdb7f973fece9587327de147f9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/player/src/main.ts",
+      "bytes": 283,
+      "sha256": "139c9c4b57bbcb9be65e78323d624ca8bed2182bc8eee741d9a0c2ae95ebe3aa",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/player/src/pages/routes.ts",
+      "bytes": 342,
+      "sha256": "a45b8719a86d12ca910b92cead2c33642131aa882c74bb5ef1431771e2ff61ef",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/player/tsconfig.json",
+      "bytes": 232,
+      "sha256": "e134e690547151e1643fc9aaf61613e5d62419166675525cee90d0bfe1f0be11",
+      "gitMode": "100644"
+    },
+    {
+      "path": "apps/player/vite.config.ts",
+      "bytes": 92,
+      "sha256": "40433d5c3d8e4760f3fc892f73ef1db5b88360a28d98bad7ef67ae31b77d8268",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/api/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/api/v1/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/api/v1/admin_routes.py",
+      "bytes": 6613,
+      "sha256": "6ed2fc3518058417edd6c92c891e965513c1f0c4bf2e0289dd75e8b529859955",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/api/v1/agent_routes.py",
+      "bytes": 4423,
+      "sha256": "068c14766831200f5eb5ed40c01dfeb3c38ab0ad9b620fe9013de5ca1c6b28ca",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/api/v1/casino_routes.py",
+      "bytes": 1890,
+      "sha256": "2e1993031663c2b5d63ef60f3d1b8319eea27fdad5d4806d94fdd1c5b24c2afb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/api/v1/emit.py",
+      "bytes": 402,
+      "sha256": "9ebebedf6beb19419b5b1aa1235e97de6f14904e8cea15bd936dff7ff4f105e4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/api/v1/player_routes.py",
+      "bytes": 3987,
+      "sha256": "f90a6ef46e0fca383a06f3f9a40fe0746f0709920d246ecd3fa9f53cf08b0604",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/api/v1/schemas.py",
+      "bytes": 1502,
+      "sha256": "3f035cfd3d58f21d88357c76e4b1efbfe939bf46a409c35ba29f111c05007b6d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/core/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/core/ledger.py",
+      "bytes": 4247,
+      "sha256": "7b8889146508a3ed3fc5865539dbb03a17e463c18f9db039f390586c45ad17fb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/core/models.py",
+      "bytes": 6492,
+      "sha256": "c997c5aafa58af246d79d69cdb60dd715accadac99f1be68b101c4bd83ca4dbf",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/core/payments.py",
+      "bytes": 4962,
+      "sha256": "c6f91f9140e8334a6ff4adfb792f7fb089be4f8c8ea4f135ca242a50484db65a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/core/realtime.py",
+      "bytes": 2026,
+      "sha256": "b00d644c79ad408fc84c83fc81b9d648fbd40280956208c7172818984acee772",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/core/security.py",
+      "bytes": 5520,
+      "sha256": "b2a7b4cf970309ac44b2fde6fb5b82e925afb38c2ad2e31e908d5d4e35ee55a1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/core/seed.py",
+      "bytes": 6502,
+      "sha256": "7baf55ac1546751dde0e283a341b736af40353e117208ac586950bbedbff4c88",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/core/services.py",
+      "bytes": 37100,
+      "sha256": "9b7e5ffbf62fd23fa5c81ab10980cdc6a15a190db85565e3ebdf144087b8e6a2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/db/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/db/session.py",
+      "bytes": 2956,
+      "sha256": "5fc46c25664df7fba85f8a37bb45db9615117415a4b1dfeff951a32bd2cc2259",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/gate.html",
+      "bytes": 1053,
+      "sha256": "f0751be8b6da98a888ba16a878df4f0f692cc7ac27272babf948df996987ac51",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/app/main.py",
+      "bytes": 4117,
+      "sha256": "8b34782fd77a581f13572906a26e2355b718750c5d82e3a5714ef208008ca746",
+      "gitMode": "100644"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "bytes": 145,
+      "sha256": "94c0ce557f2ee9bfe034412b0e47bd038c9268f74a38105b8d3a8c323392870f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "deploy/nginx/superwin.conf",
+      "bytes": 1230,
+      "sha256": "c09ebbbbf3a90f24ff5e6119f64fa57b90e3b12b18a65f5445069b5bf3b2682b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "main.py",
+      "bytes": 238,
+      "sha256": "506b9a5fd43b9c010af96041215c897c522cbacbf2dbd1d28c96995275e3a4c5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 36036,
+      "sha256": "b02fcb3b82421db97a7b32830fe18bbc854abf891dfed003e1335ecbe67b246e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "package.json",
+      "bytes": 192,
+      "sha256": "7e6f508939bacf7e12de235627010a2e123791d9260eec672c402dff19c8ec11",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/.gitattributes",
+      "bytes": 113,
+      "sha256": "e2ae98fee3c6a233a4b0ec7a6cce419b73e096a36db61759385537dbfe5f4c5e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/FIX-REGISTER-r10.md",
+      "bytes": 4953,
+      "sha256": "33303e0132c82792a2466fe1fcf4446315d37544b34709947453ee156bbcacaa",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/FIX-REGISTER-r11.md",
+      "bytes": 1319,
+      "sha256": "26f01532fcd2cd1672b240c78fca6afb9a8814368f8708b104ca90dac3c477c9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/FIX-REGISTER-r12.md",
+      "bytes": 8310,
+      "sha256": "4d2d1598898a885f17cd397ce0ccd6ebba57370d108b7f473ab59df06cfa79d0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/FIX-REGISTER-r13.md",
+      "bytes": 2269,
+      "sha256": "ce10a11215cc5b672b188e420ed69f41c0d2da9fa958895c681c585a3c60ffa0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/FIX-REGISTER-r9.md",
+      "bytes": 7808,
+      "sha256": "eb5c36c7cb885dcd62fb72a981eff29006320f43802e5b3f79031c2b3ab4e3e1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/README.md",
+      "bytes": 3170,
+      "sha256": "a7db2293fd43e4ebb42156ca244c53a9243f96b7913a83f058363f0a1acece1b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE-native-r1.md",
+      "bytes": 15168,
+      "sha256": "a9968e2acd0aa88260ecc8f3c479c7875b7700598d422a1bc99f394e77ea8163",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE-r10.md",
+      "bytes": 6661,
+      "sha256": "a44fc464752e94f511d370e37138cbd4911e8481453d46f533b5bd357a68b943",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE-r11.md",
+      "bytes": 2980,
+      "sha256": "46f43c20c59c3be0158217fa5d9d90c1b1b533043953e0a24f845bcd2e5e1396",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE-r12.md",
+      "bytes": 13556,
+      "sha256": "5aeb1de17512e3d5d6405a551062d1423d92f899646bee139a7332647804b630",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE-r13.md",
+      "bytes": 8316,
+      "sha256": "61d10e4cbd3fde788a16ae9b3dd1f64c74473b0f3ef30f73eb62670f05adddd1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE-r6.md",
+      "bytes": 3415,
+      "sha256": "acec168133c14ec186c2738df305a5e8fd7dabf1025a8b055a7cfa02f11befc5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE-r7.md",
+      "bytes": 4052,
+      "sha256": "a4159da493948f5e717a0750c0bd41a3b7b054625082e39a7be0fa397612b2e8",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE-r8.md",
+      "bytes": 4899,
+      "sha256": "084dc74308db500e577a450807591ed15f5bcc0f116e543c88676e7361659bd4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE-r9.md",
+      "bytes": 5492,
+      "sha256": "c209f61f25006b5005062b13938438215e3ad1f600dac28f6b204ba827ee3836",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/RELEASE.md",
+      "bytes": 3900,
+      "sha256": "3ed4d5e516e4f3088a0cee31a05a82590c63f9c3e83624c49ce26eed820589da",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/VISUAL-QA-r4.md",
+      "bytes": 4168,
+      "sha256": "c9b605e9df21cc24de1f63c52a22bf7611836bb9f46e32671ba018e69087a609",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/VISUAL-QA-r5.md",
+      "bytes": 3190,
+      "sha256": "1a25f664219e260e68636decc1ec7f9adaa833bd6321ed248d1c4b6885bd7b63",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/backend-independent-review.json",
+      "bytes": 3331,
+      "sha256": "7f7dd1c5e26b56b83cd4fcf1de1bdf43292dd78119ae7328d2e133f93dc87b16",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/foxy_hot_20_native-before-api-response.png",
+      "bytes": 1169167,
+      "sha256": "7665bfdf2790ba887c27b34b0a66541e850bd4fc859608a3815bee2fc0bbeebd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/foxy_hot_20_native-final.png",
+      "bytes": 1184476,
+      "sha256": "b1e3111771385538bdf98f6e22d0092d52e765d853797e5b2e660840ea565b63",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/foxy_hot_20_native-idle.png",
+      "bytes": 1146754,
+      "sha256": "080bc623dfd19ba31d8c7fd82eefc343d78dad8be71f1991aedfcb4d4fdf48c9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/foxy_hot_20_native-native-win-shade.png",
+      "bytes": 832745,
+      "sha256": "0c75e72956d608d39d011c91e7f0d270a2e43823fb97c8c09908e223a640f2e7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/foxy_hot_20_native-official-default.png",
+      "bytes": 1143838,
+      "sha256": "3ccf47d1e33c769fb5ec47a4d198511778060b457f96d603867f55200e807e19",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/foxy_hot_20_native-primary-3.png",
+      "bytes": 1273755,
+      "sha256": "4ec02ab1a3edbc5bbab6866ede8b3cf07aaa9a325c0d5e3aa207fe1287c77201",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/foxy_hot_20_native-sound-consent.png",
+      "bytes": 718291,
+      "sha256": "1dbcaeb912692380d636d5048b2f3e1e94945d6bc1f42c447b347e9713a5768a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/foxy_hot_20_native-spinning.png",
+      "bytes": 1157679,
+      "sha256": "ec938e223056b9fa4885f251c433e0364066f3b398c5106edc51d88c31dc3e6e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/foxy_hot_20_native-win.png",
+      "bytes": 1278295,
+      "sha256": "39ae7447ad0ba07a61887f03486330752840c2ef848490215eb35e01149d80cc",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/multi_hot_5_native-final.png",
+      "bytes": 1119047,
+      "sha256": "d86f0627a08778a70a7148f047a2959590c2ace49fac4e95064245a1ed5a6509",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/multi_hot_5_native-idle.png",
+      "bytes": 1101706,
+      "sha256": "9cab78e298772bf6aebd213140d376fb6d652d7bc098ba5f2200fc172e80904b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/multi_hot_5_native-loss-retains-medal.png",
+      "bytes": 1130846,
+      "sha256": "2cf92940791ca786e5315173b11c90895e14ea742dab95d56dc10ba6463d6988",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/multi_hot_5_native-native-line-sequence.png",
+      "bytes": 1167680,
+      "sha256": "3710b7b51c692701b8823e8bc4d585d32a54500fc344fad652d7b95a1a68c139",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/multi_hot_5_native-official-default.png",
+      "bytes": 1105259,
+      "sha256": "b800ab953f32759f6436f8aa8f02a7f99fbc992ba37aad2081d03cd2f2c29d39",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/multi_hot_5_native-primary-3.png",
+      "bytes": 1118290,
+      "sha256": "1baa36e1a8f649b5d7ead99e571112fe2ce587ea7515c3987d2e6cbdd153159d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/multi_hot_5_native-sound-consent.png",
+      "bytes": 646697,
+      "sha256": "35bc4b94d6ba2bc57edbdd677c5fa8cd48309d9da6589259a06f728d888b6145",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/multi_hot_5_native-spinning.png",
+      "bytes": 1108067,
+      "sha256": "25936ea2db9e94bcb971e856e1390f0e9a6e8204df918eb1536625c29530665b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/multi_hot_5_native-win.png",
+      "bytes": 1147411,
+      "sha256": "b959b92e8958090149f26a25690040588694191e842f81ea5fad92904b069ee3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/browser390/results.json",
+      "bytes": 290529,
+      "sha256": "2bcd1665ac24c5261ad265c827a19bf62a0625fdaf27dcc7c40726bdf0a306bc",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/catalog-browser.json",
+      "bytes": 4151,
+      "sha256": "dde5daa7404166b093b22a8936552211dd44d8fa36636392dad54240c4606cc9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/cloudflare-publication.json",
+      "bytes": 2482,
+      "sha256": "80d64c6eb42edeb8665b0b18af4dba7088ee37b19b9fec7d38da6cdf9ae29cf4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/favourites-route-audit.json",
+      "bytes": 1802,
+      "sha256": "284fdf78b0c01832f7b78b88604d73eadca5b2bed22b5522d0a81716c651fe9d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/frontend-verification.json",
+      "bytes": 5393,
+      "sha256": "fd13aa5c4c40956c05116d19dad1a1d1df8dff44e23fe1af906d5fc7c1ca8946",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/live-309-native-catalog-surface-http2-verification.json",
+      "bytes": 14532,
+      "sha256": "8f950954129e2e984a0ef584200b3791d8f7faddd73733d77bb81bcae092f078",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/local-runtime-proof.json",
+      "bytes": 883,
+      "sha256": "71c66d9f0297619019c1818b2d85d35ad3747c715ad04e2c1c0385fe80938773",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/native-309-browser-get-after-cleanup.json",
+      "bytes": 2262,
+      "sha256": "80859088f23bf3d7faa3c7351b2050f38cbd44fa9c093cfeaf82fdcd2bf27578",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/native-309-final-independent-verification.json",
+      "bytes": 3005,
+      "sha256": "6e006175c3810160f174bf4086296cdbd36d983fc7ba5d6d858ddc535ad23b9a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/native-309-independent-browser-window.json",
+      "bytes": 7603,
+      "sha256": "abcc708c7b6e65233b8069690bb4f9cb2d875ce5bc530d6d5ee97c5ab8cbb734",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/native-503-diagnostic.json",
+      "bytes": 3585,
+      "sha256": "013eb26d9211f042bf09d312ae6844103cb9170aeadd63d54149c7b5fa29ea75",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/node-tests.txt",
+      "bytes": 51817,
+      "sha256": "55e2efdedc2318347d53f60cd0a0929b8e8fdc431141055a3ea11c9ab0ac154b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/native-r1/temporary-upload-cleanup.json",
+      "bytes": 149,
+      "sha256": "39a5c6e26cce6843c0f4aeff6dc68f89f15ec1fcf1811266bc6f603857854b45",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/async-wait-audit.json",
+      "bytes": 5739,
+      "sha256": "8405528687104c605b78aeca4daac66f8b89a751ab037a06131a2902b7b3b139",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/auto-delta-summary.json",
+      "bytes": 4026,
+      "sha256": "43eb26f15e277616e616ba97922ae3417c1955e15f064ee75035c4b61e69cc90",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/auto-free-final.json",
+      "bytes": 365405,
+      "sha256": "903ee49dab350ce8f79562c82dea58edd84e91edb62db9f5f8798c4ca8ccf93c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/background-cloudflare.json",
+      "bytes": 20746,
+      "sha256": "560d2274a56a92a6e4493cff81e98980526a3b1381d9cdf0871e2493a2c9235a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/background-focused.json",
+      "bytes": 156244,
+      "sha256": "e05430b5b33f59e3c1b61eca4d51200d3eb764b49ac88f13bf6ff3a9c8ecc439",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/cloudflare-autostop-final.json",
+      "bytes": 39957,
+      "sha256": "e3bfec92f6807b440a79a77cacddaa484588745863a31435991cbab58b9afd39",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/cloudflare-autostop-wait-audit.json",
+      "bytes": 3760,
+      "sha256": "7c1e1ef5c78733e19d48bac3d8a043b52cea7b389658b5ec86f77945f56e340c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/control-coverage.json",
+      "bytes": 17876,
+      "sha256": "d205cd5ba7698228c8e58bfe78e7ae1ffe609bdcffed08707854743450ae32d5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/control-supplement-final.json",
+      "bytes": 149194,
+      "sha256": "6b5fc0252126ce8b7c06028f0c67af2cfee0dfd8005d3a78ed713eab85a60e78",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/duration-final-summary.json",
+      "bytes": 16105,
+      "sha256": "7751b2bb91e9f1d289e2d160c09fa32787228e60ae5dadd65a7c110a8f6275a5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/final-source-manifest.json",
+      "bytes": 3119,
+      "sha256": "3e0dfdd767f29578157936f8e1ee10a8c2ef47e24e8eb9bec79d9839985676e3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/foxy-paytable-comparison.json",
+      "bytes": 3786,
+      "sha256": "76b478c44877500fb953df157ffa7ecece96c5b751926e93ab567403f8b84bcb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/live-qa-initial-harness-failure.json",
+      "bytes": 7825,
+      "sha256": "611ac008c7c7ddc320f41a528c35f78876d5a6e70ddfb6bfc6d29a03348d8727",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/mh100-duration-final.json",
+      "bytes": 228517,
+      "sha256": "2f165f7d99f66f444207759b243963646a0a0f50397823a875a57154699db5eb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/mh5-paytable-comparison.json",
+      "bytes": 2199,
+      "sha256": "65faa86933b5d10c36ab49273ed0302778d23743f2a77e195cbc4eb7f32645c9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/mh5-postwin-decision.json",
+      "bytes": 1130,
+      "sha256": "902b33b4780dfa47d3f435f650afda51318c23301b28fe35149785e30b9f0acf",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/native-rendering.json",
+      "bytes": 2345,
+      "sha256": "5050c9171aad63afba34f470806ad3f6e60773264f9e8abf4afcd0a408427140",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/official-primary30-results.json",
+      "bytes": 12085,
+      "sha256": "7c666ca29510d56af39320a50cb24d9cfb25320a8668b0d189b93d855b7e329d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/platform-validation.json",
+      "bytes": 872,
+      "sha256": "1a01fd9b97bf0502b6c4d2527cff897941c3a7742af5fbdcaf552989af4f466a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/primary-session-durations.json",
+      "bytes": 3923,
+      "sha256": "ba86a527791893eca7954ad80eb91a4db50dbc368846863ab31e7a758c744f4b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/public-source-manifest.json",
+      "bytes": 2832,
+      "sha256": "7c7ec80f260726c3a8905a514658a5e284cb733454bdd47c178339e5a559a917",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r10/stars-paytable-comparison.json",
+      "bytes": 7968,
+      "sha256": "dc1056ed9519b27bfb92bcc3864747c4af5ed05e65f594bfe2ac922a21f02606",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/async-wait-audit.json",
+      "bytes": 1132,
+      "sha256": "9b888117faae95cf9743e10f4b547c461bcd5e17b47b04bf0d7ce13e41114df7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/audio-implementation.json",
+      "bytes": 2448,
+      "sha256": "1c4170f7255fb04c8d93a1fe05481ef7beffd702b6ca32395a3df461176c1bca",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/cloudflare-390.json",
+      "bytes": 62312,
+      "sha256": "e87b46c85555a18f5c49576b017c546bf5115f4fa12e8ef08b129f0e44e3a3f3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/cloudflare-screenshots.json",
+      "bytes": 552,
+      "sha256": "fafa811db157c06fd7093453870920534501101231c2ead35d453ccae52b400e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/cold-audio-handoff.json",
+      "bytes": 293070,
+      "sha256": "42e33444b67d369a56aa348a04af7da0db89053f44a172fd6021b387f1517ddf",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/duration-summary.json",
+      "bytes": 889,
+      "sha256": "a4f2b9ad45403dae92c85b9ad85ad246e69fb18e8c336b106a0031bbf135dc6a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/entry-history.json",
+      "bytes": 38501,
+      "sha256": "7a8192015b197025e6226eaa8dd70cc1ca6663ea89767cc7272ddbe5b5961009",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/final-summary.json",
+      "bytes": 16643,
+      "sha256": "821fb397ead90fe3e5b86b21805680d6f6be20faef48db7dfb8283ba57222329",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/foxy-audio-lifecycle.json",
+      "bytes": 86966,
+      "sha256": "d91e16e3bbeb5e7a138030b64e801586a9215e33a3ecefbb1f0865d37d628430",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/foxy-bed-provenance.json",
+      "bytes": 1725,
+      "sha256": "690c31b5ee3aacd8aa696bf6653fb6f4f726cd9d19f031adb03ebf11b379fb1e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/foxy-presentation.json",
+      "bytes": 1884,
+      "sha256": "3a49044ef445d030c6282045d0dde09137da7baf7f8cb5aed0f523ac8787bd13",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/foxy-quiet-pcm.json",
+      "bytes": 915,
+      "sha256": "b8b55fea4127deba30e11ae586bbf69e4b55ebe9f59d751380609a5f6d78161c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/late-audio-after-stop.json",
+      "bytes": 96242,
+      "sha256": "7719f7450069947ddbbdd9d06e25385faf61ae613ffb1d9d4ec84e0f3f91b184",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/live-source-hashes.json",
+      "bytes": 5733,
+      "sha256": "a29dd6e7e804a51b7f7019ed525188b8742859933b6b502c9d2119d6ff10282d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/local-hot_foxy_20.json",
+      "bytes": 257847,
+      "sha256": "b76209c9dd9be9c86eff96b9c7c6e0ba024b94cdaf18000054510306a22db4d6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/local-multi_hot_5_video.json",
+      "bytes": 239133,
+      "sha256": "65fcb977096b4ab5c8778dd403afb76d1ee3081dde356b6f15996056c61e8b9b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/official-followup.json",
+      "bytes": 10502,
+      "sha256": "4e04d5202a8131db24fdb4a2e5bc3f123505969e8b438dc9f416a9a708ab9f4c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/other-two-smoke.json",
+      "bytes": 93927,
+      "sha256": "f1eea9e8500e8d2f73e8843ed28774baf8438891153a9fb961351530948d46e9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/platform-validation.json",
+      "bytes": 2244,
+      "sha256": "175932ca4b6918b9f34f8103e8981b11fe47e71dce4bfe17a9a1e12c498381bd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r11/public-source-manifest.json",
+      "bytes": 2780,
+      "sha256": "961a82626278969a6e8bd03e6da891e3379ec3a15b70f4ca305737e42cf51ac7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/art-foxy.json",
+      "bytes": 135403,
+      "sha256": "3c2c8450366ee6a946de5dc18f6f81633a54d374d6773954220538e2446164fc",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/art-mh5.json",
+      "bytes": 103810,
+      "sha256": "31695c42734a141c38ad4af7c5756e69fe229bf45e3f04c148ce4782dcdc027f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/control-smoke.json",
+      "bytes": 395,
+      "sha256": "0f75bb3b42619d89f9fdeaa17274239525bd15aaf6f57151e5b5afac2a0094bd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/deployment-proof.json",
+      "bytes": 4017,
+      "sha256": "903e1bdd7c68395f88c8c764ac6b5c5c2be3aa864dae47b287e7cc19a5597830",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/entrypoint-browser-390.json",
+      "bytes": 99166,
+      "sha256": "c1a3701b05a10d368aa683d0a3279577aa12fa02c69bc06743dc33d7f48cf153",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/final-browser-390.json",
+      "bytes": 424116,
+      "sha256": "d780c57116bf13ac3ef41ee675bca0bf741d579751a97dae0cad6818eaf30a5c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/foxy-foreground.json",
+      "bytes": 3528,
+      "sha256": "701b611948aefe3f2a5b1e5231d6ce483a2fe8eb6abcf9303776c362788b524c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/independent-visual-review.json",
+      "bytes": 1929,
+      "sha256": "2ec68377ab62cdf019198fe05ac5c5f23cc19d03e24157f9207b7a104934c17e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/live-guests.json",
+      "bytes": 6678,
+      "sha256": "076f33dacdbbd22f4f9959558749d275971569a2dfa10b477b24eb712e478233",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/live-http.json",
+      "bytes": 7622,
+      "sha256": "73c6343a5d2ba8624378fa1fde151ef654dde64143f3ddd6e5ae0f51cf1cbea2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/live-http2-diagnostic.json",
+      "bytes": 9219,
+      "sha256": "2aa0114e1f894dc92e4a336609fb3f99666c96ccc2b7054df140b075bbff4c02",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/live-independent-cloudflare.json",
+      "bytes": 6505,
+      "sha256": "f4637f37af9418f4bc160d53003026549c4e95187b7e4e7f01f32856042af503",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/live-initial-failures.json",
+      "bytes": 8360,
+      "sha256": "119940cc31cfa780025d17a457e02bc6393739ef18cc9f7c3ab7f5ab7407f1f2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/live-portal.json",
+      "bytes": 2612,
+      "sha256": "97be6b7f2a0f5fd3678b130971ae9e74d45cd0b6d2d404b57737d2264aa25f02",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/live/hot_foxy_20.png",
+      "bytes": 1160227,
+      "sha256": "a63d9cf54caa4817f0d0f271a9c81a70c8b9451e64ed8624d2a6618fa16519dd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/live/multi_hot_5_video.png",
+      "bytes": 1102452,
+      "sha256": "8f6ecf2877c208db08a1a560ebc86835b40089d21e8fdfa5af5d7ecf8e00e765",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile-preservation-summary.json",
+      "bytes": 3842,
+      "sha256": "9812b2e67b44ad9308d73aba84ce267f714c3238ccc68c98b96f69fc48d357db",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/hot_foxy_20-final.png",
+      "bytes": 1907037,
+      "sha256": "8e6465f19ce944e04ef58edc9c0cd6b81d0541babec1de5889a5cfbe4d335ff0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/hot_foxy_20-idle.png",
+      "bytes": 1865244,
+      "sha256": "0d316c14a9c6a6c9e9fa7ba7148eefb15e79ed91a9e116b0bc18c8d52b039891",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/hot_foxy_20-primary-3.png",
+      "bytes": 1902048,
+      "sha256": "3780960d95286f5f20c8bdfb2468e09a3d1785c4aa58e0098a0ddddc0cba3bf4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/hot_foxy_20-sound-consent.png",
+      "bytes": 1265456,
+      "sha256": "6215be683644f2146c8ee7ca09fcafc20fb4ef32c3ca11bcacbc9b13f72a10b1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/hot_foxy_20-win.png",
+      "bytes": 2029079,
+      "sha256": "7c60566dd6afe22e7b00e37b6f24bac4b8ed4ce0907d0a961a32c6b1b6a79f0b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/multi_hot_5_video-final.png",
+      "bytes": 1799543,
+      "sha256": "fbb9c1b24c48f1cedc72f8e268e54c376cd58ee6ccc47193e6e8ea53ddb31e26",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/multi_hot_5_video-idle.png",
+      "bytes": 1687433,
+      "sha256": "de9f69f66e30e03ca23160abb6e0dbcd90dd5fb5531f27b82b879e0b47aa70ec",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/multi_hot_5_video-loss-retains-medal.png",
+      "bytes": 1749721,
+      "sha256": "b387cf4c7e28b9ba6f146313b933c2a6502d3cab89cc03f1bb0a34c2903837c6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/multi_hot_5_video-primary-3.png",
+      "bytes": 1765198,
+      "sha256": "d487425b751c35fb5f8ec527f527e3a8487da956d955b1075c1ddc71c7dbc253",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/multi_hot_5_video-sound-consent.png",
+      "bytes": 1126638,
+      "sha256": "76a7975b87b5b5ed575aae59bb73b45ae30b409a9e359ce40937cee94cf7014f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/multi_hot_5_video-win.png",
+      "bytes": 1851390,
+      "sha256": "a72c86e7d7ffcc2588df62f391786873146e38c238d955e6add5d2526e3d5c0d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile360/results.json",
+      "bytes": 119097,
+      "sha256": "bd1710730bf38a41ed2f9b39e73c776420ec6b7eeaff796b7aec4fc6439e9975",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/hot_foxy_20-final.png",
+      "bytes": 1368641,
+      "sha256": "6477776d2d5dfa6a42f3b18f53631b072fa6eda8c33fa24c834f6454cf2b8eb7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/hot_foxy_20-idle.png",
+      "bytes": 1342863,
+      "sha256": "24ae7ec33f4d8985c4044fa55c37a07cfbb94a0447b2d121dda974a5a834e2ef",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/hot_foxy_20-primary-3.png",
+      "bytes": 1366214,
+      "sha256": "e2ae4a05145be07029ef96a11982eb9c9d209ea1e77ee357510822e2afb0e784",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/hot_foxy_20-sound-consent.png",
+      "bytes": 938173,
+      "sha256": "481f3da661222da8bf904b58634239cdbb1c205b8e3cc27dba59665319994c90",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/hot_foxy_20-win.png",
+      "bytes": 1456838,
+      "sha256": "57f1cfd0c94b1020749cb848afaa693e2b532865e1a659496c8ff47525b1bda2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/multi_hot_5_video-final.png",
+      "bytes": 1296304,
+      "sha256": "0fdd10d97a24b9efc1f21523a7df0697c7a842c4a4f0437d4256579310d9d744",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/multi_hot_5_video-idle.png",
+      "bytes": 1294492,
+      "sha256": "2b92d13a4a4ba3cddf126656e4aced1bade9223746b0e96e0959c7d87c3ebc77",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/multi_hot_5_video-loss-retains-medal.png",
+      "bytes": 1306580,
+      "sha256": "0bd24e44c3a3f21aed06a456d1036a481b28c2ec84638f2917ede4f6f9f2934f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/multi_hot_5_video-primary-3.png",
+      "bytes": 1312162,
+      "sha256": "8b0de49a6133d7c5ca67f37c6382d7dba00687cf7e37a2cc164601146b02994a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/multi_hot_5_video-sound-consent.png",
+      "bytes": 852397,
+      "sha256": "c2a297d1cf488b569af78b5d326c268937162d4c8f9b8914d7f4c58da8eaa96e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/multi_hot_5_video-win.png",
+      "bytes": 1351989,
+      "sha256": "4b77cab952ab89c5950735a1fab63752ebfd1ed3e05d670922c62b248a125098",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/mobile430/results.json",
+      "bytes": 119286,
+      "sha256": "d1e197a52ac2a6999947fa921ef89691e382a9ca9835046659429031d0ec84d1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-animation-behavior.json",
+      "bytes": 11643,
+      "sha256": "23384edcbec4c1de337558fcb341fa6d761afc8833a902ce0082ddef42cb6a71",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-animation-foxy-assets.json",
+      "bytes": 15483,
+      "sha256": "f20192588c90f8e6bd2cc686207a1406003b165c3bae139967f9c83eea4ab3da",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-animation-inventory.json",
+      "bytes": 14213,
+      "sha256": "9a2369f7aae23199c4e5680887d602a2f115306857772e0d65dfa9f4c4821b79",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-animation-mh5-assets.json",
+      "bytes": 17954,
+      "sha256": "1eb1d388d1531326fb50de41455c83717c199923fb41bdc1c2c7703eb4dfd21b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-animation-runtime.json",
+      "bytes": 1888,
+      "sha256": "b8b350afe09fa81c470209c878c360a2ce454d8f361c9785f277a8ccbe8df907",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-animation-validation.json",
+      "bytes": 5415,
+      "sha256": "4cafc1989c86e26be2e0af69fe5d1cca9ec57b9e8e31f005f450377b85a4972d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-final-independent-review.json",
+      "bytes": 6371,
+      "sha256": "83f2d77f0934625f2eb5f970fbdd52481938a3777ab56759b8450998d59d90a1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-foxy-badge-review.json",
+      "bytes": 612,
+      "sha256": "23f83376efb60e7d8fe8d28ec8fd163246d34c429caa2b3e814f41d0bdec902a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-interaction-smoke.json",
+      "bytes": 378,
+      "sha256": "00e5894fe84f93908128907bb232f4507fa9818a56c99f6fa5fa40a34b604667",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-manager-smoke.json",
+      "bytes": 2995,
+      "sha256": "cda7f05e300e8b1103570e62943769b2d87b10a9a5b26b23acd46357e95d78e7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/native-win-art.json",
+      "bytes": 6206,
+      "sha256": "7c26983042d0f980d0157cd6896248308d07ad4e26da4d6fe54abae22ca232ae",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/official-audio-assets.json",
+      "bytes": 9699,
+      "sha256": "eef45e34e23ca64b7a0923eef5ea7c42fc545a8aa7717c49381f41bbc7ddd8a8",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/official-audio-browser.json",
+      "bytes": 2865,
+      "sha256": "84b82c4ed19cca0bacde79da6445e08a93755574b671ebe0c532592688b6382a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/official-demo-audit.json",
+      "bytes": 9524,
+      "sha256": "c890cd80ab45b5ac6b2e80409305a62208dcbe65f0715dfca531d15a819f3c37",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/multi_hot_100-final.png",
+      "bytes": 1086560,
+      "sha256": "cd2c66aa5bfdccc87c7ccc8554aca023f03471b50078c385a87092b393cd83de",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/multi_hot_100-idle.png",
+      "bytes": 1100898,
+      "sha256": "18af22d1d81996e91b0cda654f210981fd537eb0237977cb7b6b9d0568ee6333",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/multi_hot_100-primary-1.png",
+      "bytes": 1107959,
+      "sha256": "f90c1ebdcd67ca862278b638bdb43607faef08e1d57996e8dd723aad2c9934ad",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/multi_hot_100-sound-consent.png",
+      "bytes": 716729,
+      "sha256": "7e3a38646eb06155e47320fbee865d5765f4b5578e756e3473d669bc537e8e7c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/multi_hot_100-win.png",
+      "bytes": 1108985,
+      "sha256": "96c37c6baadd125d0b774c9a08a596b660d34d903d313920d801ad0d09e36e4a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/results.json",
+      "bytes": 93207,
+      "sha256": "2a83fa990f65b350b2ebc5e997056e0e85b4d383bfec962403fc39d767a533f1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/wild_multi_stars-final.png",
+      "bytes": 770352,
+      "sha256": "1a2d37ae3e06923e0538319466e473609b399717f288233b464180582f316659",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/wild_multi_stars-idle.png",
+      "bytes": 942590,
+      "sha256": "5f78b843995302b825dd7ffe99fdd0ad3fc0640e5eeaf959e39d65ec59c6e5c1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/wild_multi_stars-primary-1.png",
+      "bytes": 973277,
+      "sha256": "14ddeeb5af0b8dd0c850923c992b59cd4a11cea1a65181fc27c6127aff8fc46f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/wild_multi_stars-sound-consent.png",
+      "bytes": 605331,
+      "sha256": "432066d758ab105f45e8a6e2048154cbb880b3f857d97e33ff2166831c3a42b6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/preserved/wild_multi_stars-win.png",
+      "bytes": 969851,
+      "sha256": "679d4d57fd5e0d58d0d3602707676e65a33a636bb05be068df67f2f60c66f074",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r12/quick-play.json",
+      "bytes": 145618,
+      "sha256": "1487881e27070382daf35cab97f3b7e3a13364c006ff6fdcc3e133409ed78091",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/binary-hotfix.json",
+      "bytes": 1560,
+      "sha256": "25563f3b95e6a00d678751d28b48486c6023ab0834a2fbb7351640480f69b71b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/binary-kv-round-trip-proof.json",
+      "bytes": 1169,
+      "sha256": "c47e3fbdd27dcd757fb6f2a318751ec24bf416b004e3a6701abd043b418d2906",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/binary-memory-comparison.json",
+      "bytes": 1304,
+      "sha256": "34d5dd1a5fb9baadff516ee8e4fd10f41e85964dabdbeeb689ba2f2a90fcaa19",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/browser390-core-prepresentation-fix.json",
+      "bytes": 200819,
+      "sha256": "f0cd71d2c7e7b5e6d0e84fdbd8602e71d9bdf911730c8dfad961db7680523937",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/cabinet-geometry-comparison.json",
+      "bytes": 6039,
+      "sha256": "f70582be8066eff8e9ceaed26735335616ee602f92c87454395da579dce93e7e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-final.json",
+      "bytes": 63062,
+      "sha256": "4c7d8547bc4b4d61a905936378a59b00126b49cda9ff59f4f07fd2e8a8b9baab",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/hot_foxy_20-360-cabinet.png",
+      "bytes": 1034181,
+      "sha256": "1986df1ec1fc75625ed1de46135fc6f72b98f55def5aaa0f3018df9be0182112",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/hot_foxy_20-360-help-preview.png",
+      "bytes": 446428,
+      "sha256": "0a18e232ae510f898a6c4e5d633499b7a3df806986d639b2592d76511138f31a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/hot_foxy_20-360-settings.png",
+      "bytes": 63104,
+      "sha256": "621a4fde8c792869b46ec5953e2ff5234dd6b12e7c84810e747453ed48f6d7f6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/hot_foxy_20-390-cabinet.png",
+      "bytes": 1146693,
+      "sha256": "b05c4eb3de2f34dfa2608e68059e9ce1be5c2ba9c7499f4f3f7713a312676f6e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/hot_foxy_20-390-help-preview.png",
+      "bytes": 480690,
+      "sha256": "8c62c8a857fc89aff5d3601f26cb8ce35537c497e4f8a30c6bbd879b7fb056be",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/hot_foxy_20-390-settings.png",
+      "bytes": 65180,
+      "sha256": "d530c40408cd6d3c814013d248231e1b177eed05c1b5869a745a8418cbe85983",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/hot_foxy_20-430-cabinet.png",
+      "bytes": 1339255,
+      "sha256": "9881965477068e748fac1c8d8a221a96afb1507e33818c63c8b9175607cf7ead",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/hot_foxy_20-430-help-preview.png",
+      "bytes": 527878,
+      "sha256": "efe09e5ddc6b5944849155d69930395e22ee30b7d8cff28213c63d31e1844061",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/hot_foxy_20-430-settings.png",
+      "bytes": 65751,
+      "sha256": "7c07affa3b5dc931c711fbbc2db6d7b790d9894db65695470ded7a7bba3b8e5d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/multi_hot_5_video-390-stake-row.json",
+      "bytes": 1284,
+      "sha256": "c3fa4300a80c73a3ac11c5f59fc85b85b66dfb7f0def9ca11a2017673b0c36fe",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/multi_hot_5_video-390-stake-row.png",
+      "bytes": 1104472,
+      "sha256": "bd44ce3ef39b8582ded54301dd29fe6dcec46e23b0fbb9a799da8afbfcbdc585",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-foxy-retry/results.json",
+      "bytes": 39174,
+      "sha256": "c4c4db97a524a4eddcfd283b482109a967b62fb9416545d8e7f82fc5d56d6df0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls-interrupted-geometry/results.json",
+      "bytes": 12994,
+      "sha256": "3a00ea9c8743d8dd02ef924927af9220267670fdc6c15bb0cc5ca07448f5d971",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/hot_foxy_20-360-failure.png",
+      "bytes": 458616,
+      "sha256": "e86e2588ed58c46fcf0224252036ad757588b9c498b8c0f4a95a04e244e4f856",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/hot_foxy_20-390-failure.png",
+      "bytes": 505842,
+      "sha256": "d01c5c46ef57646891b97f8fffb5ddd66438616c15353d5291f2974873016c9e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/hot_foxy_20-430-failure.png",
+      "bytes": 589400,
+      "sha256": "a1f8237b4b1f33e4ff959583602ca7cc847f0772529b53bbad097fee3c939a1c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/multi_hot_5_video-360-cabinet.png",
+      "bytes": 948233,
+      "sha256": "facaf1e2b8fe217559e8d073529c67b08bfb0d784ff92bd56b80a6e6e68838d8",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/multi_hot_5_video-360-help-preview.png",
+      "bytes": 372062,
+      "sha256": "f10344f1a21bc2ae197908d88214eb642fabb07c34d24b99dd77bab06f3461af",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/multi_hot_5_video-360-settings.png",
+      "bytes": 62352,
+      "sha256": "3c4676b4464c6ce586c7bd962855019e73c6c0b0c14a6c30af2104d572e12ef2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/multi_hot_5_video-390-cabinet.png",
+      "bytes": 1104232,
+      "sha256": "fa96d0df53087bec0ec3f078beac8c57e32364b4e56f90fbdd2ef7d3493fe025",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/multi_hot_5_video-390-help-preview.png",
+      "bytes": 396798,
+      "sha256": "c238763a96350ee1b8400f6e8c24716ffcf07a82f7a15950f508fab5fb33a89a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/multi_hot_5_video-390-settings.png",
+      "bytes": 64510,
+      "sha256": "db3b7b1f7a1d042439df5c2adca7a6058078f001921bc09bb8194b2636607d86",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/multi_hot_5_video-430-cabinet.png",
+      "bytes": 1295688,
+      "sha256": "3c80c02fcb21731487621f002a5eddd3718272f62641923756522b1a9257f6f2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/multi_hot_5_video-430-help-preview.png",
+      "bytes": 423209,
+      "sha256": "4dd0a270f6e4d524101e85ca64d5a178b6f82fc36fab5824150145565b8d3ef1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/multi_hot_5_video-430-settings.png",
+      "bytes": 65074,
+      "sha256": "89f2bf699d6fb2a86aae8887ce6a1787b691f6a556878802273f7c51fe589d40",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/changed-controls/results.json",
+      "bytes": 48243,
+      "sha256": "15983233163703527532be17297243f1af92e3b38f819ccf40e95d7734a107d3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/check-changed-controls.mjs",
+      "bytes": 14912,
+      "sha256": "fc6cbc1e0e2160fa8ed460e76ef29453aa57998abcfb7eaf48fa18ddfcff1887",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/check-final-startup.mjs",
+      "bytes": 8512,
+      "sha256": "234dc8a04bb6212426d2af61be6d218d5b50a95e7cc08e2d4b92112af14d19a0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/confirmed-native-motion-source.json",
+      "bytes": 4181,
+      "sha256": "f6c239bed7a295ba2d30db44661e88a6aa0de68900a8beac5e2574258ac080d4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/current-config-evidence-manifest.json",
+      "bytes": 1153,
+      "sha256": "b29c87efaf52695d6c91c25bd02685c16a53a5bc937f866f8e061de1c2892e8d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-foxy-canvas-csp/hot_foxy_20-false-loader.png",
+      "bytes": 49921,
+      "sha256": "2927b44ab7056f3ae86af41ebe2c5db3e214871348e4f0585aedad6ffe6618c2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-foxy-canvas-csp/hot_foxy_20-false-sound.png",
+      "bytes": 717456,
+      "sha256": "0a789b44011aa2f94fb8e10ebbf6a16735d72c742c5bc59b0dcd2cee0e5dc5bb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-foxy-canvas-csp/results.json",
+      "bytes": 18616,
+      "sha256": "5ff451cf1f9c2909cc3d99822bb9eb331b84c9d9a54f78384d86b012e08b5795",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-font-csp/hot_foxy_20-false-failure.png",
+      "bytes": 1144241,
+      "sha256": "e74bdb8b65f69f3c6844fe5dbf42c629fccd438a65c8365967e8ec2f22bec6eb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-font-csp/hot_foxy_20-false-loader.png",
+      "bytes": 49921,
+      "sha256": "2927b44ab7056f3ae86af41ebe2c5db3e214871348e4f0585aedad6ffe6618c2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-font-csp/hot_foxy_20-false-sound.png",
+      "bytes": 718490,
+      "sha256": "f295cf332a92676639166373e61ed97de1e1ecdfd330fc8d0d3644e0a411ae23",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-font-csp/multi_hot_5_video-false-loader.png",
+      "bytes": 49921,
+      "sha256": "2927b44ab7056f3ae86af41ebe2c5db3e214871348e4f0585aedad6ffe6618c2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-font-csp/multi_hot_5_video-false-sound.png",
+      "bytes": 646542,
+      "sha256": "b0d7319d45297d7b752f69a0ec4ed66426da118a1a5aa2bbe7f9f6f32dbdbf94",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-font-csp/results.json",
+      "bytes": 20468,
+      "sha256": "0cfef80bc2b5b1b13425b1d8882bd261d1a1559b3d57b683c19b502812e1d19f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/hot_foxy_20-false-failure.png",
+      "bytes": 1144530,
+      "sha256": "ae9122698b544a463c5a039ca83593f21c054409ab1cc4bb93b913ac44e1cd4d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/hot_foxy_20-false-loader.png",
+      "bytes": 49921,
+      "sha256": "2927b44ab7056f3ae86af41ebe2c5db3e214871348e4f0585aedad6ffe6618c2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/hot_foxy_20-false-sound.png",
+      "bytes": 718320,
+      "sha256": "7e8f55a378b01f8de0b0b33f7589f7f922619440c9339e49abff93e715514fa3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/hot_foxy_20-ready.png",
+      "bytes": 1152166,
+      "sha256": "cb79d669911c4b44d8e3e78b8855c1d130555deef5135ff0967ffeb75a6f752b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/hot_foxy_20-spin.png",
+      "bytes": 1153558,
+      "sha256": "bd81fcc38c4820562d654d0cbdfce0c15f1411bb103b69c58165b085f2f6d13c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/hot_foxy_20-true-failure.png",
+      "bytes": 1151156,
+      "sha256": "09ebce2395479a39be4cc7c481673c27bcc7f46b63014de0ad33cc1704f48558",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/hot_foxy_20-true-loader.png",
+      "bytes": 49921,
+      "sha256": "2927b44ab7056f3ae86af41ebe2c5db3e214871348e4f0585aedad6ffe6618c2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/hot_foxy_20-true-sound.png",
+      "bytes": 718398,
+      "sha256": "eeb7bf98550d8167e434ac22e4ac3084287682e700095bbfbb395b19f7daf399",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/multi_hot_5_video-false-failure.png",
+      "bytes": 1103384,
+      "sha256": "69ddefa448313b3885c632ac599f2b6a65f7fc14ea53a35d526aabb88a955373",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/multi_hot_5_video-false-loader.png",
+      "bytes": 49930,
+      "sha256": "78bdfa0e6bc3041c9cfe123a3a7d3baf18e5b15e2b03df56f1660e62d9beee11",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/multi_hot_5_video-false-sound.png",
+      "bytes": 646406,
+      "sha256": "e5c51f37b6f8b9ca5b47a07abaa5454ce97df98d88f1de93127fbdf1cd6bcd4a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/multi_hot_5_video-ready.png",
+      "bytes": 1119992,
+      "sha256": "67669a4dd3f7de343c9469275af074e1bc14fb3fa7afcce3c61ca69bf8e8136a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/multi_hot_5_video-spin.png",
+      "bytes": 1087941,
+      "sha256": "58e1ad3122892346d6835afb4c77faa06987a3e3e12f34c13321952d87446ded",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/multi_hot_5_video-true-failure.png",
+      "bytes": 1121761,
+      "sha256": "d8cb6b6075232ff9fbf4822771523e4319c17a3a006aed579cf965579fa5f176",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/multi_hot_5_video-true-loader.png",
+      "bytes": 49921,
+      "sha256": "2927b44ab7056f3ae86af41ebe2c5db3e214871348e4f0585aedad6ffe6618c2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/multi_hot_5_video-true-sound.png",
+      "bytes": 646620,
+      "sha256": "3d5613e97474b560c30804b2503a3ec5e3924cb292daa91b9ce20ae87cf5061a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-startup-integration/results.json",
+      "bytes": 33677,
+      "sha256": "ac8544430b6580932e3189eb3c135218381c13871999edb5d6c1ae76ffaeaf39",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/final-verification.json",
+      "bytes": 9574,
+      "sha256": "8b70bb6f84c397b16ae16d830be3ec831a1976933bad357eeeb0005cdeed30c6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/font-csp-before-fix.json",
+      "bytes": 189,
+      "sha256": "e9bd3ccfadba31f627a8574448ea30dc1ed6e63ff7ec056c4cabed72fc0d9cd4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/foxy-line-numbering-reconciliation.json",
+      "bytes": 4813,
+      "sha256": "f473379ff9057edf5759f51d178f61014937f8339cc7d0ace3805864e7b6b109",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/foxy-official-autoplay.png",
+      "bytes": 201169,
+      "sha256": "4edf8ff2855df8b82bf256cf9bc1587955773b5ed4c6b9d7294ac2dd05960021",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/foxy-official-bet-picker.png",
+      "bytes": 237092,
+      "sha256": "b8c29bac836d496dc9b9c1376db64f80f6442ffe475ffce0cc4a18f33abd4775",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/foxy-official-gamble-result.png",
+      "bytes": 168538,
+      "sha256": "8b949ed9a6a4d22399cd33bbb326172054c4c701a0f08cc941150f730612166d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/foxy-official-gamble.png",
+      "bytes": 195405,
+      "sha256": "005fab5a0d5b0b1ee491b1e1cc181d4b9e5c9790cf51a4f1bf184c58ac05a1e7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/foxy-rules-audit.json",
+      "bytes": 14892,
+      "sha256": "7b0086287d0cdcc1c67aecf0192a9c6497f21d76dbd900a2929d69b3e4350076",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/foxy-visible-natural3-local-evaluation.json",
+      "bytes": 2834,
+      "sha256": "bfb897e0acb43d646ae13e90ea94b723db0ca741f6714c208c5dabf46038c033",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/foxyhot20-official-config.json",
+      "bytes": 6831,
+      "sha256": "755bced78adcb74c7c6ea2f4466ea203979e0c1a24f112f8a2c615e9e3a83376",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/foxyhot20-official-help.json",
+      "bytes": 9981,
+      "sha256": "dc9f4960608413ce1a460de830377494bb0de09c7a8b782d9e57c87dfbc97595",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/http-migration.json",
+      "bytes": 712,
+      "sha256": "bce7f7a6747c49f6e2a97461d0afb4203cefaf2dc0067068be9032328990d5a4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/live-308-final-independent.json",
+      "bytes": 3531,
+      "sha256": "e30744360d11ec739a87ca8daa543e1a0baa514f1fde47bd13ad50631fbcfb11",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/live-308-http2-verification.json",
+      "bytes": 5811,
+      "sha256": "b4aba36bce4960f5614513c64678bc4c7f19f547e021026695802e906944fe4d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/menu-assets.json",
+      "bytes": 5501,
+      "sha256": "3f72c0b387c2cc6486e99d1844829ea75cf909e46923368a061823bdbaaa3e80",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-audio-gain-correction.json",
+      "bytes": 850,
+      "sha256": "f5824c2dbf3fc947fd4727474f431f87375e261487e09ee0b38a32415a0ada88",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-ceiling-2000-win.png",
+      "bytes": 429158,
+      "sha256": "c384039b1f6a141d88591dbe3b77e6bf9ca6a86524ed8b78429a3a8644382dbe",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-ceiling-2100-win.png",
+      "bytes": 435061,
+      "sha256": "5bccbe7d40deae66bea620cc7b147cd4202af5ba7c26e30882d42077cff51be1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-ceiling-final-counter.png",
+      "bytes": 94630,
+      "sha256": "5e757c08b4fe3dcfc74c2409e0dc68c77c879bbe53e119c0a5c13bee64155384",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-current-source-manifest.json",
+      "bytes": 2395,
+      "sha256": "586a4db666dd1a3ca47ef4a9da3d22938d65e5948edb9d52cabad28e5b36982d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-final-stake-row-signoff.json",
+      "bytes": 1952,
+      "sha256": "056140229ee36fb9e5b1a758452aa26a3bad93933f58bb88983d6091307be08c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-gamble-ceiling-natural40.json",
+      "bytes": 26903,
+      "sha256": "48e711ba454f2edb0a24c88fe71a60377873d73e04f39af4c72ed13f77e3329e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-official-autoplay.png",
+      "bytes": 120660,
+      "sha256": "8bf58f3793049e0a3a4f0e5aa6ed17489d05b9c7293ad44ae10942ec1e2714b0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-official-bet-carousel.png",
+      "bytes": 425381,
+      "sha256": "aa9e2ecc12491a51694b9b34047e31f61f84c3c265a4d4e128ea9982853aa06b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-official-settings.png",
+      "bytes": 18800,
+      "sha256": "f45b311eed58f8c412133e8bd9b9d73168de9444dbdbe691b750293b4a189e91",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/mh5-rules-audit.json",
+      "bytes": 20587,
+      "sha256": "6a838e95842f803d0e0a8392deedc479dcf245738f59b34aff2547a47a5fadce",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/multihot5-official-config.json",
+      "bytes": 7964,
+      "sha256": "78366e42d4960d7abe182ef0a89b65d608a174d2d827905591844e9090d4f766",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/multihot5-official-help.json",
+      "bytes": 10610,
+      "sha256": "73908e68cbd3b0cbd8bbfc4a85cbe06c1d7a7e5f72e03ba9fb2f4cf7c8327f24",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-audio-controls-provenance.json",
+      "bytes": 1500,
+      "sha256": "b9d248f6ee570c496da749ee862128ae7c99eed37487cb4a3b1eec95909b7b7d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-audio-import-failure-browser.json",
+      "bytes": 880,
+      "sha256": "ede5767cec8ea918857aa2f4ce659b076ee230af1add16237e42adfcc7797415",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-audio-mix-browser.json",
+      "bytes": 2991,
+      "sha256": "afc1b3ff0390afb4831e4b1e33fe9601f17e14e0bf2a6f6a4caef1a31816f6c1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-audio-mix.json",
+      "bytes": 2429,
+      "sha256": "92e3dade639dd71090a8457eeaf764292b814af09d01d3b07bf0c37176a28d15",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-audio-readiness.json",
+      "bytes": 1637,
+      "sha256": "41ca982ea21f92c07379b5a372b43612c2da49e6a75ff5c10c4c12a4ea4989fb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-audio-shared-module-dedup.json",
+      "bytes": 1405,
+      "sha256": "2b0d5f5967822c6e1e7481fe5230531cc8c3b509a9b7aa2b208a49da2b389b0a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-canvas-probe-before-fix.json",
+      "bytes": 190,
+      "sha256": "92eaa69f66820e5f382b11e9243da09158e72c6c930430838aed4942d4514e35",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-gamble-glow-browser.json",
+      "bytes": 8309,
+      "sha256": "b2769ec588ef899a3c5384387f35787e8d4d0061922626b62206b9d956245067",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-help-browser.json",
+      "bytes": 2042,
+      "sha256": "9d03c0254cf60d25b3fe9bcf6b236ae53f99205642259a2f4a990cd468cbf94c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-help-preview-browser.json",
+      "bytes": 1619,
+      "sha256": "3de3820b124e915d13a6ba69f3e078600eb812d7442354a8394e409ceed1ec33",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-menu-geometry-browser.json",
+      "bytes": 3334,
+      "sha256": "0b92e4cc26b5a76000ce8951ddf1fe0174b7dddef691a0cb8b516de62bb0cf54",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/native-menu-settings-browser.json",
+      "bytes": 1683,
+      "sha256": "2921260070369f9411aa4b754fd8c550da3d84fdd8cce6f1e0ab3df6c285d95d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/natural-official40-local-evaluation.json",
+      "bytes": 18807,
+      "sha256": "3729681be6d31a31747718918048312773bbae95378c6d9581d411e2ba92ee08",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-audio-runtime-summary.json",
+      "bytes": 1781,
+      "sha256": "6baca4e1891dd149a286a98649c1240ab5ec178947d99ff95bc337fa9e4bfd46",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-auto-bet.md",
+      "bytes": 3341,
+      "sha256": "0348771f7c168fa7100f958c89f99c3e97362fbb989e8bc44d4e0c4afc728863",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-dialog-assets.json",
+      "bytes": 13558,
+      "sha256": "2555c4a79140f86a1d0d9ab05dcd5758b346b0bd8f19ae12f718c33cfc2db9e4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-foxy-audio-runtime.json",
+      "bytes": 3449,
+      "sha256": "66b74df19a25b22b2c1b311ab3e6423d3ad4fded0f5d71c668901d8d564ebb4d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-gamble-assets.json",
+      "bytes": 31745,
+      "sha256": "57f932ce85d91da97e1a006da6cfeb4e7b8ed46ae478a82ce920b2180fd7391f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-gamble-audio.json",
+      "bytes": 3271,
+      "sha256": "90f414e42b8cc3aea642bd13ac66fd163a0728090c69b8cee6e4f25a77f1af82",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-gamble-browser.json",
+      "bytes": 3490,
+      "sha256": "8c4ab64c2095f895860661bbcb058667d4348742cdaf16b376c94c2aa9d14891",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-mh5-audio-runtime.json",
+      "bytes": 3490,
+      "sha256": "08aab17c72ab70a5634fb5303f7f5e364bec9f5807fbaac76c541a72a671737c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-paytable-arithmetic-comparison.json",
+      "bytes": 14640,
+      "sha256": "2bac4f5fd9743a975243fbd8973ba721c92d910e5f41dbd7313629d7570869b8",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-startup-assets.json",
+      "bytes": 2549,
+      "sha256": "2c4fb3f3c8c0cd9d25f17e35b8bce08eae79c7c7e9e452d7f78f02dc91243f0f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/official-startup.md",
+      "bytes": 4456,
+      "sha256": "101e3f46b823ec70e0fa0d241535dce424d4b838d2d73d57ff4666003b02c756",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/preserved-games-browser.json",
+      "bytes": 106857,
+      "sha256": "68276b0ff75cded4b46b0c5302847806d83b5db1c60ae7bb5f10d6c595193066",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/state-forwarding-proof.json",
+      "bytes": 3974,
+      "sha256": "dcf207e68849f5a8a7c2a5e351194e565df78c121ba18401b86a0e3aac9e5be4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r13/verified-linepaths-gamble.json",
+      "bytes": 2681,
+      "sha256": "cd7bcc06a67734ecc81b8622afda07f6750918c689bf62f70b85cc0ac98e2ebe",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r14/motion-art-foxy.json",
+      "bytes": 79106,
+      "sha256": "915ecd521d3a56ba223b977d05a5048633e9b06ce99c5a9e42c7dffe3530752d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r14/motion-art-mh5.json",
+      "bytes": 53671,
+      "sha256": "453d1a94feb63c2f2a36702b68caa5c22004467ca8cead842c6ad754cab310e0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r14/native-line-paths.json",
+      "bytes": 3284,
+      "sha256": "894e0917a934c7b3ab6bbf848379c608ddb8bae57d9069f44b4fce8d0561c800",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r14/spin-fidelity-review.json",
+      "bytes": 4248,
+      "sha256": "d0be5797653a23a6e41d10793671d0bae6b87171d39bb322592aa91a23186f1f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/evidence/r14/spin-fidelity-tests.tap",
+      "bytes": 2370,
+      "sha256": "636f0c6a4e7ae8182ef1e8bae9614741653337ce9eeaca5d27a478ec856c6f6e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/README.md",
+      "bytes": 3890,
+      "sha256": "c6c4f84eb95e053728b2df2d49b1f970506758c27e2ab6832150c084fb85aeca",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/art-provenance.json",
+      "bytes": 850,
+      "sha256": "3c53991d704f3c2bc6c4f6ffb103190d63cfe1bbe5f184fb611769ed8dec31ba",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/browser-check.mjs",
+      "bytes": 9847,
+      "sha256": "397dfaca0687836ba7abadd3ee9ad31444d9c0990c43334d9b19e980bb6a226e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/build.mjs",
+      "bytes": 2194,
+      "sha256": "d265239bd08839d7973ae4f814753c26848e042faf78ce890950f90101dbfcd1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/catalog.test.mjs",
+      "bytes": 4590,
+      "sha256": "742335c05537b6d2d32af44b9f3cc5de13b909203da3a8111a71a758ff85983e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/foxy-hot-20.webp",
+      "bytes": 106668,
+      "sha256": "e6090f7302986df397fb99fb6f67b4fab63cd9bce1bdc577dd7064651de10e4e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/live-catalog.fixture.json",
+      "bytes": 7758,
+      "sha256": "36dd5b85b5b3a493140ef69bc3ad245dec5318a44977c0a57485430e96963de7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/multi-hot-5.webp",
+      "bytes": 69214,
+      "sha256": "f2ecb250a023aace9b8a0fd79bac054994d415237308bf1f1fdecba98f31f42d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/native-catalog.css",
+      "bytes": 487,
+      "sha256": "8112a1ca56f18662333ddbca6871aed4fbad5454eeed72a63cbe439e9da090f7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/native-catalog.mjs",
+      "bytes": 1954,
+      "sha256": "6e36b9de5f2da6e0257ef7986de898503f9094e73bb14082c95f650dd50c8219",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/portal.mjs",
+      "bytes": 22356,
+      "sha256": "6b467ad8675eff897eac0688d82a8cee6787ac7b896044f9fe42d8f793b6feb2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/native-portal/router.test.mjs",
+      "bytes": 8761,
+      "sha256": "030b4e4b0f0d052b32fc4b16e24e15159514734fd425ff891644e8231ac1d729",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/package.json",
+      "bytes": 265,
+      "sha256": "4af308dabc18670ef68a95d73ec8b10cfbf6df4881c087b2398b1b5ddf73d542",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/README.md",
+      "bytes": 1957,
+      "sha256": "a5665b6e10f3dc697bd6f263864a6868971677ba59cf26d5e2197a319e6ae913",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/build.mjs",
+      "bytes": 906,
+      "sha256": "a29c45b66c2c5b4ca2b47c5567b815c6d872304cd360b7c4d510fa54be14aaf3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/cover-art.mjs",
+      "bytes": 717878,
+      "sha256": "d9cc99190738a4e21c170d25fc3b91a9db1bfa13df7ad0ae68d0c9b9369386cf",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/portal-assets-r9.mjs",
+      "bytes": 782015,
+      "sha256": "ccda26d7006fac628e8d7b26b3c588a852cc593a40eefab97094ee016afb9c4b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/portal-entry-r9.mjs",
+      "bytes": 204,
+      "sha256": "a3c7c0cfb5951ad1b9082dfba983dce18aee74de245e1b7e94c20be833b38953",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/portal-router-r9.mjs",
+      "bytes": 3593,
+      "sha256": "0bc65e3848f4eb88e92c96db983083918ab7360b37d37151792baaaba85bdc2a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/portal.css",
+      "bytes": 18404,
+      "sha256": "ad2638db2bdb4e11ad84b4dae812e8c8bcddde126836b07fa4df6f32eb3fff4c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/portal.mjs",
+      "bytes": 21697,
+      "sha256": "4ec7b3492504766a6ddee7ee63213f16d1d3512c9930c14eff8df2e08e6832f7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/router.test.mjs",
+      "bytes": 6001,
+      "sha256": "56cc0cb03636b9896ce006ffcebc21d07a9a2b86ec0a3f83f8a7fef5ec2bafcc",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/portal/surfaces.css",
+      "bytes": 22247,
+      "sha256": "8df0c9f97a8c0af6a8164bc35f5a7c52596d9175df23d050981234a9ea509abe",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/ambient.mjs",
+      "bytes": 3546,
+      "sha256": "b61c6daaa978ee860abc488b33cb57ee0aeda202fde9bd251f15eadc939b1d74",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/art.mjs",
+      "bytes": 20084,
+      "sha256": "347a2cbaf0f3a3703d337055ff25835057ade76f99c68d05e7aa9de275709715",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/audio-banks.mjs",
+      "bytes": 55137,
+      "sha256": "a03a7b18bd749ea546adde1557e1eda0b669c6252f33be5234ff5233266a701c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/audio-loop.mjs",
+      "bytes": 1259,
+      "sha256": "f976f007c902dcfd191f78a9faa190154c86e4bdde643539046308dd4f03743f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/audio-samples.mjs",
+      "bytes": 88179,
+      "sha256": "cf83a2c4c6b5ee785a45a7f3ea8d397a3d8875597beebcc81518d1d97d3d0f8d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/audio.mjs",
+      "bytes": 18881,
+      "sha256": "b3fc2552178b1054c93a6fa4fc70a59151da526ccff0763a3da6b0a7d8c4264f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/background-audio.mjs",
+      "bytes": 34921,
+      "sha256": "4b86264fd0de8bd468c58e7f19cb9774b5f6aadcf8d074962d113837444e6fc9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/cabinet-art.mjs",
+      "bytes": 297135,
+      "sha256": "ef3b3cf292f31df9101cc279433f327c0c6021641bbbbd6e9707321719e3e497",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/cabinet.mjs",
+      "bytes": 3372,
+      "sha256": "d730f5084e2b9b32ab128ead691d3e7b5d697d6cc0ddc799d0cf32f0adbe2bc1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/contract.mjs",
+      "bytes": 12418,
+      "sha256": "149b8f51c9a45a26e256b3dd8c0780680b03b32c67be42a4664909a83e250ed2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/controller.mjs",
+      "bytes": 36717,
+      "sha256": "b4eda2058e812ff44d149e3f77bc2373af12bc1854d94e85917bef6d546398ef",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/extra-games.mjs",
+      "bytes": 155528,
+      "sha256": "5d82db80df66b699efafd38e07413ca6d276e0228ebc147d30cfac90b3070fa4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/foxy-atlas-cleanup.mjs",
+      "bytes": 1784,
+      "sha256": "cc2b88da4a06dc19089f9e54198f8449eab7690b0e8214841515967d9f38b652",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/foxy-effects.mjs",
+      "bytes": 3332,
+      "sha256": "e24061ca4d95df853a208bc4e12995554aa2236f25e6e8ca58794b2336c00860",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/foxy-presentation.mjs",
+      "bytes": 12062,
+      "sha256": "868e1f8c82eca6417ae636473064733a09a3d0552bda201cc84f3668cd7c3c33",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/hex-control.svg",
+      "bytes": 2359,
+      "sha256": "74a1514b4c06eabe2733756434b8798724ff2df42d77b10c1dd22b840f63345c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/hundred-presentation.mjs",
+      "bytes": 319650,
+      "sha256": "440e4b1036d0ccbc92d8dbcee1ae1445d210247ea07e5b344d68370d504436dd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/index.html",
+      "bytes": 8426,
+      "sha256": "174cd007326e8dcd88a5f8c8224592e603bde5fa8a65d0b73ea89afe3cb76820",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/motion.mjs",
+      "bytes": 2134,
+      "sha256": "c1661afbdd8bbef6d50677fef898e29cca053984094beaf352341c51696708a6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/multi-presentation.mjs",
+      "bytes": 135288,
+      "sha256": "5968bd90c3e23c6eb0641a7bce95b2659cc6229b424b2855a7428ed970d95dd1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/native-animation-LICENSES.txt",
+      "bytes": 2640,
+      "sha256": "81f176122458976abd6e99c054e9df478126c827e0b272941f32afe4af36664d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/native-animation-foxy-assets.mjs",
+      "bytes": 5020077,
+      "sha256": "8a5bc4cd56f97d7af6d19f12bdcb7a5e535422625dad522b75f61536efb97529",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/native-animation-mh5-assets.mjs",
+      "bytes": 10430145,
+      "sha256": "20eadea96ff59e2c2d5626cd45bdd8e0139397522b61881f9dd6b41cac8e0a9e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/native-animation-runtime.mjs",
+      "bytes": 983617,
+      "sha256": "828a0fe7a0378cb76a119ec8c62daf264cdcb4f8ad4cf8f8a7ecd25cdc6ec096",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/native-audio-gains.mjs",
+      "bytes": 558,
+      "sha256": "260447d17863731e449af319219c86d201004385e97121903b7afaaec3b57549",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/native-motion-profile.mjs",
+      "bytes": 2752,
+      "sha256": "1345e0c1840d02f25d6bd5cc4032b4b05006f19227da44bf7d0256d0b9b6f54f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/native-presentation.mjs",
+      "bytes": 9181,
+      "sha256": "98184ac994012405b6e69bc7970d3ebc87b455a3e1e7d69f5eedeeec24b7f71a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/native-win-layer.mjs",
+      "bytes": 2016,
+      "sha256": "6a8063ff47e800676ea98270075206aafd73b1bc9c1ef967718dcd6580d7ddf6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-audio-controls.mjs",
+      "bytes": 2728,
+      "sha256": "c553cfccee541a5a4f439f602285e5593000068264a335610c329d417195ffeb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-auto-bet-presentation.mjs",
+      "bytes": 9430,
+      "sha256": "c9dca55204b83f8efa1f9bc0ed618a403db55ea378dbce9fd91a7fb857fdc749",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-auto-bet.css",
+      "bytes": 10923,
+      "sha256": "ff06aa004a2be581e21ee8a3fe09d05babf0ab8720c8969b087b02b4edc1d6e2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-foxy-art.mjs",
+      "bytes": 2461817,
+      "sha256": "a1c124cb89faac510562e120ecdc347caec4bfada3a265e415264907cbef0de0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-foxy-background.mjs",
+      "bytes": 2050032,
+      "sha256": "6e011938570286778889ec88800dd1194b56b778f404d8e01d139a1bdbb46eca",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-foxy-dialog-assets.mjs",
+      "bytes": 132930,
+      "sha256": "8974f2a83ab441606bd0ba823ccd68df4edae72a61270982ad06fcf383e8be35",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-foxy-effects-audio.mjs",
+      "bytes": 1556801,
+      "sha256": "3db837d4541a0bb0b0913a636d9e53bddef346aa7b9a9ab8adb875913cc6c76c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-foxy-foreground.mjs",
+      "bytes": 595532,
+      "sha256": "eecb231cbf1fc91b95183ef2e676a9a1f6227eb9b3f6cdd7f3d7d75fa7e03add",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-foxy-gamble-assets.mjs",
+      "bytes": 163968,
+      "sha256": "b624f9d5213a25439a665dc57815eaa3243a2f9f5003786832a2cdab95c6a7fc",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-foxy-gamble-audio.mjs",
+      "bytes": 180788,
+      "sha256": "a5e3ee6cb24d22cfde12e1bca40fe6344a751c9393fcb8da5507ec0f47f7b637",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-foxy-motion-art.mjs",
+      "bytes": 948870,
+      "sha256": "77647d353fbc5c2c7f741640089e9c8f9c4f02f2112b658356834d38ca02d5b0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-gamble-audio.mjs",
+      "bytes": 2989,
+      "sha256": "5c1d00bb21600d283af95f0c4e09efd1fea08e0aab4d1a2b98d5adcc3af37e97",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-gamble-presentation.mjs",
+      "bytes": 12945,
+      "sha256": "40c9b87ea3bead55e55f3c5295aab2a9be9d6625c4d0576579c1ee0f4d709f18",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-gamble.css",
+      "bytes": 10141,
+      "sha256": "87eae7ace73aace9ec6c82461f3abdbd132704783ab6f92136d41fc530672aaa",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-help-presentation.mjs",
+      "bytes": 14752,
+      "sha256": "632c7511e51eb60185f93f2a832ca0d2db9cd04c9ef3d21d523613a608ba8b41",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-help.css",
+      "bytes": 16009,
+      "sha256": "b36594a1bbd2c0d072b88c1db9f02b7ab05ea9d949ef93bc66d98c52eaee85e5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-menu-assets.mjs",
+      "bytes": 119294,
+      "sha256": "f00d8986a71bb5305741ae6bfcbcf5a0e0c397721be3bab4b5a5114c2ea3d127",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-mh5-art.mjs",
+      "bytes": 1705761,
+      "sha256": "768fd7636b5cc263660adcb39236f97870ec0e756bbde86b2f268106cdf4cd24",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-mh5-background.mjs",
+      "bytes": 2796282,
+      "sha256": "05ebbe696f436ed9ebeb6061d5e63ce8938e51464c235b061802bc67e2497309",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-mh5-collect-art.mjs",
+      "bytes": 104915,
+      "sha256": "5d6c22444e6838a6ee81eb272924f1aa22f3d8513858188ed8355198eb6229b5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-mh5-dialog-assets.mjs",
+      "bytes": 14377,
+      "sha256": "ab4718d24c0601f515cb05c2d8878d75950d4c71a4a45f4ae43dcd9e12324761",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-mh5-effects-audio.mjs",
+      "bytes": 962239,
+      "sha256": "0fc1997f4c56636bc798bb5358a3cb48de67d8610f310b967e12acd4e25abd48",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-mh5-gamble-assets.mjs",
+      "bytes": 249183,
+      "sha256": "acbb8f86ee3aaa97b3b05980ca007a456d0de299afd523bdfefe6d60285b0327",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-mh5-gamble-audio.mjs",
+      "bytes": 200900,
+      "sha256": "05a3db8d1e7315f843452809e20017c694c7924dd9f5399303779a6aebba2706",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-mh5-motion-art.mjs",
+      "bytes": 759515,
+      "sha256": "7187528c32067649180e910d54b2727d3b27d503cb6fe5496832e2d1b63d78ac",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-presentation.mjs",
+      "bytes": 8884,
+      "sha256": "52b5bd592331484b619006658f6d565eb2a72f6ddbc15a51380fbd1f49ae2ebe",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-startup-assets.mjs",
+      "bytes": 140677,
+      "sha256": "4729e4e1c3e9f22867442dbd22069cdd5226d70596bfb3b8374e6c45a8674047",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-startup-critical.css",
+      "bytes": 658,
+      "sha256": "0ce69c2bf37d8fd48d35d8218f4a9f972b6c25d91a7b0a92f0878788cef8211a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-startup-guard.js",
+      "bytes": 1370,
+      "sha256": "62cab04d161ab64b91e975ecc9251a998494d1834821fadab34acba7a75b3e3e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-startup-logo.gif",
+      "bytes": 46937,
+      "sha256": "4d5662742ebb6a6c564a9c225040c034062c1fdc7d4e12e0b1f227350ad26c99",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-startup.css",
+      "bytes": 3592,
+      "sha256": "c5f05917d8a58f53969d7c64474e0af5fea2b7d1b0893dfabb35928a2fedf63a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/official-startup.mjs",
+      "bytes": 8295,
+      "sha256": "67311178edf3fbef43e0e3e072e92491af8d2fd0e3d0d7e5888c34bef1a2f991",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/registry.mjs",
+      "bytes": 9787,
+      "sha256": "56c08540e20c0abf15de4d5bfff114e4b23d822fbf5474d7746dcf8f11fa462a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/renderer.mjs",
+      "bytes": 31279,
+      "sha256": "7950efd58f3f10a2d8cf3d781c56db9781fd9ee065509a7348d865d930ae69e0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/spin-foxy.svg",
+      "bytes": 1833,
+      "sha256": "dfb0be64ca17ed3221b912977f693e415902ed34835d95e730ee2b9146814fcb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/spin-multi.svg",
+      "bytes": 2936,
+      "sha256": "8922b8cdcd9f0a4cc9fc6e3a7d42ef9a6fdce932f2e3f5031c5bfc79f98f0de3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/stake-bar.svg",
+      "bytes": 2007,
+      "sha256": "d2ac2ada360e0ebc6db8b77b5b2b82b93413ccef7cba5e44f3547a462cd7248d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/stars-presentation.mjs",
+      "bytes": 71867,
+      "sha256": "af04bf085afe761b4b65d6dcc2d0ff28077c205ec1315c98283c6b0986501be4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/style.css",
+      "bytes": 93000,
+      "sha256": "cf403fea54f580b80f94daee29725829f843026fed2d56b0cc185becefeb2e1f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/symbol-atlases.mjs",
+      "bytes": 345606,
+      "sha256": "d57bf34128d9a3c50ffae5918d422353d3226c0ba6aeebb8d72ff98e6c3d304b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/verified-models.mjs",
+      "bytes": 133735,
+      "sha256": "73b8e84b3c349cbdb510b32302f72cbe9fdd3f81afffe6aaa3d8c64d6873aefe",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/public/wallet.mjs",
+      "bytes": 5077,
+      "sha256": "38aa2ac7997685e5da78b25a6b22881be031e30f49ea574d63041fa4d9837b15",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/references/r9-online-catalog-audit.json",
+      "bytes": 76820,
+      "sha256": "95722fee527be11d3df813715df28af9793ccc934d721b988cfd68d394b5bfc7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/references/r9-online-catalog-audit.md",
+      "bytes": 4895,
+      "sha256": "0015721dec84c2f15a5e7c9b27151df8c8f8a59108130c23cab63635bf7070e5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/references/r9-online-reference-audit.json",
+      "bytes": 29574,
+      "sha256": "65055a1449c676e8e975ae26df3f7ef020249226d1ffb9f6152c73b89e47a9c4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/bake-official-foreground.cjs",
+      "bytes": 9433,
+      "sha256": "05510be275282a67f01e9005875ed2015d731765871a536af26778d689f5aa11",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/bake-official-win-art.cjs",
+      "bytes": 12622,
+      "sha256": "29bbd73fc8b03aa827da13561a2d0fd70e2577c6871b9a76852a217d0c0d0112",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/browser-fixture.mjs",
+      "bytes": 6329,
+      "sha256": "2648b3adf20cad3ab5dfe54ce459cf7ad33c5100a65f462dbce27eafccdc4cba",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/build-native-animation-runtime.cjs",
+      "bytes": 3923,
+      "sha256": "1a266e7551cb411d5d6438f97ecb1ddbedba65c8070c9f732ecdba28e3f4951e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/build-native.mjs",
+      "bytes": 2514,
+      "sha256": "1f93365665e2ae20fcdf3e9c3817b462084260ce30cea8f3a08a5a6084916784",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/build.mjs",
+      "bytes": 2265,
+      "sha256": "14c46babd71f04adeeb382766c237f7567bd595f687e06226d36c952f8b6323c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/check-live-r10.cjs",
+      "bytes": 13465,
+      "sha256": "801d1c5ca2657511e3ed832f660a66167a2318c17979439ab90d66c321b29dac",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/check-live-r11.cjs",
+      "bytes": 13726,
+      "sha256": "68f47b27269cc8e6a5b0fc4f1f58b8255aa7b1246f398b36fe21c0b7ffa6b7ce",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/check-live-r12.cjs",
+      "bytes": 18118,
+      "sha256": "0e1ab14cbe580206778ba9219ceb53d55d11e904acb00a6df620c3f16d746cc4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/check-live-r9.cjs",
+      "bytes": 12816,
+      "sha256": "debe68d2511fe0cd1e17546832852a1d5373fbecf3439902da4714fb86cf5823",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/make-skins.mjs",
+      "bytes": 4348,
+      "sha256": "afc0064f8d93cb32d99fef070aa857e0158ae1166b08c30302cb9c89a6b9ce29",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/native-animation-runtime-source.mjs",
+      "bytes": 13737,
+      "sha256": "65692e3cfe8fa0652657df96421a04c7e32e5691dc088f040a28946f8b1cca15",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/node-binary-loader.mjs",
+      "bytes": 558,
+      "sha256": "eacb9f76457bb9833414194dd6d8283c0ca944057273cd87aea992a2397b2ef2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/pack-native-animation-assets.mjs",
+      "bytes": 7049,
+      "sha256": "59f077596dbd6b45f6f438f975490f03d1388fbb19927004d8ed989fca0333b5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/pack-native-worker-assets.mjs",
+      "bytes": 4885,
+      "sha256": "7a7c6123d6cc1938346edc06266e5ab382f8d0c7e714fb008b0638fb630aa8a5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/pack-official-art.mjs",
+      "bytes": 8615,
+      "sha256": "f1de76f92cc9e95a23c06310e1d2f6e8085b576837444e532fdbdcdcccc4959c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/pack-official-dialog-assets.mjs",
+      "bytes": 4108,
+      "sha256": "695cb4c353d91ec5c6c5d897d1c2346339a2d02f371b8a9a054db0082fea3038",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/pack-official-motion-art.mjs",
+      "bytes": 7615,
+      "sha256": "d96172a4c52dd5cf38c8068427bc22d38936c83844be200cc5848ac25e64c383",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/pack-official-startup-assets.mjs",
+      "bytes": 2151,
+      "sha256": "05137da790393197f6c8d5504c9edf0485070e3ec2cbd9ec9c1b97f0b01ad6f7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/pack-worker-assets.mjs",
+      "bytes": 4206,
+      "sha256": "2790f2f95492e5d09f0fea3e6e20dfec71b4dadc92c4d02152f5cf20f8a6d3b8",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/player-qa-autostop.mjs",
+      "bytes": 8236,
+      "sha256": "037234edef33acf102c9de44ffd1f2e2316db976e0d81e6558dc7ff57ca1b23e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/player-qa-browser.mjs",
+      "bytes": 52769,
+      "sha256": "090bd6000da1bb2ca42a77664c17b1663bb25b0f8cd9637b536db5dd3b089eaf",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/player-qa-duration.mjs",
+      "bytes": 3221,
+      "sha256": "6a9d388d5165a15ef5c6004a73b32bb590bd430aa9bc7a0c865f22c96c42f456",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/player-qa-server.mjs",
+      "bytes": 15866,
+      "sha256": "8d00d08ae2ea7e6d8b38f1f80dfcfe766a9e6caf938466fe1981711330f3a8ef",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/register-binary-loader.mjs",
+      "bytes": 101,
+      "sha256": "f26957e5b4c327756c0c4a033ca393b3908a4f8cb97be2f780956856a6369b93",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/render-local.mjs",
+      "bytes": 3793,
+      "sha256": "b73e3a757675d3e4865077b2f85398d9b7fd90168e6b9c3181f10835610934f0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/scripts/sync-verified-models.mjs",
+      "bytes": 1437,
+      "sha256": "9283929b495035225c8511e41a344202a6c1160fec6dbf39a171bcdd404cfa0b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/audio-loop.test.mjs",
+      "bytes": 2777,
+      "sha256": "9f9b7079bdad824192e507a06a16424861c78e05baa370da29e3cd07db46eb69",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/audio.test.mjs",
+      "bytes": 20703,
+      "sha256": "3cdba719dba0cbba9976f2c77616b7a33fc80916f41c216afb51d208d447b27e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/background-audio.test.mjs",
+      "bytes": 8780,
+      "sha256": "db9f3853658ce8b1ffb08cffdd9e6b962e1fa8df569efe3accff9f89589b1579",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/browser-qa-r3.json",
+      "bytes": 40593,
+      "sha256": "4f8a11728fa182f615c47c425d17d8d322d9b3819f010e89fd1abbe4f31ac94f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/browser-qa-r4.json",
+      "bytes": 44901,
+      "sha256": "c1a8c60b876b52604d189fa46b9050df3358dd41ff85f051f42d817616c55a0c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/browser-qa-r5.json",
+      "bytes": 44919,
+      "sha256": "db4c02d7593865e0485236ddf1aee6ea422b18ca2539c3e8c5ac1ebd4dba6f88",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/browser-qa-r6.json",
+      "bytes": 189031,
+      "sha256": "109425f7d2f64ddf22fa38b79ff20fd87328808bac8c45f83d61265451c04b64",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/browser-scenarios.mjs",
+      "bytes": 20267,
+      "sha256": "8aa6e14c4c57e2ddbaba398551a2ca4bc6fd11060d4d871befda13425ebb4f28",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/current-core.mjs",
+      "bytes": 724,
+      "sha256": "719d962dbc0ccd87cc9c2d467e2ee428c569555cbb7e9045eb20a3cce9def046",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/engine.test.mjs",
+      "bytes": 8558,
+      "sha256": "df5cfd4788da7f5c29f64be121b020eab63236c9ef0ebea9c1e443b9cb982463",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/fixtures.mjs",
+      "bytes": 649,
+      "sha256": "08e591b507b3d9534c3066984c8600a1f15a938adfa7a66042ccbcef3c6a7502",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/fixtures/worker308-public-manifest.json",
+      "bytes": 28248,
+      "sha256": "ca15dc553725c26e150892652714c2c94187175d94ce821ec93a5598b2b3aeb9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/model-migration.test.mjs",
+      "bytes": 12735,
+      "sha256": "48e7543dd3b08c13bcdfc238225d27507f8069d1843dc07941938d05be362d87",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/motion.test.mjs",
+      "bytes": 1082,
+      "sha256": "4dfd406eebd4de098ce5e0102005d12fd4f8db2f4bcd4ac649f67aafeb85ffe5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/native-audio-mix.test.mjs",
+      "bytes": 3964,
+      "sha256": "149fb9ebe15a3132da5b698e8ca34805026260e18ff957c24dc18d7d2e30b8e1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/native-machine-identity.test.mjs",
+      "bytes": 5989,
+      "sha256": "0a7fdce293ad26d78c5e4d0d79de6ee67f184a5e18dc79a3b566a82baa741b77",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/native-motion-followup.test.mjs",
+      "bytes": 10101,
+      "sha256": "b290a1b6164ed06b4539289e53ef8eb257cd64d1bfdb4bf28252c68c9d87f7b3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/native-spin-fidelity.test.mjs",
+      "bytes": 5733,
+      "sha256": "20aa1ccf075000ec53203eb8fc5d336baeb85edbedea3a469b251211031fe78f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/native-worker-packing.test.mjs",
+      "bytes": 4877,
+      "sha256": "9c1efbe8d2028afd074171606d6f429b59dc7d7f6f938c1441c837440a34666b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/native-worker.test.mjs",
+      "bytes": 6390,
+      "sha256": "524d9e84e93f81313f464345e04e874250261f4ecd60b76a3c3a805af3919768",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/official-audio-controls.test.mjs",
+      "bytes": 6732,
+      "sha256": "b143cd42789f6f9157073b107f27eb4a2813d7fb4a55c21c923216e5c7c4bf53",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/official-audio.test.mjs",
+      "bytes": 10029,
+      "sha256": "1d265b9f1b6228f2b16b8a73662858bcc191f343f93195474e672a23a97e3c97",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/official-gamble.test.mjs",
+      "bytes": 2271,
+      "sha256": "68dccbbb60155ee1d05f4506cabac1d5084dbab2962f502ea0d1e3631295e481",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/official-help.test.mjs",
+      "bytes": 2076,
+      "sha256": "0011bee16ca9b1f854a53c2d28f34311d5274eb7bc488cbd6dc9b7be02282c96",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/official-menu-assets.test.mjs",
+      "bytes": 947,
+      "sha256": "845bde2b52784ad0c7fc0a7e3819fe3f7265be7c3571f98eb2a7655f1720eb2e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/player-qa-r7.json",
+      "bytes": 340497,
+      "sha256": "c4922706d7b976978d24c42eb7de431878e2583ab25c66966e25e0357b70b13b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/player-qa-r8.json",
+      "bytes": 295261,
+      "sha256": "5824d6e9079b2d0898890b9060407e7541fa8496b8ae3d9cf590405fe4772e3d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/player-qa-r9.json",
+      "bytes": 366526,
+      "sha256": "85f77cf4765e525a09fd702347a23fe25a0949058ddf9cef8873b14ce40f18bd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/reel-loop-pcm.mjs",
+      "bytes": 23694,
+      "sha256": "eb30ae38bd69cf24b5dbeaa3995fa0ce066cc4b2468ae5f4962b11b651a95c51",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/server-core-snapshot.mjs",
+      "bytes": 782483,
+      "sha256": "f40f441ed26e2448076ff291c2c9a714542b2aaf32e802a31c2645ad46723c2d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/startup-browser.mjs",
+      "bytes": 9430,
+      "sha256": "0d3953b2648a79697a078addbcaa3f9802f2d2665274b12bfbc9dd8bde9bf932",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/startup.test.mjs",
+      "bytes": 2080,
+      "sha256": "ee80315895b59d6c3021d4bf15c7a2ea43bcd743209eb6aa3950b48668d39535",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/worker-assets.test.mjs",
+      "bytes": 5918,
+      "sha256": "f84ee2e38475469762960a94571125cf38d7367d4626e77917a928ac057851bd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/test/worker.test.mjs",
+      "bytes": 7399,
+      "sha256": "923e76c039479ed0785c27ba53369a504404f131dee45ba9b6d641df33a6bced",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/candidate-305.json",
+      "bytes": 814,
+      "sha256": "c77d2e61745a61954c3b62b494a81a92ed2526942a79470363a2ca9937e7f0ba",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/deployment-295.json",
+      "bytes": 1343,
+      "sha256": "297e15865cc77fd400bb38244c5ffd88925684c0b7e96094a94aebf84bb2dd35",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/deployment-296.json",
+      "bytes": 1459,
+      "sha256": "ebc187d5fdee7d47358188380356c4578a58ea266ae99ea191e2e0aaf028fc0b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/deployment-297.json",
+      "bytes": 1419,
+      "sha256": "69e0a8d045d3b3f987d8b15dd3ac98ca426e988399e1441baab2b615fdeb69e4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/deployment-298.json",
+      "bytes": 1445,
+      "sha256": "c4d72981cbe0f8659673f7cddc0f7b7158e0bf63878200a42ff5ddf59647e815",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/deployment-299.json",
+      "bytes": 1627,
+      "sha256": "ddbcd4722569acdc93b6f99d28d43dea1f46631c7e24afbd054eb014945bf05d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/deployment-302.json",
+      "bytes": 1829,
+      "sha256": "adb453c0608d855626bb09fe6578839e575ad612691a654c59bbf4cc4649e468",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/deployment-304.json",
+      "bytes": 2011,
+      "sha256": "6ee7081219961fa8447329408955b5a92e1239757a11caab323f7aa14feffe46",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/deployment-305.json",
+      "bytes": 1965,
+      "sha256": "ce649a3f32d445695740b25c94662431cda01da4cc7c3908ccd762159d4a8900",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/live-qa-r10.json",
+      "bytes": 7280,
+      "sha256": "8091afca311abcb8e5200331f9204d70a5223c06656c9a7c11406ac5ce4b6139",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/live-qa-r11.json",
+      "bytes": 7474,
+      "sha256": "3dfb5d0a6ef9f45343a75610302dc21e63ab7958341b75efc22467c4ecb06a84",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/live-qa-r6.json",
+      "bytes": 6227,
+      "sha256": "7d00ef8e04b274516aee1102da8374a584e038e7bb9d12a3a0fc6c007de77b39",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/live-qa-r7.json",
+      "bytes": 6452,
+      "sha256": "7fc1eeb1a1a4a02b97854b38acc4158b8a6663ce6f49c814c213416c8fcb8aae",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/live-qa-r8.json",
+      "bytes": 15222,
+      "sha256": "7d5202ea352b16dfea4d96ce055d0fdda50a4c3265490b82aa137fabd05a7edb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/live-qa-r9.json",
+      "bytes": 11735,
+      "sha256": "27bd1380c8e357e66d4c2a7996f4ab29ecfbbe66796f3458472d0c153db7907e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-assets-20261106.mjs",
+      "bytes": 14904,
+      "sha256": "5ac7e3b31b2646f038a0155891282c83b51de0409b411dc6a526c8479cc9f59f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-assets-manifest.json",
+      "bytes": 28248,
+      "sha256": "ca15dc553725c26e150892652714c2c94187175d94ce821ec93a5598b2b3aeb9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/ambient.mjs.bin",
+      "bytes": 3546,
+      "sha256": "b61c6daaa978ee860abc488b33cb57ee0aeda202fde9bd251f15eadc939b1d74",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/art.mjs.bin",
+      "bytes": 20084,
+      "sha256": "347a2cbaf0f3a3703d337055ff25835057ade76f99c68d05e7aa9de275709715",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/audio-banks.mjs.bin",
+      "bytes": 55137,
+      "sha256": "a03a7b18bd749ea546adde1557e1eda0b669c6252f33be5234ff5233266a701c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/audio-loop.mjs.bin",
+      "bytes": 1259,
+      "sha256": "f976f007c902dcfd191f78a9faa190154c86e4bdde643539046308dd4f03743f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/audio-samples.mjs.bin",
+      "bytes": 88179,
+      "sha256": "cf83a2c4c6b5ee785a45a7f3ea8d397a3d8875597beebcc81518d1d97d3d0f8d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/audio.mjs.bin",
+      "bytes": 18156,
+      "sha256": "bafe2d81b4f0cba7c024280f9060a3a71dc5e94527c8415d4873dba4a2a9e3d5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/background-audio.mjs.bin",
+      "bytes": 34921,
+      "sha256": "4b86264fd0de8bd468c58e7f19cb9774b5f6aadcf8d074962d113837444e6fc9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/cabinet-art.mjs.bin",
+      "bytes": 297135,
+      "sha256": "ef3b3cf292f31df9101cc279433f327c0c6021641bbbbd6e9707321719e3e497",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/cabinet.mjs.bin",
+      "bytes": 3372,
+      "sha256": "d730f5084e2b9b32ab128ead691d3e7b5d697d6cc0ddc799d0cf32f0adbe2bc1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/contract.mjs.bin",
+      "bytes": 7070,
+      "sha256": "57946bcc6d14b6f15b51c16a6eedefef11ea6ba9b931260af601da6ee4127e1b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/controller.mjs.bin",
+      "bytes": 26782,
+      "sha256": "8bf4ebf57061dbbc96ee2fec8ba9f8a9ad89e94dd7b20f9bc95b7bd01fd91cf6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/extra-games.mjs.bin",
+      "bytes": 155528,
+      "sha256": "5d82db80df66b699efafd38e07413ca6d276e0228ebc147d30cfac90b3070fa4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/foxy-atlas-cleanup.mjs.bin",
+      "bytes": 1784,
+      "sha256": "cc2b88da4a06dc19089f9e54198f8449eab7690b0e8214841515967d9f38b652",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/foxy-effects.mjs.bin",
+      "bytes": 3332,
+      "sha256": "e24061ca4d95df853a208bc4e12995554aa2236f25e6e8ca58794b2336c00860",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/foxy-presentation.mjs.bin",
+      "bytes": 12062,
+      "sha256": "868e1f8c82eca6417ae636473064733a09a3d0552bda201cc84f3668cd7c3c33",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/hex-control.svg.bin",
+      "bytes": 2359,
+      "sha256": "74a1514b4c06eabe2733756434b8798724ff2df42d77b10c1dd22b840f63345c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/hundred-presentation.mjs.bin",
+      "bytes": 319650,
+      "sha256": "440e4b1036d0ccbc92d8dbcee1ae1445d210247ea07e5b344d68370d504436dd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/motion.mjs.bin",
+      "bytes": 2134,
+      "sha256": "c1661afbdd8bbef6d50677fef898e29cca053984094beaf352341c51696708a6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/multi-presentation.mjs.bin",
+      "bytes": 135288,
+      "sha256": "5968bd90c3e23c6eb0641a7bce95b2659cc6229b424b2855a7428ed970d95dd1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/native-animation-LICENSES.txt.bin",
+      "bytes": 2640,
+      "sha256": "81f176122458976abd6e99c054e9df478126c827e0b272941f32afe4af36664d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/native-animation-foxy-assets.mjs.bin",
+      "bytes": 5020077,
+      "sha256": "8a5bc4cd56f97d7af6d19f12bdcb7a5e535422625dad522b75f61536efb97529",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/native-animation-mh5-assets.mjs.bin",
+      "bytes": 10430145,
+      "sha256": "20eadea96ff59e2c2d5626cd45bdd8e0139397522b61881f9dd6b41cac8e0a9e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/native-animation-runtime.mjs.bin",
+      "bytes": 983602,
+      "sha256": "f20b594716f883cd8dc0eeb2ece552d86ed3363962b3eec48bbf360504d8d7a5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/native-presentation.mjs.bin",
+      "bytes": 8538,
+      "sha256": "07b5e9368cfeec2521e8ae7e8529065e151a7b8192971e16c77a73729eebf0f1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/official-foxy-art.mjs.bin",
+      "bytes": 2461817,
+      "sha256": "a1c124cb89faac510562e120ecdc347caec4bfada3a265e415264907cbef0de0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/official-foxy-background.mjs.bin",
+      "bytes": 2050032,
+      "sha256": "6e011938570286778889ec88800dd1194b56b778f404d8e01d139a1bdbb46eca",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/official-foxy-effects-audio.mjs.bin",
+      "bytes": 1556801,
+      "sha256": "3db837d4541a0bb0b0913a636d9e53bddef346aa7b9a9ab8adb875913cc6c76c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/official-foxy-foreground.mjs.bin",
+      "bytes": 595532,
+      "sha256": "eecb231cbf1fc91b95183ef2e676a9a1f6227eb9b3f6cdd7f3d7d75fa7e03add",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/official-mh5-art.mjs.bin",
+      "bytes": 1705761,
+      "sha256": "768fd7636b5cc263660adcb39236f97870ec0e756bbde86b2f268106cdf4cd24",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/official-mh5-background.mjs.bin",
+      "bytes": 2796282,
+      "sha256": "05ebbe696f436ed9ebeb6061d5e63ce8938e51464c235b061802bc67e2497309",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/official-mh5-effects-audio.mjs.bin",
+      "bytes": 962239,
+      "sha256": "0fc1997f4c56636bc798bb5358a3cb48de67d8610f310b967e12acd4e25abd48",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/official-presentation.mjs.bin",
+      "bytes": 6039,
+      "sha256": "7c61ad427d80b933680344c674cc69ca9c28db11c8e9cff119fcf98b7a348b01",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/registry.mjs.bin",
+      "bytes": 6507,
+      "sha256": "bb0581136467afad5c9e20a5e93ad62197deccc4af6797f1524c7777b6d93d32",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/renderer.mjs.bin",
+      "bytes": 26260,
+      "sha256": "b80696d2f964fd3618de116348a8e79c92d0c5368bb06f3aefc197da68d9b3af",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/spin-foxy.svg.bin",
+      "bytes": 1833,
+      "sha256": "dfb0be64ca17ed3221b912977f693e415902ed34835d95e730ee2b9146814fcb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/spin-multi.svg.bin",
+      "bytes": 2936,
+      "sha256": "8922b8cdcd9f0a4cc9fc6e3a7d42ef9a6fdce932f2e3f5031c5bfc79f98f0de3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/stake-bar.svg.bin",
+      "bytes": 2007,
+      "sha256": "d2ac2ada360e0ebc6db8b77b5b2b82b93413ccef7cba5e44f3547a462cd7248d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/stars-presentation.mjs.bin",
+      "bytes": 71867,
+      "sha256": "af04bf085afe761b4b65d6dcc2d0ff28077c205ec1315c98283c6b0986501be4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/style.css.bin",
+      "bytes": 92761,
+      "sha256": "61135790147d1b651fdd7dcf46c91ce468e68c7e453588dc7ef2906640434d82",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/symbol-atlases.mjs.bin",
+      "bytes": 345606,
+      "sha256": "d57bf34128d9a3c50ffae5918d422353d3226c0ba6aeebb8d72ff98e6c3d304b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-data/wallet.mjs.bin",
+      "bytes": 4156,
+      "sha256": "b7ff0188200a7e2fded92c9f1b9df7a7b41fcada13dfb98dd7faf26988dbddcb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/machine-routes.mjs",
+      "bytes": 4365,
+      "sha256": "37b3f9c06752f7ecffccb2c3c77c00703ebd589ae1808012e952679741194bd9",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/mh5-42726-router-v233.before.mjs",
+      "bytes": 2160,
+      "sha256": "9f57caa2da1c08987f2b62ce7a0fff84bfe7d65e03c5c9af43dfc72cd2b47cc3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/mh5-42726-router-v233.mjs",
+      "bytes": 1128,
+      "sha256": "16bec09558b3627fb6e6ffb6fd8ead75f6dbe511b5e84e03df538ddfe21aa8cf",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-catalog-assets.mjs",
+      "bytes": 1186,
+      "sha256": "08c38432cef5b1887cb5b547aa6bc8ff3ba32877c3da09078e363e51fc317dde",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-catalog-data/foxy-hot-20.webp.bin",
+      "bytes": 106668,
+      "sha256": "e6090f7302986df397fb99fb6f67b4fab63cd9bce1bdc577dd7064651de10e4e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-catalog-data/multi-hot-5.webp.bin",
+      "bytes": 69214,
+      "sha256": "f2ecb250a023aace9b8a0fd79bac054994d415237308bf1f1fdecba98f31f42d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-catalog-data/native-catalog.css.bin",
+      "bytes": 487,
+      "sha256": "8112a1ca56f18662333ddbca6871aed4fbad5454eeed72a63cbe439e9da090f7",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-catalog-data/native-catalog.mjs.bin",
+      "bytes": 1954,
+      "sha256": "6e36b9de5f2da6e0257ef7986de898503f9094e73bb14082c95f650dd50c8219",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-catalog-data/portal.mjs.bin",
+      "bytes": 22356,
+      "sha256": "6b467ad8675eff897eac0688d82a8cee6787ac7b896044f9fe42d8f793b6feb2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-catalog-manifest.json",
+      "bytes": 2868,
+      "sha256": "7b46f50508c54f2bcad487d992ec879f02cbda7b066faf96c921c4b8b7483923",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-catalog.mjs",
+      "bytes": 4277,
+      "sha256": "ef54c3dbaf841ef528ca107ad4325c6a0f9f1cfeb595df3ac7db9e53e7fe4fcb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-entry-20261107.mjs",
+      "bytes": 357,
+      "sha256": "27e0867417817e38502a10fb1638d8f5679bf9d9fa781192c023e117a0d05f56",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-assets-manifest.json",
+      "bytes": 39483,
+      "sha256": "4c02e83c594152ce99014ed8bf4ae20bc49b3d26502f28f58e0b285f3fe0f8d2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-assets.mjs",
+      "bytes": 20219,
+      "sha256": "ee1090a9d297dd4bfbbbc104f9c0c68ec1354ff22acfbf7466e9cd5601ec9b7f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/audio.mjs.bin",
+      "bytes": 18881,
+      "sha256": "b3fc2552178b1054c93a6fa4fc70a59151da526ccff0763a3da6b0a7d8c4264f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/contract.mjs.bin",
+      "bytes": 12418,
+      "sha256": "149b8f51c9a45a26e256b3dd8c0780680b03b32c67be42a4664909a83e250ed2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/controller.mjs.bin",
+      "bytes": 36717,
+      "sha256": "b4eda2058e812ff44d149e3f77bc2373af12bc1854d94e85917bef6d546398ef",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/native-animation-runtime.mjs.bin",
+      "bytes": 983617,
+      "sha256": "828a0fe7a0378cb76a119ec8c62daf264cdcb4f8ad4cf8f8a7ecd25cdc6ec096",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/native-audio-gains.mjs.bin",
+      "bytes": 558,
+      "sha256": "260447d17863731e449af319219c86d201004385e97121903b7afaaec3b57549",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/native-motion-profile.mjs.bin",
+      "bytes": 2752,
+      "sha256": "1345e0c1840d02f25d6bd5cc4032b4b05006f19227da44bf7d0256d0b9b6f54f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/native-presentation.mjs.bin",
+      "bytes": 9181,
+      "sha256": "98184ac994012405b6e69bc7970d3ebc87b455a3e1e7d69f5eedeeec24b7f71a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/native-win-layer.mjs.bin",
+      "bytes": 2016,
+      "sha256": "6a8063ff47e800676ea98270075206aafd73b1bc9c1ef967718dcd6580d7ddf6",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-audio-controls.mjs.bin",
+      "bytes": 2728,
+      "sha256": "c553cfccee541a5a4f439f602285e5593000068264a335610c329d417195ffeb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-auto-bet-presentation.mjs.bin",
+      "bytes": 9430,
+      "sha256": "c9dca55204b83f8efa1f9bc0ed618a403db55ea378dbce9fd91a7fb857fdc749",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-auto-bet.css.bin",
+      "bytes": 10923,
+      "sha256": "ff06aa004a2be581e21ee8a3fe09d05babf0ab8720c8969b087b02b4edc1d6e2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-foxy-dialog-assets.mjs.bin",
+      "bytes": 132930,
+      "sha256": "8974f2a83ab441606bd0ba823ccd68df4edae72a61270982ad06fcf383e8be35",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-foxy-gamble-assets.mjs.bin",
+      "bytes": 163968,
+      "sha256": "b624f9d5213a25439a665dc57815eaa3243a2f9f5003786832a2cdab95c6a7fc",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-foxy-gamble-audio.mjs.bin",
+      "bytes": 180788,
+      "sha256": "a5e3ee6cb24d22cfde12e1bca40fe6344a751c9393fcb8da5507ec0f47f7b637",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-foxy-motion-art.mjs.bin",
+      "bytes": 948870,
+      "sha256": "77647d353fbc5c2c7f741640089e9c8f9c4f02f2112b658356834d38ca02d5b0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-gamble-audio.mjs.bin",
+      "bytes": 2989,
+      "sha256": "5c1d00bb21600d283af95f0c4e09efd1fea08e0aab4d1a2b98d5adcc3af37e97",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-gamble-presentation.mjs.bin",
+      "bytes": 12945,
+      "sha256": "40c9b87ea3bead55e55f3c5295aab2a9be9d6625c4d0576579c1ee0f4d709f18",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-gamble.css.bin",
+      "bytes": 10141,
+      "sha256": "87eae7ace73aace9ec6c82461f3abdbd132704783ab6f92136d41fc530672aaa",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-help-presentation.mjs.bin",
+      "bytes": 14752,
+      "sha256": "632c7511e51eb60185f93f2a832ca0d2db9cd04c9ef3d21d523613a608ba8b41",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-help.css.bin",
+      "bytes": 16009,
+      "sha256": "b36594a1bbd2c0d072b88c1db9f02b7ab05ea9d949ef93bc66d98c52eaee85e5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-menu-assets.mjs.bin",
+      "bytes": 119294,
+      "sha256": "f00d8986a71bb5305741ae6bfcbcf5a0e0c397721be3bab4b5a5114c2ea3d127",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-mh5-collect-art.mjs.bin",
+      "bytes": 104915,
+      "sha256": "5d6c22444e6838a6ee81eb272924f1aa22f3d8513858188ed8355198eb6229b5",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-mh5-dialog-assets.mjs.bin",
+      "bytes": 14377,
+      "sha256": "ab4718d24c0601f515cb05c2d8878d75950d4c71a4a45f4ae43dcd9e12324761",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-mh5-gamble-assets.mjs.bin",
+      "bytes": 249183,
+      "sha256": "acbb8f86ee3aaa97b3b05980ca007a456d0de299afd523bdfefe6d60285b0327",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-mh5-gamble-audio.mjs.bin",
+      "bytes": 200900,
+      "sha256": "05a3db8d1e7315f843452809e20017c694c7924dd9f5399303779a6aebba2706",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-mh5-motion-art.mjs.bin",
+      "bytes": 759515,
+      "sha256": "7187528c32067649180e910d54b2727d3b27d503cb6fe5496832e2d1b63d78ac",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-presentation.mjs.bin",
+      "bytes": 8884,
+      "sha256": "52b5bd592331484b619006658f6d565eb2a72f6ddbc15a51380fbd1f49ae2ebe",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-startup-assets.mjs.bin",
+      "bytes": 140677,
+      "sha256": "4729e4e1c3e9f22867442dbd22069cdd5226d70596bfb3b8374e6c45a8674047",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-startup-critical.css.bin",
+      "bytes": 658,
+      "sha256": "0ce69c2bf37d8fd48d35d8218f4a9f972b6c25d91a7b0a92f0878788cef8211a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-startup-guard.js.bin",
+      "bytes": 1370,
+      "sha256": "62cab04d161ab64b91e975ecc9251a998494d1834821fadab34acba7a75b3e3e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-startup-logo.gif.bin",
+      "bytes": 46937,
+      "sha256": "4d5662742ebb6a6c564a9c225040c034062c1fdc7d4e12e0b1f227350ad26c99",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-startup.css.bin",
+      "bytes": 3592,
+      "sha256": "c5f05917d8a58f53969d7c64474e0af5fea2b7d1b0893dfabb35928a2fedf63a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/official-startup.mjs.bin",
+      "bytes": 8295,
+      "sha256": "67311178edf3fbef43e0e3e072e92491af8d2fd0e3d0d7e5888c34bef1a2f991",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/registry.mjs.bin",
+      "bytes": 9787,
+      "sha256": "56c08540e20c0abf15de4d5bfff114e4b23d822fbf5474d7746dcf8f11fa462a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/renderer.mjs.bin",
+      "bytes": 31279,
+      "sha256": "7950efd58f3f10a2d8cf3d781c56db9781fd9ee065509a7348d865d930ae69e0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/style.css.bin",
+      "bytes": 93000,
+      "sha256": "cf403fea54f580b80f94daee29725829f843026fed2d56b0cc185becefeb2e1f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/verified-models.mjs.bin",
+      "bytes": 133735,
+      "sha256": "73b8e84b3c349cbdb510b32302f72cbe9fdd3f81afffe6aaa3d8c64d6873aefe",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-data/wallet.mjs.bin",
+      "bytes": 5077,
+      "sha256": "38aa2ac7997685e5da78b25a6b22881be031e30f49ea574d63041fa4d9837b15",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-entry.mjs",
+      "bytes": 527,
+      "sha256": "c03c8a8d9cc8da18ab6bf29bdf2b41f8e9179c467d4444014528a216e8b57b58",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-machine-routes.mjs",
+      "bytes": 2175,
+      "sha256": "fcea5dae57dc3440d69408a422b37845f54c6ef76ff07de2032bbac86a5ec5f3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/native-worker-manifest.json",
+      "bytes": 61058,
+      "sha256": "5ba3fc19692cbad40eb0a215b8d0187dd104948c58c2432691d976d9766fffe2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/player-router-v236.before.mjs",
+      "bytes": 4135,
+      "sha256": "c280ef2908d55a325b3d03056c0d4af6b57c67c4e333575a8302dcbe2a542d93",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/player-router-v236.mjs",
+      "bytes": 4395,
+      "sha256": "f90320e530d4f38fe3e6a8ee7bb11cff288aeecc5fe8e3316ffbfa214a20527a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/player-session-v236.mjs",
+      "bytes": 5694,
+      "sha256": "8784840cd16c30bdd2cc8b5ab54eb2415ba22a5b19aad3f864569c5f06be2fde",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/player-transforms-v236.mjs",
+      "bytes": 4713,
+      "sha256": "b1515331d3587c6eade5268ea1efbdbff08540714bee4eee1528ad0481bcf7c1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/restore-20261102.mjs",
+      "bytes": 101,
+      "sha256": "31ba5bc7ddb82841ef682998157a2e550ff2b96862a5bb97ac06c95bc408af9f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/rollback-293.json",
+      "bytes": 2345,
+      "sha256": "feedf650bed955fea5f1eae4fe98538c02715f710cfe2c98571e04986519a55e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/rollback-294.json",
+      "bytes": 2261,
+      "sha256": "2e63a7dadc0d972514bcf884d3b09650701f808a5e3d5f10a812e9cbed1b8110",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/rollback-295.json",
+      "bytes": 1607,
+      "sha256": "58ad1c5f417379837e0ee1604dc2338f09df92e46add7a7d59be3df90c25d71c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/rollback-point.json",
+      "bytes": 2035,
+      "sha256": "806a482799e081a6bffb8b53e8c6116db05dc727430d17332af11720a2029455",
+      "gitMode": "100644"
+    },
+    {
+      "path": "player-machines/worker/upload-291.json",
+      "bytes": 17735,
+      "sha256": "84923b99748ce847052a61e95b0ea4ff9e25dcc28f5960dad9527f66165fae4d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 145,
+      "sha256": "94c0ce557f2ee9bfe034412b0e47bd038c9268f74a38105b8d3a8c323392870f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/README.md",
+      "bytes": 8364,
+      "sha256": "3bfc9c3f42dda745f7a7567ab2ac7c68cd1366031f9b59a727bf313710e27af0",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/artifacts/build-manifest.json",
+      "bytes": 1664,
+      "sha256": "dbf26fe10c6b19ab482cb430aac47b5534c2a86817a678efdd1f9dbce2b3798a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/artifacts/client-models.json",
+      "bytes": 268377,
+      "sha256": "64b64ca2c71bd6a2f2915ad3965e20684953039e589ff27e69140d21fa9de4c1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/artifacts/deployment-wrapper-manifest.json",
+      "bytes": 614,
+      "sha256": "84be444e66d718829d769dd5e6ba0de772bf740671b47c2f73cfeada3956bcbb",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/artifacts/deployment-wrapper.mjs",
+      "bytes": 82860,
+      "sha256": "83755318696124ce3566dd80d44c723288f14d79f4d45b761b821234662bd738",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/artifacts/health-endpoint.mjs",
+      "bytes": 753,
+      "sha256": "50d5573a79c4189a8efb5f4a7c185e7b7378fa64f3d72ba837f856d80d3da058",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/artifacts/state-endpoint.mjs",
+      "bytes": 1076,
+      "sha256": "4a089444ab6c0c5ac19723b28944cee9394fff2829d8c3837ff70f2f4180e4d8",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/artifacts/transaction-bodies.mjs",
+      "bytes": 8770,
+      "sha256": "27259f6957b319e4235ffd9314dc8b6b0768319b836eeef52b99b853fe37656c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/artifacts/versioned-core.mjs",
+      "bytes": 389,
+      "sha256": "413d4921127c28c69915475d06161c39f12e8fb95c854a96cc930f8ed69dd15d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/deployment-wrapper-verification.json",
+      "bytes": 548,
+      "sha256": "6c01c6f0f2e62b4ae17c5bb21bf6fb6fb3d7ca409125ddf5e83c871eb1b8d44c",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/live-public-verification.json",
+      "bytes": 5526,
+      "sha256": "28233f5eb772fa5870736be7ce4af60e899f607de2b7b5f1eff5ba5209869b70",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/live-trigger-manual-review.json",
+      "bytes": 3386,
+      "sha256": "9b6870a05eba3a2b132a9fc9966d647d42f8b8b06109a1d40aec4f2cb7450d0e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/native-health-schema-query.sql",
+      "bytes": 1728,
+      "sha256": "602b0bd7d1b9314356394e1ebcb3c428a274b1aa0dd1a2d925675e3278a65118",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/provenance.json",
+      "bytes": 890,
+      "sha256": "c34b5c11fb6acf4edad70dd9ab4afaa34c04044cb7bd2f72529a5d9e2aa019e3",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/review.json",
+      "bytes": 1419,
+      "sha256": "4361f445bd735615ddd99ebd909da60e6ae10685d8c8a267e0c53921a5dc9529",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/schema-compatibility-readonly.sql",
+      "bytes": 1736,
+      "sha256": "18068cb3cfc2b3423f29ad35046e01c7eeebc6ef54cdc0b29310ad0b7ecc9e39",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/schema-compatibility.json",
+      "bytes": 3485,
+      "sha256": "7ca63686298c207743a556065f79600f3fd99cb14a2a5306d7ce9cc3d70a0016",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/test-results.tap",
+      "bytes": 11894,
+      "sha256": "fe60e6e2a2bb40a9cda89d86848f2335d62c9c2918b1b931a03f7ec570b1e11d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/evidence/verified-linepaths-gamble.json",
+      "bytes": 4305,
+      "sha256": "968fc5f482118cae530547362144f3b581a8458eb6d72a72b869a09f76bbc79a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/package.json",
+      "bytes": 186,
+      "sha256": "d1083200cf7fb08a6f8325cfa50f4d86ad67a486dde9aafa4b30a499cf3cdb08",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/scripts/build-deployment-wrapper.mjs",
+      "bytes": 2441,
+      "sha256": "fc26c4180cfbbb4f9996ad2292801fd241a1a46e8623a92571977fc067168649",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/scripts/build.mjs",
+      "bytes": 12515,
+      "sha256": "1e2523936c407d93029e6570595b4387a2792728acd312643710cb9ed7cf315d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/source/legacy-core.mjs",
+      "bytes": 782483,
+      "sha256": "f40f441ed26e2448076ff291c2c9a714542b2aaf32e802a31c2645ad46723c2d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/source/legacy-runtime.mjs",
+      "bytes": 72896,
+      "sha256": "23012dd4f8829c3809a3e13573e24b7a404d0466d47a9697e030b8947a73b9ab",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/source/revised-core.mjs",
+      "bytes": 786641,
+      "sha256": "1c34f146d53aeaa181f8e7eb8562d67965aabd8d7f2203496d61de9bd4420a4f",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/source/runtime-after.mjs",
+      "bytes": 113506,
+      "sha256": "c434a085e736326db5f9c8822bf1feb8212073495174889527a0655e9a5b5c91",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/src/model-patch.mjs",
+      "bytes": 1740,
+      "sha256": "13bf096e2c9a8de38fe8f59bafcbd68f174130d6a23f2630b49ddd89385a4686",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/src/schema-probe.mjs",
+      "bytes": 4290,
+      "sha256": "87ba304fa11fac72b89bf24764e4f9639a7e0805ca744f64991bd811e2121773",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/src/version-dispatch.mjs",
+      "bytes": 1841,
+      "sha256": "ae78f52daaca95f52b938007bf01021c105899c79b0c3d637ca83d002b42d08a",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/test/core.test.mjs",
+      "bytes": 7270,
+      "sha256": "68a36ab3f490c423b82e1ec104262227e24687dcc2fbc4bed13673b8690281a4",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/test/deployment-wrapper.test.mjs",
+      "bytes": 2105,
+      "sha256": "8512aabdb9e3fd8c09065adaf58ffe85e1d330e0c12927e2cb969f3cf8bfd96e",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/test/schema-probe.test.mjs",
+      "bytes": 5218,
+      "sha256": "7f87e9f504ab29789517047759df3b7d1abc53a2948dcffbc0e8a93f7bb64ca1",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/test/state.test.mjs",
+      "bytes": 2535,
+      "sha256": "457f90c013ad9835b1efcc5598ff52c4d34e1c721fd0a1cfa54711100366c987",
+      "gitMode": "100644"
+    },
+    {
+      "path": "server-fixes/native-rules-20261107/test/transactions.test.mjs",
+      "bytes": 17476,
+      "sha256": "76b997570dd06010435e889294e82744fa824b14bbaf218d58a06b8367452c7b",
+      "gitMode": "100644"
+    },
+    {
+      "path": "setup_and_run.sh",
+      "bytes": 4621,
+      "sha256": "a5bbca4670420020600c3c548f56ba9e0e274650a8561958655274f38fe8ce5b",
+      "gitMode": "100755"
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitMode": "100644"
+    },
+    {
+      "path": "tests/e2e_live.py",
+      "bytes": 5208,
+      "sha256": "c5eb0ea111174730dc65bf1442551ec846c3bb08e06b711486a4ab9436a0b701",
+      "gitMode": "100644"
+    },
+    {
+      "path": "tests/frontend-regression.test.mjs",
+      "bytes": 6062,
+      "sha256": "d8924e5874b7b86dcbcdf7eea009e9a9ca6fd9d3c1b992653e9611a2ca85fadd",
+      "gitMode": "100644"
+    },
+    {
+      "path": "tests/test_platform.py",
+      "bytes": 20898,
+      "sha256": "2463d32efaf9a21019e012f8ede35dfb7066362ed1a0d5456f6416666b3125d0",
+      "gitMode": "100644"
+    }
+  ]
+}

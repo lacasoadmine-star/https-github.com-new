@@ -1,0 +1,110 @@
+{
+  "schema": "superwin/screenshot-recovery/v1",
+  "recoveredOn": "2026-12-01",
+  "userObjective": {
+    "newDistinctGames": 20,
+    "preserveExisting": {
+      "MultiHot5": 2,
+      "FoxyHot20": 2
+    },
+    "continueFromScreenshot": true,
+    "laterQueuesSupersededForRecovery": true
+  },
+  "source": {
+    "repository": "lacasoadmine-star/https-github.com-new",
+    "branch": "work/screenshot20-resume-20261201",
+    "commit": "042f06e4425a6257cda332e626abaa6ec538f657",
+    "immutableRuntimeSource": "228f426025322c1c01e65c5cba6612ccfe4db3d0",
+    "pullRequest": "https://github.com/lacasoadmine-star/https-github.com-new/pull/25",
+    "selectionBasis": "Closest independently verifiable additive foundation preserving both old and native MH5/Foxy; not claimed to be an export of uncommitted chat work."
+  },
+  "preservedGameIds": [
+    "multi_hot_5_video",
+    "multi_hot_5_native",
+    "hot_foxy_20",
+    "foxy_hot_20_native"
+  ],
+  "recovered": {
+    "frontend": true,
+    "nativeArtworkAndAudio": true,
+    "controls": true,
+    "backend": true,
+    "receiptRecovery": true,
+    "officialReferenceEvidence": true,
+    "exactOriginalConversation": false,
+    "exactOriginalTwentyTitleRoster": false,
+    "uncommittedExpansionWork": false
+  },
+  "receiptIndex": {
+    "status": "resolution-retained",
+    "evidence": "player-machines/evidence/r13/foxy-line-numbering-reconciliation.json",
+    "finding": "Receipt LineNumber is zero-based and incremented once. All20 path topologies match; Help1 middle uses Box/Line/2, Help2 top uses Box/Line/1. Do not guess a second index swap."
+  },
+  "missingQueue": {
+    "requestedCount": 20,
+    "confirmedOriginalNames": [],
+    "firstCommittedExpansion": "d67f879 already contains JetX plus25 remaining games, replacing the earlier20.",
+    "laterTwentyCommit": "8da8e8f7fbab44459788ec5c987f77fcd3efb304",
+    "laterTwentyIsOriginalEvidence": false,
+    "requiredEvidence": "Original thread transcript or its retained uncommitted workspace; do not silently choose a replacement roster."
+  },
+  "freshVerification": {
+    "nativeFrontend": {
+      "passed": 775,
+      "failed": 0
+    },
+    "nativeBuild": {
+      "passed": true,
+      "release": "zplay-native-machines-20261107-r1",
+      "assets": 70
+    },
+    "nativeBackend": {
+      "passed": 54,
+      "failed": 0
+    },
+    "platformPytest": {
+      "passed": 9,
+      "failed": 0,
+      "database": "fresh disposable SQLite"
+    },
+    "portalBuilds": {
+      "player": "passed",
+      "agent": "passed",
+      "admin": "passed"
+    },
+    "browser390": {
+      "status": "passed",
+      "checksPassed": 779,
+      "checksFailed": 0,
+      "foxyChecks": 345,
+      "multiHot5Checks": 434,
+      "primaryRounds": 32,
+      "totalRounds": 48,
+      "balancedLedgers": true,
+      "browserErrors": 0,
+      "network": "loopback-only synthetic wallet"
+    },
+    "production": {
+      "changesMade": false,
+      "readOnlyLegacyHostCheck": "Five public GETs returned HTTP403 on2026-12-01; current live behavior not verified."
+    }
+  },
+  "continuation": {
+    "status": "baseline-restored; original twenty-title queue still unresolved",
+    "nextActions": [
+      "Run node recovery/screenshot20-20261201/verifier.mjs to check the661-file restored source.",
+      "Obtain original thread text or retained uncommitted workspace through an authorized session/export.",
+      "Continue the original twenty-game implementation using each game's official reference after exact requirements are available."
+    ]
+  },
+  "originalThreadAccess": {
+    "identifierSuppliedByUser": true,
+    "identifierPublished": false,
+    "contentRecovered": false,
+    "cliRead": "401 Unauthorized: Could not parse your authentication token",
+    "browserRead": "Browser automation initialization failed; no authenticated conversation read",
+    "driveSearch": "No original transcript or selected20 found"
+  },
+  "completionClaim": false,
+  "deploymentClaim": false
+}
