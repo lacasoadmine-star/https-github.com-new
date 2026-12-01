@@ -1,7 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-const code = await readFile(new URL('../apps/player/src/pages/csa-catalogue.js', import.meta.url), 'utf8');
+const linksCode = await readFile(new URL('../apps/player/src/pages/provider-demo-links.js', import.meta.url), 'utf8');
+const linksURL = 'data:text/javascript;base64,' + Buffer.from(linksCode).toString('base64');
+const { providerLinks } = await import(linksURL);
+const code = (await readFile(new URL('../apps/player/src/pages/csa-catalogue.js', import.meta.url), 'utf8')).replace('"./provider-demo-links.js"', JSON.stringify(linksURL));
 const { prepareCatalogue, filterCatalogue } = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 const row = (id, studio='other', extra={}) => ({game_id:String(id), name:'Test '+id, studio, studio_name:studio, category:'slots', ...extra});
 test('4,000 target preserves every priority title', () => {
@@ -51,4 +54,32 @@ test('bundled discovery metadata is unique and pending review', async () => {
   assert.equal(new Set(p.games.map(g=>g.game_id)).size,p.total);
   assert.ok(p.games.every(g=>g.status==='pending_review' && g.id_kind==='local_discovery' && g.demo===false));
   assert.equal(prepareCatalogue(p).games.length,p.total);
+});
+
+test('published links are fixed to provider demo targets, not imported URLs', () => {
+  const g={studio:'smartsoft',game_id:'local:smartsoft:multi-hot-5',id_kind:'local_discovery',demo_url:'https://evil.example/'};
+  const r=providerLinks(g);
+  assert.equal(r.status,'published_url_only');
+  const url=new URL(r.demo);
+  assert.equal(url.hostname,'eu-server.ssgportal.com');
+  assert.equal(url.searchParams.get('GameName'),'MultiHot5');
+  assert.equal(url.searchParams.get('Token'),'DEMO');
+  assert.equal(providerLinks({...g,game_id:'local:smartsoft:__proto__'}).demo,'');
+  assert.equal(providerLinks({...g,id_kind:'catalogue'}).demo,'');
+  assert.equal(providerLinks({...g,studio:'untrusted'}).demo,'');
+});
+test('all mapped launch targets correspond to bundled records; no gameplay verification claims', async () => {
+  const p=JSON.parse(await readFile(new URL('../apps/player/public/catalogues/provider-discovery.json',import.meta.url),'utf8'));
+  const rows=prepareCatalogue(p).games;
+  const linked=rows.map(providerLinks).filter(g=>g.demo);
+  assert.equal(linked.filter(g=>g.status==='published_url_only').length,22);
+  assert.equal(linked.filter(g=>g.status==='published_demo_page').length,7);
+  assert.ok(linked.every(g=>new URL(g.demo).protocol==='https:'));
+  assert.ok(rows.every(g=>g.status==='pending_review'));
+});
+test('player home, casino and new games route mount the catalogue', async () => {
+  const boot=await readFile(new URL('../apps/player/src/boot.ts',import.meta.url),'utf8');
+  const nav=await readFile(new URL('../apps/player/index.html',import.meta.url),'utf8');
+  assert.ok(boot.includes('["/player","/player/casino","/player/csa-catalogue"].includes(current)'));
+  assert.ok(nav.includes('href="/player/csa-catalogue"'));
 });
