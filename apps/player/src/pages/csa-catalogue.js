@@ -1,3 +1,4 @@
+import { providerLinks } from "./provider-demo-links.js";
 // Read-only staging catalogue. No credentials, sessions, bets or wallet requests.
 const LIMIT = 4000;
 const priority = g => {
@@ -43,13 +44,16 @@ export function mountCsaCatalogue(root) {
     .csa-stage .csa-art{aspect-ratio:4/3;display:grid;place-items:center;background:#10150f;border-radius:8px;color:#9bb596;overflow:hidden;text-align:center;font-size:.8rem}
     .csa-stage .csa-art img{width:100%;height:100%;object-fit:contain}
     .csa-stage .csa-card button{width:100%;background:#39443a;color:#c8d0c4;cursor:not-allowed}
+    .csa-stage .csa-launch{display:block;padding:12px 8px;margin-top:10px;text-align:center;background:#d6ff4a;color:#14200f;border-radius:10px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+    .csa-stage .csa-source{display:block;margin-top:8px;color:#d6ff4a;font-size:.85rem}
+    @media(max-width:480px){.csa-stage .csa-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.csa-stage .csa-card{padding:8px}.csa-stage h3{font-size:1rem}}
     .csa-stage input[type=checkbox]{width:auto} .csa-stage small{color:#aabb9c}
-  </style><section class="csa-stage"><p><strong>OFFLINE PREVIEW — API NOT CONNECTED</strong></p>
-  <p>Import an authorised CSA or public-provider metadata export (JSON). SmartSoft Gaming and Pragmatic Play are prioritised; up to 4,000 games, or all priority titles if they exceed 4,000. No game or wallet activity is enabled.</p>
+  </style><section class="csa-stage"><p><strong>PROVIDER DEMOS — NO REAL-MONEY API</strong></p>
+  <p>Import an authorised CSA or public-provider metadata export (JSON). SmartSoft Gaming and Pragmatic Play are prioritised; up to 4,000 games, or all priority titles if they exceed 4,000. Published provider demo links open externally for testing only. No real-money game or wallet activity is enabled.</p>
   <button type="button" data-discovery>Load public provider catalogue</button>
   <label>Catalogue JSON <input data-file type="file" accept=".json,application/json"></label>
   <label><input data-images type="checkbox"> Load external catalogue images (sends image requests to their hosts)</label>
-  <p data-status role="status">0 games imported. Waiting for verified catalogue.</p>
+  <p data-status role="status">Loading the public provider catalogue…</p>
   <div class="csa-filters"><label>Search <input data-search placeholder="Name, provider or game ID"></label>
   <label>Provider <select data-studio><option value="">All providers</option></select></label>
   <label>Category <select data-category><option value="">All categories</option></select></label></div>
@@ -65,7 +69,7 @@ export function mountCsaCatalogue(root) {
   }
   function render() {
     const list=filterCatalogue(games,search.value,studio.value,category.value);
-    el("[data-count]").textContent=list.length+" matching games · "+games.length+" imported";
+    el("[data-count]").textContent=list.length+" matching games · "+games.length+" imported · "+games.filter(g=>providerLinks(g).demo).length+" published demo links (untested)";
     const grid=el("[data-grid]");grid.replaceChildren();
     for(const g of list.slice(0,shown)) {
       const card=document.createElement("article");card.className="csa-card";
@@ -78,8 +82,22 @@ export function mountCsaCatalogue(root) {
       const name=document.createElement("h3");name.textContent=g.name;
       const meta=document.createElement("p");meta.textContent=g.studio_name+" · "+g.category;
       const id=document.createElement("small");id.textContent=(g.id_kind==="local_discovery"?"Local discovery ID: ":"Catalogue ID: ")+g.game_id+" · "+(g.demo?"Demo listed; unverified":"Demo not verified");
-      const button=document.createElement("button");button.type="button";button.disabled=true;button.textContent="PLAY — not verified";
-      card.append(art,name,meta,id,button);grid.append(card);
+      const links=providerLinks(g);
+      card.append(art,name,meta,id);
+      if(links.demo){
+        const launch=document.createElement("a");launch.className="csa-launch";launch.href=links.demo;
+        launch.target="_blank";launch.rel="noopener noreferrer";launch.referrerPolicy="no-referrer";
+        launch.textContent="Open official demo";card.append(launch);
+        const notice=document.createElement("p");notice.textContent="Published link; gameplay not yet verified.";card.append(notice);
+      }else{
+        const button=document.createElement("button");button.type="button";button.disabled=true;button.textContent="PLAY — pending review";card.append(button);
+      }
+      if(links.catalogue){
+        const source=document.createElement("a");source.className="csa-source";source.href=links.catalogue;
+        source.target="_blank";source.rel="noopener noreferrer";source.referrerPolicy="no-referrer";
+        source.textContent="Official provider catalogue";card.append(source);
+      }
+      grid.append(card);
     }
     el("[data-more]").hidden=list.length<=shown;
   }
@@ -93,7 +111,7 @@ export function mountCsaCatalogue(root) {
       (games.length<4000?" Fewer than 4,000 valid games supplied.":"")+" Playability and ETB support remain unverified.";
     render();
   }
-  el("[data-discovery]").addEventListener("click",async ()=>{
+  async function loadDiscovery(){
     const button=el("[data-discovery]");button.disabled=true;
     try {
       const response=await fetch("/player/catalogues/provider-discovery.json",{credentials:"same-origin"});
@@ -101,7 +119,8 @@ export function mountCsaCatalogue(root) {
       applyCatalogue(await response.json());
     }catch(err){status.textContent="Discovery load failed; previous catalogue retained. "+err.message;}
     finally{button.disabled=false;}
-  });
+  }
+  el("[data-discovery]").addEventListener("click",loadDiscovery);
   el("[data-file]").addEventListener("change",async e=>{
     const file=e.target.files?.[0];if(!file)return;
     try {
@@ -113,4 +132,5 @@ export function mountCsaCatalogue(root) {
   el("[data-images]").addEventListener("change",e=>{loadImages=e.target.checked;render();});
   el("[data-more]").addEventListener("click",()=>{shown+=48;render();});
   render();
+  void loadDiscovery();
 }
