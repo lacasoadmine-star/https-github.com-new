@@ -1,0 +1,61 @@
+{
+  "schema": "superwin/m40-official-demo-play/v1",
+  "date": "2026-12-01",
+  "officialProductURL": "https://www.smartsoftgaming.com/games/multi-hot-40",
+  "officialDemoURL": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot40&Token=DEMO&PortalName=demo",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "touch": true
+  },
+  "interaction": "Seven separate touchscreen SPIN taps in the provider's DEMO game, with4.5 seconds between the last six taps.",
+  "currency": "DMO",
+  "stake": 0.4,
+  "openingBalance": 20000,
+  "rounds": [
+    {
+      "ordinal": 1,
+      "balance": 19999.6,
+      "stake": 0.4
+    },
+    {
+      "ordinal": 2,
+      "balance": 19999.2,
+      "stake": 0.4
+    },
+    {
+      "ordinal": 3,
+      "balance": 19998.8,
+      "stake": 0.4
+    },
+    {
+      "ordinal": 4,
+      "balance": 19998.4,
+      "stake": 0.4
+    },
+    {
+      "ordinal": 5,
+      "balance": 20000,
+      "stake": 0.4
+    },
+    {
+      "ordinal": 6,
+      "balance": 19999.6,
+      "stake": 0.4
+    },
+    {
+      "ordinal": 7,
+      "balance": 19999.2,
+      "stake": 0.4
+    }
+  ],
+  "providerPageRepair": {
+    "field": "VisualPreferences",
+    "before": "empty string",
+    "after": "{}",
+    "reason": "The current official common.js calls JSON.parse on that empty optional visual-preferences input and otherwise stops initialization.",
+    "scope": "Only the empty optional non-financial visual preferences input. No result, RNG, balance, bet request or response was overridden."
+  },
+  "productionWagers": 0,
+  "privateProviderRngVerified": false
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "superwin/m40-exact-operator-law-audit/v1",
+  "stopCombinations": "7962624",
+  "symbolCounts": {
+    "seven": 4,
+    "bell": 3,
+    "grapes": 3,
+    "watermelon": 3,
+    "cherry": 3,
+    "orange": 3,
+    "plum": 3,
+    "lemon": 2
+  },
+  "expectedLineCoefficient": {
+    "numerator": "105685",
+    "denominator": "248832"
+  },
+  "expectedWheelMultiplier": {
+    "numerator": "41",
+    "denominator": "18"
+  },
+  "theoreticalReturn": {
+    "numerator": "4333085",
+    "denominator": "4478976"
+  },
+  "theoreticalReturnPercent": 96.74275995227481,
+  "maximumWinTimesStake": 2500,
+  "capRequired": false,
+  "rejectedCandidateWheelWeights": [
+    3,
+    3,
+    4,
+    5,
+    6
+  ],
+  "rejectedCandidateReturn": {
+    "numerator": "7503635",
+    "denominator": "5225472"
+  },
+  "method": "Exact marginal enumeration with linearity over40 verified lines; uniform independent24-stop reels and independent weighted wheel.",
+  "providerPrivateRngVerified": false,
+  "observedProbabilityEvidence": false
+}

@@ -1,0 +1,7844 @@
+{
+  "schema": "superwin/m40-public-reference/v1",
+  "title": "Multi Hot40",
+  "observedAtUTC": "2026-11-30T00:38:40.646Z",
+  "officialProductURL": "https://www.smartsoftgaming.com/games/multi-hot-40",
+  "officialDemoURL": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot40&Token=DEMO&PortalName=demo",
+  "sourceWorkflow": "https://github.com/lacasoadmine-star/https-github.com-new/actions/runs/46330071840",
+  "sourceCommit": "11a78548843c43bc1f1d777ac75e3879ad1a6135",
+  "resources": [
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Images/background.png",
+      "bytes": 1797452,
+      "sha256": "87b4e66861db2f1740601f8638a9c0a1d8ddb4f6b81c139272871d38639819c5",
+      "dimensions": {
+        "width": 2470,
+        "height": 1220
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Images/Sprites/Images-0.json",
+      "bytes": 8357,
+      "sha256": "f870b8f55e203697f50331a3463b2715dba630f7219495ea0ce109c8459104ce",
+      "atlasSize": {
+        "w": 2048,
+        "h": 2047
+      },
+      "visualFrames": [
+        {
+          "name": "AutoPlay/ButtonActive",
+          "frame": {
+            "x": 1938,
+            "y": 1843,
+            "w": 124,
+            "h": 79
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 124,
+            "h": 79
+          },
+          "sourceSize": {
+            "w": 124,
+            "h": 79
+          }
+        },
+        {
+          "name": "AutoPlay/CheckboxIcon",
+          "frame": {
+            "x": 946,
+            "y": 1913,
+            "w": 49,
+            "h": 48
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 14,
+            "w": 49,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 75,
+            "h": 75
+          }
+        },
+        {
+          "name": "AutoPlay/Popup",
+          "frame": {
+            "x": 996,
+            "y": 1258,
+            "w": 743,
+            "h": 733
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 743,
+            "h": 733
+          },
+          "sourceSize": {
+            "w": 743,
+            "h": 733
+          }
+        },
+        {
+          "name": "AutoPlay/Spin",
+          "frame": {
+            "x": 1783,
+            "y": 761,
+            "w": 267,
+            "h": 264
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 6,
+            "w": 267,
+            "h": 264
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "Box/0",
+          "frame": {
+            "x": 1783,
+            "y": 1030,
+            "w": 225,
+            "h": 264
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 141,
+            "y": 132,
+            "w": 225,
+            "h": 264
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Background",
+          "frame": {
+            "x": 1,
+            "y": 1098,
+            "w": 993,
+            "h": 813
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 243,
+            "w": 993,
+            "h": 813
+          },
+          "sourceSize": {
+            "w": 993,
+            "h": 1056
+          }
+        },
+        {
+          "name": "Box/Line/1",
+          "frame": {
+            "x": 1,
+            "y": 1913,
+            "w": 758,
+            "h": 12
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 62,
+            "w": 758,
+            "h": 12
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/2",
+          "frame": {
+            "x": 1,
+            "y": 1913,
+            "w": 758,
+            "h": 12
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 251,
+            "w": 758,
+            "h": 12
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/3",
+          "frame": {
+            "x": 1,
+            "y": 1913,
+            "w": 758,
+            "h": 12
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 441,
+            "w": 758,
+            "h": 12
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/4",
+          "frame": {
+            "x": 1,
+            "y": 1913,
+            "w": 758,
+            "h": 12
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 631,
+            "w": 758,
+            "h": 12
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/8",
+          "frame": {
+            "x": 1741,
+            "y": 1258,
+            "w": 758,
+            "h": 195
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 448,
+            "w": 758,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/9",
+          "frame": {
+            "x": 1741,
+            "y": 1258,
+            "w": 758,
+            "h": 195
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 258,
+            "w": 758,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/14",
+          "frame": {
+            "x": 1783,
+            "y": 1,
+            "w": 758,
+            "h": 212
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 436,
+            "w": 758,
+            "h": 212
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/15",
+          "frame": {
+            "x": 1783,
+            "y": 1,
+            "w": 758,
+            "h": 212
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 246,
+            "w": 758,
+            "h": 212
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Buttons/Bet",
+          "frame": {
+            "x": 810,
+            "y": 1913,
+            "w": 133,
+            "h": 134
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 133,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 133,
+            "h": 134
+          }
+        },
+        {
+          "name": "Buttons/MenuActive",
+          "frame": {
+            "x": 1997,
+            "y": 1,
+            "w": 48,
+            "h": 33
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 33
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 33
+          }
+        },
+        {
+          "name": "Buttons/MenuHover",
+          "frame": {
+            "x": 1997,
+            "y": 1,
+            "w": 48,
+            "h": 33
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 33
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 33
+          }
+        },
+        {
+          "name": "Buttons/QuickPlayHover",
+          "frame": {
+            "x": 996,
+            "y": 1098,
+            "w": 84,
+            "h": 99
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 84,
+            "h": 99
+          },
+          "sourceSize": {
+            "w": 84,
+            "h": 99
+          }
+        },
+        {
+          "name": "Buttons/SoundOff",
+          "frame": {
+            "x": 946,
+            "y": 1964,
+            "w": 48,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 38
+          }
+        },
+        {
+          "name": "Buttons/SoundOnActive",
+          "frame": {
+            "x": 996,
+            "y": 1199,
+            "w": 38,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 38,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 38
+          }
+        },
+        {
+          "name": "Buttons/SoundOnHover",
+          "frame": {
+            "x": 996,
+            "y": 1199,
+            "w": 38,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 38,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 38
+          }
+        },
+        {
+          "name": "Double/Background",
+          "frame": {
+            "x": 1082,
+            "y": 1,
+            "w": 1255,
+            "h": 699
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1255,
+            "h": 699
+          },
+          "sourceSize": {
+            "w": 1255,
+            "h": 699
+          }
+        },
+        {
+          "name": "Intro/Button",
+          "frame": {
+            "x": 1938,
+            "y": 1257,
+            "w": 291,
+            "h": 109
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 291,
+            "h": 109
+          },
+          "sourceSize": {
+            "w": 291,
+            "h": 109
+          }
+        },
+        {
+          "name": "Intro/ButtonActive",
+          "frame": {
+            "x": 1938,
+            "y": 1550,
+            "w": 291,
+            "h": 109
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 291,
+            "h": 109
+          },
+          "sourceSize": {
+            "w": 291,
+            "h": 109
+          }
+        },
+        {
+          "name": "Intro/ButtonHover",
+          "frame": {
+            "x": 1938,
+            "y": 1550,
+            "w": 291,
+            "h": 109
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 291,
+            "h": 109
+          },
+          "sourceSize": {
+            "w": 291,
+            "h": 109
+          }
+        },
+        {
+          "name": "Lines/0",
+          "frame": {
+            "x": 527,
+            "y": 2017,
+            "w": 29,
+            "h": 34
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 14,
+            "w": 29,
+            "h": 34
+          },
+          "sourceSize": {
+            "w": 63,
+            "h": 63
+          }
+        },
+        {
+          "name": "Lines/1",
+          "frame": {
+            "x": 2019,
+            "y": 1878,
+            "w": 28,
+            "h": 32
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 15,
+            "w": 28,
+            "h": 32
+          },
+          "sourceSize": {
+            "w": 63,
+            "h": 63
+          }
+        },
+        {
+          "name": "Lines/2",
+          "frame": {
+            "x": 563,
+            "y": 2017,
+            "w": 29,
+            "h": 30
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 16,
+            "w": 29,
+            "h": 30
+          },
+          "sourceSize": {
+            "w": 63,
+            "h": 63
+          }
+        },
+        {
+          "name": "Lines/3",
+          "frame": {
+            "x": 946,
+            "y": 2003,
+            "w": 30,
+            "h": 27
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 16,
+            "y": 19,
+            "w": 30,
+            "h": 27
+          },
+          "sourceSize": {
+            "w": 63,
+            "h": 63
+          }
+        },
+        {
+          "name": "Lines/4",
+          "frame": {
+            "x": 2019,
+            "y": 1912,
+            "w": 28,
+            "h": 32
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 15,
+            "w": 28,
+            "h": 32
+          },
+          "sourceSize": {
+            "w": 63,
+            "h": 63
+          }
+        },
+        {
+          "name": "Lines/5",
+          "frame": {
+            "x": 2019,
+            "y": 1843,
+            "w": 28,
+            "h": 33
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 18,
+            "y": 17,
+            "w": 28,
+            "h": 33
+          },
+          "sourceSize": {
+            "w": 63,
+            "h": 63
+          }
+        },
+        {
+          "name": "Lines/6",
+          "frame": {
+            "x": 1938,
+            "y": 1969,
+            "w": 26,
+            "h": 34
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 18,
+            "y": 16,
+            "w": 26,
+            "h": 34
+          },
+          "sourceSize": {
+            "w": 63,
+            "h": 63
+          }
+        },
+        {
+          "name": "Multiplier/BlurLight",
+          "frame": {
+            "x": 1,
+            "y": 1,
+            "w": 1079,
+            "h": 1095
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 43,
+            "y": 35,
+            "w": 1079,
+            "h": 1095
+          },
+          "sourceSize": {
+            "w": 1164,
+            "h": 1164
+          }
+        },
+        {
+          "name": "QuickPlay/CancelHover",
+          "frame": {
+            "x": 1,
+            "y": 1927,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 524,
+            "h": 108
+          }
+        },
+        {
+          "name": "Start/FooterWin",
+          "frame": {
+            "x": 527,
+            "y": 1927,
+            "w": 281,
+            "h": 88
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 281,
+            "h": 88
+          },
+          "sourceSize": {
+            "w": 281,
+            "h": 88
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Images/Sprites/Images-0.png",
+      "bytes": 1391580,
+      "sha256": "37589246a6de1852b0eab8492bc15c352fde9fdb26f9cc088d14ecc59b75d3dd",
+      "dimensions": {
+        "width": 2048,
+        "height": 2047
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Images/Sprites/Images-1.json",
+      "bytes": 7801,
+      "sha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705",
+      "atlasSize": {
+        "w": 1988,
+        "h": 2031
+      },
+      "visualFrames": [
+        {
+          "name": "AutoPlay/CheckboxIconActive",
+          "frame": {
+            "x": 1856,
+            "y": 609,
+            "w": 73,
+            "h": 75
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 73,
+            "h": 75
+          },
+          "sourceSize": {
+            "w": 75,
+            "h": 75
+          }
+        },
+        {
+          "name": "AutoPlay/CloseHover",
+          "frame": {
+            "x": 1856,
+            "y": 525,
+            "w": 81,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 82
+          }
+        },
+        {
+          "name": "AutoPlay/Line",
+          "frame": {
+            "x": 1841,
+            "y": 1,
+            "w": 686,
+            "h": 13
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 686,
+            "h": 13
+          },
+          "sourceSize": {
+            "w": 686,
+            "h": 13
+          }
+        },
+        {
+          "name": "Bets/Up",
+          "frame": {
+            "x": 1033,
+            "y": 1098,
+            "w": 29,
+            "h": 21
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 29,
+            "h": 21
+          },
+          "sourceSize": {
+            "w": 29,
+            "h": 21
+          }
+        },
+        {
+          "name": "Box/Line/5",
+          "frame": {
+            "x": 1033,
+            "y": 1836,
+            "w": 757,
+            "h": 194
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 62,
+            "w": 757,
+            "h": 194
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/12",
+          "frame": {
+            "x": 1081,
+            "y": 1,
+            "w": 758,
+            "h": 212
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 246,
+            "w": 758,
+            "h": 212
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/13",
+          "frame": {
+            "x": 1081,
+            "y": 1,
+            "w": 758,
+            "h": 212
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 436,
+            "w": 758,
+            "h": 212
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/16",
+          "frame": {
+            "x": 617,
+            "y": 1098,
+            "w": 757,
+            "h": 211
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 57,
+            "w": 757,
+            "h": 211
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/18",
+          "frame": {
+            "x": 1081,
+            "y": 215,
+            "w": 758,
+            "h": 207
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 251,
+            "w": 758,
+            "h": 207
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/19",
+          "frame": {
+            "x": 1081,
+            "y": 215,
+            "w": 758,
+            "h": 207
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 441,
+            "w": 758,
+            "h": 207
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/24",
+          "frame": {
+            "x": 1081,
+            "y": 1036,
+            "w": 758,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 251,
+            "w": 758,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/25",
+          "frame": {
+            "x": 1081,
+            "y": 1036,
+            "w": 758,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 441,
+            "w": 758,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/26",
+          "frame": {
+            "x": 1793,
+            "y": 1233,
+            "w": 758,
+            "h": 194
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 69,
+            "w": 758,
+            "h": 194
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/27",
+          "frame": {
+            "x": 1033,
+            "y": 1639,
+            "w": 758,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 258,
+            "w": 758,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/28",
+          "frame": {
+            "x": 1033,
+            "y": 1639,
+            "w": 758,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 448,
+            "w": 758,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/29",
+          "frame": {
+            "x": 830,
+            "y": 1098,
+            "w": 758,
+            "h": 201
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 62,
+            "w": 758,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/30",
+          "frame": {
+            "x": 1081,
+            "y": 424,
+            "w": 758,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 251,
+            "w": 758,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/31",
+          "frame": {
+            "x": 1081,
+            "y": 424,
+            "w": 758,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 441,
+            "w": 758,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/32",
+          "frame": {
+            "x": 1033,
+            "y": 1233,
+            "w": 758,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 62,
+            "w": 758,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/33",
+          "frame": {
+            "x": 1081,
+            "y": 628,
+            "w": 758,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 251,
+            "w": 758,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/34",
+          "frame": {
+            "x": 1081,
+            "y": 628,
+            "w": 758,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 441,
+            "w": 758,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/35",
+          "frame": {
+            "x": 1033,
+            "y": 1436,
+            "w": 758,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 62,
+            "w": 758,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/36",
+          "frame": {
+            "x": 1081,
+            "y": 832,
+            "w": 758,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 441,
+            "w": 758,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Buttons/DoubleTake",
+          "frame": {
+            "x": 1856,
+            "y": 413,
+            "w": 110,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 110,
+            "h": 110
+          }
+        },
+        {
+          "name": "Buttons/DoubleTakeDisabled1",
+          "frame": {
+            "x": 1856,
+            "y": 295,
+            "w": 116,
+            "h": 115
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 2,
+            "w": 116,
+            "h": 115
+          },
+          "sourceSize": {
+            "w": 119,
+            "h": 119
+          }
+        },
+        {
+          "name": "Buttons/QuickPlayActive",
+          "frame": {
+            "x": 527,
+            "y": 1872,
+            "w": 82,
+            "h": 96
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 82,
+            "h": 96
+          },
+          "sourceSize": {
+            "w": 84,
+            "h": 99
+          }
+        },
+        {
+          "name": "Buttons/QuickPlayTurbo",
+          "frame": {
+            "x": 527,
+            "y": 1872,
+            "w": 82,
+            "h": 96
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 82,
+            "h": 96
+          },
+          "sourceSize": {
+            "w": 84,
+            "h": 99
+          }
+        },
+        {
+          "name": "Buttons/SoundOffActive",
+          "frame": {
+            "x": 1792,
+            "y": 1993,
+            "w": 48,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 38
+          }
+        },
+        {
+          "name": "Buttons/SoundOffDisabled",
+          "frame": {
+            "x": 1792,
+            "y": 1993,
+            "w": 48,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 38
+          }
+        },
+        {
+          "name": "Buttons/SoundOffHover",
+          "frame": {
+            "x": 1792,
+            "y": 1993,
+            "w": 48,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 38
+          }
+        },
+        {
+          "name": "Double/CloseActive",
+          "frame": {
+            "x": 1856,
+            "y": 525,
+            "w": 81,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 82
+          }
+        },
+        {
+          "name": "Double/CloseHover",
+          "frame": {
+            "x": 1856,
+            "y": 525,
+            "w": 81,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 82
+          }
+        },
+        {
+          "name": "Double/Take",
+          "frame": {
+            "x": 1856,
+            "y": 1,
+            "w": 292,
+            "h": 107
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 8,
+            "w": 292,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 292,
+            "h": 115
+          }
+        },
+        {
+          "name": "Gift/Popup",
+          "frame": {
+            "x": 1,
+            "y": 1098,
+            "w": 614,
+            "h": 772
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 614,
+            "h": 772
+          },
+          "sourceSize": {
+            "w": 614,
+            "h": 772
+          }
+        },
+        {
+          "name": "Multiplier/Blur",
+          "frame": {
+            "x": 1,
+            "y": 1,
+            "w": 1078,
+            "h": 1095
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 43,
+            "y": 35,
+            "w": 1078,
+            "h": 1095
+          },
+          "sourceSize": {
+            "w": 1164,
+            "h": 1164
+          }
+        },
+        {
+          "name": "QuickPlay/Cancel",
+          "frame": {
+            "x": 1,
+            "y": 1872,
+            "w": 524,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 524,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 524,
+            "h": 108
+          }
+        },
+        {
+          "name": "QuickPlay/CloseHover",
+          "frame": {
+            "x": 1856,
+            "y": 525,
+            "w": 81,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 82
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Images/Sprites/Images-1.png",
+      "bytes": 1161790,
+      "sha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+      "dimensions": {
+        "width": 1988,
+        "height": 2031
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Images/Sprites/Images-2.json",
+      "bytes": 21836,
+      "sha256": "81b7c85c802979ac789eaab019423469a9cf55902956b3c2985cfcdaf23d9a16",
+      "atlasSize": {
+        "w": 1973,
+        "h": 2020
+      },
+      "visualFrames": [
+        {
+          "name": "AutoPlay/Button",
+          "frame": {
+            "x": 995,
+            "y": 1789,
+            "w": 122,
+            "h": 77
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 122,
+            "h": 77
+          },
+          "sourceSize": {
+            "w": 122,
+            "h": 77
+          }
+        },
+        {
+          "name": "AutoPlay/Checkbox",
+          "frame": {
+            "x": 1610,
+            "y": 1081,
+            "w": 93,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 93,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 97,
+            "h": 75
+          }
+        },
+        {
+          "name": "AutoPlay/CheckboxActive",
+          "frame": {
+            "x": 1587,
+            "y": 1906,
+            "w": 90,
+            "h": 59
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 90,
+            "h": 59
+          },
+          "sourceSize": {
+            "w": 97,
+            "h": 75
+          }
+        },
+        {
+          "name": "AutoPlay/Close",
+          "frame": {
+            "x": 1782,
+            "y": 1081,
+            "w": 58,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 18,
+            "w": 58,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 82
+          }
+        },
+        {
+          "name": "AutoPlay/Input",
+          "frame": {
+            "x": 1648,
+            "y": 1906,
+            "w": 229,
+            "h": 85
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 2,
+            "w": 229,
+            "h": 85
+          },
+          "sourceSize": {
+            "w": 229,
+            "h": 90
+          }
+        },
+        {
+          "name": "AutoPlay/InputActive",
+          "frame": {
+            "x": 1610,
+            "y": 994,
+            "w": 230,
+            "h": 85
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 2,
+            "w": 230,
+            "h": 85
+          },
+          "sourceSize": {
+            "w": 230,
+            "h": 90
+          }
+        },
+        {
+          "name": "AutoPlay/SaveHover",
+          "frame": {
+            "x": 553,
+            "y": 1185,
+            "w": 412,
+            "h": 102
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 412,
+            "h": 102
+          }
+        },
+        {
+          "name": "Bets/Button",
+          "frame": {
+            "x": 429,
+            "y": 1080,
+            "w": 583,
+            "h": 122
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 0,
+            "w": 583,
+            "h": 122
+          },
+          "sourceSize": {
+            "w": 613,
+            "h": 122
+          }
+        },
+        {
+          "name": "Bets/ButtonActive",
+          "frame": {
+            "x": 481,
+            "y": 1665,
+            "w": 581,
+            "h": 122
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 16,
+            "y": 0,
+            "w": 581,
+            "h": 122
+          },
+          "sourceSize": {
+            "w": 613,
+            "h": 122
+          }
+        },
+        {
+          "name": "Bets/ButtonOld",
+          "frame": {
+            "x": 1968,
+            "y": 337,
+            "w": 3,
+            "h": 3
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 3
+          },
+          "sourceSize": {
+            "w": 582,
+            "h": 123
+          }
+        },
+        {
+          "name": "Bets/Down",
+          "frame": {
+            "x": 161,
+            "y": 1974,
+            "w": 29,
+            "h": 20
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 29,
+            "h": 20
+          },
+          "sourceSize": {
+            "w": 29,
+            "h": 20
+          }
+        },
+        {
+          "name": "Bets/Popup",
+          "frame": {
+            "x": 1367,
+            "y": 1157,
+            "w": 591,
+            "h": 616
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 11,
+            "y": 9,
+            "w": 591,
+            "h": 616
+          },
+          "sourceSize": {
+            "w": 613,
+            "h": 634
+          }
+        },
+        {
+          "name": "Box/4",
+          "frame": {
+            "x": 1367,
+            "y": 1775,
+            "w": 218,
+            "h": 244
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 146,
+            "y": 142,
+            "w": 218,
+            "h": 244
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/6",
+          "frame": {
+            "x": 657,
+            "y": 1185,
+            "w": 197,
+            "h": 263
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 156,
+            "y": 134,
+            "w": 197,
+            "h": 263
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Blur/2",
+          "frame": {
+            "x": 481,
+            "y": 1789,
+            "w": 228,
+            "h": 248
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 141,
+            "y": 136,
+            "w": 228,
+            "h": 248
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Blur/5",
+          "frame": {
+            "x": 731,
+            "y": 1789,
+            "w": 214,
+            "h": 262
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 148,
+            "y": 131,
+            "w": 214,
+            "h": 262
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Blur/6",
+          "frame": {
+            "x": 1,
+            "y": 1691,
+            "w": 196,
+            "h": 278
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 157,
+            "y": 124,
+            "w": 196,
+            "h": 278
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Line/10",
+          "frame": {
+            "x": 1098,
+            "y": 407,
+            "w": 758,
+            "h": 194
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 69,
+            "w": 758,
+            "h": 194
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/20",
+          "frame": {
+            "x": 1098,
+            "y": 1,
+            "w": 758,
+            "h": 207
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 436,
+            "w": 758,
+            "h": 207
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/21",
+          "frame": {
+            "x": 1098,
+            "y": 1,
+            "w": 758,
+            "h": 207
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 246,
+            "w": 758,
+            "h": 207
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/23",
+          "frame": {
+            "x": 1098,
+            "y": 799,
+            "w": 757,
+            "h": 193
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 62,
+            "w": 757,
+            "h": 193
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/37",
+          "frame": {
+            "x": 1098,
+            "y": 603,
+            "w": 758,
+            "h": 194
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 62,
+            "w": 758,
+            "h": 194
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/38",
+          "frame": {
+            "x": 1098,
+            "y": 210,
+            "w": 758,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 448,
+            "w": 758,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Buttons/AutoDouble",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/AutoDoubleActive",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/AutoDoubleDisabled",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/AutoDoubleHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/AutoPlayStopDisabled",
+          "frame": {
+            "x": 922,
+            "y": 1185,
+            "w": 137,
+            "h": 137
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 3,
+            "w": 137,
+            "h": 137
+          },
+          "sourceSize": {
+            "w": 141,
+            "h": 141
+          }
+        },
+        {
+          "name": "Buttons/BetDisabled",
+          "frame": {
+            "x": 922,
+            "y": 1324,
+            "w": 133,
+            "h": 134
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 133,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 133,
+            "h": 134
+          }
+        },
+        {
+          "name": "Buttons/BuyBonus",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/BuyBonusActive",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/BuyBonusDisabled",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/BuyBonusHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/Double",
+          "frame": {
+            "x": 1858,
+            "y": 1,
+            "w": 111,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 111,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 111,
+            "h": 110
+          }
+        },
+        {
+          "name": "Buttons/DoubleActive",
+          "frame": {
+            "x": 1858,
+            "y": 1,
+            "w": 111,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 111,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 111,
+            "h": 110
+          }
+        },
+        {
+          "name": "Buttons/DoubleDisabled",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/DoubleHover",
+          "frame": {
+            "x": 1858,
+            "y": 113,
+            "w": 111,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 111,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 111,
+            "h": 110
+          }
+        },
+        {
+          "name": "Buttons/DoubleTakeActive",
+          "frame": {
+            "x": 1858,
+            "y": 225,
+            "w": 110,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 110,
+            "h": 110
+          }
+        },
+        {
+          "name": "Buttons/DoubleTakeDisabled",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/DoubleTakeHover",
+          "frame": {
+            "x": 1858,
+            "y": 225,
+            "w": 110,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 110,
+            "h": 110
+          }
+        },
+        {
+          "name": "Buttons/Menu",
+          "frame": {
+            "x": 80,
+            "y": 1974,
+            "w": 48,
+            "h": 33
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 33
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 33
+          }
+        },
+        {
+          "name": "Buttons/MenuDisabled",
+          "frame": {
+            "x": 80,
+            "y": 1974,
+            "w": 48,
+            "h": 33
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 33
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 33
+          }
+        },
+        {
+          "name": "Buttons/QuickPlay",
+          "frame": {
+            "x": 1705,
+            "y": 1081,
+            "w": 61,
+            "h": 75
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 18,
+            "w": 61,
+            "h": 75
+          },
+          "sourceSize": {
+            "w": 84,
+            "h": 99
+          }
+        },
+        {
+          "name": "Buttons/QuickPlayDisabled",
+          "frame": {
+            "x": 1705,
+            "y": 1081,
+            "w": 61,
+            "h": 75
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 18,
+            "w": 61,
+            "h": 75
+          },
+          "sourceSize": {
+            "w": 84,
+            "h": 99
+          }
+        },
+        {
+          "name": "Buttons/QuickPlayRespinOn",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/QuickPlayRespinOnHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskBet",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskBetActive",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskBetDisabled",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskBetHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskGame",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskGameActive",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskGameDisabled",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskGameHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskGameOn",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskGameOnDisabled",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/RiskGameOnHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Buttons/SoundOnDisabled",
+          "frame": {
+            "x": 40,
+            "y": 1974,
+            "w": 39,
+            "h": 38
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 39,
+            "h": 38
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 38
+          }
+        },
+        {
+          "name": "Buttons/Spin",
+          "frame": {
+            "x": 657,
+            "y": 1384,
+            "w": 255,
+            "h": 255
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 12,
+            "w": 255,
+            "h": 255
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "Buttons/SpinDisabled",
+          "frame": {
+            "x": 657,
+            "y": 1384,
+            "w": 255,
+            "h": 255
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 12,
+            "w": 255,
+            "h": 255
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "BuyBonus/0",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/Bets",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/BetsMinus",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/BetsMinusHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/BetsPlus",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/BetsPlusHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/BuyBonus",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/BuyBonusActive",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/BuyBonusDisabled",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/BuyBonusHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/Close",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/CloseHover",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "BuyBonus/Popup",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Double/BlackHover",
+          "frame": {
+            "x": 1587,
+            "y": 1775,
+            "w": 370,
+            "h": 129
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 370,
+            "h": 129
+          },
+          "sourceSize": {
+            "w": 370,
+            "h": 129
+          }
+        },
+        {
+          "name": "Double/Card/Ace_Clubs",
+          "frame": {
+            "x": 1367,
+            "y": 994,
+            "w": 160,
+            "h": 241
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 27,
+            "y": 35,
+            "w": 160,
+            "h": 241
+          },
+          "sourceSize": {
+            "w": 214,
+            "h": 311
+          }
+        },
+        {
+          "name": "Double/Card/Hidden",
+          "frame": {
+            "x": 199,
+            "y": 1691,
+            "w": 194,
+            "h": 282
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 282
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 282
+          }
+        },
+        {
+          "name": "Double/Close",
+          "frame": {
+            "x": 1782,
+            "y": 1081,
+            "w": 58,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 18,
+            "w": 58,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 82
+          }
+        },
+        {
+          "name": "Double/TakeActive",
+          "frame": {
+            "x": 1857,
+            "y": 863,
+            "w": 292,
+            "h": 115
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 292,
+            "h": 115
+          },
+          "sourceSize": {
+            "w": 292,
+            "h": 115
+          }
+        },
+        {
+          "name": "Double/TakeHover",
+          "frame": {
+            "x": 1857,
+            "y": 863,
+            "w": 292,
+            "h": 115
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 292,
+            "h": 115
+          },
+          "sourceSize": {
+            "w": 292,
+            "h": 115
+          }
+        },
+        {
+          "name": "FreeSpin/Counter",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "FreeSpin/Extra",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "FreeSpin/Multiplier",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "FreeSpin/Popup",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "FreeSpin/Start",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Intro/Popup",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Lines/7",
+          "frame": {
+            "x": 130,
+            "y": 1974,
+            "w": 29,
+            "h": 32
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 15,
+            "w": 29,
+            "h": 32
+          },
+          "sourceSize": {
+            "w": 63,
+            "h": 63
+          }
+        },
+        {
+          "name": "Multiplier/Background",
+          "frame": {
+            "x": 1098,
+            "y": 994,
+            "w": 978,
+            "h": 267
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 171,
+            "y": 5,
+            "w": 978,
+            "h": 267
+          },
+          "sourceSize": {
+            "w": 1320,
+            "h": 1320
+          }
+        },
+        {
+          "name": "Multiplier/Light",
+          "frame": {
+            "x": 1,
+            "y": 1,
+            "w": 1077,
+            "h": 1095
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 44,
+            "y": 35,
+            "w": 1077,
+            "h": 1095
+          },
+          "sourceSize": {
+            "w": 1164,
+            "h": 1164
+          }
+        },
+        {
+          "name": "QuickPlay/Close",
+          "frame": {
+            "x": 1782,
+            "y": 1081,
+            "w": 58,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 18,
+            "w": 58,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 82
+          }
+        },
+        {
+          "name": "QuickPlay/Confirm",
+          "frame": {
+            "x": 553,
+            "y": 1080,
+            "w": 524,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 524,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 524,
+            "h": 108
+          }
+        },
+        {
+          "name": "QuickPlay/ConfirmHover",
+          "frame": {
+            "x": 1858,
+            "y": 337,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 524,
+            "h": 108
+          }
+        },
+        {
+          "name": "QuickPlay/IconActive",
+          "frame": {
+            "x": 1,
+            "y": 1974,
+            "w": 37,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 37,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 37,
+            "h": 42
+          }
+        },
+        {
+          "name": "QuickPlay/Popup",
+          "frame": {
+            "x": 1,
+            "y": 1080,
+            "w": 609,
+            "h": 426
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 609,
+            "h": 426
+          },
+          "sourceSize": {
+            "w": 609,
+            "h": 426
+          }
+        },
+        {
+          "name": "Start/Default",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Start/Footer",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Start/FooterBalance",
+          "frame": {
+            "x": 395,
+            "y": 1691,
+            "w": 270,
+            "h": 84
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 270,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 270,
+            "h": 84
+          }
+        },
+        {
+          "name": "Start/FooterBet",
+          "frame": {
+            "x": 395,
+            "y": 1691,
+            "w": 270,
+            "h": 84
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 270,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 270,
+            "h": 84
+          }
+        },
+        {
+          "name": "Start/logo",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/0",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/1",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/2",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/3",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/4",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/5",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/6",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/7",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/8",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/9",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Number/Dot",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        },
+        {
+          "name": "Win/Popup",
+          "frame": {
+            "x": 1971,
+            "y": 1,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Images/Sprites/Images-2.png",
+      "bytes": 1595876,
+      "sha256": "b2a77b5f878edc3ea2c6b357934d9d4132a67f6c3ae2f6dc455cccbdfae415b2",
+      "dimensions": {
+        "width": 1973,
+        "height": 2020
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Images/Sprites/Images-3.json",
+      "bytes": 10105,
+      "sha256": "d8d4b8bbd514fa488e22f82a000cd38ccc3d821c8af8568223861eac873eee17",
+      "atlasSize": {
+        "w": 2036,
+        "h": 1880
+      },
+      "visualFrames": [
+        {
+          "name": "AutoPlay/Error",
+          "frame": {
+            "x": 1,
+            "y": 1807,
+            "w": 234,
+            "h": 72
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 234,
+            "h": 72
+          },
+          "sourceSize": {
+            "w": 234,
+            "h": 72
+          }
+        },
+        {
+          "name": "AutoPlay/Save",
+          "frame": {
+            "x": 1,
+            "y": 1703,
+            "w": 412,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 412,
+            "h": 102
+          }
+        },
+        {
+          "name": "Box/1",
+          "frame": {
+            "x": 1769,
+            "y": 1064,
+            "w": 217,
+            "h": 243
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 146,
+            "y": 141,
+            "w": 217,
+            "h": 243
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/2",
+          "frame": {
+            "x": 1260,
+            "y": 1321,
+            "w": 230,
+            "h": 235
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 140,
+            "y": 145,
+            "w": 230,
+            "h": 235
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/3",
+          "frame": {
+            "x": 1753,
+            "y": 1309,
+            "w": 232,
+            "h": 209
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 139,
+            "y": 160,
+            "w": 232,
+            "h": 209
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/5",
+          "frame": {
+            "x": 1263,
+            "y": 1558,
+            "w": 214,
+            "h": 248
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 148,
+            "y": 140,
+            "w": 214,
+            "h": 248
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/7",
+          "frame": {
+            "x": 1041,
+            "y": 1617,
+            "w": 220,
+            "h": 243
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 144,
+            "y": 143,
+            "w": 220,
+            "h": 243
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Blur/0",
+          "frame": {
+            "x": 761,
+            "y": 1474,
+            "w": 224,
+            "h": 278
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 142,
+            "y": 123,
+            "w": 224,
+            "h": 278
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Blur/1",
+          "frame": {
+            "x": 1041,
+            "y": 1358,
+            "w": 217,
+            "h": 257
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 146,
+            "y": 132,
+            "w": 217,
+            "h": 257
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Blur/3",
+          "frame": {
+            "x": 1492,
+            "y": 1446,
+            "w": 232,
+            "h": 223
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 139,
+            "y": 151,
+            "w": 232,
+            "h": 223
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Blur/4",
+          "frame": {
+            "x": 1034,
+            "y": 1098,
+            "w": 217,
+            "h": 258
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 146,
+            "y": 133,
+            "w": 217,
+            "h": 258
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Blur/7",
+          "frame": {
+            "x": 1510,
+            "y": 1064,
+            "w": 218,
+            "h": 257
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 145,
+            "y": 134,
+            "w": 218,
+            "h": 257
+          },
+          "sourceSize": {
+            "w": 500,
+            "h": 500
+          }
+        },
+        {
+          "name": "Box/Line/6",
+          "frame": {
+            "x": 1840,
+            "y": 1,
+            "w": 758,
+            "h": 195
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 251,
+            "w": 758,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/7",
+          "frame": {
+            "x": 1840,
+            "y": 1,
+            "w": 758,
+            "h": 195
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 441,
+            "w": 758,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/11",
+          "frame": {
+            "x": 1,
+            "y": 1490,
+            "w": 758,
+            "h": 211
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 57,
+            "w": 758,
+            "h": 211
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/17",
+          "frame": {
+            "x": 1080,
+            "y": 391,
+            "w": 758,
+            "h": 206
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 62,
+            "w": 758,
+            "h": 206
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/22",
+          "frame": {
+            "x": 1080,
+            "y": 599,
+            "w": 758,
+            "h": 206
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 66,
+            "y": 57,
+            "w": 758,
+            "h": 206
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/39",
+          "frame": {
+            "x": 1080,
+            "y": 1,
+            "w": 756,
+            "h": 388
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 70,
+            "w": 756,
+            "h": 388
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Box/Line/40",
+          "frame": {
+            "x": 1,
+            "y": 1098,
+            "w": 757,
+            "h": 390
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 246,
+            "w": 757,
+            "h": 390
+          },
+          "sourceSize": {
+            "w": 888,
+            "h": 704
+          }
+        },
+        {
+          "name": "Buttons/AutoPlay",
+          "frame": {
+            "x": 1869,
+            "y": 1520,
+            "w": 136,
+            "h": 135
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 6,
+            "w": 136,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 141,
+            "h": 141
+          }
+        },
+        {
+          "name": "Buttons/AutoPlayActive",
+          "frame": {
+            "x": 1622,
+            "y": 1671,
+            "w": 136,
+            "h": 135
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 6,
+            "w": 136,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 141,
+            "h": 141
+          }
+        },
+        {
+          "name": "Buttons/AutoPlayDisabled",
+          "frame": {
+            "x": 1759,
+            "y": 1663,
+            "w": 136,
+            "h": 135
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 6,
+            "w": 136,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 141,
+            "h": 141
+          }
+        },
+        {
+          "name": "Buttons/AutoPlayHover",
+          "frame": {
+            "x": 1622,
+            "y": 1671,
+            "w": 136,
+            "h": 135
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 6,
+            "w": 136,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 141,
+            "h": 141
+          }
+        },
+        {
+          "name": "Buttons/AutoPlayStop",
+          "frame": {
+            "x": 1479,
+            "y": 1671,
+            "w": 141,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 141,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 141,
+            "h": 141
+          }
+        },
+        {
+          "name": "Buttons/AutoPlayStopActive",
+          "frame": {
+            "x": 1726,
+            "y": 1520,
+            "w": 141,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 141,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 141,
+            "h": 141
+          }
+        },
+        {
+          "name": "Buttons/AutoPlayStopHover",
+          "frame": {
+            "x": 1726,
+            "y": 1520,
+            "w": 141,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 141,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 141,
+            "h": 141
+          }
+        },
+        {
+          "name": "Buttons/BetActive",
+          "frame": {
+            "x": 1896,
+            "y": 1658,
+            "w": 133,
+            "h": 134
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 133,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 133,
+            "h": 134
+          }
+        },
+        {
+          "name": "Buttons/BetHover",
+          "frame": {
+            "x": 1896,
+            "y": 1658,
+            "w": 133,
+            "h": 134
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 133,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 133,
+            "h": 134
+          }
+        },
+        {
+          "name": "Buttons/SoundOn",
+          "frame": {
+            "x": 237,
+            "y": 1807,
+            "w": 38,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 38,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 38
+          }
+        },
+        {
+          "name": "Buttons/SpinActive",
+          "frame": {
+            "x": 1080,
+            "y": 807,
+            "w": 255,
+            "h": 255
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 12,
+            "w": 255,
+            "h": 255
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "Buttons/SpinHover",
+          "frame": {
+            "x": 1080,
+            "y": 807,
+            "w": 255,
+            "h": 255
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 12,
+            "w": 255,
+            "h": 255
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "Buttons/SpinStop",
+          "frame": {
+            "x": 1337,
+            "y": 807,
+            "w": 255,
+            "h": 255
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 12,
+            "w": 255,
+            "h": 255
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "Buttons/SpinTurbo",
+          "frame": {
+            "x": 1594,
+            "y": 807,
+            "w": 255,
+            "h": 255
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 12,
+            "w": 255,
+            "h": 255
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "Buttons/SpinTurboHover",
+          "frame": {
+            "x": 1594,
+            "y": 807,
+            "w": 255,
+            "h": 255
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 12,
+            "w": 255,
+            "h": 255
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "Buttons/SpinTurboStop",
+          "frame": {
+            "x": 1253,
+            "y": 1064,
+            "w": 255,
+            "h": 255
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 12,
+            "w": 255,
+            "h": 255
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "Buttons/SpinTurboStopHover",
+          "frame": {
+            "x": 1253,
+            "y": 1064,
+            "w": 255,
+            "h": 255
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 12,
+            "w": 255,
+            "h": 255
+          },
+          "sourceSize": {
+            "w": 279,
+            "h": 279
+          }
+        },
+        {
+          "name": "Double/Black",
+          "frame": {
+            "x": 415,
+            "y": 1703,
+            "w": 370,
+            "h": 129
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 370,
+            "h": 129
+          },
+          "sourceSize": {
+            "w": 370,
+            "h": 129
+          }
+        },
+        {
+          "name": "Double/BlackActive",
+          "frame": {
+            "x": 415,
+            "y": 1703,
+            "w": 370,
+            "h": 129
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 370,
+            "h": 129
+          },
+          "sourceSize": {
+            "w": 370,
+            "h": 129
+          }
+        },
+        {
+          "name": "Double/BlackEffect",
+          "frame": {
+            "x": 415,
+            "y": 1703,
+            "w": 370,
+            "h": 129
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 370,
+            "h": 129
+          },
+          "sourceSize": {
+            "w": 370,
+            "h": 129
+          }
+        },
+        {
+          "name": "Double/Card/Ace_Diamonds",
+          "frame": {
+            "x": 1851,
+            "y": 761,
+            "w": 160,
+            "h": 241
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 27,
+            "y": 35,
+            "w": 160,
+            "h": 241
+          },
+          "sourceSize": {
+            "w": 214,
+            "h": 311
+          }
+        },
+        {
+          "name": "Double/Card/Ace_Hearts",
+          "frame": {
+            "x": 787,
+            "y": 1700,
+            "w": 159,
+            "h": 241
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 27,
+            "y": 35,
+            "w": 159,
+            "h": 241
+          },
+          "sourceSize": {
+            "w": 214,
+            "h": 311
+          }
+        },
+        {
+          "name": "Double/Card/Ace_Spades",
+          "frame": {
+            "x": 1510,
+            "y": 1284,
+            "w": 160,
+            "h": 241
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 27,
+            "y": 35,
+            "w": 160,
+            "h": 241
+          },
+          "sourceSize": {
+            "w": 214,
+            "h": 311
+          }
+        },
+        {
+          "name": "Double/Red",
+          "frame": {
+            "x": 902,
+            "y": 1098,
+            "w": 372,
+            "h": 130
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 10,
+            "w": 372,
+            "h": 130
+          },
+          "sourceSize": {
+            "w": 374,
+            "h": 140
+          }
+        },
+        {
+          "name": "Double/RedActive",
+          "frame": {
+            "x": 902,
+            "y": 1098,
+            "w": 372,
+            "h": 130
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 10,
+            "w": 372,
+            "h": 130
+          },
+          "sourceSize": {
+            "w": 374,
+            "h": 140
+          }
+        },
+        {
+          "name": "Double/RedEffect",
+          "frame": {
+            "x": 902,
+            "y": 1098,
+            "w": 372,
+            "h": 130
+          },
+          "rotated": true,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 10,
+            "w": 372,
+            "h": 130
+          },
+          "sourceSize": {
+            "w": 374,
+            "h": 140
+          }
+        },
+        {
+          "name": "Double/RedHover",
+          "frame": {
+            "x": 760,
+            "y": 1098,
+            "w": 374,
+            "h": 140
+          },
+          "rotated": true,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 374,
+            "h": 140
+          },
+          "sourceSize": {
+            "w": 374,
+            "h": 140
+          }
+        },
+        {
+          "name": "Multiplier/Numbers",
+          "frame": {
+            "x": 1,
+            "y": 1,
+            "w": 1077,
+            "h": 1095
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 44,
+            "y": 35,
+            "w": 1077,
+            "h": 1095
+          },
+          "sourceSize": {
+            "w": 1164,
+            "h": 1164
+          }
+        },
+        {
+          "name": "QuickPlay/Icon",
+          "frame": {
+            "x": 1080,
+            "y": 1064,
+            "w": 24,
+            "h": 30
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 7,
+            "w": 24,
+            "h": 30
+          },
+          "sourceSize": {
+            "w": 37,
+            "h": 42
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Images/Sprites/Images-3.png",
+      "bytes": 1653689,
+      "sha256": "0482c39d19594e83774f4e821918270505a1e6c2b0c525025bf43af54837f020",
+      "dimensions": {
+        "width": 2036,
+        "height": 1880
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Logo/multi%20hot%20100%20logo.atlas.txt",
+      "bytes": 16834,
+      "sha256": "08c0b9adcca92d42e99a26f0bf82d1496bcecd6c52098dfd1773c55a7173a286"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Logo/multi%20hot%20100%20logo.json",
+      "bytes": 15335,
+      "sha256": "a50ef366b05d89eaa870ca3cb53147c3ca206206ecb047c59a360f5efd2c4e93"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Logo/multi%20hot%20100%20logo.png",
+      "bytes": 78344,
+      "sha256": "ded74360bb987f8fcc8b127afcc00d0d7d7828a6185b093bb27bbb537d9b9d91",
+      "dimensions": {
+        "width": 2020,
+        "height": 1667
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Start/multiplayer.atlas.txt",
+      "bytes": 10395,
+      "sha256": "0bea384759691d72192ab8f9925e05d4f810d8b6d6bf286a0edbe215f8768e0b"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Start/multiplayer.json",
+      "bytes": 76797,
+      "sha256": "c05ccf9284498e41765ccefe0993de086821cb65435193b69b02c3c5bc58b430"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Start/multiplayer.png",
+      "bytes": 363173,
+      "sha256": "7db2df6a4ff1dc7cf473103991f7675ddb42a06580ac74fb09057f7b931546e8",
+      "dimensions": {
+        "width": 1512,
+        "height": 1526
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Wild/Multi%20hot%20Wild.atlas.txt",
+      "bytes": 18481,
+      "sha256": "c003b89407091e4b053a982669e99b27cc9584610bba3ec619b091e6c654ef6e"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Wild/Multi%20hot%20Wild.json",
+      "bytes": 48446,
+      "sha256": "3328fe15e8c8d5f6706b6e117794e0a4d81c7ddf51881bd30d49a4544849a63b"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Wild/Multi%20hot%20Wild.png",
+      "bytes": 212270,
+      "sha256": "7bcbc8809a56e9ab5d53ca437a318c841bf8211f362924d9786cbd1820889b7b",
+      "dimensions": {
+        "width": 1127,
+        "height": 1032
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Win/Multi%20hot%205%20Wilde%20wins.atlas.txt",
+      "bytes": 15224,
+      "sha256": "6504c21f7bd4005560e31bcf9051b3ed624a417e25a5345df74a1c57a82efc8b"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Win/Multi%20hot%205%20Wilde%20wins.json",
+      "bytes": 191050,
+      "sha256": "271110378ac235b462e2470be2a410ad030e1ca5208121ec23183e9461ad85ea"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Win/Multi%20hot%205%20Wilde%20wins.png",
+      "bytes": 584562,
+      "sha256": "a63ebe0fce418b7b670f554fb7b564f4a7b26745592d31c520c1dd44acf29fce",
+      "dimensions": {
+        "width": 2042,
+        "height": 2010
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/Win/Multi%20hot%205%20Wilde%20wins2.png",
+      "bytes": 208793,
+      "sha256": "036b3430be4bfc4b03e267492b8856ad79bff444301177f73f36c1981dc7e851",
+      "dimensions": {
+        "width": 1529,
+        "height": 847
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/WinBox/skeleton.atlas.txt",
+      "bytes": 8999,
+      "sha256": "829c38788412f75c154bb996ae8d6d957c5f7093ba59a55bb22b2d0b1f6f6890"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/WinBox/skeleton.json",
+      "bytes": 9577,
+      "sha256": "692572231a791897b6483258d9155d4c8c840e6d2b0bd078bf3cfae47f4c89a0"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Spine/WinBox/skeleton.png",
+      "bytes": 1422580,
+      "sha256": "0d1b708a4934297ed83ca4b6bf38dff0ad0dceb3abb091c486508f5a0293487b",
+      "dimensions": {
+        "width": 1477,
+        "height": 1028
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Sprite/BoxWin/BoxWin-0.json",
+      "bytes": 3783,
+      "sha256": "5421078ffdcf2c3d103a95952ad0c781b34c63c092b97b4a128e6af3e6b7933b",
+      "atlasSize": {
+        "w": 1713,
+        "h": 1820
+      },
+      "visualFrames": [
+        {
+          "name": "BoxWin/1",
+          "frame": {
+            "x": 1,
+            "y": 1,
+            "w": 516,
+            "h": 331
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 88,
+            "w": 516,
+            "h": 331
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/2",
+          "frame": {
+            "x": 519,
+            "y": 1,
+            "w": 542,
+            "h": 344
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 60,
+            "y": 82,
+            "w": 542,
+            "h": 344
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/3",
+          "frame": {
+            "x": 1063,
+            "y": 1,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/4",
+          "frame": {
+            "x": 1,
+            "y": 365,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/5",
+          "frame": {
+            "x": 572,
+            "y": 365,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/6",
+          "frame": {
+            "x": 1143,
+            "y": 365,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/7",
+          "frame": {
+            "x": 1,
+            "y": 729,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/8",
+          "frame": {
+            "x": 572,
+            "y": 729,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/9",
+          "frame": {
+            "x": 1143,
+            "y": 729,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/10",
+          "frame": {
+            "x": 1,
+            "y": 1093,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/11",
+          "frame": {
+            "x": 572,
+            "y": 1093,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/12",
+          "frame": {
+            "x": 1143,
+            "y": 1093,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/13",
+          "frame": {
+            "x": 1,
+            "y": 1457,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/14",
+          "frame": {
+            "x": 572,
+            "y": 1457,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/15",
+          "frame": {
+            "x": 1143,
+            "y": 1457,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Sprite/BoxWin/BoxWin-0.png",
+      "bytes": 1148470,
+      "sha256": "87dff142b5d63c36dca5100de2aca75d36b5e31bb4732e6b51e70e9d3d4be0d3",
+      "dimensions": {
+        "width": 1713,
+        "height": 1820
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Sprite/BoxWin/BoxWin-1.json",
+      "bytes": 3334,
+      "sha256": "89cf9ebe376991493d2a4796dd24a88b6fdfb46f72a36d86af812d2c02b8c244",
+      "atlasSize": {
+        "w": 1713,
+        "h": 1820
+      },
+      "visualFrames": [
+        {
+          "name": "BoxWin/16",
+          "frame": {
+            "x": 1,
+            "y": 1,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/17",
+          "frame": {
+            "x": 572,
+            "y": 1,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/18",
+          "frame": {
+            "x": 1143,
+            "y": 1,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/19",
+          "frame": {
+            "x": 1,
+            "y": 365,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/20",
+          "frame": {
+            "x": 572,
+            "y": 365,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/21",
+          "frame": {
+            "x": 1143,
+            "y": 365,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/22",
+          "frame": {
+            "x": 1,
+            "y": 729,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/23",
+          "frame": {
+            "x": 572,
+            "y": 729,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/24",
+          "frame": {
+            "x": 1143,
+            "y": 729,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/25",
+          "frame": {
+            "x": 1,
+            "y": 1093,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/26",
+          "frame": {
+            "x": 572,
+            "y": 1093,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/27",
+          "frame": {
+            "x": 1143,
+            "y": 1093,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/28",
+          "frame": {
+            "x": 1,
+            "y": 1457,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/29",
+          "frame": {
+            "x": 572,
+            "y": 1457,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/30",
+          "frame": {
+            "x": 1143,
+            "y": 1457,
+            "w": 569,
+            "h": 362
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 76,
+            "w": 569,
+            "h": 362
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Sprite/BoxWin/BoxWin-1.png",
+      "bytes": 1220387,
+      "sha256": "c20098b041cdc4e125be8abc81dc282ba4df5df2183e0fa3a513894cf88aedd0",
+      "dimensions": {
+        "width": 1713,
+        "height": 1820
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Sprite/BoxWin/BoxWin-2.json",
+      "bytes": 1559,
+      "sha256": "5273c44ce680dd0b329e4ceb6dbe01205a2310021bb11f14ebf4a146a1d745cf",
+      "atlasSize": {
+        "w": 545,
+        "h": 1686
+      },
+      "visualFrames": [
+        {
+          "name": "BoxWin/31",
+          "frame": {
+            "x": 1,
+            "y": 1340,
+            "w": 543,
+            "h": 345
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 60,
+            "y": 81,
+            "w": 543,
+            "h": 345
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/32",
+          "frame": {
+            "x": 1,
+            "y": 994,
+            "w": 542,
+            "h": 344
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 60,
+            "y": 82,
+            "w": 542,
+            "h": 344
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/33",
+          "frame": {
+            "x": 1,
+            "y": 651,
+            "w": 538,
+            "h": 341
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 83,
+            "w": 538,
+            "h": 341
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/34",
+          "frame": {
+            "x": 1,
+            "y": 312,
+            "w": 530,
+            "h": 337
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 65,
+            "y": 85,
+            "w": 530,
+            "h": 337
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/35",
+          "frame": {
+            "x": 6,
+            "y": 1,
+            "w": 486,
+            "h": 309
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 87,
+            "y": 100,
+            "w": 486,
+            "h": 309
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        },
+        {
+          "name": "BoxWin/36",
+          "frame": {
+            "x": 1,
+            "y": 1,
+            "w": 3,
+            "h": 3
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 3
+          },
+          "sourceSize": {
+            "w": 652,
+            "h": 514
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/MultiHot40/Sprite/BoxWin/BoxWin-2.png",
+      "bytes": 258789,
+      "sha256": "06005d88d6c2365da593b1aa5d8b2843134e4e0f0c6e466a36d08a61c2b94c45",
+      "dimensions": {
+        "width": 545,
+        "height": 1686
+      }
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Sound/MultiHot40/Start/Background.mp3",
+      "bytes": 2096626,
+      "sha256": "0c567009cc1a1256f63396a4295d47318adc29985c7788e441a6a45b5412d9b5"
+    }
+  ],
+  "lineArt": {
+    "schema": "superwin/m40-public-line-art-decode/v1",
+    "geometryOnly": true,
+    "paths": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        3,
+        2,
+        2,
+        2,
+        3
+      ],
+      [
+        2,
+        3,
+        3,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        3,
+        2,
+        3,
+        2
+      ],
+      [
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        2,
+        3,
+        3
+      ],
+      [
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        3,
+        3,
+        3
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      [
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        2,
+        1,
+        2,
+        3
+      ]
+    ],
+    "rowCentres": [
+      68,
+      257,
+      447,
+      637
+    ],
+    "columnCentres": [
+      72,
+      258.25,
+      444.5,
+      630.75,
+      817
+    ],
+    "probeCountPerColumn": 3,
+    "maximumDeviationPixels": 17,
+    "measurements": [
+      {
+        "lineId": 1,
+        "points": [
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "37589246a6de1852b0eab8492bc15c352fde9fdb26f9cc088d14ecc59b75d3dd",
+        "metadataSha256": "f870b8f55e203697f50331a3463b2715dba630f7219495ea0ce109c8459104ce"
+      },
+      {
+        "lineId": 2,
+        "points": [
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "37589246a6de1852b0eab8492bc15c352fde9fdb26f9cc088d14ecc59b75d3dd",
+        "metadataSha256": "f870b8f55e203697f50331a3463b2715dba630f7219495ea0ce109c8459104ce"
+      },
+      {
+        "lineId": 3,
+        "points": [
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "37589246a6de1852b0eab8492bc15c352fde9fdb26f9cc088d14ecc59b75d3dd",
+        "metadataSha256": "f870b8f55e203697f50331a3463b2715dba630f7219495ea0ce109c8459104ce"
+      },
+      {
+        "lineId": 4,
+        "points": [
+          {
+            "row": 3,
+            "y": 637,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 637,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "37589246a6de1852b0eab8492bc15c352fde9fdb26f9cc088d14ecc59b75d3dd",
+        "metadataSha256": "f870b8f55e203697f50331a3463b2715dba630f7219495ea0ce109c8459104ce"
+      },
+      {
+        "lineId": 5,
+        "points": [
+          {
+            "row": 1,
+            "y": 242,
+            "distance": 15,
+            "maximumAlpha": 239,
+            "threshold": 108
+          },
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 241,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 6,
+        "points": [
+          {
+            "row": 2,
+            "y": 431,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 431,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "0482c39d19594e83774f4e821918270505a1e6c2b0c525025bf43af54837f020",
+        "metadataSha256": "d8d4b8bbd514fa488e22f82a000cd38ccc3d821c8af8568223861eac873eee17"
+      },
+      {
+        "lineId": 7,
+        "points": [
+          {
+            "row": 3,
+            "y": 621,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 621,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "0482c39d19594e83774f4e821918270505a1e6c2b0c525025bf43af54837f020",
+        "metadataSha256": "d8d4b8bbd514fa488e22f82a000cd38ccc3d821c8af8568223861eac873eee17"
+      },
+      {
+        "lineId": 8,
+        "points": [
+          {
+            "row": 2,
+            "y": 462,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 462,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "37589246a6de1852b0eab8492bc15c352fde9fdb26f9cc088d14ecc59b75d3dd",
+        "metadataSha256": "f870b8f55e203697f50331a3463b2715dba630f7219495ea0ce109c8459104ce"
+      },
+      {
+        "lineId": 9,
+        "points": [
+          {
+            "row": 1,
+            "y": 272,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 272,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "37589246a6de1852b0eab8492bc15c352fde9fdb26f9cc088d14ecc59b75d3dd",
+        "metadataSha256": "f870b8f55e203697f50331a3463b2715dba630f7219495ea0ce109c8459104ce"
+      },
+      {
+        "lineId": 10,
+        "points": [
+          {
+            "row": 0,
+            "y": 82,
+            "distance": 14,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 83,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "b2a77b5f878edc3ea2c6b357934d9d4132a67f6c3ae2f6dc455cccbdfae415b2",
+        "metadataSha256": "81b7c85c802979ac789eaab019423469a9cf55902956b3c2985cfcdaf23d9a16"
+      },
+      {
+        "lineId": 11,
+        "points": [
+          {
+            "row": 0,
+            "y": 82,
+            "distance": 14,
+            "maximumAlpha": 239,
+            "threshold": 108
+          },
+          {
+            "row": 1,
+            "y": 252,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 72,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 251,
+            "distance": 6,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 82,
+            "distance": 14,
+            "maximumAlpha": 239,
+            "threshold": 108
+          }
+        ],
+        "atlasSha256": "0482c39d19594e83774f4e821918270505a1e6c2b0c525025bf43af54837f020",
+        "metadataSha256": "d8d4b8bbd514fa488e22f82a000cd38ccc3d821c8af8568223861eac873eee17"
+      },
+      {
+        "lineId": 12,
+        "points": [
+          {
+            "row": 1,
+            "y": 271,
+            "distance": 14,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 2,
+            "y": 442,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 261,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 441,
+            "distance": 6,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 272,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 13,
+        "points": [
+          {
+            "row": 2,
+            "y": 461,
+            "distance": 14,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 3,
+            "y": 632,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 451,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 631,
+            "distance": 6,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 462,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 14,
+        "points": [
+          {
+            "row": 3,
+            "y": 622,
+            "distance": 15,
+            "maximumAlpha": 239,
+            "threshold": 108
+          },
+          {
+            "row": 2,
+            "y": 451,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 632,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 452,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 621,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "37589246a6de1852b0eab8492bc15c352fde9fdb26f9cc088d14ecc59b75d3dd",
+        "metadataSha256": "f870b8f55e203697f50331a3463b2715dba630f7219495ea0ce109c8459104ce"
+      },
+      {
+        "lineId": 15,
+        "points": [
+          {
+            "row": 2,
+            "y": 432,
+            "distance": 15,
+            "maximumAlpha": 239,
+            "threshold": 108
+          },
+          {
+            "row": 1,
+            "y": 261,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 442,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 262,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 431,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "37589246a6de1852b0eab8492bc15c352fde9fdb26f9cc088d14ecc59b75d3dd",
+        "metadataSha256": "f870b8f55e203697f50331a3463b2715dba630f7219495ea0ce109c8459104ce"
+      },
+      {
+        "lineId": 16,
+        "points": [
+          {
+            "row": 1,
+            "y": 242,
+            "distance": 15,
+            "maximumAlpha": 239,
+            "threshold": 108
+          },
+          {
+            "row": 0,
+            "y": 72,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 252,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 73,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 242,
+            "distance": 15,
+            "maximumAlpha": 239,
+            "threshold": 108
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 17,
+        "points": [
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 0,
+            "y": 71,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 252,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 72,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "0482c39d19594e83774f4e821918270505a1e6c2b0c525025bf43af54837f020",
+        "metadataSha256": "d8d4b8bbd514fa488e22f82a000cd38ccc3d821c8af8568223861eac873eee17"
+      },
+      {
+        "lineId": 18,
+        "points": [
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 1,
+            "y": 260,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 442,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 261,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 19,
+        "points": [
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 2,
+            "y": 450,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 632,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 451,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 20,
+        "points": [
+          {
+            "row": 3,
+            "y": 637,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 3,
+            "y": 633,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 451,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 632,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "b2a77b5f878edc3ea2c6b357934d9d4132a67f6c3ae2f6dc455cccbdfae415b2",
+        "metadataSha256": "81b7c85c802979ac789eaab019423469a9cf55902956b3c2985cfcdaf23d9a16"
+      },
+      {
+        "lineId": 21,
+        "points": [
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 2,
+            "y": 443,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 261,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 442,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "b2a77b5f878edc3ea2c6b357934d9d4132a67f6c3ae2f6dc455cccbdfae415b2",
+        "metadataSha256": "81b7c85c802979ac789eaab019423469a9cf55902956b3c2985cfcdaf23d9a16"
+      },
+      {
+        "lineId": 22,
+        "points": [
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 1,
+            "y": 253,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 72,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 252,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "0482c39d19594e83774f4e821918270505a1e6c2b0c525025bf43af54837f020",
+        "metadataSha256": "d8d4b8bbd514fa488e22f82a000cd38ccc3d821c8af8568223861eac873eee17"
+      },
+      {
+        "lineId": 23,
+        "points": [
+          {
+            "row": 1,
+            "y": 242,
+            "distance": 15,
+            "maximumAlpha": 239,
+            "threshold": 108
+          },
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "b2a77b5f878edc3ea2c6b357934d9d4132a67f6c3ae2f6dc455cccbdfae415b2",
+        "metadataSha256": "81b7c85c802979ac789eaab019423469a9cf55902956b3c2985cfcdaf23d9a16"
+      },
+      {
+        "lineId": 24,
+        "points": [
+          {
+            "row": 2,
+            "y": 431,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 25,
+        "points": [
+          {
+            "row": 3,
+            "y": 621,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 26,
+        "points": [
+          {
+            "row": 0,
+            "y": 82,
+            "distance": 14,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 27,
+        "points": [
+          {
+            "row": 1,
+            "y": 272,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 28,
+        "points": [
+          {
+            "row": 2,
+            "y": 462,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 637,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 29,
+        "points": [
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 0,
+            "y": 71,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 254,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 30,
+        "points": [
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 1,
+            "y": 260,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 444,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 31,
+        "points": [
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 2,
+            "y": 450,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 634,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 637,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 32,
+        "points": [
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 1,
+            "y": 253,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 70,
+            "distance": 2,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 33,
+        "points": [
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 2,
+            "y": 443,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 259,
+            "distance": 2,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 257,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 34,
+        "points": [
+          {
+            "row": 3,
+            "y": 637,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 3,
+            "y": 633,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 449,
+            "distance": 2,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 447,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 35,
+        "points": [
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 69,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 252,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 256,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 36,
+        "points": [
+          {
+            "row": 3,
+            "y": 637,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 635,
+            "distance": 2,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 451,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 446,
+            "distance": 1,
+            "maximumAlpha": 127,
+            "threshold": 58
+          }
+        ],
+        "atlasSha256": "c741deaa20f1c594e49c2baa7920ff2bcceae1eafffa333f2bdc22efdfea1e5c",
+        "metadataSha256": "6c306b15d7916a04d901c9185c247e23726bc93c717926c98a3cebb1cb7c3705"
+      },
+      {
+        "lineId": 37,
+        "points": [
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 67,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 68,
+            "distance": 0,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 241,
+            "distance": 16,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "b2a77b5f878edc3ea2c6b357934d9d4132a67f6c3ae2f6dc455cccbdfae415b2",
+        "metadataSha256": "81b7c85c802979ac789eaab019423469a9cf55902956b3c2985cfcdaf23d9a16"
+      },
+      {
+        "lineId": 38,
+        "points": [
+          {
+            "row": 3,
+            "y": 637,
+            "distance": 0,
+            "maximumAlpha": 127,
+            "threshold": 58
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 636,
+            "distance": 1,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 462,
+            "distance": 15,
+            "maximumAlpha": 223,
+            "threshold": 101
+          }
+        ],
+        "atlasSha256": "b2a77b5f878edc3ea2c6b357934d9d4132a67f6c3ae2f6dc455cccbdfae415b2",
+        "metadataSha256": "81b7c85c802979ac789eaab019423469a9cf55902956b3c2985cfcdaf23d9a16"
+      },
+      {
+        "lineId": 39,
+        "points": [
+          {
+            "row": 0,
+            "y": 81,
+            "distance": 13,
+            "maximumAlpha": 239,
+            "threshold": 108
+          },
+          {
+            "row": 1,
+            "y": 260,
+            "distance": 3,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 442,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 261,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 0,
+            "y": 81,
+            "distance": 13,
+            "maximumAlpha": 255,
+            "threshold": 115
+          }
+        ],
+        "atlasSha256": "0482c39d19594e83774f4e821918270505a1e6c2b0c525025bf43af54837f020",
+        "metadataSha256": "d8d4b8bbd514fa488e22f82a000cd38ccc3d821c8af8568223861eac873eee17"
+      },
+      {
+        "lineId": 40,
+        "points": [
+          {
+            "row": 3,
+            "y": 623,
+            "distance": 14,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 443,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 1,
+            "y": 261,
+            "distance": 4,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 2,
+            "y": 442,
+            "distance": 5,
+            "maximumAlpha": 255,
+            "threshold": 115
+          },
+          {
+            "row": 3,
+            "y": 622,
+            "distance": 15,
+            "maximumAlpha": 239,
+            "threshold": 108
+          }
+        ],
+        "atlasSha256": "0482c39d19594e83774f4e821918270505a1e6c2b0c525025bf43af54837f020",
+        "metadataSha256": "d8d4b8bbd514fa488e22f82a000cd38ccc3d821c8af8568223861eac873eee17"
+      }
+    ],
+    "providerProbabilityVerified": false,
+    "completedGame": false
+  },
+  "controlsClicked": 0,
+  "completedReferenceRounds": 0,
+  "providerProbabilityVerified": false,
+  "productionApproved": false
+}

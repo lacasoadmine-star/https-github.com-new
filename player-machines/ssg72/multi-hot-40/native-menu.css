@@ -1,0 +1,208 @@
+/* Menu rules from the official M40 mobile stylesheet, scoped to its menu. */
+.menu {
+	position: fixed;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 99;
+	display: none;
+}
+
+.menu-background {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0,0,0,0.8);
+}
+
+.menu-content {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 309px;
+	height: 100%;
+	border-right: 1px solid #ff809a;
+	background: #090c13 url(/native-ui/m40/Content/Images/Common/Mobile/Menu/background.png) no-repeat right bottom;
+	box-sizing: border-box;
+	padding: 0 16px;
+}
+
+.menu-close {
+	position: absolute;
+	left: 16px;
+	top: 12px;
+	background: url(/native-ui/m40/Content/Images/Common/Mobile/Menu/close.png) no-repeat;
+	width: 21px;
+	height: 21px;
+}
+
+.menu-spin-id {
+	height: 40px;
+	line-height: 40px;
+	font-size: 15px;
+	font-family: font1;
+	padding-bottom: 20px;
+}
+
+.menu-spin-id .title {
+	float: left;
+	width: 160px;
+	text-align: right;
+	color: #999798;
+}
+
+.menu-spin-id .value {
+	float: left;
+	width: calc(100% - 160px);
+	text-align: left;
+	color: #ea0536;
+}
+
+.menu-jackpot {
+	height: 65px;
+}
+
+.menu-jackpot iframe {
+	transform: translateX(-8px);
+	margin-top: -30px;
+	/* margin-top: -4px; */
+	float: left;
+}
+
+.menu-jackpot-title {
+	height: 18px;
+	line-height: 14px;
+	font-family: font1;
+	font-size: 13px;
+	color: #FFF;
+}
+
+.menu-jackpot-div {
+	background: #0e0e11;
+	border: 1px solid #070708;
+	display: inline-block;
+}
+
+.menu-jackpot-div span {
+	display: inline-block;
+	border-left: 1px solid #070708;
+	margin: 0 -1px;
+	width: 33px;
+	height: 33px;
+	text-align: center;
+	line-height: 33px;
+	font-family: 'IntroBlackCaps';
+	font-size: 16px;
+	color: #FFFFFF;
+	vertical-align: top;
+}
+
+.menu-jackpot-div span.dot {
+	width: 15px;
+}
+
+.menu-jackpot-div span.dot:after {
+	content: '.';
+}
+
+.menu-buttons {
+
+}
+
+.menu-buttons a {
+	display: block;
+	width: 100%;
+	height: 35px;
+	line-height: 33px;
+	box-sizing: border-box;
+	border: 1px solid rgb(255, 0, 0);
+	padding: 0 38px 0 9px;
+	font-size: 18px;
+	font-family: font1;
+	color: #d2d2d2;
+	margin-bottom: 7px;
+	position: relative;
+}
+
+.menu-buttons a.menu-fullscreen {
+	display: none;
+}
+
+.menu-buttons a:after {
+	position: absolute;
+	right: 0;
+	top: 1px;
+	content: '';
+	display: block;
+	width: 33px;
+	height: 31px;
+	border-left: 1px solid #0b0d12;
+}
+
+.menu-buttons a.menu-help:after {
+	background: url(/native-ui/m40/Content/Images/Common/Mobile/Menu/help.png) no-repeat center center;
+}
+
+.menu-buttons a.menu-sound:after {
+	background: url(/native-ui/m40/Content/Images/Common/Mobile/Menu/sound.png) no-repeat center center;
+}
+
+.menu-buttons a.menu-sound.active:after {
+	background: url(/native-ui/m40/Content/Images/Common/Mobile/Menu/sound-active.png) no-repeat center center;
+}
+
+.menu-buttons a.menu-music:after {
+	background: url(/native-ui/m40/Content/Images/Common/Mobile/Menu/music.png) no-repeat center center;
+}
+
+.menu-buttons a.menu-music.active:after {
+	background: url(/native-ui/m40/Content/Images/Common/Mobile/Menu/music-active.png) no-repeat center center;
+}
+
+.menu-buttons a.menu-exit:after {
+	background: url(/native-ui/m40/Content/Images/Common/Mobile/Menu/exit.png) no-repeat center center;
+}
+
+
+.menu-logo {
+	position: absolute;
+	left: 16px;
+	bottom: 16px;
+	background: url(/native-ui/m40/Content/Images/Common/Mobile/Menu/logo.png) no-repeat;
+	background-size: cover;
+	width: 123px;
+	height: 49px;
+}
+
+@media (orientation: portrait) {
+	.menu-content {
+		width: 290px;
+		background: #090c13 url(/native-ui/m40/Content/Images/Common/Mobile/Menu/background-vertical.png) no-repeat right bottom;
+	}
+
+	.menu-spin-id {
+		height: 40px;
+		line-height: 40px;
+		padding-top: 20px;
+		padding-bottom: 40px;
+	}
+
+	.menu-jackpot {
+		height: 100px;
+	}
+
+	.menu-buttons a {
+		margin-bottom: 25px;
+	}
+}
+
+
+
+
+
+
+
+

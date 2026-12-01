@@ -1,0 +1,134 @@
+/* Verbatim native sound-consent layout from the official mobile stylesheet. */
+.sound-popup {
+	position: fixed;
+	left: 0;
+	top: 26px;
+	width: 100%;
+	height: calc(100% - 26px);
+	background: rgba(0,0,0,0.7);
+	z-index: 1000;
+	-webkit-transform-origin: top left;
+	-ms-transform-origin: top left;
+	transform-origin: top left;
+	display: block;
+}
+
+.sound-popup-content {
+	position: absolute;
+	left: 5%;
+	top: 50%;
+	border-radius: 5px;
+	background-image: -moz-linear-gradient( 90deg, rgba(18,18,16,0.7) 0%, rgba(42,42,42,0.7) 100%);
+	background-image: -webkit-linear-gradient( 90deg, rgba(18,18,16,0.7) 0%, rgba(42,42,42,0.7) 100%);
+	background-image: -ms-linear-gradient( 90deg, rgba(18,18,16,0.7) 0%, rgba(42,42,42,0.7) 100%);
+	box-shadow: 0px 0px 9px 0px rgba(0, 0, 0, 0.7);
+	width: 90%;
+	height: 381px;
+	margin: -190px 0 0 0;
+}
+
+.sound-popup-content-text {
+	text-align: center;
+	color: #FFF;
+	font-size: 50px;
+	font-family: font1;
+	padding-top: 70px;
+	height: 140px;
+}
+
+.sound-popup-content-buttons {
+	text-align: center;
+}
+
+.sound-popup-content-buttons a {
+	display: inline-block;
+	border-radius: 5px;
+	background-color: rgb(62, 62, 62);
+	box-shadow: 0px 0px 9px 0px rgba(0, 0, 0, 0.7);
+	width: 302px;
+	height: 127px;
+	text-align: center;
+	line-height: 127px;
+	font-size: 36px;
+	font-family: font1;
+	color: #FFF;
+	margin: 0 13px;
+}
+
+.sound-popup-content-buttons a.yes:before {
+	content: '';
+	display: inline-block;
+	background: url(/native-ui/m40/Content/Images/othergames-mobile-yes.png) no-repeat;
+	width: 49px;
+	height: 37px;
+	vertical-align: top;
+	margin-top: 45px;
+	margin-right: 20px;
+}
+
+.sound-popup-content-buttons a.no:before {
+	content: '';
+	display: inline-block;
+	background: url(/native-ui/m40/Content/Images/othergames-mobile-no.png) no-repeat;
+	width: 48px;
+	height: 48px;
+	vertical-align: top;
+	margin-top: 40px;
+	margin-right: 20px;
+}
+
+
+@media screen and (max-width: 1024px) {
+	.sound-popup-content {
+		height: 190px;
+		margin: -95px 0 0 0;
+	}
+
+	.sound-popup-content-text {
+		font-size: 25px;
+		padding-top: 35px;
+		height: 70px;
+	}
+
+	.sound-popup-content-buttons a {
+		width: 135px;
+		height: 63px;
+		line-height: 63px;
+		font-size: 18px;
+		margin: 0 7px;
+	}
+
+	.sound-popup-content-buttons a.yes:before {
+		background-size: cover;
+		width: 25px;
+		height: 19px;
+		margin-top: 23px;
+		margin-right: 10px;
+	}
+
+	.sound-popup-content-buttons a.no:before {
+		background-size: cover;
+		width: 24px;
+		height: 24px;
+		margin-top: 20px;
+		margin-right: 10px;
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
