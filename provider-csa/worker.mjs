@@ -1,0 +1,63 @@
+import {providerRequest,ProviderError,launchUrl} from './api.mjs';
+import {assets} from './assets.mjs';
+const PREFIX='/csa-assets-r1/',WALLET='/api/csa/wallet';
+const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
+async function catalog(env){const value=await env.SSG_OFFICIAL_REFERENCES.get('csa/catalog-v1',{type:'json'});if(!value?.games?.length)throw new ProviderError('CATALOGUE_UNAVAILABLE',503);return value;}
+export function installCsa(previous){
+ const retained=Object.fromEntries(Object.entries(previous).map(([k,v])=>[k,typeof v==='function'?v.bind(previous):v]));
+ return {...retained,async fetch(request,env,ctx){
+  if(env.PORTAL!=='player')return previous.fetch(request,env,ctx);
+  const url=new URL(request.url),path=url.pathname,read=['GET','HEAD'].includes(request.method);
+  if(path.startsWith(PREFIX)||path==='/provider-games/'||path==='/provider-games'){
+   if(!read)return json({error:'METHOD_NOT_ALLOWED'},405);
+   const name=path.startsWith(PREFIX)?path.slice(PREFIX.length):'index.html';const a=Object.hasOwn(assets,name)?assets[name]:null;if(!a)return json({error:'NOT_FOUND'},404);
+   const headers={'content-type':a.type,'cache-control':name==='index.html'?'no-store':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'};
+   if(name==='index.html')headers['content-security-policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+   return new Response(request.method==='HEAD'?null:a.body,{headers});
+  }
+  if(path.startsWith('/api/csa/')){
+   try{
+    if(path===WALLET){
+     // No browser session is needed for signed server-to-server callbacks.
+     const origin=env.CSA_WALLET_ORIGIN;if(!origin)return json({status:'ERROR'});
+     const target=new URL(origin);if(target.protocol!=='https:')return json({status:'ERROR'});
+     return await fetch(new Request(new URL(WALLET,target),request),{redirect:'error'});
+    }
+    if(request.method==='GET'&&path==='/api/csa/games'){
+     const c=await catalog(env),studio=url.searchParams.get('studio')||'',category=url.searchParams.get('category')||'',q=(url.searchParams.get('q')||'').slice(0,100).toLowerCase();
+     const raw=Number(url.searchParams.get('offset')||0),offset=Number.isSafeInteger(raw)&&raw>=0?raw:0;
+     const games=c.games.filter(g=>(!studio||g.studio===studio)&&(!category||g.category===category)&&(!q||(g.name+' '+g.studio_name).toLowerCase().includes(q)));
+     return json({total:games.length,offset,limit:48,games:games.slice(offset,offset+48),studios:c.studios,updated_at:c.updated_at,currency:'ETB'});
+    }
+    if(request.method==='POST'&&path==='/api/csa/launch'){
+     if(request.headers.get('origin')!==url.origin)return json({error:'INVALID_ORIGIN'},403);
+     if(!request.headers.get('content-type')?.includes('application/json'))return json({error:'JSON_REQUIRED'},415);
+     const text=await request.text();if(text.length>4096)return json({error:'BODY_TOO_LARGE'},413);
+     let b;try{b=JSON.parse(text);}catch{return json({error:'INVALID_JSON'},400);}
+     if(!b||typeof b.game_id!=='string'||!['demo','real'].includes(b.mode))return json({error:'INVALID_LAUNCH'},400);
+     const c=await catalog(env),g=c.games.find(g=>g.game_id===b.game_id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
+     const payload={game_id:g.game_id,currency:'ETB',lang:'en',device:b.device==='mobile'?'mobile':'desktop',return_url:url.origin+'/provider-games/'};
+     if(b.mode==='demo'){
+      if(!g.demo)return json({error:'DEMO_NOT_AVAILABLE'},400);
+      const data=await providerRequest(env,'POST','/v1/demo',payload);return json({launch_url:launchUrl(data),demo:true,currency:'ETB'});
+     }
+     const account=await providerRequest(env,'GET','/v1/account');
+     if(account.status!=='active'||account.wallet_url!==url.origin+WALLET)return json({error:'WALLET_CONNECTION_PENDING'},503);
+     if(!(Number(account.credit)>0))return json({error:'INSUFFICIENT_CREDIT'},402);
+     // Delegate authentication/presence to the existing Player before its
+     // existing backend registers a provider-specific player mapping.
+     const probe=await previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:request.headers}),env,ctx);
+     const session=await probe.json().catch(()=>({}));if(!probe.ok||session.authenticated!==true)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
+     const profileResponse=await fetch(new Request(new URL('/api/csa/session',env.CSA_WALLET_ORIGIN),{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:url.origin,'content-type':'application/json'},body:'{}'}),{redirect:'error'});
+     const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE'},profileResponse.status||400);
+     Object.assign(payload,{player_id:profile.player_id,email:profile.email,phone:profile.phone,...(profile.country?{country:profile.country}:{})});
+     const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB'});
+    }
+    return json({error:'NOT_FOUND'},404);
+   }catch(e){return json({error:e instanceof ProviderError?e.code:'PROVIDER_CONNECTION_UNAVAILABLE'},e instanceof ProviderError?e.status:502);}
+  }
+  const response=await previous.fetch(request,env,ctx);
+  if(path!=='/'||request.method!=='GET'||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;
+  return new HTMLRewriter().on('head',{element(e){e.append('<link rel="stylesheet" href="'+PREFIX+'lobby.css"><script type="module" src="'+PREFIX+'lobby.mjs"></script>',{html:true});}}).transform(response);
+ }};
+}
