@@ -21,7 +21,7 @@ export function prepareCatalogue(payload) {
     ids.add(game_id);
     valid.push({game_id,name,studio,studio_name,category:field(raw.category,64)||"other",
       demo:raw.demo === true,mobile:raw.mobile === true,
-      source:field(raw.source_url,1000),status:"pending_review",
+      source:field(raw.source_url,1000),id_kind:raw.id_kind==="local_discovery"?"local_discovery":"catalogue",status:"pending_review",
       image:httpsImage(raw.images?.portrait)||httpsImage(raw.images?.square)||httpsImage(raw.images?.landscape)});
   }
   valid.sort((a,b)=>priority(a)-priority(b)||a.studio_name.localeCompare(b.studio_name)||a.name.localeCompare(b.name));
@@ -46,6 +46,7 @@ export function mountCsaCatalogue(root) {
     .csa-stage input[type=checkbox]{width:auto} .csa-stage small{color:#aabb9c}
   </style><section class="csa-stage"><p><strong>OFFLINE PREVIEW — API NOT CONNECTED</strong></p>
   <p>Import an authorised CSA or public-provider metadata export (JSON). SmartSoft Gaming and Pragmatic Play are prioritised; up to 4,000 games, or all priority titles if they exceed 4,000. No game or wallet activity is enabled.</p>
+  <button type="button" data-discovery>Load public provider catalogue</button>
   <label>Catalogue JSON <input data-file type="file" accept=".json,application/json"></label>
   <label><input data-images type="checkbox"> Load external catalogue images (sends image requests to their hosts)</label>
   <p data-status role="status">0 games imported. Waiting for verified catalogue.</p>
@@ -76,24 +77,36 @@ export function mountCsaCatalogue(root) {
       }
       const name=document.createElement("h3");name.textContent=g.name;
       const meta=document.createElement("p");meta.textContent=g.studio_name+" · "+g.category;
-      const id=document.createElement("small");id.textContent="ID: "+g.game_id+" · "+(g.demo?"Demo listed; unverified":"Demo not listed");
+      const id=document.createElement("small");id.textContent=(g.id_kind==="local_discovery"?"Local discovery ID: ":"Catalogue ID: ")+g.game_id+" · "+(g.demo?"Demo listed; unverified":"Demo not verified");
       const button=document.createElement("button");button.type="button";button.disabled=true;button.textContent="PLAY — not verified";
       card.append(art,name,meta,id,button);grid.append(card);
     }
     el("[data-more]").hidden=list.length<=shown;
   }
+  function applyCatalogue(payload) {
+    const result=prepareCatalogue(payload);
+    games=result.games; shown=48; search.value="";
+    options(studio,[...new Map(games.map(g=>[g.studio,g.studio_name]))].map(([id,name])=>[id,name+" ("+games.filter(g=>g.studio===id).length+")"]),"All providers ("+games.length+")");
+    options(category,[...new Set(games.map(g=>g.category))].sort().map(c=>[c,c]),"All categories");
+    status.textContent=games.length+" selected from "+result.available+" valid records; "+result.priorityCount+" priority titles; "+result.rejected+" duplicate/invalid records skipped."+
+      (result.sourceTotal!==null?" Export reports "+result.sourceTotal+" total.":"")+
+      (games.length<4000?" Fewer than 4,000 valid games supplied.":"")+" Playability and ETB support remain unverified.";
+    render();
+  }
+  el("[data-discovery]").addEventListener("click",async ()=>{
+    const button=el("[data-discovery]");button.disabled=true;
+    try {
+      const response=await fetch("/player/catalogues/provider-discovery.json",{credentials:"same-origin"});
+      if(!response.ok)throw new Error("Catalogue not available.");
+      applyCatalogue(await response.json());
+    }catch(err){status.textContent="Discovery load failed; previous catalogue retained. "+err.message;}
+    finally{button.disabled=false;}
+  });
   el("[data-file]").addEventListener("change",async e=>{
     const file=e.target.files?.[0];if(!file)return;
     try {
       if(file.size>30*1024*1024)throw new Error("File exceeds 30 MB.");
-      const result=prepareCatalogue(JSON.parse(await file.text()));
-      games=result.games; shown=48; search.value="";
-      options(studio,[...new Map(games.map(g=>[g.studio,g.studio_name]))],"All providers");
-      options(category,[...new Set(games.map(g=>g.category))].sort().map(c=>[c,c]),"All categories");
-      status.textContent=games.length+" selected from "+result.available+" valid records; "+result.priorityCount+" priority titles; "+result.rejected+" duplicate/invalid records skipped."+
-        (result.sourceTotal!==null?" Export reports "+result.sourceTotal+" total.":"")+
-        (games.length<4000?" Fewer than 4,000 valid games supplied.":"")+" Availability and ETB support remain unverified.";
-      render();
+      applyCatalogue(JSON.parse(await file.text()));
     }catch(err){status.textContent="Import failed; previous catalogue retained. "+err.message;}
   });
   for(const input of [search,studio,category]) input.addEventListener("input",()=>{shown=48;render();});
