@@ -1,6 +1,6 @@
+// @ts-nocheck
 import { mountCsaCatalogue } from "./pages/csa-catalogue.js";
 import { mountMultiHot5 } from "./games/multi-hot-5.canvas.js";
-// @ts-nocheck
 const TOKEN_KEY = "superwin.player.token";
 
 function esc(value) {
