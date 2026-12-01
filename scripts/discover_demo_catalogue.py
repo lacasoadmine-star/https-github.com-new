@@ -1,12 +1,16 @@
-"""Read-only discovery from authorised, locally saved provider HTML.
-No wallet, API keys, game launches, remote fetches or database writes.
+"""Read-only discovery from authorised provider catalogue pages or saved HTML.
+No wallet, API keys, game launches or database writes.
 """
 import argparse
 import hashlib
 import json
 import re
+import time
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
+
+import httpx
 
 from bs4 import BeautifulSoup
 
@@ -18,6 +22,42 @@ SOURCES = {
 }
 GENERIC = {"discover", "play demo", "play now", "game info", "learn more", "games", "all games", "load more games", "game", "demo"}
 CATEGORIES = {"slots": "slots", "slot games": "slots", "crash games": "crash", "instant games": "instant", "mine games": "mine", "table games": "table"}
+
+
+USER_AGENT = "SuperwinCatalogueAudit/1.0"
+
+
+def read_public(client, url, max_bytes):
+    with client.stream("GET", url, follow_redirects=False) as response:
+        response.raise_for_status()
+        if response.status_code != 200:
+            raise ValueError("Expected HTTP 200; redirects are not followed.")
+        raw = bytearray()
+        for chunk in response.iter_bytes():
+            raw.extend(chunk)
+            if len(raw) > max_bytes:
+                raise ValueError("Response exceeds configured size limit.")
+        return bytes(raw).decode("utf-8", errors="replace")
+
+
+def fetch_public(provider, client):
+    # URLs are fixed in SOURCES; untrusted input never supplies a remote target.
+    _, page, _ = SOURCES[provider]
+    parts = urlsplit(page)
+    robots_url = f"{parts.scheme}://{parts.netloc}/robots.txt"
+    robots_text = read_public(client, robots_url, 256 * 1024)
+    robots = RobotFileParser()
+    robots.parse(robots_text.splitlines())
+    if not robots.can_fetch(USER_AGENT, page):
+        raise ValueError("Provider robots.txt does not permit this catalogue request.")
+    delay = robots.crawl_delay(USER_AGENT) or 1
+    rate = robots.request_rate(USER_AGENT)
+    if rate and rate.requests > 0:
+        delay = max(delay, rate.seconds / rate.requests)
+    if delay > 15:
+        raise ValueError("Provider crawl delay exceeds this one-shot worker limit.")
+    time.sleep(delay)
+    return read_public(client, page, 8 * 1024 * 1024)
 
 
 def collect(provider, html):
@@ -56,10 +96,15 @@ def collect(provider, html):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--snapshot", action="append", required=True, metavar="PROVIDER=FILE")
+    parser.add_argument("--snapshot", action="append", default=[], metavar="PROVIDER=FILE")
+    parser.add_argument("--fetch-public", action="append", choices=sorted(SOURCES), default=[],
+                        help="Opt in only where provider terms and local rules permit catalogue discovery.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if not (args.snapshot or args.fetch_public):
+        parser.error("Supply at least one --snapshot or --fetch-public source.")
     games = {}
+    failures = []
     for spec in args.snapshot:
         provider, sep, filename = spec.partition("=")
         if not sep or provider not in SOURCES:
@@ -70,7 +115,16 @@ def main():
         records = collect(provider, path.read_text(encoding="utf-8"))
         games.update((g["game_id"], g) for g in records)
         print(f"{provider}: {len(records)} pending metadata records")
-    result = {"schema_version": 1, "kind": "public_provider_discovery", "total": len(games), "games": list(games.values())}
+    with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=15.0, trust_env=False) as client:
+        for provider in dict.fromkeys(args.fetch_public):
+            try:
+                records = collect(provider, fetch_public(provider, client))
+                games.update((g["game_id"], g) for g in records)
+                print(f"{provider}: {len(records)} pending metadata records")
+            except (httpx.HTTPError, ValueError) as exc:
+                failures.append({"provider": provider, "error": type(exc).__name__})
+                print(f"{provider}: skipped ({type(exc).__name__})")
+    result = {"schema_version": 1, "kind": "public_provider_discovery", "total": len(games), "failures": failures, "games": list(games.values())}
     # Never overwrite an existing file or a deployed catalogue silently.
     with args.output.open("x", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
