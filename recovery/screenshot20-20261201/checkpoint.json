@@ -97,14 +97,21 @@
       "Continue the original twenty-game implementation using each game's official reference after exact requirements are available."
     ]
   },
+  "completionClaim": false,
+  "deploymentClaim": false,
   "originalThreadAccess": {
     "identifierSuppliedByUser": true,
     "identifierPublished": false,
     "contentRecovered": false,
     "cliRead": "401 Unauthorized: Could not parse your authentication token",
     "browserRead": "Browser automation initialization failed; no authenticated conversation read",
-    "driveSearch": "No original transcript or selected20 found"
+    "driveSearch": "No original transcript or selected20 found",
+    "localAppServerRead": "thread not loaded",
+    "localAppServerResume": "no rollout found for the supplied thread id"
   },
-  "completionClaim": false,
-  "deploymentClaim": false
+  "authorization": {
+    "explicitPersonalPermissionReaffirmed": true,
+    "repeatPermissionRequestsForAuthorizedProjectWork": false,
+    "actualAccessStillRequired": true
+  }
 }
