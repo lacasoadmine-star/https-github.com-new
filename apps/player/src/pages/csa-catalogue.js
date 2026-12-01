@@ -1,5 +1,5 @@
 // Read-only staging catalogue. No credentials, sessions, bets or wallet requests.
-const LIMIT = 2000;
+const LIMIT = 4000;
 const priority = g => {
   const key = (g.studio + " " + g.studio_name).toLowerCase().replace(/[^a-z]/g,"");
   return key.includes("smartsoft") ? 0 : key.includes("pragmaticplay") ? 1 : 2;
@@ -21,6 +21,7 @@ export function prepareCatalogue(payload) {
     ids.add(game_id);
     valid.push({game_id,name,studio,studio_name,category:field(raw.category,64)||"other",
       demo:raw.demo === true,mobile:raw.mobile === true,
+      source:field(raw.source_url,1000),status:"pending_review",
       image:httpsImage(raw.images?.portrait)||httpsImage(raw.images?.square)||httpsImage(raw.images?.landscape)});
   }
   valid.sort((a,b)=>priority(a)-priority(b)||a.studio_name.localeCompare(b.studio_name)||a.name.localeCompare(b.name));
@@ -44,7 +45,7 @@ export function mountCsaCatalogue(root) {
     .csa-stage .csa-card button{width:100%;background:#39443a;color:#c8d0c4;cursor:not-allowed}
     .csa-stage input[type=checkbox]{width:auto} .csa-stage small{color:#aabb9c}
   </style><section class="csa-stage"><p><strong>OFFLINE PREVIEW — API NOT CONNECTED</strong></p>
-  <p>Import an authorised CSA catalogue export (JSON). SmartSoft Gaming and Pragmatic Play are prioritised; up to 2,000 games, or all priority titles if they exceed 2,000. No game or wallet activity is enabled.</p>
+  <p>Import an authorised CSA or public-provider metadata export (JSON). SmartSoft Gaming and Pragmatic Play are prioritised; up to 4,000 games, or all priority titles if they exceed 4,000. No game or wallet activity is enabled.</p>
   <label>Catalogue JSON <input data-file type="file" accept=".json,application/json"></label>
   <label><input data-images type="checkbox"> Load external catalogue images (sends image requests to their hosts)</label>
   <p data-status role="status">0 games imported. Waiting for verified catalogue.</p>
@@ -76,7 +77,7 @@ export function mountCsaCatalogue(root) {
       const name=document.createElement("h3");name.textContent=g.name;
       const meta=document.createElement("p");meta.textContent=g.studio_name+" · "+g.category;
       const id=document.createElement("small");id.textContent="ID: "+g.game_id+" · "+(g.demo?"Demo listed; unverified":"Demo not listed");
-      const button=document.createElement("button");button.type="button";button.disabled=true;button.textContent="PLAY — not connected";
+      const button=document.createElement("button");button.type="button";button.disabled=true;button.textContent="PLAY — not verified";
       card.append(art,name,meta,id,button);grid.append(card);
     }
     el("[data-more]").hidden=list.length<=shown;
@@ -91,7 +92,7 @@ export function mountCsaCatalogue(root) {
       options(category,[...new Set(games.map(g=>g.category))].sort().map(c=>[c,c]),"All categories");
       status.textContent=games.length+" selected from "+result.available+" valid records; "+result.priorityCount+" priority titles; "+result.rejected+" duplicate/invalid records skipped."+
         (result.sourceTotal!==null?" Export reports "+result.sourceTotal+" total.":"")+
-        (games.length<2000?" Fewer than 2,000 valid games supplied.":"")+" Availability and ETB support remain unverified.";
+        (games.length<4000?" Fewer than 4,000 valid games supplied.":"")+" Availability and ETB support remain unverified.";
       render();
     }catch(err){status.textContent="Import failed; previous catalogue retained. "+err.message;}
   });
