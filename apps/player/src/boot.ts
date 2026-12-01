@@ -1,5 +1,6 @@
-import { mountMultiHot5 } from "./games/multi-hot-5.canvas.js";
 // @ts-nocheck
+import { mountCsaCatalogue } from "./pages/csa-catalogue.js";
+import { mountMultiHot5 } from "./games/multi-hot-5.canvas.js";
 const TOKEN_KEY = "superwin.player.token";
 
 function esc(value) {
@@ -85,7 +86,7 @@ async function draw() {
     html = shell("Sign in required", `<p><a href="/player/login">Open the player login</a></p>`);
   } else if (current === "/player") {
     const data = await api("/api/player/dashboard");
-    html = shell("Player dashboard", `<div class="cards"><article class="card"><h2>Balance</h2><p id="balance">${esc(data.balance)}</p></article><article class="card"><h2>Open bets</h2><p>${esc(data.open_bets)}</p></article><article class="card"><h2>Unread</h2><p>${esc(data.unread)}</p></article></div>`);
+    html = shell("Player dashboard", `<div class="cards"><article class="card"><h2>Balance</h2><p id="balance">${esc(data.balance)}</p></article><article class="card"><h2>Open bets</h2><p>${esc(data.open_bets)}</p></article><article class="card"><h2>Unread</h2><p>${esc(data.unread)}</p></article></div><h2>New Games — provider demos</h2><div id="csa-catalogue-root"></div>`);
   } else if (current === "/player/sports" || current === "/player/live") {
     const data = await api(current === "/player/live" ? "/api/player/sports?live=true" : "/api/player/sports?live=false");
     const rows = data.items.map((item) => `<tr><td>${esc(item.name)}</td><td>${esc(item.league)}</td><td><button class="odds" data-bet="${item.id}" data-selection="home">${esc(item.odds.home)}</button> <button class="odds" data-bet="${item.id}" data-selection="away">${esc(item.odds.away)}</button> <button class="odds" data-bet="${item.id}" data-selection="draw">${esc(item.odds.draw)}</button></td></tr>`).join("");
@@ -97,10 +98,12 @@ async function draw() {
     html = shell("My bets", `<h2>Sports</h2><table>${sports}</table><h2>Casino</h2><table>${casino}</table>`);
   } else if (current === "/player/games/multi-hot-5") {
     html = shell("Multi Hot 5 — Game #1", `<p>Original Canvas game • practice visuals only • no real ETB deduction</p><div id="multi-hot-5-root"></div><p><a href="/player/casino">Back to casino</a></p>`);
+  } else if (current === "/player/csa-catalogue") {
+    html = shell("New Games — provider demos", `<div id="csa-catalogue-root"></div>`);
   } else if (current === "/player/casino") {
     const data = await api("/api/player/casino");
     const rows = data.items.map((item) => `<tr><td>${esc(item.name)}</td><td>${esc(item.kind)}</td><td>${/multi.?hot.?5/i.test(item.name + " " + item.code) ? `<a href="/player/games/multi-hot-5">Play Now</a>` : `<button data-play="${esc(item.code)}">Play</button>`}</td></tr>`).join("");
-    html = shell("Casino", `<label>Stake<input id="stake" value="5"></label><table>${rows}</table>`);
+    html = shell("Casino", `<p><a href="/player/csa-catalogue">New games catalogue</a></p><label>Stake<input id="stake" value="5"></label><table>${rows}</table><h2>New Games — provider demos</h2><div id="csa-catalogue-root"></div>`);
   } else if (current === "/player/wallet") {
     const data = await api("/api/player/wallet");
     const rows = data.items.map((row) => `<tr><td>${esc(row.direction)}</td><td>${esc(row.reason)}</td><td>${esc(row.amount)}</td></tr>`).join("");
@@ -127,6 +130,9 @@ async function draw() {
   view.innerHTML = html;
   if (current === "/player/games/multi-hot-5" && sessionStorage.getItem(TOKEN_KEY)) {
     activeGame = mountMultiHot5(document.getElementById("multi-hot-5-root"));
+  }
+  if (["/player","/player/casino","/player/csa-catalogue"].includes(current) && sessionStorage.getItem(TOKEN_KEY)) {
+    mountCsaCatalogue(document.getElementById("csa-catalogue-root"));
   }
   connectLive();
 }
