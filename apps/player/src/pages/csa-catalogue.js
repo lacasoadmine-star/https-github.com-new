@@ -87,7 +87,7 @@ export function mountCsaCatalogue(root) {
       if(links.demo){
         const launch=document.createElement("a");launch.className="csa-launch";launch.href=links.demo;
         launch.target="_blank";launch.rel="noopener noreferrer";launch.referrerPolicy="no-referrer";
-        launch.textContent="Open official demo";card.append(launch);
+        launch.textContent=links.status==="published_demo_page"?"Open official demo page":"Open official demo";card.append(launch);
         const notice=document.createElement("p");notice.textContent="Published link; gameplay not yet verified.";card.append(notice);
       }else{
         const button=document.createElement("button");button.type="button";button.disabled=true;button.textContent="PLAY — pending review";card.append(button);
