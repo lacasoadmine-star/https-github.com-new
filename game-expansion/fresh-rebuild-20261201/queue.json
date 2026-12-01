@@ -1,0 +1,1681 @@
+{
+  "schema": "superwin/fresh-title-isolated-batch-queue/v1",
+  "createdOn": "2026-12-01",
+  "status": "registry-only; MultiHot40 current, coordinated remaining batch after its publication",
+  "provenance": {
+    "primary": "Retained25 exact requested names; HabeshaFortune5 excluded as protected. Historical list supplies ordering and title context only.",
+    "earlierExtras": "Exact earlier19 supplied in this conversation;11 overlap primary,8 distinct extras retained separately.",
+    "urlSeeds": "Known title URLs copied only as UNVERIFIED discovery seeds. No historical asset, audio, visual, rules, math or proof reference is adopted."
+  },
+  "counts": {
+    "retainedOriginalList": 25,
+    "protectedExcludedFromOriginal": 1,
+    "primaryIncludingM40": 24,
+    "primaryAfterM40": 23,
+    "earlierList": 19,
+    "earlierOverlapsPrimary": 11,
+    "earlierDistinctExtras": 8,
+    "distinctRegisteredIncludingM40": 32,
+    "distinctRegisteredAfterM40": 31
+  },
+  "primaryNames": [
+    "MultiHot40",
+    "MultiHot100",
+    "MultiHotWildWays",
+    "MultiHot5Wild",
+    "MultiHot5SuperWilds",
+    "MultiHotDeluxe",
+    "BurningIce",
+    "BurningIce10",
+    "BurningIce40",
+    "SafariSimba",
+    "Moonstone",
+    "MagicGarden",
+    "BookOfMagic",
+    "DarkHorus",
+    "Samurai",
+    "VegasNights",
+    "Assassins",
+    "TowerX",
+    "TowerRush",
+    "EgyptianLegends",
+    "OlympianLegends",
+    "CoinMiner",
+    "Balloon",
+    "FootballX"
+  ],
+  "earlier19Names": [
+    "JetX",
+    "Balloon",
+    "CricketCrash",
+    "Cappadocia",
+    "TowerX",
+    "SpinX",
+    "FootballX",
+    "Moonstone",
+    "BurningIce40",
+    "MagicGarden",
+    "CaribbeanHoldem",
+    "Baccarat",
+    "EuropeanRoulette",
+    "Blackjack",
+    "BookOfMagic",
+    "DarkHorus",
+    "Samurai",
+    "VegasNights",
+    "Assassins"
+  ],
+  "earlierExtraNames": [
+    "JetX",
+    "CricketCrash",
+    "Cappadocia",
+    "SpinX",
+    "CaribbeanHoldem",
+    "Baccarat",
+    "EuropeanRoulette",
+    "Blackjack"
+  ],
+  "protectedTitles": [
+    "HabeshaFortune5",
+    "MultiHot5",
+    "FoxyHot20"
+  ],
+  "protectedPolicy": "Preserve every old/native/live variant, existing identity, receipt, account, route and ledger record. New derivative product titles remain separate exact titles, never replacements for protected games.",
+  "pausedNotSelected": [
+    "PlinkoX"
+  ],
+  "currentFirstTitle": "MultiHot40",
+  "freshReferencePolicy": {
+    "epoch": "fresh-rebuild-20261201-v1",
+    "notBeforeDate": "2026-12-01",
+    "requiresCaptureAfterUserFreshReferenceDirective": true,
+    "historicalArtworkAllowed": false,
+    "historicalAudioAllowed": false,
+    "historicalRulesOrMathAllowed": false,
+    "historicalCacheReuseAllowed": false,
+    "assetSource": "fresh-own-official-demo-network-responses-only",
+    "requiredRoles": [
+      "official-product-page",
+      "official-demo",
+      "artwork",
+      "audio",
+      "animation",
+      "controls",
+      "rules"
+    ],
+    "requiredCaptureFields": [
+      "id",
+      "machineId",
+      "role",
+      "url",
+      "finalUrl",
+      "capturedAt",
+      "responseStatus",
+      "bytes",
+      "sha256",
+      "file",
+      "source",
+      "retrieval",
+      "afterUserFreshReferenceDirective",
+      "discoveredFromCaptureId"
+    ],
+    "evidenceDirectory": "evidence/<machineId>/<capture-session>/",
+    "isolation": "Each title discovers and captures its own demo and declared resources. No M40 clone, another game's media/rules/controls/outcomes, historical cache or legacy KV assets. A shared provider URL is acceptable only when freshly requested by this title's own official demo.",
+    "privateMath": "No claim that public media or rules expose private provider RNG/RTP/probabilities."
+  },
+  "sharedInfrastructureOnly": [
+    "Existing authentication and session boundaries",
+    "Canonical wallet and double-entry ledger",
+    "Asset integrity and fresh capture plumbing",
+    "Versioned receipt recovery and lifecycle handling"
+  ],
+  "entries": [
+    {
+      "requestedTitle": "MultiHot40",
+      "queueGroup": "primary",
+      "groupOrdinal": 1,
+      "machineId": "ssg72_multi_hot_40_v1",
+      "reservedRoute": "/games/ssg72_multi_hot_40_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/multi-hot-40",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot40&Token=DEMO&PortalName=demo",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "current-in-progress",
+        "sourcePath": "player-machines/ssg72/multi-hot-40",
+        "built": null,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": null,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "MultiHot100",
+      "queueGroup": "primary",
+      "groupOrdinal": 2,
+      "machineId": "fresh_20261201_multi_hot_100_v1",
+      "reservedRoute": "/games/fresh_20261201_multi_hot_100_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/multi-hot-100",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot100&Token=DEMO&PortalName=demo",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "MultiHotWildWays",
+      "queueGroup": "primary",
+      "groupOrdinal": 3,
+      "machineId": "fresh_20261201_multi_hot_wild_ways_v1",
+      "reservedRoute": "/games/fresh_20261201_multi_hot_wild_ways_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/multi-hot-wild-ways",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MultiHotWildWays&Token=DEMO&PortalName=DEMO&ReturnUrl=https://www.smartsoftgaming.com/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "MultiHot5Wild",
+      "queueGroup": "primary",
+      "groupOrdinal": 4,
+      "machineId": "fresh_20261201_multi_hot_5_wild_v1",
+      "reservedRoute": "/games/fresh_20261201_multi_hot_5_wild_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/multi-hot-5-wild",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MultiHot5Wild&Token=DEMO&PortalName=DEMO&ReturnUrl=https://www.smartsoftgaming.com/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "MultiHot5SuperWilds",
+      "queueGroup": "primary",
+      "groupOrdinal": 5,
+      "machineId": "fresh_20261201_multi_hot_5_super_wilds_v1",
+      "reservedRoute": "/games/fresh_20261201_multi_hot_5_super_wilds_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/multi-hot-5-super-wilds",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&GameName=MultiHot5SuperWilds&Token=DEMO&PortalName=DEMO&ReturnUrl=https://www.smartsoftgaming.com/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "MultiHotDeluxe",
+      "queueGroup": "primary",
+      "groupOrdinal": 6,
+      "machineId": "fresh_20261201_multi_hot_deluxe_v1",
+      "reservedRoute": "/games/fresh_20261201_multi_hot_deluxe_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/multi-hot-5-deluxe",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot5Deluxe&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "BurningIce",
+      "queueGroup": "primary",
+      "groupOrdinal": 7,
+      "machineId": "fresh_20261201_burning_ice_v1",
+      "reservedRoute": "/games/fresh_20261201_burning_ice_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/burning-ice-41",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BlazingHot&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "BurningIce10",
+      "queueGroup": "primary",
+      "groupOrdinal": 8,
+      "machineId": "fresh_20261201_burning_ice_10_v1",
+      "reservedRoute": "/games/fresh_20261201_burning_ice_10_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/blazing-hot-10",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BlazingHot10&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "BurningIce40",
+      "queueGroup": "primary",
+      "groupOrdinal": 9,
+      "machineId": "fresh_20261201_burning_ice_40_v1",
+      "reservedRoute": "/games/fresh_20261201_burning_ice_40_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/burning-ice-40",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=BlazingHot40&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "SafariSimba",
+      "queueGroup": "primary",
+      "groupOrdinal": 10,
+      "machineId": "fresh_20261201_safari_simba_v1",
+      "reservedRoute": "/games/fresh_20261201_safari_simba_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/safari-simba-2",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=SafariSimba&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "Moonstone",
+      "queueGroup": "primary",
+      "groupOrdinal": 11,
+      "machineId": "fresh_20261201_moonstone_v1",
+      "reservedRoute": "/games/fresh_20261201_moonstone_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "MagicGarden",
+      "queueGroup": "primary",
+      "groupOrdinal": 12,
+      "machineId": "fresh_20261201_magic_garden_v1",
+      "reservedRoute": "/games/fresh_20261201_magic_garden_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "BookOfMagic",
+      "queueGroup": "primary",
+      "groupOrdinal": 13,
+      "machineId": "fresh_20261201_book_of_magic_v1",
+      "reservedRoute": "/games/fresh_20261201_book_of_magic_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "Amusnet",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://amusnet.com/games/online-casino/book-of-magic",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "DarkHorus",
+      "queueGroup": "primary",
+      "groupOrdinal": 14,
+      "machineId": "fresh_20261201_dark_horus_v1",
+      "reservedRoute": "/games/fresh_20261201_dark_horus_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": null,
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "Samurai",
+      "queueGroup": "primary",
+      "groupOrdinal": 15,
+      "machineId": "fresh_20261201_samurai_v1",
+      "reservedRoute": "/games/fresh_20261201_samurai_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/samurai-deluxe",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=Samurai&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "VegasNights",
+      "queueGroup": "primary",
+      "groupOrdinal": 16,
+      "machineId": "fresh_20261201_vegas_nights_v1",
+      "reservedRoute": "/games/fresh_20261201_vegas_nights_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "Pragmatic Play",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.pragmaticplay.com/en/games/vegas-nights/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?gameSymbol=vs25vegas&websiteUrl=https%3A%2F%2Fdemogamesfree.pragmaticplay.net&jurisdiction=99&lobby_url=https%3A%2F%2Fwww.pragmaticplay.com%2Fen%2F&lang=en&cur=USD",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "Assassins",
+      "queueGroup": "primary",
+      "groupOrdinal": 17,
+      "machineId": "fresh_20261201_assassins_v1",
+      "reservedRoute": "/games/fresh_20261201_assassins_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": null,
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "TowerX",
+      "queueGroup": "primary",
+      "groupOrdinal": 18,
+      "machineId": "fresh_20261201_tower_x_v1",
+      "reservedRoute": "/games/fresh_20261201_tower_x_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/tower-x",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&GameName=TowerX&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "TowerRush",
+      "queueGroup": "primary",
+      "groupOrdinal": 19,
+      "machineId": "fresh_20261201_tower_rush_v1",
+      "reservedRoute": "/games/fresh_20261201_tower_rush_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "Galaxsys",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://galaxsys.co/games/tower-rush/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://galaxsys.co/games/demo/desktop/tower-rush/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "EgyptianLegends",
+      "queueGroup": "primary",
+      "groupOrdinal": 20,
+      "machineId": "fresh_20261201_egyptian_legends_v1",
+      "reservedRoute": "/games/fresh_20261201_egyptian_legends_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "Galaxsys",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://galaxsys.co/games/egyptian-legends/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://galaxsys.co/games/demo/desktop/Egyptian-Legends/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "OlympianLegends",
+      "queueGroup": "primary",
+      "groupOrdinal": 21,
+      "machineId": "fresh_20261201_olympian_legends_v1",
+      "reservedRoute": "/games/fresh_20261201_olympian_legends_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "Galaxsys",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://galaxsys.co/games/olympian-legends/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://galaxsys.co/games/demo/desktop/Olympian-Legends/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "CoinMiner",
+      "queueGroup": "primary",
+      "groupOrdinal": 22,
+      "machineId": "fresh_20261201_coin_miner_v1",
+      "reservedRoute": "/games/fresh_20261201_coin_miner_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "Gaming Corps",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.gamingcorps.com/portfolio/coin-miner/",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://d3kg3jb5dnvv3b.cloudfront.net/?game_code=coin_miner_94&casino_token=gamingcorps&currency=EUR&platform=desktop&language=en&play_for_fun=true",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "Balloon",
+      "queueGroup": "primary",
+      "groupOrdinal": 23,
+      "machineId": "fresh_20261201_balloon_v1",
+      "reservedRoute": "/games/fresh_20261201_balloon_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/balloon",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=Balloon&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "FootballX",
+      "queueGroup": "primary",
+      "groupOrdinal": 24,
+      "machineId": "fresh_20261201_football_x_v1",
+      "reservedRoute": "/games/fresh_20261201_football_x_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/fotballx",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&GameName=FootballX&Token=DEMO&PortalName=DEMO&&ReturnUrl=https://www.smartsoftgaming.com&Lang=en",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "JetX",
+      "queueGroup": "earlier-extra",
+      "groupOrdinal": 1,
+      "machineId": "fresh_20261201_jet_x_v1",
+      "reservedRoute": "/games/fresh_20261201_jet_x_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": "SmartSoft",
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [
+        {
+          "kind": "official-product-page",
+          "url": "https://www.smartsoftgaming.com/games/jetx",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        },
+        {
+          "kind": "official-demo",
+          "url": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=JetXNew&GameName=JetX&Token=DEMO_EXH&PortalName=DEMO",
+          "verificationStatus": "unverified",
+          "isReferenceEvidence": false
+        }
+      ],
+      "titleResolution": {
+        "status": "unverified",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "CricketCrash",
+      "queueGroup": "earlier-extra",
+      "groupOrdinal": 2,
+      "machineId": "fresh_20261201_cricket_crash_v1",
+      "reservedRoute": "/games/fresh_20261201_cricket_crash_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": null,
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "Cappadocia",
+      "queueGroup": "earlier-extra",
+      "groupOrdinal": 3,
+      "machineId": "fresh_20261201_cappadocia_v1",
+      "reservedRoute": "/games/fresh_20261201_cappadocia_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": null,
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "SpinX",
+      "queueGroup": "earlier-extra",
+      "groupOrdinal": 4,
+      "machineId": "fresh_20261201_spin_x_v1",
+      "reservedRoute": "/games/fresh_20261201_spin_x_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": null,
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "CaribbeanHoldem",
+      "queueGroup": "earlier-extra",
+      "groupOrdinal": 5,
+      "machineId": "fresh_20261201_caribbean_holdem_v1",
+      "reservedRoute": "/games/fresh_20261201_caribbean_holdem_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": null,
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "Baccarat",
+      "queueGroup": "earlier-extra",
+      "groupOrdinal": 6,
+      "machineId": "fresh_20261201_baccarat_v1",
+      "reservedRoute": "/games/fresh_20261201_baccarat_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": null,
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "EuropeanRoulette",
+      "queueGroup": "earlier-extra",
+      "groupOrdinal": 7,
+      "machineId": "fresh_20261201_european_roulette_v1",
+      "reservedRoute": "/games/fresh_20261201_european_roulette_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": null,
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    },
+    {
+      "requestedTitle": "Blackjack",
+      "queueGroup": "earlier-extra",
+      "groupOrdinal": 8,
+      "machineId": "fresh_20261201_blackjack_v1",
+      "reservedRoute": "/games/fresh_20261201_blackjack_v1",
+      "reservationIsNotLiveAdmission": true,
+      "providerSeed": {
+        "name": null,
+        "verificationStatus": "unverified"
+      },
+      "unverifiedUrlSeeds": [],
+      "titleResolution": {
+        "status": "unresolved-no-seed",
+        "officialProductName": null,
+        "officialDemoCaptureId": null
+      },
+      "freshReferences": {
+        "epoch": "fresh-rebuild-20261201-v1",
+        "freshDemoVerified": false,
+        "referenceReady": false,
+        "captures": []
+      },
+      "implementation": {
+        "state": "not-started",
+        "sourcePath": null,
+        "built": false,
+        "verified": false,
+        "ownMachineVerified": false,
+        "testEvidence": []
+      },
+      "publication": {
+        "published": false,
+        "releaseId": null,
+        "liveVerified": false,
+        "lobbyEntryVerified": false,
+        "dashboardEntryVerified": false
+      },
+      "eligibleToPublish": false
+    }
+  ]
+}

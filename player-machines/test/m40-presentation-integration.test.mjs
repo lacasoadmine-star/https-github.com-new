@@ -39,7 +39,7 @@ export default prior;
 `);
   // These fakes test wrapper boundaries, independently of the pinned loader's
   // own integrity/cache tests. They perform no request or infrastructure write.
-  await writeFile(join(directory,M40_PRESENTATION_NAMESPACE+'worker.mjs'),'export const M40_UI_PREFIX="/native-ui/m40/r1/";\n');
+  await writeFile(join(directory,M40_PRESENTATION_NAMESPACE+'worker.mjs'),'export const M40_UI_PREFIX="/native-ui/m40/r2/";\n');
   await writeFile(join(directory,M40_PRESENTATION_NAMESPACE+'pinned-worker.mjs'),`export const calls=[],receivedPins=[];export function createM40PinnedPresentationHandler(pin){receivedPins.push(pin);return async(request,env,ctx)=>{calls.push({request,env,ctx});return env.pinnedResponse;};}\n`);
   const previous=await import(pathToFileURL(join(directory,'old70-entry.mjs')).href);
   const wrapped=await import(pathToFileURL(join(directory,built.mainModule)).href);
@@ -79,10 +79,10 @@ test('M40 integration sends every unrelated route unchanged to the previous serv
 test('M40 integration intercepts only the exact versioned namespace and retains null-response delegation',()=>fixture(async({wrapped,previous,pinned})=>{
  const context={},env={previousCalls:[],previousResponse:new Response('legacy',{status:207}),pinnedResponse:new Response('pinned',{status:202})};
  for(const method of ['GET','HEAD','POST']){
-  const request=req('/native-ui/m40/r1/Content/a.js?url=https://untrusted.invalid',method),response=await wrapped.default.fetch(request,env,context),call=pinned.calls.at(-1);
+  const request=req('/native-ui/m40/r2/Content/a.js?url=https://untrusted.invalid',method),response=await wrapped.default.fetch(request,env,context),call=pinned.calls.at(-1);
   assert.equal(response,env.pinnedResponse);assert.equal(call.request,request);assert.equal(call.env,env);assert.equal(call.ctx,context);assert.equal(env.previousCalls.length,0);
  }
- env.pinnedResponse=null;const request=req('/native-ui/m40/r1/not-handled');assert.equal(await wrapped.default.fetch(request,env,context),env.previousResponse);assert.equal(env.previousCalls.length,1);assert.equal(env.previousCalls[0].request,request);assert.equal(env.previousCalls[0].self,previous.default);
+ env.pinnedResponse=null;const request=req('/native-ui/m40/r2/not-handled');assert.equal(await wrapped.default.fetch(request,env,context),env.previousResponse);assert.equal(env.previousCalls.length,1);assert.equal(env.previousCalls[0].request,request);assert.equal(env.previousCalls[0].self,previous.default);
 }));
 
 test('M40 integration refuses missing, mutable or foreign configuration pins before producing modules',async()=>{

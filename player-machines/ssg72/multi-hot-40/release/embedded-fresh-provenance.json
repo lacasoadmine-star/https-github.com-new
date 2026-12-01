@@ -1,0 +1,171 @@
+{
+  "generatedAt": "2026-12-01T03:49:08.858993+00:00",
+  "historicalMarkupCssOrValuesUsedAsSource": false,
+  "historicalUse": "Export names, extraction algorithm, caption key selection and comparisons only",
+  "menuSource": {
+    "bootstrap": "https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&GameName=MultiHot40&Token=DEMO&PortalName=demo",
+    "domSnapshot": "settings-frame-0.html",
+    "domSnapshotSha256": "7e5e391079a56c13da0594bf163a3d927eccebef6ef17baa8e341b3e406ebd17",
+    "observedAt": "2026-12-01T03:35:32.008500+00:00",
+    "helpRawSource": {
+      "kind": "help",
+      "sourceUrl": "https://eu-server.ssgportal.com/GameLauncher/Menu/Help/MultiHot40.html",
+      "fetchedAt": "2026-12-01T03:47:43.524233+00:00",
+      "status": 200,
+      "sha256": "3cbcff8bfe971afd485e391c9c42dbc71552f2574d25e328837d00d9617d3b05",
+      "bytes": 15296,
+      "mime": "text/html",
+      "file": "3cbcff8bfe971afd485e391c9c42dbc71552f2574d25e328837d00d9617d3b05",
+      "discovery": "Observed fresh official mobile demo network response",
+      "retrieval": "Fresh BrowserContext.request GET body bytes; cache-control no-cache; brand-new context; service workers blocked",
+      "demoSessionQueryOmitted": false
+    },
+    "transformations": [
+      "Extract exact div#menu-popup-parent from fresh settings DOM",
+      "Blank fresh public DEMO spin identifier only; own adapter supplies round ID",
+      "Preserve original labels, Rules/Settings/History footer, payout DOM, inline callbacks and hidden DOM; own native-menu removes provider callbacks/iframes"
+    ]
+  },
+  "cssSources": [
+    {
+      "url": "https://static.ssg-public.com/cache/b20/GameLauncher/Content/Styles/Menu/menu.css",
+      "sha256": "9b32b01da85bd2ab9e762fb84866a35ce51303f1b84c750682028b10a88cc7b9",
+      "bytes": 68093,
+      "mime": "text/css",
+      "fetchedAt": "2026-12-01T03:42:23.966283+00:00"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Styles/help.css",
+      "sha256": "8adfcd72df83ccff6a20f3abd4da989b86ad0adbe1dd90af061216ccdb312642",
+      "bytes": 8516,
+      "mime": "text/css",
+      "fetchedAt": "2026-12-01T03:42:22.410712+00:00"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Styles/MultiHot40.css",
+      "sha256": "d165e43b6030001c8df85cd728bbdaad6f2e3f2ad3c5e7613bb148ea665c4af0",
+      "bytes": 17200,
+      "mime": "text/css",
+      "fetchedAt": "2026-12-01T03:42:22.415367+00:00"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Fonts/fonts.css",
+      "sha256": "6c260713fb871385e0a76adcdbe41222495dfdbf21ad5f40f7d5229fd77346a9",
+      "bytes": 1774,
+      "mime": "text/css",
+      "fetchedAt": "2026-12-01T03:42:21.835749+00:00"
+    }
+  ],
+  "cssTransformation": "Decode fresh raw HTTP bytes as UTF-8, preserving BOM and line endings; resolve CSS url() values against source URL and map GameLauncher/Content to /native-ui/m40/LauncherContent and SlotsDemo/Content to /native-ui/m40/Content",
+  "promptSource": {
+    "frame": "https://eu-server-w3.ssgportal.com/SlotsDemo/Mobile/Slots/MultiHot40/Game.aspx",
+    "domSnapshot": "sound-prompt-frame-1.html",
+    "domSnapshotSha256": "82785d7c502200bbd0e465e2305f3f0478ccfd57e5a7e0696b114f26ca2e550a",
+    "observedAt": "2026-12-01T03:35:14.676052+00:00",
+    "css": {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Styles/mobile.othergamesslots.css",
+      "sha256": "9500724315a0aa3e027cffa4e8d00f138c863054af3a939505780b38ddbbd21a",
+      "bytes": 79243,
+      "fetchedAt": "2026-12-01T03:42:20.679605+00:00"
+    },
+    "extraction": "Fresh .sound-popup DOM; contiguous native .sound-popup CSS section and max-width:1024px responsive rules before .menu section"
+  },
+  "comparisonOnly": {
+    "promptLabelsFresh": "Would you like sound? Yes No",
+    "promptLabelsCurrentAdapter": "Would you like sound? Yes No",
+    "promptLabelsEqual": true,
+    "promptCssEqualIgnoringCommentAndWhitespace": true,
+    "menuHtmlEqualsCurrent": false,
+    "menuCssEqualsCurrent": false,
+    "headerDifferences": [
+      "Fresh provider portrait mobile logo box is 30% width with 10px margin and background-size contain; current own adapter fixes 118px (fresh reference is 117px at 390px viewport).",
+      "Fresh provider desktop logo box is 160px; current own adapter remains 118px.",
+      "Fresh provider mobile clock uses 12px inherited provider font and separated div/span digits; current own adapter uses 11px monospace text.",
+      "Both use the freshly verified SmartSoft logo asset and 26px header; adapter clock is an own live clock rather than captured provider clock text."
+    ]
+  },
+  "brandingSources": [
+    {
+      "url": "https://static.ssg-public.com/cache/b1/SlotsDemo/Content/Images/loader-logo.gif",
+      "sha256": "4d5662742ebb6a6c564a9c225040c034062c1fdc7d4e12e0b1f227350ad26c99",
+      "bytes": 46937,
+      "fetchedAt": "2026-12-01T03:42:19.359585+00:00"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b20/GameLauncher/Content/Images/hood/new-hood-logo.png",
+      "sha256": "e98f0e28ae11a0c8f4c13a5a9e0f5c1fc66bf7d87d80dc0443ba0f6b20f479c6",
+      "bytes": 2694,
+      "fetchedAt": "2026-12-01T03:42:23.885464+00:00"
+    },
+    {
+      "url": "https://static.ssg-public.com/cache/b20/GameLauncher/Content/Images/universal-loader.gif",
+      "sha256": "4d5662742ebb6a6c564a9c225040c034062c1fdc7d4e12e0b1f227350ad26c99",
+      "bytes": 46937,
+      "fetchedAt": "2026-12-01T03:42:23.938436+00:00"
+    }
+  ],
+  "candidateFiles": [
+    {
+      "file": "official-shell-static.mjs",
+      "sha256": "0e980d7fca4c4bbc305c018614e38545d391ee13b92a7f47e34664abfdd62a70",
+      "bytes": 140245
+    },
+    {
+      "file": "native-prompt.html",
+      "sha256": "395680e4b2ffeffeebc305f34bdfc620267d926dffa7278a119a6dd0b0ade500",
+      "bytes": 475
+    },
+    {
+      "file": "provider-header-observed.html",
+      "sha256": "9ea3e54a259354a60409f96cc4a673e099d759a07cc9f92cf45d3053f1ac2f88",
+      "bytes": 1136
+    },
+    {
+      "file": "native-prompt.css",
+      "sha256": "dd4e57f7bdd000fdaeebc9e7e067b78c8ed2622f13cb54fcb619740b8793fa00",
+      "bytes": 2542
+    },
+    {
+      "file": "native-locale.js",
+      "sha256": "f77ad02ee6150521a04a99f9259e0512c2d9038a96505db41046325848a7b7ce",
+      "bytes": 19453
+    },
+    {
+      "file": "provider-header-source.css",
+      "sha256": "45bbfcfb48a890bb227c47c13cb5f87b9bbd979091500f072a39747bb422898d",
+      "bytes": 54651
+    }
+  ],
+  "localeSource": {
+    "kind": "locale",
+    "sourceUrl": "https://eu-server-w3.ssgportal.com/SlotsDemo/content/Scripts/Locale.ashx",
+    "fetchedAt": "2026-12-01T03:47:43.173291+00:00",
+    "status": 200,
+    "sha256": "cfbe54e45a8162fd2c2212239a12f429eafa9537bf63f0a6751f7c72b6d12dca",
+    "bytes": 1363844,
+    "mime": "text/plain; charset=utf-8",
+    "file": "cfbe54e45a8162fd2c2212239a12f429eafa9537bf63f0a6751f7c72b6d12dca",
+    "discovery": "Observed fresh official mobile demo network response",
+    "retrieval": "Fresh BrowserContext.request GET body bytes; cache-control no-cache; brand-new context; service workers blocked",
+    "demoSessionQueryOmitted": true,
+    "source": "Fresh HTTP Locale.ashx body, evaluated in an isolated context to read caption string assignments",
+    "fullStringCount": 12549,
+    "selection": "Current 371 required caption key names used only as selection metadata; all values read from fresh dictionary",
+    "selectedCount": 371,
+    "missing": [],
+    "comparisonOnlyDifferences": []
+  },
+  "providerHeaderStylesheet": {
+    "url": "https://static.ssg-public.com/cache/b20/GameLauncher/Content/Styles/style.css",
+    "sha256": "45bbfcfb48a890bb227c47c13cb5f87b9bbd979091500f072a39747bb422898d",
+    "bytes": 54651,
+    "status": 200,
+    "fetchedAt": "2026-12-01T03:50:39.078497+00:00",
+    "discoveredBy": "Fresh official outer loader stylesheet network request",
+    "file": "45bbfcfb48a890bb227c47c13cb5f87b9bbd979091500f072a39747bb422898d",
+    "referenceFile": "provider-header-source.css",
+    "referenceOnly": true
+  },
+  "embeddingNormalization": "Remove UTF-8 BOM characters between concatenated fresh stylesheet bodies, emulating individual stylesheet parsing; raw resource pins retain exact entity bytes",
+  "promptEmbeddingNormalization": "CRLF to LF and trailing whitespace removal only; native declarations and values retained"
+}

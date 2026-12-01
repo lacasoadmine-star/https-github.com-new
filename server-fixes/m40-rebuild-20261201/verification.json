@@ -2,7 +2,7 @@
   "schema": "superwin/m40-source-verification/v1",
   "tests": {
     "command": "npm test",
-    "passed": 37,
+    "passed": 42,
     "failed": 0,
     "fixtureScope": "Isolated canonical-table SQL/ledger harness and public-artifact/transform checks"
   },
@@ -81,5 +81,31 @@
     "missingAddonKeepsLegacyBoot": true,
     "m40DisabledOnFailure": true,
     "productionDeployed": false
+  },
+  "loaderDiagnostics": {
+    "proof": "release/loader-diagnostic-preservation-proof.json",
+    "twoInsertionsRestoreAllOriginal94579Bytes": true,
+    "boundedFetchTimeoutMs": 5000,
+    "postImportSafeEvent": "m40_bootstrap_result",
+    "nodeTestsPassed": 42,
+    "bunVersion": "1.4.4",
+    "bunSourceOnlySuccessEventObserved": true,
+    "bunSourceOnlyInjectedNetworkFailureEventObserved": true,
+    "fallbackRuntimeSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
+    "productionBootExecuted": false,
+    "productionDeployed": false,
+    "publicLoaderCommit": "92f9b06a515b6c35a0467b3066897d278b288eb9",
+    "publicLoaderBytes": 5769,
+    "publicLoaderSha256": "648225e254d62bd97dbeb27f2ccea255dabdb8ddce9afb597c6f7f6e3eccfdfe",
+    "outerSourceBytes": 97180,
+    "outerSourceSha256": "5d1755f902ac332aaa3e2f8e26c3eba0316ba852de540cf8258f141e128b0834",
+    "addedSourceBytes": 2601,
+    "base64ArgumentBytes": 129576,
+    "actualShellArgumentBytes": 129657,
+    "singleLinuxArgumentExecutedSuccessfully": true,
+    "maximumSourceBytes": 98000,
+    "singleArgumentLimit": 131072,
+    "bunSourceOnlyLoaderFailurePassed": true,
+    "bunSourceOnlyArtifactFailurePassed": true
   }
 }

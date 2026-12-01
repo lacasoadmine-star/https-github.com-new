@@ -1,6 +1,6 @@
 // This module prepares additive Worker entries. It performs no publication.
-export const M40_UI_PREFIX='/native-ui/m40/r1/';
-export const M40_KV_PREFIX='m40-20261201/sha256/';
+export const M40_UI_PREFIX='/native-ui/m40/r2/';
+export const M40_KV_PREFIX='m40-20261201-fresh/sha256/';
 export const M40_UI_CSP="default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self' data:; frame-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'";
 const encoder=new TextEncoder();
 const shaPattern=/^[a-f0-9]{64}$/;
@@ -59,7 +59,7 @@ export function createM40PresentationHandler({manifest,files={},fetchUpstream=fe
  };
 }
 
-const wrapperHtml='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Multi Hot40</title><style>html,body{margin:0;background:#000;height:100%;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%;height:100svh}</style><iframe title="Multi Hot40" src="/native-ui/m40/r1/Slots/MultiHot40/Game.aspx" allow="autoplay; fullscreen" allowfullscreen></iframe></html>';
+const wrapperHtml='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Multi Hot40</title><style>html,body{margin:0;background:#000;height:100%;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%;height:100svh}</style><iframe title="Multi Hot40" src="/native-ui/m40/r2/Slots/MultiHot40/Game.aspx" allow="autoplay; fullscreen" allowfullscreen></iframe></html>';
 const modulePath=value=>{
  if(typeof value!=='string'||!/^\.\.?\/[a-zA-Z0-9_./-]+\.mjs$/.test(value))throw Error('M40_PREVIOUS_MODULE_PATH');
  return JSON.stringify(value);
@@ -68,9 +68,9 @@ const modulePath=value=>{
 // even non-enumerable/symbol properties, event handlers and the old prototype.
 const preserveFetch=body=>'const d=Object.getOwnPropertyDescriptors(previous),f=d.fetch||{};d.fetch={configurable:f.configurable??true,enumerable:f.enumerable??true,writable:f.writable??true,value:async function(request,env,ctx){'+body+'}};export default Object.create(Object.getPrototypeOf(previous),d);\n';
 
-export function buildM40PlayerEntry({previousModule='./requested82pairr1/entry.mjs'}={}){
+export function buildM40PlayerEntry({previousModule='./requested82pairr1/entry.mjs',catalogueModule='./m40-catalogue-20261201.mjs'}={}){
  const old=modulePath(previousModule),headers={'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; frame-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'",'x-content-type-options':'nosniff','x-frame-options':'SAMEORIGIN'};
- const source='import previous from '+old+';export * from '+old+';const html='+JSON.stringify(wrapperHtml)+',headers='+JSON.stringify(headers)+';'+preserveFetch('const p=new URL(request.url).pathname;if((request.method==="GET"||request.method==="HEAD")&&(p==="/games/ssg72_multi_hot_40_v1"||p==="/games/multihot40_native"))return new Response(request.method==="HEAD"?null:html,{headers});return previous.fetch.call(previous,request,env,ctx);');
+ const source='import previous from '+old+';export * from '+old+';import{adapt as a,ID as i,THUMB as q,URL as t,CATALOG as z}from '+modulePath(catalogueModule)+';const html='+JSON.stringify(wrapperHtml)+',headers='+JSON.stringify(headers)+';'+preserveFetch('const p=new URL(request.url).pathname;if(request.method==="GET"||request.method==="HEAD"){if(p==="/games/multihot40_native"||p===q)return new Response(null,{status:302,headers:{location:p===q?t:"/games/"+i,"cache-control":"no-store","referrer-policy":"no-referrer"}});if(p==="/games/"+i)return new Response(request.method==="HEAD"?null:html,{headers});}const r=await previous.fetch.call(previous,request,env,ctx);if((p==="/api/config"||p===z)&&request.method==="GET"&&r.status===200)try{const m=await previous.fetch.call(previous,new Request(new URL("/api/slots/games/"+i,request.url),request),env,ctx);if(m.status===200){const c=await r.clone()[p===z?"text":"json"](),n=a(c,await m.json());if(n!==c){const h=new Headers(r.headers);for(const k of ["content-length","content-encoding","etag","last-modified"])h.delete(k);h.set("cache-control","no-store");return new Response(typeof n==="string"?n:JSON.stringify(n),{headers:h});}}}catch{}return r;');
  if(encoder.encode(source).byteLength>=3000)throw Error('M40_MAIN_WRAPPER_SIZE');
  return source;
 }

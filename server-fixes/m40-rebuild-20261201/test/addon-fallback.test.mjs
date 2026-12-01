@@ -5,7 +5,7 @@ import * as fs from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {applyM40AddonSafely,installM40AddonModules} from '../prepare-outer-wrapper.mjs';
+import {applyM40AddonSafely,installM40AddonModules,prepareOuterWrapper,attachM40FromPublicLoader} from '../prepare-outer-wrapper.mjs';
 import {attachM40AddonSafely,transformM40ExistingHost} from '../runtime-transform.mjs';
 import {sha} from '../model.mjs';
 
@@ -92,4 +92,57 @@ const health={requested90: requested90?.releaseInfo()??null, native72Batch01:nul
   const missing=await create(null,async()=>{imported++;throw Error('Should not import');},'https://fixture.invalid',log);assert.equal(imported,0);assert.equal(missing.releaseInfo().enabled,false);
   const broken=await create(facade,async()=>({createM40Binding(){throw Error('DEPENDENCY_UNAVAILABLE');}}),'https://fixture.invalid',log);assert.equal(broken.releaseInfo().enabled,false);
   const missingModule=await create(facade,async()=>{throw Error('ERR_MODULE_NOT_FOUND');},'https://fixture.invalid',log);assert.equal(missingModule.releaseInfo().enabled,false);
+});
+
+test('addon diagnostics expose only safe enum/hash/timing metadata while preserving the same fallback',async()=>{
+ for(const [error,expected]of [[Error('M20_TRANSPORT_TIMEOUT'),'M20_TRANSPORT_TIMEOUT'],[Error('M40_MODULE_INTEGRITY'),'M40_MODULE_INTEGRITY'],[Error('https://private.invalid/?token=do-not-log'),'M40_ADDON_FAILURE'],[Object.assign(Error('private details'),{code:'EACCES'}),'M40_ADDON_FAILURE']]){
+  const f=outerFixture(),before=structuredClone(f.files);
+  const result=await applyM40AddonSafely({files:f.files,fetchArtifact:async()=>{await new Promise(resolve=>setTimeout(resolve,2));throw error;},enabled:true});
+  assert.equal(result.code,expected);assert.equal(result.attached,false);assert.equal(result.m40Enabled,false);assert.equal(result.beforeRuntimeSha256,sha(before[0].source));assert.ok(result.fetchDurationMs>=0);assert.ok(result.durationMs>=result.fetchDurationMs);assert.ok(!JSON.stringify(result).includes('private'));assert.deepEqual(f.files,before);
+ }
+ const f=outerFixture(),r=await applyM40AddonSafely({files:f.files,fetchArtifact:async()=>Buffer.from(JSON.stringify(f.artifact)),loadTransform:f.loadTransform,enabled:true});
+ assert.equal(r.code,'M40_ADDON_ATTACHED');assert.equal(r.attached,true);assert.equal(r.beforeRuntimeSha256,f.artifact.expectedRuntime.sha256);
+});
+test('wrapper adds only guarded addon and post-import diagnostic insertions; removing both restores every original byte',async()=>{
+ const directory=await fs.mkdtemp(path.join(tmpdir(),'m40-wrapper-diagnostic-'));
+ try{
+  const anchor="await mkdir(new URL('./native72-batch01/',import.meta.url),{recursive:true,mode:0o700});",post="console.info('ZPLAY_M20_R7_BOOTSTRAP_APPLIED_20261123');";
+  const original="// exact retained fixture\nasync function fetchM20PublicArtifact(){}\n"+anchor+"\nawait import(new URL('./native-slot-runtime.mjs',import.meta.url).href);\n"+post+"\n";
+  const current=path.join(directory,'current.mjs'),out=path.join(directory,'candidate.mjs');await fs.writeFile(current,original);
+  await prepareOuterWrapper(['--current',current,'--expected-current-sha256',sha(original),'--artifact-url','https://raw.githubusercontent.com/lacasoadmine-star/https-github.com-new/'+'a'.repeat(40)+'/server-fixes/m40-rebuild-20261201/release/public-host.json','--artifact-bytes','35634','--artifact-sha256','b'.repeat(64),'--loader-url','https://raw.githubusercontent.com/lacasoadmine-star/https-github.com-new/'+'a'.repeat(40)+'/server-fixes/m40-rebuild-20261201/release/addon-loader.mjs','--loader-bytes','5769','--loader-sha256','c'.repeat(64),'--out',out]);
+  const source=await fs.readFile(out,'utf8');assert.equal(source.split('// M40_REBUILD_PINNED_PUBLIC_HOST:').length,2);assert.equal(source.split('// M40_REBUILD_BOOTSTRAP_RESULT:').length,2);
+  assert.ok(source.includes(',5000)'));assert.ok(source.indexOf("event:'m40_bootstrap_result'")>source.indexOf(post));assert.ok(source.indexOf(post)>source.indexOf("await import(new URL('./native-slot-runtime.mjs'"));
+  const start=source.indexOf('// M40_REBUILD_PINNED_PUBLIC_HOST:'),end=source.indexOf(anchor,start);
+  const restored=(source.slice(0,start)+source.slice(end)).replace(/\n\/\/ M40_REBUILD_BOOTSTRAP_RESULT[^\n]*\nconsole\.info\(JSON\.stringify\(\{event:'m40_bootstrap_result',[^\n]*\n/,'');
+  assert.equal(restored,original);assert.equal(sha(restored),sha(original));
+ }finally{await fs.rm(directory,{recursive:true,force:true});}
+});
+
+test('outer loader fetch/pin/import/API failures leave the old runtime and every original module untouched',async()=>{
+ for(const kind of ['network','pin','import','api']){
+  const f=outerFixture(),before=structuredClone(f.files),references=[...f.files];let artifactReads=0;
+  const result=await attachM40FromPublicLoader({files:f.files,enabled:true,gambleEnabled:true,
+   fetchLoader:async()=>{if(kind==='network')throw Error('M20_TRANSPORT_TIMEOUT');if(kind==='pin')throw Error('M20_TRANSPORT_HASH_MISMATCH');return Buffer.from('public fixture');},
+   loadModule:async()=>{if(kind==='import')throw Error('private import details');return {};},
+   fetchArtifact:async()=>{artifactReads++;throw Error('must not reach artifact');},baseUrl:'file:///fixture/bootstrap.mjs'});
+  assert.equal(artifactReads,0);assert.equal(result.attached,false);assert.equal(result.m40Enabled,false);assert.equal(result.beforeRuntimeSha256,sha(before[0].source));
+  assert.equal(result.code,kind==='network'?'M20_TRANSPORT_TIMEOUT':kind==='pin'?'M20_TRANSPORT_HASH_MISMATCH':kind==='api'?'M40_LOADER_API_INVALID':'M40_ADDON_FAILURE');
+  assert.deepEqual(f.files,before);assert.ok(f.files.every((file,i)=>file===references[i]));assert.ok(!JSON.stringify(result).includes('private'));
+  const context={};vm.runInNewContext(f.runtime.source,context);assert.equal(context.legacyBoot.healthy,true);
+ }
+});
+test('the actual public data-URI loader installs only its three verified files and keeps artifact failures isolated',async()=>{
+ const directory=await fs.mkdtemp(path.join(tmpdir(),'m40-public-loader-'));
+ try{
+  const source=await fs.readFile(new URL('../release/addon-loader.mjs',import.meta.url));
+  assert.ok(!source.includes(Buffer.from('m20TransportArchive')));assert.ok(!source.includes(Buffer.from('process.argv')));
+  for(const broken of [false,true]){
+   const f=outerFixture(),before=structuredClone(f.files);f.artifact.transformSource="export function transformM40ExistingHost({runtimeSource}){return {runtimeSource:runtimeSource+'\\n// M40 attached'};}";f.artifact.transformSha256=sha(f.artifact.transformSource);
+   const baseUrl=pathToFileURL(path.join(directory,broken?'failed/bootstrap.mjs':'success/bootstrap.mjs')).href;
+   const result=await attachM40FromPublicLoader({files:f.files,fetchLoader:async()=>source,fetchArtifact:async()=>{if(broken)throw Error('M20_TRANSPORT_TIMEOUT');return Buffer.from(JSON.stringify(f.artifact));},enabled:true,gambleEnabled:true,baseUrl});
+   assert.equal(result.attached,!broken);assert.equal(result.m40Enabled,!broken);assert.equal(result.beforeRuntimeSha256,sha(before[0].source));assert.ok(result.durationMs>=result.loaderFetchDurationMs);
+   if(broken){assert.deepEqual(f.files,before);await assert.rejects(fs.stat(new URL('./native72-batch01/',baseUrl)),{code:'ENOENT'});}
+   else{assert.equal(f.files.length,2);assert.equal(f.old.source,before[1].source);assert.match(f.runtime.source,/M40 attached/);for(const file of f.artifact.files)assert.equal(await fs.readFile(new URL('./'+file.path,baseUrl),'utf8'),file.source);}
+  }
+ }finally{await fs.rm(directory,{recursive:true,force:true});}
 });

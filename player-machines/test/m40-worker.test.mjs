@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -57,6 +57,7 @@ async function fixture(run){
  const directory=await mkdtemp(join(tmpdir(),'m40-worker-'));
  try{
   await writeFile(join(directory,'previous.mjs'),`export class DurableMarker{};const prior=Object.create({prototypeMarker:'original'});Object.defineProperty(prior,'nonEnumerable',{value:42});prior[Symbol.for('preserved')]=73;prior.scheduled=function(){return this.nonEnumerable;};Object.defineProperty(prior,'fetch',{configurable:false,writable:false,enumerable:true,value:async function(request,env,ctx){env.observed={request,ctx,self:this};return new Response('delegated:'+request.method+':'+new URL(request.url).pathname,{status:207,headers:{'x-original':'yes'}});}});export default prior;`);
+  await writeFile(join(directory,'m40-catalogue-20261201.mjs'),await readFile(new URL('../ssg72/multi-hot-40/catalogue.mjs',import.meta.url)));
   const previous=await import(pathToFileURL(join(directory,'previous.mjs')).href);
   await run(directory,previous);
  }finally{await rm(directory,{recursive:true,force:true});}
@@ -74,13 +75,14 @@ test('M40 main entry fits its byte budget and preserves named exports, descripto
  await writeFile(join(directory,'player.mjs'),source);const module=await import(pathToFileURL(join(directory,'player.mjs')).href),worker=module.default;
  assert.equal(module.DurableMarker,previous.DurableMarker);preserved(worker,previous.default);
  const env={},ctx={};
- for(const path of ['/games/ssg72_multi_hot_40_v1','/games/multihot40_native']){
-  const response=await worker.fetch(request(path),env,ctx);assert.equal(response.status,200);assert.match(await response.text(),/src="\/native-ui\/m40\/r1\/Slots\/MultiHot40\/Game.aspx"/);assert.equal(env.observed,undefined);
+ for(const path of ['/games/ssg72_multi_hot_40_v1']){
+  const response=await worker.fetch(request(path),env,ctx);assert.equal(response.status,200);assert.match(await response.text(),/src="\/native-ui\/m40\/r2\/Slots\/MultiHot40\/Game.aspx"/);assert.equal(env.observed,undefined);
   assert.equal(await (await worker.fetch(request(path,{method:'HEAD'}),env,ctx)).text(),'');
  }
- for(const path of ['/games/multi_hot_5_native','/games/foxy_hot_20_native','/games/habeshafortune5_native','/api/machine-session','/native-ui/m40/r1/test.js','/']){
+ for(const path of ['/games/multi_hot_5_native','/games/foxy_hot_20_native','/games/habeshafortune5_native','/api/machine-session','/native-ui/m40/r2/test.js','/']){
   const req=request(path),response=await worker.fetch(req,env,ctx);assert.equal(response.status,207);assert.equal(env.observed.request,req);assert.equal(env.observed.ctx,ctx);assert.equal(env.observed.self,previous.default);
  }
+ for(const method of ['GET','HEAD']){const r=await worker.fetch(request('/games/multihot40_native',{method}),env,ctx);assert.equal(r.status,302);assert.equal(r.headers.get('location'),'/games/ssg72_multi_hot_40_v1');assert.equal(await r.text(),'');}
  assert.equal((await worker.fetch(request('/games/multihot40_native',{method:'POST'}),env,ctx)).status,207);
 }));
 

@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve,dirname,relative} from 'node:path';
 import {createHash} from 'node:crypto';
 import {createM40PresentationHandler} from '../worker.mjs';
-const dir=fileURLToPath(new URL('../',import.meta.url)),repo=resolve(dir,'../../..'),prefix='/native-ui/m40/r1/';
+const dir=fileURLToPath(new URL('../',import.meta.url)),repo=resolve(dir,'../../..'),prefix='/native-ui/m40/r2/';
 const sha=value=>createHash('sha256').update(value).digest('hex'),files={},pins=new Map(),seen=new Set();
 function embedded(path,source,mime){const bytes=Buffer.from(source);if(pins.has(path))throw Error('Duplicate release path');files[path]=source;pins.set(path,{path,bytes:bytes.length,sha256:sha(bytes),mime});}
 async function moduleFile(file){const rel=relative(repo,file);if(rel.startsWith('..'))throw Error('Module escapes project');if(seen.has(rel))return;seen.add(rel);const source=(await readFile(file,'utf8')).replaceAll('/native-ui/m40/',prefix);embedded(prefix+rel,source,'text/javascript; charset=utf-8');for(const item of source.matchAll(/(?:from\s*|import\s*)['"](\.[^'"]+)['"]/g))await moduleFile(resolve(dirname(file),item[1]));}

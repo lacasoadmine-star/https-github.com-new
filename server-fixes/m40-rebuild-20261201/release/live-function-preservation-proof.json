@@ -1,0 +1,61 @@
+{
+  "schema": "superwin/m40-unchanged-live-function-proof/v1",
+  "target": {
+    "projectId": "5e2d5a78-b695-4d10-a0f1-7d7ded24b7f7",
+    "serviceId": "f3ac4415-260f-46f4-95b8-3c12eac83616",
+    "environmentId": "7ae2354a-69f3-4214-8b95-bcd276a84b89",
+    "baselineDeployment": "7c39358b-0a69-4936-8762-b3fbde18b332"
+  },
+  "originalFunction": {
+    "bytes": 94579,
+    "sha256": "3f1bf2aaef2b46b897f8da52a5a0800a24146fb727b152c6ecc91b157f97a89f"
+  },
+  "candidateFunction": {
+    "bytes": 97180,
+    "sha256": "5d1755f902ac332aaa3e2f8e26c3eba0316ba852de540cf8258f141e128b0834"
+  },
+  "change": {
+    "singleInsertionOnly": false,
+    "insertionBytes": 2601,
+    "removingInsertionRestoresEntireLiveFunctionByteForByte": true,
+    "privateArchiveAndEveryOriginalUnrelatedModuleUnchanged": true,
+    "newRegisteredGameId": "ssg72_multi_hot_40_v1",
+    "newPublicModules": 3,
+    "newSchemaOrMigrations": 0,
+    "oldSourceOrRecordsRemoved": 0,
+    "environmentVariablesChanged": 0,
+    "newServicesOrResources": 0,
+    "unrelatedEnvironmentPatchAccepted": false,
+    "isolatedM40Insertions": 2,
+    "removingInsertionsRestoresEntireOriginalFunctionByteForByte": true,
+    "newRuntimeModules": 3,
+    "pinnedBootstrapModules": 1
+  },
+  "retainedHandlers": {
+    "originals": {
+      "bytes": 3837,
+      "sha256": "f654d415444aadc2ec0d6d4e42602798d78b4cf5f737f09f04c2d63ef0359016",
+      "unchanged": true
+    },
+    "settle": {
+      "bytes": 5264,
+      "sha256": "0416260a2a85e0aab25aa31cb5faef1051961d8639c57aaae517ebf2ae8619db",
+      "unchanged": true
+    },
+    "action": {
+      "bytes": 6180,
+      "sha256": "4786cf99898926f048c9bc9f0ded34e0497dadf760f0e3524d754d0fbd70195a",
+      "unchanged": true
+    }
+  },
+  "disposablePostgresChecksPassed": 10,
+  "focusedBackendChecksPassed": 42,
+  "newUIChecksPassed": 65,
+  "productionFinancialActions": 0,
+  "deployAttempt": "Initial automatic review rejection resolved by tested failure isolation; service scoped source updated and redeployed; live endpoint verification remains pending",
+  "permission": "User repeatedly explicitly authorizes same-service publication and current official-demo-only replacements; no additional permission needed for this authorized work",
+  "serverStatus": "Live deployment15737012-187e-46b3-99f7-854c26a02968; healthM40enabled and exact model pins verified",
+  "serverDeploymentId": "15737012-187e-46b3-99f7-854c26a02968",
+  "startupArgumentBytes": 129576,
+  "singleArgumentLimit": 131072
+}

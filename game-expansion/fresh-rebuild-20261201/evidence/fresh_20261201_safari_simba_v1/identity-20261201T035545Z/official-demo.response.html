@@ -1,0 +1,825 @@
+  
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<script>
+    function isJetXNewGame() {
+        try {
+            if (document.body && document.body.classList.contains('JetXNew')) return true;
+            var versionEl = document.getElementById('HiddenSelectedGameVersion');
+            return !!(versionEl && String(versionEl.value).toLowerCase() === 'jetxnew');
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function postJetxNewStorageToGame() {
+        if (!isJetXNewGame()) return;
+        var stored = {};
+        try {
+            stored = JSON.parse(localStorage.getItem('jetxnew-ui-storage') || '{}') || {};
+        } catch (e) {
+            stored = {};
+        }
+        try {
+            var frame = document.getElementById('game-frame');
+            if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ name: 'jetxnew-storage-data', data: stored }, '*');
+            }
+        } catch (e) { }
+    }
+
+    function postShowRedirectButtonToGame() {
+        try {
+            var showEl = document.getElementById('HiddenShowRedirectButton');
+            var show = !!(showEl && String(showEl.value).toLowerCase() === 'true');
+            var frame = document.getElementById('game-frame');
+            if (frame && frame.contentWindow) {
+                frame.contentWindow.postMessage({ name: 'show-version-redirect', show: show }, '*');
+            }
+        } catch (e) { }
+    }
+
+    window.addEventListener('message', function (event) {
+        if (event.data.event === 'iframeClick') {
+            dataLayer.push({
+                'event': 'iframeClick',
+                'element': event.data.element,
+                'elementId': event.data.id,
+                'elementClass': event.data.class,
+                'tag-name': event.data.tagName
+            });
+        }
+
+        if (event.data.name === 'redirect') {
+            document.getElementById('HiddenSelectedGameVersion').value = event.data.value;
+            document.getElementById('ChangeGameVersionButton').click();            
+        }
+
+        if (event.data.name === 'manual-version-redirect') {
+            document.getElementById('HiddenManualVersionSelector').value = event.data.value;
+            document.getElementById('RedirectButton').click();
+        }
+
+        if (event.data.name === 'request-show-redirect') {
+            postShowRedirectButtonToGame();
+        }
+
+        if (event.data && event.data.name === 'jetxnew-storage-get') {
+            postJetxNewStorageToGame();
+        }
+
+        if (event.data && event.data.name === 'jetxnew-storage-set') {
+            if (!isJetXNewGame()) return;
+            try {
+                var jetxNewIncoming = event.data.data || {};
+                var jetxNewExisting = {};
+                try {
+                    jetxNewExisting = JSON.parse(localStorage.getItem('jetxnew-ui-storage') || '{}') || {};
+                } catch (e) {
+                    jetxNewExisting = {};
+                }
+                var jetxNewKey;
+                for (jetxNewKey in jetxNewIncoming) {
+                    if (jetxNewIncoming[jetxNewKey] != null) jetxNewExisting[jetxNewKey] = jetxNewIncoming[jetxNewKey];
+                }
+                localStorage.setItem('jetxnew-ui-storage', JSON.stringify(jetxNewExisting));
+            } catch (e) { }
+        }
+    });
+
+    //TODO:Hard-coded temporary solution for the new JetX A/B testing.This should be removed once the new version is stabilized.
+   
+    //
+    
+</script>
+    <title>
+
+</title><meta name="theme-color" content="#1A1A1A" /><meta name="msapplication-navbutton-color" content="#1A1A1A" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=0, minimal-ui" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-status-bar-style" content="#1A1A1A" />
+
+    <link href="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Styles/style.css" rel="stylesheet" type="text/css" />
+    
+    
+
+
+</head>
+<body class="Slots " data-ext-promotion="false">
+    <form method="post" action="./Loader.aspx?GameCategory=Slots&amp;GameName=SafariSimba&amp;Token=DEMO&amp;PortalName=DEMO&amp;&amp;ReturnUrl=https%3a%2f%2fwww.smartsoftgaming.com&amp;Lang=en" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="xdliMjoYVX1zG65/w5jau3naj6gb7WrZkOicSNk5ZcYzBgqT1AQrRwh85EXick0V1q+9oyRYMuopvhq3sGpdlSdg9EK+JLgbpVpZqG9thPU=" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/GameLauncher/WebResource.axd?d=pynGkmcFUV13He1Qd6_TZJmetOi7ntkh9dJFtrDpcSY-6iqWIzBN7fW9_nWhkanyQo-zU225rNFmyUSb2rwKEg2&amp;t=637454104939909757" type="text/javascript"></script>
+
+
+<script src="/GameLauncher/ScriptResource.axd?d=D9drwtSJ4hBA6O8UhT6CQmgtljwwbC2uZiB_kaIUqDbOvvyUdksPz7EG__mhAhoQa41kNysLdOOKv7IIml4ODuAs3oyikJoIlrs6KVoIASo_0VXA3h2qLADSkLs8PIA99jvOVeZh3sVd-NfjwQB5Rjnz6PbiwCH9f3pxVw1b0HQ1&amp;t=2fe674eb" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="/GameLauncher/ScriptResource.axd?d=JnUc-DEDOM5KzzVKtsL1tdqQih3PH4gq-0tL1Mklrn4zIHjwYl-J3Iz1xit7ioI1vIJbwOJ5Rbqql7wyFbtCQJSwJRyhowSE4luJiKFb0Ey4r8GbTPiOkxKmWFNQDSTiIbpt6qqeTW00U-ypOIVNgir4iiNkHdECJMXhojnqkzvBoVvBYWvflri6b3o8yE2b0&amp;t=2fe674eb" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9CDC2590" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="YQubvvATTudetb1sfsP7Pgm015wkGaQebxT7Nqj/bvv5NLwp4YcbWKG0F+ySS1lFFqiUBWNhnOx5e/lOSFoKICuLxoukC6l3T6IwXFM1RQfA7np3frNPBrSST1i3ictfIros/nwLB2fON3x8lUVfenWw3okq7h0Nz/jM8RR+Itx7ozT/BiAHnb8uh2l81fr5pM1/0QpiH62S7opc9WUXdeRQnaFAlVUrG4tkSW3towxU6kxiGLKhGEub/YfcHaL1DlAhfFJjCj9Wwyd8ky8G0zu6pChBqskdjEwzuyOvl8PNi2+fDL9LPnGPAURtuV0zWAhSzjDwBNRWc0+BjCDKMdjMEUCLBi/ybJImnX7CT3XkMnf27CqILGJPURg8hv+78L9CkuBXaI/KLs/zDGUq9Zk8sog1JeWbUpHljjnd/MOF/BZsVvBlnl4yXZL/2Ci3CBmVvbjZ5/fItKBJYovu9ML95Ez2F8xsYfsZDSLWycNY9YD4LcpWFWJNXMDrF67+BnsMSFRnaOWr1yaTqBTlBdoQNBYYvH2ATShsfjfasAoZPEgwIuvqYokNEs+xAVSP6U0wo7t1oN85xeNg6C1qO9Hz8/g7abAc60P3uribuIUu+6uglctyWMT4wu0dfQ+BEN19ywSgL99gkjetBQFT9LXC8X18m9sNPg/mjya/ODETWhMcuiLah4Eo4K2w6qJ8pA6od7rkI+KWeSLUEy84Q6WtkqAzUoP+E1aRqeuYyY6oVAvnVDUw81IeZ6RIwhmM3o58Nk8PcHwa/w6wHhx4vY28BZ6g+3EmfTN0tTsnBZ6NFW5hxrkpQmsg63TvgQYHN5Gj14z6PDF3NCkHh8UEtRUcbwmNtJz3yTSj3YaBImgHArAzMh5mLX0YW66/sReq" />
+</div>
+        <input type="hidden" name="ctl00$HiddenReferralUrl" id="HiddenReferralUrl" value="https://www.smartsoftgaming.com/games/safari-simba-2" />
+        <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManagerLoader', 'form1', ['tctl00$TimerUpdatePanel','TimerUpdatePanel'], [], [], 400, 'ctl00');
+//]]>
+</script>
+
+        <div id="TimerUpdatePanel">
+	
+                <input type="hidden" name="ctl00$HiddenRestrictionReason" id="HiddenRestrictionReason" />
+                <input type="hidden" name="ctl00$HiddenRestrictionReturnUrl" id="HiddenRestrictionReturnUrl" value="https://www.smartsoftgaming.com" />
+                <div style="display: none;">
+                    <input type="submit" name="ctl00$HiddenLoad" value="" id="HiddenLoad" />
+                     <input type="submit" name="ctl00$ChangeGameVersionButton" value="" id="ChangeGameVersionButton" />
+                     <input type="submit" name="ctl00$RedirectButton" value="" id="RedirectButton" />
+                     <input name="ctl00$HiddenMixPanelSuccesful" type="text" id="HiddenMixPanelSuccesful" />
+                     <input name="ctl00$HiddenSelectedGameVersion" type="text" id="HiddenSelectedGameVersion" />
+                     <input name="ctl00$HiddenShowRedirectButton" type="text" id="HiddenShowRedirectButton" />
+                     <input name="ctl00$HiddenManualVersionSelector" type="text" id="HiddenManualVersionSelector" />
+                     <input name="ctl00$HiddenClientId" type="text" value="21e48c26-031f-400e-9a2e-682b6125e8ff" id="HiddenClientId" />
+                     <input name="ctl00$HiddenDisplayName" type="text" value="Demo8442" id="HiddenDisplayName" />
+                     <input name="ctl00$HiddenPortalName" type="text" value="demo" id="HiddenPortalName" />
+                     <input name="ctl00$HiddenCompanyName" type="text" value="demo" id="HiddenCompanyName" />
+                     <input name="ctl00$HiddenCurrencyCode" type="text" value="DMO" id="HiddenCurrencyCode" />
+                     <input name="ctl00$HiddenFractionDigit" type="text" value="2" id="HiddenFractionDigit" />
+                     <input name="ctl00$HiddenClientRegion" type="text" value="Ethiopia" id="HiddenClientRegion" />   
+
+                     <input name="ctl00$HiddenGameName" type="text" value="SafariSimba" id="HiddenGameName" />
+                     <input name="ctl00$HiddenGameType" type="text" value="Slot" id="HiddenGameType" />
+                     <input name="ctl00$HiddenTokenKey" type="text" value="c8120afe-5711-4c31-ba9d-4acf35419ec6" id="HiddenTokenKey" />
+                     <input name="ctl00$HiddenPromotionUrl" type="text" value="https://mdwl-web.ssgportal.com/GamblingPromotionWebApi/" id="HiddenPromotionUrl" />
+                     <input name="ctl00$HiddenNotificationUrl" type="text" value="https://eu-server-w3.ssgportal.com/Notifications/notifications" id="HiddenNotificationUrl" />
+                     <input name="ctl00$HiddenReskinName" type="text" id="HiddenReskinName" />
+                     <input name="ctl00$HiddenJurisdictionName" type="text" value="RO" id="HiddenJurisdictionName" />
+                     <input name="ctl00$HiddenClientRoundHistoryUrl" type="text" value="https://eu-server-w3.ssgportal.com/RoundHistory2/api/XGamesRoundHistory" id="HiddenClientRoundHistoryUrl" />
+                     <input name="ctl00$HiddenChatHubBaseUrl" type="text" id="HiddenChatHubBaseUrl" />
+                     <input name="ctl00$HiddenLobbyUrl" type="text" value="https://eu-server-wp.ssgportal.com/GamesLobby/api/v1/games-lobby/" id="HiddenLobbyUrl" />
+                     <input name="ctl00$HiddenLobbyClientAppUrl" type="text" value="https://eu-server-wp.ssgportal.com/GamesLobbyClient/" id="HiddenLobbyClientAppUrl" />
+                      <input name="ctl00$HiddenUrlPromotionSkin" type="text" id="HiddenUrlPromotionSkin" />
+ 
+                     <input autocomplete="off" id="StaticContentUrl" type="hidden" value="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/" />
+                </div>
+            
+</div>
+        <input type="hidden" name="ctl00$HiddenCategory" id="HiddenCategory" value="Slots" />
+
+        <input type="hidden" name="ctl00$HiddenGameUrl" id="HiddenGameUrl" value="https://eu-server-w3.ssgportal.com/SlotsDemo/Loader.aspx?GameType=Slots&amp;GameName=SafariSimba&amp;StartPage=Game&amp;token=c8120afe-5711-4c31-ba9d-4acf35419ec6&amp;Lang=en&amp;ReturnURL=https%3A%2F%2Fwww.smartsoftgaming.com&amp;Skin=&amp;JurisdictionName=RO" />
+
+        
+
+
+        <div id="loader-div">
+            
+    <div class="loader">
+        <div class="loader-logo"></div>
+    </div>
+
+        </div>
+
+        <div id="game-container-div" style="position: relative">
+            <iframe id="game-frame" frameborder="0" noscrolling="true" allowfullscreen="true" allow="autoplay;screen-wake-lock"></iframe>
+        </div>
+
+
+        <div id="ConnectionLost" class="connection-lost">
+            <div class="popup">
+                <div id="ConnectionLostContent" class="content">&nbsp;</div>
+                <a id="ConnectionLostButton" class="button">&nbsp;</a>
+            </div>
+        </div>
+
+        <div id="lobby-div" style="position: relative">
+            <iframe id="lobby-frame" frameborder="0" noscrolling="true" allowfullscreen="true" allow="autoplay"></iframe>
+        </div>
+
+        <div class="promotion-icon"></div>
+
+        <div class="fullscreen-bt"></div>
+
+        
+        <div class="loader-hood" data-gift-spins='false' data-show-logo="false">
+            <div class="hood-dropdown" ></div>
+            <div class="hood-slide-button" >
+                <a class="hood-slide-transaction hidden" ></a>
+                <a class="hood-slide-history hidden"></a>
+            </div>
+            <div class="hood-gift-spins-container" ></div>
+            <div class="hood-timer-container" ></div>
+        </div>
+        
+
+<div id="menu-links"> 
+    <link href="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Styles/Menu/menu.css" rel="stylesheet" type="text/css" />
+    <link href="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Styles/slick.css" rel="stylesheet" type="text/css" />
+    <link href="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Styles/slick-theme.css" rel="stylesheet" type="text/css" />
+    <link href="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Styles/help.css" rel="stylesheet" type="text/css" />
+    <link href="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Fonts/fonts.css" rel="stylesheet" type="text/css" />
+    <!-- <link href="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Styles/SafariSimba.css" rel="stylesheet" type="text/css" /> -->
+    <div id="help-links">
+
+    </div>
+</div>
+
+<div class="desktop-menu-container">
+    <div class="menu-div">
+        <a class="game-icon-bt"></a>
+        <div class="menu-div-sub">
+            <a class="game-fullscreen-bt fullscreen-bt"></a>
+            <a class="game-help-bt"></a>
+            <a class="game-sound-bt"></a>
+            <a class="game-music-bt"></a>
+            <a class="game-history-bt"></a>
+            <a class="game-exit-bt"></a>
+        </div>
+    </div>
+    <div class="history-iframe-desktop-container">
+        <iframe src="" id="history-iframe-desktop" scrolling="no" frameborder="0"></iframe>
+    </div>
+</div>
+<!-- 
+    add a history tab #body addclass - has-history-tab
+    hide a jackpot #body addclass - hasnot-jackpot
+    set menu icon in lower part or upper part #body addclass - menu-icon-down or menu-icon-up
+ -->
+<div class="menu-icon-up  without-menu-line hasnot-jackpot" data-game="" data-mobile="" data-category="" id="body" data-lang="">
+    <div>
+        <div style="display: none;">
+            <input name="ctl00$Menu$HiddenLanguageParameter" type="text" value="en" id="HiddenLanguageParameter" />
+            <input name="ctl00$Menu$HiddenReturnUrl" type="text" value="https://www.smartsoftgaming.com" id="HiddenReturnUrl" />
+            <input name="ctl00$Menu$HiddenSpinHistoryUrl" type="text" value="https://eu-server-w3.ssgportal.com/SpinHistory/" id="HiddenSpinHistoryUrl" />
+            <input name="ctl00$Menu$HiddenSpinHistoryClientUrl" type="text" value="https://eu-server-w3.ssgportal.com/SpinHistoryClient/" id="HiddenSpinHistoryClientUrl" />
+            <input name="ctl00$Menu$HiddenIsSpinHistoryEnabled" type="text" value="True" id="HiddenIsSpinHistoryEnabled" />
+            <input name="ctl00$Menu$HiddenLoaderStaticBaseUrl" type="text" value="https://eu-static.ssg-content-2.com/cache/b20/GameLauncher/Content/" id="HiddenLoaderStaticBaseUrl" />
+            <input id="HiddenHelpCss" value="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Styles/{0}.css"/>
+        </div>
+
+    </div>
+
+        <div class="show-menu-container">    <div class="show-menu-popup-line ">
+                    <div class="menu-line-sound-icon ">
+                        
+                    </div>
+                    <div class="menu-popup-spinId menu-line-spinId">
+                        <span><captionkey data-caption="Menu.popup.spin.id"></captionkey>
+                            <span class="spinId-number"> #1221.2</span>
+                        </span>
+                    </div>
+                    <div class="menu-line-open-icon open-menu">
+                        
+                    </div>
+                    <div class="menu-icon-without-line open-menu"></div>
+            </div>
+        </div>    
+    <div id="menu-popup-parent" >
+        <div id="menu-popup" class="menu-popup" >
+            <div class="menu-popup-div">
+                <div class="menu-popup-head">
+                    <div class="menu-popup-exit-game">
+                        <span><captionKey data-caption="Menu.popup.exit"></captionKey></span>
+                    </div>
+                    <div class="menu-popup-spinId">
+                        <span><captionKey data-caption="Menu.popup.spin.id"></captionKey>
+                            <span class="spinId-number"> #1221.2</span>
+                        </span>
+                    </div>
+                    <div class="menu-popup-close">
+                        <span><captionKey data-caption="Menu.popup.close"></captionKey></span>
+                    </div>
+
+                </div>
+                <div class="menu-popup-content">
+                    <div class="menu-popup-page-statistic menu-popup-page-div ">
+                        
+                        <div class="statistic-page-jackpot-header menu-jackpot">
+                            <iframe src="" frameborder="0" id="jackpotIframe" scrolling="no"></iframe>
+                        </div>
+                        <div class="top-curent-wins-container desktop">
+                                <a class="statistic-page-top-wins top-curent-wins-tab active " data-top-current-tab="top-wins">
+                                    <span ><captionKey class="top-wins-text" data-caption="Menu.popup.statistics.top.wins"></captionKey></span>
+                                </a>
+                                <a class="statistic-page-current-wins top-curent-wins-tab" data-top-current-tab="current-wins">
+                                    <span ><captionKey class="current-wins-text" data-caption="Menu.popup.statistics.current.wins"></captionKey></span>
+                                </a>
+                        </div>
+                        <div class="statistic-page-main">
+                            <div class="top-curent-wins-container">
+                                <a class="statistic-page-top-wins top-curent-wins-tab active " data-top-current-tab="top-wins">
+                                    <span ><captionKey class="top-wins-text mobile" data-caption="Menu.popup.statistics.top.wins"></captionKey></span>
+                                </a>
+                                <a class="statistic-page-current-wins top-curent-wins-tab" data-top-current-tab="current-wins">
+                                    <span ><captionKey class="current-wins-text mobile" data-caption="Menu.popup.statistics.current.wins"></captionKey></span>
+                                </a>
+                            </div>
+                            <div class="statistic-tab-top-wins statistic-tab-current-top-wins active">
+                                <table class="statistic-top-wins-table">
+                                    <thead>
+                                        <tr class="table-head-current-top-wins">
+                                            <th class="top-wins-id">
+                                                <captionKey data-caption="Menu.popup.table.wins.id"></captionKey>
+                                            </th>
+                                            <th class="current-top-wins-second-th">
+                                                <captionKey data-caption="Menu.popup.table.wins.game" class="caption-table-win-game"></captionKey>
+                                                <captionKey data-caption="Menu.popup.table.wins.bet" class="jetx-caption-table-win-bet"></captionKey>
+                                            </th>
+                                            <th class="current-top-wins-third-th">
+                                                <captionKey data-caption="Menu.popup.table.wins.bet" class="caption-table-win-bet"></captionKey>
+                                                <captionKey data-caption="Menu.popup.table.wins.cashout" class="jetx-caption-table-win-cashout"></captionKey>
+                                            </th>
+                                            <th>
+                                                <captionKey data-caption="Menu.popup.table.wins.win"></captionKey>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="top-wins-tbody">
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="statistic-tab-current-wins statistic-tab-current-top-wins">
+                                <table class="statistic-current-wins-table">
+                                    <thead>
+                                        <tr class="table-head-current-top-wins">
+                                            <th class="current-wins-id">
+                                                <captionKey data-caption="Menu.popup.table.wins.id"></captionKey>
+                                            </th>
+                                            <th class="current-top-wins-second-th">
+                                                <captionKey data-caption="Menu.popup.table.wins.game" class="caption-table-win-game"></captionKey>
+                                                <captionKey data-caption="Menu.popup.table.wins.bet" class="jetx-caption-table-win-bet"></captionKey>
+                                            </th>
+                                            <th class="current-top-wins-third-th">
+                                                <captionKey data-caption="Menu.popup.table.wins.bet" class="caption-table-win-bet"></captionKey>
+                                                <captionKey data-caption="Menu.popup.table.wins.cashout" class="jetx-caption-table-win-cashout"></captionKey>
+                                            </th>
+                                            <th>
+                                                <captionKey data-caption="Menu.popup.table.wins.win"></captionKey>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="current-wins-tbody">
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="statistic-page-footer-desktop">
+                            <a class="similar-game-arrow-up-desktop"></a>
+                            <a class="similar-game-arrow-down-desktop"></a>
+                        </div>
+                        <div class="statistic-page-footer">
+                            <a class="similar-game-arrow-left"></a>
+                            <a class="similar-game-arrow-right"></a>
+                        </div>
+                    </div>
+                    <div class="menu-popup-page-history menu-popup-page-div">
+                        <div class="history-list-container">
+                            <div class="history-content" data-active-tab="bet-history">
+                                <span class="tabs-bg">
+                                    <a class="tab active" data-tab="bet-history">
+                                        <captionKey data-caption="Menu.popup.history.last.rounds"></captionKey>
+                                    </a>
+                                    <a class="tab" data-tab="top-wins">
+                                        <captionKey data-caption="Menu.popup.history.biggest.wins"></captionKey>
+                                    </a>
+                                </span>
+                                <aside class="history-tab-parent">
+                                    <div class="history-list-header"></div>
+                                    <div class="history-list-content"></div>
+                                </aside>
+                                <aside class="top-wins-tab-parent">
+                                    <div class="history-list-header"></div>
+                                    <div class="top-wins-list-content"></div>
+                                </aside>
+                                <div class="scroll-up-btn"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-popup-page-setting menu-popup-page-div">
+                        <div class="menu-setting-container">
+
+                            <div class="menu-setting-history">
+                                <span class="menu-setting-history-icon">
+                                    <captionKey data-caption="menu.popup.setting.round.history"></captionKey>
+                                </span>
+                            </div>
+
+                            <span class="menu-setting-sound-icon">
+                                    <captionKey data-caption="Menu.popup.setting.sound.effect"></captionKey>
+                                <label class="checkbox-for-sound">
+                                    <input type="checkbox" class="input-for-sound" checked>
+                                    <span></span>
+                                </label>
+                            </span>
+                            <span class="menu-setting-music-icon">
+                                    <captionKey data-caption="Menu.popup.setting.background.music"></captionKey>
+                                <label class="checkbox-for-music">
+                                    <input type="checkbox" class="input-for-background-music" checked>
+                                    <span></span>
+                                </label>
+                            </span>
+                            <span class="setting-line"></span>
+                            <!-- <span class="menu-setting-left-hand-icon">
+                                    <captionKey data-caption="Menu.popup.setting.left.hand.mode"></captionKey>
+                                <label class="checkbox-for-left-hand">
+                                    <input type="checkbox" class="input-for-left-hand">
+                                    <span></span>
+                                </label>
+                            </span> -->
+                            <span class="menu-full-screen-icon">
+                                    <captionKey data-caption="Menu.popup.setting.full.screen.icon"></captionKey>
+                                <label class="checkbox-for-full-screen">
+                                    <input type="checkbox" class="input-for-full-screen" >
+                                    <span></span>
+                                </label>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="menu-popup-page-rules menu-popup-page-div active">
+                        <div class="menu-rules-popup-content menu-rules ">
+
+
+                            <div id="help">
+                                <!-- <//try { Response.WriteFile(string.Format("~/Menu/Help/{0}.html", GameName)); } catch { } %> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-navigation">
+
+                    <!-- <a data-page="statistic" class="footer-page-statistic ">
+                        <span><captionKey data-caption="Menu.popup.navigation.tab.statistics"></captionKey></span>
+                    </a> -->
+                    <a data-page="rules" class="footer-page-rules active">
+                        <span><captionKey data-caption="Menu.popup.navigation.tab.rules"></captionKey></span>
+                    </a>
+                    <a data-page="setting" class="footer-page-setting">
+                        <span><captionKey data-caption="Menu.popup.navigation.tab.setting"></captionKey></span>
+                    </a>
+                    <!-- To restore -->
+                    <a data-page="history" class="footer-page-spin-history ">
+                        <span><captionKey data-caption="Menu.popup.navigation.tab.history"></captionKey></span>
+                    </a>
+
+                </div>
+                <div class="menu-popup-head reverse">
+                        <div class="menu-popup-exit-game">
+                            <span><captionKey data-caption="Menu.popup.exit"></captionKey></span>
+                        </div>
+                        <div class="menu-popup-spinId">
+                            <span><captionKey data-caption="Menu.popup.spin.id"></captionKey>
+                                <span class="spinId-number"> </span>
+                            </span>
+                        </div>
+                        <div class="menu-popup-close">
+                            <span><captionKey data-caption="Menu.popup.close"></captionKey></span>
+                        </div>
+        
+                    </div>
+            </div>
+        </div>
+    </div>    
+    <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/lib/jquery-3.7/jquery.min.js"></script>
+    <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/lib/fullscreen.js"></script>
+    <!-- <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/menu.js"></script> -->
+    <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Scripts/main.js"></script>
+    <script>
+    </script>
+</div>
+
+
+        
+        <div id="promotions-dynamic-container"></div>
+
+        <script type="text/javascript">
+        (function (f, b) { if (!b.__SV) { var e, g, i, h; window.mixpanel = b; b._i = []; b.init = function (e, f, c) { function g(a, d) { var b = d.split("."); 2 == b.length && ((a = a[b[0]]), (d = b[1])); a[d] = function () { a.push([d].concat(Array.prototype.slice.call(arguments, 0))); }; } var a = b; "undefined" !== typeof c ? (a = b[c] = []) : (c = "mixpanel"); a.people = a.people || []; a.toString = function (a) { var d = "mixpanel"; "mixpanel" !== c && (d += "." + c); a || (d += " (stub)"); return d; }; a.people.toString = function () { return a.toString(1) + ".people (stub)"; }; i = "disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split( " "); for (h = 0; h < i.length; h++) g(a, i[h]); var j = "set set_once union unset remove delete".split(" "); a.get_group = function () { function b(c) { d[c] = function () { call2_args = arguments; call2 = [c].concat(Array.prototype.slice.call(call2_args, 0)); a.push([e, call2]); }; } for ( var d = {}, e = ["get_group"].concat( Array.prototype.slice.call(arguments, 0)), c = 0; c < j.length; c++) b(j[c]); return d; }; b._i.push([e, f, c]); }; b.__SV = 1.2; e = f.createElement("script"); e.type = "text/javascript"; e.async = !0; e.src = "undefined" !== typeof MIXPANEL_CUSTOM_LIB_URL ? MIXPANEL_CUSTOM_LIB_URL : "file:" === f.location.protocol && "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//) ? "https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js" : "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js"; g = f.getElementsByTagName("script")[0]; g.parentNode.insertBefore(e, g); } })(document, window.mixpanel || []);
+        </script>
+
+        <script>
+            var start = new Date().getTime();
+            var iframe = true;
+            let iframeLoaded = false;
+            (function () {
+                var frame = document.getElementById('game-frame');
+                if (!frame) return;
+                frame.addEventListener('load', postJetxNewStorageToGame);
+            })();
+            function RedirectUrl(url, topRedirect, mixPaneTestingEnabled) {
+                var time = 2500 - (new Date().getTime() - start);
+                if (time < 0) time = 1;
+                setTimeout(function () {
+                    /*
+                    if (iframe && window.self !== window.top) {
+                        window.top.location.href = url;
+                    } else {
+                        location.href = url;
+                    }*/
+
+                    function loadGame() {
+                        if (topRedirect) {
+                            window.top.location.href = url;
+                        } else {
+                            document.getElementById("game-frame").setAttribute("src", url);
+                            checkIframeLoaded();
+                        }
+                    }
+
+                    //TODO:Hard-coded temporary solution for the new JetX A/B testing.This should be removed once the new version is stabilized.
+                    if (!mixPaneTestingEnabled) {
+                        loadGame();
+                        return;
+                    }
+
+                    if (document.getElementById('HiddenSelectedGameVersion').value == 'JetXnew') {
+                        document.body.classList.remove('Slots');
+                        document.body.classList.add('JetXNew');
+
+                        if (!iframe) {
+                            iframe = document.getElementById('game-frame');
+                        }
+                        loadGame();
+                        return;
+                    }
+
+                    if (document.getElementById('HiddenSelectedGameVersion').value == 'JetXOld') {                        
+                         loadGame();
+                         return;
+                     }
+
+                    mixPanelNewVersionEnabled().then(function (enabled, error) {
+                        if (enabled) {
+                            document.getElementById('HiddenSelectedGameVersion').value = 'JetXnew';
+                            document.getElementById('ChangeGameVersionButton').click();
+                            try {
+                                if (connectionLostTimer) clearTimeout(connectionLostTimer);
+                                var connectionLostEl = document.getElementById('ConnectionLost');
+                                if (connectionLostEl) connectionLostEl.style.display = 'none';
+                            } catch (e) { }
+                            return;
+                        } else if (!error) {
+                            document.getElementById('HiddenSelectedGameVersion').value = 'JetXOld';
+                            document.getElementById('ChangeGameVersionButton').click();
+                            return;
+                        }
+                        loadGame();
+                    });
+                }, 0);
+            }
+
+            
+            mixpanel.init("839654be52a49c06f7d31a2f1a33bd32", {
+              debug: false,
+              persistence: "localStorage",
+              api_host: "https://api-eu.mixpanel.com",
+              flags: {
+                persistence: {
+                  variantLookupPolicy: "networkFirst"
+                }
+              }
+            });
+
+            //TODO:Hard-coded temporary solution for the new JetX A/B testing.This should be removed once the new version is stabilized.
+            var mixpanelVariantPromise = null;
+            function mixPanelNewVersionEnabled() {
+                var category = (document.getElementById('HiddenCategory').value || '').toLowerCase().replace(/mobile/g, '');
+                if (category !== 'jetx' && category !== 'jetxnew') {
+                    return Promise.resolve(false);
+                }
+
+                if (mixpanelVariantPromise) return mixpanelVariantPromise;
+
+                mixpanelVariantPromise = new Promise(function (resolve) {
+                    var attempts = 0;
+                    var maxAttempts = 40; // ~10s
+                    var timer = setInterval(function () {
+                        attempts++;
+                        var clientIdEl = document.getElementById('HiddenClientId');
+                        var clientId = clientIdEl && clientIdEl.value ? String(clientIdEl.value).trim() : '';
+                        var flagsApiReady = window.mixpanel && mixpanel.flags &&
+                            typeof mixpanel.flags.get_variant_value === 'function';
+
+                        if (flagsApiReady && clientId) {
+                            clearInterval(timer);
+                            mixpanel.identify(clientId);
+                            mixpanel.flags.get_variant_value("old_vs_new_jet_x_v_3", "control")
+                                .then(function (variant) {
+                                    document.getElementById('HiddenMixPanelSuccesful').value = true;
+
+                                    resolve(variant === "treatment1", false);//new
+                                })
+                                .catch(function () {
+                                    document.getElementById('HiddenMixPanelSuccesful').value = false;
+                                    resolve(false, true); //old
+                                });
+                        } else if (attempts >= maxAttempts) {
+                            document.getElementById('HiddenMixPanelSuccesful').value = false;
+                            clearInterval(timer);
+                            resolve(false, true);
+                        }
+                    }, 250);
+                });
+                return mixpanelVariantPromise;
+            }
+            //
+
+
+
+            function checkIframeLoaded() {
+                // Get a handle to the iframe element
+                var iframe = document.getElementById('game-frame');
+                var iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+
+                // Check if loading is complete
+                if (iframeDoc.readyState == 'complete') {
+                    //iframe.contentWindow.alert("Hello");
+                    iframe.contentWindow.onload = function () {
+                        document.getElementById("game-frame").style.display = "block";
+                        document.getElementById("loader-div").style.display = "none";
+
+                        iframeLoaded = true;
+                        if(connectionLostTimer) clearTimeout(connectionLostTimer);
+                        document.getElementById('ConnectionLost').style.display = "none";
+                    };
+                    // The loading is complete, call the function we want executed once the iframe is loaded
+                   // afterLoading();
+                    return;
+                }
+
+                // If we are here, it is not loaded. Set things up so we check   the status again in 100 milliseconds
+                setTimeout(checkIframeLoaded, 100);
+            }
+
+
+
+            var hiddenButton = document.getElementById("HiddenLoad");
+           // hiddenButton.click();
+
+
+
+            function reloadLocale(gameCategory, gameName) {
+                const oldScript = document.querySelector('script[src*="Locale.ashx"]');
+                const url = new URL(oldScript.src, window.location.href);
+                url.searchParams.set('GameCategory', (gameCategory || '').toLowerCase().replace(/mobile/g, ''));
+                url.searchParams.set('GameName', (gameName || '').toLowerCase());
+                const newScript = document.createElement('script');
+                newScript.src = url.toString();
+                oldScript.replaceWith(newScript);
+            }
+
+
+            let globalParamsPromotion = {};
+            let locale = {};
+
+            let connectionLostTimer = null;
+            let connectionLostCount = 0;
+            function isNewJetX() {
+                try {
+                    const version = String((document.getElementById('HiddenSelectedGameVersion') || {}).value || '').toLowerCase().replace(/mobile/g, '');
+                    const category = String((document.getElementById('HiddenCategory') || {}).value || '').toLowerCase().replace(/mobile/g, '');
+                    const bodyClass = String((document.body && document.body.className) || '').toLowerCase().replace(/mobile/g, '');
+                    return version === 'jetxnew' || category === 'jetxnew' || bodyClass.indexOf('jetxnew') !== -1;
+                } catch (e) {
+                    return false;
+                }
+            }
+            function CallConnectionCheck() {
+                if (isNewJetX()) return;
+                if(connectionLostTimer) clearTimeout(connectionLostTimer);
+                connectionLostTimer = setTimeout(function () {connectionLostTimer = null; ConnectionLost();}, 5000);
+            }
+
+            function ConnectionLost() {
+                if(iframeLoaded || isNewJetX()) return false;
+
+                let isOnline = (typeof navigator === 'undefined' || typeof navigator.onLine === 'undefined') ? true : navigator.onLine;
+
+                if (isOnline) {
+                    connectionLostCount = 0;
+                    CallConnectionCheck();
+
+                    $('#ConnectionLost').css('display', 'none');
+                } else {
+                    if ($('#HiddenCompanyName').val().includes("betfair")){
+                        gameEvent.errorMessage({Code: "8000"});
+                    }
+                    connectionLostCount++;
+                    CallConnectionCheck();
+
+                    if (connectionLostCount >= 3 && !$('#HiddenCompanyName').val().includes("betfair")) {
+                        $('#ConnectionLost').css('display', 'block');
+                        $('#ConnectionLost').css('left', '0px');
+                        $('#ConnectionLost').css('top', '0px');
+                        $('#ConnectionLostContent').html(GetCaption('loader.connection.lost.text'));
+                        $('#ConnectionLostButton').html(GetCaption('loader.connection.lost.button'));
+                    }
+                }
+            }
+
+            function connectionLostReload(){
+                if ($('#HiddenCompanyName').val().includes("betfair")){
+                    gameEvent.quit();
+                }
+                location.reload();
+            }
+
+            document.getElementById("ConnectionLostButton").addEventListener("touchstart", function(e) {
+                e.preventDefault();
+                connectionLostReload()
+            });
+            document.getElementById("ConnectionLostButton").addEventListener("click", function(e) {
+                e.preventDefault();
+                connectionLostReload()
+            });
+
+            CallConnectionCheck();
+        </script>
+
+        <script src="/GameLauncher/content/Scripts/Locale.ashx?locale=en&amp;version=3dedf500-aab9-4bfe-b2ce-21e39dd48b05&amp;GameCategory=slots&amp;GameName=safarisimba"></script>
+
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Scripts/Lib/slick.min.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Help/Scripts/Lib/bowser.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/lib/jquery-3.7/jquery.min.js"></script>
+
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/lib/signalr.6.0.1.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/lib/jquery.signalR-2.2.1.js"></script>
+        <script src='signalr/hubs'></script>
+
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/lib/fullscreen.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/promotion.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/promotion-ext.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/menu.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/round-history.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/lobby.js"></script>
+        
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/notifications.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/restrictions.js"></script>
+        
+        
+
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/integration.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/vr.js"></script>
+
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/RealityCheck.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/InactivityCheck.js"></script>
+        <script src="https://static.ssg-public.com/cache/b20/GameLauncher/Content/Scripts/Hood.js"></script>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+iframe = false; RedirectUrl('https://eu-server-w3.ssgportal.com/SlotsDemo/Loader.aspx?GameType=Slots\u0026GameName=SafariSimba\u0026StartPage=Game\u0026token=c8120afe-5711-4c31-ba9d-4acf35419ec6\u0026Lang=en\u0026ReturnURL=https%3A%2F%2Fwww.smartsoftgaming.com\u0026Skin=\u0026JurisdictionName=RO', false, false)//]]>
+</script>
+</form>
+
+
+
+
+<script>
+    /*
+    if ((navigator.userAgent.match(/iPhone/i)) || (navigator.userAgent.match(/iPad/i)) || (navigator.userAgent.match(/iPod/i))) {
+        function getFirstMatch(regex) {
+            var match = navigator.userAgent.match(regex);
+            return (match && match.length > 1 && match[1]) || '';
+        }
+
+        var osVersion = getFirstMatch(/os (\d+([_\s]\d+)*) like mac os x/i);
+        osVersion = osVersion.replace(/[_\s]/g, '.');
+        osVersion = parseFloat(osVersion);
+
+        if (osVersion < 13) {
+            document.querySelector("meta[name=viewport]").setAttribute('content', 'user-scalable=no, initial-scale=1, width=width');
+        }
+    }
+    */
+</script>
+
+</body>
+</html>

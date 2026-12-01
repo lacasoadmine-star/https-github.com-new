@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta content="width=device-width, initial-scale=1" name="viewport" />
+		<title>Maintenance</title>
+		<style>
+			@font-face {
+				font-family: 'Inter';
+				src: url('https://res.onlyplay.net/common/hub/Inter.ttf')
+					format('truetype');
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			html {
+				height: 100vh;
+				background: #fffbf0;
+				overflow: hidden;
+			}
+
+			@media screen and (max-height: 800px) {
+				html {
+					font-size: 10px;
+				}
+
+				svg {
+					height: 200px;
+				}
+			}
+
+			@media screen and (max-height: 450px) {
+				html {
+					font-size: 8px;
+				}
+
+				svg {
+					height: 120px;
+				}
+			}
+
+			@media screen and (max-width: 520px) and (min-height: 450px) {
+				html {
+					font-size: 10px;
+				}
+
+				svg {
+					height: 200px;
+				}
+			}
+
+			body {
+				margin: 0;
+				height: 100%;
+				display: grid;
+				grid-template-rows: 2fr min-content;
+				gap: 1rem;
+				overflow: hidden;
+				overflow-y: auto;
+				color: #000;
+				text-align: center;
+			}
+
+			.container {
+				margin: 0 auto;
+				padding: 0 2rem;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				max-width: 64rem;
+				width: 100%;
+				height: 100%;
+				font-family: 'Inter', serif;
+
+				@media screen and (orientation: portrait) and (min-height: 800px) {
+					max-width: 60rem;
+				}
+			}
+
+			.title {
+				margin-top: 2rem;
+				font-size: 3.5rem;
+				font-weight: 900;
+
+				@media screen and (orientation: portrait) and (min-height: 800px) {
+					font-size: 4.375rem;
+				}
+			}
+
+			.error_code {
+				margin-top: 1rem;
+				font-size: 1.5rem;
+				color: #0000008c;
+
+				@media screen and (orientation: portrait) and (min-height: 800px) {
+					font-size: 1.875rem;
+				}
+			}
+
+			.desc {
+				font-size: 2rem;
+				margin: 2rem 0;
+				line-height: 3rem;
+
+				@media screen and (orientation: portrait) and (min-height: 800px) {
+					font-size: 3rem;
+				}
+			}
+
+			.small_descr {
+				background: #cffc00;
+				border-radius: 50px;
+				padding: 1.125rem 2.5rem;
+				font-size: 1.7rem;
+				font-weight: 600;
+				text-transform: uppercase;
+
+				@media screen and (orientation: portrait) and (min-height: 800px) {
+					padding: 1.375rem 2.75rem;
+					font-size: 2.125rem;
+				}
+			}
+
+			.footer {
+				margin-bottom: 3rem;
+				height: 2rem;
+				display: flex;
+				justify-content: center;
+
+				svg {
+					width: 100%;
+					height: 100%;
+				}
+
+				@media screen and (orientation: portrait) and (min-height: 800px) {
+					height: 3rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div>
+				<svg
+					width="256"
+					height="256"
+					viewBox="0 0 256 256"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M111.999 48L36.5703 123.429"
+						stroke-width="68.5714"
+						stroke-linecap="round"
+						stroke="#FF3D5F"
+					/>
+					<path
+						d="M150.855 201.143L217.141 134.857"
+						stroke-width="68.5714"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke="#CFFC00"
+					/>
+					<path
+						d="M127.998 128L54.8555 201.143"
+						stroke-width="68.5714"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke="#FF3D5F"
+					/>
+					<rect
+						x="93.7137"
+						y="93.7144"
+						width="68.5714"
+						height="68.5714"
+						rx="34.2857"
+						fill="black"
+					/>
+				</svg>
+			</div>
+			<h1 class="title">GAME CAN'T BE LAUNCHED</h1>
+			<p class="desc">
+				Technical work is underway on the operator side. It will be available
+				very soon!
+			</p>
+
+			<p class="small_descr">Thank you for your patience.</p>
+		</div>
+		<div class="footer">
+			<svg
+				width="165"
+				height="32"
+				viewBox="0 0 165 32"
+				fill="none"
+				xmlns="http://www.w3.org/2000/svg"
+			>
+				<g clip-path="url(#clip0_20902_4297)">
+					<g clip-path="url(#clip1_20902_4297)">
+						<path
+							d="M14.1057 1.65527C6.33563 1.65527 0 7.99088 0 15.761C0 23.5311 6.33563 29.8668 14.1057 29.8668C21.8759 29.8668 28.2115 23.5311 28.2115 15.761C28.2115 7.99088 21.8759 1.65527 14.1057 1.65527ZM14.1057 24.7983C9.13287 24.7983 5.06851 20.7578 5.06851 15.761C5.06851 10.7642 9.10897 6.72378 14.1057 6.72378C19.1025 6.72378 23.143 10.7642 23.143 15.761C23.143 20.7578 19.1025 24.7983 14.1057 24.7983Z"
+							fill="black"
+						/>
+						<path
+							d="M14.1089 11.8159C11.9333 11.8159 10.1641 13.5851 10.1641 15.7607C10.1641 17.9364 11.9333 19.7056 14.1089 19.7056C16.2845 19.7056 18.0537 17.9364 18.0537 15.7607C18.0537 13.5851 16.2845 11.8159 14.1089 11.8159Z"
+							fill="black"
+						/>
+						<path
+							d="M124.294 7.20166H118.867V24.3438H130.247V19.4426H124.294V7.20166Z"
+							fill="black"
+						/>
+						<path
+							d="M93.2449 12.4136L90.1607 7.20166H84.375L90.4955 17.4821V24.3438H95.9704V17.4821L102.115 7.20166H96.329L93.2449 12.4136Z"
+							fill="black"
+						/>
+						<path
+							d="M113.968 7.94279C112.892 7.44072 111.601 7.20166 110.167 7.20166H103.281V24.3438H108.708V20.3033H110.167C111.601 20.3033 112.892 20.0403 113.968 19.5382C115.068 19.0122 115.953 18.2711 116.55 17.3148C117.148 16.3585 117.459 15.2108 117.459 13.9198V13.5851C117.459 12.2702 117.148 11.1226 116.55 10.1662C115.953 9.20991 115.092 8.44485 113.968 7.94279ZM111.793 14.6849C111.649 14.924 111.482 15.0913 111.243 15.2348C110.98 15.3782 110.669 15.426 110.31 15.426H108.732V12.055H110.31C110.669 12.055 111.004 12.1267 111.267 12.2463C111.506 12.3658 111.673 12.557 111.816 12.7961C111.96 13.0591 112.032 13.3699 112.032 13.7524C112.032 14.135 111.96 14.4219 111.816 14.6849H111.793Z"
+							fill="black"
+						/>
+						<path
+							d="M81.0009 7.20166H75.5977V24.3438H86.954V19.4426H81.0009V7.20166Z"
+							fill="black"
+						/>
+						<path
+							d="M136.587 7.20166L131.566 24.3438H136.994L138.045 20.7814H143.21L144.262 24.3438H149.689L144.668 7.20166H136.611H136.587ZM139.313 16.4063L140.628 11.9833L141.942 16.4063H139.337H139.313Z"
+							fill="black"
+						/>
+						<path
+							d="M158.798 7.20166L155.714 12.4136L152.606 7.20166H146.844L152.964 17.4821V24.3438H158.439V17.4821L164.56 7.20166H158.798Z"
+							fill="black"
+						/>
+						<path
+							d="M45.1661 6.72314C40.1933 6.72314 36.1289 10.7636 36.1289 15.7604C36.1289 20.7571 40.1694 24.7977 45.1661 24.7977C50.1629 24.7977 54.2034 20.7571 54.2034 15.7604C54.2034 10.7636 50.1629 6.72314 45.1661 6.72314ZM45.1661 19.7053C42.9905 19.7053 41.2213 17.936 41.2213 15.7604C41.2213 13.5847 42.9905 11.8156 45.1661 11.8156C47.3418 11.8156 49.111 13.5847 49.111 15.7604C49.111 17.936 47.3418 19.7053 45.1661 19.7053Z"
+							fill="black"
+						/>
+						<path
+							d="M67.2301 15.8803L62.2094 7.20166H56.1367V24.3438H61.3009V15.45L66.4172 24.3438H72.3942V7.20166H67.2301V15.8803Z"
+							fill="black"
+						/>
+					</g>
+				</g>
+				<defs>
+					<clipPath id="clip0_20902_4297">
+						<rect width="164.965" height="32" fill="white" />
+					</clipPath>
+					<clipPath id="clip1_20902_4297">
+						<rect
+							width="164.965"
+							height="28.6897"
+							fill="white"
+							transform="translate(0 1.65527)"
+						/>
+					</clipPath>
+				</defs>
+			</svg>
+		</div>
+		<script>
+			const params = new URL(document.location).searchParams;
+			const bundle = decodeURI(params.get('name'));
+			document.getElementsByClassName('title')[0].innerText =
+				`Game ${bundle ? `"${bundle}"` : ''} is not available`;
+		</script>
+	</body>
+</html>

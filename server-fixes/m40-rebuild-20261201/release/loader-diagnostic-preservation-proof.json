@@ -1,0 +1,88 @@
+{
+  "schema": "superwin/m40-loader-diagnostic-preservation/v2",
+  "inputBytes": 94579,
+  "inputSha256": "3f1bf2aaef2b46b897f8da52a5a0800a24146fb727b152c6ecc91b157f97a89f",
+  "outputBytes": 97180,
+  "outputSha256": "5d1755f902ac332aaa3e2f8e26c3eba0316ba852de540cf8258f141e128b0834",
+  "addedBytes": 2601,
+  "base64ArgumentBytes": 129576,
+  "actualShellArgumentBytes": 129657,
+  "singleLinuxArgumentExecutedSuccessfully": true,
+  "maximumSourceBytes": 98000,
+  "singleArgumentLimit": 131072,
+  "insertions": 2,
+  "removingBothRestoresAllOriginalBytes": true,
+  "restoredBytes": 94579,
+  "restoredSha256": "3f1bf2aaef2b46b897f8da52a5a0800a24146fb727b152c6ecc91b157f97a89f",
+  "loader": {
+    "commit": "92f9b06a515b6c35a0467b3066897d278b288eb9",
+    "bytes": 5769,
+    "sha256": "648225e254d62bd97dbeb27f2ccea255dabdb8ddce9afb597c6f7f6e3eccfdfe"
+  },
+  "timeoutMsPerFetch": 5000,
+  "postImportEvent": "m40_bootstrap_result",
+  "publicHostArtifactUnchanged": true,
+  "mathAndFinancialSourceChanged": false,
+  "bunVersion": "1.4.4",
+  "sourceOnlyCases": {
+    "success": {
+      "bootExecuted": false,
+      "m40BootstrapResult": {
+        "attached": true,
+        "m40Enabled": true,
+        "gambleEnabled": true,
+        "legacyModulesRetained": true,
+        "code": "M40_ADDON_ATTACHED",
+        "durationMs": 35,
+        "fetchDurationMs": 0,
+        "beforeRuntimeSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
+        "loaderFetchDurationMs": 0
+      },
+      "runtimeM40Attached": true,
+      "runtime": {
+        "bytes": 1757476,
+        "sha256": "b007132951909482c1706f51930f995c9387ef2ee83318c391fdf27d8fc0abf6"
+      }
+    },
+    "loader-failure/": {
+      "bootExecuted": false,
+      "m40BootstrapResult": {
+        "attached": false,
+        "m40Enabled": false,
+        "gambleEnabled": false,
+        "legacyRuntimeRetained": true,
+        "code": "M20_TRANSPORT_TIMEOUT",
+        "durationMs": 3,
+        "fetchDurationMs": 0,
+        "loaderFetchDurationMs": 0,
+        "beforeRuntimeSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa"
+      },
+      "runtimeM40Attached": false,
+      "runtime": {
+        "bytes": 1755358,
+        "sha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa"
+      }
+    },
+    "artifact-failure/": {
+      "bootExecuted": false,
+      "m40BootstrapResult": {
+        "attached": false,
+        "m40Enabled": false,
+        "gambleEnabled": false,
+        "legacyRuntimeRetained": true,
+        "code": "M20_TRANSPORT_TIMEOUT",
+        "durationMs": 6,
+        "fetchDurationMs": 0,
+        "beforeRuntimeSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
+        "loaderFetchDurationMs": 0
+      },
+      "runtimeM40Attached": false,
+      "runtime": {
+        "bytes": 1755358,
+        "sha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa"
+      }
+    }
+  },
+  "productionBootExecuted": false,
+  "productionDeployed": false
+}

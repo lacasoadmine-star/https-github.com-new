@@ -1,0 +1,40 @@
+{
+  "out": [
+    {
+      "path": "/health?release=15737012",
+      "status": 200,
+      "m40": {
+        "gameId": "ssg72_multi_hot_40_v1",
+        "mathVersion": "m40-own-9674275995-v1",
+        "engineVersion": "ssg72-m40-strip24-20261201-v1",
+        "mathSha256": "c21127c7cbf735a425729f63b5bb649802401a06d83956e383124b1f704fd9a4",
+        "enabled": true,
+        "gambleEnabled": true,
+        "providerPrivateRngVerified": false,
+        "existingLedger": "sw_rebuild.ledger",
+        "settlement": "atomic_pr25_settled_credit"
+      },
+      "enabled": true,
+      "engineVersion": "superwin-slot-runtime-r13",
+      "mathSha256": "9bc6cfaad2fa6558882bc88a3eb78514f1432ab1c11a52217a427d1f383ba8e7",
+      "db": "up",
+      "redis": "up"
+    },
+    {
+      "path": "/api/slots/games/ssg72_multi_hot_40_v1?release=15737012",
+      "status": 200,
+      "id": "ssg72_multi_hot_40_v1",
+      "enabled": true,
+      "mathVersion": "m40-own-9674275995-v1",
+      "engineVersion": "ssg72-m40-strip24-20261201-v1",
+      "mathSha256": "c21127c7cbf735a425729f63b5bb649802401a06d83956e383124b1f704fd9a4"
+    }
+  ],
+  "productionFinancialActions": 0,
+  "deploymentId": "15737012-187e-46b3-99f7-854c26a02968",
+  "sourceBytes": 97180,
+  "sourceSha256": "5d1755f902ac332aaa3e2f8e26c3eba0316ba852de540cf8258f141e128b0834",
+  "originalFunctionBytesPreserved": 94579,
+  "environmentVariablesChanged": 0,
+  "schemaChanges": 0
+}

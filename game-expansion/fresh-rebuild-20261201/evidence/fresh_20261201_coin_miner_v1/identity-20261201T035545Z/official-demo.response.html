@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+	<meta content="utf-8" http-equiv="encoding">
+
+	<title>GamingCorps - Curacao Game Lobby</title>
+</head>
+<body>
+<script>
+	function redirectWithParams(newUrl) {
+		// Get the current URL parameters
+		const params = new URLSearchParams(window.location.search);
+		// Redirect to the new URL with the same parametersAdd commentMore actions
+		window.location.href = newUrl + '?' + params.toString();
+	}
+
+
+    //FAIL OVER LOGIC
+    let locationUrl = "https://curacao-lobby-v2.gamingcorpscasino.com/index.html";
+    const currentHost = window.location.hostname;
+    const parts = currentHost.split('.');
+    const domain =
+        parts.length >= 2 ? parts.slice(-2).join('.') : currentHost;
+
+    if (domain !== "gamingcorpscasino.com" && domain !== "cloudfront.net") {
+        locationUrl = locationUrl.replaceAll("gamingcorpscasino.com", domain);
+    }
+	redirectWithParams(locationUrl)
+</script>
+</body>
+</html>

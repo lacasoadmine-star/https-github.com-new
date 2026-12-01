@@ -1,4 +1,4 @@
-//#region Game Common
+﻿//#region Game Common
 
 game.name = `MultiHot40`;
 game.mobile = mobileDevice;

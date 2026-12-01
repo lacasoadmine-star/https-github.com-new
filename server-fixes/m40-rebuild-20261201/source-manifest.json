@@ -3,8 +3,13 @@
   "gameId": "ssg72_multi_hot_40_v1",
   "mathSha256": "c21127c7cbf735a425729f63b5bb649802401a06d83956e383124b1f704fd9a4",
   "includesPrivateRuntime": false,
-  "fileCount": 27,
+  "fileCount": 30,
   "files": [
+    {
+      "path": "README.md",
+      "bytes": 7208,
+      "sha256": "59cd67a407b53d064c9cd70072d5174dc8daff62188f60531d4b69f3ac34dc30"
+    },
     {
       "path": "binding.mjs",
       "bytes": 19543,
@@ -42,13 +47,8 @@
     },
     {
       "path": "prepare-outer-wrapper.mjs",
-      "bytes": 8330,
-      "sha256": "651e4b546ca47fd1cd7a96fd6a9ba0259a1fba1ffe43030d179050b7a7fa4375"
-    },
-    {
-      "path": "README.md",
-      "bytes": 6053,
-      "sha256": "fa7cb748da47342f9f65600cb4512d9fb22af5e3c3f1b52af60eb49efd8b082f"
+      "bytes": 5830,
+      "sha256": "35ee2ec719db3ae00ed998b3e39989a6c536d665abd6508d42c7c39554e027d8"
     },
     {
       "path": "reference.mjs",
@@ -61,9 +61,24 @@
       "sha256": "8049898aacec5c7ced13ff9238d46f100a4b3dcb1d34d2f88f7c5a2c40bdd007"
     },
     {
+      "path": "release/addon-loader-pin.json",
+      "bytes": 323,
+      "sha256": "92d082c66c95b42800912f47adca315e95d456d0e25df4416c2d4b780da985c7"
+    },
+    {
+      "path": "release/addon-loader.mjs",
+      "bytes": 5769,
+      "sha256": "648225e254d62bd97dbeb27f2ccea255dabdb8ddce9afb597c6f7f6e3eccfdfe"
+    },
+    {
       "path": "release/live-function-preservation-proof.json",
-      "bytes": 2012,
-      "sha256": "88348e6aa8193097b4242c499ea1ee2ec2e076573207562336ee4b5d3ae3b49c"
+      "bytes": 2259,
+      "sha256": "9e42adf0546c76f0083b3fa19166b060d02bd95f60b60b838a310ff1992e0b9c"
+    },
+    {
+      "path": "release/loader-diagnostic-preservation-proof.json",
+      "bytes": 3000,
+      "sha256": "edd730d4c8104186334e85bfa2056057a70b761c2129bee0d9902f86493000f8"
     },
     {
       "path": "release/public-host.json",
@@ -77,8 +92,8 @@
     },
     {
       "path": "test/addon-fallback.test.mjs",
-      "bytes": 8540,
-      "sha256": "580837d30fa4bd70550c2ee997b8ad943e6c5beefacfa0743af60a2521398abb"
+      "bytes": 15145,
+      "sha256": "d1da3a850d8c5cce51eba301fb6d55fee2c9f3fe149f71673a904ac8b030eb66"
     },
     {
       "path": "test/current-host-callbacks.mjs",
@@ -122,8 +137,8 @@
     },
     {
       "path": "test/public-host.test.mjs",
-      "bytes": 3375,
-      "sha256": "053ce4a8cfe7511decb82c159fbbcc9a6f338616d0274c6778884bc81b8e3d99"
+      "bytes": 6162,
+      "sha256": "22ef0d8a36be57d1a0d84bec59936fb36833cc149fd304264c3335418addfc3f"
     },
     {
       "path": "test/qa-server.mjs",
@@ -137,8 +152,8 @@
     },
     {
       "path": "verification.json",
-      "bytes": 3110,
-      "sha256": "e57c54e14bdfaf9ec765393cd80e650813589e3f18603dfe13c145172dfbca2a"
+      "bytes": 4315,
+      "sha256": "b4bf8aadb5340fb305b0ce943bfe86df48a3f3801961eade02923f6c4777f3ac"
     }
   ]
 }

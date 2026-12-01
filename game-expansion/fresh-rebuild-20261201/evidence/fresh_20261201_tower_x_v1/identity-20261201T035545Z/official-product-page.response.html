@@ -1,0 +1,1600 @@
+<!DOCTYPE html><!-- Last Published: Tue Nov 17 2026 20:35:41 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="www.smartsoftgaming.com" data-wf-page="68263adafcf8918559aaa05f" data-wf-site="68263adafcf8918559aaa076" lang="en" data-wf-collection="68263adafcf8918559aaa10f" data-wf-item-slug="tower-x"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Tower X</title><meta content="Watch a tower build upward, with each level adding a new multiplier. The challenge is to cash out before the structure collapses" name="description"/><meta content="Tower X" property="og:title"/><meta content="Watch a tower build upward, with each level adding a new multiplier. The challenge is to cash out before the structure collapses" property="og:description"/><meta content="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68d9f2846e25d061836fa9ef_Tower%20X.jpg" property="og:image"/><meta content="Tower X" name="twitter:title"/><meta content="Watch a tower build upward, with each level adding a new multiplier. The challenge is to cash out before the structure collapses" name="twitter:description"/><meta content="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68d9f2846e25d061836fa9ef_Tower%20X.jpg" name="twitter:image"/><meta property="og:type" content="website"/><meta content="summary_large_image" name="twitter:card"/><meta content="width=device-width, initial-scale=1" name="viewport"/><link href="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/css/smartsoftgaming.webflow.shared.8bae99589.css" rel="stylesheet" type="text/css" integrity="sha384-i66ZWJsmGINypVtFlRiHSc0dKlcXWq5/ZNXh4eULxpUQTHWf9sd1GQ7n/f2jwVTs" crossorigin="anonymous"/><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa1c2_fav.png" rel="shortcut icon" type="image/x-icon"/><link href="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa1c3_webclip.png" rel="apple-touch-icon"/><link href="https://www.smartsoftgaming.com/games/tower-x" rel="canonical"/><!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWNVLPHM');</script>
+<!-- End Google Tag Manager -->
+
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.9/dist/lenis.css">
+
+<style>
+body.is-no-scroll {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Disable scroll position restoration to ensure page starts at the top on reload */
+html, body {
+    scroll-behavior: auto;
+    overflow-anchor: none;
+}
+
+.is-disabled {
+	pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Page transition */
+.loader, .loader_wrapper {
+	display: flex;
+}
+
+[data-top-section] {
+	transition: transform 1.7s cubic-bezier(.42,0,0,1);
+  transform: translateY(150vh) rotate(-30deg);
+}
+
+[data-second-section] {
+	transition: transform 2s cubic-bezier(.42,0,0,1);
+  transform: translateY(50vh) rotate(-30deg);
+}
+
+.page-wrapper, .scroll_link {
+    opacity: 0;
+}
+
+@media screen and (min-width: 992px) {
+	.loader_inner {
+    opacity: 0;
+  }
+}
+
+.shader-container {
+	position: 'absolute';
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: 'hidden';
+  transition: opacity 0.3s ease-in-out;
+  opacity: 1;
+}
+
+shader-art {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--black);
+}
+
+shader-art canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dg {display: none !important}
+
+.gallery_overlay {
+	pointer-events: auto;
+}
+
+.w-lightbox-noscroll {
+    overflow: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+ .button:is(:hover, :focus-visible) .button_bg, .filter_button:is(:hover, :focus-visible) {
+    scale: .975 .945;
+    transform: scale(calc(1/.975), calc(1/.945));
+    transition: scale .15s var(--transform-ease), transform .35s .15s var(--bounce-cubic-ease);
+  }
+  
+  .button:is(:hover, :focus-visible) .button_inner::after {
+    clip-path: inset(0% 0% 0% 0%);
+    scale: 1;
+    translate: 0 0 0;
+    transition-delay: .075s;
+    transition: clip-path .4s var(--smooth-ease), scale .3s var(--bounce-cubic-ease), translate .35s var(--smooth-ease);
+  }
+  
+  .button:is(:hover, :focus-visible) .button_text {
+  	clip-path: inset(100% 0% 0% 0%);
+    translate: 0 .25rem 0;
+  	scale: .95;
+    transition: clip-path .4s var(--smooth-ease), scale .3s var(--bounce-cubic-ease), translate .35s var(--smooth-ease);
+  }
+}
+</style><style>
+.game_tools-item.is-active {
+	color: #44f8d2;
+}
+
+.game_tools-item-text {
+	height: 0;
+}
+
+@media screen and (min-width: 992px) {
+	.game_tools-item:hover {
+    color: #44f8d2;
+  }
+}
+
+@media screen and (max-width: 991px) {
+	.is-active .game_tools-minus {
+    opacity: 1;
+  }
+  
+  .game_tools-img-wrapper {
+  	height: 0;
+  }
+}
+
+.shooting_star {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 2px;
+  background: linear-gradient(-45deg, var(--yellow), rgba(0, 0, 255, 0));
+  border-radius: 999px;
+  filter: drop-shadow(0 0 6px var(--yellow));
+  -webkit-animation: tail 3000ms ease-in-out infinite, shooting 3000ms ease-in-out infinite;
+          animation: tail 3000ms ease-in-out infinite, shooting 3000ms ease-in-out infinite;
+}
+.shooting_star::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 0;
+  height: 2px;
+  background: linear-gradient(-45deg, rgba(0, 0, 255, 0), var(--yellow), rgba(0, 0, 255, 0));
+  transform: translateX(50%) rotateZ(45deg);
+  border-radius: 100%;
+  -webkit-animation: shining 3000ms ease-in-out infinite;
+          animation: shining 3000ms ease-in-out infinite;
+}
+.shooting_star::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  right: 0;
+  height: 2px;
+  background: linear-gradient(-45deg, rgba(0, 0, 255, 0), var(--yellow), rgba(0, 0, 255, 0));
+  transform: translateX(50%) rotateZ(45deg);
+  border-radius: 100%;
+  -webkit-animation: shining 3000ms ease-in-out infinite;
+          animation: shining 3000ms ease-in-out infinite;
+  transform: translateX(50%) rotateZ(-45deg);
+}
+.shooting_star:nth-child(1) {
+  top: calc(50% - -88px);
+  left: calc(50% - 66px);
+  -webkit-animation-delay: 215ms;
+          animation-delay: 215ms;
+}
+.shooting_star:nth-child(1)::before, .shooting_star:nth-child(1)::after {
+  -webkit-animation-delay: 215ms;
+          animation-delay: 215ms;
+}
+.shooting_star:nth-child(2) {
+  top: calc(50% - 82px);
+  left: calc(50% - 25px);
+  -webkit-animation-delay: 8142ms;
+          animation-delay: 8142ms;
+}
+.shooting_star:nth-child(2)::before, .shooting_star:nth-child(2)::after {
+  -webkit-animation-delay: 8142ms;
+          animation-delay: 8142ms;
+}
+.shooting_star:nth-child(3) {
+  top: calc(50% - 142px);
+  left: calc(50% - 137px);
+  -webkit-animation-delay: 5597ms;
+          animation-delay: 5597ms;
+}
+.shooting_star:nth-child(3)::before, .shooting_star:nth-child(3)::after {
+  -webkit-animation-delay: 5597ms;
+          animation-delay: 5597ms;
+}
+.shooting_star:nth-child(4) {
+  top: calc(50% - 20px);
+  left: calc(50% - 207px);
+  -webkit-animation-delay: 4371ms;
+          animation-delay: 4371ms;
+}
+.shooting_star:nth-child(4)::before, .shooting_star:nth-child(4)::after {
+  -webkit-animation-delay: 4371ms;
+          animation-delay: 4371ms;
+}
+.shooting_star:nth-child(5) {
+  top: calc(50% - -56px);
+  left: calc(50% - 298px);
+  -webkit-animation-delay: 8716ms;
+          animation-delay: 8716ms;
+}
+.shooting_star:nth-child(5)::before, .shooting_star:nth-child(5)::after {
+  -webkit-animation-delay: 8716ms;
+          animation-delay: 8716ms;
+}
+.shooting_star:nth-child(6) {
+  top: calc(50% - 129px);
+  left: calc(50% - 299px);
+  -webkit-animation-delay: 5833ms;
+          animation-delay: 5833ms;
+}
+.shooting_star:nth-child(6)::before, .shooting_star:nth-child(6)::after {
+  -webkit-animation-delay: 5833ms;
+          animation-delay: 5833ms;
+}
+.shooting_star:nth-child(7) {
+  top: calc(50% - -88px);
+  left: calc(50% - 66px);
+  -webkit-animation-delay: 9390ms;
+          animation-delay: 9390ms;
+}
+.shooting_star:nth-child(7)::before, .shooting_star:nth-child(7)::after {
+  -webkit-animation-delay: 9390ms;
+          animation-delay: 9390ms;
+}
+.shooting_star:nth-child(8) {
+  top: calc(50% - -130px);
+  left: calc(50% - 91px);
+  -webkit-animation-delay: 1486ms;
+          animation-delay: 1486ms;
+}
+.shooting_star:nth-child(8)::before, .shooting_star:nth-child(8)::after {
+  -webkit-animation-delay: 1486ms;
+          animation-delay: 1486ms;
+}
+.shooting_star:nth-child(9) {
+  top: calc(50% - -109px);
+  left: calc(50% - 283px);
+  -webkit-animation-delay: 2833ms;
+          animation-delay: 2833ms;
+}
+.shooting_star:nth-child(9)::before, .shooting_star:nth-child(9)::after {
+  -webkit-animation-delay: 2833ms;
+          animation-delay: 2833ms;
+}
+.shooting_star:nth-child(10) {
+  top: calc(50% - -155px);
+  left: calc(50% - 265px);
+  -webkit-animation-delay: 1969ms;
+          animation-delay: 1969ms;
+}
+.shooting_star:nth-child(10)::before, .shooting_star:nth-child(10)::after {
+  -webkit-animation-delay: 1969ms;
+          animation-delay: 1969ms;
+}
+.shooting_star:nth-child(11) {
+  top: calc(50% - 186px);
+  left: calc(50% - 124px);
+  -webkit-animation-delay: 2141ms;
+          animation-delay: 2141ms;
+}
+.shooting_star:nth-child(11)::before, .shooting_star:nth-child(11)::after {
+  -webkit-animation-delay: 2141ms;
+          animation-delay: 2141ms;
+}
+.shooting_star:nth-child(12) {
+  top: calc(50% - 148px);
+  left: calc(50% - 63px);
+  -webkit-animation-delay: 8974ms;
+          animation-delay: 8974ms;
+}
+.shooting_star:nth-child(12)::before, .shooting_star:nth-child(12)::after {
+  -webkit-animation-delay: 8974ms;
+          animation-delay: 8974ms;
+}
+.shooting_star:nth-child(13) {
+  top: calc(50% - -17px);
+  left: calc(50% - 70px);
+  -webkit-animation-delay: 7118ms;
+          animation-delay: 7118ms;
+}
+.shooting_star:nth-child(13)::before, .shooting_star:nth-child(13)::after {
+  -webkit-animation-delay: 7118ms;
+          animation-delay: 7118ms;
+}
+.shooting_star:nth-child(14) {
+  top: calc(50% - 81px);
+  left: calc(50% - 262px);
+  -webkit-animation-delay: 7966ms;
+          animation-delay: 7966ms;
+}
+.shooting_star:nth-child(14)::before, .shooting_star:nth-child(14)::after {
+  -webkit-animation-delay: 7966ms;
+          animation-delay: 7966ms;
+}
+.shooting_star:nth-child(15) {
+  top: calc(50% - 114px);
+  left: calc(50% - 55px);
+  -webkit-animation-delay: 1288ms;
+          animation-delay: 1288ms;
+}
+.shooting_star:nth-child(15)::before, .shooting_star:nth-child(15)::after {
+  -webkit-animation-delay: 1288ms;
+          animation-delay: 1288ms;
+}
+.shooting_star:nth-child(16) {
+  top: calc(50% - 144px);
+  left: calc(50% - 155px);
+  -webkit-animation-delay: 2196ms;
+          animation-delay: 2196ms;
+}
+.shooting_star:nth-child(16)::before, .shooting_star:nth-child(16)::after {
+  -webkit-animation-delay: 2196ms;
+          animation-delay: 2196ms;
+}
+.shooting_star:nth-child(17) {
+  top: calc(50% - 154px);
+  left: calc(50% - 4px);
+  -webkit-animation-delay: 6391ms;
+          animation-delay: 6391ms;
+}
+.shooting_star:nth-child(17)::before, .shooting_star:nth-child(17)::after {
+  -webkit-animation-delay: 6391ms;
+          animation-delay: 6391ms;
+}
+.shooting_star:nth-child(18) {
+  top: calc(50% - 76px);
+  left: calc(50% - 203px);
+  -webkit-animation-delay: 8437ms;
+          animation-delay: 8437ms;
+}
+.shooting_star:nth-child(18)::before, .shooting_star:nth-child(18)::after {
+  -webkit-animation-delay: 8437ms;
+          animation-delay: 8437ms;
+}
+.shooting_star:nth-child(19) {
+  top: calc(50% - 40px);
+  left: calc(50% - 188px);
+  -webkit-animation-delay: 9653ms;
+          animation-delay: 9653ms;
+}
+.shooting_star:nth-child(19)::before, .shooting_star:nth-child(19)::after {
+  -webkit-animation-delay: 9653ms;
+          animation-delay: 9653ms;
+}
+.shooting_star:nth-child(20) {
+  top: calc(50% - 155px);
+  left: calc(50% - 281px);
+  -webkit-animation-delay: 8790ms;
+          animation-delay: 8790ms;
+}
+.shooting_star:nth-child(20)::before, .shooting_star:nth-child(20)::after {
+  -webkit-animation-delay: 8790ms;
+          animation-delay: 8790ms;
+}
+
+@-webkit-keyframes tail {
+  0% {
+    width: 0;
+  }
+  30% {
+    width: 100px;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes tail {
+  0% {
+    width: 0;
+  }
+  30% {
+    width: 100px;
+  }
+  100% {
+    width: 0;
+  }
+}
+@-webkit-keyframes shining {
+  0% {
+    width: 0;
+  }
+  50% {
+    width: 30px;
+  }
+  100% {
+    width: 0;
+  }
+}
+@keyframes shining {
+  0% {
+    width: 0;
+  }
+  50% {
+    width: 30px;
+  }
+  100% {
+    width: 0;
+  }
+}
+@-webkit-keyframes shooting {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(300px);
+  }
+}
+@keyframes shooting {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(300px);
+  }
+}
+@-webkit-keyframes sky {
+  0% {
+    transform: rotate(45deg);
+  }
+  100% {
+    transform: rotate(405deg);
+  }
+}
+@keyframes sky {
+  0% {
+    transform: rotate(45deg);
+  }
+  100% {
+    transform: rotate(405deg);
+  }
+}
+</style><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push.apply(w[g],Array.isArray(i)?i:[i]);})(window,['GTM-TWNVLPHM'],'google_tags_first_party');</script><script async="" src="/xa5e8du3i6ydNjgyNjNhZGFmY2Y4OTE4NTU5YWFhMDc2/CzQvOr1EzQ5jcundJtLCmKGbsYI"></script><script type="text/javascript">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('set', 'developer_id.dZGVlNj', true);gtag('set', 'developer_id.dYWYxNW', true);gtag('js', new Date());gtag('config', 'GTM-TWNVLPHM');</script></head><body><div><div class="loader"><div class="loader_wrapper"><div class="loader_inner"><p data-loading-text="" class="heading-style-h2 hide-tablet">Loading...</p><p data-loading-text-mobile="" class="heading-style-h2 is-mobile-loading">Loading<span data-loading-dots="" class="loader-dots-mobile">...</span></p></div></div><div class="exit-loader_wrapper"></div></div><div class="global-styles w-embed"><style>
+:root {
+	--screen-inner-width: 100vw;
+  --grid-col-width: calc((var(--screen-inner-width) - 68px - 143px) / 12);
+}
+
+/* Hide scrollbar */
+[data-hide-scrollbar]::-webkit-scrollbar {
+  display: none;
+}
+
+.relative {
+	position: relative;
+}
+
+video {
+	display: block;
+  object-fit: cover;
+}
+
+/* Focus state style for keyboard navigation for the focusable elements */
+*[tabindex]:focus-visible,
+  input[type="file"]:focus-visible {
+   outline: 2px solid var(--earth-yellow);
+   outline-offset: 2px;
+}
+
+/* Get rid of top margin on first element in any rich text element */
+.w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+
+/* Get rid of bottom margin on last element in any rich text element */
+.w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+	margin-bottom: 0 !important;
+}
+
+.w-richtext:before, .w-richtext:after {
+	display: none;
+}
+
+input:focus-visible {
+	outline: none;
+}
+
+textarea {
+  resize: none;
+}
+    
+:checked + .filter_button-label {
+	color: white;
+}
+
+:checked + .filter_select-checkbox-label {
+	color: var(--red);
+  text-decoration: underline;
+}
+
+.filter_select.is-active {
+	z-index: 11;
+}
+
+a, .w-dropdown-toggle {
+  color: inherit;
+}
+
+[data-hover-line] {
+  position: relative;
+}
+
+[data-hover-line]::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: currentColor;
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+}
+
+[data-hover-line].w--current::after, [data-hover-line].is-active::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+.button.is-play.is-playing {
+    background: #8a0f22;
+    animation: ripple 1.2s infinite;
+}
+
+.button.is-play.is-playing .button_inner::after {
+	content: 'STOP';
+}
+  
+@keyframes ripple {
+  0% {
+      box-shadow: 0 0 0 0 rgba(208, 24, 58, 0.55);
+  }
+  70% {
+      box-shadow: 0 0 0 18px rgba(208, 24, 58, 0);
+  }
+  100% {
+      box-shadow: 0 0 0 0 rgba(208, 24, 58, 0);
+  }
+}
+  
+.header_wrapper.is-initial {
+	top: -100%;
+}
+
+.section_home-hero.is-initial, .section_home-second.is-initial {
+	transform: translateY(150vh) rotate(-30deg);
+}
+
+.spaceship_wrapper.is-initial {
+	transform: translateY(100vh);
+}
+
+.loader_inner.is-active {
+	opacity: 0;
+  transform: translateY(-20vh);
+}
+
+.exit-loader_wrapper.is-active {
+	transform: translateY(0vh) rotate(0deg);
+}
+
+.scroll_text {
+  animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.game_list-rich ul {
+  list-style: none;
+}
+
+.game_list-rich ul li::before {
+  content: "•";
+  color: var(--red-orange);
+  display: inline-block;
+  width: 5px;
+  margin-right: 13px;
+  margin-left: -13px;
+}
+
+.notices_item.is-away {
+	margin-left: -50%;
+  opacity: 0;
+}
+
+.world_item:hover .world_item-name, .world_item.is-active .world_item-name {
+  padding-right: 0px;
+  padding-left: 16px;
+  color: var(--yellow);
+}
+  
+/*  ///////////////////////////////////////////////////////////////////// 992+ */
+@media screen and (min-width: 992px) {
+[data-loading-text-mobile] {
+  	display: none;
+  }
+  
+  .light-mode .header_logo-img {
+  	color: var(--red);
+  }
+  
+  .header_wrapper.is-scroll .header_logo-img {
+    color: var(--white);
+  }
+    
+  .header_wrapper.is-scroll .social-icon, .header_wrapper.is-scroll .header_el, .header_wrapper.is-scroll .header_nav-link.w--current {
+    color: var(--black);
+  }
+  
+  .people_why-item:hover .people_why-item-name {
+  	padding-right: 0px;
+    padding-left: 16px;
+  }
+  
+  .careers_item:hover .careers_item-back, .games_card:hover  .games_card-back {
+  	transform: translateY(0px);
+  }
+  
+  .careers_item:hover .careers_item-top, .games_card:hover  .games_card-top {
+  	transform: rotate(14deg) translateX(34px);
+    height: 85%;
+  }
+  /* Second */
+  .careers_item:nth-child(3n+2) {
+  	transform: translateY(45px);
+  }
+  /* Third */
+  .careers_item:nth-child(3n+3) {
+  	transform: translateY(90px);
+  }
+  
+  .news_card:hover .news_img {
+  	top: -10%;
+  }
+  
+  .news_card:hover .news_img-wrapper-space {
+    padding-bottom: 13px;
+    margin-bottom: -13px;
+  }
+  
+  .news_card:hover .news_img-bottom-overlay {
+  	opacity: 1;
+  }
+  
+  .news_card:hover .news_img-top-overlay {
+  	opacity: 0;
+  }
+  
+  .principles_item:hover .principles_number {
+  	width: 100px;
+    background-color: var(--green);
+  }
+  
+  .licenses_item:hover .licenses_logo {
+  	opacity: 1;
+  }
+  
+  .submenu_wrapper.is-scroll .submenu_bg {
+  	background-color: var(--green);
+  }
+  
+  .submenu_wrapper.is-scroll .submenu_link {
+  	color: var(--white);
+  }
+  
+  .submenu_wrapper.is-scroll .submenu_link.w--current {
+  	color: var(--black);
+  }
+  
+  .licenses_item:hover .licenses_name {
+    padding-right: 0px;
+    padding-left: 16px;
+    color: var(--yellow);
+  }
+}
+/* END ///////////////////////////////////////////////////////////////////// 992+ END*/
+
+@media screen and (max-width: 991px) { 
+	.hide-tablet {
+  	display: none;
+  }
+  
+  *:focus-visible {
+     outline: 0;
+  }
+  
+  :root {
+    --grid-col-width: calc((var(--screen-inner-width) - 26px - 56px) / 6);
+  }
+  
+  .notices_item.is-away {
+    margin-left: 0px;
+    bottom: 89px;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  :root {
+    --grid-col-width: calc((var(--screen-inner-width) - 110px - 231px) / 12);
+  }
+  
+  .games-swiper_summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+  
+  .notices_item.is-away {
+    margin-left: -540px;
+  }
+}
+
+@media screen and (min-width: 1920px) {
+.principles_item:hover .principles_number {
+  	width: 151px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+	.hide-mobile-lanscape {
+  	display: none;
+  }
+}
+
+/* Buttons */
+.button, .filter_button {
+  --elastic-ease-out: linear(
+    0,
+    0.5737 7.6%,
+    0.8382 11.87%,
+    0.9463 14.19%,
+    1.0292 16.54%,
+    1.0886 18.97%,
+    1.1258 21.53%,
+    1.137 22.97%,
+    1.1424 24.48%,
+    1.1423 26.1%,
+    1.1366 27.86%,
+    1.1165 31.01%,
+    1.0507 38.62%,
+    1.0219 42.57%,
+    0.9995 46.99%,
+    0.9872 51.63%,
+    0.9842 58.77%,
+    1.0011 81.26%,
+    1
+  );
+  --smooth-ease: cubic-bezier(.32, .72, 0, 1);
+  --transform-ease: cubic-bezier(.59, 1, .88, 1.01);
+  --bounce-cubic-ease: cubic-bezier(.34, 2.27, .64, 1);
+  
+  transition: transform .45s var(--elastic-ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:active {
+	transform: scaleX(0.955) scaleY(0.954);
+}
+
+.button_bg, .filter_button {
+	transition: scale .15s var(--transform-ease), transform .15s var(--transform-ease);
+}
+
+.button_inner::after {
+	content: attr(data-text);
+  display: block;
+  grid-area: 1 / 1;
+  clip-path: inset(0% 0% 100% 0%);
+ 	translate: 0 -.25rem 0;
+  scale: 1.05;
+  transform-origin: top center;
+}
+
+.button_text {
+  clip-path: inset(0% 0% 0% 0%);
+ 
+  translate: 0 0 0;
+  scale: 1;
+  transform-origin: bottom center;
+}
+
+@media (hover: hover) and (pointer: fine) {  
+  [data-hover-line]:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+  
+  .scroll_link:hover .scroll_arr, .footer_scroll-link:hover .scroll_arr {
+  	opacity: 1;
+    transform: scale(1);
+  }
+  
+  .scroll_link:hover .scroll_star, .footer_scroll-link:hover .scroll_star {
+  	opacity: 0;
+    transform: scale(0.5);
+  }
+  
+}
+</style></div><div class="menu-hover-styles w-embed"><style>
+  [data-hover-letters], [data-loading-text] {
+    font-kerning: none;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  [data-hover-letters] .word, [data-loading-text] .word {
+    white-space: nowrap;
+  }
+
+  [data-hover-letters] .char, [data-loading-text] .char {
+    position: relative;
+  }
+
+[data-hover-letters] .char, [data-loading-text] .char {
+  --opa: 0;
+}
+
+[data-hover-letters] .char::after, [data-loading-text] .char::after {
+	content: '';
+	width: 1ch;
+	top: 0;
+	left: 0;
+	position: absolute;
+	opacity: var(--opa);
+}
+
+[data-hover-letters] .char::after {
+  background: currentColor;
+  height: 100%;
+}
+
+[data-loading-text] .char::after {
+  background: var(--yellow);
+  height: 100%;
+}
+</style></div><div class="scrollbar-space"></div><div class="notices"><div class="notices_bg"></div><div class="notices_list"><div data-notice="age" class="notices_item is-active"><div class="notices_card"><h3 class="notices_heading">Are you over 18?</h3><p>Please, verify your age to enter.<br/></p><div class="button-group"><div class="notices_btn-wrapper"><a data-action="close" href="#" class="button is-white w-inline-block"><div class="button_bg is-white"></div><div class="button_inner"><p class="button_text">Yes</p></div></a></div><div class="notices_btn-wrapper"><a data-no-loader="" href="/age-error" class="button is-black w-inline-block"><div class="button_bg is-black"></div><div class="button_inner"><p class="button_text">No</p></div></a></div></div></div></div><div data-notice="cookie" class="notices_item"><div class="notices_card is-blue"><h3 class="notices_heading">Cookies</h3><p>We use cookies to improve user experience. By using our site, you consent to all cookies in accordance with our Cookie Policy</p><div class="button-group"><div class="notices_btn-wrapper"><a data-action="close" href="#" class="button is-white w-inline-block"><div class="button_bg is-white"></div><div class="button_inner"><p class="button_text">Yes</p></div></a></div><div class="notices_btn-wrapper"></div></div></div></div><div class="scrollbar-space"></div></div></div></div><div class="page-wrapper"><header class="header_wrapper"><div class="header"><div class="padding-global"><div class="header_main"><a aria-label="SmartSofr" href="/" class="header_logo-link w-inline-block"><div class="header_logo-img w-embed"><svg height="100%" viewBox="0 0 154 34" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#clip0_660_3100)">
+    <path d="M51.9898 20.9878C51.9898 22.6197 51.3959 23.8989 50.214 24.8254C49.0321 25.7519 47.4003 26.2181 45.3185 26.2181C43.2367 26.2181 41.5329 25.8954 40.207 25.2498V22.4165C41.0469 22.811 41.9409 23.1218 42.8828 23.343C43.8247 23.5701 44.7066 23.6837 45.5225 23.6837C46.7164 23.6837 47.5923 23.4565 48.1622 23.0082C48.7321 22.5599 49.0141 21.9502 49.0141 21.1911C49.0141 20.5037 48.7561 19.9238 48.2342 19.4456C47.7123 18.9674 46.6384 18.4056 45.0125 17.754C43.3327 17.0785 42.1508 16.3015 41.4609 15.4347C40.771 14.568 40.429 13.5219 40.429 12.2966C40.429 10.7663 40.975 9.56483 42.0668 8.68614C43.1587 7.80745 44.6226 7.37109 46.4584 7.37109C48.2942 7.37109 49.974 7.75365 51.7198 8.52475L50.7659 10.9695C49.1281 10.2821 47.6703 9.94142 46.3864 9.94142C45.4145 9.94142 44.6766 10.1506 44.1726 10.575C43.6687 10.9994 43.4167 11.5553 43.4167 12.2487C43.4167 12.7269 43.5187 13.1334 43.7167 13.4741C43.9206 13.8148 44.2506 14.1316 44.7126 14.4365C45.1745 14.7354 46.0024 15.1359 47.2023 15.626C48.5522 16.1879 49.5421 16.7079 50.172 17.1921C50.8019 17.6763 51.2639 18.2262 51.5579 18.8359C51.8518 19.4456 51.9958 20.1629 51.9958 20.9938L51.9898 20.9878Z"/>
+    <path d="M121.589 20.9878C121.589 22.6197 120.995 23.8989 119.814 24.8254C118.632 25.7519 117 26.2181 114.918 26.2181C112.836 26.2181 111.133 25.8954 109.807 25.2498V22.4165C110.647 22.811 111.54 23.1218 112.482 23.343C113.424 23.5701 114.306 23.6837 115.122 23.6837C116.316 23.6837 117.192 23.4565 117.762 23.0082C118.332 22.5599 118.614 21.9502 118.614 21.1911C118.614 20.5037 118.356 19.9238 117.834 19.4456C117.312 18.9674 116.238 18.4056 114.612 17.754C112.932 17.0785 111.75 16.3015 111.061 15.4347C110.371 14.568 110.029 13.5219 110.029 12.2966C110.029 10.7663 110.575 9.56483 111.666 8.68614C112.758 7.80745 114.222 7.37109 116.058 7.37109C117.894 7.37109 119.574 7.75365 121.319 8.52475L120.366 10.9695C118.728 10.2821 117.27 9.94142 115.986 9.94142C115.014 9.94142 114.276 10.1506 113.772 10.575C113.268 10.9994 113.016 11.5553 113.016 12.2487C113.016 12.7269 113.118 13.1334 113.316 13.4741C113.52 13.8148 113.85 14.1316 114.312 14.4365C114.774 14.7354 115.602 15.1359 116.802 15.626C118.152 16.1879 119.142 16.7079 119.772 17.1921C120.402 17.6763 120.863 18.2262 121.157 18.8359C121.451 19.4456 121.595 20.1629 121.595 20.9938L121.589 20.9878Z"/>
+    <path d="M65.4887 25.9667H62.519V17.4129C62.519 16.3489 62.315 15.5599 61.9131 15.0339C61.5111 14.5139 60.8812 14.2508 60.0233 14.2508C58.8834 14.2508 58.0435 14.6215 57.5095 15.3627C56.9756 16.1039 56.7116 17.3352 56.7116 19.0568V25.9667H53.7539V12.093H56.0697L56.4836 13.9101H56.6336C57.0176 13.2526 57.5815 12.7385 58.3134 12.3799C59.0454 12.0212 59.8553 11.8419 60.7372 11.8419C62.879 11.8419 64.2948 12.5712 64.9907 14.0237H65.1947C65.6087 13.3363 66.1846 12.8043 66.9345 12.4158C67.6785 12.0332 68.5364 11.8359 69.5023 11.8359C71.1641 11.8359 72.376 12.2544 73.1319 13.0912C73.8938 13.9281 74.2718 15.2013 74.2718 16.9168V25.9608H71.3141V17.407C71.3141 16.343 71.1101 15.5539 70.7021 15.0279C70.2942 14.5079 69.6643 14.2449 68.8063 14.2449C67.6545 14.2449 66.8145 14.6035 66.2806 15.3148C65.7467 16.0321 65.4827 17.126 65.4827 18.6084V25.9608L65.4887 25.9667Z"/>
+    <path d="M98.1003 11.8419C98.6943 11.8419 99.1862 11.8838 99.5702 11.9674V14.3226H97.9743C96.7925 14.3226 95.8326 14.9442 95.1006 15.7153C94.3687 16.4864 93.9968 17.4847 93.9968 18.7101V25.9608H91.0391V12.087H93.3548L93.7448 14.5318H93.8948C94.3567 13.7069 94.9567 13.0494 95.7006 12.5652C96.4445 12.081 97.2424 11.8359 98.1003 11.8359V11.8419Z"/>
+    <path d="M105.906 23.832C106.626 23.832 107.352 23.7184 108.071 23.4913V25.7089C107.741 25.8524 107.322 25.9719 106.806 26.0676C106.29 26.1632 105.756 26.211 105.198 26.211C102.396 26.211 100.992 24.7406 100.992 21.7937V9.00781H103.962V12.0922H107.927V14.3218H103.962V21.7459C103.962 22.4572 104.142 22.9832 104.496 23.3179C104.85 23.6587 105.318 23.826 105.9 23.826L105.906 23.832Z"/>
+    <path d="M135.489 19.0028C135.489 21.2683 134.907 23.0376 133.737 24.3109C132.574 25.5841 130.948 26.2177 128.866 26.2177C127.564 26.2177 126.418 25.9248 125.416 25.339C124.42 24.7532 123.652 23.9163 123.113 22.8165C122.573 21.7226 122.309 20.4494 122.309 19.0028C122.309 16.7553 122.891 14.9979 124.048 13.7367C125.206 12.4754 126.838 11.8418 128.944 11.8418C131.05 11.8418 132.55 12.4874 133.725 13.7785C134.901 15.0696 135.489 16.8091 135.489 19.0028ZM125.356 19.0028C125.356 22.2068 126.544 23.8087 128.92 23.8087C131.296 23.8087 132.448 22.2068 132.448 19.0028C132.448 15.7989 131.266 14.2507 128.896 14.2507C127.654 14.2507 126.754 14.6632 126.196 15.4821C125.638 16.301 125.356 17.4786 125.356 19.0088V19.0028Z"/>
+    <path d="M147.223 14.3225H141.17V25.9606H138.2V14.3225H135.908V12.9417L138.2 12.0391V11.1365C138.2 9.49862 138.584 8.28519 139.358 7.49018C140.132 6.70116 141.308 6.30664 142.897 6.30664C143.935 6.30664 144.769 6.47999 145.669 6.82071L144.967 9.05031C144.313 8.81719 143.755 8.69764 143.095 8.69764C142.436 8.69764 141.938 8.90685 141.632 9.3193C141.326 9.73175 141.17 10.3534 141.17 11.1843V12.0869H147.223V14.3165V14.3225Z"/>
+    <path d="M151.52 23.8321C152.24 23.8321 152.966 23.7185 153.686 23.4914V25.7091C153.356 25.8525 152.936 25.9721 152.42 26.0677C151.904 26.1633 151.37 26.2112 150.812 26.2112C148.01 26.2112 146.606 24.7407 146.606 21.7938V14.3159H145.143V13.0129L146.594 12.3613L147.218 9.00195H149.576V12.0863H153.542V14.3159H149.576V21.74C149.576 22.4513 149.756 22.9773 150.11 23.3121C150.464 23.6528 150.932 23.8202 151.514 23.8202L151.52 23.8321Z"/>
+    <path d="M86.0116 12.0929L85.7116 13.8861H85.5856C84.5957 12.5232 83.1919 11.8418 81.3801 11.8418C79.5682 11.8418 78.2664 12.4874 77.2825 13.7725C76.2986 15.0637 75.8066 16.8211 75.8066 19.0507C75.8066 21.2803 76.2926 23.0675 77.2645 24.3228C78.2364 25.5781 79.5923 26.2117 81.3321 26.2117C83.1799 26.2117 84.5597 25.5243 85.4716 24.1435H85.5856L85.4956 25.859V25.9606H88.4653V12.0869H86.0116V12.0929ZM85.6336 19.5707C85.5856 21.1009 85.2857 22.2008 84.7457 22.8643C84.2058 23.5278 83.3299 23.8625 82.118 23.8625C79.9342 23.8625 78.8483 22.2725 78.8483 19.0865C78.8483 17.5085 79.1243 16.307 79.6702 15.4881C80.2162 14.6692 81.0201 14.2567 82.07 14.2567C83.3359 14.2567 84.2478 14.6393 84.7997 15.4044C85.3577 16.1695 85.6336 17.3889 85.6336 19.0626V19.5767V19.5707Z"/>
+    <path d="M30.093 19.8388V21.2614C30.093 24.0589 28.6291 26.5037 26.1934 27.8546C26.1394 27.8128 26.1394 27.8128 26.0854 27.765C26.3194 27.2628 26.6913 26.2526 26.6913 24.5132C26.6913 20.855 23.5177 18.7748 21.1659 17.8124L13.3667 14.6025C12.2088 14.1243 11.1229 12.9587 11.6509 11.4763C12.5388 8.98964 15.6525 8.86411 18.1362 10.0118C21.6219 11.6197 24.4596 13.0005 26.3374 13.8972C28.6291 14.991 30.087 17.3043 30.087 19.8388H30.093Z"/>
+    <path d="M1.06836 26.4861C1.06836 24.8722 3.31812 23.7783 4.78197 23.7783C8.15962 23.7783 10.2054 26.8448 14.9029 26.8448C19.1745 26.8448 21.6042 24.1549 21.6042 21.5188C21.6042 20.1081 20.9083 19.3669 20.4283 18.9067L20.5003 18.7871C22.6361 19.6538 25.4498 21.4232 25.4498 24.3581C25.4498 27.1018 24.2439 29.4569 21.0883 31.298C20.8183 31.4594 19.1445 32.374 17.6446 33.2048C15.7248 34.2688 13.3791 34.2449 11.4833 33.1331L1.51831 27.311C1.24834 27.1735 1.06836 26.8926 1.06836 26.5698V26.4861Z"/>
+    <path d="M29.133 7.90232C29.133 8.86469 28.0351 10.9508 25.6353 10.9508C22.3657 10.9508 19.054 7.07742 14.5665 7.07742C8.96907 7.07742 5.31545 11.3872 5.31545 16.4382C5.31545 17.9027 5.7774 19.9948 6.85729 21.7701L6.7613 21.8657C6.16736 21.5728 5.42943 21.256 3.75561 20.4371C1.25987 19.2177 0 16.8207 0 14.4955V12.4153C0 9.4744 1.60183 6.76061 4.18756 5.33797L12.4907 0.771162C14.4165 -0.292832 16.7623 -0.25099 18.6581 0.866802L28.713 6.93396C28.971 7.10133 29.139 7.38825 29.139 7.71701V7.90232H29.133Z"/>
+    <path d="M15.4911 18.344C15.4911 18.344 12.3294 17.0828 11.2915 16.6285C8.61582 15.4569 7.91389 12.8388 8.33985 11.2786L8.21386 11.2129C7.26596 12.4323 6.58203 14.0522 6.58203 16.3476C6.58203 20.1253 9.22776 24.6921 14.3152 24.6921C16.193 24.6921 17.7229 23.2277 17.7229 21.4165C17.7229 20.0058 16.763 18.8581 15.4971 18.344H15.4911Z"/>
+  </g>
+  <defs>
+    <clipPath id="clip0_660_3100">
+      <rect width="153.68" height="34"/>
+    </clipPath>
+  </defs>
+</svg></div></a><nav id="main-nav" data-lenis-prevent="" data-hide-scrollbar="" class="header_inner"><div class="header_top"><div class="header_social-title">Social channels:</div><div id="https-www.linkedin.com-company-smartsoftgaming" aria-hidden="true" class="header_social-list"><a tabindex="-1" aria-label="Facebook" title="Facebook" href="https://www.facebook.com/SmartSoftGaming" target="_blank" class="social-icon is-header w-inline-block"><div class="icon w-embed"><svg alt="Facebook" width="22" viewBox="0 0 22 21" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.7328 0C4.93355 0 0.232422 4.70112 0.232422 10.4997C0.232422 16.2982 4.93355 21 10.7328 21C16.532 21 21.2324 16.2989 21.2324 10.4997C21.2324 4.70046 16.5313 0 10.7328 0ZM13.7042 6.99889C13.7042 6.99889 13.3453 6.93205 12.5373 6.93205C11.1912 6.93205 11.4606 9.62013 11.4606 9.62013H13.6147C13.6147 9.62013 13.2778 11.6773 13.2778 11.7227C13.2778 11.7682 11.5949 11.7227 11.5949 11.7227V17.4551H9.05989V11.7227H7.19789V9.62013H9.08195V7.65052C9.08195 3.97062 13.7042 5.00255 13.7042 5.00255V6.99889Z"/>
+</svg></div></a><a tabindex="-1" aria-label="Instagram" title="Instagram" href="https://www.instagram.com/smartsoftgaming/" target="_blank" class="social-icon is-header w-inline-block"><div class="icon w-embed"><svg alt="Instagram" width="22" viewBox="0 0 22 21" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.1439 10.7242C13.1439 12.1025 12.0263 13.2202 10.6479 13.2202C9.2696 13.2202 8.15128 12.1025 8.15128 10.7242C8.15128 9.34588 9.26893 8.22756 10.6479 8.22756C12.0269 8.22756 13.1439 9.34521 13.1439 10.7242Z"/>
+<path d="M13.264 7.38379C13.264 7.01168 13.5652 6.71054 13.9373 6.71054C14.3087 6.71054 14.6099 7.01234 14.6099 7.38379C14.6099 7.75523 14.3094 8.05637 13.9373 8.05637C13.5652 8.05637 13.264 7.7559 13.264 7.38379Z"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M10.7324 0C4.93321 0 0.232422 4.70079 0.232422 10.5C0.232422 16.2992 4.93321 21 10.7324 21C16.5316 21 21.2324 16.2985 21.2324 10.5C21.2324 4.70145 16.531 0 10.7324 0ZM16.2345 12.9555C16.2345 14.7511 14.7792 16.2063 12.9837 16.2063H8.18669C6.3918 16.2063 4.93653 14.7511 4.93653 12.9555V8.28658C4.93653 6.49103 6.3918 5.03575 8.18669 5.03575H12.9837C14.7792 5.03575 16.2345 6.49103 16.2345 8.28658V12.9555Z"/>
+</svg></div></a><a tabindex="-1" aria-label="YouTube" title="YouTube" href="https://www.youtube.com/@smartsoftgaming" target="_blank" class="social-icon is-header w-inline-block"><div class="icon w-embed"><svg alt="YouTube" width="22" viewBox="0 0 22 21" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.4803 10.5325L9.3184 8.87363V12.4302C9.3184 12.3646 12.4803 10.5325 12.4803 10.5325Z"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0.232422 10.5C0.232422 4.70079 4.93321 0 10.7324 0C16.531 0 21.2324 4.70145 21.2324 10.5C21.2324 16.2985 16.5316 21 10.7324 21C4.93321 21 0.232422 16.2992 0.232422 10.5ZM14.8515 14.637C15.743 14.637 16.4653 13.9147 16.4653 13.0232V8.14861C16.4653 7.25714 15.743 6.53481 14.8515 6.53481H6.25516C5.36369 6.53481 4.6407 7.25714 4.6407 8.14861V13.0232C4.6407 13.9147 5.36369 14.637 6.25516 14.637H14.8515Z"/>
+</svg></div></a><a tabindex="-1" aria-label="Linkedin" title="Linkedin" href="https://www.linkedin.com/company/smartsoftgaming/" target="_blank" class="social-icon is-header w-inline-block"><div class="icon w-embed"><svg alt="Linkedin" width="22" viewBox="0 0 22 21" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.7324 0C4.93388 0 0.232422 4.70079 0.232422 10.5C0.232422 16.2992 4.93388 21 10.7324 21C16.531 21 21.2324 16.2985 21.2324 10.5C21.2324 4.70145 16.5316 0 10.7324 0ZM8.43608 15.1524H6.32017V8.58108H8.43608V15.1524ZM7.4491 7.80768C6.81433 7.80768 6.2996 7.29362 6.2996 6.65818C6.2996 6.02274 6.81433 5.50869 7.4491 5.50869C8.08388 5.50869 8.59859 6.02341 8.59859 6.65818C8.59859 7.29296 8.08388 7.80768 7.4491 7.80768ZM16.1874 15.1524H13.8479V11.3484C13.8479 10.2891 12.4318 9.95344 11.8136 10.89V15.1524H9.69768V8.58108H11.8136V9.35183C12.2023 8.96778 12.7946 8.58108 13.6038 8.58108C15.211 8.58108 16.1874 9.63904 16.1874 11.4498V15.1524Z"/>
+</svg></div></a></div></div><div role="menu" class="header_nav"><a role="menuitem" data-hover-letters="" href="/" class="header_nav-link">Home</a><a role="menuitem" data-hover-letters="" href="/games/jetx" class="header_nav-link">JetX</a><a role="menuitem" data-hover-letters="" href="/games" class="header_nav-link">Games</a><a role="menuitem" data-hover-letters="" href="/about" class="header_nav-link">About</a><a role="menuitem" data-hover-letters="" href="/news" class="header_nav-link">NEWS</a><a role="menuitem" data-hover-letters="" href="/people" class="header_nav-link">People</a><a role="menuitem" data-hover-letters="" href="/contact" class="header_nav-link">Contact</a></div></nav><div aria-controls="main-nav" aria-label="Menu" aria-expanded="false" aria-haspopup="menu" class="header_menu-button"><div class="header_menu-button-line is-1"></div><div class="header_menu-button-line is-2"></div><div class="header_menu-button-line is-3"></div></div></div></div></div></header><main class="main-wrapper"><div data-top-section="" class="game_hero-wrapper"><section id="overview" class="section_game-hero"><div class="game-hero-1"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6846bcb08b75937a2935c55c_TowerX.webp" loading="lazy" width="1920" height="1080" alt="Tower X" sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6846bcb08b75937a2935c55c_TowerX-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6846bcb08b75937a2935c55c_TowerX-p-800.webp 800w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6846bcb08b75937a2935c55c_TowerX-p-1080.webp 1080w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6846bcb08b75937a2935c55c_TowerX-p-1600.webp 1600w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6846bcb08b75937a2935c55c_TowerX.webp 1920w" class="fullsize-img"/></div><div class="padding-global hide"><div class="padding-section-small"><div class="games_hero-collection w-dyn-list"><div role="list" class="w-dyn-items"><div role="listitem" class="games_hero-item w-dyn-item"><div class="spacer-1-col"></div><div class="games_hero-wrapper"><div class="games_hero-content"><div><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa1c9_JetX.svg" loading="eager" width="264" height="82" alt="Logo" class="home-hero_logo"/></div><div class="subtitle-line"><div class="text-font-decorative is-mobile-small text-color-yellow">The Pioneer</div><div class="text-color-yellow">SINCE 2018</div></div><h2 class="heading-style-h1 text-color-white">CRASH GAME</h2><div class="button-group"><div class="flex-child-stretch"><a href="#" class="button w-inline-block"><div class="button_bg"></div><div class="button_inner"><p class="button_text">Learn more</p></div></a></div><div class="flex-child-stretch"><a href="#" class="button is-secondary w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div class="button_bg is-secondary"></div></a></div></div><div class="games_hero-text-wrapper"><p class="text-color-white">Launched in 2018, JetX redefined non-traditional casino games with innovation and multiplayer features, showcasing SmartSoft’s commitment to unforgettable experiences.</p></div></div><div class="spacer-1-col"></div><div class="games_hero-card-wrapper"><div class="games_card is-hero"><div class="games_card-back is-big"><div class="button-group"><a href="#" target="_blank" class="button w-inline-block"><div class="button_bg is-white"></div><div class="button_inner"><p class="button_text">Discover</p></div><div class="button_icon w-embed"><svg width="24" viewBox="0 0 24 24" fill="#F15B4E" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.47138 20.8478L3.6792 19.0556L15.9685 6.76632H4.95933V4.20605H20.3209V19.5676H17.7607V8.55851L5.47138 20.8478Z"/>
+</svg></div></a><a href="#" class="button is-secondary-red-orange w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div class="button_bg is-secondary-red-orange"></div></a></div></div><div class="games_card-top"><div data-poster-url="https://cdn.prod.website-files.com/67e29adfeb22317374059590%2F680bd40ccced31c475440137_jqtx-thumb-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa27a_jqtx-thumb-transcode.mp4,https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa27a_jqtx-thumb-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="bg-video w-background-video w-background-video-atom"><video id="50f7bd11-aa5f-927b-9c16-8116c3bb76f4-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/67e29adfeb22317374059590%2F680bd40ccced31c475440137_jqtx-thumb-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa27a_jqtx-thumb-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa27a_jqtx-thumb-transcode.webm" data-wf-ignore="true"/></video></div></div></div></div></div><div class="spacer-1-col"></div></div></div></div></div></div><a aria-label="Scroll Down" href="#details" class="scroll_link is-game w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa20e_scrolldown_white.svg" loading="eager" width="88" height="88" alt="Scroll Down" class="scroll_text"/><div class="scroll_icons"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa209_arrow.svg" loading="eager" width="17" height="22" alt="" class="scroll_arr"/><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa20a_Star.svg" loading="eager" width="28" height="23" alt="" class="scroll_star"/></div></a></section><section data-w-id="50f7bd11-aa5f-927b-9c16-8116c3bb76fc" class="section_game-intro"><div class="padding-global"><div class="padding-section-small"><div class="layout-2-col"><div class="layout-s"><h1>Tower X</h1><p>Watch a tower build upward, with each level adding a new multiplier. The challenge is to cash out before the structure collapses
+</p><div class="button-group is-card"><a href="https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&amp;GameName=TowerX&amp;Token=DEMO&amp;PortalName=DEMO&amp;&amp;ReturnUrl=https://www.smartsoftgaming.com&amp;Lang=en" target="_blank" class="button is-secondary-red w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div class="button_bg is-secondary-red"></div></a><a href="#tools" class="button is-black w-inline-block"><div class="button_bg is-black"></div><div class="button_inner"><p class="button_text">Engagement tools</p></div></a></div></div></div></div></div></section></div><div data-top-section="" class="game_hero-wrapper w-condition-invisible"><div class="bg-video_wrapper"><div><div data-poster-url="https://cdn.prod.website-files.com/67e29adfeb22317374059590%2F68190b148561d85e68cdb08c_gradient-1-loop%20%281080p%29-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa282_gradient-1-loop%20(1080p)-transcode.mp4,https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa282_gradient-1-loop%20(1080p)-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="bg-video w-background-video w-background-video-atom"><video id="8ab3ef28-a1bb-c82b-cc6f-243f0fd1cd2b-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/67e29adfeb22317374059590%2F68190b148561d85e68cdb08c_gradient-1-loop%20%281080p%29-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa282_gradient-1-loop%20(1080p)-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa282_gradient-1-loop%20(1080p)-transcode.webm" data-wf-ignore="true"/></video></div></div></div><div class="games_hero-wrapper is-small-img-layout"><div data-w-id="2713028b-9ab9-5755-a042-17613b40c3ed" class="game_hero-img-space"><div class="game_hero-img-wrapper"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/683fee631b4d58c4b7c00370_TowerX.webp" loading="lazy" alt="Tower X" class="fullwidth"/></div></div><div class="spacer-1-col"></div></div><section class="section_game-intro"><div class="padding-global"><div class="padding-section-small"><div class="layout-2-col"><div class="layout-s"><h1 class="heading-style-h2">Tower X</h1><p>Watch a tower build upward, with each level adding a new multiplier. The challenge is to cash out before the structure collapses
+</p><div class="button-group is-card"><a href="https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&amp;GameName=TowerX&amp;Token=DEMO&amp;PortalName=DEMO&amp;&amp;ReturnUrl=https://www.smartsoftgaming.com&amp;Lang=en" target="_blank" class="button is-secondary-red w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div class="button_bg is-secondary-red"></div></a><a href="#tools" class="button is-black w-inline-block"><div class="button_bg is-black"></div><div class="button_inner"><p class="button_text">Engagement tools</p></div></a></div></div></div></div></div></section></div><div data-top-section="" class="game_hero-wrapper w-condition-invisible"><section id="overview" class="section_game-hero"><div class="falling-stars-wrapper"><div class="falling-stars-container is-game"><div class="shooting_star"></div><div class="shooting_star"></div><div class="shooting_star"></div><div class="shooting_star"></div><div class="shooting_star"></div><div class="shooting_star"></div><div class="shooting_star"></div><div class="shooting_star"></div><div class="shooting_star"></div></div><div class="falling-stars_gradient is-game"></div></div><div class="padding-global"><div class="padding-section-large"><div class="game_jetx-hero"><div class="spacer-1-col"></div><div class="games_hero-wrapper"><div class="game_hero-img-space-jetx"><div class="game_hero-img-wrapper-jetx"><div data-poster-url="https://cdn.prod.website-files.com/68263adafcf8918559aaa076%2F698d2c656861efbbaed1b250_jet_for_web_720x720_poster.0000000.jpg" data-video-urls="https://cdn.prod.website-files.com/68263adafcf8918559aaa076%2F698d2c656861efbbaed1b250_jet_for_web_720x720_mp4.mp4,https://cdn.prod.website-files.com/68263adafcf8918559aaa076%2F698d2c656861efbbaed1b250_jet_for_web_720x720_webm.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="bg-video w-background-video w-background-video-atom"><video id="f7b8009c-de81-6db9-0c31-01d7233721d1-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/68263adafcf8918559aaa076%2F698d2c656861efbbaed1b250_jet_for_web_720x720_poster.0000000.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076%2F698d2c656861efbbaed1b250_jet_for_web_720x720_mp4.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076%2F698d2c656861efbbaed1b250_jet_for_web_720x720_webm.webm" data-wf-ignore="true"/></video></div></div></div><div class="spacer-1-col"></div><div class="game_hero-content-jetx"><div><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/6ab53b099a236f7a2b9823e9_neweraof.svg" loading="eager" width="264" height="82" alt="Logo" class="image"/></div><div><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa1c9_JetX.svg" loading="eager" width="264" height="82" alt="Logo" class="home-hero_logo"/></div><div class="subtitle-line is-align-right"><div class="text-font-decorative is-mobile-small text-color-yellow">The Pioneer</div><div class="text-color-yellow">SINCE 2018</div></div><h2 class="heading-style-h1 text-color-white">CRASH GAME</h2><div class="button-group"><div class="flex-child-stretch"><a href="#tools" class="button w-inline-block"><div style="background-color:#44f8d2" class="button_bg"></div><div class="button_inner"><p class="button_text">Engagement tools</p></div></a></div><div class="flex-child-stretch"><a href="https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&amp;GameName=TowerX&amp;Token=DEMO&amp;PortalName=DEMO&amp;&amp;ReturnUrl=https://www.smartsoftgaming.com&amp;Lang=en" target="_blank" class="button is-secondary w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div class="button_bg is-secondary"></div></a></div></div><div class="show-mobile-portrait"><p class="text-color-yellow">Watch a tower build upward, with each level adding a new multiplier. The challenge is to cash out before the structure collapses
+</p></div></div></div><div class="spacer-1-col"></div></div></div></div><a aria-label="Scroll Down" href="#details" class="scroll_link is-game w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa208_scrolldown.svg" loading="eager" width="88" height="88" alt="Scroll Down" class="scroll_text"/><div class="scroll_icons"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa209_arrow.svg" loading="eager" width="17" height="22" alt="" class="scroll_arr"/><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa20a_Star.svg" loading="eager" width="28" height="23" alt="" class="scroll_star"/></div></a></section><section class="section_game-intro is-awards w-condition-invisible"><div class="padding-global"><div class="padding-section-small"><h2>Awards</h2><div class="spacer-regular"></div><div class="w-dyn-list"><div class="w-dyn-empty"><div>No items found.</div></div></div></div></div></section></div><section id="details" class="section_game-details"><section class="section_game-awards w-condition-invisible"><div class="padding-global"><div class="padding-section-small"><h2>Awards</h2><div class="spacer-regular"></div><div class="w-dyn-list"><div class="w-dyn-empty"><div>No items found.</div></div></div></div></div></section><div class="padding-global"><div class="padding-section-large"><div class="layout-2-col relative"><div id="w-node-a95116b4-5d50-7cce-a900-c0cdaf159265-59aaa05f" class="game_screenshot-col"><div class="game_screenshot-wrapper"><div class="game_screenshot-bg w-embed"><svg width="100%" viewBox="0 0 492 1024" fill="#1d1089" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M440.43 0.454102C421.652 0.454102 406.43 15.6764 406.43 34.4541V104.663C406.43 138.172 363.076 151.475 344.281 123.732L270.879 15.3844C264.553 6.04694 254.009 0.454102 242.73 0.454102L34 0.454102C15.2223 0.454102 0 15.6764 0 34.4541V829.883C0 848.661 15.2223 863.883 34 863.883H111.028C124.365 863.883 136.469 871.68 141.985 883.822L196.587 1004.03C202.102 1016.17 214.207 1023.97 227.543 1023.97H457.869C476.647 1023.97 491.869 1008.75 491.869 989.97V34.4541C491.869 15.6764 476.647 0.454102 457.869 0.454102H440.43Z" />
+</svg></div><div class="game_screenshot-bg is-mobile w-embed"><svg width="100%" viewBox="0 0 319 719" fill="#1d1089" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M270.5 0.917847C263.32 0.917847 257.5 6.73814 257.5 13.9178V30.8551C257.5 43.2553 241.791 48.6153 234.211 38.8015L208.855 5.97142C206.393 2.78423 202.594 0.917847 198.566 0.917847H13.2539C6.07422 0.917847 0.253906 6.73813 0.253906 13.9178V689.734C0.253906 696.914 6.07419 702.734 13.2539 702.734H166.134C169.015 702.734 171.815 703.692 174.093 705.456L188.022 716.243C190.301 718.007 193.1 718.964 195.982 718.964H305.657C312.837 718.964 318.657 713.144 318.657 705.964V13.9178C318.657 6.73815 312.837 0.917847 305.657 0.917847H270.5Z"/>
+</svg></div><div class="game_screenshot-inner"><p>GAME SCREEN SHOT</p><div class="game_screenshot-img-wrapper"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/683fee8b208d3b7b8b5d04cd_TowerX.webp" loading="lazy" width="Auto" height="840" alt="Game screenshot" class="game_screenshot-img"/><div class="w-condition-invisible w-embed"><video class="game_screenshot-img" autoplay="" loop="" muted="" playsinline="" data-object-fit="cover">
+  <source src="">
+</video></div></div><div class="game_screenshot-info"><div style="color:#44f8d2" class="game_screenshot-icons w-embed"><svg height="100%" viewBox="0 0 88 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2 7C2 4.23858 4.23858 2 7 2H17C19.7614 2 22 4.23858 22 7V13C22 15.7614 19.7614 18 17 18H7C4.23858 18 2 15.7614 2 13V7ZM7 4C5.34315 4 4 5.34315 4 7V13C4 14.6569 5.34315 16 7 16H17C18.6569 16 20 14.6569 20 13V7C20 5.34315 18.6569 4 17 4H7ZM2 21C2 20.4477 2.44772 20 3 20H21C21.5523 20 22 20.4477 22 21C22 21.5523 21.5523 22 21 22H3C2.44772 22 2 21.5523 2 21Z"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M34 7C34 4.23858 36.2386 2 39 2H49C51.7614 2 54 4.23858 54 7V17C54 19.7614 51.7614 22 49 22H39C36.2386 22 34 19.7614 34 17V7ZM39 4C37.3431 4 36 5.34315 36 7V17C36 18.6569 37.3431 20 39 20H49C50.6569 20 52 18.6569 52 17V7C52 5.34315 50.6569 4 49 4H39ZM40 17C40 16.4477 40.4477 16 41 16H47C47.5523 16 48 16.4477 48 17C48 17.5523 47.5523 18 47 18H41C40.4477 18 40 17.5523 40 17Z"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M68 7C68 4.23858 70.2386 2 73 2H79C81.7614 2 84 4.23858 84 7V17C84 19.7614 81.7614 22 79 22H73C70.2386 22 68 19.7614 68 17V7ZM73 4C71.3431 4 70 5.34315 70 7V17C70 18.6569 71.3431 20 73 20H79C80.6569 20 82 18.6569 82 17V7C82 5.34315 80.6569 4 79 4H73ZM72 17C72 16.4477 72.4477 16 73 16H79C79.5523 16 80 16.4477 80 17C80 17.5523 79.5523 18 79 18H73C72.4477 18 72 17.5523 72 17Z"/>
+</svg></div><div class="game_screenshot-icons is-mobile w-embed"><svg height="100%" viewBox="0 0 88 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M2 7C2 4.23858 4.23858 2 7 2H17C19.7614 2 22 4.23858 22 7V13C22 15.7614 19.7614 18 17 18H7C4.23858 18 2 15.7614 2 13V7ZM7 4C5.34315 4 4 5.34315 4 7V13C4 14.6569 5.34315 16 7 16H17C18.6569 16 20 14.6569 20 13V7C20 5.34315 18.6569 4 17 4H7ZM2 21C2 20.4477 2.44772 20 3 20H21C21.5523 20 22 20.4477 22 21C22 21.5523 21.5523 22 21 22H3C2.44772 22 2 21.5523 2 21Z"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M34 7C34 4.23858 36.2386 2 39 2H49C51.7614 2 54 4.23858 54 7V17C54 19.7614 51.7614 22 49 22H39C36.2386 22 34 19.7614 34 17V7ZM39 4C37.3431 4 36 5.34315 36 7V17C36 18.6569 37.3431 20 39 20H49C50.6569 20 52 18.6569 52 17V7C52 5.34315 50.6569 4 49 4H39ZM40 17C40 16.4477 40.4477 16 41 16H47C47.5523 16 48 16.4477 48 17C48 17.5523 47.5523 18 47 18H41C40.4477 18 40 17.5523 40 17Z"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M68 7C68 4.23858 70.2386 2 73 2H79C81.7614 2 84 4.23858 84 7V17C84 19.7614 81.7614 22 79 22H73C70.2386 22 68 19.7614 68 17V7ZM73 4C71.3431 4 70 5.34315 70 7V17C70 18.6569 71.3431 20 73 20H79C80.6569 20 82 18.6569 82 17V7C82 5.34315 80.6569 4 79 4H73ZM72 17C72 16.4477 72.4477 16 73 16H79C79.5523 16 80 16.4477 80 17C80 17.5523 79.5523 18 79 18H73C72.4477 18 72 17.5523 72 17Z"/>
+</svg></div><div class="show-mobile-portrait"><a style="color:#1d1089" href="https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&amp;GameName=TowerX&amp;Token=DEMO&amp;PortalName=DEMO&amp;&amp;ReturnUrl=https://www.smartsoftgaming.com&amp;Lang=en" target="_blank" class="button w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div style="background-color:#44f8d2" class="button_bg"></div></a></div><div class="button-group hide-mobile-portrait"><div class="flex-child-stretch"><a href="#tools" class="button w-inline-block"><div style="background-color:#44f8d2" class="button_bg"></div><div class="button_inner"><p class="button_text">Engagement tools</p></div></a></div><div class="flex-child-stretch"><a style="color:#44f8d2" href="https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&amp;GameName=TowerX&amp;Token=DEMO&amp;PortalName=DEMO&amp;&amp;ReturnUrl=https://www.smartsoftgaming.com&amp;Lang=en" target="_blank" class="button is-secondary w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div style="border-color:#44f8d2" class="button_bg is-secondary"></div></a></div></div></div></div></div><div class="spacer-1-col is-show-1440"></div><div class="spacer-1-col"></div></div><div class="flex-wrapper"><div class="layout-s"><div class="text-font-decorative text-color-red-orange">Multiplayer</div><div class="text-rich-text w-richtext"><p>In TowerX players observe as a tower constructs itself, with each added level  representing a higher multiplier. The game continues to build until it  collapses and players must decide the optimal moment to cash out to secure  their winnings. TowerX combines suspenseful gameplay with straightforward  mechanics, making it an engaging addition to any operator’s instant game  portfolio.</p></div><div class="layout-m w-condition-invisible"><h3>Specifications:</h3><div class="game_list-rich w-dyn-bind-empty w-richtext"></div></div><div class="layout-m w-condition-invisible"><h3>Game Features:</h3><div class="game_list-rich w-dyn-bind-empty w-richtext"></div></div><div class="layout-m w-condition-invisible"><h3>Graphics &amp; Sound:</h3><div class="game_list-rich w-dyn-bind-empty w-richtext"></div></div></div><div class="spacer-1-col"></div></div></div></div></div><div class="bg-video_wrapper is-back"><div><div data-poster-url="https://cdn.prod.website-files.com/67e29adfeb22317374059590%2F68190b148561d85e68cdb08c_gradient-1-loop%20%281080p%29-poster-00001.jpg" data-video-urls="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa282_gradient-1-loop%20(1080p)-transcode.mp4,https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa282_gradient-1-loop%20(1080p)-transcode.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="bg-video w-background-video w-background-video-atom"><video id="8ab3ef28-a1bb-c82b-cc6f-243f0fd1cd2b-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/67e29adfeb22317374059590%2F68190b148561d85e68cdb08c_gradient-1-loop%20%281080p%29-poster-00001.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover"><source src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa282_gradient-1-loop%20(1080p)-transcode.mp4" data-wf-ignore="true"/><source src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa282_gradient-1-loop%20(1080p)-transcode.webm" data-wf-ignore="true"/></video></div></div></div></section><section id="tools" style="color:#44f8d2" class="section_game-tools"><div class="padding-global"><h2 class="heading-style-h3">Engagement tools</h2><div class="padding-section-large"><div class="game_tools-wrapper"><div class="game_tools-list"><div class="game_tools-item is-active"><div data-el="" class="game_tools-name-wrapper"><div class="game_tools-name">Coin Flip</div><div style="background-color:#44f8d2" class="game_tools-minus"></div></div><div class="game_tools-img-wrapper is-active"><img width="1600" height="1067" alt="Illustration" loading="eager" src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/69256ceca3b87bee60ff25fe_CoinFlip%20(1).webp" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/69256ceca3b87bee60ff25fe_CoinFlip%20(1)-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa076/69256ceca3b87bee60ff25fe_CoinFlip%20(1)-p-800.webp 800w, https://cdn.prod.website-files.com/68263adafcf8918559aaa076/69256ceca3b87bee60ff25fe_CoinFlip%20(1).webp 859w" sizes="(max-width: 1919px) 100vw, 1600px" class="game_tools-img"/></div><div class="game_tools-item-text"><div class="game_tools-item-text-inner"><p>Be part of a cutting-edge team that creates immersive casino and gambling experiences played by users worldwide. Your work will shape the future of gaming entertainment.</p></div></div></div><div class="game_tools-item hide"><div data-el="" class="game_tools-name-wrapper"><div class="game_tools-name">Missions Promotion</div><div style="background-color:#44f8d2" class="game_tools-minus"></div></div><div class="game_tools-img-wrapper"><img width="1600" height="1067" alt="Illustration" loading="eager" src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa279_tool-1.avif" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa279_tool-1.avif 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa279_tool-1.avif 1472w" sizes="(max-width: 1919px) 100vw, 1600px" class="game_tools-img"/></div><div class="game_tools-item-text"><div class="game_tools-item-text-inner"><p>Be part of a cutting-edge team that creates immersive casino and gambling experiences played by users worldwide. Your work will shape the future of gaming entertainment.</p></div></div></div><div class="game_tools-item"><div data-el="" class="game_tools-name-wrapper"><div class="game_tools-name">Prize Drop Promotion</div><div style="background-color:#44f8d2" class="game_tools-minus"></div></div><div class="game_tools-img-wrapper"><img width="1600" height="1067" alt="Illustration" loading="eager" src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/682d9bbad301970b9b1a0b13_PrizeDrop.webp" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/682d9bbad301970b9b1a0b13_PrizeDrop-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa076/682d9bbad301970b9b1a0b13_PrizeDrop-p-800.webp 800w, https://cdn.prod.website-files.com/68263adafcf8918559aaa076/682d9bbad301970b9b1a0b13_PrizeDrop.webp 859w" sizes="(max-width: 1919px) 100vw, 1600px" class="game_tools-img"/></div><div class="game_tools-item-text"><div class="game_tools-item-text-inner"><p>Be part of a cutting-edge team that creates immersive casino and gambling experiences played by users worldwide. Your work will shape the future of gaming entertainment.</p></div></div></div><div class="game_tools-item"><div data-el="" class="game_tools-name-wrapper"><div class="game_tools-name">Leaderboard</div><div style="background-color:#44f8d2" class="game_tools-minus"></div></div><div class="game_tools-img-wrapper"><img width="1600" height="1067" alt="Illustration" loading="eager" src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/682d9bba60241a00d5148622_Leaderboard.webp" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/682d9bba60241a00d5148622_Leaderboard-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa076/682d9bba60241a00d5148622_Leaderboard-p-800.webp 800w, https://cdn.prod.website-files.com/68263adafcf8918559aaa076/682d9bba60241a00d5148622_Leaderboard.webp 859w" sizes="(max-width: 1919px) 100vw, 1600px" class="game_tools-img"/></div><div class="game_tools-item-text"><div class="game_tools-item-text-inner"><p>Be part of a cutting-edge team that creates immersive casino and gambling experiences played by users worldwide. Your work will shape the future of gaming entertainment.</p></div></div></div></div></div></div></div></section><section class="section_game-screens w-condition-invisible"><div class="padding-global"><div class="game_screens-top"><div><h2>Responsive<br/>Solutions</h2><div class="game_screens-inner is-mobile"><img src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg" loading="lazy" width="984" height="580" alt="Desktop screen" class="game_screen-3 w-dyn-bind-empty"/><img src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg" loading="lazy" width="984" height="580" alt="Desktop screen" class="game_screen-1 w-dyn-bind-empty"/><img src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg" loading="lazy" width="984" height="580" alt="Desktop screen" class="game_screen-2 w-dyn-bind-empty"/></div></div><div class="layout-m"><p>Everywhere you can be, the game is on your screen! Our mobile-responsive solutions ensure seamless gameplay across all devices, delivering an immersive experience anytime, anywhere. Whether on your phone, tablet, or desktop, stay in the game without limits.</p><div class="button-group"><a href="https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=XGames&amp;GameName=TowerX&amp;Token=DEMO&amp;PortalName=DEMO&amp;&amp;ReturnUrl=https://www.smartsoftgaming.com&amp;Lang=en" target="_blank" class="button is-secondary-black w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div class="button_bg is-secondary-black"></div></a></div></div></div></div><div class="game_screens-main"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa27c_screens%20bg.svg" loading="lazy" width="1920" height="794" alt="" class="fullwidth"/><div class="game_screens-wrapper"><div data-w-id="01c33c20-ca5b-1d8b-c366-c99239e1fa9e" class="game_screens-inner"><img src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg" loading="lazy" width="Auto" height="Auto" alt="Bonus" class="game_screen-3 w-dyn-bind-empty"/><img src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg" loading="lazy" width="984" height="580" alt="Desktop screen" class="game_screen-1 w-dyn-bind-empty"/><img src="https://cdn.prod.website-files.com/plugins/Basic/assets/placeholder.60f9b1840c.svg" loading="lazy" width="Auto" height="Auto" alt="Mobile screen" class="game_screen-2 w-dyn-bind-empty"/></div></div></div></section><section class="section_game-partners"><div class="game_partners-top"><h2 class="heading-style-h2 text-color-pink">Partners</h2><a data-no-loader="" href="/about#partners" class="button is-pink w-inline-block"><div class="button_bg is-pink"></div><div class="button_inner"><p class="button_text">Learn more</p></div></a></div><div class="home-partners_slider-wrapper w-dyn-list"><div data-wr-marquee="" role="list" class="home-partners_slider w-dyn-items"><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/686b9df26ec1dbc96508c6f1_Sportradar.webp" loading="lazy" width="Auto" alt="Sportradar" sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/686b9df26ec1dbc96508c6f1_Sportradar-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/686b9df26ec1dbc96508c6f1_Sportradar.webp 735w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/686b9dcd1811776d32868248_Playtech.webp" loading="lazy" width="Auto" alt="Playrech" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/686b9d7d3727ea88ccef4f5c_Kindred.webp" loading="lazy" width="Auto" alt="Kindred" sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/686b9d7d3727ea88ccef4f5c_Kindred-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/686b9d7d3727ea88ccef4f5c_Kindred.webp 660w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/686b9d6ae95ec5c2c999c6df_Fortuna%20Entertainment%20Group.webp" loading="lazy" width="Auto" alt="FEG" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/686b9d515184c0729d9e1d50_888%20Holdings.webp" loading="lazy" width="Auto" alt="888 Holdings" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c1ba304098496d9148ea_Superbet.webp" loading="lazy" width="Auto" alt="Superbet" sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c1ba304098496d9148ea_Superbet-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c1ba304098496d9148ea_Superbet.webp 741w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c154c082fe4288f23931_novibet.webp" loading="lazy" width="Auto" alt="Novibet " class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c13fd0768772a5ff3c6f_Lottomatica.webp" loading="lazy" width="Auto" alt="Lottomatica " sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c13fd0768772a5ff3c6f_Lottomatica-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c13fd0768772a5ff3c6f_Lottomatica.webp 823w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c09861dabf4ecac0c9c5_Codere.webp" loading="lazy" width="Auto" alt="Codere" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c03f06f6cf20eaee66cc_BetPlay.webp" loading="lazy" width="Auto" alt="BetPlay" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6867c02a9899dc70deb18b3c_bet365.webp" loading="lazy" width="Auto" alt="Bet 365" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403cfff80f36704e48be34_Soloazar.webp" loading="lazy" width="Auto" alt="Soloazar" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403ce6195aa5c821811df9_SiGMA.webp" loading="lazy" width="Auto" alt="SiGMA" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403cc2f7aed21858217dec_SBC.webp" loading="lazy" width="Auto" alt="SBC" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c9d572df0e10452fd6d_next.io.webp" loading="lazy" width="Auto" alt="Next.io" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c71c3fbeab26b67cb91_igamingfuture.webp" loading="lazy" width="Auto" alt="iGaming Future " sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c71c3fbeab26b67cb91_igamingfuture-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c71c3fbeab26b67cb91_igamingfuture.webp 578w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c51d317f61b5d321be6_Global-Gambling-News.webp" loading="lazy" width="Auto" alt="Global Gaming " sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c51d317f61b5d321be6_Global-Gambling-News-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c51d317f61b5d321be6_Global-Gambling-News.webp 794w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c27f415448166f3925c_GI_MainLogo.webp" loading="lazy" width="Auto" alt="Gaming Intelligence " sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c27f415448166f3925c_GI_MainLogo-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c27f415448166f3925c_GI_MainLogo.webp 761w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403c0a3acfe19653fd52cb_gamesbras.webp" loading="lazy" width="Auto" alt="Gamesbras" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403bd01fc89a30cc741228_Brazilian%20Lounge.webp" loading="lazy" width="Auto" alt="Brazilian Lounge " class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68403ba7626dc913dae44a2e_iGaming-Logo-2b.webp" loading="lazy" width="Auto" alt="iGaming Africa " class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6853e777923c45bb9c713049_softswiss.webp" loading="lazy" width="Auto" alt="SoftSwiss" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835bc52a18770f444c29153_Mozzart.webp" loading="lazy" width="Auto" alt="Mozzart" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835bbe634e1589a4ab2805a_Kaizen.webp" loading="lazy" width="Auto" alt="Kaizen" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835bbd133ca82e0f68f013d_Hollywoodbets.webp" loading="lazy" width="Auto" alt="Hollywoodbets" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835bb85179cd53f30d8ab70_GamesGlobal.webp" loading="lazy" width="Auto" alt="Games Global" sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835bb85179cd53f30d8ab70_GamesGlobal-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835bb85179cd53f30d8ab70_GamesGlobal.webp 706w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835bb6e9ed9f6f8ac0ded6a_Flutter.webp" loading="lazy" width="Auto" alt="Flutter" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b7f84eb94b797268665e_EsportesdaSorte.webp" loading="lazy" width="Auto" alt="EsportesdaSorte" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b7e5718eb72f0360df8b_Entain.webp" loading="lazy" width="Auto" alt="Entain" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b7c0f89f1b5bb1727022_Digitain.webp" loading="lazy" width="Auto" alt="Digitain" sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b7c0f89f1b5bb1727022_Digitain-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b7c0f89f1b5bb1727022_Digitain.webp 746w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b7a6dcca9530f8ff438a_Bragg.webp" loading="lazy" width="Auto" alt="BRAGG" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b78314f094acd34d2d0d_betway.webp" loading="lazy" width="Auto" alt="Betway" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/683d6644b9089d1c06f8eafa_Betrika.webp" loading="lazy" width="Auto" alt="Betika" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b75842c32bcf5e046a4d_BetConstruct.webp" loading="lazy" width="Auto" alt="BETCONSTRUCT" sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b75842c32bcf5e046a4d_BetConstruct-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b75842c32bcf5e046a4d_BetConstruct.webp 686w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b74619eb390b50a58661_Bet9ja.webp" loading="lazy" width="Auto" alt="Bet9ja" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b6ed82fca78773aa1518_Bally%27s.webp" loading="lazy" width="Auto" alt="Bally&#x27;s" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6853e73c5a93b8dfbaf034b8_Aristocrat.webp" loading="lazy" width="Auto" alt="Aristocrat " class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b4285c2506575f755624_Betsson.webp" loading="lazy" width="Auto" alt="Betsson" sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b4285c2506575f755624_Betsson-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b4285c2506575f755624_Betsson.webp 831w" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b4b785a32e7106bf5716_EveryMatrix.webp" loading="lazy" width="Auto" alt="Every Matrix" class="partner-logo_img is-black"/></div></div><div role="listitem" class="home-partners_item w-dyn-item"><div aria-label="Partner website" class="partner-logo_link"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b4a75f93ff187058b58b_BetPawa.webp" loading="lazy" width="Auto" alt="betPawa" sizes="100vw" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b4a75f93ff187058b58b_BetPawa-p-500.webp 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6835b4a75f93ff187058b58b_BetPawa.webp 716w" class="partner-logo_img is-black"/></div></div></div></div></section><section class="section_games-other"><div class="padding-global"><div class="padding-section-small"><h2 class="text-color-red">Other Games</h2><div class="games_collection is-other w-dyn-list"><div role="list" class="games_list w-dyn-items"><div role="listitem" class="games_item w-dyn-item"><div class="games_card is-hero"><div class="games_card-back"><div class="button-group is-card"><div class="flex-child-stretch"><a href="/games/carx" target="_blank" class="button w-inline-block"><div class="button_bg is-white"></div><div class="button_inner"><p class="button_text">Discover</p></div><div class="button_icon w-embed"><svg width="24" viewBox="0 0 24 24" fill="#F15B4E" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.47138 20.8478L3.6792 19.0556L15.9685 6.76632H4.95933V4.20605H20.3209V19.5676H17.7607V8.55851L5.47138 20.8478Z"/>
+</svg></div></a></div><div class="flex-child-stretch"><a href="https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=&amp;GameName=CarX&amp;Token=DEMO&amp;PortalName=DEMO&amp;&amp;ReturnUrl=https://www.smartsoftgaming.com/" target="_blank" class="button is-secondary-white w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div class="button_bg is-secondary-white"></div></a></div></div><a href="/games/carx" class="games_card-link w-inline-block"></a></div><div class="games_card-top"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68f0cc48a3f6a9e8f7e91698_CarX.webp" loading="lazy" width="284" height="354" alt="CarX" class="fullsize-img"/><div class="w-condition-invisible w-embed"><video class="fullsize-img" autoplay="" loop="" muted="" playsinline="" data-object-fit="cover">
+  <source src="">
+</video></div></div></div><a href="/games/carx" class="games_card-mobile w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68f0cc48a3f6a9e8f7e91698_CarX.webp" loading="lazy" width="45" height="55" alt="CarX" class="games_img-mobile"/><div class="games_card-mobile-text"><p fs-cmsfilter-field="category">Crash Games</p><p fs-cmsfilter-field="name" class="text-weight-semibold">CarX</p></div><div class="icon w-embed"><svg width="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.47187 21.3477L3.67969 19.5555L15.969 7.2662H4.95982V4.70593H20.3214V20.0675H17.7611V9.05838L5.47187 21.3477Z" fill="black"/>
+</svg></div><div class="icon w-embed"><svg width="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.05664 21.3364V3.66364L18.9424 12.5L5.05664 21.3364Z" fill="#F15B4E"/>
+</svg></div></a><div class="hide"><p fs-cmsfilter-field="type">Multiplayer</p><p fs-cmsfilter-field="payout-type" class="w-dyn-bind-empty"></p><p fs-cmsfilter-field="volatility">High</p></div></div><div role="listitem" class="games_item w-dyn-item"><div class="games_card is-hero"><div class="games_card-back"><div class="button-group is-card"><div class="flex-child-stretch"><a href="/games/power-of-tiger" target="_blank" class="button w-inline-block"><div class="button_bg is-white"></div><div class="button_inner"><p class="button_text">Discover</p></div><div class="button_icon w-embed"><svg width="24" viewBox="0 0 24 24" fill="#F15B4E" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.47138 20.8478L3.6792 19.0556L15.9685 6.76632H4.95933V4.20605H20.3209V19.5676H17.7607V8.55851L5.47138 20.8478Z"/>
+</svg></div></a></div><div class="flex-child-stretch"><a href="https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Slots&amp;GameName=PowerOfTiger&amp;Token=DEMO&amp;PortalName=demo" target="_blank" class="button is-secondary-white w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div class="button_bg is-secondary-white"></div></a></div></div><a href="/games/power-of-tiger" class="games_card-link w-inline-block"></a></div><div class="games_card-top"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/69ef67639ed643e8a9e19288_493x617%20(12).webp" loading="lazy" width="284" height="354" alt="Power of Tiger" class="fullsize-img"/><div class="w-condition-invisible w-embed"><video class="fullsize-img" autoplay="" loop="" muted="" playsinline="" data-object-fit="cover">
+  <source src="">
+</video></div></div></div><a href="/games/power-of-tiger" class="games_card-mobile w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/69ef67639ed643e8a9e19288_493x617%20(12).webp" loading="lazy" width="45" height="55" alt="Power of Tiger" class="games_img-mobile"/><div class="games_card-mobile-text"><p fs-cmsfilter-field="category">Slots</p><p fs-cmsfilter-field="name" class="text-weight-semibold">Power of Tiger</p></div><div class="icon w-embed"><svg width="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.47187 21.3477L3.67969 19.5555L15.969 7.2662H4.95982V4.70593H20.3214V20.0675H17.7611V9.05838L5.47187 21.3477Z" fill="black"/>
+</svg></div><div class="icon w-embed"><svg width="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.05664 21.3364V3.66364L18.9424 12.5L5.05664 21.3364Z" fill="#F15B4E"/>
+</svg></div></a><div class="hide"><p fs-cmsfilter-field="type" class="w-dyn-bind-empty"></p><p fs-cmsfilter-field="payout-type">Lines</p><p fs-cmsfilter-field="volatility">Low</p></div></div><div role="listitem" class="games_item w-dyn-item"><div class="games_card is-hero"><div class="games_card-back"><div class="button-group is-card"><div class="flex-child-stretch"><a href="/games/multi-hot-wheel" target="_blank" class="button w-inline-block"><div class="button_bg is-white"></div><div class="button_inner"><p class="button_text">Discover</p></div><div class="button_icon w-embed"><svg width="24" viewBox="0 0 24 24" fill="#F15B4E" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.47138 20.8478L3.6792 19.0556L15.9685 6.76632H4.95933V4.20605H20.3209V19.5676H17.7607V8.55851L5.47138 20.8478Z"/>
+</svg></div></a></div><div class="flex-child-stretch"><a href="https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?GameCategory=Games&amp;GameName=MultiHotWheel&amp;Token=DEMO&amp;PortalName=DEMO&amp;&amp;ReturnUrl=https://www.smartsoftgaming.com&amp;Lang=en" target="_blank" class="button is-secondary-white w-inline-block"><div class="button_icon w-embed"><svg width="25" viewBox="0 0 25 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.87695 20.8368V3.16406L19.7627 12.0004L5.87695 20.8368Z"/>
+</svg></div><div class="button_inner"><p class="button_text">Play Demo</p></div><div class="button_bg is-secondary-white"></div></a></div></div><a href="/games/multi-hot-wheel" class="games_card-link w-inline-block"></a></div><div class="games_card-top"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/69031c0f6b8dd5bda0c477f1_493x617%20(2).webp" loading="lazy" width="284" height="354" alt="Multi Hot Wheel" class="fullsize-img"/><div class="w-condition-invisible w-embed"><video class="fullsize-img" autoplay="" loop="" muted="" playsinline="" data-object-fit="cover">
+  <source src="">
+</video></div></div></div><a href="/games/multi-hot-wheel" class="games_card-mobile w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/69031c0f6b8dd5bda0c477f1_493x617%20(2).webp" loading="lazy" width="45" height="55" alt="Multi Hot Wheel" class="games_img-mobile"/><div class="games_card-mobile-text"><p fs-cmsfilter-field="category">Instant Games</p><p fs-cmsfilter-field="name" class="text-weight-semibold">Multi Hot Wheel</p></div><div class="icon w-embed"><svg width="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.47187 21.3477L3.67969 19.5555L15.969 7.2662H4.95982V4.70593H20.3214V20.0675H17.7611V9.05838L5.47187 21.3477Z" fill="black"/>
+</svg></div><div class="icon w-embed"><svg width="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.05664 21.3364V3.66364L18.9424 12.5L5.05664 21.3364Z" fill="#F15B4E"/>
+</svg></div></a><div class="hide"><p fs-cmsfilter-field="type">Single Player</p><p fs-cmsfilter-field="payout-type" class="w-dyn-bind-empty"></p><p fs-cmsfilter-field="volatility">High</p></div></div></div></div></div></div><div class="footer_section-space"></div></section><section id="listing" class="section_game-news w-condition-invisible"><div class="padding-global"><div class="padding-section-small"><h2 class="heading-style-h3">Latest News</h2><div class="game_news-wrapper w-dyn-list"><div data-hide-scrollbar="" role="list" class="news_list is-other w-dyn-items"><div role="listitem" class="news_item is-other w-dyn-item"><a href="/news/smartsoft-joins-the-african-igaming-alliance-as-a-gold-supplier-member" class="news_card w-inline-block"><div class="news_img-wrapper-space"><div class="news_img-wrapper"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa342460f89a9ca5ecb98a_jpg.jpg" loading="lazy" width="560" height="360" alt="SmartSoft Joins the African iGaming Alliance as a Gold Supplier Member" sizes="(max-width: 767px) 100vw, 560px" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa342460f89a9ca5ecb98a_jpg-p-500.jpg 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa342460f89a9ca5ecb98a_jpg-p-800.jpg 800w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa342460f89a9ca5ecb98a_jpg-p-1080.jpg 1080w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa342460f89a9ca5ecb98a_jpg-p-1600.jpg 1600w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa342460f89a9ca5ecb98a_jpg.jpg 1920w" class="news_img"/><div class="news_img-top-overlay"></div><div class="news_img-bottom-overlay"></div><div class="news_img-info"><div fs-cmsfilter-field="category" class="text-color-yellow">News</div><div class="news_date"><p>Date:</p><p>16.9.26</p></div></div></div></div><h3 fs-cmsfilter-field="name" class="news_name">SmartSoft Joins the African iGaming Alliance as a Gold Supplier Member</h3><p fs-cmsfilter-field="summary">SmartSoft is proud to announce a new strategic partnership with the African iGaming Alliance (AiA), joining the pan-African industry body as a Gold Supplier Member. This collaboration underscores our commitment to fostering sustainable, responsible, and commercially viable regulated gambling markets across the continent. </p><div class="button-group"><div class="button is-red"><div class="button_bg is-red"></div><div data-text="Read more" class="button_inner"><p class="button_text">Read more</p></div></div></div><div class="hide"><div fs-cmsfilter-field="category">News</div></div></a></div><div role="listitem" class="news_item is-other w-dyn-item"><a href="/news/new-era-of-jetx-next-level-performance-and-engagement-built-to-drive-operator-growth" class="news_card w-inline-block"><div class="news_img-wrapper-space"><div class="news_img-wrapper"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa39179f9f0269a17d85d6_FHD.jpg" loading="lazy" width="560" height="360" alt="New Era of JetX: Next-Level Performance and Engagement " sizes="(max-width: 767px) 100vw, 560px" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa39179f9f0269a17d85d6_FHD-p-500.jpg 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa39179f9f0269a17d85d6_FHD-p-800.jpg 800w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa39179f9f0269a17d85d6_FHD-p-1080.jpg 1080w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa39179f9f0269a17d85d6_FHD-p-1600.jpg 1600w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/6aaa39179f9f0269a17d85d6_FHD.jpg 1920w" class="news_img"/><div class="news_img-top-overlay"></div><div class="news_img-bottom-overlay"></div><div class="news_img-info"><div fs-cmsfilter-field="category" class="text-color-yellow">News</div><div class="news_date"><p>Date:</p><p>14.9.26</p></div></div></div></div><h3 fs-cmsfilter-field="name" class="news_name">New Era of JetX: Next-Level Performance and Engagement </h3><p fs-cmsfilter-field="summary">SmartSoft, the pioneer behind the first-ever flying crash game, has officially announced the launch of the New Era of JetX. Engineered specifically to optimize partner performance, the upgraded release introduces major technical enhancements, expanded betting options, and integrated promotional features designed to elevate player retention and maximize operator revenue.;</p><div class="button-group"><div class="button is-red"><div class="button_bg is-red"></div><div data-text="Read more" class="button_inner"><p class="button_text">Read more</p></div></div></div><div class="hide"><div fs-cmsfilter-field="category">News</div></div></a></div><div role="listitem" class="news_item is-other w-dyn-item"><a href="/news/presenting-safari-simba" class="news_card w-inline-block"><div class="news_img-wrapper-space"><div class="news_img-wrapper"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68751a1cbc1922714f4c4244_1920x1080.png" loading="lazy" width="560" height="360" alt="Presenting Safari Simba: SmartSoft’s Slot Game for the African Market" sizes="(max-width: 767px) 100vw, 560px" srcset="https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68751a1cbc1922714f4c4244_1920x1080-p-500.png 500w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68751a1cbc1922714f4c4244_1920x1080-p-800.png 800w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68751a1cbc1922714f4c4244_1920x1080-p-1080.png 1080w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68751a1cbc1922714f4c4244_1920x1080-p-1600.png 1600w, https://cdn.prod.website-files.com/68263adafcf8918559aaa083/68751a1cbc1922714f4c4244_1920x1080.png 1920w" class="news_img"/><div class="news_img-top-overlay"></div><div class="news_img-bottom-overlay"></div><div class="news_img-info"><div fs-cmsfilter-field="category" class="text-color-yellow">News</div><div class="news_date"><p>Date:</p><p>14.7.25</p></div></div></div></div><h3 fs-cmsfilter-field="name" class="news_name">Presenting Safari Simba: SmartSoft’s Slot Game for the African Market</h3><p fs-cmsfilter-field="summary">This September, SmartSoft is unleashing Safari Simba—a high-energy slot game set against the breathtaking backdrop of the African savannah. With vibrant visuals, dynamic gameplay, and an RTP of 97.05%, this five-payline game is designed to capture both the thrill of the wild and the preferences of one of SmartSoft’s fastest-growing markets.</p><div class="button-group"><div class="button is-red"><div class="button_bg is-red"></div><div data-text="Read more" class="button_inner"><p class="button_text">Read more</p></div></div></div><div class="hide"><div fs-cmsfilter-field="category">News</div></div></a></div></div></div></div></div><div class="footer_section-space"></div></section></main><footer class="footer"><div class="footer_img-wrapper"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa207_footer-2.svg" loading="lazy" width="1266" height="106" alt="" class="footer_img-2"/><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa1f8_footer.svg" loading="lazy" width="719" height="67" alt="" class="footer_img-1"/></div><div class="padding-global"><div class="footer_wrapper"><div class="footer_left"><div class="footer_icons"><div><a href="https://authorisation.mga.org.mt/verification.aspx?lang=EN&amp;company=cddfc9c3-5fc3-4915-9273-3558240cbf6e&amp;details=1" class="w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa1f4_MGA.svg" loading="lazy" width="126" height="39" alt="MGA" class="footer_icon"/></a></div><div><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa1f5_RGF.svg" loading="lazy" width="197" height="52" alt="Respobsible Gaming Foundation" class="footer_icon"/></div><div><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa1f6_18%2B.svg" loading="lazy" width="74" height="74" alt="18+" class="footer_icon"/></div></div><p>Smartsoft Limited, with company registration number C 99015, is a licensed and regulated B2B entity by Malta Gaming Authority under license number MGA/B2B/925/2021, having its registered address at: Level 3 (Suite 2746), Tower Business Centre Tower Street, Swatar, BIRKIRKARA, Malta.</p></div><div class="footer_right"><div class="footer_menu"><div class="footer_col is-1"><div class="footer_menu-title">Quick Navigation:</div><div class="footer_menu-list"><a href="/games/jetx" class="footer_menu-link"><span data-hover-letters="">Jet</span><span class="text-color-yellow">X</span></a><a data-hover-letters="" href="/games" class="footer_menu-link">Games</a><a data-hover-letters="" href="/contact" class="footer_menu-link">Contact</a><a data-no-loader="" data-hover-letters="" href="/about#partners" class="footer_menu-link">Partners</a></div></div><div class="footer_col"><div class="footer_menu-title">Legal Information:</div><div class="footer_menu-list"><a data-hover-letters="" href="/legal/terms" class="footer_menu-link">Terms and Conditions</a><a data-hover-letters="" href="/legal/privacy-policy" class="footer_menu-link">Privacy Policy</a><a data-hover-letters="" href="/legal/cookie-policy" class="footer_menu-link">Cookie Policy</a><a data-hover-letters="" href="#" class="footer_menu-link">License</a></div></div><div id="w-node-_1ebd8687-2a73-7822-fba0-234456116b59-56116b2c" class="footer_col"><div class="footer_menu-title">Social channels:</div><div class="footer_menu-list is-social"><a href="https://www.facebook.com/SmartSoftGaming" target="_blank" class="footer_social-link w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa1f7_Facebook.svg" loading="lazy" width="14" height="14" alt="Facebook" class="footer_social-link-icon"/><p data-hover-letters="" class="hide-mobile-portrait">Facebook</p></a><a href="https://www.instagram.com/smartsoftgaming/" target="_blank" class="footer_social-link w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa203_Instagram.svg" loading="lazy" width="14" height="14" alt="Instagram" class="footer_social-link-icon"/><p data-hover-letters="" class="hide-mobile-portrait">Instagram</p></a><a href="https://www.youtube.com/@smartsoftgaming" target="_blank" class="footer_social-link w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa204_Youtube.svg" loading="lazy" width="14" height="14" alt="Youtube" class="footer_social-link-icon"/><p data-hover-letters="" class="hide-mobile-portrait">Youtube</p></a><a href="https://www.linkedin.com/company/smartsoftgaming/" target="_blank" class="footer_social-link w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa205_in.svg" loading="lazy" width="14" height="14" alt="Linkedin" class="footer_social-link-icon"/><p data-hover-letters="" class="hide-mobile-portrait">LinkedIn</p></a></div></div></div><p class="footer_copyright">© 2025 By SmartSoft Gaming.  Website by <a href="https://palindroma.ge/" target="_blank">Palindroma</a></p><a aria-label="Scroll to top" href="#top" class="footer_scroll-link w-inline-block"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa208_scrolldown.svg" loading="eager" width="88" height="88" alt="Scroll Down" class="scroll_text"/><div class="scroll_icons"><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa209_arrow.svg" loading="eager" width="17" height="22" alt="" class="scroll_arr"/><img src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/68263adafcf8918559aaa20a_Star.svg" loading="eager" width="28" height="23" alt="" class="scroll_star"/></div></a></div></div></div></footer></div><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=68263adafcf8918559aaa076" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/js/webflow.schunk.36b8fb49256177c8.js" type="text/javascript" integrity="sha384-4abIlA5/v7XaW1HMXKBgnUuhnjBYJ/Z9C1OSg4OhmVw9O3QeHJ/qJqFBERCDPv7G" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/js/webflow.schunk.3a12a9a4f2e36036.js" type="text/javascript" integrity="sha384-3vDXQolMfFs4skOZUfuQfbtkVCIgHatXnvaRlMYPSzmfsTs6u5Jq6yXkYny5adqh" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/68263adafcf8918559aaa076/js/webflow.303dee8e.357d0781318e4300.js" type="text/javascript" integrity="sha384-gqUhvsMi7rFUNB/c+gr1Mvq1DOYovBiJhIQFr0rmPi9jab32ALCFk+NMQQ9/Owwv" crossorigin="anonymous"></script><!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWNVLPHM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script> 
+
+<script>
+// Notices
+let acceptedNotices = JSON.parse(localStorage.getItem('notices-accepted')) || [];
+// Remove accepted notices
+if (acceptedNotices.length > 0) {
+	acceptedNotices.forEach(function(type) {
+  	const notice = $('.notices_item[data-notice="'+type+'"]'),
+    			siblings = notice.siblings('.notices_item')
+
+    if (siblings.length > 0) {
+   		siblings.eq(0).addClass('is-active')
+    } else {
+    	$('.notices').remove()
+    }
+  	notice.remove()
+  })
+}
+
+if ($('.notices').length > 0) {
+	$('.notices').css('display', 'flex')
+
+  // Close notice, add it to localStorage
+  $('.notices_item').find('[data-action="close"]').click(function() {
+    const thisItem = $(this).parents('.notices_item'),
+          type = thisItem.data('notice')
+
+    acceptedNotices.push(type)
+
+    localStorage.setItem('notices-accepted', JSON.stringify(acceptedNotices))
+
+    $('.notices_item').removeClass('is-active')
+    thisItem.addClass('is-away')
+    thisItem.next().addClass('is-active')
+    setTimeout(function() {
+      thisItem.hide()
+
+      if ($('.notices_item.is-active').length === 0) {
+        $('.notices').css('opacity', '0')
+        setTimeout(function() {
+          $('.notices').hide()
+        }, 300)
+      }
+    }, 600)
+  })
+}
+
+// Define the letters and symbols for the random text animation
+const lettersAndSymbols = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', '!', '@', '#', '$', '%', '^', '&', '*', '-', '_', '+', '=', ';', ':', '<', '>', ','];
+
+// TextSplitter class definition
+class TextSplitter {
+  constructor(element, options) {
+    this.element = element;
+    this.options = options;
+    this.chars = this.split();
+  }
+
+  split() {
+    const { splitTypeTypes } = this.options;
+    let splitChars = [];
+
+    if (splitTypeTypes.includes('words')) {
+      const words = this.element.innerText.split(' ');
+      this.element.innerHTML = words.map(word => `<span class="word">${word}</span>`).join(' ');
+      splitChars = Array.from(this.element.querySelectorAll('.word'));
+    }
+    if (splitTypeTypes.includes('chars')) {
+      splitChars = splitChars.flatMap(word => {
+        const chars = word.innerText.split('').map(char => `<span class="char">${char}</span>`).join('');
+        word.innerHTML = chars;
+        return Array.from(word.querySelectorAll('.char'));
+      });
+    }
+    return splitChars;
+  }
+
+  getChars() {
+    return this.chars;
+  }
+}
+
+// TextAnimator class definition
+class TextAnimator {
+  constructor(textElement) {
+    if (!textElement || !(textElement instanceof HTMLElement)) {
+      throw new Error('Invalid text element provided.');
+    }
+
+    this.textElement = textElement;
+    this.splitText();
+  }
+
+  splitText() {
+    this.splitter = new TextSplitter(this.textElement, {
+      splitTypeTypes: 'words, chars'
+    });
+
+    this.originalChars = this.splitter.getChars().map(char => char.innerHTML);
+  }
+
+  animate() {
+    this.reset();
+
+    const chars = this.splitter.getChars();
+    chars.forEach((char, position) => {
+      let initialHTML = char.innerHTML;
+      let repeatCount = 0;
+
+      gsap.fromTo(char, {
+        opacity: 0
+      },
+      {
+        duration: 0.02,
+        onStart: () => {
+          gsap.set(char, { '--opa': 1 });
+        },
+        onComplete: () => {
+          gsap.set(char, { innerHTML: initialHTML, delay: 0.02 })
+        },
+        repeat: 3,
+        onRepeat: () => {
+          repeatCount++;
+          if (repeatCount === 1) {
+            gsap.set(char, { '--opa': 0 });
+          }
+        },
+        repeatRefresh: true,
+        repeatDelay: 0.027,
+        delay: (position + 1) * 0.047,
+        innerHTML: () => lettersAndSymbols[Math.floor(Math.random() * lettersAndSymbols.length)],
+        opacity: 1
+      });
+    });
+  }
+  
+  reset() {
+    const chars = this.splitter.getChars();
+    chars.forEach((char, index) => {
+      gsap.killTweensOf(char); // Ensure no ongoing animations
+      char.innerHTML = this.originalChars[index];
+    });
+  }
+}
+
+const isDesktop = function() { return window.matchMedia('(min-width: 992px)').matches }
+const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
+const isHome = window.location.pathname === '/' || window.location.pathname === ''
+const hideLoaderDuration = 2000
+let isDesktopInitial = isDesktop()
+
+// Rewrite CSS variables
+const updateVars = function() {
+  $(':root').css('--screen-inner-width', document.documentElement.clientWidth + "px")
+}
+
+updateVars()
+
+$(window).resize(function() {
+  let newIsDesktop = window.matchMedia('(min-width: 992px)').matches;
+  if (newIsDesktop !== isDesktopInitial) {
+    location.reload(); // Reload on change between desktop and tablet
+  }
+  isDesktopInitial = newIsDesktop;
+  updateVars()
+})
+
+// Smooth scroll
+const lenis = new Lenis()
+
+function raf(time) {
+  lenis.raf(time)
+  requestAnimationFrame(raf)
+}
+
+requestAnimationFrame(raf)
+
+// Disable/enable scroll
+let isScrollDisabled = false
+$('.scrollbar-space').css('width', scrollbarWidth)
+  
+const disableScroll = function() {
+  lenis.stop()
+  if (isDesktop()) {
+    $('body, .header_main').css('margin-right', scrollbarWidth + 'px')
+    $('.scrollbar-space').show()
+  }
+  isScrollDisabled = true
+}
+
+const enableScroll = function() {
+  lenis.start()
+  if (isDesktop()) {
+    $('body, .header_main').css('margin-right', '0')
+    $('.scrollbar-space').hide()
+  }
+  isScrollDisabled = false
+}
+  
+// Menu button
+$('.header_menu-button').click(function(){
+  // Disable/enable scroll
+  if (isScrollDisabled) {
+  	enableScroll()
+    $(this).attr('aria-expanded', 'false')
+    $('.header_wrapper').removeClass('text-color-white')
+  } else {
+  	disableScroll()
+    $(this).attr('aria-expanded', 'true')
+    $('.header_wrapper').addClass('text-color-white')
+  }
+})
+
+// Adaptive text area
+$('textarea').each(function() {
+    $(this).on('input', function() {
+        $(this).height('auto') // Reset height to auto to recalculate scrollHeight
+        $(this).height(this.scrollHeight - 21) // Set the height based on the new scrollHeight
+    })
+})
+
+// Button hover text
+$('.button_inner').each(function() {
+	$(this).attr('data-text', $(this).find('.button_text').text())
+})
+
+
+// Function to load scripts dynamically
+function loadScript(src, integrity = null, crossorigin = null) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    if (integrity) script.integrity = integrity;
+    if (crossorigin) script.crossOrigin = crossorigin;
+    
+    script.onload = resolve;
+    script.onerror = reject;
+    
+    document.body.appendChild(script);
+  });
+}
+
+// Function to load scripts
+function loadDesktopScripts() {
+  return Promise.all([
+    loadScript('https://unpkg.com/split-type'),
+    loadScript(
+      'https://cdnjs.cloudflare.com/ajax/libs/split.js/1.6.2/split.min.js',
+      'sha512-to2k78YjoNUq8+hnJS8AwFg/nrLRFLdYYalb18SlcsFRXavCOTfBF3lNyplKkLJeB8YjKVTb1FPHGSy9sXfSdg==',
+      'anonymous'
+    ),
+    loadScript(
+      'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
+      'sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==',
+      'anonymous'
+    )
+  ]);
+}
+
+function letterHoverEffect() {
+  // Initialize the text animation on hover
+  const init = () => {
+  	// Links
+    document.querySelectorAll('[data-hover-letters]').forEach(item => {
+      const animator = new TextAnimator(item);
+      item.addEventListener('mouseenter', () => {
+        animator.animate();
+      });
+    });
+  };
+
+  init();
+}
+
+$('[data-hover-letters], [data-loading-text], [data-loading-text-mobile]').each(function() {
+  const width = $(this).width()
+  $(this).attr('data-width', width)
+})
+  
+function initialWordWidth() {
+	$('[data-hover-letters], [data-loading-text], [data-loading-text-mobile]').each(function() {
+    $(this).css('width', $(this).attr('data-width'))
+  })
+}
+
+function updateWordWidth() {
+	$('[data-hover-letters], [data-loading-text], [data-loading-text-mobile]').each(function() {
+    $(this).removeAttr('style')
+    $(this).css('width', $(this).width())
+  })
+}
+
+
+function startLetterHoverEffect() {
+  loadDesktopScripts()
+    .then(() => {
+      letterHoverEffect();
+      initialWordWidth();
+    })
+    .catch(error => {
+      console.error('Error loading scripts:', error);
+    });
+}
+
+// Start only on desktop
+if (isDesktop()) {
+	startLetterHoverEffect()
+} else {
+	// Fix mobile loader text width
+	$('[data-loading-text-mobile]').each(function() {
+    $(this).css('width', $(this).attr('data-width'))
+  })
+}
+
+$(window).resize(function() {
+	updateWordWidth()
+})
+
+// Global variables
+let dotsInterval = null;
+
+// Page loader
+let hideLoader = function() {
+  $('.loader_inner').addClass('is-active')
+  $('.page-wrapper, .scroll_link').css({opacity: '1'})
+  $('[data-top-section], [data-second-section]').css('transform', 'translateY(0vh) rotate(0deg)')
+  $('.header_wrapper, .section_home-hero, .section_home-second, .scroll_link, .spaceship_wrapper').removeClass('is-initial')
+
+  // Force scroll to top
+  const scrollToTop = function() {
+    window.scrollTo(0, 0);
+    $(window).scrollTop(1);
+    setTimeout(function() {
+    	$(window).scrollTop(0);
+    }, 100)
+  }
+  
+  scrollToTop()
+
+  // Enable scroll after loader is hidden
+  setTimeout(function() {
+    $('.loader_wrapper').hide()
+    $(window).scrollTop(1);
+    enableScroll();
+    // Clear interval after loader is fully hidden
+    if (dotsInterval) {
+      clearInterval(dotsInterval)
+      dotsInterval = null
+    }
+  }, hideLoaderDuration)
+}
+  
+const pageLoad = function() {
+  const spaceship = $('.spaceship');
+  const loaderStartTime = Date.now();
+  const minLoaderDuration = isHome ? 2000 : 0; // Minimum loader display time
+  
+  // Disable scroll during page load
+  disableScroll();
+  
+  // Initial scroll to top
+  window.location.hash = '';
+  window.scrollTo(0, 0);
+  
+  // Initial state for exit loader
+  $('.exit-loader_wrapper').removeClass('is-active').hide()
+  
+  // Page transition - IN animation
+  // Initial states
+  $('.loader_inner').removeClass('is-active')
+  $('.header_wrapper, .section_home-hero, .section_home-second, .scroll_link, .spaceship_wrapper').addClass('is-initial')
+  
+  // Load required scripts and start animations
+  if (isDesktop()) {
+  loadDesktopScripts()
+    .then(() => {
+      // Start loader text animation
+      if (isHome) {
+        document.querySelectorAll('[data-loading-text]').forEach(item => {
+          const animator = new TextAnimator(item);
+
+          $('.loader_inner').css('opacity', '1');
+          setTimeout(function() {
+            animator.animate();
+          }, 300)
+          // Dots animation
+          setTimeout(function() {
+            dotsInterval = setInterval(function() {
+              const chars = $('[data-loading-text] .char');
+              let dot1Index = chars.length - 2;
+              let dot2Index = chars.length - 1;
+
+              let dot1Visible = chars.eq(dot1Index).css('opacity') == 1;
+              let dot2Visible = chars.eq(dot2Index).css('opacity') == 1;
+
+              if (dot1Visible && dot2Visible) {
+                chars.eq(dot1Index).css('opacity', 0);
+                chars.eq(dot2Index).css('opacity', 0);
+              } else if (!dot1Visible && !dot2Visible) {
+                chars.eq(dot1Index).css('opacity', 1);
+              } else if (dot1Visible && !dot2Visible) {
+                chars.eq(dot2Index).css('opacity', 1);
+              }
+            }, 150);
+          }, 1000);
+        });
+      }
+    })
+    .catch(error => {
+      console.error('Error loading scripts:', error);
+    });
+  }
+  
+  // Waiting for spline 
+  if (spaceship.length && isDesktop()) {
+  	const canvas = spaceship.find('canvas');
+    if (canvas.length) {
+      // Use MutationObserver to track changes to the style attribute
+      const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+            observer.disconnect(); // Disconnect the observer
+            const elapsedTime = Date.now() - loaderStartTime;
+            const remainingTime = Math.max(0, minLoaderDuration - elapsedTime);
+
+            setTimeout(() => {
+              hideLoader();
+            }, remainingTime);
+          }
+        });
+      });
+
+      // Observe changes to the style attribute on canvas
+      observer.observe(canvas[0], { attributes: true, attributeFilter: ['style'] });
+
+      // Check if the style attribute is already present
+      if (canvas.attr('style')) {
+        console.log('Style attribute already present on canvas:', canvas.attr('style'));
+        observer.disconnect(); // Disconnect the observer if style is already present
+        const elapsedTime = Date.now() - loaderStartTime;
+        const remainingTime = Math.max(0, minLoaderDuration - elapsedTime);
+
+        setTimeout(() => {
+          hideLoader();
+        }, remainingTime);
+      }
+    } else {
+      setTimeout(hideLoader, minLoaderDuration);
+    }
+  } else {
+    // If mobile or spaceship is not found, show loader for minimum time
+    setTimeout(hideLoader, minLoaderDuration);
+  }
+  
+  // Mobile - dots animation
+  if (!isDesktop() && isHome) {
+    dotsInterval = setInterval(function() {
+      const loaderDots = $('[data-loading-dots]');
+      let loaderDotsText = loaderDots.text();
+
+      if (loaderDotsText === '...') {
+        loaderDots.text('.');
+      } else if (loaderDotsText === '.') {
+        loaderDots.text('..');
+      } else {
+        loaderDots.text('...');
+      }
+    }, 150);
+  }
+}
+
+pageLoad()
+
+// Page transition - exit
+$(document).ready(function() {
+  let internalLinks = $('a').filter(function() {
+      let href = $(this).attr('href');
+      return href &&
+          (href.startsWith('/') || href.startsWith(window.location.origin)) &&
+          !href.match(/\.(pdf|jpg|png|zip|docx?)$/i) &&
+          !href.startsWith('#') && !$(this).is('[data-no-loader]');
+  })
+	
+  internalLinks.click(function(e) {
+  	e.preventDefault()
+    const page = $(this).attr('href')
+    $('.exit-loader_wrapper').css('display', 'flex')
+    setTimeout(function() {
+    	$('.exit-loader_wrapper').addClass('is-active')
+      $('.page-wrapper').css('opacity', '0')
+    }, 100)
+    setTimeout(function() {
+    	window.location.href = page
+    }, 1500)
+  })
+
+})
+
+// If user returned to the page
+$(window).on('pageshow', function(event) {
+  if (event.originalEvent.persisted) {
+    location.reload();
+  }
+})
+
+// Function to animate elements when they enter or exit the viewport
+function onVisible(element, onEnterCallback, onExitCallback, enterThreshold = 0.3, exitThreshold = 0.1) {
+    // Create a single observer for all elements
+    if (!window.intersectionObserver) {
+        window.intersectionObserver = new IntersectionObserver((entries) => {
+            const currentScrollTop = window.scrollY || document.documentElement.scrollTop;
+            const scrollDirection = currentScrollTop > (window.lastScrollTop || 0) ? 'down' : 'up';
+            window.lastScrollTop = currentScrollTop;
+
+            entries.forEach(entry => {
+                const target = entry.target;
+                const wasVisible = target._wasVisible || false;
+                const isVisible = entry.isIntersecting && entry.intersectionRatio >= enterThreshold;
+                
+                const callbackData = {
+                    element: target,
+                    direction: scrollDirection,
+                    intersectionRatio: entry.intersectionRatio
+                };
+
+                // Element enters viewport
+                if (isVisible && !wasVisible) {
+                    if (typeof target._onEnter === 'function') {
+                        target._onEnter(callbackData);
+                    }
+                } 
+                // Element exits viewport
+                else if (!entry.isIntersecting || entry.intersectionRatio < exitThreshold) {
+                    if (wasVisible && typeof target._onExit === 'function') {
+                        target._onExit(callbackData);
+                    }
+                }
+
+                // Update visibility state
+                target._wasVisible = isVisible;
+            });
+        }, { 
+            threshold: [exitThreshold, enterThreshold],
+            rootMargin: '50px' // Add margin for preloading
+        });
+    }
+
+    // Observe each element
+    $(element).each(function() {
+        const target = this;
+        target._onEnter = onEnterCallback;
+        target._onExit = onExitCallback;
+        target._wasVisible = false;
+        window.intersectionObserver.observe(target);
+    });
+}
+
+// Function to stop observing elements
+function unobserveElements(elements) {
+    if (window.intersectionObserver) {
+        $(elements).each(function() {
+            window.intersectionObserver.unobserve(this);
+            delete this._onEnter;
+            delete this._onExit;
+            delete this._wasVisible;
+        });
+    }
+}
+</script><!-- Marquee slider -->
+<script src="https://cdn.jsdelivr.net/gh/Wrapp-dev/public-scripts@main/dist/marquee.min.js"></script>
+<script>
+// Remove hidden elements
+$('.w-condition-invisible').remove()
+  
+// Red text in details
+$('.game_list-rich').each(function() {
+    let text = $(this).html();
+    let newText = text.replace(/&lt;&lt;(.+?)&gt;&gt;/g, '<span class="text-color-red-orange"">$1</span>');
+    $(this).html(newText);
+});
+
+// Engagement tools
+$('.game_tools-item').click(function() {
+	const item = $(this),
+  			content = item.find('.game_tools-item-text'),
+  			contentInner = item.find('.game_tools-item-text-inner')
+  // Desktop      
+	if (isDesktop()) {        
+    $('.game_tools-img-wrapper, .game_tools-item').removeClass('is-active')
+    item.find('.game_tools-img-wrapper').addClass('is-active')
+    item.addClass('is-active')
+    $('.game_tools-item-text').css('height', '0')
+    content.css('height', contentInner.outerHeight())
+  // Mobile
+  } else {
+   item.find('.game_tools-img-wrapper').toggleClass('is-active')
+   item.toggleClass('is-active')
+   if (item.hasClass('is-active')) {
+   	item.find('.game_tools-img-wrapper.is-active').css('height', item.find('.game_tools-img').outerHeight())
+     content.css('height', contentInner.outerHeight())
+   } else {
+   	item.find('.game_tools-img-wrapper').css('height', '0')
+    content.css('height', '0')
+   }
+  }
+})
+
+// Open the first
+setTimeout(function() {
+	$('.game_tools-item').eq(0).click()
+}, 300)
+
+$(window).resize(function() {
+	$('.game_tools-item').eq(0).click()
+})
+
+// Games list width
+const $container = $('.games_list');
+  const $cards = $('.games_item');
+  const cardWidth = 284;
+  const gap = 21;
+
+  function adjustContainerWidth() {
+    const containerWidth = $container.parent().width();
+    const cardsPerRow = Math.floor(containerWidth / (cardWidth + gap));
+    const totalWidth = cardsPerRow * cardWidth + (cardsPerRow - 1) * gap;
+    $container.css('width', totalWidth + 'px');
+  }
+
+  if (isDesktop()) adjustContainerWidth();
+  $(window).resize(function() {
+  	if (!isDesktop()) return;
+    adjustContainerWidth();
+  })
+</script></body></html>

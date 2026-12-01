@@ -15,11 +15,12 @@ export function mountM40NativeMenu({model,slot,exit,readHistory=null,document=gl
  // zero-width content quads in Chromium. Preserve their artwork and original
  // vertical position while giving the existing controls real input boxes.
  style.textContent+=`.help-bet .carousel-control{display:inline-block;height:1em;box-sizing:content-box;vertical-align:top}.help-bet .right,.help-bet .left{top:3px}@media(max-width:1000px),(hover:none){.help-bet .right{top:4px}.help-bet .left{top:3px}}.checkbox-for-sound input,.checkbox-for-music input,.checkbox-for-full-screen input{display:block;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:2;cursor:pointer}`;
- const body=document.createElement('div');body.id='body';body.className='has-history-tab';body.dataset.game='MultiHot40';body.dataset.category='Slots';body.dataset.mobile=/Android|iPhone|iPad|Mobile/i.test(globalThis.navigator?.userAgent??'')?'true':'false';body.dataset.lang='en';body.innerHTML=M40_OFFICIAL_MENU_HTML;root.append(style,body);document.body.append(host);
+ const body=document.createElement('div');body.id='body';body.className='has-history-tab';body.dataset.game='MultiHot40';body.dataset.category='Slots';body.dataset.mobile=/Android|iPhone|iPad|Mobile/i.test(globalThis.navigator?.userAgent??'')?'true':'false';body.dataset.lang='en';body.innerHTML=M40_OFFICIAL_MENU_HTML;root.append(style,body);
  for(const element of root.querySelectorAll('[onclick],[onchange]')){element.removeAttribute('onclick');element.removeAttribute('onchange');}
  for(const element of root.querySelectorAll('script,iframe'))element.remove();for(const text of root.querySelectorAll('.spinId-number'))text.textContent='';
  const help=root.querySelector('#help');help.classList.toggle('loader-help-mobile',body.dataset.mobile==='true');
  for(const tbody of root.querySelectorAll('.menu-popup-page-history-table tbody,.top-wins-tbody,.current-wins-tbody'))tbody.replaceChildren();
+ document.body.append(host);
  const levels=model.betLevels.filter(value=>cents(value)>0n&&cents(value)%40n===0n);if(!levels.length)throw Error('M40_HELP_LEVELS');let preview=0,historyRows=[],historyGeneration=0;
  function renderHelp(){
   const bet=cents(levels[preview]),per=bet/40n;
