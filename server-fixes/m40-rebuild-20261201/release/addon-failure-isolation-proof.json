@@ -1,0 +1,89 @@
+{
+  "schema": "superwin/m40-addon-failure-isolation-proof/v1",
+  "originalLiveOuter": {
+    "bytes": 94579,
+    "sha256": "3f1bf2aaef2b46b897f8da52a5a0800a24146fb727b152c6ecc91b157f97a89f"
+  },
+  "insertionOnlyProof": {
+    "removingAddonRestoresEveryOriginalByte": true,
+    "nodeSyntaxCheckPassed": true,
+    "localFixtureOnly": true,
+    "executedOrDeployed": false
+  },
+  "actualDecodedRuntime": {
+    "bytes": 1755358,
+    "sha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
+    "retainedHandlers": {
+      "originals": {
+        "bytes": 3837,
+        "sha256": "f654d415444aadc2ec0d6d4e42602798d78b4cf5f737f09f04c2d63ef0359016",
+        "unchanged": true
+      },
+      "settle": {
+        "bytes": 5264,
+        "sha256": "0416260a2a85e0aab25aa31cb5faef1051961d8639c57aaae517ebf2ae8619db",
+        "unchanged": true
+      },
+      "action": {
+        "bytes": 6180,
+        "sha256": "4786cf99898926f048c9bc9f0ded34e0497dadf760f0e3524d754d0fbd70195a",
+        "unchanged": true
+      }
+    }
+  },
+  "failureCases": [
+    {
+      "case": "network",
+      "originalRuntimeBytesPreserved": true,
+      "originalRuntimeSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
+      "oldModuleObjectRetained": true,
+      "m40Enabled": false
+    },
+    {
+      "case": "artifact-pin",
+      "originalRuntimeBytesPreserved": true,
+      "originalRuntimeSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
+      "oldModuleObjectRetained": true,
+      "m40Enabled": false
+    },
+    {
+      "case": "module-pin",
+      "originalRuntimeBytesPreserved": true,
+      "originalRuntimeSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
+      "oldModuleObjectRetained": true,
+      "m40Enabled": false
+    },
+    {
+      "case": "transform",
+      "originalRuntimeBytesPreserved": true,
+      "originalRuntimeSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
+      "oldModuleObjectRetained": true,
+      "m40Enabled": false
+    },
+    {
+      "case": "addon-write",
+      "originalRuntimeBytesPreserved": true,
+      "originalRuntimeSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
+      "oldModuleObjectRetained": true,
+      "m40Enabled": false
+    }
+  ],
+  "constructorFailures": {
+    "actualGeneratedAttachmentTested": true,
+    "missingFacadeDisablesM40": true,
+    "missingModuleDisablesM40": true,
+    "constructorExceptionDisablesM40": true,
+    "catalogueSameArray": true,
+    "m40StateStatus": 503
+  },
+  "guardedFileWrites": {
+    "beforeOriginalWriter": true,
+    "onlyThreeM40Paths": true,
+    "partialFailureRestoresPriorBytes": true
+  },
+  "newStaticM40Import": false,
+  "financialBindingsChanged": false,
+  "environmentChanged": false,
+  "schemaChanged": false,
+  "productionMutation": false
+}

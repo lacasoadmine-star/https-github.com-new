@@ -3,7 +3,7 @@
   "gameId": "ssg72_multi_hot_40_v1",
   "mathSha256": "c21127c7cbf735a425729f63b5bb649802401a06d83956e383124b1f704fd9a4",
   "includesPrivateRuntime": false,
-  "fileCount": 24,
+  "fileCount": 27,
   "files": [
     {
       "path": "binding.mjs",
@@ -42,13 +42,13 @@
     },
     {
       "path": "prepare-outer-wrapper.mjs",
-      "bytes": 4203,
-      "sha256": "f70456e62f948b7d435e1829f4d12b37696e560ed2c3c666b00b586c39342591"
+      "bytes": 8330,
+      "sha256": "651e4b546ca47fd1cd7a96fd6a9ba0259a1fba1ffe43030d179050b7a7fa4375"
     },
     {
       "path": "README.md",
-      "bytes": 5222,
-      "sha256": "6d054fe7b414934a3852ec8f187f7240ecfd27e9e8c034380ff389ab8531b5b4"
+      "bytes": 6053,
+      "sha256": "fa7cb748da47342f9f65600cb4512d9fb22af5e3c3f1b52af60eb49efd8b082f"
     },
     {
       "path": "reference.mjs",
@@ -56,14 +56,29 @@
       "sha256": "a439e2d1cc08687b6fce572dcbaca5fc8353cf231d48052d4d45b4202b60846a"
     },
     {
+      "path": "release/addon-failure-isolation-proof.json",
+      "bytes": 2857,
+      "sha256": "8049898aacec5c7ced13ff9238d46f100a4b3dcb1d34d2f88f7c5a2c40bdd007"
+    },
+    {
+      "path": "release/live-function-preservation-proof.json",
+      "bytes": 2012,
+      "sha256": "88348e6aa8193097b4242c499ea1ee2ec2e076573207562336ee4b5d3ae3b49c"
+    },
+    {
       "path": "release/public-host.json",
-      "bytes": 34399,
-      "sha256": "a41440c8595f7510f75edc3e1bfce02612e875d1b504358e911c6bb3709fc8f6"
+      "bytes": 35634,
+      "sha256": "0f0d7a68d9d5fd7b84ef0be9c7a9491a1b495e5892a0bc8dfd23026d464970be"
     },
     {
       "path": "runtime-transform.mjs",
-      "bytes": 3909,
-      "sha256": "40da7d0dea9d389278f0b454b5ab0bde98e33c6da13da4086ccce89234a62de5"
+      "bytes": 5114,
+      "sha256": "549f1343fe24785418eebb1b6d3ae7c829431521f42e0bc422f5224f621176d4"
+    },
+    {
+      "path": "test/addon-fallback.test.mjs",
+      "bytes": 8540,
+      "sha256": "580837d30fa4bd70550c2ee997b8ad943e6c5beefacfa0743af60a2521398abb"
     },
     {
       "path": "test/current-host-callbacks.mjs",
@@ -122,8 +137,8 @@
     },
     {
       "path": "verification.json",
-      "bytes": 2856,
-      "sha256": "2f76a565a78002682ac4d0cc27c0d8029713fba97a3835f9a58495bec0696693"
+      "bytes": 3110,
+      "sha256": "e57c54e14bdfaf9ec765393cd80e650813589e3f18603dfe13c145172dfbca2a"
     }
   ]
 }

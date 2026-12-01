@@ -10,7 +10,7 @@ import {mountM40NativeMenu} from './native-menu.mjs';
 verifyM40Model(model);
 const api=new M40WalletAdapter(),host=createPr25MachineHost({machineId:model.id,model,verifyReceipt:verifyM40Receipt,api});
 let current=null,remote=null,account=null,busy=false,connected=false,closed=false,gambleResult=null,sequence=0,offered=false;
-const visible=()=>!closed&&document.visibilityState!=='hidden'&&document.hasFocus();
+const visible=()=>{const loader=document.querySelector?.('.loader-div'),sound=document.querySelector?.('.sound-popup');return !closed&&document.visibilityState!=='hidden'&&document.hasFocus()&&(!loader||loader.style.display==='none')&&(!sound||sound.style.display==='none');};
 const status=document.getElementById('m40-status');
 function fail(error){slot?.autoPlay?.stop();slot?.buttons?.spinUp();PostEventAllow=true;status.replaceChildren();const message=document.createElement('p');message.textContent=error.message;status.append(message);const retry=document.createElement('button');retry.textContent='Confirm saved round';retry.type='button';retry.addEventListener('click',()=>{status.hidden=true;void recover();},{once:true});if(connected)status.append(retry);else{const login=document.createElement('a');login.target='_top';login.href='/?returnTo='+encodeURIComponent('/games/'+model.id);login.textContent='Sign in';status.append(login);}status.hidden=false;}
 async function sameAccount(){const latest=await api.session();if(latest.authenticated!==true||latest.currency!=='ETB'||latest.sessionId!==account?.sessionId)throw Error('Your account changed. Sign in again.');return latest;}
@@ -28,9 +28,14 @@ function restoreLatest(){
  if(remote.round?.lastGamble){const accepted=remote.round.lastGamble;if(!current)throw Error('The gamble parent is unavailable.');validateGamble(accepted,model,{roundId:current.roundId,choice:accepted.choice,expectedAttempt:accepted.attempt,expectedStake:accepted.stake,parentWin:current.finalWin});gambleResult=accepted;}
  offered=canGamble();
 }
+async function readOwnHistory(){
+ await sameAccount();const response=await api.history();await sameAccount();
+ if(!Array.isArray(response.items))throw Error('History is temporarily unavailable.');
+ return response.items.flatMap(row=>{const raw=row?.result_json??row,result=typeof raw==='string'?JSON.parse(raw):raw;if(result?.gameId!==model.id)return [];verifyM40Receipt(result,model,result.bet);return [{result_json:result,created_at:row.created_at??row.createdAt}];});
+}
 async function load(){
  if(connected||closed)return;try{account=await api.session();await host.connect();connected=true;remote=await api.state(model.id,{allowBlocked:true});account={...account,balance:remote.balance};
-  restoreLatest();display('Load');mountM40NativeMenu({model,slot,exit:()=>{if(busy||api.pending()||api.pending(api.actionKey))fail(Error('Confirm the saved action before leaving.'));else leaveGame();}});
+  restoreLatest();display('Load');mountM40NativeMenu({model,slot,readHistory:readOwnHistory,exit:()=>{if(busy||api.pending()||api.pending(api.actionKey))fail(Error('Confirm the saved action before leaving.'));else leaveGame();}});
   // Loading cannot create a new financial round, even if an earlier request
   // was interrupted before reaching the server. Recovery needs an explicit tap.
   if(api.pending()||api.pending(api.actionKey))fail(Error('A saved action needs confirmation.'));
@@ -39,6 +44,18 @@ async function load(){
 async function recover(){
  if(!connected||busy||!visible())return false;const saved=api.pending(api.actionKey);
  if(saved){return postEvent('', 'Double');}
+ if(!api.pending()){
+  busy=true;PostEventAllow=false;
+  try{
+   await refresh();
+   // The financial SPIN may already be confirmed and its journal cleared
+   // before a later state read fails. Finish that exact accepted presentation
+   // without resubmitting it or replacing its stake with newer account history.
+   if(host.snapshot().phase==='PRESENTING'&&current&&slot.box.spinning)display('Start');
+   else{finishPresentation();restoreLatest();display('Load');}
+   return true;
+  }catch(error){fail(error);return false;}finally{busy=false;PostEventAllow=true;}
+ }
  return postEvent('',host.snapshot().phase==='RECOVERY_REQUIRED'?'Start':'Finish');
 }
 async function postEvent(eventId,option){

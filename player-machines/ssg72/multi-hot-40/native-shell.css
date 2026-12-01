@@ -1,10 +1,13 @@
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#00160d;color:white}
 .GameParent{width:100%;height:100%}.popup-bg,.autoplay,#help{display:none}
-.loader-div{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.loader-div{position:fixed;inset:0;z-index:1200;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column}
 .loader-logo{width:240px;height:70px}.loader-bar{width:240px}.loader-text{font:18px Arial}
-#m40-status{position:fixed;z-index:120;inset:25% 6% auto;background:#10261e;padding:24px;text-align:center;font:18px Arial;border:1px solid #bba34f;border-radius:8px}
+#m40-status{position:fixed;z-index:2400;inset:25% 6% auto;background:#10261e;padding:24px;text-align:center;font:18px Arial;border:1px solid #bba34f;border-radius:8px}
 #m40-status[hidden]{display:none}#m40-status button,#m40-status a{display:inline-block;padding:14px 18px;background:#eee1a2;border:0;color:#17241b;font:inherit;text-decoration:none;border-radius:4px}
 #fonts,.top-images{position:fixed;left:-100000px;top:-100000px}.aspNetHidden{display:none}.slot-page{position:relative;width:100%;height:100%}.sound-popup[hidden]{display:none!important}.fullscreen-popup{display:none}
 #m40-help{position:fixed;inset:26px 0 0;z-index:105;background:#081c13;color:#f8efd6;overflow:auto;padding:20px;box-sizing:border-box;font:16px IntroRegular,Arial,sans-serif}#m40-help[hidden]{display:none}#m40-help table{width:100%;border-collapse:collapse}#m40-help td,#m40-help th{padding:10px;border-bottom:1px solid #536438;text-align:left}#m40-help button{padding:12px 20px;background:#dfcb78;border:0;color:#13241a;font:inherit}
 .menu-spin-id .value{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.menu-buttons{clear:both}
 #m40-help p{margin:1em 0;line-height:1.45}#m40-help h1{margin:.6em 0}.menu-buttons a{cursor:pointer}
+
+/* The shared native Arial file returns404; keep its platform Arial fallback. */
+@font-face{font-family:arial;src:local("Arial")}

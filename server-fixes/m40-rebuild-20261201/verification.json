@@ -2,13 +2,13 @@
   "schema": "superwin/m40-source-verification/v1",
   "tests": {
     "command": "npm test",
-    "passed": 32,
+    "passed": 37,
     "failed": 0,
     "fixtureScope": "Isolated canonical-table SQL/ledger harness and public-artifact/transform checks"
   },
   "currentRuntimeSourceOnly": {
     "inputSha256": "51cd8acbcf1f92ab9285fd0b4024612a503f3cfad243ce59dbcea7f523c8ccfa",
-    "outputSha256": "9695f2dd3f13ebc4875c1ac463c5b05b50ce3a6d2e3f9e955a3c418aa0b880c8",
+    "outputSha256": "e088ced837147db72c18d380e84a2c2bf2051d080c7646151fb5a9392aabed3c",
     "retainedHandlers": {
       "originals": {
         "bytes": 3837,
@@ -70,8 +70,16 @@
     "lastGambleMatchesCanonicalParentAction": true
   },
   "publicHostArtifact": {
-    "bytes": 34399,
-    "sha256": "a41440c8595f7510f75edc3e1bfce02612e875d1b504358e911c6bb3709fc8f6",
+    "bytes": 35634,
+    "sha256": "0f0d7a68d9d5fd7b84ef0be9c7a9491a1b495e5892a0bc8dfd23026d464970be",
     "privateRuntimeIncluded": false
+  },
+  "addonFailureIsolation": {
+    "passed": true,
+    "proof": "release/addon-failure-isolation-proof.json",
+    "runtimeDynamicImport": true,
+    "missingAddonKeepsLegacyBoot": true,
+    "m40DisabledOnFailure": true,
+    "productionDeployed": false
   }
 }
