@@ -29,6 +29,15 @@ const smartsoft = {
   "burning-ice-10": ["Slots","BlazingHot10",standard],
   "hot-samba": ["Slots","HotSamba",standard],
 };
+const pragmaticPages = Object.freeze({
+  "big-bass-christmas-blast-1000": "https://www.pragmaticplay.com/en/games/big-bass-christmas-blast-1000/",
+  "super-golden-spins": "https://www.pragmaticplay.com/en/games/super-golden-spins/",
+  "chronos-sands-of-eternity": "https://www.pragmaticplay.com/en/games/chronos-sands-of-eternity/",
+  "starlight-princess-pop": "https://www.pragmaticplay.com/en/games/starlight-princess-pop/?cur=USD&gamelang=en",
+  "xmas-guardians-megaways": "https://www.pragmaticplay.com/en/games/xmas-guardians-megaways/?cur=USD&gamelang=en",
+  "sugar-megarush": "https://www.pragmaticplay.com/en/games/sugar-megarush/?cur=USD&gamelang=en",
+  "jewels-of-ra": "https://www.pragmaticplay.com/en/games/jewels-of-ra/?cur=USD&gamelang=en"
+});
 const catalogues = Object.freeze({
   smartsoft:"https://www.smartsoftgaming.com/games",
   pragmaticplay:"https://www.pragmaticplay.com/en/games/",
@@ -38,6 +47,11 @@ const catalogues = Object.freeze({
 export function providerLinks(game) {
   const studio = game?.studio;
   const catalogue = Object.hasOwn(catalogues, studio) ? catalogues[studio] : "";
+  if (studio === "pragmaticplay" && game.id_kind === "local_discovery" && typeof game.game_id === "string") {
+    const prefix = "local:pragmaticplay:";
+    const slug = game.game_id.startsWith(prefix) ? game.game_id.slice(prefix.length) : "";
+    if (Object.hasOwn(pragmaticPages, slug)) return {catalogue,demo:pragmaticPages[slug],status:"published_demo_page"};
+  }
   if (studio !== "smartsoft" || game.id_kind !== "local_discovery") return {catalogue, demo:"", status:"pending_review"};
   const prefix = "local:smartsoft:";
   if (typeof game.game_id !== "string" || !game.game_id.startsWith(prefix)) return {catalogue,demo:"",status:"pending_review"};
