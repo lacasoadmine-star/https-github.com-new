@@ -1,3 +1,4 @@
+import { mountCsaCatalogue } from "./pages/csa-catalogue.js";
 import { mountMultiHot5 } from "./games/multi-hot-5.canvas.js";
 // @ts-nocheck
 const TOKEN_KEY = "superwin.player.token";
@@ -97,10 +98,12 @@ async function draw() {
     html = shell("My bets", `<h2>Sports</h2><table>${sports}</table><h2>Casino</h2><table>${casino}</table>`);
   } else if (current === "/player/games/multi-hot-5") {
     html = shell("Multi Hot 5 — Game #1", `<p>Original Canvas game • practice visuals only • no real ETB deduction</p><div id="multi-hot-5-root"></div><p><a href="/player/casino">Back to casino</a></p>`);
+  } else if (current === "/player/csa-catalogue") {
+    html = shell("CSA catalogue staging", `<div id="csa-catalogue-root"></div>`);
   } else if (current === "/player/casino") {
     const data = await api("/api/player/casino");
     const rows = data.items.map((item) => `<tr><td>${esc(item.name)}</td><td>${esc(item.kind)}</td><td>${/multi.?hot.?5/i.test(item.name + " " + item.code) ? `<a href="/player/games/multi-hot-5">Play Now</a>` : `<button data-play="${esc(item.code)}">Play</button>`}</td></tr>`).join("");
-    html = shell("Casino", `<label>Stake<input id="stake" value="5"></label><table>${rows}</table>`);
+    html = shell("Casino", `<p><a href="/player/csa-catalogue">New games catalogue (offline preview)</a></p><label>Stake<input id="stake" value="5"></label><table>${rows}</table>`);
   } else if (current === "/player/wallet") {
     const data = await api("/api/player/wallet");
     const rows = data.items.map((row) => `<tr><td>${esc(row.direction)}</td><td>${esc(row.reason)}</td><td>${esc(row.amount)}</td></tr>`).join("");
@@ -127,6 +130,9 @@ async function draw() {
   view.innerHTML = html;
   if (current === "/player/games/multi-hot-5" && sessionStorage.getItem(TOKEN_KEY)) {
     activeGame = mountMultiHot5(document.getElementById("multi-hot-5-root"));
+  }
+  if (current === "/player/csa-catalogue" && sessionStorage.getItem(TOKEN_KEY)) {
+    mountCsaCatalogue(document.getElementById("csa-catalogue-root"));
   }
   connectLive();
 }
