@@ -18,7 +18,7 @@ test('same-account real Play reads existing profile details and uses the canonic
    throw Error('Unexpected fixture request');
   };
   const request=profile=>new Request(alias+'/api/csa/launch',{method:'POST',headers:{cookie,origin:alias,'content-type':'application/json'},body:JSON.stringify({game_id:'1',mode:'real',...(profile?{profile}:{})})});
-  const blocked=await worker.fetch(request(),f.env,{});assert.equal(blocked.status,422);assert.deepEqual(await blocked.json(),{error:'PLAYER_CONTACT_REQUIRED'});assert.equal(studio.length,0);
+  const blocked=await worker.fetch(request(),f.env,{});assert.equal(blocked.status,422);assert.deepEqual(await blocked.json(),{error:'PLAYER_CONTACT_REQUIRED',missing:['email']});assert.equal(studio.length,0);
   missing=false;const contact={email:'actual-fixture@example.test',phone:'+251911000000'},opened=await worker.fetch(request(),f.env,{});assert.equal(opened.status,200);assert.equal((await opened.json()).demo,false);assert.deepEqual(profiles,[{},{}]);assert.equal(studio[0].currency,'ETB');assert.equal(studio[0].email,contact.email);assert.equal(studio[0].player_id,'fixture-player');
  }finally{globalThis.fetch=saved;}
 });

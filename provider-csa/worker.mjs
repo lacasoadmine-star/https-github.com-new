@@ -110,7 +110,7 @@ export function installCsa(previous){
      const readiness=await walletReadiness(env,url.origin);if(!readiness.ready)return json({error:readiness.reason},readiness.reason==='PROVIDER_CREDIT_REQUIRED'?402:503);
      if(b.profile!==undefined)return json({error:'INVALID_PROFILE'},400);
      const profileResponse=await walletBackend(env,'/api/csa/session',{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:env.PLAYER_ORIGIN||url.origin,'content-type':'application/json'},body:'{}'});
-     const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE'},profileResponse.ok?422:profileResponse.status);
+     const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE',...(profile.error==='PLAYER_CONTACT_REQUIRED'&&Array.isArray(profile.missing)?{missing:profile.missing.filter(k=>['email','phone'].includes(k))}:{})},profileResponse.ok?422:profileResponse.status);
      Object.assign(payload,{player_id:profile.player_id,email:profile.email,phone:profile.phone,...(profile.country?{country:profile.country}:{})});
      const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB',game_name:g.name.trim()});
     }

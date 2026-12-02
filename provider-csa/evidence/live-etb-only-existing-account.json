@@ -1,0 +1,72 @@
+{
+  "schema": "csa-etb-only-existing-account-v1",
+  "at": "2026-12-02T17:28:29Z",
+  "providerVersion": "1b4d3f76-f78d-47c1-bd36-6e68b6c2786b",
+  "providerDeployment": "c62a4769-4599-43cc-ab55-509df69de4c6",
+  "railwayDeployment": "b122beb3-c260-46bc-ab0f-15cc82f96c36",
+  "sourceCommit": "5701c032226469dcea2a7d621616feaa1837bfda",
+  "checks": [
+    {
+      "name": "railway-health",
+      "status": 200,
+      "result": {
+        "service": "superwin-csa-wallet",
+        "walletReady": true,
+        "currency": "ETB"
+      }
+    },
+    {
+      "name": "wallet-status",
+      "status": 200,
+      "result": {
+        "currency": "ETB",
+        "walletReady": true
+      }
+    },
+    {
+      "name": "anonymous-context",
+      "status": 200,
+      "result": {
+        "game_id": "69562",
+        "game_name": "Multi Hot 40",
+        "currency": "ETB",
+        "authenticated": false,
+        "balance_minor": null,
+        "launch_mode": "blocked",
+        "reason": "PLAYER_LOGIN_REQUIRED"
+      }
+    },
+    {
+      "name": "existing-game",
+      "status": 200,
+      "result": {
+        "noDemoButton": true,
+        "noAddedForm": true,
+        "r2Assets": true
+      }
+    },
+    {
+      "name": "demo-rejected-before-session",
+      "status": 400,
+      "result": {
+        "error": "REAL_PLAY_REQUIRED"
+      }
+    },
+    {
+      "name": "original-login-required",
+      "status": 401,
+      "result": {
+        "error": "PLAYER_LOGIN_REQUIRED"
+      }
+    },
+    {
+      "name": "published-r2-script",
+      "status": 200,
+      "sha256": "b4522738590faf3f2cbe795e23c5eafbe26a05186646669b01aa5fca4d03fcbb",
+      "matchesSource": true
+    }
+  ],
+  "passed": true,
+  "productionMoneyMovements": 0,
+  "authenticatedOwnerLaunchVerified": false
+}

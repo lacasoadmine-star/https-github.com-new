@@ -2,13 +2,13 @@
   "schema": "superwin-csa-dedicated-wallet-deployment",
   "projectId": "5e2d5a78-b695-4d10-a0f1-7d7ded24b7f7",
   "environmentId": "7ae2354a-69f3-4214-8b95-bcd276a84b89",
-  "serviceName": "superwin-csa-wallet",
-  "runtime": "bun",
+  "serviceName": "superwin-csa-wallet-runtime",
+  "runtime": "Node22 Docker",
   "source": {
     "schema": "csa-wallet-standalone-r1",
     "file": "csa-wallet-standalone-r1.tsx",
-    "bytes": 14754,
-    "sha256": "3e6a21d5f707ecf86cdcb6116ae4231c4a41566c3c18a50af573561969633ee0",
+    "bytes": 138157,
+    "sha256": "2c95de52410d80a729ef0ca2aea612178f4ed8e378a979bafaa52ec8d315e20d",
     "onlyRoutes": [
       "/health",
       "/api/csa/wallet",
@@ -21,23 +21,24 @@
     "DATABASE_URL": "${{superwin-nine-slot-engine.DATABASE_URL}}",
     "CSA_KEY_ID": "${{superwin-nine-slot-engine.CSA_KEY_ID}}",
     "CSA_SECRET": "${{superwin-nine-slot-engine.CSA_SECRET}}",
-    "PLAYER_ORIGIN": "https://superwin-player.apdiy61.workers.dev"
+    "PLAYER_ORIGIN": "https://superwin-player.apdiy61.workers.dev",
+    "PORT": "3000"
   },
   "financialStorage": "existing sw_rebuild wallets/transfers/ledger; no new wallet or starting balance",
   "configuredCallback": "https://superwin-player.apdiy61.workers.dev/api/csa/wallet",
   "activationOrder": [
-    "Create this dedicated Function with complete source",
-    "Set the referenced server variables and deploy",
-    "Verify dedicated /health returns200 walletReady:true",
-    "Update only Provider binding CSA_WALLET_ORIGIN to the verified new domain",
-    "Verify authenticated existing-player ETB mapping and signed read-only balance callback",
-    "Verify provider credit and launch existing game in real mode without placing a wager"
+    "Use only the dedicated Node22 container with the locked standalone artifact",
+    "Keep original canonical DB and CSA secret variables as Railway references",
+    "Verify /health and original Player wallet-status return200 ETB walletReady:true",
+    "Preserve Provider CSA_WALLET_ORIGIN pointing to the verified dedicated domain",
+    "Use only original authenticated Player identity and actual saved profile for real ETB launch",
+    "Never fabricate contacts or funds; do not place production wagers during verification"
   ],
   "attempts": {
     "liveCreation": "refused: Railway trial expired",
     "stagedCreation": "refused: Railway trial expired",
     "serviceCreated": true,
-    "afterProviderFunding": "Dedicated live creation refused again: Your trial has expired. Please select a plan to continue using Railway.",
+    "afterProviderFunding": "Historical: initially blocked by expired hosting; owner later activated Railway and the dedicated container is deployed.",
     "functionCreation": "Acknowledged after plan activation, but no environment instance/configuration existed; empty own service was removed."
   },
   "approvalReview": "No broad legacy Function replacement is used.",
@@ -47,14 +48,15 @@
     "runtime": "Node22 Docker container",
     "repo": "lacasoadmine-star/https-github.com-new",
     "branch": "work/csa-integration-20261202",
-    "pinnedCommit": "6134e4b13ac400c2d71b345422e0f93ab5edb250",
+    "pinnedCommit": "5701c032226469dcea2a7d621616feaa1837bfda",
     "rootDirectory": "/provider-csa/server",
     "dockerfile": "Dockerfile",
-    "deploymentId": "5a27ebbd-1eaa-4d58-a0e9-b63a48289a5e",
+    "deploymentId": "b122beb3-c260-46bc-ab0f-15cc82f96c36",
     "domain": "https://superwin-csa-wallet-runtime-staging.up.railway.app",
     "port": 3000,
     "health": "200 ETB walletReady:true",
-    "providerVersion": "df1b4636-bf70-4218-aefc-5a97bfb6d3b9",
-    "prodMoneyMovements": 0
+    "providerVersion": "1b4d3f76-f78d-47c1-bd36-6e68b6c2786b",
+    "prodMoneyMovements": 0,
+    "providerDeployment": "c62a4769-4599-43cc-ab55-509df69de4c6"
   }
 }
