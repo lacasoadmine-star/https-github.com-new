@@ -1,0 +1,14 @@
+{
+  "name": "superwin-withdrawal-code",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test contract.test.mjs durable-bridge.test.mjs ui-patch.test.mjs",
+    "test:postgres": "node --test postgres.test.mjs",
+    "test:runtime": "node --test runtime-qa/runtime.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "miniflare": "^4.20260730.0"
+  }
+}

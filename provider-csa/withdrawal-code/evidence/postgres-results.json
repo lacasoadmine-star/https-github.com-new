@@ -1,0 +1,25 @@
+{
+  "schema": "withdrawal-code-qa-v1",
+  "passed": 17,
+  "cases": [
+    "Confirm immediately reserves from the canonical Player wallet and returns five letters",
+    "twenty concurrent retries issue one ticket, code and Player debit",
+    "changed amount or Agent cannot reuse the same accepted request key",
+    "five concurrent distinct Player withdrawals serialize and reconcile",
+    "Agent lookup checks assigned ownership and does not debit",
+    "Agent settlement pays the escrow once and never charges Player again",
+    "five concurrent Agent settlement retries cash out once",
+    "wrong code and unconfirmed cash cannot settle or change balances",
+    "persistent server attempt limits survive rejected requests",
+    "active player sessions, assigned Agent and actual configured limits are mandatory",
+    "insufficient funds roll back reservation, ticket and audit together",
+    "expiry blocks settlement, Player can refund exactly once after expiry",
+    "settlement racing cancellation creates exactly one final outcome and no double spend",
+    "Player resume derives the same code while other Players cannot read or cancel it",
+    "missing original Player deduction or ledger leg blocks Agent redemption",
+    "Agent hierarchy changes or blocked accounts cannot redeem stale authorization",
+    "audit and all double-entry transfers reconcile and audit mutation is rejected"
+  ],
+  "productionDatabaseUsed": false,
+  "productionWithdrawals": 0
+}

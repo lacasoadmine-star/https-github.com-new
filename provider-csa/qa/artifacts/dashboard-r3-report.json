@@ -1,0 +1,124 @@
+{
+  "schema": "zplay/csa-dashboard-r3-browser/v1",
+  "at": "2026-12-02T01:09:59.141Z",
+  "providerGames": 11913,
+  "oldDashboardGames": 0,
+  "checks": [
+    {
+      "name": "desktop: same dashboard root and only 11913 unique CSA games",
+      "passed": true
+    },
+    {
+      "name": "desktop: legacy pair surfaces stay hidden while financial navigation remains",
+      "passed": true
+    },
+    {
+      "name": "desktop: hero switch and round categories use original sheet flow",
+      "passed": true
+    },
+    {
+      "name": "desktop: 48-more pagination is unique",
+      "passed": true
+    },
+    {
+      "name": "desktop: search finds actual Multi Hot 40 catalogue record",
+      "passed": true
+    },
+    {
+      "name": "desktop: original detail modal and Play Now preserve exact route",
+      "passed": true
+    },
+    {
+      "name": "desktop: My Games and Favourites use real saved CSA preference",
+      "passed": true
+    },
+    {
+      "name": "desktop: studio/category/reset filters count actual provider rows",
+      "passed": true
+    },
+    {
+      "name": "desktop: unflagged New filter shows honest empty state",
+      "passed": true
+    },
+    {
+      "name": "desktop: responsive layout, truthful labels and no page errors",
+      "passed": true
+    },
+    {
+      "name": "desktop: Play Now actually navigates to same-origin route fixture",
+      "passed": true
+    },
+    {
+      "name": "mobile: same dashboard root and only 11913 unique CSA games",
+      "passed": true
+    },
+    {
+      "name": "mobile: legacy pair surfaces stay hidden while financial navigation remains",
+      "passed": true
+    },
+    {
+      "name": "mobile: hero switch and round categories use original sheet flow",
+      "passed": true
+    },
+    {
+      "name": "mobile: 48-more pagination is unique",
+      "passed": true
+    },
+    {
+      "name": "mobile: search finds actual Multi Hot 40 catalogue record",
+      "passed": true
+    },
+    {
+      "name": "mobile: original detail modal and Play Now preserve exact route",
+      "passed": true
+    },
+    {
+      "name": "mobile: My Games and Favourites use real saved CSA preference",
+      "passed": true
+    },
+    {
+      "name": "mobile: studio/category/reset filters count actual provider rows",
+      "passed": true
+    },
+    {
+      "name": "mobile: unflagged New filter shows honest empty state",
+      "passed": true
+    },
+    {
+      "name": "mobile: responsive layout, truthful labels and no page errors",
+      "passed": true
+    },
+    {
+      "name": "mobile: Play Now actually navigates to same-origin route fixture",
+      "passed": true
+    },
+    {
+      "name": "catalogue load failure shows empty error without old fallback",
+      "passed": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900,
+      "label": "desktop",
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "label": "mobile",
+      "pageErrors": []
+    }
+  ],
+  "liveProviderCalls": 0,
+  "productionWagers": 0,
+  "limitations": [
+    "Isolated existing-Player fixture. Cover images are annotated test fixtures; provider sessions, financial acceptance and live deployment are not established here. Uploaded video exceeds transfer limit and was not viewed."
+  ],
+  "passed": true,
+  "passedChecks": 23,
+  "../dashboard-patch.mjs": "478525a19b46ebc6bd2f0e76baa1fe16152b754d79f06c8409c0961f084c6051",
+  "../client/dashboard-r3.mjs": "b7140f54fbeba74aafcef018a793cf70c5c986e3faf0a447fdfe30ef0cd9bc88",
+  "../client/dashboard-r3.css": "524a370bd9c0788882fb67edaa2210566957a9ab7c72e8862c636ea6555d972a"
+}

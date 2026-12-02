@@ -1,0 +1,75 @@
+{
+  "schema": "superwin-csa-r3-live-release",
+  "at": "2026-12-02",
+  "catalogue": {
+    "games": 11913,
+    "studios": 62,
+    "smartsoft": 70,
+    "oldDashboardRowsVisible": 0
+  },
+  "workers": [
+    {
+      "name": "superwin-player",
+      "deployment": "138a9ad0-908b-4063-9e1f-3e04e40a4756",
+      "versions": [
+        {
+          "version_id": "bddf56b0-4510-44a4-b659-363cb238aaee",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "name": "superwin-agent",
+      "deployment": "e2a72a88-7511-4482-a4c2-3ea6694ce2fe",
+      "versions": [
+        {
+          "version_id": "4a7a4c4b-0ede-4e5c-bc56-37e0b3682ad6",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "name": "superwin-studio-provider",
+      "deployment": "03c4b1ec-133b-40bb-bd1d-bdc941705f7c",
+      "versions": [
+        {
+          "version_id": "496fbb8d-c451-4995-a4f9-24d56578cc29",
+          "percentage": 100
+        }
+      ]
+    }
+  ],
+  "playerModules": 438,
+  "changedHistoricalModules": 0,
+  "changedOwnedPlayerModules": [
+    "csar1/player-wrapper.mjs"
+  ],
+  "playerWrapperMinifiedBytes": 929,
+  "financialSmoke": {
+    "playerAndAgentUiPatched": true,
+    "unauthenticatedIssue": 401,
+    "foreignOriginLookup": 403,
+    "sameOriginHistoryWithoutOrigin": 401,
+    "productionWithdrawals": 0,
+    "productionWagers": 0
+  },
+  "wallet": {
+    "runtimeActive": false,
+    "railwayTrialExpired": true,
+    "sourceReadbackMatchesCandidate": false,
+    "walletUrlConfigured": false,
+    "prepaidPaymentMade": false
+  },
+  "video": {
+    "viewed": false,
+    "reason": "exceeds attachment transfer limit"
+  },
+  "verification": {
+    "sourceAndRouterChecks": 18,
+    "dashboardFixtureChecks": 23,
+    "withdrawalLightweightChecks": 24,
+    "withdrawalWorkerdCases": 6,
+    "liveDashboard": "live-r3-dashboard.json",
+    "liveNative": "live-r3-native-open.json"
+  }
+}

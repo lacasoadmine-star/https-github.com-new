@@ -1,7 +1,9 @@
 import {providerRequest,ProviderError,launchUrl} from './api.mjs';
 import {assets} from './assets.mjs';
 import {patchDashboardSource} from './dashboard-patch.mjs';
-const PREFIX='/csa-assets-r2/',WALLET='/api/csa/wallet';
+import {patchWithdrawalUi} from './withdrawal-code/ui-patch.mjs';
+import {createWithdrawalBridgeHandler} from './withdrawal-code/durable-bridge.mjs';
+const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 async function catalog(env){const value=await env.SSG_OFFICIAL_REFERENCES.get('csa/catalog-v1',{type:'json'});if(!value?.games?.length)throw new ProviderError('CATALOGUE_UNAVAILABLE',503);return value;}
 export async function refreshCatalog(env){
@@ -18,15 +20,35 @@ export function installCsa(previous){
  return {...retained,async fetch(request,env,ctx){
   if(env.PORTAL!=='player')return previous.fetch(request,env,ctx);
   const url=new URL(request.url),path=url.pathname,read=['GET','HEAD'].includes(request.method);
+  if(path==='/_csa/presentation'&&request.method==='POST'){
+   const source=await request.text();if(source.length>524288)return json({error:'BODY_TOO_LARGE'},413);
+   const target=url.searchParams.get('path'),lobby='/zplay-player-20261119-play-now-r1/lobby.mjs',apps=['/zplay-player-20261119-play-now-r1/player-app.mjs','/assets/agent-reference-v2134.js'];
+   try{
+    const headers=new Headers(request.headers);for(const key of['content-length','content-encoding','host','cf-ray','cf-connecting-ip'])headers.delete(key);headers.set('cache-control','no-store');
+    if(target===lobby){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchDashboardSource(source),{headers});}
+    if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchWithdrawalUi(source),{headers});}
+    if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
+    const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
+    return new HTMLRewriter().on('script[src]',{element(e){try{const p=new URL(e.getAttribute('src'),request.url).pathname;if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261202-r3');}catch{}}}).transform(new Response(source,{headers}));
+   }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
+  }
+  if(path==='/_csa/patch-app'&&request.method==='POST'){
+   const source=await request.text();if(source.length>524288)return json({error:'BODY_TOO_LARGE'},413);
+   try{return new Response(patchWithdrawalUi(source),{headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});}catch{return json({error:'WITHDRAWAL_UI_SOURCE_CHANGED'},503);}
+  }
+  if(/^\/api\/(?:agent-withdrawal-(?:request|lookup|settle)|withdrawal-code-ticket|history)$/.test(path)){
+   try{return await createWithdrawalBridgeHandler({namespace:env.WITHDRAWAL_CODES,allowedOrigins:[env.PLAYER_ORIGIN,env.AGENT_ORIGIN]})(request)||json({error:'NOT_FOUND'},404);}catch{return json({error:'WITHDRAWAL_UNAVAILABLE'},503);}
+  }
   if(path==='/_csa/patch-dashboard'&&request.method==='POST'){
    const source=await request.text();if(source.length>65536)return json({error:'BODY_TOO_LARGE'},413);
    try{return new Response(patchDashboardSource(source),{headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});}catch{return json({error:'DASHBOARD_SOURCE_CHANGED'},503);}
   }
   if(path==='/provider-games/'||path==='/provider-games')return Response.redirect(url.origin+'/?view=games',302);
   const gamePage=/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/.test(path);
-  if(path.startsWith(PREFIX)||gamePage){
+  const assetPrefix=PREFIXES.find(prefix=>path.startsWith(prefix));
+  if(assetPrefix||gamePage){
    if(!read)return json({error:'METHOD_NOT_ALLOWED'},405);
-   const name=gamePage?'game.html':path.slice(PREFIX.length);const a=Object.hasOwn(assets,name)?assets[name]:null;if(!a)return json({error:'NOT_FOUND'},404);
+   const name=gamePage?'game.html':path.slice(assetPrefix.length);const a=Object.hasOwn(assets,name)?assets[name]:null;if(!a)return json({error:'NOT_FOUND'},404);
    const headers={'content-type':a.type,'cache-control':name==='index.html'?'no-store':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'};
    if(name.endsWith('.html')){headers['cache-control']='no-store';headers['content-security-policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";}
    return new Response(request.method==='HEAD'?null:a.body,{headers});
@@ -54,7 +76,7 @@ export function installCsa(previous){
      return json({total:games.length,offset,limit:48,games:games.slice(offset,offset+48),studios:c.studios,updated_at:c.updated_at,currency:'ETB'});
     }
     if(request.method==='GET'&&path==='/api/csa/dashboard-catalog'){
-     const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:'/games/csa_'+g.game_id,cover:g.images.square||g.images.landscape||g.images.portrait,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
+     const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:'/games/csa_'+g.game_id,cover:g.images.square||g.images.landscape||g.images.portrait,landscape:g.images.landscape||g.images.square||g.images.portrait,portrait:g.images.portrait||g.images.square,studioLogo:g.studio_logo,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
     }
     if(request.method==='POST'&&path==='/api/csa/launch'){
      if(request.headers.get('origin')!==url.origin)return json({error:'INVALID_ORIGIN'},403);

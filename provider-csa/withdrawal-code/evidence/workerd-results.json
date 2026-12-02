@@ -1,0 +1,15 @@
+{
+  "schema": "withdrawal-workerd-runtime-qa-v1",
+  "runtime": "real Miniflare/workerd with SQLite-backed Durable Objects and WebCrypto",
+  "passed": 6,
+  "cases": [
+    "twenty concurrent HTTP issue requests; one financial dispatch",
+    "SQLite verified ciphertext/hash persistence",
+    "per-entity RPC SQLite isolation",
+    "actual workerd restart durability",
+    "original history translation through real RPC",
+    "five concurrent original settlement confirmations; one settlement"
+  ],
+  "canonicalApi": "isolated outbound fixture; zero production financial requests",
+  "productionWithdrawals": 0
+}

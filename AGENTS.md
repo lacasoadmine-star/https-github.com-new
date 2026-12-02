@@ -1,3 +1,11 @@
+# Current user scope — 2 December 2026 (CSA dashboard and withdrawal codes)
+
+The latest user requests **only the11,913 new CasinoSoftwareAggregator games visible** on the same existing Player dashboard, styled from the supplied screenshots. Hide all old dashboard game surfaces; preserve old backend endpoints, accounts, balances and history. This supersedes earlier74+11913 merging and local71/72/20-game construction queues below. New live Player498, Agent49 and Provider6 are documented in `provider-csa/README.md`; recheck actual deployments before later writes.
+
+Five-letter withdrawal codes use the shipped Cloudflare SQLite DO bridge to the unchanged canonical API, never the separate unshipped PG alternative. Preserve secret WITHDRAWAL_CODE_SECRET and existing original cookie/Agent authorization/ETB reservation and settlement. Financial tests use isolated fixtures; no production withdrawal/wager was made. Real CSA wallet is still pending: Railway update acknowledged the approved candidate, but trial prevented redeploy and fresh source readback is still original; provider wallet_url is null and prepaid200USD is deferred. Do not claim payment alone is sufficient. Uploaded video exceeded32MiB and was not viewed. See exact live evidence and pending activation in `provider-csa/README.md`.
+
+---
+
 # Latest published correction — 28 November 2026
 
 - Player483 is100% live, version d237db5b-ad05-4fbc-afc4-87544a15a58e, deployment7ca1d869-63f3-4a6c-9da7-a1aa0b5b51c1, implementation source299691e. Post-activation full434-module/runtime/KV verification and real in-page browser HTTP bytes passed. Read `codex-work/requested20-20261126/pair-presentation-release-20261128.json`. The first pre-activation metadata readback failed and outer orchestration incorrectly continued; do not call it a passed precheck. Future activation must use the atomic `publishVerifiedPairPresentation` helper, which prevents POST after a failed verification. MCP tools can return `isError` without throwing; stop dependent mutations explicitly on failure.

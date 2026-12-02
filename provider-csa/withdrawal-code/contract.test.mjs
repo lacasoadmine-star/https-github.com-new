@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {amountMinor,codeFor,codeHash,codeMatches,validateKey} from './contract.mjs';
+const secret='isolated-test-key-at-least-32-bytes',ticket={id:'849b9857-b778-4e4c-a9ba-8326f49bbff6',player_id:'p',agent_id:'a'};
+test('money converts exact decimal ETB into safe integer minor units',()=>{assert.equal(amountMinor('500'),'50000');assert.equal(amountMinor('500.01'),'50001');for(const n of ['0','1.234','1e3','-1',500,'NaN','999999999999999'])assert.throws(()=>amountMinor(n));});
+test('codes are exactly five letters, reproducible only with the key, hash-bound to Player/Agent',()=>{const code=codeFor(ticket,secret);assert.match(code,/^[A-Z]{5}$/);assert.equal(codeFor(ticket,secret),code);const saved={...ticket,code_hash:codeHash(ticket,code,secret)};assert(codeMatches(saved,code,secret));assert(!codeMatches(saved,'12345',secret));assert(!codeMatches(saved,code.toLowerCase(),secret));assert(!codeMatches({...saved,agent_id:'wrong'},code,secret));assert(!codeMatches(saved,code,'different-key-at-least-thirty-two-bytes'));});
+test('short/missing or unbounded idempotency keys cannot create withdrawals',()=>{for(const k of ['',null,'abc','x'.repeat(129),'x\n12345678'])assert.throws(()=>validateKey(k));assert.equal(validateKey('request-key-1'),'request-key-1');});

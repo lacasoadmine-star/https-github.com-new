@@ -1,27 +1,45 @@
-# CasinoSoftwareAggregator on the existing Player dashboard
+# CSA games on the existing Superwin Player
 
-Live Player: https://superwin-player.apdiy61.workers.dev/?view=games
+Live: https://superwin-player.apdiy61.workers.dev/
 
-The final scope follows the user's correction: all provider games belong in the existing All Games grid and its original cover/detail/Play Now flow. The separate Studio games page/banner was retired. `/provider-games/` redirects to the original dashboard. The new service has no public workers.dev route; the existing Player binding serves it.
+The 2 December instruction supersedes the earlier combined catalogue: **only the11,913 CSA games are displayed**. All old game cards, old home promotions and separate legacy pair surfaces are hidden from the dashboard. Existing game endpoints, accounts, balances, history and services are retained. This is the same existing Player, not a separate gallery or dashboard.
 
-Authenticated API inspection returned11,913 games across62 studios, including70 SmartSoft titles, with ETB enabled. The catalogue is cached under the new `csa/catalog-v1` KV key. The existing74 entries plus11,913 new provider entries produce11,987 catalogue rows. The existing renderer, detail sheet, favourites and launch links remain in use; bounded96-card rendering and search keep the phone DOM small. Provider IDs use the separate `csa_` prefix.
+The existing original card/detail/favourites/Play Now functions serve distinct `csa_` routes. The revised presentation has All Games/My Games, actual provider artwork, a swipeable feature panel, category circles, studio counts, search, favourites and48-card incremental rendering. It admits62 studios, including70 SmartSoft entries, according to the authenticated catalogue. Some provider genre labels are inaccurate (including SmartSoft slots categorised as crash); they have not been silently guessed or advertised as independently verified.
 
-The existing Player serves `/games/csa_<id>` for each new game. Play Now currently opens the provider's free DEMO, clearly marked DEMO, before the requested prepaid funding and real-wallet activation. The studio's own UI, artwork, sound and gameplay run in its launch frame. Demo balances are never presented as the operator's ETB balance.
+The supplied video exceeds the32MiB attachment transfer limit and was not viewed. User screenshots and the real existing shell were used as visual references. No invented prize, winner or likes statistics were added.
 
-## Publication and verification
+## Live release
 
-- Player497: `8e8574db-0a29-43ad-867c-c87fc3b8751c`, deployment `0934c388-79c4-4880-9305-8ced240541a0`,100%.
-- All436 pre-existing Player modules and the existing additive entry remain; only this task's small wrapper changed. All19 bindings, original assets and exports were verified unchanged from496.
-- Provider service version5: `e87bb845-e343-4ebc-8371-dbfbca979240`. Its credentials are server secrets and absent from source/client responses. Public workers.dev and preview routes are disabled.
--17 source/protocol/router/preservation tests passed. The final existing-dashboard browser fixture passed16 checks at desktop and phone widths. Wallet tests separately passed35 checks, including19 real disposable PostgreSQL cases.
-- Fresh live browser verification confirmed the11987 count,96 initial cards, no separate section, the original Multi Hot40 detail link `/games/csa_69562`, the real SmartSoft DEMO frame and zero page errors. This is one actual launch verification, not testing all11913 games. No production wager was made.
+- Player498 `bddf56b0-4510-44a4-b659-363cb238aaee`, deployment `138a9ad0-908b-4063-9e1f-3e04e40a4756` at100%.
+- Agent49 `4a7a4c4b-0ede-4e5c-bc56-37e0b3682ad6`, deployment `e2a72a88-7511-4482-a4c2-3ea6694ce2fe` at100%.
+- Provider6 `496fbb8d-c451-4995-a4f9-24d56578cc29`, private service binding; public routes remain disabled.
+- Existing438 Player modules retained; only this task's own wrapper changed. That wrapper is929bytes minified, so the Worker stays below its existing source size limit. All prior Player bindings, exports, compatibility and static assets were checked unchanged. Agent preserves its previous handlers and gains the Provider binding.
+- Provider image origin `https://cdn.imagesai.org` is narrowly added to the original document image policy. All other security directives remain intact.
 
-## Wallet activation remains pending
+## Withdrawal codes
 
-The signed seamless-wallet adapter is implemented and tested in `server/` for the existing canonical ETB wallet, transfers and ledger. It de-duplicates account/transaction IDs, supports independent credits, zero amounts and rollback movements, and verifies raw-body HMAC signatures.
+`withdrawal-code/` supplies a SQLite Durable Object bridge for five uppercase letters. The **original canonical API** authenticates the same cookies, checks real assigned Agent policy, reserves ETB and settles payment. No second wallet or speculative ledger operations are shipped. The original Agent lookup, ID/amount/status and cash-paid confirmation remain authoritative. Legacy numeric tickets remain usable.
 
-The live update of the broad existing Railway Function was rejected by automatic approval review because its full runtime payload included unrelated implementations and had a large potential impact. It was not executed. A safer dedicated CSA-only service using the same database was prepared; Railway refused its creation because the account trial has expired. No new wallet service or production schema migration was deployed. The existing Function remains unchanged. The two new CSA credential variables were stored without a redeploy and are unused by that existing runtime.
+The bridge persists intent before the original financial POST, stores only encrypted original codes and HMAC verifiers, serializes retries, rate limits guesses and refuses to redispatch ambiguous financial mutations. New-ticket history translates registered codes. Codes expire after20minutes; authenticated ticket/history recovery can rotate them without reserving money again. `WITHDRAWAL_CODE_SECRET` is a server secret and must be retained across releases.
 
-The provider account inspection showed active status,2USD credit and no wallet URL. The owner explicitly defers the200USD prepaid payment until catalogue/integration review. No payment was initiated. Provider portal configuration requires its normal authenticated operator session; no password was supplied or bypassed. Planned wallet URL: https://superwin-player.apdiy61.workers.dev/api/csa/wallet . Real-money launch remains guarded while this connection is incomplete.
+24 lightweight checks and6 real Miniflare/workerd cases (7 Node test entries) passed, including real SQLite/RPC/WebCrypto persistence across shutdown/restart,20 simultaneous requests causing one original reservation and5 simultaneous confirmations causing one original settlement. All financial activity used an isolated outbound fixture. Production smoke checks confirmed both UI patches,401 for unauthenticated requests,403 for foreign origins and normal login enforcement for history. No production withdrawal, cash payment or wager was executed; authenticated production financial acceptance remains unverified. Details: `withdrawal-code/README.md` and `withdrawal-code/evidence/`.
 
-Earlier standalone-gallery fixtures and source checkpoints remain as history only; they do not describe the final active dashboard. The retained separate-game construction checkpoint stays outside this provider release.
+## Games and ETB activation
+
+Play Now opens the studio's own free **DEMO**, clearly labelled. Its frame supplies the original studio UI, artwork and sound. Demo currency is not presented as the operator's ETB balance. Real-money launch remains guarded while seamless-wallet activation is incomplete.
+
+The signed CSA wallet adapter in `server/` is implemented and tested for the original canonical PostgreSQL ETB wallet, sessions, transfers and ledger. It validates raw HMAC callbacks and deduplicates financial transaction IDs. Its source previously passed35 checks including19 disposable PostgreSQL cases.
+
+The user explicitly approved the previously rejected Function replacement on2December. The exact current Function source was re-read and matched; The update tool acknowledged the reviewed98,265byte candidate, but **redeployment was refused because the Railway trial expired**. Fresh source readback still returns the original97,180character deployed Function, so the acknowledgement is not evidence of a saved or active change. The candidate remains prepared privately. No new runtime deployment or production CSA schema migration took place; this wallet adapter is not active. Current runtime remains the1December deployment `15737012-187e-46b3-99f7-854c26a02968`.
+
+Fresh provider account inspection still shows active status,2USD credit and `wallet_url:null`. The deferred200USD payment has not been initiated. The provider portal requires its normal operator login; no password was supplied or bypassed. Required callback URL is:
+
+https://superwin-player.apdiy61.workers.dev/api/csa/wallet
+
+Completion of real play still requires Railway runtime deployment, saving/testing this wallet URL in the authenticated provider portal, and sufficient prepaid credit. It is not yet truthful to say that payment alone enables real play.
+
+## Verification evidence
+
+`evidence/live-r3-dashboard.json` records fresh direct live mobile/desktop checks:11,913 count, zero visible legacy entries, original header/navigation, loaded artwork, original detail/Play route and zero page/CSP errors. The actual Multi Hot40 launch reaches SmartSoft frame hosts. This is a sampled actual launch, not a claim that every one of11,913 provider games has been played. `qa/artifacts/dashboard-r3-report.json` records23 isolated presentation/browser checks; source and router tests are separate. The earlier standalone gallery remains historical and is not served as the current dashboard.
+
+The unrelated historical root checks could not run in this checkout: `pytest` is absent and the root npm build names workspace directories that are not present. The actual shipped Provider build,18 source/router checks,23 dashboard checks and the withdrawal suites above passed. No unrelated app workspace was fabricated.
