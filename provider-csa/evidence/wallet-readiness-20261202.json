@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-02T01:50:08Z",
+  "account_http_status": 200,
+  "provider": {
+    "status": "active",
+    "wallet_url": "https://superwin-player.apdiy61.workers.dev/api/csa/wallet",
+    "credit": 2
+  },
+  "wallet_url_matches": true,
+  "production_debits": 0,
+  "production_credits": 0,
+  "production_wagers": 0,
+  "signed_balance_probe": {
+    "http_status": 401,
+    "response": {
+      "detail": "PLAYER_LOGIN_REQUIRED"
+    },
+    "unknown_probe_player": true
+  },
+  "backend_profile_route": {
+    "http_status": 401,
+    "response": {
+      "detail": "PLAYER_LOGIN_REQUIRED"
+    }
+  },
+  "railway": {
+    "last_successful_deployment": "15737012-187e-46b3-99f7-854c26a02968",
+    "redeploy_blocked": "TRIAL_EXPIRED",
+    "new_runtime_active": false
+  },
+  "approval_review": {
+    "whole_function_update_rejected": true,
+    "reason": "Broad overwrite carries extensive unrelated legacy, simulation and game runtimes into a financial service.",
+    "executed": false
+  },
+  "ready_for_real_play": false,
+  "next_requirement": "Deploy the separately prepared minimal CSA wallet adapter on an active Railway plan, then verify callback and prepaid credit."
+}

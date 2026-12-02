@@ -32,11 +32,11 @@ The signed CSA wallet adapter in `server/` is implemented and tested for the ori
 
 The user explicitly approved the previously rejected Function replacement on2December. The exact current Function source was re-read and matched; The update tool acknowledged the reviewed98,265byte candidate, but **redeployment was refused because the Railway trial expired**. Fresh source readback still returns the original97,180character deployed Function, so the acknowledgement is not evidence of a saved or active change. The candidate remains prepared privately. No new runtime deployment or production CSA schema migration took place; this wallet adapter is not active. Current runtime remains the1December deployment `15737012-187e-46b3-99f7-854c26a02968`.
 
-Fresh provider account inspection still shows active status,2USD credit and `wallet_url:null`. The deferred200USD payment has not been initiated. The provider portal requires its normal operator login; no password was supplied or bypassed. Required callback URL is:
+A subsequent authenticated provider check at01:50UTC on2December confirms the owner saved the exact requested wallet URL, active status and2USD credit. A signed balance-only callback returned401 `PLAYER_LOGIN_REQUIRED`; the existing native runtime still does not expose the CSA callback adapter. No money moved. The deferred200USD payment has not been initiated. The provider portal setting was saved by the owner from their own authenticated session. No password was supplied or bypassed. Configured callback URL is:
 
 https://superwin-player.apdiy61.workers.dev/api/csa/wallet
 
-Completion of real play still requires Railway runtime deployment, saving/testing this wallet URL in the authenticated provider portal, and sufficient prepaid credit. It is not yet truthful to say that payment alone enables real play.
+Completion of real play still requires the minimal CSA wallet runtime to be deployed on an active Railway plan, a passing callback test, and sufficient prepaid credit. The latest attempt to replace the broad existing Function was rejected again by automatic approval review because of unrelated bundled runtime scope; it was not executed. Use the prepared dedicated adapter rather than retrying that full overwrite. It is not yet truthful to say that payment alone enables real play.
 
 ## Verification evidence
 
