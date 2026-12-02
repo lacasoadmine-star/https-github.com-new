@@ -1,3 +1,9 @@
+# Player ETB clarification — 2 December 2026
+
+The user explicitly means the **existing logged-in Player account's ETB wallet balance** for CSA Play Now. Provider7 now reads original login + `/api/me` exact minor balance, selects real only after actual dedicated-wallet readiness, and never silently substitutes DEMO for a logged-in player. Explicit free demo remains available. See `provider-csa/play-context.mjs`, client viewer and live evidence. Standalone CSA-only Railway Function + existing DB/secret references are prepared in `provider-csa/server/railway-standalone.json`; both creation and staging refused expired trial. Do not retry without evidence the plan was activated. No dedicated service or production CSA schema exists yet. No broad legacy Function overwrite or indirect workaround is authorized past its review rejection.
+
+---
+
 # Current user scope — 2 December 2026 (CSA dashboard and withdrawal codes)
 
 The latest user requests **only the11,913 new CasinoSoftwareAggregator games visible** on the same existing Player dashboard, styled from the supplied screenshots. Hide all old dashboard game surfaces; preserve old backend endpoints, accounts, balances and history. This supersedes earlier74+11913 merging and local71/72/20-game construction queues below. New live Player498, Agent49 and Provider6 are documented in `provider-csa/README.md`; recheck actual deployments before later writes.

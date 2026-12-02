@@ -1,0 +1,42 @@
+{
+  "schema": "superwin-csa-dedicated-wallet-deployment",
+  "projectId": "5e2d5a78-b695-4d10-a0f1-7d7ded24b7f7",
+  "environmentId": "7ae2354a-69f3-4214-8b95-bcd276a84b89",
+  "serviceName": "superwin-csa-wallet",
+  "runtime": "bun",
+  "source": {
+    "schema": "csa-wallet-standalone-r1",
+    "file": "csa-wallet-standalone-r1.tsx",
+    "bytes": 14754,
+    "sha256": "3e6a21d5f707ecf86cdcb6116ae4231c4a41566c3c18a50af573561969633ee0",
+    "onlyRoutes": [
+      "/health",
+      "/api/csa/wallet",
+      "/api/csa/session"
+    ],
+    "canonicalWallet": true,
+    "unrelatedRuntimeBytes": 0
+  },
+  "variables": {
+    "DATABASE_URL": "${{superwin-nine-slot-engine.DATABASE_URL}}",
+    "CSA_KEY_ID": "${{superwin-nine-slot-engine.CSA_KEY_ID}}",
+    "CSA_SECRET": "${{superwin-nine-slot-engine.CSA_SECRET}}",
+    "PLAYER_ORIGIN": "https://superwin-player.apdiy61.workers.dev"
+  },
+  "financialStorage": "existing sw_rebuild wallets/transfers/ledger; no new wallet or starting balance",
+  "configuredCallback": "https://superwin-player.apdiy61.workers.dev/api/csa/wallet",
+  "activationOrder": [
+    "Create this dedicated Function with complete source",
+    "Set the referenced server variables and deploy",
+    "Verify dedicated /health returns200 walletReady:true",
+    "Update only Provider binding CSA_WALLET_ORIGIN to the verified new domain",
+    "Verify authenticated existing-player ETB mapping and signed read-only balance callback",
+    "Verify provider credit and launch existing game in real mode without placing a wager"
+  ],
+  "attempts": {
+    "liveCreation": "refused: Railway trial expired",
+    "stagedCreation": "refused: Railway trial expired",
+    "serviceCreated": false
+  },
+  "approvalReview": "No broad legacy Function replacement is used."
+}

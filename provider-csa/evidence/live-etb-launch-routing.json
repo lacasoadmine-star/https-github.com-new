@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-02T02:06:25Z",
+  "production_debits": 0,
+  "production_credits": 0,
+  "production_wagers": 0,
+  "/api/csa/play-context?game_id=69562": {
+    "http_status": 200,
+    "response": {
+      "game_id": "69562",
+      "game_name": "Multi Hot 40",
+      "currency": "ETB",
+      "authenticated": false,
+      "balance_minor": null,
+      "launch_mode": "demo",
+      "reason": null
+    }
+  },
+  "/api/csa/play-context?game_id=not-a-real-game": {
+    "http_status": 404,
+    "response": {
+      "error": "GAME_NOT_FOUND"
+    }
+  },
+  "signed_readonly_wallet_probe": {
+    "http_status": 200,
+    "response": {
+      "status": "ERROR"
+    },
+    "unmapped_probe": true
+  },
+  "unauthenticated_real_launch": {
+    "http_status": 401,
+    "response": {
+      "error": "PLAYER_LOGIN_REQUIRED"
+    }
+  }
+}

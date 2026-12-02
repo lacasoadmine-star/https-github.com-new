@@ -425,3 +425,10 @@ Five-letter codes shipped through SQLite DO -> original canonical reservation/lo
 ## 2 December 2026 04:50 EAT — owner saved wallet URL; callback not ready
 
 Authenticated provider account confirms exact callback `https://superwin-player.apdiy61.workers.dev/api/csa/wallet` is now saved, account active, credit2USD. HMAC-signed balance-only probe on synthetic unmapped test player returned401 PLAYER_LOGIN_REQUIRED; no debit, credit or wager. Backend profile route also401. Latest Railway deployment remains1December15737012; fresh source matches original97,180characters. Auto-review rejected retrying the broad98,265byte Function overwrite because of unrelated runtime scope; not executed. Redeploy separately refused expired trial. Use the minimal dedicated CSA wallet adapter, not another full overwrite attempt; active Railway plan + passing callback + prepaid credit remain necessary. Evidence: `provider-csa/evidence/wallet-readiness-20261202.json`.
+
+
+## 2 December 2026 05:06 EAT — existing Player ETB mode routing published
+
+User clarified existing Player wallet balance (not operator credit). Found hardcoded demo mode; Provider7 now verifies original login, reads original `/api/me` balance in ETB minor units and selects real only after dedicated CSA health/callback/credit readiness. Exact account balance stays separate from provider DEMO; blocked/failed real never silently becomes demo.16 isolated browser cases,26 source/router checks and38 wallet/server checks (19 actual PostgreSQL) passed. Live anonymous SmartSoft native opening/sound tested, no production wagering or money movement. Callback internal401 now normalizes to documented HTTP200 ERROR, not OK/zero.
+
+Prepared minimal dedicated14,754byte Bun Function (no unrelated legacy runtime) and Railway same-database/secret references in provider-csa/server/railway-standalone.json. Both live and staged create-function refused expired trial; no new service/schema/configuration was created. Keep Railway as requested; active billing plan and a real adapter deployment still required before authenticated production ETB acceptance. No new broad Function overwrite attempted.

@@ -1,0 +1,75 @@
+{
+  "schema": "csa-game-etb-viewer-qa-v1",
+  "at": "2026-12-02T02:04:07.092Z",
+  "checks": [
+    {
+      "name": "mobile: anonymous Play Now opens the explicit free demo without displaying a fabricated ETB wallet",
+      "passed": true
+    },
+    {
+      "name": "mobile: signed-in Player opens real mode and displays exact ETB minor-unit balance",
+      "passed": true
+    },
+    {
+      "name": "mobile: blocked ETB remains unlaunched until Player explicitly chooses Demo; true wallet stays distinct",
+      "passed": true
+    },
+    {
+      "name": "mobile: a real-launch profile error stays visible and never silently falls back to demo",
+      "passed": true
+    },
+    {
+      "name": "mobile: context failure cannot guess anonymous status or invent a balance; Retry follows verified context",
+      "passed": true
+    },
+    {
+      "name": "mobile: malformed real balance and a demo response to a real request fail closed",
+      "passed": true
+    },
+    {
+      "name": "desktop: anonymous Play Now opens the explicit free demo without displaying a fabricated ETB wallet",
+      "passed": true
+    },
+    {
+      "name": "desktop: signed-in Player opens real mode and displays exact ETB minor-unit balance",
+      "passed": true
+    },
+    {
+      "name": "desktop: blocked ETB remains unlaunched until Player explicitly chooses Demo; true wallet stays distinct",
+      "passed": true
+    },
+    {
+      "name": "desktop: a real-launch profile error stays visible and never silently falls back to demo",
+      "passed": true
+    },
+    {
+      "name": "desktop: context failure cannot guess anonymous status or invent a balance; Retry follows verified context",
+      "passed": true
+    },
+    {
+      "name": "desktop: malformed real balance and a demo response to a real request fail closed",
+      "passed": true
+    },
+    {
+      "name": "unavailable anonymous demo does not open a real session or offer a broken demo",
+      "passed": true
+    },
+    {
+      "name": "large safe integer ETB balance retains exact cents rather than floating-point rounding",
+      "passed": true
+    },
+    {
+      "name": "invalid same-site game route performs no context or launch calls",
+      "passed": true
+    },
+    {
+      "name": "actual wallet refresh is bounded, does not relaunch games, and pauses when hidden/page leaves",
+      "passed": true
+    }
+  ],
+  "productionRequests": 0,
+  "productionWagers": 0,
+  "contextsAreIsolatedFixtures": true,
+  "passed": true,
+  "passedChecks": 16
+}
