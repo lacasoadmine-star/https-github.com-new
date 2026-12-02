@@ -20,9 +20,13 @@ const email=value=>typeof value==='string'&&value.trim().length<=254&&/^[^\s@]+@
 const own=(o,key)=>Object.hasOwn(o,key);
 export function playerContacts(profile,existing={},submitted={}){
  const country=(own(submitted,'country')?contactCountry(submitted.country):contactCountry(profile.country)||contactCountry(existing.country));
+ // The existing Login/Register itself labels national numbers with +251.
+ // This is a phone parsing context, not an invented residence country.
+ const hasCountry=[submitted.country,profile.country,existing.country].some(v=>typeof v==='string'&&v.trim());
+ const phoneCountry=country||(!hasCountry?'ET':null);
  const emails=own(submitted,'email')?[submitted.email]:[profile.email,existing.email];
  const phones=own(submitted,'phone')?[submitted.phone]:[profile.phone,existing.phone,profile.username];
- const actualEmail=emails.map(email).find(Boolean)||'',actualPhone=phones.map(v=>contactPhone(v,country)).find(Boolean)||'';
+ const actualEmail=emails.map(email).find(Boolean)||'',actualPhone=phones.map(v=>contactPhone(v,phoneCountry)).find(Boolean)||'';
  if(!actualEmail||!actualPhone){
   const error=new CsaWalletError('PLAYER_CONTACT_REQUIRED',422);
   // Only authenticated profile handling returns these actual account values.
