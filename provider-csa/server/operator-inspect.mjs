@@ -13,13 +13,14 @@ export async function inspectOwnerAndSchema(pool){
  FROM sw_rebuild.users u LEFT JOIN sw_rebuild.wallets w ON w.id=u.id
  WHERE lower(trim(coalesce(u.username,'')))=lower($1) OR lower(trim(coalesce(u.name,'')))=lower($1)
  ORDER BY u.id LIMIT 10`,[OPERATOR_TARGET]);
+  const lacaso=await client.query("SELECT u.id,u.public_id,u.username,u.name,u.role,u.status,w.balance::text AS balance_minor FROM sw_rebuild.users u JOIN sw_rebuild.wallets w ON w.id=u.id WHERE u.public_id::text='100002' AND u.username='lacaso' AND u.role='owner' AND u.status='active'");
   const columns=await client.query("SELECT table_name,column_name,data_type FROM information_schema.columns WHERE table_schema='sw_rebuild' ORDER BY table_name,ordinal_position");
   const constraints=await client.query("SELECT conrelid::regclass::text AS relation,contype AS type,pg_get_constraintdef(oid) AS definition FROM pg_constraint WHERE connamespace='sw_rebuild'::regnamespace ORDER BY relation,conname");
   const routines=await client.query("SELECT routine_name,data_type FROM information_schema.routines WHERE routine_schema='sw_rebuild' ORDER BY routine_name");
   const clearing=await client.query("SELECT id,balance::text AS balance_minor FROM sw_rebuild.wallets WHERE id='external-clearing'");
   const receipt=await client.query("SELECT t.id,t.sender,t.recipient,t.amount::text AS amount_minor,t.kind,(SELECT sum(l.delta)::text FROM sw_rebuild.ledger l WHERE l.transfer_id=t.id) AS ledger_net,(SELECT count(*)::int FROM sw_rebuild.ledger l WHERE l.transfer_id=t.id) AS ledger_legs,(SELECT a.details FROM sw_rebuild.audit a WHERE a.event='operator_owner_topup' AND a.target=t.recipient AND a.details->>'transfer_id'=t.id ORDER BY a.id DESC LIMIT 1) AS audit FROM sw_rebuild.transfers t WHERE t.id='operator-owner-topup-ddsagent-20261202-v1'");
   await client.query('COMMIT');
-  return{target:OPERATOR_TARGET,candidates:owners.rows,clearing:clearing.rows,creditReceipt:receipt.rows,ownerCandidateCount:owners.rows.filter(u=>u.role==='owner'&&u.status==='active'&&u.balance_minor!==null).length,columns:columns.rows,constraints:constraints.rows,routines:routines.rows,readOnly:true};
+  return{target:OPERATOR_TARGET,candidates:owners.rows,lacasoOwner100002:lacaso.rows,clearing:clearing.rows,creditReceipt:receipt.rows,ownerCandidateCount:owners.rows.filter(u=>u.role==='owner'&&u.status==='active'&&u.balance_minor!==null).length,columns:columns.rows,constraints:constraints.rows,routines:routines.rows,readOnly:true};
  }catch(error){await client.query('ROLLBACK').catch(()=>{});throw error;}finally{client.release();}
 }
 export function createOperatorInspection({createPool,env=process.env,now=Date.now}){

@@ -37,7 +37,7 @@ export function installCsa(previous){
     if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchWithdrawalUi(source),{headers});}
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
-    return new HTMLRewriter().on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=quiet-20261203-r6\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=quiet-20261203-r6\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=quiet-20261203-r6\"></script>',{html:true});}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&retiredDashboardScript(p)){e.remove();return;}if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261203-quiet-r6');}catch{}}}).transform(new Response(source,{headers}));
+    return new HTMLRewriter().on('head',{element(e){e.append('<script type=\"module\" src=\"/csa-assets-r3/brand.mjs?v=brand-20261203-r1\"></script><link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=reference-20261203-r8\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=reference-20261203-r8\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=reference-20261203-r8\"></script>',{html:true});}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&retiredDashboardScript(p)){e.remove();return;}if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261203-reference-r8');}catch{}}}).transform(new Response(source,{headers}));
    }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
   }
   if(path==='/_csa/patch-app'&&request.method==='POST'){
@@ -45,7 +45,7 @@ export function installCsa(previous){
    try{return new Response(patchWithdrawalUi(source),{headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});}catch{return json({error:'WITHDRAWAL_UI_SOURCE_CHANGED'},503);}
   }
   if(/^\/api\/(?:agent-withdrawal-(?:request|lookup|settle)|withdrawal-code-ticket|history)$/.test(path)){
-   try{return await createWithdrawalBridgeHandler({namespace:env.WITHDRAWAL_CODES,allowedOrigins:[env.PLAYER_ORIGIN,env.AGENT_ORIGIN]})(request)||json({error:'NOT_FOUND'},404);}catch{return json({error:'WITHDRAWAL_UNAVAILABLE'},503);}
+   try{return await createWithdrawalBridgeHandler({namespace:env.WITHDRAWAL_CODES,allowedOrigins:[env.PLAYER_ORIGIN,env.AGENT_ORIGIN,'https://play.superwinn.net','https://agent.superwinn.net','https://agentsystem.superwinn.net'],canonicalOrigins:{'https://play.superwinn.net':env.PLAYER_ORIGIN,'https://agent.superwinn.net':env.AGENT_ORIGIN,'https://agentsystem.superwinn.net':env.AGENT_ORIGIN}})(request)||json({error:'NOT_FOUND'},404);}catch{return json({error:'WITHDRAWAL_UNAVAILABLE'},503);}
   }
   if(path==='/_csa/patch-dashboard'&&request.method==='POST'){
    const source=await request.text();if(source.length>65536)return json({error:'BODY_TOO_LARGE'},413);

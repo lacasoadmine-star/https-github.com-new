@@ -9,3 +9,8 @@ test('concurrent cache misses share one KV read; refresh invalidation takes effe
 test('failed catalogue read is not retained as successful/stale account data',async()=>{let reads=0;const binding={get:async()=>++reads===1?null:snapshot};await assert.rejects(()=>readCatalogue({SSG_OFFICIAL_REFERENCES:binding}),/CATALOGUE_UNAVAILABLE/);assert.equal((await readCatalogue({SSG_OFFICIAL_REFERENCES:binding})).games.length,11913);assert.equal(reads,2);});
 
 test('SmartSoft is the first actual studio and its native games lead the same All Games list without fake popularity counts',()=>{const p=page();assert.equal(p.studios[0].studio,'smartsoft');assert.equal(p.hero[0].studio,'smartsoft');assert.equal(p.featured[0].studio,'smartsoft');assert.equal(new Set(p.hero.map(g=>g.id)).size,p.hero.length);assert.equal(p.games[0].title,'JetX');assert.ok(p.games.slice(0,4).every(g=>g.studio==='smartsoft'));assert.equal(p.total,11913);assert.equal(new Set(p.games.map(g=>g.id)).size,48);assert.ok(p.featured.every(g=>snapshot.games.some(s=>s.game_id===g.providerGameId)));});
+
+test('reference-style Baccarat/Roulette/BlackJack/Poker and Featured filters return only actual matching games',()=>{
+ for(const type of ['baccarat','roulette','blackjack','poker']){const p=page('type='+type);const expected=snapshot.games.filter(g=>type==='blackjack'?/black\s*jack/i.test(g.name):g.name.toLowerCase().includes(type));assert.equal(p.total,expected.length);assert(p.games.every(g=>expected.some(s=>s.game_id===g.providerGameId)));}
+ const featured=page('filter=featured');assert.equal(featured.total,page().featured.length);assert.deepEqual(new Set(featured.games.map(g=>g.id)),new Set(page().featured.map(g=>g.id)));
+});

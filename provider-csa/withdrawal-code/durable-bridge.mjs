@@ -23,7 +23,7 @@ function keyBody(body){if(typeof body.key!=='string'||!/^[A-Za-z0-9_-]{8,128}$/.
 function acceptedTicket(value){return value&&['string','number'].includes(typeof value.id)&&String(value.id).length<=200&&/^\d{5}$/.test(String(value.cash_code||''))&&value.status==='pending'&&/^\d+$/.test(String(value.amount))&&BigInt(value.amount)>0n;}
 function safeReceipt(value){return Object.fromEntries(['id','amount','status','agent_id','expires_at','can_settle','player_id','limit_reason'].filter(key=>value[key]!==undefined).map(key=>[key,value[key]]));}
 function amountMinor(value){const [a,b='']=value.split('.');return (BigInt(a)*100n+BigInt(b.padEnd(2,'0'))).toString();}
-export function createWithdrawalBridgeHandler({namespace,allowedOrigins,fetcher=fetch}={}){
+export function createWithdrawalBridgeHandler({namespace,allowedOrigins,canonicalOrigins={},fetcher=fetch}={}){
  if(!namespace?.getByName||!Array.isArray(allowedOrigins)||!allowedOrigins.length)throw error('WITHDRAWAL_BRIDGE_CONFIG_REQUIRED',503);
  const allowed=new Set(allowedOrigins);
  return async request=>{
@@ -32,6 +32,7 @@ export function createWithdrawalBridgeHandler({namespace,allowedOrigins,fetcher=
   const cors=response=>{const headers=new Headers(response.headers);headers.set('Cache-Control','no-store');headers.set('Vary','Origin');if(allowed.has(origin)){headers.set('Access-Control-Allow-Origin',origin);headers.set('Access-Control-Allow-Credentials','true');}return new Response(response.body,{status:response.status,headers});};
   try{
    if(!allowed.has(origin))throw error('ORIGIN_NOT_ALLOWED',403);
+   const canonicalOrigin=Object.hasOwn(canonicalOrigins,origin)?canonicalOrigins[origin]:origin;if(!allowed.has(canonicalOrigin))throw error('ORIGIN_NOT_ALLOWED',403);
    if(request.method==='OPTIONS')return cors(new Response(null,{status:204,headers:{'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}}));
    if(op!=='history'&&request.method!=='POST')throw error('METHOD_NOT_ALLOWED',405);
    if(op!=='history'&&!/^application\/json(?:;|$)/i.test(request.headers.get('content-type')||''))throw error('JSON_REQUIRED',415);
@@ -39,10 +40,10 @@ export function createWithdrawalBridgeHandler({namespace,allowedOrigins,fetcher=
    let body;try{body=JSON.parse(raw);}catch{throw error('INVALID_JSON');}if(!body||typeof body!=='object'||Array.isArray(body))throw error('INVALID_BODY');
    const cookie=request.headers.get('cookie')||'';
    // The established API authenticates the original cookie. No browser-provided user ID is trusted.
-   const me=await canonical(fetcher,'/api/me',{cookie,origin});if(!me.ok)return cors(json(me.result,me.status));
+   const me=await canonical(fetcher,'/api/me',{cookie,origin:canonicalOrigin});if(!me.ok)return cors(json(me.result,me.status));
    const profile=me.result;
    if(op==='history'){
-    const history=await canonical(fetcher,'/api/history',{cookie,origin});if(!history.ok||profile?.role!=='player')return cors(json(history.result,history.status));
+    const history=await canonical(fetcher,'/api/history',{cookie,origin:canonicalOrigin});if(!history.ok||profile?.role!=='player')return cors(json(history.result,history.status));
     if(!Array.isArray(history.result?.withdrawals)||profile.id===undefined||profile.public_id===undefined)return cors(json(history.result,history.status));
     const registry=namespace.getByName('cash-registry:'+String(profile.id));
     const rows=[];
@@ -63,12 +64,12 @@ export function createWithdrawalBridgeHandler({namespace,allowedOrigins,fetcher=
    if(['lookup','settle'].includes(op)){
     body={...body,code:typeof body.code==='string'?body.code.trim().toUpperCase():body.code};
     // Do not orphan historical numeric tickets: canonical API still owns them.
-    if(/^\d{5}$/.test(body.code||'')){const result=await canonical(fetcher,'/api/agent-withdrawal-'+op,{cookie,origin,body});return cors(json(result.result,result.status));}
+    if(/^\d{5}$/.test(body.code||'')){const result=await canonical(fetcher,'/api/agent-withdrawal-'+op,{cookie,origin:canonicalOrigin,body});return cors(json(result.result,result.status));}
     const rate=namespace.getByName('cash-agent-rate:'+agentId);
     const limited=await rate.coordinate({op:'rate',agentId});if(limited.status!==200)return cors(json(limited.body,limited.status));
    }
    const stub=namespace.getByName('cash-player:'+JSON.stringify([agentId,publicId]));
-   const result=await stub.coordinate({op,body,cookie,origin,actorId:String(profile.id),agentId,publicId});
+   const result=await stub.coordinate({op,body,cookie,origin:canonicalOrigin,actorId:String(profile.id),agentId,publicId});
    if(op==='issue'&&result.status===200&&result.body.id!==undefined){const registry=namespace.getByName('cash-registry:'+String(profile.id));await registry.coordinate({op:'register',canonicalId:String(result.body.id),agentId,actorId:String(profile.id)});}
    return cors(json(result.body,result.status));
   }catch(e){return cors(json({error:e.code||'WITHDRAWAL_UNAVAILABLE'},e.status||503));}

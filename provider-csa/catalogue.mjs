@@ -23,10 +23,11 @@ function indexFor(c){
 }
 export function lobbyPage(c,url){
  const index=indexFor(c),q=(url.searchParams.get('q')||'').slice(0,100).normalize('NFKC').toLocaleLowerCase().trim(),studio=(url.searchParams.get('studio')||'').slice(0,100),category=(url.searchParams.get('category')||'').slice(0,100),filter=url.searchParams.get('filter')||'all';
- if(!['all','new','favorites'].includes(filter))throw new ProviderError('INVALID_CATALOGUE_FILTER',400);
+ const type=url.searchParams.get('type')||'';if(type&&!['baccarat','roulette','blackjack','poker'].includes(type))throw new ProviderError('INVALID_CATALOGUE_FILTER',400);
+ if(!['all','new','favorites','featured'].includes(filter))throw new ProviderError('INVALID_CATALOGUE_FILTER',400);
  const offered=url.searchParams.get('ids')||'';if(offered.length>16384)throw new ProviderError('TOO_MANY_FAVORITES',400);
  const ids=new Set(offered.split(',').filter(id=>/^csa_[A-Za-z0-9_-]{1,64}$/.test(id)).slice(0,500));
  const n=Number(url.searchParams.get('offset')||0),offset=Number.isSafeInteger(n)&&n>=0?n:0;
- const selected=index.rows.filter(r=>(!q||r.search.includes(q))&&(!studio||studio==='all'||r.dto.studio===studio)&&(!category||category==='all'||r.dto.category===category)&&(filter!=='new'||r.g.new===true)&&(filter!=='favorites'||ids.has(r.dto.id)));
+ const featured=new Set(index.featured.map(g=>g.id));const selected=index.rows.filter(r=>(!type||(type==='blackjack'?/black\s*jack/i.test(r.dto.title):r.dto.title.toLowerCase().includes(type)))&&(filter!=='featured'||featured.has(r.dto.id))&&(!q||r.search.includes(q))&&(!studio||studio==='all'||r.dto.studio===studio)&&(!category||category==='all'||r.dto.category===category)&&(filter!=='new'||r.g.new===true)&&(filter!=='favorites'||ids.has(r.dto.id)));
  return {games:selected.slice(offset,offset+48).map(r=>r.dto),total:selected.length,overallTotal:c.games.length,offset,limit:48,studios:index.studios,categories:index.categories,featured:index.featured,hero:index.hero,updated_at:c.updated_at||null};
 }

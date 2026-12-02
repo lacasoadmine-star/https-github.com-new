@@ -1,6 +1,6 @@
 {
   "schema": "csa-public-paged-dashboard-qa-v1",
-  "at": "2026-12-02T21:17:06.257Z",
+  "at": "2026-12-02T21:52:53.477Z",
   "checks": [
     {
       "name": "mobile: first48 actual games and exact11913 total with no full-catalogue request",
@@ -122,16 +122,16 @@
       {
         "mode": "baseline",
         "timing": {
-          "shellMs": 4710.60000000149,
-          "cardsMs": 4710.699999999255,
-          "shellPaintMs": 4720.199999999255
+          "shellMs": 4760.800000000745,
+          "cardsMs": 4760.800000000745,
+          "shellPaintMs": 4767.699999999255
         },
         "resources": [
           {
             "name": "https://127.0.0.1:4183/api/csa/dashboard-catalog",
             "encodedBodySize": 317450,
             "decodedBodySize": 4037470,
-            "duration": 2892.39999999851
+            "duration": 2890.199999999255
           }
         ],
         "network": [
@@ -147,22 +147,22 @@
         "loadedCards": 48,
         "unavailable": false,
         "pendingAfterTap": false,
-        "wallMs": 4985,
+        "wallMs": 5059,
         "tap": null
       },
       {
         "mode": "paged",
         "timing": {
-          "shellMs": 1376.800000000745,
-          "shellPaintMs": 1405.2000000029802,
-          "cardsMs": 1894.300000000745
+          "shellMs": 1310.0999999977648,
+          "shellPaintMs": 1343.699999999255,
+          "cardsMs": 1850.5
         },
         "resources": [
           {
             "name": "https://127.0.0.1:4183/api/csa/lobby?offset=0&filter=all",
             "encodedBodySize": 3360,
             "decodedBodySize": 27052,
-            "duration": 424.5999999977648
+            "duration": 442.9000000022352
           }
         ],
         "network": [
@@ -182,9 +182,9 @@
         "loadedCards": 48,
         "unavailable": false,
         "pendingAfterTap": true,
-        "wallMs": 2353,
+        "wallMs": 2226,
         "tap": {
-          "milliseconds": 11.899999998509884,
+          "milliseconds": 7.800000000745058,
           "selected": "true"
         }
       }
@@ -200,6 +200,6 @@
   "passed": true,
   "passedChecks": 25,
   "../dashboard-patch.mjs": "02b31f01ddd4a968c858eeec570090481154950a0b04951c9f38e6c112c2fff3",
-  "../client/dashboard-r3.mjs": "03d63a6e4b925d78d58f07daf9c52cdac47acc1212e16c2682dd5baba6cb8080",
+  "../client/dashboard-r3.mjs": "071d3e2bba5eb4b5ab4f92fe2b55876ac6968d75255d7f6331c4fd6b972ef5ca",
   "../client/dashboard-r3.css": "2bcda7259e90af1732cf24b832691d4c382544f0971e070f1d206ff8f4fbff86"
 }

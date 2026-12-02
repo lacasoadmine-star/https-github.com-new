@@ -35,4 +35,4 @@ retry.addEventListener('click',()=>void open());
 window.addEventListener('online',()=>{if(!disposed&&!busy)void open();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopRetry();else if(!disposed&&!busy&&temporary.has(status.dataset.errorCode))void open();});
 window.addEventListener('pagehide',()=>{disposed=true;stopRetry();controller?.abort();if(frameTimer)clearTimeout(frameTimer);frameTimer=null;});window.addEventListener('pageshow',event=>{if(event.persisted){disposed=false;if(!active)void open();}});
-if(match)void open();else{state('idle','GAME_NOT_FOUND');retry.hidden=true;}
+if(location.hostname==='superwin-player.apdiy61.workers.dev')location.replace('https://play.superwinn.net'+location.pathname+location.search+location.hash);else if(match)void open();else{state('idle','GAME_NOT_FOUND');retry.hidden=true;}
