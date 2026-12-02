@@ -1,0 +1,31 @@
+// Read-only maintenance inspection, gated by an independent operator secret.
+// Provider credentials, Player sessions and public HTTP requests cannot mutate funds.
+import {createHmac,timingSafeEqual} from 'node:crypto';
+export const OPERATOR_PATH='/_operator/ddsagent-credit-inspect';
+export const OPERATOR_TARGET='DDSAgent';
+export function operatorProof(secret,ts){return createHmac('sha256',secret).update('superwin-operator-inspect-v1\n'+ts+'\nGET\n'+OPERATOR_PATH).digest('hex');}
+export async function inspectOwnerAndSchema(pool){
+ const client=await pool.connect();
+ try{
+  await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+  await client.query("SET LOCAL statement_timeout='2000ms'");
+  const owners=await client.query(`SELECT u.id,u.public_id,u.username,u.name,u.role,u.status,w.balance::text AS balance_minor
+ FROM sw_rebuild.users u LEFT JOIN sw_rebuild.wallets w ON w.id=u.id
+ WHERE lower(trim(coalesce(u.username,'')))=lower($1) OR lower(trim(coalesce(u.name,'')))=lower($1)
+ ORDER BY u.id LIMIT 10`,[OPERATOR_TARGET]);
+  const columns=await client.query("SELECT table_name,column_name,data_type FROM information_schema.columns WHERE table_schema='sw_rebuild' ORDER BY table_name,ordinal_position");
+  const constraints=await client.query("SELECT conrelid::regclass::text AS relation,contype AS type,pg_get_constraintdef(oid) AS definition FROM pg_constraint WHERE connamespace='sw_rebuild'::regnamespace ORDER BY relation,conname");
+  const routines=await client.query("SELECT routine_name,data_type FROM information_schema.routines WHERE routine_schema='sw_rebuild' ORDER BY routine_name");
+  await client.query('COMMIT');
+  return{target:OPERATOR_TARGET,candidates:owners.rows,ownerCandidateCount:owners.rows.filter(u=>u.role==='owner'&&u.status==='active'&&u.balance_minor!==null).length,columns:columns.rows,constraints:constraints.rows,routines:routines.rows,readOnly:true};
+ }catch(error){await client.query('ROLLBACK').catch(()=>{});throw error;}finally{client.release();}
+}
+export function createOperatorInspection({createPool,env=process.env,now=Date.now}){
+ const response=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'private, no-store','x-content-type-options':'nosniff'}});
+ return async request=>{
+  const url=new URL(request.url);if(url.pathname!==OPERATOR_PATH)return null;
+  const ts=request.headers.get('x-operator-time')||'',proof=request.headers.get('x-operator-signature')||'',secret=env.SW_OPERATOR_INSPECT_SECRET;
+  if(request.method!=='GET'||url.search||!secret||!/^\d{10,12}$/.test(ts)||Math.abs(now()/1000-Number(ts))>30||!/^[a-f0-9]{64}$/.test(proof)||!timingSafeEqual(Buffer.from(operatorProof(secret,ts)),Buffer.from(proof)))return response({error:'NOT_FOUND'},404);
+  let pool;try{pool=createPool();return response(await inspectOwnerAndSchema(pool));}catch{return response({error:'OPERATOR_INSPECTION_UNAVAILABLE'},503);}finally{if(pool)await pool.end().catch(()=>{});}
+ };
+}
