@@ -1,0 +1,31 @@
+import{ProviderError}from'./api.mjs';
+// Coalesce public catalogue reads per binding/isolate. Never cache sessions or balances.
+const snapshots=new WeakMap();
+export function invalidateCatalogue(binding){if(binding&&typeof binding==='object')snapshots.delete(binding);}
+export async function readCatalogue(env){
+ const binding=env.SSG_OFFICIAL_REFERENCES;if(!binding||typeof binding.get!=='function')throw new ProviderError('CATALOGUE_UNAVAILABLE',503);
+ const now=Date.now(),cached=snapshots.get(binding);if(cached&&now<cached.until)return cached.promise;
+ const promise=(async()=>{const value=await binding.get('csa/catalog-v1',{type:'json'});if(!value?.games?.length)throw new ProviderError('CATALOGUE_UNAVAILABLE',503);return value;})();
+ snapshots.set(binding,{promise,until:now+60000});try{return await promise;}catch(error){if(snapshots.get(binding)?.promise===promise)snapshots.delete(binding);throw error;}
+}
+export function gameDto(g){
+ const images=g.images||{};return{id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name||g.studio,category:g.category,group:'all',status:'available',accountPath:'/games/csa_'+g.game_id,cover:images.landscape||images.square||images.portrait||'',symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true};
+}
+const indices=new WeakMap();
+function indexFor(c){
+ if(indices.has(c))return indices.get(c);const studios=new Map(),categories=new Map(),ids=new Map();
+ const rows=c.games.map(g=>{const dto=gameDto(g);ids.set(dto.id,dto);let row=studios.get(g.studio);if(!row){row={studio:g.studio,name:g.studio_name||g.studio,games:0};studios.set(g.studio,row);}row.games++;categories.set(g.category,(categories.get(g.category)||0)+1);return{g,dto,search:(g.name+' '+(g.studio_name||g.studio)).normalize('NFKC').toLocaleLowerCase()};});
+ const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+ const representative=cat=>{const same=rows.filter(r=>r.dto.category===cat),wanted=cat==='crash'?['jetx','aviator']:cat==='slots'?['multihot5','foxyhot20']:[];return wanted.map(name=>same.find(r=>clean(r.dto.title)===name)).find(Boolean)?.dto||same[0]?.dto;};
+ const categoryRows=[...categories].map(([id,count])=>({id,count})),hero=['crash','slots','live'].map(representative).filter(Boolean),flagged=rows.filter(r=>r.g.featured===true).slice(0,12).map(r=>r.dto);
+ const index={rows,ids,studios:[...studios.values()].sort((a,b)=>b.games-a.games||a.name.localeCompare(b.name)),categories:categoryRows,hero,featured:flagged.length?flagged:categoryRows.map(r=>representative(r.id)).filter(Boolean)};indices.set(c,index);return index;
+}
+export function lobbyPage(c,url){
+ const index=indexFor(c),q=(url.searchParams.get('q')||'').slice(0,100).normalize('NFKC').toLocaleLowerCase().trim(),studio=(url.searchParams.get('studio')||'').slice(0,100),category=(url.searchParams.get('category')||'').slice(0,100),filter=url.searchParams.get('filter')||'all';
+ if(!['all','new','favorites'].includes(filter))throw new ProviderError('INVALID_CATALOGUE_FILTER',400);
+ const offered=url.searchParams.get('ids')||'';if(offered.length>16384)throw new ProviderError('TOO_MANY_FAVORITES',400);
+ const ids=new Set(offered.split(',').filter(id=>/^csa_[A-Za-z0-9_-]{1,64}$/.test(id)).slice(0,500));
+ const n=Number(url.searchParams.get('offset')||0),offset=Number.isSafeInteger(n)&&n>=0?n:0;
+ const selected=index.rows.filter(r=>(!q||r.search.includes(q))&&(!studio||studio==='all'||r.dto.studio===studio)&&(!category||category==='all'||r.dto.category===category)&&(filter!=='new'||r.g.new===true)&&(filter!=='favorites'||ids.has(r.dto.id)));
+ return {games:selected.slice(offset,offset+48).map(r=>r.dto),total:selected.length,overallTotal:c.games.length,offset,limit:48,studios:index.studios,categories:index.categories,featured:index.featured,hero:index.hero,updated_at:c.updated_at||null};
+}

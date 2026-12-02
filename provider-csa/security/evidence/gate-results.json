@@ -1,0 +1,29 @@
+{
+  "schema": "superwin-request-guard-contract-v1",
+  "passed": 21,
+  "cases": [
+    "edge IP canonicalization rejects chains, whitespace, bad octets and normalizes IPv6",
+    "only Cloudflare positive VPN/proxy/Tor and threat lists block; hosting ASN is not VPN evidence",
+    "mismatched or unreadable Intel data cannot become a clean network verdict",
+    "a verified clean network is cached without storing raw IP, cookie or API credential",
+    "twenty simultaneous cold requests coalesce into one bounded Intel request",
+    "positive VPN result is denied and remains cached for one hour",
+    "verified clean stale cache supports an outage for at most24hours, then fails closed",
+    "stale positive VPN and a failed lookup never fall back to clean",
+    "new network API outage returns temporary unavailable, not a false VPN or allowed result",
+    "SQLite restart retains reputation and auth-rate counters without another lookup",
+    "rate windows recover normally and keep auth stricter than page reads",
+    "signed-wallet callback exemption preserves settlement even if gate or network service is unavailable",
+    "foreign unsafe browser origins and originless cross-site requests fail before IP lookup",
+    "caller-controlled VPN and forwarded-IP headers cannot override the edge IP verdict",
+    "declared body bounds reject malformed/oversized auth input without consuming original bytes",
+    "missing trusted edge metadata is unavailable and does not use X-Forwarded-For",
+    "corrupt cached reputation cannot create an allowed verdict",
+    "reputation redirects are rejected without forwarding the Intel token to another host",
+    "server-signed bypass is limited to authenticated original read paths, cookie identity and30seconds",
+    "actual Cloudflare singular risk_type schema is recognized without guessing ASN reputation",
+    "public requests cannot forge the private preflight content-length declaration"
+  ],
+  "productionFinancialRequests": 0,
+  "liveClientIpLookups": 0
+}

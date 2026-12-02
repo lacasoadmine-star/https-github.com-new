@@ -1,0 +1,18 @@
+{
+  "schema": "superwin-request-security-workerd-v1",
+  "runtime": "real Miniflare/workerd, SQLite Durable Objects, WebCrypto and RPC",
+  "passed": 9,
+  "cases": [
+    "twenty concurrent cold HTTP gate requests; one classification request",
+    "actual Cloudflare-list-shaped VPN/Tor block and hosting-only allowance",
+    "actual SQLite state inspected for credential/IP exclusion and identity isolation",
+    "full workerd restart preserves good and blocked network classification",
+    "auth rate ceiling persisted through real runtime restart",
+    "bounded stale verified allowance and new-network fail-closed outage handling",
+    "signed callback gate exemption preserves original downstream financial authentication",
+    "foreign-origin rejection and verified GET-only internal-read bypass",
+    "24-hour inactivity alarm removes persisted state and subsequent checks initialize normally"
+  ],
+  "network": "isolated outbound Cloudflare Intel fixture; no live client IP lookup",
+  "productionFinancialRequests": 0
+}

@@ -80,3 +80,15 @@ html.csa-dashboard-r3 #root#root#root#root #portal-r9-gallery{padding:0!importan
 @media(min-width:700px){#zplay-live-catalog .csa-view-tabs button{min-height:60px;font-size:15px}#zplay-live-catalog .csa-category-rail{gap:27px;padding-top:28px}#zplay-live-catalog .csa-category{flex-basis:82px;font-size:12px}#zplay-live-catalog .csa-category-icon{width:76px;height:76px}#zplay-live-catalog .csa-feature-rail{gap:18px;padding:0 28px}#zplay-live-catalog .csa-feature-card{flex-basis:23%;aspect-ratio:1.6}#zplay-live-catalog .csa-section-label{margin-left:28px!important}#zplay-live-catalog .csa-filter-tabs,#zplay-live-catalog .csa-studio-rail{padding-left:28px;padding-right:28px}#zplay-live-catalog .csa-search-bar{padding-left:28px;padding-right:28px}#zplay-live-catalog .csa-results-row{padding-left:28px;padding-right:28px}#zplay-live-catalog .restored-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 28px}#zplay-live-catalog .csa-hero-copy{bottom:45px}#zplay-live-catalog .csa-eyebrow{font-size:13px}#zplay-live-catalog .csa-hero-action{font-size:15px}#zplay-live-catalog .csa-hero-dots{bottom:38px}}
 @media(min-width:1050px){#zplay-live-catalog .restored-catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#zplay-live-catalog .csa-feature-card{flex-basis:22%}#zplay-live-catalog .csa-filter-tabs{gap:32px}#zplay-live-catalog .csa-filter-tabs button{font-size:16px}#zplay-live-catalog .csa-studio-rail button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#zplay-live-catalog.csa-r3 *{scroll-behavior:auto;transition:none}}
+/* Keep tap feedback immediate while the next public catalogue page arrives. */
+#zplay-live-catalog.csa-r3 :is(button,a,input,select){touch-action:manipulation;-webkit-tap-highlight-color:#29c65b24}
+#zplay-live-catalog.csa-r3 button:active{filter:brightness(1.12)}
+#zplay-live-catalog .csa-hero{touch-action:pan-y}
+#zplay-live-catalog .csa-hero-placeholder{height:clamp(220px,44vw,440px);background:linear-gradient(130deg,#112c39,#09202b 65%,#133a30)}
+#zplay-live-catalog .csa-card-skeleton{aspect-ratio:1.42;border-radius:12px;background:linear-gradient(135deg,#173447,#122637);min-width:0}
+#zplay-live-catalog .csa-network-notice{margin:0;padding:0 16px 15px;color:#c7d9e2;font-size:12px;line-height:1.5}
+#zplay-live-catalog .csa-catalogue-actions{display:flex;align-items:center;justify-content:center;gap:12px}
+#zplay-live-catalog .csa-catalogue-actions .csa-load-more{margin-left:0;margin-right:0}
+#zplay-live-catalog .restored-game-card{content-visibility:auto;contain-intrinsic-size:auto 160px;aspect-ratio:1.42}
+#zplay-live-catalog .restored-game-cover,#zplay-live-catalog .csa-feature-card img,#zplay-live-catalog .csa-hero-slide img{color:transparent}
+#zplay-live-catalog .csa-load-more:disabled{cursor:progress;opacity:.7}

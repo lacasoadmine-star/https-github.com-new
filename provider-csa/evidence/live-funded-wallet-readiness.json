@@ -1,0 +1,48 @@
+{
+  "schema": "csa-funded-private-wallet-readiness-v1",
+  "at": "2026-12-02T15:57:09.943746+00:00",
+  "provider": {
+    "status": "active",
+    "credit": 202,
+    "default_currency": "ETB",
+    "settlement_currency": "USD",
+    "wallet_url": "https://superwin-player.apdiy61.workers.dev/api/csa/wallet"
+  },
+  "publicChecks": [
+    {
+      "host": "superwin-player.apdiy61.workers.dev",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "host": "superwin-agent.apdiy61.workers.dev",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "host": "superwin-player.apdiy61.workers.dev",
+      "path": "/api/csa/security-check",
+      "status": 204
+    },
+    {
+      "host": "superwin-player.apdiy61.workers.dev",
+      "path": "/api/csa/wallet-status",
+      "status": 503,
+      "json": {
+        "currency": "ETB",
+        "walletReady": false
+      }
+    }
+  ],
+  "canonicalDatabase": {
+    "healthy": true,
+    "network": "Railway private only",
+    "publicTcpProxies": 0,
+    "DATABASE_PUBLIC_URL_exists": false,
+    "OAuthValuesRedacted": true,
+    "CloudflareDATABASE_URLConfigured": false
+  },
+  "railwayDedicatedDeployment": "refused: Your trial has expired. Please select a plan to continue using Railway.",
+  "productionMovements": 0,
+  "productionWagers": 0
+}

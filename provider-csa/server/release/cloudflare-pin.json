@@ -1,0 +1,13 @@
+{
+  "schema": "csa-cloudflare-wallet-r1",
+  "file": "csa-wallet-cloudflare-r1.mjs",
+  "bytes": 103018,
+  "sha256": "111ade1c0d7c76969b67da78bab32a1608db95b5491b451c2ff9ff8c2982c53c",
+  "database": "existing canonical PostgreSQL only",
+  "missingSecret": "DATABASE_URL: use the original Postgres DATABASE_PUBLIC_URL",
+  "routes": [
+    "/health",
+    "/api/csa/wallet",
+    "/api/csa/session"
+  ]
+}

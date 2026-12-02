@@ -2,19 +2,13 @@
 // dialog, account/session handling and financial routes remain unchanged.
 const IMPORT="import {games, CATALOG_RELEASE} from './catalog-data.mjs';";
 const SOURCE_MARKER='// CSA_EXISTING_DASHBOARD_R3';
-const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs';
+const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=fast-20261202-r1';
 ${SOURCE_MARKER}
-const CATALOG_RELEASE='csa-original-studios-r3';
-const dashboardStyle=document.createElement('link');dashboardStyle.rel='stylesheet';dashboardStyle.href='/csa-assets-r3/dashboard-r3.css';dashboardStyle.dataset.csaDashboard='r3';document.head.append(dashboardStyle);
+const CATALOG_RELEASE='csa-original-studios-fast-v1';
+const dashboardStyle=document.createElement('link');dashboardStyle.rel='stylesheet';dashboardStyle.href='/csa-assets-r3/dashboard-r3.css?v=fast-20261202-r1';dashboardStyle.dataset.csaDashboard='fast-v1';document.head.append(dashboardStyle);
 document.documentElement.classList.add('csa-dashboard-r3');
-let providerGames=[],catalogueLoadError=false;
-try{
- const response=await fetch('/api/csa/dashboard-catalog',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(20000)});
- if(!response.ok)throw Error('catalogue unavailable');
- const data=await response.json();providerGames=(Array.isArray(data)?data:data.games||[]).filter(game=>game&&typeof game.id==='string'&&/^csa_[A-Za-z0-9_-]+$/.test(game.id)&&typeof game.title==='string'&&game.title.trim()&&game.accountPath==='/games/'+game.id).map(game=>({...game,group:'all',symbols:[],cover:game.landscape||game.cover}));
-}catch{catalogueLoadError=true;}
-const providerIds=new Set();
-const games=providerGames.filter(game=>{if(providerIds.has(game.id))return false;providerIds.add(game.id);return true;});`;
+const games=[];`;
+
 function replaceOnce(source,anchor,replacement){
  const at=source.indexOf(anchor);
  if(at<0||source.indexOf(anchor,at+anchor.length)>=0)throw Error('CSA_DASHBOARD_SOURCE_ANCHOR_CHANGED');
@@ -28,13 +22,14 @@ function replaceBetween(source,start,end,replacement){
 export function patchDashboardSource(source){
  if(typeof source!=='string'||source.includes(SOURCE_MARKER))throw Error('CSA_DASHBOARD_SOURCE_INVALID');
  let result=replaceOnce(source,IMPORT,DATA_IMPORT);
+ result=replaceOnce(result,"value.filter(id=>typeof id==='string'&&knownIds.has(id))","value.filter(id=>typeof id==='string'&&/^csa_[A-Za-z0-9_-]{1,64}$/.test(id)).slice(0,500)");
  result=replaceOnce(result,'let favorites=readFavorites();','let favorites=readFavorites();\nlet dashboard=null;');
  result=replaceOnce(result,'document.head.append(style);','document.head.append(style,dashboardStyle);');
  result=replaceBetween(result,'function selectedGames(){','function reconcile(){',`function selectedGames(){return dashboard?.selectedGames()||[];}
 function render(){dashboard?.render();}
 function createCatalogue(){
  dashboard?.dispose();
- dashboard=createDashboard({games,createCard:cardFor,openDetails,getFavorites:()=>favorites,source:CATALOG_RELEASE,loadError:catalogueLoadError});
+ dashboard=createDashboard({createCard:cardFor,openDetails,getFavorites:()=>favorites,source:CATALOG_RELEASE});
  return dashboard.element;
 }
 `);

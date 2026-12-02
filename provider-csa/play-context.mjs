@@ -1,4 +1,5 @@
 import {providerRequest,ProviderError} from './api.mjs';
+import {walletBackend} from './wallet-backend.mjs';
 const json=async response=>{try{return await response.json();}catch{throw new ProviderError('PLAYER_SESSION_UNAVAILABLE',503);}};
 export async function playerSession(request,previous,env,ctx){
  const result=await previous.fetch(new Request(new URL('/api/machine-session',request.url),{headers:request.headers}),env,ctx);
@@ -15,7 +16,7 @@ export async function walletReadiness(env,origin,{provider=providerRequest,fetch
  // Readiness does not create a player, session, transfer or wager.
  const results=await Promise.allSettled([
   provider(env,'GET','/v1/account'),
-  (async()=>{if(!env.CSA_WALLET_ORIGIN)return null;const target=new URL('/health',env.CSA_WALLET_ORIGIN);if(target.protocol!=='https:')return null;const r=await fetcher(target,{redirect:'error',signal:AbortSignal.timeout(4000)});if(!r.ok)return null;return r.json();})()
+  (async()=>{const r=await walletBackend(env,'/health',{},fetcher);if(!r.ok)return null;return r.json();})()
  ]);
  const account=results[0].status==='fulfilled'?results[0].value:null;
  const health=results[1].status==='fulfilled'?results[1].value:null;

@@ -1,0 +1,201 @@
+{
+  "schema": "csa-public-paged-dashboard-qa-v1",
+  "at": "2026-12-02T03:07:44.527Z",
+  "checks": [
+    {
+      "name": "mobile: first48 actual games and exact11913 total with no full-catalogue request",
+      "passed": true
+    },
+    {
+      "name": "mobile: pagination appends48 and retains existing image/card nodes",
+      "passed": true
+    },
+    {
+      "name": "mobile: skipped off-screen cards keep their aspect ratio when scrolled into view",
+      "passed": true
+    },
+    {
+      "name": "mobile: search uses server paging; original modal and Play route are retained",
+      "passed": true
+    },
+    {
+      "name": "mobile: My Games retrieves saved off-page identities and preserves them after reload",
+      "passed": true
+    },
+    {
+      "name": "mobile: actual studio/category counts and reset work across remote queries",
+      "passed": true
+    },
+    {
+      "name": "mobile: aborted older search cannot overwrite latest visible result",
+      "passed": true
+    },
+    {
+      "name": "mobile: unchanged cached revalidation keeps card focus and DOM identity",
+      "passed": true
+    },
+    {
+      "name": "mobile: public cache is bounded and contains no account/contact/token/balance state",
+      "passed": true
+    },
+    {
+      "name": "mobile: API loss shows only cached public games and an explicit offline connection state",
+      "passed": true
+    },
+    {
+      "name": "mobile: responsive geometry, deferred image requests, zero page errors",
+      "passed": true
+    },
+    {
+      "name": "desktop: first48 actual games and exact11913 total with no full-catalogue request",
+      "passed": true
+    },
+    {
+      "name": "desktop: pagination appends48 and retains existing image/card nodes",
+      "passed": true
+    },
+    {
+      "name": "desktop: skipped off-screen cards keep their aspect ratio when scrolled into view",
+      "passed": true
+    },
+    {
+      "name": "desktop: search uses server paging; original modal and Play route are retained",
+      "passed": true
+    },
+    {
+      "name": "desktop: My Games retrieves saved off-page identities and preserves them after reload",
+      "passed": true
+    },
+    {
+      "name": "desktop: actual studio/category counts and reset work across remote queries",
+      "passed": true
+    },
+    {
+      "name": "desktop: aborted older search cannot overwrite latest visible result",
+      "passed": true
+    },
+    {
+      "name": "desktop: unchanged cached revalidation keeps card focus and DOM identity",
+      "passed": true
+    },
+    {
+      "name": "desktop: public cache is bounded and contains no account/contact/token/balance state",
+      "passed": true
+    },
+    {
+      "name": "desktop: API loss shows only cached public games and an explicit offline connection state",
+      "passed": true
+    },
+    {
+      "name": "desktop: responsive geometry, deferred image requests, zero page errors",
+      "passed": true
+    },
+    {
+      "name": "no first-visit cached catalogue means honest unavailable state rather than fabricated old games",
+      "passed": true
+    },
+    {
+      "name": "paged slow-network initial catalogue transfer is reduced by at least90percent and tap selection paints before the remote response",
+      "passed": true
+    }
+  ],
+  "productionFinancialCalls": 0,
+  "liveProviderCalls": 0,
+  "externalImageCalls": 0,
+  "limits": [
+    "Controlled existing-shell fixture with labelled image fixtures; no production account or financial operation.",
+    "Slow-network values below measure the catalogue component, not all historical production application assets.",
+    "Offline check simulates catalogue API loss with shell assets available; it does not claim first-visit offline application support."
+  ],
+  "performance": {
+    "network": {
+      "latencyMs": 300,
+      "downloadBytesPerSecond": 128000,
+      "cpuSlowdown": 4,
+      "jsonCompression": "gzip for both baseline and paged responses"
+    },
+    "runs": [
+      {
+        "mode": "baseline",
+        "timing": {
+          "shellMs": 4649.700000001118,
+          "cardsMs": 4650.4000000003725,
+          "shellPaintMs": 4658.800000000745
+        },
+        "resources": [
+          {
+            "name": "https://127.0.0.1:4183/api/csa/dashboard-catalog",
+            "encodedBodySize": 317450,
+            "decodedBodySize": 4037470,
+            "duration": 2882.7000000011176
+          }
+        ],
+        "network": [
+          {
+            "url": "https://127.0.0.1:4183/api/csa/dashboard-catalog",
+            "receivedBytes": 4037470,
+            "payloadBytes": 317450,
+            "rawPayloadBytes": 4037470,
+            "contentEncoding": "gzip",
+            "receivedEncodedBytes": 317450
+          }
+        ],
+        "loadedCards": 48,
+        "unavailable": false,
+        "pendingAfterTap": false,
+        "wallMs": 4911,
+        "tap": null
+      },
+      {
+        "mode": "paged",
+        "timing": {
+          "shellMs": 1280.9000000003725,
+          "shellPaintMs": 1307.5999999996275,
+          "cardsMs": 1790
+        },
+        "resources": [
+          {
+            "name": "https://127.0.0.1:4183/api/csa/lobby?offset=0&filter=all",
+            "encodedBodySize": 3360,
+            "decodedBodySize": 27052,
+            "duration": 409.2999999988824
+          }
+        ],
+        "network": [
+          {
+            "url": "https://127.0.0.1:4183/api/csa/lobby?offset=0&filter=all",
+            "receivedBytes": 27052,
+            "payloadBytes": 3360,
+            "rawPayloadBytes": 27052,
+            "contentEncoding": "gzip",
+            "receivedEncodedBytes": 3360
+          },
+          {
+            "url": "https://127.0.0.1:4183/api/csa/lobby?offset=0&studio=smartsoft&filter=all",
+            "receivedBytes": 0
+          }
+        ],
+        "loadedCards": 48,
+        "unavailable": false,
+        "pendingAfterTap": true,
+        "wallMs": 2175,
+        "tap": {
+          "milliseconds": 9.5,
+          "selected": "true"
+        }
+      }
+    ],
+    "baselineCommit": "71483ad",
+    "baselineTimedOut": false,
+    "rawCatalogueBytesBefore": 4037470,
+    "rawCatalogueBytesAfter": 27052,
+    "catalogueBytesBefore": 317450,
+    "catalogueBytesAfter": 3360,
+    "reductionPercent": 98.94
+  },
+  "passed": true,
+  "passedChecks": 24,
+  "../dashboard-patch.mjs": "a288089928aa3c29cff9f791ecff07f58979d4d64fbec96a322d82e1baf4e05a",
+  "../client/dashboard-r3.mjs": "42d1d0d81c5598f471bf1c43fe31a4f45c32725e688a23b9aa1e8adb3c1d1f12",
+  "../client/dashboard-r3.css": "504a3babc52483ef3dff96887ac64e7cf719688808d2dde5e41105278a59f2b2"
+}

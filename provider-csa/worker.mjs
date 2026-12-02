@@ -1,19 +1,21 @@
 import {providerRequest,ProviderError,launchUrl} from './api.mjs';
 import {playContext,walletReadiness} from './play-context.mjs';
+import {readCatalogue as catalog,lobbyPage,invalidateCatalogue} from './catalogue.mjs';
+import {handleRequestGate} from './security/gate.mjs';
+import {walletBackend} from './wallet-backend.mjs';
 import {assets} from './assets.mjs';
 import {patchDashboardSource} from './dashboard-patch.mjs';
 import {patchWithdrawalUi} from './withdrawal-code/ui-patch.mjs';
 import {createWithdrawalBridgeHandler} from './withdrawal-code/durable-bridge.mjs';
 const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
-async function catalog(env){const value=await env.SSG_OFFICIAL_REFERENCES.get('csa/catalog-v1',{type:'json'});if(!value?.games?.length)throw new ProviderError('CATALOGUE_UNAVAILABLE',503);return value;}
 export async function refreshCatalog(env){
  const [catalogue,studios]=await Promise.all([providerRequest(env,'GET','/v1/games'),providerRequest(env,'GET','/v1/studios')]);
  if(!Array.isArray(catalogue.games)||!catalogue.games.length||!Array.isArray(studios.studios))throw new ProviderError('CATALOGUE_INVALID');
  const games=catalogue.games.filter(g=>typeof g.game_id==='string'&&typeof g.name==='string'&&typeof g.studio==='string'&&g.images&&typeof g.images==='object');
  if(games.length!==catalogue.games.length||new Set(games.map(g=>g.game_id)).size!==games.length)throw new ProviderError('CATALOGUE_INVALID');
  const value={games,studios:studios.studios,updated_at:new Date().toISOString()};
- await env.SSG_OFFICIAL_REFERENCES.put('csa/catalog-v1',JSON.stringify(value));
+ await env.SSG_OFFICIAL_REFERENCES.put('csa/catalog-v1',JSON.stringify(value));invalidateCatalogue(env.SSG_OFFICIAL_REFERENCES);
  return {games:games.length,studios:studios.studios.length,updated_at:value.updated_at};
 }
 export function installCsa(previous){
@@ -21,6 +23,8 @@ export function installCsa(previous){
  return {...retained,async fetch(request,env,ctx){
   if(env.PORTAL!=='player')return previous.fetch(request,env,ctx);
   const url=new URL(request.url),path=url.pathname,read=['GET','HEAD'].includes(request.method);
+  if(url.hostname==='gate'||path==='/api/csa/security-check')return handleRequestGate(request,env);
+  if(env.SECURITY_ENFORCE==='true'&&(path.startsWith('/api/')||/^\/games\//.test(path))){const checked=await handleRequestGate(request,env);if(checked.status!==204)return checked;}
   if(path==='/_csa/presentation'&&request.method==='POST'){
    const source=await request.text();if(source.length>524288)return json({error:'BODY_TOO_LARGE'},413);
    const target=url.searchParams.get('path'),lobby='/zplay-player-20261119-play-now-r1/lobby.mjs',apps=['/zplay-player-20261119-play-now-r1/player-app.mjs','/assets/agent-reference-v2134.js'];
@@ -30,7 +34,7 @@ export function installCsa(previous){
     if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchWithdrawalUi(source),{headers});}
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
-    return new HTMLRewriter().on('script[src]',{element(e){try{const p=new URL(e.getAttribute('src'),request.url).pathname;if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261202-r3');}catch{}}}).transform(new Response(source,{headers}));
+    return new HTMLRewriter().on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=fast-20261202-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=fast-20261202-r1\">',{html:true});}}).on('script[src]',{element(e){try{const p=new URL(e.getAttribute('src'),request.url).pathname;if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261202-fast-r1');}catch{}}}).transform(new Response(source,{headers}));
    }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
   }
   if(path==='/_csa/patch-app'&&request.method==='POST'){
@@ -56,6 +60,9 @@ export function installCsa(previous){
   }
   if(path.startsWith('/api/csa/')){
    try{
+    if(path==='/api/csa/wallet-status'&&request.method==='GET'){
+     try{const r=await walletBackend(env,'/health'),b=await r.json();const ready=r.ok&&b.service==='superwin-csa-wallet'&&b.walletReady===true&&b.currency==='ETB';return json({currency:'ETB',walletReady:ready},ready?200:503);}catch{return json({currency:'ETB',walletReady:false},503);}
+    }
     if(path==='/api/csa/refresh'){
      if(request.method!=='POST'||!env.CSA_REFRESH_SECRET)return json({error:'NOT_FOUND'},404);
      const offered=request.headers.get('X-Csa-Refresh-Token')||'';
@@ -66,14 +73,15 @@ export function installCsa(previous){
     }
     if(path===WALLET){
      // No browser session is needed for signed server-to-server callbacks.
-     const origin=env.CSA_WALLET_ORIGIN;if(!origin)return json({status:'ERROR'});
-     const target=new URL(origin);if(target.protocol!=='https:')return json({status:'ERROR'});
      try{
-      const r=await fetch(new Request(new URL(WALLET,target),request),{redirect:'error',signal:AbortSignal.timeout(7500)});if(!r.ok)return json({status:'ERROR'});
+      const r=await walletBackend(env,WALLET,request);if(!r.ok)return json({status:'ERROR'});
       const body=await r.json();if(!['OK','INSUFFICIENT_FUNDS','ERROR'].includes(body?.status))return json({status:'ERROR'});
       if((body.status==='OK'||body.balance!==undefined)&&(!Number.isSafeInteger(body.balance)||body.balance<0))return json({status:'ERROR'});
       return json({status:body.status,...(body.balance!==undefined?{balance:body.balance}:{})});
      }catch{return json({status:'ERROR'});}
+    }
+    if(request.method==='GET'&&path==='/api/csa/lobby'){
+     const c=await catalog(env);return json(lobbyPage(c,url));
     }
     if(request.method==='GET'&&path==='/api/csa/games'){
      const c=await catalog(env),studio=url.searchParams.get('studio')||'',category=url.searchParams.get('category')||'',q=(url.searchParams.get('q')||'').slice(0,100).toLowerCase();
@@ -104,7 +112,7 @@ export function installCsa(previous){
      const probe=await previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:request.headers}),env,ctx);
      const session=await probe.json().catch(()=>({}));if(!probe.ok||session.authenticated!==true)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
      const readiness=await walletReadiness(env,url.origin);if(!readiness.ready)return json({error:readiness.reason},readiness.reason==='PROVIDER_CREDIT_REQUIRED'?402:503);
-     const profileResponse=await fetch(new Request(new URL('/api/csa/session',env.CSA_WALLET_ORIGIN),{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:url.origin,'content-type':'application/json'},body:'{}'}),{redirect:'error'});
+     const profileResponse=await walletBackend(env,'/api/csa/session',{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:url.origin,'content-type':'application/json'},body:'{}'});
      const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE'},profileResponse.ok?422:profileResponse.status);
      Object.assign(payload,{player_id:profile.player_id,email:profile.email,phone:profile.phone,...(profile.country?{country:profile.country}:{})});
      const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB',game_name:g.name.trim()});

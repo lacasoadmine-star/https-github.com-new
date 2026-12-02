@@ -6,9 +6,32 @@ The 2 December instruction supersedes the earlier combined catalogue: **only the
 
 The existing original card/detail/favourites/Play Now functions serve distinct `csa_` routes. The revised presentation has All Games/My Games, actual provider artwork, a swipeable feature panel, category circles, studio counts, search, favourites and48-card incremental rendering. It admits62 studios, including70 SmartSoft entries, according to the authenticated catalogue. Some provider genre labels are inaccurate (including SmartSoft slots categorised as crash); they have not been silently guessed or advertised as independently verified.
 
-The supplied video exceeds the32MiB attachment transfer limit and was not viewed. User screenshots and the real existing shell were used as visual references. No invented prize, winner or likes statistics were added.
+The older supplied video exceeded the32MiB attachment transfer limit and was not viewed. The two newer recordings (18.79seconds and23.04seconds,1080×2340, neither with an audio stream) were downloaded and their frames inspected alongside the screenshots and existing shell. No invented prize, winner or likes statistics were added.
 
-## Live release
+## Current live state — 2 December 2026, after provider funding
+
+The provider account is active with **202USD** credit, default ETB currency and the exact existing callback URL. Funding is confirmed; do not ask for another provider top-up. The authenticated balance visible in the owner's screenshot is the existing account wallet; it has not been transferred or recreated by this work.
+
+- Player499 `4e4e1a12-73ee-4618-9e80-55b3c9ffa58e`, deployment `3bb0c5be-560d-4420-afb2-aed9e655b642`.
+- Agent50 `2986c892-4e4c-41d6-88b1-e7d2e758f53c`, deployment `40de1447-daad-437a-9d95-581f3a6ac947`.
+- Provider10 `ff20139e-4868-44fa-89f7-a2ce064d2c0a`, deployment `8a2ff7b2-0b6b-404c-bb97-19d5069ead3a`.
+- Private Cloudflare wallet1 `2d9be966-9c6f-4c81-bebf-58ca9e7ef303`. Public and preview routes are disabled. Its named `CsaWallet` entrypoint receives requests and provider credentials only through the Provider's account-owned `CSA_WALLET` service binding. This adds no dashboard, player balance, financial store or second active Play flow.
+
+The current active callback path is Player `/api/csa/wallet` → Provider → private Cloudflare wallet → **existing** `sw_rebuild` PostgreSQL wallets/transfers/ledger. The old Railway-origin fallback exists only for deployments without the private binding; this deployment has the binding and uses only Cloudflare RPC. Browser identity still comes from the original Player session; callback identity still uses the provider raw-body HMAC and an account-scoped database mapping. No production money movement or CSA schema migration has occurred.
+
+**Real play remains blocked by infrastructure access.** A fresh minimal dedicated Railway Function creation again returned `Your trial has expired. Please select a plan to continue using Railway.` The paid202USD is provider credit, not a Railway hosting subscription. The existing Postgres service is healthy but **private-network only**, with **no TCP proxy**, no `DATABASE_PUBLIC_URL` variable, and OAuth-redacted connection variables. The Cloudflare wallet therefore has no `DATABASE_URL` secret and correctly reports unready. Earlier conversational instructions to simply copy `DATABASE_PUBLIC_URL` were premature; that public connection does not exist in this deployment. A database password was not reset, extracted through another channel, guessed or embedded in a client. The existing database was not restarted or exposed publicly.
+
+There are two possible infrastructure prerequisites, not two simultaneous player wallets: enable an active Railway plan so the prepared CSA-only Function can use the existing private DB references; or provide an authorized externally reachable, TLS-verified connection to that same canonical DB for the prepared Cloudflare wallet. Current tools cannot complete either missing account/network prerequisite. `/api/csa/wallet-status` returns503 with `walletReady:false`; it never claims readiness from funding alone. Profile email/international phone requirements and actual real-provider launch/ETB settlement still need validation after connectivity succeeds.
+
+### Faster existing dashboard and request security
+
+The same All Games dashboard fetches48 real rows through `/api/csa/lobby`, searching/filtering all11,913 on the server. It no longer waits for a7.37MB full-catalogue response. Public-only page caching is bounded to6 pages/480KB/24hours; no account, cookie, balance, contact or launch state is stored in it. Search cancels stale requests, controls paint immediately, load-more appends stable cards and offscreen artwork loads on demand. Original detail/favourites/Play functions are unchanged. Controlled gzip slow-network comparison reduced catalogue bytes98.94% (317,450→3,360); this is a component fixture measurement, not production Core Web Vitals. Live phone/desktop checks confirm exact total,48 initial cards, original `/games/csa_69562` Play link and no full-catalogue request. See `qa/artifacts/dashboard-fast-report.json` and `evidence/live-fast-dashboard.json`.
+
+Cloudflare Intel Read-only reputation checks block positively classified VPN/Tor/proxy/abuse IPs; origin checks and persistent per-IP rate limits protect the existing Player and Agent routes. A live actual-edge check returned204 before enforcement was activated. No ASN/country guessing is used. Known classifications are cached, cold requests coalesce, and24-hour inactivity alarms remove stored guard state. The CSA signed financial callback bypasses visitor network/rate checks so settlement can continue, while its downstream HMAC/account/idempotency checks remain mandatory. Narrow server-signed GET proofs permit only the original authenticated `/api/me` and `/api/machine-session` reads. No100%VPN or unbreakable-security claim is made. `security/README.md` documents limits and outage handling.
+
+All original Player19/Agent4 bindings, static assets, exports, entry modules and compatibility settings were checked unchanged before activation. The multipart upload replaced only each task-owned wrapper:437 other Player modules and5 other Agent modules were streamed intact. The Player wrapper is1,118bytes.111 source/protocol/runtime/database checks passed, including actual isolated workerd private RPC/SQLite and19 real disposable PostgreSQL cases.24 controlled dashboard browser checks had already passed. No production wager, debit, credit or withdrawal was made.
+
+## Earlier release history
 
 - Player498 `bddf56b0-4510-44a4-b659-363cb238aaee`, deployment `138a9ad0-908b-4063-9e1f-3e04e40a4756` at100%.
 - Agent49 `4a7a4c4b-0ede-4e5c-bc56-37e0b3682ad6`, deployment `e2a72a88-7511-4482-a4c2-3ea6694ce2fe` at100%.

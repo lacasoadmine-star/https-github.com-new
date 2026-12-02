@@ -1,0 +1,6 @@
+import test from'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';import{Miniflare}from'../withdrawal-code/node_modules/miniflare/dist/src/index.js';
+const script=await readFile(new URL('release/csa-wallet-cloudflare-r1.mjs',import.meta.url),'utf8');
+test('actual workerd boots the pg bundle and carries private RPC credentials without a public wallet listener',async()=>{
+ const mf=new Miniflare({workers:[{name:'caller',modules:true,compatibilityDate:'2026-08-06',serviceBindings:{WALLET:{name:'wallet',entrypoint:'CsaWallet'}},script:`export default{fetch(request,env){return env.WALLET.handle(request,{keyId:'fixture-key',secret:'fixture-secret',origin:'https://player.example'});}}`},{name:'wallet',modules:true,script,compatibilityDate:'2026-08-06',compatibilityFlags:['nodejs_compat']}]});
+ try{const health=await mf.dispatchFetch('https://wallet/health');assert.equal(health.status,503);assert.deepEqual(await health.json(),{service:'superwin-csa-wallet',walletReady:false,currency:'ETB'});const callback=await mf.dispatchFetch('https://wallet/api/csa/wallet',{method:'POST',body:'{}'});assert.deepEqual(await callback.json(),{status:'ERROR'});const direct=await(await mf.getWorker('wallet')).fetch('https://wallet/health');assert.equal(direct.status,404);}finally{await mf.dispose();}
+});

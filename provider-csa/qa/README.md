@@ -1,3 +1,24 @@
+# Paged dashboard performance and interaction checks — current
+
+The current dashboard requests only48 public game DTOs at a time from `/api/csa/lobby`. It does not download all11,913 records before mounting. The existing card, detail, favourite action and Play Now route functions are retained. Saved game IDs remain valid across pages; all displayed records still require an actual admitted CSA ID.
+
+```sh
+node --test provider-csa/qa/dashboard-patch.test.mjs
+CSA_DASHBOARD_QA_PORT=4183 node provider-csa/qa/dashboard-fixture-server.mjs
+# Separate terminal:
+node provider-csa/qa/dashboard-fast-browser-check.mjs
+```
+
+The fixture uses only loopback and explicitly labelled image/control fixtures. It includes the prior public presentation source from commit71483ad under `fixtures/dashboard-speed-baseline/` to make the before/after comparison reproducible. The baseline is served only when the QA cookie requests it; it is not part of the production bundle. Both old full JSON and new paged JSON use gzip when requested by Chromium. The controlled comparison applies300ms latency,128KB/s download and4x CPU throttling to the catalogue component; it does not represent the complete production app or a field Core Web Vitals score. The report records compressed payload and received bytes alongside decoded size and observed shell/card timing.
+
+The browser suite checks actual page requests, original detail/Play routing, append-only48+48 pagination, remote studio/category/search counts, delayed-response cancellation, off-page favourites surviving reload, precise catalogue-only cache bounds, API-offline messages and responsive mobile/desktop geometry. Only public catalogue pages/metadata are cached (six entries, at most480KB, one-day expiry). It caches no login, balance, wallet movement or session. The offline case assumes the shell is available and the catalogue API is unreachable; it does not claim an offline first visit or offline betting. Images outside the viewport remain deferred.
+
+Current evidence: `artifacts/dashboard-fast-report.json` and `dashboard-fast-*.png`. These are controlled component results. Production artwork/network and real financial acceptance must be checked separately by the parent release.
+
+---
+
+The earlier sections below describe historical presentations and their retained evidence, not the current entry point.
+
 # CSA existing-dashboard browser checks
 
 The current accepted integration uses `dashboard-patch.mjs` to extend the original All Games catalogue, card renderer, detail dialog and Play Now links. It adds no separate gallery or dashboard section. The patched source counts all 11,913 new provider games and all 74 retained entries, renders 96 at a time, and resets pagination on the existing search/filter controls.
