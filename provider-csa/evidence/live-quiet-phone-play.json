@@ -1,0 +1,72 @@
+{
+  "at": "2026-12-02T20:26:28.323Z",
+  "pages": [
+    {
+      "viewport": "mobile",
+      "initialCards": 48,
+      "total": 11913,
+      "firstCardsMs": 2174,
+      "solePlayRoute": "/games/csa_58051",
+      "guestSignInOnly": true,
+      "extraProfileForm": false,
+      "extraWarningProse": false,
+      "pageErrors": [],
+      "calls": [
+        {
+          "path": "/api/csa/lobby",
+          "method": "GET"
+        },
+        {
+          "path": "/api/csa/lobby",
+          "method": "GET"
+        },
+        {
+          "path": "/api/csa/play-context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "initialCards": 48,
+      "total": 11913,
+      "firstCardsMs": 3127,
+      "solePlayRoute": "/games/csa_58051",
+      "guestSignInOnly": true,
+      "extraProfileForm": false,
+      "extraWarningProse": false,
+      "pageErrors": [],
+      "calls": [
+        {
+          "path": "/api/csa/lobby",
+          "method": "GET"
+        },
+        {
+          "path": "/api/csa/lobby",
+          "method": "GET"
+        },
+        {
+          "path": "/api/csa/play-context",
+          "method": "GET"
+        }
+      ]
+    }
+  ],
+  "productionMoneyMovements": 0,
+  "authenticatedGameVerified": false,
+  "passed": true,
+  "providerVersion": "8f80d7bc-bc55-477c-8f20-45cf311a57ef",
+  "providerDeployment": "8abfe6cb-d709-4e2f-8846-42aded7350cb",
+  "railwayDeployment": "157bb052-e634-4fcd-badc-cae55278791f",
+  "realSessionObserved": {
+    "at": "2026-12-02T20:13:24.562Z",
+    "status": 200,
+    "code": "ETB_SESSION_CREATED"
+  },
+  "laterProviderRefusal": {
+    "at": "2026-12-02T20:17:02.234Z",
+    "status": 400,
+    "code": "PLAYER_CONTACT_REQUIRED"
+  },
+  "regressionCorrected": "Version17 incorrectly removed gallery mount dependency; rolled back to16, then18 preserves it and passes live checks."
+}

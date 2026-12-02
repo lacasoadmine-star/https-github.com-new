@@ -6,7 +6,7 @@ export function observePlayResponse(request,response,env,ctx){
  const task=(async()=>{
   const body=await response.clone().json(),offered=body?.error??body?.reason;
   if(path.endsWith('/launch')&&response.ok&&body?.demo===false&&body?.currency==='ETB'){
-   await env.SSG_OFFICIAL_REFERENCES.put('csa/last-play-result-v1',JSON.stringify({at:new Date().toISOString(),route:'launch',status:response.status,code:'ETB_SESSION_CREATED'}),{expirationTtl:3600});return;
+   await env.SSG_OFFICIAL_REFERENCES.put('csa/last-play-result-v1',JSON.stringify({at:new Date().toISOString(),route:'launch',status:response.status,code:'ETB_SESSION_CREATED',...(typeof body.phone_only==='boolean'?{phoneOnly:body.phone_only}:{})}),{expirationTtl:3600});return;
   }
   if(typeof offered!=='string'||!offered)return;
   const code=/^[A-Z0-9_]{1,64}$/.test(offered)?offered:'GAME_CONNECTION_UNAVAILABLE';

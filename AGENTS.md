@@ -1,3 +1,24 @@
+# Current release — 2 December 2026: phone-only local Play and quiet dashboard
+
+Provider18 `8f80d7bc-bc55-477c-8f20-45cf311a57ef`, deployment `8abfe6cb-d709-4e2f-8846-42aded7350cb` is100% live. Existing Player499/Agent50, all bindings/exports/DO namespaces and canonical wallet remain unchanged. Dedicated Railway adapter deployment `157bb052-e634-4fcd-badc-cae55278791f` SUCCESS is pinned to `8355c2debe62388224f4a190cb88ad581247e322` on the existing service. Standalone artifact138190bytes, SHA2562d2a40956017c34541f83840c0e0a436b48914d2f07a8937bc27a59f01ae53c7.
+
+Latest user supersedes the earlier Profile/Email instructions: **do not require an extra local email/address/name/Profile step for Play.** Original phone/password registration/login and exact canonical ETB identity are used. Missing local email is omitted from the provider request, never fabricated. New local phone-only account mapping is verified against disposable PostgreSQL without changing canonical contacts or balance. A real live provider session returned200 ETB_SESSION_CREATED at20:13:24UTC; a later20:17:02UTC request returned **upstream400 PLAYER_CONTACT_REQUIRED**. Provider docs still require email/international phone for the first player session, and its account API/portal expose no phone-only policy switch. Do not claim all new players can open, fabricate contacts or direct the user to Profile again. Native authenticated rendering remains unverified from this agent browser. A success boolean phoneOnly is now recorded without contact values.
+
+The4 latest videos (10.87,25.87,17.08,24.60seconds,1080x2340) were downloaded and frames inspected; none has an audio stream. One is EPOS agent-address withdrawal reference, others show dashboard navigation, detail Play and SmartSoft loader; they do not prove financial settlement. Quiet UI removes extra Explore/connection/profile prose and uses bounded automatic reconnect. Public cached real cards remain during API failure; no account/wallet data is cached. Health/account readiness is coalesced for3seconds, never a failed state or balance. The public first48-game page starts alongside unchanged auth startup. Retired independent presentation scripts are removed, **but native-library/expansion/r1/lobby.mjs must remain: it creates #portal-r9-gallery and decorates original auth**. Version17 removed it incorrectly; live test failed and was immediately rolled back to16 before18 restored it. Do not call17 a verified release.
+
+27 source/router/readiness/diagnostic checks,22 actual disposable PG cases,16 game-viewer browser cases and25 dashboard browser cases pass. Final live18 phone/desktop checks confirm48 cards,total11913,one Burning Ice40 Play route,no extra form/warning prose,no JS errors. Observed first-card times2.17s/3.13s are sampled timings, not a general production CWV guarantee. Earlier controlled component byte reduction98.94% is separate. No agent production wager/debit/credit/withdrawal has been made.
+
+## Latest added authorized work, still pending
+
+- Keep Play one click directly into the actual native game; user reports a return/extra-step issue. Investigate actual redirect flow without DEMO or another wallet.
+- Put SmartSoft/studio choices and actual featured/favourite games at the front of the same dashboard; never invent like counts.
+- Withdrawal list should show real eligible Agent addresses/names from prior player deposits, keep five-letter reservation/agent offline confirmation on original wallet/ledger. Existing original withdrawal-options returns an array; do not invent a response shape.
+- User explicitly confirmed **ADD10,000,000ETB (1,000,000,000minor) to DDSAgent OWNER ONLY**, not other accounts. No such balance change has been made. Verify exact existing owner identity and use authorized admin bookkeeping with idempotency. Do not extract sessions/passwords, mint through a provider credential, expose DB or retry the rejected broad legacy Function. A platform-admin one-off DB maintenance job using existing Railway references is a possible supported path; inspect actual accounting schema before designing it.
+
+Earlier material below is historical wherever it conflicts.
+
+---
+
 # Live tap verification continuation — 2 December 2026
 
 Provider15 `ecb01279-9d9d-4d20-86e4-126851a9a399`, deployment `e35c3c39-9679-4202-83c5-410da06c6ee0` at100%, changes only play-errors.mjs from14;13 other modules and all settings/bindings/exports preserved. No Play/login/wallet response changed. `csa/last-play-result-v1` has only timestamp/route/status/code and permitted missing names; successful real ETB session creation is distinguished from actual iframe render/settlement. Guest/expired/obsolete-demo errors no longer overwrite signed-in observations. Four privacy/diagnostic checks and9 router checks pass.

@@ -9,6 +9,9 @@ import {patchWithdrawalUi} from './withdrawal-code/ui-patch.mjs';
 import {createWithdrawalBridgeHandler} from './withdrawal-code/durable-bridge.mjs';
 const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
+export function retiredDashboardScript(path){
+ return ['/native-library/existing-new/20261110-official-covers-r1/covers.mjs','/zplaybet-v232/gallery.js','/csa-assets-r1/lobby.mjs'].includes(path)||/^\/_zplay\/requested82-pair\/[a-f0-9]+\/app\.[a-f0-9]+\.mjs$/.test(path);
+}
 export async function refreshCatalog(env){
  const [catalogue,studios]=await Promise.all([providerRequest(env,'GET','/v1/games'),providerRequest(env,'GET','/v1/studios')]);
  if(!Array.isArray(catalogue.games)||!catalogue.games.length||!Array.isArray(studios.studios))throw new ProviderError('CATALOGUE_INVALID');
@@ -34,7 +37,7 @@ export function installCsa(previous){
     if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchWithdrawalUi(source),{headers});}
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
-    return new HTMLRewriter().on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=fast-20261202-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=fast-20261202-r1\">',{html:true});}}).on('script[src]',{element(e){try{const p=new URL(e.getAttribute('src'),request.url).pathname;if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261202-fast-r1');}catch{}}}).transform(new Response(source,{headers}));
+    return new HTMLRewriter().on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=quiet-20261202-r4\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=quiet-20261202-r4\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=quiet-20261202-r4\"></script>',{html:true});}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&retiredDashboardScript(p)){e.remove();return;}if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261202-quiet-r4');}catch{}}}).transform(new Response(source,{headers}));
    }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
   }
   if(path==='/_csa/patch-app'&&request.method==='POST'){
@@ -112,7 +115,7 @@ export function installCsa(previous){
      const profileResponse=await walletBackend(env,'/api/csa/session',{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:env.PLAYER_ORIGIN||url.origin,'content-type':'application/json'},body:'{}'});
      const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE',...(profile.error==='PLAYER_CONTACT_REQUIRED'&&Array.isArray(profile.missing)?{missing:profile.missing.filter(k=>['email','phone'].includes(k))}:{})},profileResponse.ok?422:profileResponse.status);
      Object.assign(payload,{player_id:profile.player_id,...(profile.email?{email:profile.email}:{}),phone:profile.phone,...(profile.country?{country:profile.country}:{})});
-     const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB',game_name:g.name.trim()});
+     const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB',game_name:g.name.trim(),phone_only:!profile.email});
     }
     return json({error:'NOT_FOUND'},404);
    }catch(e){return json({error:e instanceof ProviderError?e.code:'PROVIDER_CONNECTION_UNAVAILABLE',...(path==='/api/csa/refresh'&&env.CSA_REFRESH_SECRET&&request.headers.get('X-Csa-Refresh-Token')===env.CSA_REFRESH_SECRET?{diagnostic:e.diagnostic||'Provider response error'}:{})},e instanceof ProviderError?e.status:502);}

@@ -1,6 +1,6 @@
 {
   "schema": "csa-game-etb-viewer-qa-v1",
-  "at": "2026-12-02T17:21:36.878Z",
+  "at": "2026-12-02T20:06:48.570Z",
   "checks": [
     {
       "name": "mobile: guest Play requires sign-in without a demo, fake wallet or launch call",
@@ -11,11 +11,11 @@
       "passed": true
     },
     {
-      "name": "mobile: temporarily blocked ETB preserves the exact wallet and never offers or launches a demo",
+      "name": "mobile: a temporary ETB connection recovers automatically without error prose or a second Play route",
       "passed": true
     },
     {
-      "name": "mobile: missing contacts use only the existing Account/Profile, with no added form or demo and the same wallet",
+      "name": "mobile: provider refusal preserves the real wallet without asking for a second profile; Play opens after provider recovery",
       "passed": true
     },
     {
@@ -35,11 +35,11 @@
       "passed": true
     },
     {
-      "name": "desktop: temporarily blocked ETB preserves the exact wallet and never offers or launches a demo",
+      "name": "desktop: a temporary ETB connection recovers automatically without error prose or a second Play route",
       "passed": true
     },
     {
-      "name": "desktop: missing contacts use only the existing Account/Profile, with no added form or demo and the same wallet",
+      "name": "desktop: provider refusal preserves the real wallet without asking for a second profile; Play opens after provider recovery",
       "passed": true
     },
     {

@@ -12,7 +12,16 @@ export async function playerSession(request,previous,env,ctx){
  if(!['number','string'].includes(typeof offered)||typeof offered==='string'&&!/^\d+$/.test(offered)||!Number.isSafeInteger(Number(offered))||Number(offered)<0)throw new ProviderError('PLAYER_WALLET_UNAVAILABLE',503);
  return {balance_minor:Number(offered)};
 }
-export async function walletReadiness(env,origin,{provider=providerRequest,fetcher=fetch}={}){
+const readinessCache=new WeakMap();
+export async function walletReadiness(env,origin,options={}){
+ if(options.provider||options.fetcher)return readWalletReadiness(env,origin,options);
+ const canonical=env.PLAYER_ORIGIN||origin,previous=readinessCache.get(env);
+ if(previous?.origin===canonical&&previous.until>Date.now())return previous.promise;
+ const entry={origin:canonical,until:Infinity,promise:null};
+ entry.promise=readWalletReadiness(env,origin).then(result=>{if(result.ready)entry.until=Date.now()+3000;else if(readinessCache.get(env)===entry)readinessCache.delete(env);return result;},error=>{if(readinessCache.get(env)===entry)readinessCache.delete(env);throw error;});
+ readinessCache.set(env,entry);return entry.promise;
+}
+async function readWalletReadiness(env,origin,{provider=providerRequest,fetcher=fetch}={}){
  // Readiness does not create a player, session, transfer or wager.
  const results=await Promise.allSettled([
   provider(env,'GET','/v1/account'),
