@@ -1,0 +1,159 @@
+{
+  "at": "2026-12-02T17:35:35.675Z",
+  "mode": "live-anonymous-original-dashboard",
+  "pages": [
+    {
+      "viewport": "mobile",
+      "actions": [
+        {
+          "text": "\u00d7",
+          "href": null,
+          "visible": true
+        },
+        {
+          "text": "\u2606Kaydi",
+          "href": null,
+          "visible": true
+        },
+        {
+          "text": "Play Now",
+          "href": "/games/csa_58051",
+          "visible": true
+        }
+      ],
+      "href": "/games/csa_58051",
+      "gameState": {
+        "urlPath": "/games/csa_58051",
+        "title": "Burning Ice 40",
+        "message": "Sign in to play with your ETB wallet.",
+        "mode": "SIGN IN",
+        "hasDemoButton": 0,
+        "visibleFrame": false,
+        "walletVisible": false,
+        "forms": 0
+      },
+      "returnPath": "/",
+      "pageErrors": [],
+      "api": [
+        {
+          "path": "/api/me",
+          "status": 401
+        },
+        {
+          "path": "/api/config",
+          "status": 200
+        },
+        {
+          "path": "/api/config",
+          "status": 200
+        },
+        {
+          "path": "/api/csa/lobby",
+          "status": 200
+        },
+        {
+          "path": "/api/csa/lobby",
+          "status": 200
+        },
+        {
+          "path": "/api/csa/play-context",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "actions": [
+        {
+          "text": "\u00d7",
+          "href": null,
+          "visible": true
+        },
+        {
+          "text": "\u2606Kaydi",
+          "href": null,
+          "visible": true
+        },
+        {
+          "text": "Play Now",
+          "href": "/games/csa_58051",
+          "visible": true
+        }
+      ],
+      "href": "/games/csa_58051",
+      "gameState": {
+        "urlPath": "/games/csa_58051",
+        "title": "Burning Ice 40",
+        "message": "Sign in to play with your ETB wallet.",
+        "mode": "SIGN IN",
+        "hasDemoButton": 0,
+        "visibleFrame": false,
+        "walletVisible": false,
+        "forms": 0
+      },
+      "returnPath": "/",
+      "pageErrors": [],
+      "api": [
+        {
+          "path": "/api/me",
+          "status": 401
+        },
+        {
+          "path": "/api/config",
+          "status": 200
+        },
+        {
+          "path": "/api/config",
+          "status": 200
+        },
+        {
+          "path": "/api/csa/lobby",
+          "status": 200
+        },
+        {
+          "path": "/api/csa/lobby",
+          "status": 200
+        },
+        {
+          "path": "/api/csa/play-context",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "productionMoneyMovements": 0,
+  "passed": true,
+  "originalLogin": {
+    "urlPath": "/",
+    "originalLoginVisible": true,
+    "fields": [
+      {
+        "name": "username",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "password",
+        "type": "password",
+        "required": true
+      }
+    ],
+    "emailInput": 0,
+    "productionMoneyMovements": 0
+  },
+  "providerVersion": "ecb01279-9d9d-4d20-86e4-126851a9a399",
+  "providerDeployment": "e35c3c39-9679-4202-83c5-410da06c6ee0",
+  "authenticatedOwnerTestVerified": false,
+  "desktopHandoffAvailable": false,
+  "note": "Live browser requests were anonymous; native real-game opening and financial settlement are not proven.",
+  "signedInServerObservation": {
+    "at": "2026-12-02T17:42:54.614Z",
+    "route": "launch",
+    "status": 422,
+    "code": "PLAYER_CONTACT_REQUIRED",
+    "missing": [
+      "email"
+    ]
+  },
+  "meaning": "Existing Player authentication and canonical phone passed; the launch adapter requires an actual valid email from the original profile. No provider session creation or native-game rendering has been observed."
+}

@@ -1,3 +1,13 @@
+# Live tap verification continuation — 2 December 2026
+
+Provider15 `ecb01279-9d9d-4d20-86e4-126851a9a399`, deployment `e35c3c39-9679-4202-83c5-410da06c6ee0` at100%, changes only play-errors.mjs from14;13 other modules and all settings/bindings/exports preserved. No Play/login/wallet response changed. `csa/last-play-result-v1` has only timestamp/route/status/code and permitted missing names; successful real ETB session creation is distinguished from actual iframe render/settlement. Guest/expired/obsolete-demo errors no longer overwrite signed-in observations. Four privacy/diagnostic checks and9 router checks pass.
+
+Actual live headless phone/desktop taps: existing dashboard → Burning Ice40 → sole Play Now → `/games/csa_58051` → guest sign-in. No demo/additional form/JS errors. Actual original Login has username/phone and password only, no email input. No authenticated cookie or production money movement. Railway remains SUCCESS b122beb3-c260-46bc-ab0f-15cc82f96c36 / source5701c03. Current external provider docs still require actual email/international phone for the first real player session. No speculative contact removal or identity substitution.
+
+The owner offered manual login but reports Desktop panel unavailable. This chat has no desktop/viewer control tool; no graphical display is running. Do not claim shared-owner browser access or a visible browser window. Provided original website Login link plus actual empty Login screenshot. The bounded live result subsequently observed an authenticated launch at17:42:54UTC:422 PLAYER_CONTACT_REQUIRED, missing email only. Original login and phone passed. Owner was directed to original Account → Profile → Email → Save → Play Now; await that actual retry, then inspect KV. No provider session/native-game render is yet proven. See `provider-csa/evidence/live-play-touch-flow.json`. No extra dashboard/overlay/wallet was built.
+
+---
+
 # Current live state — 2 December 2026, original account and real ETB only
 
 Latest user explicitly prohibits DEMO, additional forms, dashboards or overlays. All CSA Play uses **only the original Login/Register/Account/Profile and canonical ETB wallet**. Provider14 `1b4d3f76-f78d-47c1-bd36-6e68b6c2786b`, deployment `c62a4769-4599-43cc-ab55-509df69de4c6` is100% live.14 modules; only worker.mjs and assets.mjs changed from13, with12 others,15 bindings, exports and compatibility settings verified unchanged before activation. Public Provider URLs stay disabled. Player499/Agent50 are unchanged. DEMO requests return400 before session/wallet/provider access, guests must use existing Login, and Play never accepts a second profile from the client. No inline contact form was shipped.
