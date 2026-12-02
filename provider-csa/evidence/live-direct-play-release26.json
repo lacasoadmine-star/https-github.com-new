@@ -33,9 +33,22 @@
     "code": "PLAYER_CONTACT_REQUIRED"
   },
   "limitations": [
-    "The authenticated diagnostic predates this frontend deployment; no new authenticated user session was available to the agent.",
+    "Authenticated launch failure after this deployment is confirmed by an operator diagnostic and user follow-up; the agent browser remains a guest.",
     "A single browser launch removes redundant preflight; upstream contact policy has not been changed.",
     "No production wager, debit, credit or withdrawal was made.",
     "Content/v2 returns latest uploaded code; its version_id query does not select a historical version. Original modules were copied intact during upload; version metadata/runtime/bindings were compared by actual version ID."
-  ]
+  ],
+  "authenticatedDiagnosticAfterRelease": {
+    "at": "2026-12-02T22:48:57.061Z",
+    "route": "launch",
+    "status": 400,
+    "code": "PLAYER_CONTACT_REQUIRED"
+  },
+  "userVerificationAfterRelease": "User reports Play still does not enter the official native game.",
+  "walletHealthAfterRelease": {
+    "status": 200,
+    "currency": "ETB",
+    "walletReady": true
+  },
+  "authenticatedNativeGameplayPassed": false
 }
