@@ -17,7 +17,7 @@ try{
  await page.locator('.bottom-nav').getByRole('button',{name:'Popular',exact:true}).tap();
  await page.waitForFunction(()=>document.querySelector('#zplay-live-catalog').dataset.collectionMode==='casino');
  await page.evaluate(async()=>{
-  const {createDashboard}=await import('/csa-assets-r3/dashboard-r3.mjs?v=video-20261203-r12');
+  const {createDashboard}=await import('/csa-assets-r3/dashboard-r3.mjs?v=finance-20261203-r13');
   const dashboard=createDashboard({source:'remount-regression',createCard:game=>{
    const card=document.createElement('article');card.dataset.catalogGame=game.id;card.textContent=game.title;return card;
   },openDetails:()=>{},getFavorites:()=>new Set()});

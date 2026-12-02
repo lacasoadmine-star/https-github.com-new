@@ -18,7 +18,20 @@ export function patchWithdrawalUi(source){
  if((next.match(new RegExp(confirm.source,'g'))||[]).length!==1)throw Error('WITHDRAWAL_UI_CONFIRM_ANCHOR_DRIFT');
  next=next.replace(confirm,'$1"Confirm"')+'\n'+WITHDRAWAL_UI_MARKER+'\n';
  }
- return patchAgentAddressUi(next);
+ return patchAgentWithdrawalPolicy(patchAgentAddressUi(next));
+}
+
+const POLICY_MARKER='/*sw-agent-withdrawal-policy-v1*/';
+export function patchAgentWithdrawalPolicy(source){
+ if(source.includes(POLICY_MARKER))return source;
+ const fetchOptions=/const ([A-Za-z_$][\w$]*)=await ([A-Za-z_$][\w$]*)\("withdrawal-options"\)/g;
+ const selected=/\[([A-Za-z_$][\w$]*)\.name,([A-Za-z_$][\w$]*)\?\.city,\2\?\.address\]/g;
+ const choices=/\[([A-Za-z_$][\w$]*)\.name,\1\.payment\?\.city,\1\.payment\?\.address\]/g;
+ for(const [pattern,name]of[[fetchOptions,'options'],[selected,'selected-agent'],[choices,'agent-choice']])if([...source.matchAll(pattern)].length!==1)throw Error('WITHDRAWAL_POLICY_UI_ANCHOR_DRIFT: '+name);
+ return source.replace(fetchOptions,(_,rows,api)=>`const ${rows}=(await ${api}("withdrawal-options")).map(agent=>({...agent,payment:{...agent.payment,min_amount:Math.max(20000,Number.isSafeInteger(agent.payment?.min_amount)?agent.payment.min_amount:20000),max_amount:Math.min(100000000,Number.isSafeInteger(agent.payment?.max_amount)?agent.payment.max_amount:100000000)}})).filter(agent=>agent.payment.min_amount<=agent.payment.max_amount)`)
+ .replace(selected,(_,agent,payment)=>`[${agent}.username||${agent}.name,${agent}.public_id?"#"+${agent}.public_id:null,${payment}?.city,${payment}?.address]`)
+ .replace(choices,(_,agent)=>`[${agent}.username||${agent}.name,${agent}.public_id?"#"+${agent}.public_id:null,${agent}.payment?.city,${agent}.payment?.address]`)
+ +'\n'+POLICY_MARKER+'\n';
 }
 
 const ADDRESS_MARKER='/*sw-eligible-agent-address-ui-v1*/';

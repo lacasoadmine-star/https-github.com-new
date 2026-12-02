@@ -37,6 +37,36 @@ document.addEventListener('click',event=>{
   chosenCollection='casino';document.body.dataset.csaCollection='casino';event.preventDefault();event.stopImmediatePropagation();forwardingCollection=true;try{games.click();}finally{forwardingCollection=false;}window.dispatchEvent(new Event('csa-collection-select'));
  }else{chosenCollection=/GAMES$/.test(name)?'fast':null;document.body.dataset.csaCollection=chosenCollection||'';window.dispatchEvent(new Event('csa-collection-select'));}
 },true);
+export function createWinnersPanel({openDetails}){
+ const element=el('section','csa-winners');element.setAttribute('aria-label','Top Winners');
+ const tabs=el('div','csa-winner-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Winner period');
+ const rail=el('div','csa-winner-rail');rail.setAttribute('role','list');const label=el('p','csa-winner-label','Top Winners');
+ let period='month',disposed=false,controller=null,sequence=0;const cache=new Map();
+ function paint(rows=[]){
+  element.dataset.period=period;for(const button of tabs.children){button.setAttribute('aria-selected',String(button.dataset.period===period));button.tabIndex=button.dataset.period===period?0:-1;}rail.replaceChildren();
+  for(const row of rows){
+   const article=el('article','csa-winner-entry');article.setAttribute('role','listitem');const card=button('csa-winner-card',undefined,()=>openDetails(row.game,card));card.setAttribute('aria-label','Open '+row.game.title);
+   const image=el('img');image.alt=row.game.title;image.src=row.game.landscape||row.game.cover;image.loading='lazy';image.decoding='async';image.width=130;image.height=90;
+   const copy=el('span','csa-winner-copy');copy.append(el('span','csa-winner-player',row.player));const minor=BigInt(row.amount_minor),whole=(minor/100n).toLocaleString('en-US').replaceAll(',',' '),cents=minor%100n;copy.append(el('strong','csa-winner-amount',whole+(cents?'.'+String(cents).padStart(2,'0'):'')+' ETB'));
+   const time=el('time','csa-winner-time',new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',dateStyle:'short',timeStyle:'medium'}).format(new Date(row.played_at)));time.dateTime=row.played_at;copy.append(time);
+   const arrow=el('span','csa-winner-arrow');arrow.setAttribute('aria-hidden','true');const arrowIcon=icon('all');arrowIcon.firstElementChild.setAttribute('d','M5 19L19 5M5 5h14v14');arrow.append(arrowIcon);card.append(image,copy,arrow);article.append(card);rail.append(article);
+  }
+ }
+ async function load(){
+  if(disposed)return;const current=++sequence,wanted=period,stored=cache.get(period);controller?.abort();controller=null;paint(stored?.rows);if(stored&&Date.now()-stored.at<60000){element.setAttribute('aria-busy','false');return;}const activeController=new AbortController();controller=activeController;const timer=setTimeout(()=>activeController.abort(),7000);element.setAttribute('aria-busy','true');
+  try{
+   const response=await fetch('/api/csa/winners?period='+wanted,{credentials:'omit',cache:'no-store',signal:activeController.signal});if(!response.ok)throw Error('WINNERS_UNAVAILABLE');const data=await response.json();if(data?.currency!=='ETB'||data.period!==wanted||!Array.isArray(data.winners)||data.winners.length>10)throw Error('WINNERS_INVALID');
+   const rows=data.winners.flatMap(row=>{const game=publicGame(row.game);return game&&/^\d{2}\*{4}\d{3}$/.test(row.player)&&Number.isSafeInteger(row.amount_minor)&&row.amount_minor>0&&Number.isFinite(Date.parse(row.played_at))?[{player:row.player,game,amount_minor:row.amount_minor,played_at:row.played_at}]:[];});
+   if(disposed||current!==sequence)return;cache.set(wanted,{at:Date.now(),rows});paint(rows);
+  }catch{}finally{clearTimeout(timer);if(!disposed&&current===sequence)element.setAttribute('aria-busy','false');}
+ }
+ for(const[value,text]of[['month','MONTHLY'],['day','DAILY']]){const item=button('',text,()=>{period=value;void load();});item.dataset.period=value;item.setAttribute('role','tab');tabs.append(item);}
+ tabs.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();period=event.key==='Home'?'month':event.key==='End'?'day':period==='month'?'day':'month';void load();tabs.querySelector('[aria-selected=true]').focus();});
+ function refresh(){if(document.visibilityState==='visible')void load();}
+ const refreshTimer=setInterval(refresh,60000);document.addEventListener('visibilitychange',refresh);
+ element.append(tabs,label,rail);paint();queueMicrotask(()=>void load());
+ return{element,dispose(){disposed=true;sequence++;controller?.abort();clearInterval(refreshTimer);document.removeEventListener('visibilitychange',refresh);}};
+}
 export function createDashboard({createCard,openDetails:originalDetails,getFavorites,source}){
  const root=el('section','restored-catalog csa-r3');root.id='zplay-live-catalog';root.dataset.catalogSource=source;root.dataset.catalogRelease='csa-dashboard-fast-v1';root.setAttribute('aria-label','All Games');
  let view='all',category='all',studio='all',query='',filter='all',heroIndex=0,disposed=false,loading=true,rows=[],total=0,overallTotal=0,nextOffset=0,metadataSignature='',heroGames=[],fastMode=document.body.dataset.portalView==='games'&&chosenCollection!=='casino',navMode=chosenCollection,heroTimer=null,heroHeld=false,requestId=0,controller=null,timeout=null,searchTimer=null,reconnectTimer=null,reconnectAttempt=0,lastFavorites='',cache=readCache();
@@ -57,6 +87,7 @@ export function createDashboard({createCard,openDetails:originalDetails,getFavor
  let swipeStart=null,swiped=false;hero.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')swipeStart=e.clientX;});hero.addEventListener('pointerup',e=>{if(swipeStart!==null&&heroGames.length&&Math.abs(e.clientX-swipeStart)>40){heroIndex=(heroIndex+(e.clientX<swipeStart?1:-1)+heroGames.length)%heroGames.length;swiped=true;renderHero();}swipeStart=null;});hero.addEventListener('pointercancel',()=>{swipeStart=null;swiped=false;});hero.addEventListener('click',e=>{if(swiped){swiped=false;e.preventDefault();e.stopPropagation();}},true);
  const categoryRail=el('nav','csa-category-rail');categoryRail.setAttribute('aria-label','Game types');discover.append(categoryRail);
  const featured=el('section','csa-featured');featured.setAttribute('aria-label','Featured games');const featureRail=el('div','csa-feature-rail');featured.append(featureRail);discover.append(featured);
+ const winners=createWinnersPanel({openDetails});discover.append(winners.element);
  const catalogue=el('section','csa-catalogue');catalogue.setAttribute('aria-label','Browse games');collection.append(catalogue);
  const savedHeading=el('h2','csa-section-label','FAVOURITES');savedHeading.hidden=true;catalogue.append(savedHeading);
  const filters=el('nav','csa-filter-tabs');filters.setAttribute('aria-label','Browse collections');for(const[value,label]of[['all','All'],['featured','Featured'],['turbo','Turbo Games'],['card','Card Games'],['christmas','Christmas'],['slots','Slots'],['favorites','Favourites'],['new','New'],['baccarat','Baccarat'],['roulette','Roulette'],['blackjack','BlackJack'],['poker','Poker'],['table','Table Games'],['crash','Crash Games'],['live','Live Casino'],['keno','Keno']]){const b=button('',label,()=>{filter=value;startQuery();});b.dataset.catalogFilter=value;filters.append(b);}catalogue.append(filters);
@@ -121,5 +152,5 @@ export function createDashboard({createCard,openDetails:originalDetails,getFavor
  const modeObserver=new MutationObserver(()=>{const next=document.body.dataset.portalView==='games'&&navMode!=='casino';if(next!==fastMode){fastMode=next;updateControls();scheduleHero();}});modeObserver.observe(document.body,{attributes:true,attributeFilter:['data-portal-view']});
  const online=()=>{if(!disposed&&root.dataset.connection==='waiting')startQuery();};window.addEventListener('online',online);
  lastFavorites=favoriteIds().join(',');showSkeleton();updateControls();status.textContent='';root.setAttribute('aria-busy','true');queueMicrotask(()=>void loadPage(false));
- return{element:root,render,selectedGames:()=>rows.slice(),dispose(){disposed=true;stopReconnect();clearTimeout(heroTimer);modeObserver.disconnect();window.removeEventListener('csa-collection-select',selection);document.removeEventListener('visibilitychange',heroVisibility);controller?.abort();clearTimeout(timeout);clearTimeout(searchTimer);observer?.disconnect();window.removeEventListener('online',online);}};
+ return{element:root,render,selectedGames:()=>rows.slice(),dispose(){disposed=true;winners.dispose();stopReconnect();clearTimeout(heroTimer);modeObserver.disconnect();window.removeEventListener('csa-collection-select',selection);document.removeEventListener('visibilitychange',heroVisibility);controller?.abort();clearTimeout(timeout);clearTimeout(searchTimer);observer?.disconnect();window.removeEventListener('online',online);}};
 }

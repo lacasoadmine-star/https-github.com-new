@@ -1,8 +1,8 @@
 import {providerRequest,ProviderError,launchUrl} from './api.mjs';
 import {playContext,walletReadiness} from './play-context.mjs';
-import {readCatalogue as catalog,lobbyPage,invalidateCatalogue} from './catalogue.mjs';
+import {readCatalogue as catalog,lobbyPage,invalidateCatalogue,gameDto} from './catalogue.mjs';
 import {handleRequestGate} from './security/gate.mjs';
-import {walletBackend} from './wallet-backend.mjs';
+import {walletBackend,readWinnerFeed} from './wallet-backend.mjs';
 import {assets} from './assets.mjs';
 import {patchDashboardSource} from './dashboard-patch.mjs';
 import {patchWithdrawalUi} from './withdrawal-code/ui-patch.mjs';
@@ -37,7 +37,7 @@ export function installCsa(previous){
     if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchWithdrawalUi(source),{headers});}
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
-    return new HTMLRewriter().on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=video-20261203-r12\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=video-20261203-r12\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=video-20261203-r12\"></script>',{html:true});}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&retiredDashboardScript(p)){e.remove();return;}if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261203-video-r12');}catch{}}}).transform(new Response(source,{headers}));
+    return new HTMLRewriter().on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=finance-20261203-r13\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=finance-20261203-r13\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=finance-20261203-r13\"></script>',{html:true});}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&retiredDashboardScript(p)){e.remove();return;}if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261203-finance-r13');}catch{}}}).transform(new Response(source,{headers}));
    }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
   }
   if(path==='/_csa/patch-app'&&request.method==='POST'){
@@ -85,6 +85,14 @@ export function installCsa(previous){
     }
     if(request.method==='GET'&&path==='/api/csa/lobby'){
      const c=await catalog(env);return json(lobbyPage(c,url));
+    }
+    if(request.method==='GET'&&path==='/api/csa/winners'){
+     const period=url.searchParams.get('period')||'month';if(!['day','month'].includes(period)||[...url.searchParams.keys()].some(k=>k!=='period')||url.searchParams.getAll('period').length>1)return json({error:'INVALID_WINNERS_PERIOD'},400);
+     const response=await readWinnerFeed(env,period);if(!response.ok)return json({error:'WINNERS_UNAVAILABLE'},503);const data=await response.json();
+     if(data?.currency!=='ETB'||data.period!==period||!Array.isArray(data.winners)||data.winners.length>10)return json({error:'WINNERS_UNAVAILABLE'},503);
+     const c=await catalog(env),admitted=new Map(c.games.map(g=>[g.game_id,g]));
+     const winners=data.winners.flatMap(w=>{const game=admitted.get(w.game_id);return game&&typeof w.player==='string'&&/^\d{2}\*{4}\d{3}$/.test(w.player)&&Number.isSafeInteger(w.amount_minor)&&w.amount_minor>0&&typeof w.played_at==='string'&&Number.isFinite(Date.parse(w.played_at))?[{player:w.player,amount_minor:w.amount_minor,played_at:w.played_at,game:gameDto(game)}]:[];});
+     return json({currency:'ETB',period,winners});
     }
     if(request.method==='GET'&&path==='/api/csa/games'){
      const c=await catalog(env),studio=url.searchParams.get('studio')||'',category=url.searchParams.get('category')||'',q=(url.searchParams.get('q')||'').slice(0,100).toLowerCase();

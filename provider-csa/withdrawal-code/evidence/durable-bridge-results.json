@@ -1,7 +1,8 @@
 {
   "schema": "withdrawal-durable-sqlite-qa-v1",
-  "passed": 19,
+  "passed": 20,
   "cases": [
+    "200–1000000ETB boundaries apply before reserve; a500ETB wallet can withdraw500ETB with one five-letter ticket",
     "Durable SQLite bridge keeps original reserve POST exact, returns five letters and stores no raw codes",
     "twenty concurrent Confirm retries invoke original financial route once",
     "changed amount with accepted request key rejects and never repeats debit",

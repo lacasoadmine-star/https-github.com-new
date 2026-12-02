@@ -116,3 +116,22 @@ body:has(#zplay-live-catalog[data-card-layout=portrait]) #zplay-game-detail-shee
 @media(max-width:699px){#zplay-live-catalog .csa-hero-slide{height:auto;aspect-ratio:1.5}#zplay-live-catalog[data-collection-mode=fast] .csa-discover{padding-bottom:56px}}
 @keyframes csa-recorded-sheet-in{from{translate:0 32px}to{translate:0 0}}
 @media(prefers-reduced-motion:no-preference){html.csa-dashboard-r3 #zplay-game-detail-sheet[open]{animation:csa-recorded-sheet-in .2s ease-out!important}}
+
+/* Settled results: masked Player IDs and actual payouts, matching the recording. */
+#zplay-live-catalog .csa-winners{margin-top:24px;background:var(--surface);padding-bottom:20px}
+#zplay-live-catalog .csa-winner-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg)}
+#zplay-live-catalog .csa-winner-tabs button{min-height:48px;border:0;border-radius:18px 18px 0 0;background:transparent;color:#edf3f7;font-size:13px}
+#zplay-live-catalog .csa-winner-tabs button[aria-selected=true]{background:var(--surface);color:var(--green)}
+#zplay-live-catalog .csa-winner-label{margin:14px 20px 12px;color:#8596a3;font-size:12px}
+#zplay-live-catalog .csa-winner-rail{display:flex;gap:10px;overflow:auto;min-height:94px;padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+#zplay-live-catalog .csa-winner-entry{flex:0 0 81%;max-width:430px;min-width:0}
+#zplay-live-catalog .csa-winner-card{position:relative;display:flex;align-items:center;gap:12px;width:100%;height:94px;padding:9px 12px 9px 9px;border:0;border-radius:18px;background:#172b3c;color:#edf4f8;text-align:left}
+#zplay-live-catalog .csa-winner-card>img{width:31%;height:76px;object-fit:cover;border-radius:12px}
+#zplay-live-catalog .csa-winner-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:6px}
+#zplay-live-catalog .csa-winner-player{font-size:12px}#zplay-live-catalog .csa-winner-amount{font-size:17px;color:var(--green);white-space:nowrap}
+#zplay-live-catalog .csa-winner-time{font-size:11px;color:#8596a3;white-space:nowrap}
+#zplay-live-catalog .csa-winner-arrow{position:absolute;right:12px;top:8px;color:#b8c8d4;font-size:21px}
+#zplay-live-catalog[data-collection-mode=fast] .csa-winners{margin-top:56px}#zplay-live-catalog[data-collection-mode=fast] .csa-discover{padding-bottom:0}
+@media(min-width:700px){#zplay-live-catalog .csa-winner-entry{flex-basis:44%}#zplay-live-catalog .csa-winner-card{height:110px}#zplay-live-catalog .csa-winner-card>img{height:92px}#zplay-live-catalog .csa-winner-amount{font-size:21px}}
+
+#zplay-live-catalog .csa-winner-arrow svg{width:20px;height:20px}

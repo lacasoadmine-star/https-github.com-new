@@ -23,6 +23,9 @@ const server=https.createServer({key:await readFile(new URL('./fixture-key.pem',
  else if(path==='/csa-assets-r3/dashboard-r3.mjs'){body=await readFile(isBaseline&&baseline?new URL('dashboard-r3.mjs',baselineRoot):new URL('../client/dashboard-r3.mjs',root),'utf8');type='application/javascript';}
  else if(path==='/csa-assets-r3/dashboard-r3.css'){body=await readFile(isBaseline&&baseline?new URL('dashboard-r3.css',baselineRoot):new URL('../client/dashboard-r3.css',root),'utf8');type='text/css';}
  else if(path==='/api/csa/dashboard-catalog'&&isBaseline){state.catalogueRequests++;body=JSON.stringify({games});type='application/json';}
+ else if(path==='/api/csa/winners'){
+  const period=url.searchParams.get('period')||'month';body=JSON.stringify({currency:'ETB',period,winners:[{player:'10****003',amount_minor:period==='day'?50025:123456789,played_at:'2026-12-02T22:15:00.000Z',game:games.find(g=>g.title==='JetX')||games[0]}]});type='application/json';
+ }
  else if(path==='/api/csa/lobby'){
   state.catalogueRequests++;state.queries.push(Object.fromEntries(url.searchParams));const offset=Number(url.searchParams.get('offset')||0),q=(url.searchParams.get('q')||'').toLowerCase(),studio=url.searchParams.get('studio'),category=url.searchParams.get('category'),filter=url.searchParams.get('filter'),ids=new Set((url.searchParams.get('ids')||'').split(','));
   const selected=games.filter(g=>(!q||(g.title+' '+g.edition).toLowerCase().includes(q))&&(!studio||g.studio===studio)&&(!category||g.category===category)&&(filter!=='new'||g.new===true)&&(filter!=='favorites'||ids.has(g.id)));

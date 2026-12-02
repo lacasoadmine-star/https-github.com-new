@@ -1,5 +1,6 @@
 // Cloudflare Durable Object adapter. The original canonical API alone moves money.
 export const CANONICAL_API='https://zplay-rebuild-api-staging.up.railway.app';
+export const WITHDRAWAL_MIN_MINOR=20000n,WITHDRAWAL_MAX_MINOR=100000000n;
 const encoder=new TextEncoder(),decoder=new TextDecoder();
 const paths=Object.freeze({'/api/agent-withdrawal-request':'issue','/api/agent-withdrawal-lookup':'lookup','/api/agent-withdrawal-settle':'settle','/api/withdrawal-code-ticket':'ticket'});
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
@@ -19,7 +20,7 @@ async function canonical(fetcher,path,{cookie,origin,body}={}){
  if(response.status>=300&&response.status<400)throw error('CANONICAL_REDIRECT_REFUSED',503);
  let result;try{result=await response.json();}catch{throw error('CANONICAL_RESPONSE_UNREADABLE',503);}return {ok:response.ok,status:response.status,result};
 }
-function keyBody(body){if(typeof body.key!=='string'||!/^[A-Za-z0-9_-]{8,128}$/.test(body.key)||typeof body.agent_id!=='string'||!body.agent_id||body.agent_id.length>200||typeof body.amount!=='string'||!/^\d{1,12}(?:\.\d{1,2})?$/.test(body.amount))throw error('INVALID_WITHDRAWAL_REQUEST',422);return {amount:body.amount,agent_id:body.agent_id,key:body.key};}
+function keyBody(body){if(typeof body.key!=='string'||!/^[A-Za-z0-9_-]{8,128}$/.test(body.key)||typeof body.agent_id!=='string'||!body.agent_id||body.agent_id.length>200||typeof body.amount!=='string'||!/^\d{1,12}(?:\.\d{1,2})?$/.test(body.amount))throw error('INVALID_WITHDRAWAL_REQUEST',422);const amount=BigInt(amountMinor(body.amount));if(amount<WITHDRAWAL_MIN_MINOR||amount>WITHDRAWAL_MAX_MINOR)throw error('WITHDRAWAL_AMOUNT_OUT_OF_RANGE',422);return {amount:body.amount,agent_id:body.agent_id,key:body.key};}
 function acceptedTicket(value){return value&&['string','number'].includes(typeof value.id)&&String(value.id).length<=200&&/^\d{5}$/.test(String(value.cash_code||''))&&value.status==='pending'&&/^\d+$/.test(String(value.amount))&&BigInt(value.amount)>0n;}
 function safeReceipt(value){return Object.fromEntries(['id','amount','status','agent_id','expires_at','can_settle','player_id','limit_reason'].filter(key=>value[key]!==undefined).map(key=>[key,value[key]]));}
 function amountMinor(value){const [a,b='']=value.split('.');return (BigInt(a)*100n+BigInt(b.padEnd(2,'0'))).toString();}

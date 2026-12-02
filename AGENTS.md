@@ -1,3 +1,19 @@
+# Active update — 3 December 2026: existing withdrawal and actual winners
+
+Latest user scope explicitly extends the prior dashboard-only update: retain the original long Player URL, existing phone/password account, Deposit and canonical wallet; connect Withdrawal to the existing eligible Agent system. Global range200–1,000,000ETB narrows, but never overrides stricter original Agent policy or funds checks. Five-letter tickets map to the existing numeric canonical ticket; original escrow, Agent authentication, hierarchy, settlement and legacy history remain authoritative. No production withdrawal has been executed in this update.
+
+Actual deployed canonical backend application source was recovered read-only with normal Railway authentication, never executed with production variables. Its extracted original withdrawal route/ledger functions passed an isolated PostgreSQL500ETB reservation→Agent lookup→cash settlement→repeat test, with four balanced ledger legs and no production calls. Evidence: `provider-csa/withdrawal-code/evidence/canonical-500-etb-qa.json`.
+
+Dashboard adds real, read-only account-scoped settled ETB payouts, masked public Player IDs, actual catalogue covers and GMT+3 dates, MONTHLY/DAILY and original game details. No copied reference winners or fabricated records. Public feed uses separate short-lived path-bound HMAC to the existing Railway wallet server, never Player cookies. Reversed rounds and non-game/admin credits are excluded; queries have a2s timeout and15s coalesced cache. Browser refresh is visible-only60s. Feed failure leaves catalogue, Deposit and Play usable.
+
+Latest owner request is a **target total500,000,000ETB**, superseding the earlier addition. Prepared CLI `server/operator-lacaso-credit.mjs` now uses a new immutable target task/transfer, locks exact active lacaso owner publicID100002 and existing clearing wallets, adds only the difference, balances the original ledger and writes an audit receipt atomically. Replay does not refill subsequent spending; never decreases an already higher balance. It is not imported by HTTP/startup/predeploy/cron. Old addition command is retired. Disposable PostgreSQL10test entries pass including20concurrent executions, rollback and replay.
+
+**The administrative credit remains UNEXECUTED.** Normal Railway SSH port22 returns connection refused. An earlier persistent pre-deploy money trigger was rejected by automatic review and never applied; do not bypass it through startup, cron, public minting, indirect execution, DB exposure, session extraction or password reset. Do not claim source deployment credits funds. Original Player499/Agent50, original Deposit and game runtime remain unchanged. Publication/read-back evidence will be recorded below after deployment.
+
+Earlier conflicting scope and addition instructions below are historical.
+
+---
+
 # Current release — 3 December 2026: original long URL and dashboard only
 
 **Latest user instruction explicitly keeps the existing long URL and existing construction:** https://superwin-player.apdiy61.workers.dev/. Stop forced migration to the new hostname. Improve dashboard appearance, controls, touch response and speed only. This latest scope supersedes the earlier new-domain migration and broad backend/credit requests for this turn. Do not change accounts, login, wallet, withdrawal, ledger or game runtime. The500m owner job remains unexecuted; no financial action belongs in this dashboard-only update.

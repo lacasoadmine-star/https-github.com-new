@@ -1,0 +1,38 @@
+import test from 'node:test';import assert from 'node:assert/strict';import pg from 'pg';
+import {readWinners,createWinnersReader,winnersProof,WINNERS_PATH,periodStart} from './winners.mjs';
+const now=Date.parse('2026-12-03T10:00:00Z'),env={CSA_KEY_ID:'fixture-account',CSA_SECRET:'fixture-read-only-secret'},ts=String(now/1000);
+const request=(query='?period=month',options={})=>new Request('https://wallet.test'+WINNERS_PATH+query,{method:options.method||'GET',headers:{'x-sw-winners-time':options.ts||ts,'x-sw-winners-proof':options.proof||winnersProof(env.CSA_SECRET,options.ts||ts,WINNERS_PATH+query)}});
+test('winner reads require a fresh path-bound proof and accept no mutation or arbitrary query',async()=>{
+ let calls=0;const handle=createWinnersReader({pool:{connect(){calls++;throw Error('Must not access SQL');}},env,now:()=>now});
+ for(const r of[request('?period=month',{method:'POST'}),request('?period=year'),request('?period=day&limit=100'),request('?period=day&period=month'),request('?period=day',{ts:String(now/1000-31)}),request('?period=day',{proof:'0'.repeat(64)})])assert.equal((await handle(r)).status,404);
+ assert.equal(calls,0);
+});
+test('day and month start follow the GMT+3 dates shown in the recordings',()=>{
+ assert.equal(periodStart('day',Date.parse('2026-12-02T22:00:00Z')).toISOString(),'2026-12-02T21:00:00.000Z');
+ assert.equal(periodStart('month',Date.parse('2026-11-30T22:00:00Z')).toISOString(),'2026-11-30T21:00:00.000Z');
+});
+test('settled payouts on actual disposable PostgreSQL exclude reversals, other accounts and non-game credit',async()=>{
+ const admin=new pg.Pool({connectionString:'postgres://postgres:csa-local-test-only@127.0.0.1:55432/postgres',max:1});
+ if(!(await admin.query("SELECT 1 FROM pg_database WHERE datname='winners_qa'")).rowCount)await admin.query('CREATE DATABASE winners_qa');await admin.end();
+ const url='postgres://postgres:csa-local-test-only@127.0.0.1:55432/winners_qa';if(!url.endsWith('@127.0.0.1:55432/winners_qa'))throw Error('LOCAL_WINNERS_DATABASE_REQUIRED');
+ const pool=new pg.Pool({connectionString:url,max:2});
+ try{
+  await pool.query(`DROP SCHEMA IF EXISTS sw_csa CASCADE;DROP SCHEMA IF EXISTS sw_rebuild CASCADE;CREATE SCHEMA sw_rebuild;CREATE SCHEMA sw_csa;
+  CREATE TABLE sw_rebuild.users(id text PRIMARY KEY,public_id integer,role text,status text);
+  CREATE TABLE sw_rebuild.transfers(id text PRIMARY KEY,recipient text,amount bigint,kind text);
+  CREATE TABLE sw_csa.transactions(account_id text,transaction_id text,player_id text,user_id text,currency text,movement_type text,amount_minor bigint,rollback boolean,game_id text,round_id text,result_status text,transfer_id text,created_at timestamptz);
+  INSERT INTO sw_rebuild.users VALUES('p','33641112','player','active'),('other','100002','owner','active');`);
+  let i=0;const credit=async({account='fixture-account',amount=10000,user='p',round,rollback=false,kind='win',when='2026-12-03T09:00:00Z',movement='credit',status='OK',game='69562'}={})=>{
+   const id='fixture-'+ ++i;await pool.query('INSERT INTO sw_rebuild.transfers VALUES($1,$2,$3,$4)',[id,user,amount,kind]);
+   await pool.query('INSERT INTO sw_csa.transactions VALUES($1,$2,$3,$4,\'ETB\',$5,$6,$7,$8,$9,$10,$2,$11)',[account,id,user,user,movement,amount,rollback,game,round||id,status,when]);
+  };
+  await credit({amount:40000,round:'real-round'});await credit({amount:10000,round:'real-round'});
+  await credit({amount:60000,round:'older-round',when:'2026-12-01T12:00:00Z'});
+  await credit({amount:999999,round:'reversed'});await credit({amount:999999,round:'reversed',rollback:true,movement:'debit'});
+  await credit({amount:999999,account:'foreign'});await credit({amount:999999,kind:'admin_credit_allocation'});await credit({amount:999999,user:'other'});
+  await credit({amount:999999,when:'2026-11-30T20:59:59Z'});await credit({amount:999999,when:'2026-12-04T00:00:00Z'});
+  const month=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'month',now});assert.deepEqual(month.winners.map(w=>w.amount_minor),[60000,50000]);assert(month.winners.every(w=>w.player==='33****112'));
+  const day=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'day',now});assert.deepEqual(day.winners.map(w=>w.amount_minor),[50000]);assert.doesNotMatch(JSON.stringify(day),/user_id|username|email|phone|balance|session/);
+  let connects=0;const counted={connect:async()=>{connects++;return pool.connect();}},handle=createWinnersReader({pool:counted,env,now:()=>now});const responses=await Promise.all(Array.from({length:10},()=>handle(request())));assert(responses.every(r=>r.status===200));assert.equal(connects,1);
+ }finally{await pool.end();}
+});

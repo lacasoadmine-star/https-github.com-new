@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-02T23:46:09.330Z",
+  "passed": true,
+  "sourceSha256": "f1791ae1a7b8e6db0a82454556a0fb0514294e8714fde5995083089ec6fff81a",
+  "database": "loopback canonical_withdrawal_qa only",
+  "actualCanonicalApiCode": true,
+  "checks": [
+    "assigned original EPOS Agent returned",
+    "200–1000000ETB configured on original payment settings",
+    "199ETB and501ETB-with500balance refused without a debit",
+    "500ETB-with500balance reserved once",
+    "original Agent lookup and cash-paid settlement",
+    "repeated settlement does not pay twice",
+    "four balanced ledger legs"
+  ],
+  "productionCalls": 0,
+  "productionMoneyMovements": 0
+}

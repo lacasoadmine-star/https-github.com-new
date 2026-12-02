@@ -2,8 +2,8 @@ import test from 'node:test';import assert from 'node:assert/strict';import{Data
 import{WithdrawalCodeCoordinator,createWithdrawalBridgeHandler,CANONICAL_API}from'./durable-bridge.mjs';
 const secret='isolated-durable-bridge-test-key-over-thirty-two-bytes',origin='https://player.test',agentOrigin='https://agent.test';
 function sqliteState(){const db=new DatabaseSync(':memory:');return {db,storage:{sql:{exec(sql,...bindings){const stmt=db.prepare(sql),rows=stmt.all(...bindings);return {toArray:()=>rows};}},transactionSync(fn){db.exec('BEGIN');try{const r=fn();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}}}};}
-function fixture(){
- let now=Date.now(),playerBalance=1000000,cashPaid=0,issueCalls=0,settleCalls=0,lookupCalls=0,failAfterIssue=false,failAfterSettle=false,historyKeys=true,terminal='settled';
+function fixture({balanceMinor=1000000,minMinor=50000,maxMinor=3000000}={}){
+ let now=Date.now(),playerBalance=balanceMinor,cashPaid=0,issueCalls=0,settleCalls=0,lookupCalls=0,failAfterIssue=false,failAfterSettle=false,historyKeys=true,terminal='settled';
  const tickets=new Map(),states=new Map(),instances=new Map();
  const profiles={player:{id:'player',public_id:'123456',role:'player',status:'active'},agent:{id:'agent',role:'agent',status:'active'},wrong:{id:'wrong-agent',role:'agent',status:'active'}};
  const response=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json'}});
@@ -16,7 +16,7 @@ function fixture(){
   if(path==='/api/agent-withdrawal-request'){
    issueCalls++;assert.equal(actor.role,'player');assert.deepEqual(Object.keys(body).sort(),['agent_id','amount','key']);
    if(body.agent_id!=='agent')return response({error:'AGENT_NOT_AUTHORIZED'},403);
-   const amount=Math.round(Number(body.amount)*100);if(amount<50000||amount>3000000)return response({error:'OUTSIDE_LIMITS'},422);
+   const amount=Math.round(Number(body.amount)*100);if(amount<minMinor||amount>maxMinor)return response({error:'OUTSIDE_LIMITS'},422);if(amount>playerBalance)return response({error:'INSUFFICIENT_FUNDS'},409);
    const ticket={id:'original-'+(tickets.size+1),amount,status:'pending',agent_id:'agent',cash_code:'97381',key:body.key,player_id:'123456'};tickets.set(ticket.id,ticket);playerBalance-=amount;
    if(failAfterIssue)throw Error('simulated lost response after original reserve');return response(ticket);
   }
@@ -38,6 +38,11 @@ function fixture(){
 }
 const cases=[];
 const check=(name,fn)=>test(name,async()=>{await fn();cases.push(name);});
+await check('200–1000000ETB boundaries apply before reserve; a500ETB wallet can withdraw500ETB with one five-letter ticket',async()=>{
+ for(const amount of['199.99','1000000.01']){const f=fixture();assert.equal((await f.issue('boundary-request',{amount})).status,422);assert.equal(f.counts().issueCalls,0);}
+ for(const amount of['200','500','1000000']){const minor=Number(amount)*100,f=fixture({balanceMinor:minor,minMinor:20000,maxMinor:100000000}),r=await f.issue('boundary-request',{amount});assert.equal(r.status,200);assert.match(r.body.cash_code,/^[A-Z]{5}$/);assert.equal(f.counts().playerBalance,0);const paid=await f.call('agent-withdrawal-settle',{id:r.body.id,player_id:'123456',code:r.body.cash_code,confirm_cash_paid:true},'agent');assert.equal(paid.status,200);assert.equal(f.counts().cashPaid,minor);}
+ const f=fixture({balanceMinor:50000,minMinor:20000,maxMinor:100000000});assert.equal((await f.issue('overdraw-request',{amount:'501'})).status,409);assert.equal(f.counts().playerBalance,50000);
+});
 await check('Durable SQLite bridge keeps original reserve POST exact, returns five letters and stores no raw codes',async()=>{const f=fixture(),r=await f.issue();assert.equal(r.status,200);assert.match(r.body.cash_code,/^[A-Z]{5}$/);assert.equal(r.body.code_format,'letters');assert.equal(f.counts().playerBalance,950000);for(const s of f.states.values()){const text=JSON.stringify(s.db.prepare('SELECT * FROM cash_state').all());assert(!text.includes('97381'));assert(!text.includes(r.body.cash_code));}});
 await check('twenty concurrent Confirm retries invoke original financial route once',async()=>{const f=fixture(),all=await Promise.all(Array.from({length:20},()=>f.issue()));assert(all.every(r=>r.status===200));assert.equal(new Set(all.map(r=>r.body.cash_code)).size,1);assert.equal(f.counts().issueCalls,1);assert.equal(f.counts().playerBalance,950000);});
 await check('changed amount with accepted request key rejects and never repeats debit',async()=>{const f=fixture();await f.issue();assert.equal((await f.issue('request-key-1',{amount:'501'})).status,409);assert.equal(f.counts().issueCalls,1);});
