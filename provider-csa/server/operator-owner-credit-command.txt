@@ -1,0 +1,14 @@
+# Run from a normal terminal already signed in to the owner's Railway account.
+# Adds exactly 10,000,000 ETB to DDSAgent owner100001 only, once.
+# Re-running the same command cannot add a second credit.
+railway ssh \
+  --project 5e2d5a78-b695-4d10-a0f1-7d7ded24b7f7 \
+  --service ff396b0b-c86b-410f-9bfc-d9288605b41a \
+  --environment 7ae2354a-69f3-4214-8b95-bcd276a84b89 \
+  -- env SW_OWNER_CREDIT_TASK=ddsagent-owner-plus-10000000-etb-20261202 \
+  SW_OWNER_CREDIT_EXPECTED_ID=3c7be71e-2f44-4eb3-aa3f-673434126b92 \
+  node /app/operator-owner-credit.mjs apply
+# Expected JSON: status=applied, amount_minor=1000000000,
+# owner_username=DDSAgent, owner_role=owner, after_minor=1000000000
+# (assuming the last verified owner balance remains0).
+# Do not put this command in pre-deploy, startup, cron or a public HTTP route.

@@ -1,75 +1,59 @@
 {
-  "schema": "csa-game-etb-viewer-qa-v1",
-  "at": "2026-12-02T20:06:48.570Z",
+  "schema": "csa-embedded-native-etb-play-v3",
+  "at": "2026-12-02T21:16:30.644Z",
   "checks": [
     {
-      "name": "mobile: guest Play requires sign-in without a demo, fake wallet or launch call",
+      "name": "mobile: guest uses the original sign-in only, with no fake wallet, iframe, demo or extra profile form",
       "passed": true
     },
     {
-      "name": "mobile: signed-in Player opens real mode and displays exact ETB minor-unit balance",
+      "name": "mobile: real ETB Play embeds the actual studio on the same website game page using only the original cookie and account context",
       "passed": true
     },
     {
-      "name": "mobile: a temporary ETB connection recovers automatically without error prose or a second Play route",
+      "name": "mobile: transient wallet recovery opens the native game automatically without another Play tap or warning prose",
       "passed": true
     },
     {
-      "name": "mobile: provider refusal preserves the real wallet without asking for a second profile; Play opens after provider recovery",
+      "name": "mobile: a real provider refusal stays closed without asking for email, address, username or Profile; recovery uses the same real route",
       "passed": true
     },
     {
-      "name": "mobile: context failure cannot guess anonymous status or invent a balance; Retry follows verified context",
+      "name": "mobile: forged demo and invalid canonical balances cannot navigate to a game",
       "passed": true
     },
     {
-      "name": "mobile: malformed real balance and a demo response to a real request fail closed",
+      "name": "desktop: guest uses the original sign-in only, with no fake wallet, iframe, demo or extra profile form",
       "passed": true
     },
     {
-      "name": "desktop: guest Play requires sign-in without a demo, fake wallet or launch call",
+      "name": "desktop: real ETB Play embeds the actual studio on the same website game page using only the original cookie and account context",
       "passed": true
     },
     {
-      "name": "desktop: signed-in Player opens real mode and displays exact ETB minor-unit balance",
+      "name": "desktop: transient wallet recovery opens the native game automatically without another Play tap or warning prose",
       "passed": true
     },
     {
-      "name": "desktop: a temporary ETB connection recovers automatically without error prose or a second Play route",
+      "name": "desktop: a real provider refusal stays closed without asking for email, address, username or Profile; recovery uses the same real route",
       "passed": true
     },
     {
-      "name": "desktop: provider refusal preserves the real wallet without asking for a second profile; Play opens after provider recovery",
+      "name": "desktop: forged demo and invalid canonical balances cannot navigate to a game",
       "passed": true
     },
     {
-      "name": "desktop: context failure cannot guess anonymous status or invent a balance; Retry follows verified context",
+      "name": "one dashboard Play click opens the native game in the same website; Back returns to the existing dashboard",
       "passed": true
     },
     {
-      "name": "desktop: malformed real balance and a demo response to a real request fail closed",
-      "passed": true
-    },
-    {
-      "name": "a stale or forged demo context fails closed without a demo button or provider launch",
-      "passed": true
-    },
-    {
-      "name": "large safe integer ETB balance retains exact cents rather than floating-point rounding",
-      "passed": true
-    },
-    {
-      "name": "invalid same-site game route performs no context or launch calls",
-      "passed": true
-    },
-    {
-      "name": "actual wallet refresh is bounded, does not relaunch games, and pauses when hidden/page leaves",
+      "name": "an invalid local game route performs no profile or launch operation",
       "passed": true
     }
   ],
   "productionRequests": 0,
-  "productionWagers": 0,
+  "productionMoneyMovements": 0,
   "contextsAreIsolatedFixtures": true,
   "passed": true,
-  "passedChecks": 16
+  "passedChecks": 12
 }

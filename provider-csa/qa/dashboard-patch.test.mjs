@@ -4,10 +4,10 @@ const original=await readFile(new URL('./fixtures/existing-lobby.mjs',import.met
 const segment=(s,start,end)=>s.slice(s.indexOf(start),s.indexOf(end,s.indexOf(start)));
 test('keeps original card, detail, preference actions, Play links and route admission exact',()=>{
  const patched=patchDashboardSource(original);
- for(const[start,end]of[['function cardFor(game){','function selectedGames(){'],['function openDetails(game,opener){','function detailButton('],['function linkFor(game,path,label,className){','function artwork(game){'],['function favoriteButton(game){','function finishClose(']])assert.equal(segment(patched,start,end),segment(original,start,end));
+ for(const[start,end]of[['function cardFor(game){','function selectedGames(){'],['function openDetails(game,opener){','function detailButton('],['function linkFor(game,path,label,className){','function artwork(game){'],['function favoriteButton(game){','function finishClose(']])assert.equal(segment(patched,start,end).replace("saved?'Saved':'Save'","saved?'La kaydiyey':'Kaydi'").replace("saved?'Remove favourite':'Add favourite'","saved?'Ka saar kuwa la kaydiyey':'Ku dar kuwa la kaydiyey'").replace('Close game details','Xidh faahfaahinta ciyaarta'),segment(original,start,end));
  assert.doesNotMatch(patched,/dashboard-catalog|catalogueLoadError|retainedGames|\.\/catalog-data\.mjs|window\.open|provider-games|csa-studio-entry/);
  assert.match(patched,/const games=\[\]/);assert.match(patched,/createDashboard\(\{createCard:cardFor/);assert.match(patched,/slice\(0,500\)/);
- assert.match(patched,/csa-assets-r3\/dashboard-r3\.css\?v=quiet-20261202-r4/);assert.match(patched,/csa-assets-r3\/dashboard-r3\.mjs\?v=quiet-20261202-r4/);assert.match(patched,/document.head.append\(style,dashboardStyle\)/);
+ assert.match(patched,/csa-assets-r3\/dashboard-r3\.css\?v=quiet-20261203-r6/);assert.match(patched,/csa-assets-r3\/dashboard-r3\.mjs\?v=quiet-20261203-r6/);assert.match(patched,/document.head.append\(style,dashboardStyle\)/);
 });
 test('source drift, duplicate anchors and repeated application fail closed',()=>{
  assert.throws(()=>patchDashboardSource(original.replace('let favorites=readFavorites();','let favorites=new Set();')),/ANCHOR_CHANGED/);

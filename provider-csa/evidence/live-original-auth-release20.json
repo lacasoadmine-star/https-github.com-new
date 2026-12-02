@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "out": [
+    {
+      "action": "Login",
+      "fields": [
+        {
+          "type": "text",
+          "name": "username",
+          "placeholder": "Your Mobile Phone Number",
+          "required": true
+        },
+        {
+          "type": "password",
+          "name": "password",
+          "placeholder": "Enter your Password",
+          "required": true
+        }
+      ],
+      "submitted": false
+    },
+    {
+      "action": "Register",
+      "fields": [
+        {
+          "type": "text",
+          "name": "username",
+          "placeholder": "Your Mobile Phone Number",
+          "required": true
+        },
+        {
+          "type": "password",
+          "name": "password",
+          "placeholder": "Enter your Password",
+          "required": true
+        },
+        {
+          "type": "password",
+          "name": "confirm_password",
+          "placeholder": "Confirm your Password",
+          "required": true
+        },
+        {
+          "type": "checkbox",
+          "name": "",
+          "placeholder": "",
+          "required": true
+        }
+      ],
+      "submitted": false
+    }
+  ]
+}

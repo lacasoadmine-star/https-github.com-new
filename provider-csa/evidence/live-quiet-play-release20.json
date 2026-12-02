@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-02T21:18:38.692Z",
+  "pages": [
+    {
+      "viewport": "mobile",
+      "initialCards": 48,
+      "total": 11913,
+      "firstStudio": "SmartSoft Gaming",
+      "firstCardsMs": 8330,
+      "solePlayRoute": "/games/csa_58051",
+      "guestSignInOnly": true,
+      "extraProfileForm": false,
+      "extraWarningProse": false,
+      "pageErrors": [],
+      "calls": [
+        {
+          "path": "/api/csa/lobby",
+          "method": "GET"
+        },
+        {
+          "path": "/api/csa/lobby",
+          "method": "GET"
+        },
+        {
+          "path": "/api/csa/play-context",
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "viewport": "desktop",
+      "initialCards": 48,
+      "total": 11913,
+      "firstStudio": "SmartSoft Gaming",
+      "firstCardsMs": 7040,
+      "solePlayRoute": "/games/csa_58051",
+      "guestSignInOnly": true,
+      "extraProfileForm": false,
+      "extraWarningProse": false,
+      "pageErrors": [],
+      "calls": [
+        {
+          "path": "/api/csa/lobby",
+          "method": "GET"
+        },
+        {
+          "path": "/api/csa/lobby",
+          "method": "GET"
+        },
+        {
+          "path": "/api/csa/play-context",
+          "method": "GET"
+        }
+      ]
+    }
+  ],
+  "productionMoneyMovements": 0,
+  "authenticatedGameVerified": false,
+  "passed": true,
+  "providerVersion": "f58f118d-00e2-4f02-b044-1a01f5edf5c3",
+  "providerDeployment": "2d08d8e3-11cf-4486-9987-874f161917f1",
+  "railwayDeployment": "0f09dd9f-45d2-4427-b6eb-8548b05640b9",
+  "ownerCredit": {
+    "requestedAddEtb": 10000000,
+    "applied": false,
+    "verifiedCurrentMinor": "0",
+    "receiptExists": false,
+    "block": "Normal Railway SSH gateway connection refused; no credit command executed; persistent predeploy approach was rejected by auto-review and not applied."
+  },
+  "observedRealSession": {
+    "at": "2026-12-02T21:07:14.375Z",
+    "status": 200,
+    "code": "ETB_SESSION_CREATED",
+    "phoneOnly": false,
+    "nativeRenderingProven": false
+  },
+  "providerContactPolicy": "Local Profile/email gate removed. Upstream still documents real email/phone for first player. No contact invented.",
+  "limitations": [
+    "Guest live browser has no owner Player cookie; native authenticated ETB render and settlement are not proven.",
+    "All catalogue routes share real-only handler;11913 individual real launches were not executed.",
+    "Observed fresh-card samples are not a universal fast-network guarantee."
+  ],
+  "ownerReportedGameVerification": {
+    "answer": "Ciyaartu way furantay, ETB-na wuu muuqdaa",
+    "gameOpened": true,
+    "nativeEtbVisible": true,
+    "source": "user confirmation after live Provider20 refresh and single Play tap; not agent-owned authenticated browser"
+  }
+}

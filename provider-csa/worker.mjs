@@ -37,7 +37,7 @@ export function installCsa(previous){
     if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchWithdrawalUi(source),{headers});}
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
-    return new HTMLRewriter().on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=quiet-20261202-r4\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=quiet-20261202-r4\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=quiet-20261202-r4\"></script>',{html:true});}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&retiredDashboardScript(p)){e.remove();return;}if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261202-quiet-r4');}catch{}}}).transform(new Response(source,{headers}));
+    return new HTMLRewriter().on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=quiet-20261203-r6\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=quiet-20261203-r6\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=quiet-20261203-r6\"></script>',{html:true});}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&retiredDashboardScript(p)){e.remove();return;}if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261203-quiet-r6');}catch{}}}).transform(new Response(source,{headers}));
    }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
   }
   if(path==='/_csa/patch-app'&&request.method==='POST'){
@@ -106,7 +106,7 @@ export function installCsa(previous){
      let b;try{b=JSON.parse(text);}catch{return json({error:'INVALID_JSON'},400);}
      if(!b||typeof b.game_id!=='string'||b.mode!=='real')return json({error:'REAL_PLAY_REQUIRED'},400);
      const c=await catalog(env),g=c.games.find(g=>g.game_id===b.game_id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
-     const payload={game_id:g.game_id,currency:'ETB',lang:'en',device:b.device==='mobile'?'mobile':'desktop',return_url:url.origin+'/provider-games/'};
+     const payload={game_id:g.game_id,currency:'ETB',lang:'en',device:b.device==='mobile'?'mobile':'desktop',return_url:url.origin+'/?view=games'};
      // Authenticate first; a provider callback never uses the browser cookie.
      const probe=await previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:request.headers}),env,ctx);
      const session=await probe.json().catch(()=>({}));if(!probe.ok||session.authenticated!==true)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
