@@ -1,3 +1,13 @@
+# Active Railway container — 2 December 2026
+
+The CSA-only wallet is live as **superwin-csa-wallet-runtime**, service `ff396b0b-c86b-410f-9bfc-d9288605b41a`, deployment `5a27ebbd-1eaa-4d58-a0e9-b63a48289a5e`. Its Node22 Docker source is pinned to `6134e4b13ac400c2d71b345422e0f93ab5edb250`, root `/provider-csa/server`. `node-http.mjs` only transports exact callback bytes/headers; the complete prepared wallet artifact supplies the canonical session, mapping, HMAC and transaction logic. The Docker build normalizes only its pinned `pg@8.23.1` import to the lockfile-installed package. PORT3000 matches its public HTTPS service domain.
+
+Existing private DATABASE_URL and CSA secrets are Railway references. The database remains private; only the new sw_csa schema was initialized. The existing Player callback and Play Now route use this single adapter. Live health and existing `/api/csa/wallet-status` return200 and ETB ready. The failed no-instance Function attempt and unused Cloudflare alternative were removed. Exact evidence and the remaining authenticated-owner/session verification limit are in the parent README and `../evidence/live-railway-wallet-activation.json`.
+
+`node --test provider-csa/server/node-http.test.mjs` verifies exact raw HTTP body, signature and original Cookie/Origin preservation without executing a production financial operation.
+
+---
+
 # CSA wallet on the existing Superwin ledger
 
 This additive adapter mounts only `/api/csa/wallet` and `/api/csa/session` around the final existing slots fetch handler. It uses that service's existing PostgreSQL pool, `sw_rebuild.sessions`, `users`, `wallets`, `transfers` and `ledger`. It creates no wallet or balance. Its new mapping and idempotency tables live in `sw_csa`; old game records and models stay in their existing handlers.

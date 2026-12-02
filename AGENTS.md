@@ -1,4 +1,14 @@
-# Current live state — 2 December 2026, funded provider and private Cloudflare wallet
+# Current live state — 2 December 2026, dedicated Railway ETB wallet active
+
+The owner activated Railway hosting. The dedicated canonical CSA wallet is now LIVE: Railway service `ff396b0b-c86b-410f-9bfc-d9288605b41a` (**superwin-csa-wallet-runtime**), deployment `5a27ebbd-1eaa-4d58-a0e9-b63a48289a5e`, pinned source `6134e4b13ac400c2d71b345422e0f93ab5edb250`. Node22 Docker root `/provider-csa/server`; PORT3000 must match the generated domain. Existing DB/CSA variables are Railway references; no DB password was copied, reset or exposed. Only new `sw_csa` mapping/idempotency schema was initialized. Do not replace the broad legacy Function.
+
+Provider11 `df1b4636-bf70-4218-aefc-5a97bfb6d3b9` is100% live, deployment `de33a7ea-fea0-43e5-8a0c-9fb1308b5401`. All13 code modules and all non-wallet settings were verified unchanged. `CSA_WALLET_ORIGIN` points to `https://superwin-csa-wallet-runtime-staging.up.railway.app`; the inactive `CSA_WALLET` private binding was removed. That unused/unconfigured Cloudflare-wallet Worker and the empty failed Railway Function attempt were deleted. The ONLY active path remains the same Player callback → Provider → Railway → original `sw_rebuild` wallets/ledger. Player499/Agent50/dashboard/security bindings remain intact. The unrelated November environment patch is still staged; do not commit it.
+
+Live200 health and `/api/csa/wallet-status` confirm ETB walletReady:true. Provider active credit202USD, exact callback, ETB. Unknown-player signed balance probes correctly returnERROR; unauthenticated real launch remains401. No production wager/debit/credit/withdrawal was made. Actual authenticated owner-game launch, real contact completeness and financial settlement remain unverified: current browser has no owner session. An asynchronous question asks the owner to refresh the existing signed-in Play/Retry and report success or exact error; this is verification, not a permission request. Do not invent contacts or balances. See `provider-csa/evidence/live-railway-wallet-activation.json` and README for actual evidence and deployment details. Existing111 checks plus HTTP transport checks pass; no need to repeat unrelated tests.
+
+---
+
+# Historical state before Railway activation — 2 December 2026
 
 Provider credit is confirmed202USD, active, ETB, correct existing callback. Player499, Agent50, Provider10 and private Cloudflare wallet1 are live; exact IDs and evidence are in `provider-csa/README.md`. The existing dashboard now fetches48 rows instead of the entire11,913 catalogue and preserves original card/detail/Play functions. Known VPN/proxy/rate/origin gating is enabled via the private Provider after actual live204 validation; preserve `REQUEST_GUARD`, `REQUEST_GUARD_SECRET`, Intel Read-only token, signed read proofs and callback exemption. Old Player19/Agent4 bindings, assets/DO exports and compatibility remain exact.
 

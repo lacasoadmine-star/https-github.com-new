@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-02T16:35:27.045694+00:00",
+  "checks": [
+    {
+      "path": "/api/csa/wallet-status",
+      "status": 200,
+      "data": {
+        "currency": "ETB",
+        "walletReady": true
+      }
+    },
+    {
+      "path": "/api/csa/play-context?game_id=69562",
+      "status": 200,
+      "data": {
+        "game_id": "69562",
+        "game_name": "Multi Hot 40",
+        "currency": "ETB",
+        "authenticated": false,
+        "balance_minor": null,
+        "launch_mode": "demo",
+        "reason": null
+      }
+    },
+    {
+      "path": "/api/csa/launch",
+      "case": "unauthenticated real request",
+      "status": 401,
+      "data": {
+        "error": "PLAYER_LOGIN_REQUIRED"
+      }
+    },
+    {
+      "path": "/api/csa/wallet",
+      "case": "signed unmapped balance only; no movement",
+      "status": 200,
+      "data": {
+        "status": "ERROR"
+      }
+    }
+  ],
+  "productionMoneyMovements": 0,
+  "railway": {
+    "serviceId": "ff396b0b-c86b-410f-9bfc-d9288605b41a",
+    "deploymentId": "5a27ebbd-1eaa-4d58-a0e9-b63a48289a5e",
+    "status": "SUCCESS",
+    "sourceCommit": "6134e4b13ac400c2d71b345422e0f93ab5edb250",
+    "origin": "https://superwin-csa-wallet-runtime-staging.up.railway.app",
+    "port": 3000
+  },
+  "providerDeployment": {
+    "versionId": "df1b4636-bf70-4218-aefc-5a97bfb6d3b9",
+    "versionNumber": 11,
+    "deploymentId": "de33a7ea-fea0-43e5-8a0c-9fb1308b5401",
+    "codeModulesComparedUnchanged": 13,
+    "originalSecretsAndDoNamespacesPreserved": true
+  },
+  "account": {
+    "status": "active",
+    "creditUSD": 202,
+    "currency": "ETB",
+    "callback": "https://superwin-player.apdiy61.workers.dev/api/csa/wallet"
+  },
+  "limits": [
+    "No authenticated owner browser session is available to the agent.",
+    "Known-player provider session/profile and paid financial settlement remain unverified.",
+    "No production balance was fabricated or moved."
+  ]
+}

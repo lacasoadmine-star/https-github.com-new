@@ -36,8 +36,25 @@
   "attempts": {
     "liveCreation": "refused: Railway trial expired",
     "stagedCreation": "refused: Railway trial expired",
-    "serviceCreated": false,
-    "afterProviderFunding": "Dedicated live creation refused again: Your trial has expired. Please select a plan to continue using Railway."
+    "serviceCreated": true,
+    "afterProviderFunding": "Dedicated live creation refused again: Your trial has expired. Please select a plan to continue using Railway.",
+    "functionCreation": "Acknowledged after plan activation, but no environment instance/configuration existed; empty own service was removed."
   },
-  "approvalReview": "No broad legacy Function replacement is used."
+  "approvalReview": "No broad legacy Function replacement is used.",
+  "activeDeployment": {
+    "serviceId": "ff396b0b-c86b-410f-9bfc-d9288605b41a",
+    "serviceName": "superwin-csa-wallet-runtime",
+    "runtime": "Node22 Docker container",
+    "repo": "lacasoadmine-star/https-github.com-new",
+    "branch": "work/csa-integration-20261202",
+    "pinnedCommit": "6134e4b13ac400c2d71b345422e0f93ab5edb250",
+    "rootDirectory": "/provider-csa/server",
+    "dockerfile": "Dockerfile",
+    "deploymentId": "5a27ebbd-1eaa-4d58-a0e9-b63a48289a5e",
+    "domain": "https://superwin-csa-wallet-runtime-staging.up.railway.app",
+    "port": 3000,
+    "health": "200 ETB walletReady:true",
+    "providerVersion": "df1b4636-bf70-4218-aefc-5a97bfb6d3b9",
+    "prodMoneyMovements": 0
+  }
 }
