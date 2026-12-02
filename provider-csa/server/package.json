@@ -1,0 +1,13 @@
+{
+  "name": "zplay-csa-wallet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "test:postgres": "node --test postgres.test.mjs"
+  },
+  "devDependencies": {
+    "pg": "8.23.1",
+    "esbuild": "0.25.12"
+  }
+}

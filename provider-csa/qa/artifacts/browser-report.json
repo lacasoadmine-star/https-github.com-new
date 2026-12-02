@@ -1,0 +1,147 @@
+{
+  "schema": "zplay/csa-gallery-browser-qa/v1",
+  "at": "2026-12-02T00:03:31.190Z",
+  "scope": "Compiled provider presentation with loopback-only catalogue/cover/launch fixtures",
+  "catalogueGames": 11913,
+  "studios": 62,
+  "liveProviderCalls": 0,
+  "productionWagers": 0,
+  "checks": [
+    {
+      "name": "desktop: initial catalogue has first48 real provider IDs",
+      "passed": true
+    },
+    {
+      "name": "desktop: loadmore appends48 without duplicates",
+      "passed": true
+    },
+    {
+      "name": "desktop: exact studio filter and category filter reset offset",
+      "passed": true
+    },
+    {
+      "name": "desktop: text search returns exact named title",
+      "passed": true
+    },
+    {
+      "name": "desktop: failedreal launches retain lobby and surface precise status",
+      "passed": true
+    },
+    {
+      "name": "desktop: DEMO sends selected ID and device once then loads actual iframe control",
+      "passed": true
+    },
+    {
+      "name": "desktop: fullscreen toggles the game overlay via user input",
+      "passed": true
+    },
+    {
+      "name": "desktop: close releases iframe without another launch or wager",
+      "passed": true
+    },
+    {
+      "name": "desktop: responsive cards stay within viewport and mobile has two columns",
+      "passed": true
+    },
+    {
+      "name": "desktop: no matching search gives recoverable empty state",
+      "passed": true
+    },
+    {
+      "name": "desktop: runtime assets contain no credential literals",
+      "passed": true
+    },
+    {
+      "name": "desktop: studio dashboard entry appends without replacing old game routes",
+      "passed": true
+    },
+    {
+      "name": "desktop: all browser requests remain isolated and same-origin catalogue cookies are retained",
+      "passed": true
+    },
+    {
+      "name": "mobile: initial catalogue has first48 real provider IDs",
+      "passed": true
+    },
+    {
+      "name": "mobile: loadmore appends48 without duplicates",
+      "passed": true
+    },
+    {
+      "name": "mobile: exact studio filter and category filter reset offset",
+      "passed": true
+    },
+    {
+      "name": "mobile: text search returns exact named title",
+      "passed": true
+    },
+    {
+      "name": "mobile: failedreal launches retain lobby and surface precise status",
+      "passed": true
+    },
+    {
+      "name": "mobile: DEMO sends selected ID and device once then loads actual iframe control",
+      "passed": true
+    },
+    {
+      "name": "mobile: fullscreen toggles the game overlay via user input",
+      "passed": true
+    },
+    {
+      "name": "mobile: close releases iframe without another launch or wager",
+      "passed": true
+    },
+    {
+      "name": "mobile: responsive cards stay within viewport and mobile has two columns",
+      "passed": true
+    },
+    {
+      "name": "mobile: no matching search gives recoverable empty state",
+      "passed": true
+    },
+    {
+      "name": "mobile: runtime assets contain no credential literals",
+      "passed": true
+    },
+    {
+      "name": "mobile: studio dashboard entry appends without replacing old game routes",
+      "passed": true
+    },
+    {
+      "name": "mobile: all browser requests remain isolated and same-origin catalogue cookies are retained",
+      "passed": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900,
+      "label": "desktop",
+      "pageErrors": [],
+      "unexpectedHttpErrors": [],
+      "externalRequestsBlocked": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "label": "mobile",
+      "pageErrors": [],
+      "unexpectedHttpErrors": [],
+      "externalRequestsBlocked": []
+    }
+  ],
+  "limitations": [
+    "Screenshots use visibly marked isolated cover fixtures, not provider artwork delivery.",
+    "Launch URLs are local demo fixtures; this does not establish production provider session or wallet settlement."
+  ],
+  "sourceHashes": {
+    "../assets.mjs": "ec2ff84984cb0a56dcc3d6008af9694516e17d763bf0256d1a80425eeece3cf8",
+    "../client/app.mjs": "2693798362cb03b42318ee84c1642ab7a10dbe1fcf7a5c4e1119a1d05c64ab16",
+    "../client/index.html": "b03ac0186d174570bd5c73b18c415ede3f88b39e93ed55f0d23240301d6533f1",
+    "../client/lobby.mjs": "ca058e206447b4cccc29b4f74531e83a9aba621acbe85cccd87c2766f386098c",
+    "../client/style.css": "6438eeadcce73caf36916a9d34bd550abc100514c1d490b85ba0427ee5645b68",
+    "./fixture-server.mjs": "456c52ad397d7fb7d7ab44ae17671a53a4463b17db2edda45cf9555c6d1ad769"
+  },
+  "passed": true,
+  "passedChecks": 26
+}

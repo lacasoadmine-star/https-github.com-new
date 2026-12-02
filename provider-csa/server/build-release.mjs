@@ -1,0 +1,11 @@
+import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
+import { readFile,writeFile,mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url));
+await mkdir(path.join(root,'release'),{recursive:true});
+const outfile=path.join(root,'release/csa-wallet-r1.mjs');
+await build({entryPoints:[path.join(root,'bootstrap.mjs')],outfile,bundle:true,platform:'node',format:'esm',target:'es2022',minify:true,legalComments:'none',loader:{'.sql':'text'}});
+const bytes=await readFile(outfile);const pin={schema:'zplay-csa-wallet-release-v1',file:'csa-wallet-r1.mjs',bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),configuration:['CSA_KEY_ID','CSA_SECRET','PLAYER_ORIGIN'],usesCanonicalWallet:true};
+await writeFile(path.join(root,'release/pin.json'),JSON.stringify(pin,null,2)+'\n');console.log(JSON.stringify(pin));

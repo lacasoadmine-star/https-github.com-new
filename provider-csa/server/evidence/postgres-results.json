@@ -1,0 +1,28 @@
+{
+  "schema": "csa-wallet-postgres-qa-v1",
+  "postgres": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "passed": 19,
+  "cases": [
+    "profile authenticates the existing hashed session and creates only an account-scoped player mapping",
+    "twenty simultaneous retries debit once and return a current balance",
+    "twenty distinct simultaneous debits serialize on the shared canonical wallets",
+    "a credit without prior debit and an unknown reason settles through the house ledger",
+    "zero debit and credit are journalled idempotently without zero transfers",
+    "insufficient debit cannot move money, including after replay following later credit",
+    "rollback credit refunds a bet and rollback debit reverses a win using their own unique IDs",
+    "replaying an applied transaction answers with the current balance rather than historical balanceAfter",
+    "changed amount/type/player/currency cannot reuse an applied transaction ID",
+    "negative, fractional, overflowing amounts and unmapped players reject before any transfer",
+    "blocked player rejects new debits while accepted replays and legitimate outstanding credits settle",
+    "house reserve refusal rolls back all money/journal changes and can later retry the same credit",
+    "journal failure after transfer rolls back canonical debit, credit, transfers and ledger",
+    "signed HTTP callback produces a balanced canonical transaction; altered/expired/future signatures return HTTP200 ERROR",
+    "profile rejects missing contacts, foreign origins, and a changed/expired session without creating mappings",
+    "old game, authentication and financial routes delegate exact Request and context untouched",
+    "account-scoped identity prevents a second account reusing a provider player or transaction key",
+    "callback deadline destroys a slow connection and PostgreSQL rolls back its uncommitted debit",
+    "final double-entry reconciliation covers every applied nonzero provider movement"
+  ],
+  "productionWagers": 0,
+  "productionDatabaseUsed": false
+}
