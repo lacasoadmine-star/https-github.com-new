@@ -101,18 +101,15 @@ export function installCsa(previous){
      if(!request.headers.get('content-type')?.includes('application/json'))return json({error:'JSON_REQUIRED'},415);
      const text=await request.text();if(text.length>4096)return json({error:'BODY_TOO_LARGE'},413);
      let b;try{b=JSON.parse(text);}catch{return json({error:'INVALID_JSON'},400);}
-     if(!b||typeof b.game_id!=='string'||!['demo','real'].includes(b.mode))return json({error:'INVALID_LAUNCH'},400);
+     if(!b||typeof b.game_id!=='string'||b.mode!=='real')return json({error:'REAL_PLAY_REQUIRED'},400);
      const c=await catalog(env),g=c.games.find(g=>g.game_id===b.game_id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
      const payload={game_id:g.game_id,currency:'ETB',lang:'en',device:b.device==='mobile'?'mobile':'desktop',return_url:url.origin+'/provider-games/'};
-     if(b.mode==='demo'){
-      if(!g.demo)return json({error:'DEMO_NOT_AVAILABLE'},400);
-      const data=await providerRequest(env,'POST','/v1/demo',payload);return json({launch_url:launchUrl(data),demo:true,currency:'ETB',game_name:g.name.trim()});
-     }
      // Authenticate first; a provider callback never uses the browser cookie.
      const probe=await previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:request.headers}),env,ctx);
      const session=await probe.json().catch(()=>({}));if(!probe.ok||session.authenticated!==true)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
      const readiness=await walletReadiness(env,url.origin);if(!readiness.ready)return json({error:readiness.reason},readiness.reason==='PROVIDER_CREDIT_REQUIRED'?402:503);
-     const profileResponse=await walletBackend(env,'/api/csa/session',{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:url.origin,'content-type':'application/json'},body:'{}'});
+     if(b.profile!==undefined)return json({error:'INVALID_PROFILE'},400);
+     const profileResponse=await walletBackend(env,'/api/csa/session',{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:env.PLAYER_ORIGIN||url.origin,'content-type':'application/json'},body:'{}'});
      const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE'},profileResponse.ok?422:profileResponse.status);
      Object.assign(payload,{player_id:profile.player_id,email:profile.email,phone:profile.phone,...(profile.country?{country:profile.country}:{})});
      const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB',game_name:g.name.trim()});

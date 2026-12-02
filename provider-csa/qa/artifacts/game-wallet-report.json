@@ -1,9 +1,9 @@
 {
   "schema": "csa-game-etb-viewer-qa-v1",
-  "at": "2026-12-02T02:04:07.092Z",
+  "at": "2026-12-02T17:12:07.990Z",
   "checks": [
     {
-      "name": "mobile: anonymous Play Now opens the explicit free demo without displaying a fabricated ETB wallet",
+      "name": "mobile: guest Play requires sign-in without a demo, fake wallet or launch call",
       "passed": true
     },
     {
@@ -11,11 +11,11 @@
       "passed": true
     },
     {
-      "name": "mobile: blocked ETB remains unlaunched until Player explicitly chooses Demo; true wallet stays distinct",
+      "name": "mobile: temporarily blocked ETB preserves the exact wallet and never offers or launches a demo",
       "passed": true
     },
     {
-      "name": "mobile: a real-launch profile error stays visible and never silently falls back to demo",
+      "name": "mobile: missing contacts use only the existing Account/Profile, with no added form or demo and the same wallet",
       "passed": true
     },
     {
@@ -27,7 +27,7 @@
       "passed": true
     },
     {
-      "name": "desktop: anonymous Play Now opens the explicit free demo without displaying a fabricated ETB wallet",
+      "name": "desktop: guest Play requires sign-in without a demo, fake wallet or launch call",
       "passed": true
     },
     {
@@ -35,11 +35,11 @@
       "passed": true
     },
     {
-      "name": "desktop: blocked ETB remains unlaunched until Player explicitly chooses Demo; true wallet stays distinct",
+      "name": "desktop: temporarily blocked ETB preserves the exact wallet and never offers or launches a demo",
       "passed": true
     },
     {
-      "name": "desktop: a real-launch profile error stays visible and never silently falls back to demo",
+      "name": "desktop: missing contacts use only the existing Account/Profile, with no added form or demo and the same wallet",
       "passed": true
     },
     {
@@ -51,7 +51,7 @@
       "passed": true
     },
     {
-      "name": "unavailable anonymous demo does not open a real session or offer a broken demo",
+      "name": "a stale or forged demo context fails closed without a demo button or provider launch",
       "passed": true
     },
     {

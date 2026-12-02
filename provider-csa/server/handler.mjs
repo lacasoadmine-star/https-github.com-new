@@ -30,7 +30,8 @@ export function createCsaWalletHandler({ store, keyId, secret, origin, now = Dat
       return response(await store.profile(request, { register: request.method === 'POST', submitted }));
     } catch (error) {
       report(error);
-      return response({ error: error?.code || 'CSA_PROFILE_UNAVAILABLE' }, error?.status || 503);
+      const details=error?.code==='PLAYER_CONTACT_REQUIRED'&&error.profile?{profile:error.profile,missing:error.missing}:{};
+      return response({ error: error?.code || 'CSA_PROFILE_UNAVAILABLE',...details }, error?.status || 503);
     }
   }
   return Object.freeze({ handle });

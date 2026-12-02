@@ -21,13 +21,13 @@ export async function walletReadiness(env,origin,{provider=providerRequest,fetch
  const account=results[0].status==='fulfilled'?results[0].value:null;
  const health=results[1].status==='fulfilled'?results[1].value:null;
  if(!health||health.service!=='superwin-csa-wallet'||health.walletReady!==true||health.currency!=='ETB')return {ready:false,reason:'WALLET_CONNECTION_PENDING'};
- if(!account||account.status!=='active'||account.wallet_url!==origin+'/api/csa/wallet')return {ready:false,reason:'WALLET_CONNECTION_PENDING'};
+ if(!account||account.status!=='active'||account.wallet_url!==(env.PLAYER_ORIGIN||origin)+'/api/csa/wallet')return {ready:false,reason:'WALLET_CONNECTION_PENDING'};
  if(!(Number(account.credit)>0))return {ready:false,reason:'PROVIDER_CREDIT_REQUIRED'};
  return {ready:true,reason:null};
 }
 export async function playContext({request,previous,env,ctx,game,provider,fetcher}){
  const session=await playerSession(request,previous,env,ctx),base={game_id:game.game_id,game_name:game.name.trim(),currency:'ETB',authenticated:!!session,balance_minor:session?.balance_minor??null};
- if(!session)return {...base,launch_mode:game.demo?'demo':'blocked',reason:game.demo?null:'DEMO_NOT_AVAILABLE'};
+ if(!session)return {...base,launch_mode:'blocked',reason:'PLAYER_LOGIN_REQUIRED'};
  const readiness=await walletReadiness(env,new URL(request.url).origin,{provider,fetcher});
  return {...base,launch_mode:readiness.ready?'real':'blocked',reason:readiness.reason};
 }

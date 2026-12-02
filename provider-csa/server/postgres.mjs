@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { accountIdentity, validateMessage, fingerprint, providerPlayerId, transferId, safeBalance, fail } from './contract.mjs';
+import {playerContacts} from './contacts.mjs';
 
 export const SQL = Object.freeze({
   lockTransaction: "SELECT pg_advisory_xact_lock(hashtextextended($1,0))",
@@ -22,15 +23,6 @@ export const SQL = Object.freeze({
  VALUES($1,$2,$3,$4,$5,$6,$7::bigint,$8,$9,$10,$11,$12,$13,$14,$15::bigint)`,
 });
 const hash = text => createHash('sha256').update(text).digest('hex');
-function contact(profile, existing = {}, submitted = {}) {
-  const email = submitted.email ?? profile.email ?? existing.email;
-  const phone = submitted.phone ?? profile.phone ?? existing.phone;
-  const country = submitted.country ?? profile.country ?? existing.country ?? null;
-  if (typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      typeof phone !== 'string' || !/^\+[1-9]\d{6,14}$/.test(phone)) fail('PLAYER_CONTACT_REQUIRED', 422);
-  if (country !== null && (typeof country !== 'string' || !/^[A-Z]{2}$/.test(country))) fail('INVALID_PLAYER_COUNTRY', 422);
-  return { email, phone, country };
-}
 export function createCsaPostgresStore({ pool, accountId, authenticate, houseWalletId = 'house', now = Date.now, acquireTimeoutMs = 1000, transactionTimeoutMs = 6000 } = {}) {
   accountIdentity(accountId);
   if (!pool || typeof pool.connect !== 'function' || typeof houseWalletId !== 'string' || !houseWalletId) fail('CANONICAL_POOL_REQUIRED', 503);
@@ -93,7 +85,7 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
       safeBalance(wallet.rows[0].balance);
       const old = await client.query('SELECT player_id,email,phone,country,enabled FROM sw_csa.players WHERE account_id=$1 AND user_id=$2 AND currency=\'ETB\'', [accountId, userId]);
       if (old.rows[0]?.enabled === false) fail('PLAYER_PROVIDER_BLOCKED', 403);
-      const details = contact(result.rows[0].profile, old.rows[0], submitted), playerId = providerPlayerId(accountId, userId);
+      const details = playerContacts(result.rows[0].profile, old.rows[0], submitted), playerId = providerPlayerId(accountId, userId);
       if (old.rows[0] && old.rows[0].player_id !== playerId) fail('PLAYER_MAPPING_CONFLICT', 409);
       if (register) await client.query(`INSERT INTO sw_csa.players(account_id,player_id,currency,user_id,email,phone,country)
  VALUES($1,$2,'ETB',$3,$4,$5,$6)

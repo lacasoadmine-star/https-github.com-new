@@ -1,9 +1,11 @@
 {
   "schema": "csa-wallet-postgres-qa-v1",
   "postgres": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
-  "passed": 19,
+  "passed": 22,
   "cases": [
     "profile authenticates the existing hashed session and creates only an account-scoped player mapping",
+    "canonical local phone/username and country name normalize on the same identity without changing login fields or balance",
+    "missing-contact response prefills only the authenticated real phone and one-time submission persists on that same mapping",
     "twenty simultaneous retries debit once and return a current balance",
     "twenty distinct simultaneous debits serialize on the shared canonical wallets",
     "a credit without prior debit and an unknown reason settles through the house ledger",
@@ -21,7 +23,8 @@
     "old game, authentication and financial routes delegate exact Request and context untouched",
     "account-scoped identity prevents a second account reusing a provider player or transaction key",
     "callback deadline destroys a slow connection and PostgreSQL rolls back its uncommitted debit",
-    "final double-entry reconciliation covers every applied nonzero provider movement"
+    "final double-entry reconciliation covers every applied nonzero provider movement",
+    "operator schema read returns field locations without contact values, passwords, sessions or balances"
   ],
   "productionWagers": 0,
   "productionDatabaseUsed": false
