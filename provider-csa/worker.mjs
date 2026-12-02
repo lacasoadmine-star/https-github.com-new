@@ -3,6 +3,15 @@ import {assets} from './assets.mjs';
 const PREFIX='/csa-assets-r1/',WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 async function catalog(env){const value=await env.SSG_OFFICIAL_REFERENCES.get('csa/catalog-v1',{type:'json'});if(!value?.games?.length)throw new ProviderError('CATALOGUE_UNAVAILABLE',503);return value;}
+export async function refreshCatalog(env){
+ const [catalogue,studios]=await Promise.all([providerRequest(env,'GET','/v1/games'),providerRequest(env,'GET','/v1/studios')]);
+ if(!Array.isArray(catalogue.games)||!catalogue.games.length||!Array.isArray(studios.studios))throw new ProviderError('CATALOGUE_INVALID');
+ const games=catalogue.games.filter(g=>typeof g.game_id==='string'&&typeof g.name==='string'&&typeof g.studio==='string'&&g.images&&typeof g.images==='object');
+ if(games.length!==catalogue.games.length||new Set(games.map(g=>g.game_id)).size!==games.length)throw new ProviderError('CATALOGUE_INVALID');
+ const value={games,studios:studios.studios,updated_at:new Date().toISOString()};
+ await env.SSG_OFFICIAL_REFERENCES.put('csa/catalog-v1',JSON.stringify(value));
+ return {games:games.length,studios:studios.studios.length,updated_at:value.updated_at};
+}
 export function installCsa(previous){
  const retained=Object.fromEntries(Object.entries(previous).map(([k,v])=>[k,typeof v==='function'?v.bind(previous):v]));
  return {...retained,async fetch(request,env,ctx){
@@ -17,11 +26,19 @@ export function installCsa(previous){
   }
   if(path.startsWith('/api/csa/')){
    try{
+    if(path==='/api/csa/refresh'){
+     if(request.method!=='POST'||!env.CSA_REFRESH_SECRET)return json({error:'NOT_FOUND'},404);
+     const offered=request.headers.get('X-Csa-Refresh-Token')||'';
+     const digest=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+     const a=await digest(offered),b=await digest(env.CSA_REFRESH_SECRET);let difference=0;for(let i=0;i<a.length;i++)difference|=a[i]^b[i];
+     if(difference)return json({error:'FORBIDDEN'},403);
+     return json(await refreshCatalog(env));
+    }
     if(path===WALLET){
      // No browser session is needed for signed server-to-server callbacks.
      const origin=env.CSA_WALLET_ORIGIN;if(!origin)return json({status:'ERROR'});
      const target=new URL(origin);if(target.protocol!=='https:')return json({status:'ERROR'});
-     return await fetch(new Request(new URL(WALLET,target),request),{redirect:'error'});
+     try{return await fetch(new Request(new URL(WALLET,target),request),{redirect:'error',signal:AbortSignal.timeout(7500)});}catch{return json({status:'ERROR'});}
     }
     if(request.method==='GET'&&path==='/api/csa/games'){
      const c=await catalog(env),studio=url.searchParams.get('studio')||'',category=url.searchParams.get('category')||'',q=(url.searchParams.get('q')||'').slice(0,100).toLowerCase();
