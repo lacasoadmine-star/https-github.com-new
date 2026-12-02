@@ -5,7 +5,7 @@
   "cases": [
     "profile authenticates the existing hashed session and creates only an account-scoped player mapping",
     "canonical local phone/username and country name normalize on the same identity without changing login fields or balance",
-    "missing-contact response prefills only the authenticated real phone and one-time submission persists on that same mapping",
+    "phone-only sign-in maps the same real wallet without an email gate or canonical account edits",
     "twenty simultaneous retries debit once and return a current balance",
     "twenty distinct simultaneous debits serialize on the shared canonical wallets",
     "a credit without prior debit and an unknown reason settles through the house ledger",

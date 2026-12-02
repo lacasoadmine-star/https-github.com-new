@@ -27,10 +27,14 @@ export function playerContacts(profile,existing={},submitted={}){
  const emails=own(submitted,'email')?[submitted.email]:[profile.email,existing.email];
  const phones=own(submitted,'phone')?[submitted.phone]:[profile.phone,existing.phone,profile.username];
  const actualEmail=emails.map(email).find(Boolean)||'',actualPhone=phones.map(v=>contactPhone(v,phoneCountry)).find(Boolean)||'';
- if(!actualEmail||!actualPhone){
+ // Phone/password accounts do not acquire an extra local email requirement.
+ // Omit an absent email upstream; the provider decides its own contact policy.
+ // Explicit invalid submitted values are still refused rather than invented.
+ const invalidEmail=own(submitted,'email')&&submitted.email!==''&&!actualEmail;
+ if(!actualPhone||invalidEmail){
   const error=new CsaWalletError('PLAYER_CONTACT_REQUIRED',422);
   // Only authenticated profile handling returns these actual account values.
-  error.profile={email:actualEmail,phone:actualPhone};error.missing=[...(!actualEmail?['email']:[]),...(!actualPhone?['phone']:[])];throw error;
+  error.profile={email:actualEmail,phone:actualPhone};error.missing=[...(invalidEmail?['email']:[]),...(!actualPhone?['phone']:[])];throw error;
  }
  return{email:actualEmail,phone:actualPhone,country};
 }
