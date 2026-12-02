@@ -99,3 +99,7 @@ html.csa-dashboard-r3 #root#root#root#root #portal-r9-gallery{padding:0!importan
 
 /* Keep native navigation below the existing detail sheet during a Play tap. */
 html.csa-dashboard-r3 body:has(#zplay-game-detail-sheet[open]) .bottom-nav{visibility:hidden!important;pointer-events:none!important}html.csa-dashboard-r3 #zplay-game-detail-sheet[open]{animation:none!important;opacity:1!important;transform:none!important}
+
+/* Popular uses the same original gallery host with the casino presentation. */
+html.csa-dashboard-r3 body[data-csa-collection=casino] #root#root#root#root .bottom-nav button:nth-child(4){color:#fff!important;border-top-color:transparent!important}
+html.csa-dashboard-r3 body[data-csa-collection=casino] #root#root#root#root .bottom-nav button:nth-child(5){color:#29c65b!important;box-shadow:inset 0 2px #29c65b}

@@ -7,6 +7,8 @@ node --test provider-csa/qa/dashboard-patch.test.mjs
 CSA_DASHBOARD_QA_PORT=4183 node provider-csa/qa/dashboard-fixture-server.mjs
 # Separate terminal:
 node provider-csa/qa/dashboard-fast-browser-check.mjs
+# Focused regression for original Popular navigation and gallery remount:
+node provider-csa/qa/dashboard-navigation-browser-check.mjs
 ```
 
 The fixture uses only loopback and explicitly labelled image/control fixtures. It includes the prior public presentation source from commit71483ad under `fixtures/dashboard-speed-baseline/` to make the before/after comparison reproducible. The baseline is served only when the QA cookie requests it; it is not part of the production bundle. Both old full JSON and new paged JSON use gzip when requested by Chromium. The controlled comparison applies300ms latency,128KB/s download and4x CPU throttling to the catalogue component; it does not represent the complete production app or a field Core Web Vitals score. The report records compressed payload and received bytes alongside decoded size and observed shell/card timing.
@@ -14,6 +16,14 @@ The fixture uses only loopback and explicitly labelled image/control fixtures. I
 The browser suite checks actual page requests, original detail/Play routing, append-only48+48 pagination, remote studio/category/search counts, delayed-response cancellation, off-page favourites surviving reload, precise catalogue-only cache bounds, API-offline messages and responsive mobile/desktop geometry. Only public catalogue pages/metadata are cached (six entries, at most480KB, one-day expiry). It caches no login, balance, wallet movement or session. The offline case assumes the shell is available and the catalogue API is unreachable; it does not claim an offline first visit or offline betting. Images outside the viewport remain deferred.
 
 Current evidence: `artifacts/dashboard-fast-report.json` and `dashboard-fast-*.png`. These are controlled component results. Production artwork/network and real financial acceptance must be checked separately by the parent release.
+
+The navigation regression reproduces the original Popular handler clearing the
+gallery host, then remounts the same component. It verifies that Popular keeps
+the original GAMES host while selecting casino presentation and that GAMES
+returns to compact presentation. It makes no production or financial calls.
+The current live guest tour is in
+`../evidence/live-reference-fastgames-release25.json`; authenticated play remains
+blocked for the reported new player by upstream `PLAYER_CONTACT_REQUIRED`.
 
 ---
 

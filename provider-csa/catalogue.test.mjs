@@ -14,3 +14,7 @@ test('reference-style Baccarat/Roulette/BlackJack/Poker and Featured filters ret
  for(const type of ['baccarat','roulette','blackjack','poker']){const p=page('type='+type);const expected=snapshot.games.filter(g=>type==='blackjack'?/black\s*jack/i.test(g.name):g.name.toLowerCase().includes(type));assert.equal(p.total,expected.length);assert(p.games.every(g=>expected.some(s=>s.game_id===g.providerGameId)));}
  const featured=page('filter=featured');assert.equal(featured.total,page().featured.length);assert.deepEqual(new Set(featured.games.map(g=>g.id)),new Set(page().featured.map(g=>g.id)));
 });
+
+test('Fast Games reference card/Christmas/Turbo choices use genuine current catalogue identities',()=>{
+ for(const [type,re]of [['card',/baccarat|black\s*jack|poker|teen patti|andar bahar|dragon tiger/i],['christmas',/christmas|xmas|santa|reindeer/i]]){const p=page('type='+type);assert.equal(p.total,snapshot.games.filter(g=>re.test(g.name)).length);assert(p.games.every(g=>re.test(g.title)));}assert.equal(page('studio=turbogames').total,20);
+});
