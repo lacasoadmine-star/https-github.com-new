@@ -17,7 +17,7 @@ try{
  await page.locator('.bottom-nav').getByRole('button',{name:'Popular',exact:true}).tap();
  await page.waitForFunction(()=>document.querySelector('#zplay-live-catalog').dataset.collectionMode==='casino');
  await page.evaluate(async()=>{
-  const {createDashboard}=await import('/csa-assets-r3/dashboard-r3.mjs?v=fastgames-20261203-r11');
+  const {createDashboard}=await import('/csa-assets-r3/dashboard-r3.mjs?v=video-20261203-r12');
   const dashboard=createDashboard({source:'remount-regression',createCard:game=>{
    const card=document.createElement('article');card.dataset.catalogGame=game.id;card.textContent=game.title;return card;
   },openDetails:()=>{},getFavorites:()=>new Set()});
@@ -30,6 +30,8 @@ try{
  assert.equal(await page.evaluate(()=>window.__originalGamesCalled),true);
  await page.locator('.bottom-nav').getByRole('button',{name:'GAMES',exact:true}).tap();
  await page.waitForFunction(()=>document.querySelector('#zplay-live-catalog').dataset.collectionMode==='fast');
- assert.equal(await page.locator('.csa-discover').isVisible(),false);
+ assert.equal(await page.locator('.csa-discover').isVisible(),true);
+ assert.equal(await page.locator('.csa-category-rail').isVisible(),false);
+ assert.equal(await page.locator('#zplay-live-catalog').getAttribute('data-card-layout'),'landscape');
  console.log(JSON.stringify({passed:true,regression:'Original Popular routing, gallery remount and return to GAMES',financialCalls:0}));
 }finally{await browser.close();}

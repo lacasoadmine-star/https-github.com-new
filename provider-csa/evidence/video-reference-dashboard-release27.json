@@ -1,0 +1,120 @@
+{
+  "dateLocal": "2026-12-03",
+  "scope": "Existing dashboard presentation and retain original Player hostname only",
+  "originalPlayerUrl": "https://superwin-player.apdiy61.workers.dev/",
+  "deployment": {
+    "versionId": "40890066-1e32-4b1e-a6e9-242191ea16c3",
+    "deploymentId": "ca5769cf-0c5b-4ec1-9e5d-fd2d2ba180c5",
+    "percentage": 100,
+    "modulesHashVerified": 14,
+    "bindingsExact": 15,
+    "runtimeAndExportsExact": true,
+    "originalPlayerAndAgentUnchanged": true
+  },
+  "changedModules": [
+    "catalogue.mjs",
+    "worker.mjs",
+    "assets.mjs",
+    "dashboard-patch.mjs"
+  ],
+  "moduleHashes": {
+    "entry.mjs": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+    "play-context.mjs": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2",
+    "play-errors.mjs": "01454358b9736495c4d3ddb6cd3803b43d461a7f9bc8ebc165a6b8d1959e2f21",
+    "security/gate.mjs": "2541fafabc1af9e9f7004607ae04b720bf08c365273b19edbd9da755b70ce841",
+    "wallet-backend.mjs": "c374ce4088fcf1f226ff610db043332aef0bf620aac92c8fce44359b1c357702",
+    "catalogue.mjs": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+    "security/durable-entry.mjs": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+    "withdrawal-code/durable-bridge.mjs": "841f43c51052ab350779fe23846ccb3ff12dd5a979fc3177a93350badb652bc1",
+    "withdrawal-code/durable-entry.mjs": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+    "withdrawal-code/ui-patch.mjs": "f299af165cd7dc192c010c73fbc100f12fc6f1ae7a87f409051cf47e3a2d3a20",
+    "worker.mjs": "eac68a7c5295bcbe0a0947be9f84039efa15ae84573a64dd981a44b6596c2de5",
+    "api.mjs": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+    "assets.mjs": "4ea71f19455889b2497aa4c61bc9dc4340d5098c93c4680ad7f94cdc53802598",
+    "dashboard-patch.mjs": "4d117c42ae879bb4c4b9bdcf918fbd8f6c5ce4f06ede7f1e87bd5f81147646fb"
+  },
+  "retained": {
+    "playerVersion": 499,
+    "agentVersion": 50,
+    "login": true,
+    "wallet": true,
+    "withdrawal": true,
+    "serverLaunchBranch": true,
+    "gameRuntime": true
+  },
+  "referenceVideos": [
+    {
+      "file": "Screen_Recording_20261203_015452_Chrome.mp4",
+      "durationSeconds": 24.294533,
+      "resolution": "1080x2340",
+      "audio": false,
+      "observations": [
+        {
+          "seconds": "0\u20133",
+          "visible": "Existing account panel closes; portrait casino cards scroll."
+        },
+        {
+          "seconds": "3.5\u20137.75",
+          "visible": "Portrait detail sheet, favourite star, close/reopen and one Play Now."
+        },
+        {
+          "seconds": "8\u201317",
+          "visible": "Real-play route then the studio's own SmartSoft loading screen."
+        },
+        {
+          "seconds": "18\u201322",
+          "visible": "Native sound choice, zero ETB and an insufficient-funds dialog; native game controls."
+        },
+        {
+          "seconds": "23\u201324",
+          "visible": "Native game rules panel."
+        }
+      ]
+    },
+    {
+      "file": "Screen_Recording_20261203_015515_Chrome.mp4",
+      "durationSeconds": 15.460711,
+      "resolution": "1080x2340",
+      "audio": false,
+      "observations": [
+        {
+          "seconds": "0\u20132",
+          "visible": "All Games/My Games, landscape favourites, game sections."
+        },
+        {
+          "seconds": "3\u20134",
+          "visible": "Existing deposit/withdrawal/support footer."
+        },
+        {
+          "seconds": "5\u201314",
+          "visible": "GAMES banner, landscape game cards, horizontal filters and studio rail; daily/monthly winner display."
+        }
+      ]
+    }
+  ],
+  "inspection": "All one-second frame samples reviewed, plus four-frame-per-second detail/open/close/Play samples from3.5\u20138seconds of first video.",
+  "implemented": [
+    "Genuine portrait image variants for Popular cards and detail.",
+    "GAMES banner with landscape cards; original category controls retained.",
+    "My Games shows real saved favourites in landscape and ignores unrelated previous category filters.",
+    "Brief detail-sheet entrance with reduced-motion support.",
+    "Removed forced original-host redirect; same-origin account/Play navigation remains original."
+  ],
+  "notCopied": [
+    "Reference players, balances, winner/like counts, foreign session URLs or jackpots.",
+    "Native studio gameplay, loading logos, sound UI or settlement were not simulated."
+  ],
+  "limits": [
+    "New reference-site revisit timed out; these recordings and previously recorded actual reference tour supplied the visual evidence.",
+    "Guest UI routing is verified separately from authenticated gameplay.",
+    "No production financial write, account migration or Railway deployment was made in this dashboard-only change."
+  ],
+  "performanceValidation": {
+    "controlledFixture": true,
+    "passedChecks": 25,
+    "catalogueCompressedBytesBefore": 368828,
+    "catalogueCompressedBytesAfter": 3681,
+    "catalogueReductionPercent": 99,
+    "limits": "This measures the isolated catalogue component with300ms latency/128KBps/4xCPU. It is not a production network-speed guarantee or whole-page field score."
+  }
+}

@@ -7,7 +7,7 @@ test('keeps original card, detail, preference actions, Play links and route admi
  for(const[start,end]of[['function cardFor(game){','function selectedGames(){'],['function openDetails(game,opener){','function detailButton('],['function linkFor(game,path,label,className){','function artwork(game){'],['function favoriteButton(game){','function finishClose(']])assert.equal(segment(patched,start,end).replace("saved?'Saved':'Save'","saved?'La kaydiyey':'Kaydi'").replace("saved?'Remove favourite':'Add favourite'","saved?'Ka saar kuwa la kaydiyey':'Ku dar kuwa la kaydiyey'").replace('Close game details','Xidh faahfaahinta ciyaarta'),segment(original,start,end));
  assert.doesNotMatch(patched,/dashboard-catalog|catalogueLoadError|retainedGames|\.\/catalog-data\.mjs|window\.open|provider-games|csa-studio-entry/);
  assert.match(patched,/const games=\[\]/);assert.match(patched,/createDashboard\(\{createCard:cardFor/);assert.match(patched,/slice\(0,500\)/);
- assert.match(patched,/csa-assets-r3\/dashboard-r3\.css\?v=fastgames-20261203-r11/);assert.match(patched,/csa-assets-r3\/dashboard-r3\.mjs\?v=fastgames-20261203-r11/);assert.match(patched,/document.head.append\(style,dashboardStyle\)/);
+ assert.match(patched,/csa-assets-r3\/dashboard-r3\.css\?v=video-20261203-r12/);assert.match(patched,/csa-assets-r3\/dashboard-r3\.mjs\?v=video-20261203-r12/);assert.match(patched,/document.head.append\(style,dashboardStyle\)/);
 });
 test('source drift, duplicate anchors and repeated application fail closed',()=>{
  assert.throws(()=>patchDashboardSource(original.replace('let favorites=readFavorites();','let favorites=new Set();')),/ANCHOR_CHANGED/);

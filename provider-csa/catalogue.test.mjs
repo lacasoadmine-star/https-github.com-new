@@ -1,4 +1,4 @@
-import test from'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';import{readCatalogue,invalidateCatalogue,lobbyPage}from'./catalogue.mjs';
+import test from'node:test';import assert from'node:assert/strict';import{readFile}from'node:fs/promises';import{readCatalogue,invalidateCatalogue,lobbyPage,gameDto}from'./catalogue.mjs';
 const snapshot=JSON.parse(await readFile(new URL('./catalog-snapshot.json',import.meta.url),'utf8'));
 const page=params=>lobbyPage(snapshot,new URL('https://player.example/api/csa/lobby'+(params?'?'+params:'')));
 test('bootstrap carries exact public count/studio/category metadata but only48 game rows',()=>{const p=page();assert.equal(p.games.length,48);assert.equal(p.total,11913);assert.equal(p.overallTotal,11913);assert.equal(p.studios.reduce((n,s)=>n+s.games,0),11913);assert.equal(p.categories.reduce((n,s)=>n+s.count,0),11913);assert.ok(p.games.every(g=>g.id.startsWith('csa_')&&g.accountPath==='/games/'+g.id));assert.ok(Buffer.byteLength(JSON.stringify(p))<75000);assert.ok(p.hero.length<=3&&p.featured.length<=12);});
@@ -17,4 +17,7 @@ test('reference-style Baccarat/Roulette/BlackJack/Poker and Featured filters ret
 
 test('Fast Games reference card/Christmas/Turbo choices use genuine current catalogue identities',()=>{
  for(const [type,re]of [['card',/baccarat|black\s*jack|poker|teen patti|andar bahar|dragon tiger/i],['christmas',/christmas|xmas|santa|reindeer/i]]){const p=page('type='+type);assert.equal(p.total,snapshot.games.filter(g=>re.test(g.name)).length);assert(p.games.every(g=>re.test(g.title)));}assert.equal(page('studio=turbogames').total,20);
+});
+test('all catalogue identities retain their actual landscape and portrait variants for the video layouts',()=>{
+ for(const game of snapshot.games){const dto=gameDto(game),images=game.images||{};assert.equal(dto.id,'csa_'+game.game_id);assert.equal(dto.accountPath,'/games/'+dto.id);assert.equal(dto.cover,images.landscape||images.square||images.portrait||'');assert.equal(dto.portrait,images.portrait||images.square||images.landscape||'');}
 });

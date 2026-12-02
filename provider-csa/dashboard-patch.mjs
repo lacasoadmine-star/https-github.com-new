@@ -2,10 +2,10 @@
 // dialog, account/session handling and financial routes remain unchanged.
 const IMPORT="import {games, CATALOG_RELEASE} from './catalog-data.mjs';";
 const SOURCE_MARKER='// CSA_EXISTING_DASHBOARD_R3';
-const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=fastgames-20261203-r11';
+const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=video-20261203-r12';
 ${SOURCE_MARKER}
 const CATALOG_RELEASE='csa-original-studios-fast-v1';
-const dashboardStyle=document.createElement('link');dashboardStyle.rel='stylesheet';dashboardStyle.href='/csa-assets-r3/dashboard-r3.css?v=fastgames-20261203-r11';dashboardStyle.dataset.csaDashboard='fast-v1';document.head.append(dashboardStyle);
+const dashboardStyle=document.createElement('link');dashboardStyle.rel='stylesheet';dashboardStyle.href='/csa-assets-r3/dashboard-r3.css?v=video-20261203-r12';dashboardStyle.dataset.csaDashboard='fast-v1';document.head.append(dashboardStyle);
 document.documentElement.classList.add('csa-dashboard-r3');
 const games=[];`;
 

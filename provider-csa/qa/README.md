@@ -1,3 +1,32 @@
+# Current video-based dashboard — original Player hostname
+
+The active dashboard stays at https://superwin-player.apdiy61.workers.dev/.
+Popular uses actual portrait artwork; GAMES retains its banner and landscape
+cards; My Games shows the original saved IDs in landscape without applying
+unrelated previous category filters. Existing login, wallet, withdrawal and
+native game runtime are retained. No forced move to another hostname remains.
+
+Run the existing fixture on4183, then the focused recording-flow test:
+
+```sh
+CSA_DASHBOARD_QA_PORT=4183 node provider-csa/qa/dashboard-fixture-server.mjs
+# Separate terminal:
+node provider-csa/qa/dashboard-video-browser-check.mjs
+node provider-csa/qa/dashboard-navigation-browser-check.mjs
+node provider-csa/qa/dashboard-fast-browser-check.mjs
+```
+
+The12 focused recording-flow cases and25 cache/performance cases pass. The
+public-only cache is v2 (six entries,480KB,one-day expiry); obsolete public v1
+entries are removed. The local image fixtures are labelled. Actual production
+artwork/original-host routing evidence is in
+`../evidence/live-original-dashboard-release27.json`. This guest tour does not
+claim authenticated studio gameplay or a financial settlement.
+
+Earlier release descriptions below retain their historical evidence.
+
+---
+
 # Paged dashboard performance and interaction checks — current
 
 The current dashboard requests only48 public game DTOs at a time from `/api/csa/lobby`. It does not download all11,913 records before mounting. The existing card, detail, favourite action and Play Now route functions are retained. Saved game IDs remain valid across pages; all displayed records still require an actual admitted CSA ID.

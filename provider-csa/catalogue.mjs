@@ -9,7 +9,7 @@ export async function readCatalogue(env){
  snapshots.set(binding,{promise,until:now+60000});try{return await promise;}catch(error){if(snapshots.get(binding)?.promise===promise)snapshots.delete(binding);throw error;}
 }
 export function gameDto(g){
- const images=g.images||{};return{id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name||g.studio,category:g.category,group:'all',status:'available',accountPath:'/games/csa_'+g.game_id,cover:images.landscape||images.square||images.portrait||'',symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true};
+ const images=g.images||{};return{id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name||g.studio,category:g.category,group:'all',status:'available',accountPath:'/games/csa_'+g.game_id,cover:images.landscape||images.square||images.portrait||'',portrait:images.portrait||images.square||images.landscape||'',symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true};
 }
 const indices=new WeakMap();
 function indexFor(c){
