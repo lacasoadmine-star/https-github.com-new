@@ -1,6 +1,7 @@
 import {providerRequest,ProviderError,launchUrl} from './api.mjs';
 import {assets} from './assets.mjs';
-const PREFIX='/csa-assets-r1/',WALLET='/api/csa/wallet';
+import {patchDashboardSource} from './dashboard-patch.mjs';
+const PREFIX='/csa-assets-r2/',WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 async function catalog(env){const value=await env.SSG_OFFICIAL_REFERENCES.get('csa/catalog-v1',{type:'json'});if(!value?.games?.length)throw new ProviderError('CATALOGUE_UNAVAILABLE',503);return value;}
 export async function refreshCatalog(env){
@@ -17,11 +18,17 @@ export function installCsa(previous){
  return {...retained,async fetch(request,env,ctx){
   if(env.PORTAL!=='player')return previous.fetch(request,env,ctx);
   const url=new URL(request.url),path=url.pathname,read=['GET','HEAD'].includes(request.method);
-  if(path.startsWith(PREFIX)||path==='/provider-games/'||path==='/provider-games'){
+  if(path==='/_csa/patch-dashboard'&&request.method==='POST'){
+   const source=await request.text();if(source.length>65536)return json({error:'BODY_TOO_LARGE'},413);
+   try{return new Response(patchDashboardSource(source),{headers:{'content-type':'application/javascript; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});}catch{return json({error:'DASHBOARD_SOURCE_CHANGED'},503);}
+  }
+  if(path==='/provider-games/'||path==='/provider-games')return Response.redirect(url.origin+'/?view=games',302);
+  const gamePage=/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/.test(path);
+  if(path.startsWith(PREFIX)||gamePage){
    if(!read)return json({error:'METHOD_NOT_ALLOWED'},405);
-   const name=path.startsWith(PREFIX)?path.slice(PREFIX.length):'index.html';const a=Object.hasOwn(assets,name)?assets[name]:null;if(!a)return json({error:'NOT_FOUND'},404);
+   const name=gamePage?'game.html':path.slice(PREFIX.length);const a=Object.hasOwn(assets,name)?assets[name]:null;if(!a)return json({error:'NOT_FOUND'},404);
    const headers={'content-type':a.type,'cache-control':name==='index.html'?'no-store':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'};
-   if(name==='index.html')headers['content-security-policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+   if(name.endsWith('.html')){headers['cache-control']='no-store';headers['content-security-policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";}
    return new Response(request.method==='HEAD'?null:a.body,{headers});
   }
   if(path.startsWith('/api/csa/')){
@@ -46,6 +53,9 @@ export function installCsa(previous){
      const games=c.games.filter(g=>(!studio||g.studio===studio)&&(!category||g.category===category)&&(!q||(g.name+' '+g.studio_name).toLowerCase().includes(q)));
      return json({total:games.length,offset,limit:48,games:games.slice(offset,offset+48),studios:c.studios,updated_at:c.updated_at,currency:'ETB'});
     }
+    if(request.method==='GET'&&path==='/api/csa/dashboard-catalog'){
+     const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:'/games/csa_'+g.game_id,cover:g.images.square||g.images.landscape||g.images.portrait,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
+    }
     if(request.method==='POST'&&path==='/api/csa/launch'){
      if(request.headers.get('origin')!==url.origin)return json({error:'INVALID_ORIGIN'},403);
      if(!request.headers.get('content-type')?.includes('application/json'))return json({error:'JSON_REQUIRED'},415);
@@ -56,7 +66,7 @@ export function installCsa(previous){
      const payload={game_id:g.game_id,currency:'ETB',lang:'en',device:b.device==='mobile'?'mobile':'desktop',return_url:url.origin+'/provider-games/'};
      if(b.mode==='demo'){
       if(!g.demo)return json({error:'DEMO_NOT_AVAILABLE'},400);
-      const data=await providerRequest(env,'POST','/v1/demo',payload);return json({launch_url:launchUrl(data),demo:true,currency:'ETB'});
+      const data=await providerRequest(env,'POST','/v1/demo',payload);return json({launch_url:launchUrl(data),demo:true,currency:'ETB',game_name:g.name.trim()});
      }
      const account=await providerRequest(env,'GET','/v1/account');
      if(account.status!=='active'||account.wallet_url!==url.origin+WALLET)return json({error:'WALLET_CONNECTION_PENDING'},503);
@@ -71,10 +81,9 @@ export function installCsa(previous){
      const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB'});
     }
     return json({error:'NOT_FOUND'},404);
-   }catch(e){return json({error:e instanceof ProviderError?e.code:'PROVIDER_CONNECTION_UNAVAILABLE'},e instanceof ProviderError?e.status:502);}
+   }catch(e){return json({error:e instanceof ProviderError?e.code:'PROVIDER_CONNECTION_UNAVAILABLE',...(path==='/api/csa/refresh'&&env.CSA_REFRESH_SECRET&&request.headers.get('X-Csa-Refresh-Token')===env.CSA_REFRESH_SECRET?{diagnostic:e.diagnostic||'Provider response error'}:{})},e instanceof ProviderError?e.status:502);}
   }
   const response=await previous.fetch(request,env,ctx);
-  if(path!=='/'||request.method!=='GET'||response.status!==200||!response.headers.get('content-type')?.includes('text/html'))return response;
-  return new HTMLRewriter().on('head',{element(e){e.append('<link rel="stylesheet" href="'+PREFIX+'lobby.css"><script type="module" src="'+PREFIX+'lobby.mjs"></script>',{html:true});}}).transform(response);
+  return response;
  }};
 }

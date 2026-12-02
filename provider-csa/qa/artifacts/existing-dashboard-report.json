@@ -1,0 +1,95 @@
+{
+  "schema": "zplay/csa-existing-dashboard-browser/v1",
+  "at": "2026-12-02T00:19:59.116Z",
+  "providerGames": 11913,
+  "retainedGames": 74,
+  "checks": [
+    {
+      "name": "desktop: same original All Games root with all provider/retained names counted",
+      "passed": true
+    },
+    {
+      "name": "desktop: original entries retain IDs/order and source routes",
+      "passed": true
+    },
+    {
+      "name": "desktop: 96-more pagination uses existing card renderer",
+      "passed": true
+    },
+    {
+      "name": "desktop: existing search finds new provider title in same grid",
+      "passed": true
+    },
+    {
+      "name": "desktop: original detail sheet and Play Now use new same-origin game route",
+      "passed": true
+    },
+    {
+      "name": "desktop: existing filters reset pagination and studio remains searchable",
+      "passed": true
+    },
+    {
+      "name": "desktop: retained detail preferences apply to new provider game",
+      "passed": true
+    },
+    {
+      "name": "desktop: same responsive grid bounded at viewport without external requests or errors",
+      "passed": true
+    },
+    {
+      "name": "mobile: same original All Games root with all provider/retained names counted",
+      "passed": true
+    },
+    {
+      "name": "mobile: original entries retain IDs/order and source routes",
+      "passed": true
+    },
+    {
+      "name": "mobile: 96-more pagination uses existing card renderer",
+      "passed": true
+    },
+    {
+      "name": "mobile: existing search finds new provider title in same grid",
+      "passed": true
+    },
+    {
+      "name": "mobile: original detail sheet and Play Now use new same-origin game route",
+      "passed": true
+    },
+    {
+      "name": "mobile: existing filters reset pagination and studio remains searchable",
+      "passed": true
+    },
+    {
+      "name": "mobile: retained detail preferences apply to new provider game",
+      "passed": true
+    },
+    {
+      "name": "mobile: same responsive grid bounded at viewport without external requests or errors",
+      "passed": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900,
+      "label": "desktop",
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "label": "mobile",
+      "pageErrors": []
+    }
+  ],
+  "liveProviderCalls": 0,
+  "productionWagers": 0,
+  "limitations": [
+    "Covers and game routes are isolated fixtures. Actual studio sessions and financial acceptance are not tested."
+  ],
+  "passed": true,
+  "passedChecks": 16,
+  "../dashboard-patch.mjs": "ade2e09856d84b2938af2fe0618dcd5f2d10277be95cbf8b93bec5f6b47bd165",
+  "./fixtures/existing-lobby.mjs": "b8c3d475173f7f86038922f99700fda1b9a05fc49839d688d4e0aff0a73592b1"
+}
