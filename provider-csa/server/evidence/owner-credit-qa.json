@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-02T20:49:10.045Z",
+  "passed": true,
+  "cases": [
+    "unarmed requests never access PostgreSQL",
+    "credits only the exact active DDSAgent owner using canonical clearing, two balanced ledger legs and an audit receipt",
+    "twenty simultaneous calls and a later restart/replay apply the authorized addition once",
+    "an agent, inactive owner, changed public ID, changed username or wrong recipient ID cannot receive the credit",
+    "existing balance receives an addition rather than being replaced",
+    "audit failure rolls back every money, transfer, funding and ledger change",
+    "missing canonical clearing and unsafe balances fail without inventing another wallet",
+    "a reused task ID with changed transfer identity or missing balanced legs is never accepted"
+  ],
+  "productionRequests": 0,
+  "productionMoneyMovements": 0,
+  "database": "loopback owner_credit_qa only"
+}
