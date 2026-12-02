@@ -25,6 +25,15 @@ The current live guest tour is in
 `../evidence/live-reference-fastgames-release25.json`; authenticated play remains
 blocked for the reported new player by upstream `PLAYER_CONTACT_REQUIRED`.
 
+Direct native Play now uses one POST `/api/csa/launch` with the original cookie;
+the server retains authentication and canonical ETB validation. It does not
+first fetch `/api/csa/play-context`. Run
+`node provider-csa/qa/game-wallet-browser-check.mjs` for13 isolated browser cases,
+including optional-context failure, guest rejection, native iframe entry and
+no duplicate launch after visibility changes. Current live route evidence is
+`../evidence/live-direct-play-release26.json`. That guest check does not prove
+authenticated studio rendering or successful financial settlement.
+
 ---
 
 The earlier sections below describe historical presentations and their retained evidence, not the current entry point.

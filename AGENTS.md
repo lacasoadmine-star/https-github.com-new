@@ -1,3 +1,17 @@
+# Current release — 3 December 2026: direct Play on the existing API
+
+Provider26 `29dfefa4-6303-40a4-9dcc-617d337371ba`, deployment `c9508b25-a9fc-45bb-8714-2d085a5268a5`, is100% live. Only game.html/game.mjs inside assets.mjs changed; the13 other modules, all15 bindings, exports, namespace IDs, compatibility and original Railway wallet backend were retained. Source comparison confirms the server real-launch branch and canonical contact mapping are identical to commit3fa2dd4/release20, when the user reported ETB success. The user specifically insists on the previously working Railway API; do not replace it or invent another wallet/dashboard.
+
+One Play now sends POST /api/csa/launch directly with the original same-origin cookie. Removed the redundant browser GET /api/csa/play-context and its second local account/readiness gate. Server authentication, canonical wallet validation, provider credit and real-only enforcement remain unchanged. The returned native provider URL still loads in the same site's game iframe with no second confirmation.13 isolated mobile/desktop browser cases pass, including failed optional-context read not blocking valid real launch, original guest authentication, forged-demo refusal, temporary recovery and single native frame.20 Worker/context tests pass, including direct POST refusing expired original sessions before any wallet/provider call.
+
+Actual live phone-touch guest tour at2026-12-02T22:46:51.607Z: same dashboard detail has one Play, opens https://play.superwinn.net/games/csa_58059, one POST launch401, zero browser context reads, original Sign-in only. This is **not an authenticated native game pass**. Latest authenticated diagnostic before this release at22:36:47.742Z remains upstream400 PLAYER_CONTACT_REQUIRED. No new local email/Profile requirement exists, and no provider restriction was bypassed. Never claim all11913 games open or authenticated ETB rendering is fixed without new evidence. Provider phone-only policy remains an external blocker for the reported player. No production financial mutation was made.
+
+Cloudflare content/v2 returns latest uploaded script; version_id query was observed to be ignored. Do not claim a historical-source comparison using that query. Original modules were copied intact from the verified active source before staging, and runtime/bindings/exports were read back by exact version ID.
+
+Evidence: `provider-csa/evidence/live-direct-play-release26.json` and `provider-csa/qa/artifacts/game-wallet-report.json`. Earlier sections below retain prior scope/history, including the unexecuted500m owner credit.
+
+---
+
 # Active follow-up — 3 December 2026: reference touch and current ETB launch blocker
 
 Provider25 `755a8fa6-a7de-4dd5-809e-23d9216b9adb`, deployment `1a85c1c3-14d5-465c-8bea-f33714220526`, is100% live on the **same existing Player499/Agent50**. Public URL: **https://play.superwinn.net**. Existing phone/password Login/Register, canonical ETB wallet and signed callbacks remain authoritative. No second dashboard, account, wallet or demo was created.

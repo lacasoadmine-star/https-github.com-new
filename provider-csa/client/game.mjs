@@ -9,24 +9,20 @@ function state(value,code=''){
 }
 function stopRetry(){if(retryTimer!==null)clearTimeout(retryTimer);retryTimer=null;}
 function autoRetry(code){if(!temporary.has(code)||retryAttempt>=RETRY_MS.length||document.visibilityState==='hidden'||navigator.onLine===false)return false;stopRetry();retryTimer=setTimeout(()=>{retryTimer=null;void open(false);},RETRY_MS[retryAttempt++]);return true;}
-function validateContext(data){
- if(!data||data.game_id!==match[1]||data.currency!=='ETB'||typeof data.authenticated!=='boolean'||!['real','blocked'].includes(data.launch_mode))throw failure('PLAYER_PROFILE_UNAVAILABLE');
- if(data.balance_minor!==null&&(!Number.isSafeInteger(data.balance_minor)||data.balance_minor<0))throw failure('PLAYER_PROFILE_UNAVAILABLE');
- if(!data.authenticated&&(data.launch_mode==='real'||data.balance_minor!==null)||data.launch_mode==='real'&&data.balance_minor===null)throw failure('PLAYER_PROFILE_UNAVAILABLE');return data;
-}
 async function open(manual=true){
  if(busy||disposed||active||!match)return;if(manual)retryAttempt=0;stopRetry();busy=true;retry.disabled=true;controller=new AbortController();const timeout=setTimeout(()=>controller?.abort(),25000);state('loading');
  try{
-  const response=await fetch('/api/csa/play-context?game_id='+encodeURIComponent(match[1]),{credentials:'same-origin',cache:'no-store',signal:controller.signal}),data=await response.json().catch(()=>null);if(!response.ok)throw failure(data?.error);const account=validateContext(data);if(disposed)return;
-  if(!account.authenticated){state('login','PLAYER_LOGIN_REQUIRED');return;}
-  if(account.launch_mode==='blocked')throw failure(account.reason);
-  if(account.game_name){$('title').textContent=account.game_name;document.title=account.game_name+' · ZPLAY';}
+  // Launch already authenticates the original cookie and canonical wallet on
+  // the server. A second browser preflight delayed Play and could block a
+  // valid launch on an unrelated context read. Never duplicate that gate here.
   const launch=await fetch('/api/csa/launch',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({game_id:match[1],mode:'real',device:matchMedia('(max-width:700px)').matches?'mobile':'desktop'}),signal:controller.signal}),game=await launch.json().catch(()=>null);if(!launch.ok)throw failure(game?.error);if(game?.currency!=='ETB'||game.demo!==false)throw failure('GAME_CONNECTION_UNAVAILABLE');
+  if(disposed)return;
+  const gameName=typeof game.game_name==='string'?game.game_name.trim():'';if(gameName){$('title').textContent=gameName;document.title=gameName+' · ZPLAY';}
   let url;try{url=new URL(game.launch_url);}catch{throw failure('GAME_CONNECTION_UNAVAILABLE');}if(url.protocol!=='https:'||url.username||url.password||url.hostname!=='api.casinosoftwareaggregator.com'&&url.origin!==location.origin)throw failure('GAME_CONNECTION_UNAVAILABLE');
   // The provider documents an embedded native game on the existing site's
   // Play route. Its own ETB controls read the canonical wallet via callbacks.
   // Never add a second balance, demo session, dashboard or confirmation.
-  if(!disposed){const frame=document.createElement('iframe');frame.title=account.game_name||'Game';frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.addEventListener('load',()=>{if(frameTimer)clearTimeout(frameTimer);frameTimer=null;if(!disposed)state('playing');},{once:true});frame.addEventListener('error',()=>{active=false;if(frameTimer)clearTimeout(frameTimer);frameTimer=null;if(!disposed)state('idle','GAME_CONNECTION_UNAVAILABLE');},{once:true});active=true;frame.src=url.href;stage.replaceChildren(frame);stage.hidden=false;frameTimer=setTimeout(()=>{frameTimer=null;if(!disposed){active=false;frame.remove();state('idle','GAME_CONNECTION_UNAVAILABLE');}},25000);}
+  if(!disposed){const frame=document.createElement('iframe');frame.title=gameName||'Game';frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.addEventListener('load',()=>{if(frameTimer)clearTimeout(frameTimer);frameTimer=null;if(!disposed)state('playing');},{once:true});frame.addEventListener('error',()=>{active=false;if(frameTimer)clearTimeout(frameTimer);frameTimer=null;if(!disposed)state('idle','GAME_CONNECTION_UNAVAILABLE');},{once:true});active=true;frame.src=url.href;stage.replaceChildren(frame);stage.hidden=false;frameTimer=setTimeout(()=>{frameTimer=null;if(!disposed){active=false;frame.remove();state('idle','GAME_CONNECTION_UNAVAILABLE');}},25000);}
  }catch(error){if(!disposed){const code=error.code||'NETWORK_ERROR',login=['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(code);if(login)state('login',code);else if(autoRetry(code))state('loading',code);else state('idle',code);}}
  finally{clearTimeout(timeout);controller=null;busy=false;retry.disabled=false;}
 }

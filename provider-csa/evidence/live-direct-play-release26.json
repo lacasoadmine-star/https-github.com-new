@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-02T22:46:51.607Z",
+  "productionMoneyMovements": 0,
+  "authenticated": false,
+  "passed": true,
+  "url": "https://play.superwinn.net/games/csa_58059",
+  "events": [
+    {
+      "method": "POST",
+      "path": "/api/csa/launch",
+      "status": 401
+    }
+  ],
+  "noBrowserContextPreflight": true,
+  "sameWebsite": true,
+  "onePlay": true,
+  "limit": "Guest test verifies route and original Login gate; it does not verify signed-in studio rendering.",
+  "providerVersion": "29dfefa4-6303-40a4-9dcc-617d337371ba",
+  "providerDeployment": "c9508b25-a9fc-45bb-8714-2d085a5268a5",
+  "walletBackend": "https://superwin-csa-wallet-runtime-staging.up.railway.app",
+  "serverLaunchUnchangedSinceUserConfirmedRelease20": true,
+  "canonicalContactsUnchangedSinceUserConfirmedRelease20": true,
+  "changedPresentationAssets": [
+    "game.html",
+    "game.mjs"
+  ],
+  "retainedModules": 13,
+  "bindingsUnchanged": 15,
+  "latestAuthenticatedDiagnostic": {
+    "at": "2026-12-02T22:36:47.742Z",
+    "route": "launch",
+    "status": 400,
+    "code": "PLAYER_CONTACT_REQUIRED"
+  },
+  "limitations": [
+    "The authenticated diagnostic predates this frontend deployment; no new authenticated user session was available to the agent.",
+    "A single browser launch removes redundant preflight; upstream contact policy has not been changed.",
+    "No production wager, debit, credit or withdrawal was made.",
+    "Content/v2 returns latest uploaded code; its version_id query does not select a historical version. Original modules were copied intact during upload; version metadata/runtime/bindings were compared by actual version ID."
+  ]
+}
