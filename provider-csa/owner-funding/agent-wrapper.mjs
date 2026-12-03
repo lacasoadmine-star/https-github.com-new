@@ -1,20 +1,22 @@
 import {patchOwnerFundingUi} from './ui-patch.mjs';
 const PATH='/api/owner-funding';
 const ORIGIN='https://superwin-agent.apdiy61.workers.dev';
+const AGENT_ORIGINS=new Set([ORIGIN,'https://agent.superwinn.net','https://agentsystem.superwinn.net']);
 const BACKEND='https://superwin-csa-wallet-runtime-staging.up.railway.app';
 const APP='/assets/agent-reference-v2134.js';
 export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
  return {...previous,async fetch(request,env,ctx){
   const url=new URL(request.url);
   if(url.pathname===PATH){
-   if(env.PORTAL!=='agent'||url.origin!==ORIGIN)return Response.json({error:'NOT_FOUND'},{status:404});
+   if(env.PORTAL!=='agent'||!AGENT_ORIGINS.has(url.origin))return Response.json({error:'NOT_FOUND'},{status:404});
    if(!['GET','POST'].includes(request.method))return Response.json({error:'METHOD_NOT_ALLOWED'},{status:405});
-   if(request.method==='POST'&&request.headers.get('origin')!==ORIGIN)return Response.json({error:'ORIGIN_NOT_ALLOWED'},{status:403});
+   if(request.method==='POST'&&request.headers.get('origin')!==url.origin)return Response.json({error:'ORIGIN_NOT_ALLOWED'},{status:403});
    // Apply the same existing private origin/VPN/rate preflight as all Agent APIs.
    const headers=new Headers(request.headers);headers.set('x-guard-content-length',headers.get('content-length')||'0');headers.delete('content-length');headers.delete('content-encoding');
    const gate=await env.STUDIO_GAMES.fetch(new Request('https://gate'+PATH,{method:request.method,headers}));
    if(gate.status!==204)return gate;
    const outbound=new Headers();for(const key of ['cookie','origin','content-type'])if(request.headers.has(key))outbound.set(key,request.headers.get(key));
+   if(outbound.get('origin')===url.origin)outbound.set('origin',ORIGIN);
    try{
     let body;
     if(request.method==='POST'){

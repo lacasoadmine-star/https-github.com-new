@@ -1,0 +1,68 @@
+/* Superwinn Player shell and catalogue. Existing artwork and input behavior stay intact. */
+html.nextwin-player{color-scheme:light;background:#f4f8fc}
+html.nextwin-player body,html.nextwin-player #root#root#root#root .app.player{background:linear-gradient(150deg,#f5fbff 0%,#f8fafc 45%,#fff9ee 100%)!important;color:#17314b!important}
+html.nextwin-player #root#root#root#root .player-main{background:transparent!important}
+html.nextwin-player #root#root#root#root .cashback{background:linear-gradient(100deg,#eaf7fc,#eef1ff 60%,#fff5dd)!important;color:#315578!important;border-bottom:1px solid #dbe8f2!important}
+html.nextwin-player #root#root#root#root .cashback [data-zp-icon]{color:#1786ad!important;background:#ffffffb3!important}
+html.nextwin-player #root#root#root#root .player-header{background:#ffffffed!important;color:#17314b!important;box-shadow:0 4px 24px #305a7f09!important;border-bottom:1px solid #e0e9f1!important}
+html.nextwin-player #root#root#root#root .player-header .site-brand{display:inline-block!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;height:auto!important;padding:0!important;background:none!important;color:#1952ba!important;font-family:Arial,Helvetica,sans-serif!important;font-size:21px!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-1px!important;text-indent:0!important;white-space:nowrap!important;overflow:visible!important}
+html.nextwin-player #root#root#root#root .player-header .site-brand::before{content:""!important;display:inline-block!important;width:12px!important;height:15px!important;margin-right:7px!important;vertical-align:-1px!important;border-radius:3px!important;transform:skew(-15deg) rotate(8deg)!important;background:linear-gradient(145deg,#0cc3cf,#2d59de 75%)!important;box-shadow:3px 3px 0 #efbe63!important}html.nextwin-player #root#root#root#root .player-header .site-brand::after{display:none!important}
+html.nextwin-player #root#root#root#root .player-header .icon-button{color:#284d70!important;background:transparent!important}
+html.nextwin-player #root#root#root#root .player-header .register-button{background:linear-gradient(115deg,#086fae,#2658dc)!important;border-color:#2463cf!important;color:#fff!important;box-shadow:0 3px 10px #245cdb1a!important}
+html.nextwin-player #root#root#root#root .player-header .login-button{background:#f0f7ff!important;border-color:#c7dcf5!important;color:#2158b7!important}
+html.nextwin-player #root#root#root#root .sw-local-time{background:#f3f7fc!important;color:#627a91!important}
+html.nextwin-player #root#root#root#root .bottom-nav{background:#fffffffa!important;border-top:1px solid #dce7f0!important;box-shadow:0 -4px 24px #284a6b0b!important}
+html.nextwin-player #root#root#root#root .bottom-nav button{color:#657d94!important;background:transparent!important}
+html.nextwin-player #root#root#root#root .bottom-nav button.active{color:#245cdb!important;box-shadow:inset 0 2px #245cdb!important;border-color:#245cdb!important}
+html.nextwin-player.csa-dashboard-r3 body[data-csa-collection=casino] #root#root#root#root .bottom-nav button:nth-child(4){color:#657d94!important;box-shadow:none!important}
+html.nextwin-player.csa-dashboard-r3 body[data-csa-collection=casino] #root#root#root#root .bottom-nav button:nth-child(5){color:#245cdb!important;box-shadow:inset 0 2px #245cdb!important}
+html.nextwin-player #root#root#root#root .player-support,html.nextwin-player #root#root#root#root .release-version{color:#6b8297!important}
+html.nextwin-player #zplay-live-catalog.csa-r3{--bg:#f4f8fc;--surface:#ffffff;--green:#215cda;background:linear-gradient(160deg,#effaff 0%,#f5f8fd 52%,#fff9ef 100%)!important;color:#18334b!important}
+html.nextwin-player #zplay-live-catalog .csa-view-tabs{background:#fff!important;border-color:#dce6f0!important}
+html.nextwin-player #zplay-live-catalog .csa-view-tabs button{color:#688099!important}
+html.nextwin-player #zplay-live-catalog .csa-view-tabs button[aria-selected=true]{background:linear-gradient(100deg,#e6f5ff,#eef1ff)!important;color:#1e58ce!important;border-bottom-color:#275fdb!important}
+html.nextwin-player #zplay-live-catalog .csa-hero{background:#e6f2fb!important}
+html.nextwin-player #zplay-live-catalog .csa-hero-dots button[aria-pressed=true]::before{background:#ffc465!important;box-shadow:0 0 0 3px #ffd99040!important}
+html.nextwin-player #zplay-live-catalog .csa-category{color:#375573!important}
+html.nextwin-player #zplay-live-catalog .csa-category-icon{border-color:#7ac9e0!important;background:radial-gradient(ellipse at 30% 20%,#ffffff,#def1f9 75%)!important;color:#1760ba!important;box-shadow:0 5px 14px #296fae0d!important}
+html.nextwin-player #zplay-live-catalog .csa-category-icon::after{background:linear-gradient(transparent,#17436318)!important}
+html.nextwin-player #zplay-live-catalog .csa-category-icon svg{background:#e7f5ff!important;color:#2462cf!important;box-shadow:0 0 0 3px #f2f9fd!important}
+html.nextwin-player #zplay-live-catalog .csa-category[aria-pressed=true] .csa-category-icon{border-color:#2865d9!important;box-shadow:0 0 0 4px #3675dc16!important}
+html.nextwin-player #zplay-live-catalog .csa-section-label{background:#fff!important;color:#28547d!important;box-shadow:0 2px 10px #32577406!important}
+html.nextwin-player #zplay-live-catalog .csa-feature-card,html.nextwin-player #zplay-live-catalog .restored-game-card{box-shadow:0 5px 17px #20477110!important}
+html.nextwin-player #zplay-live-catalog .csa-filter-tabs,html.nextwin-player #zplay-live-catalog .csa-studio-rail{background:#ffffffd9!important;border-color:#dde9f3!important}
+html.nextwin-player #zplay-live-catalog .csa-filter-tabs button,html.nextwin-player #zplay-live-catalog .csa-studio-rail button{color:#617990!important}
+html.nextwin-player #zplay-live-catalog .csa-filter-tabs button[aria-pressed=true],html.nextwin-player #zplay-live-catalog .csa-studio-rail button[aria-pressed=true]{color:#245cdb!important}
+html.nextwin-player #zplay-live-catalog .csa-search-bar,html.nextwin-player #zplay-live-catalog .csa-filter-panel{background:#edf4fa!important}
+html.nextwin-player #zplay-live-catalog .restored-catalog-search{background:#fff!important;border-color:#d3e1ee!important;border-radius:10px!important}
+html.nextwin-player #zplay-live-catalog .restored-catalog-search input{color:#224462!important}
+html.nextwin-player #zplay-live-catalog .restored-catalog-search input::placeholder{color:#8296aa!important}
+html.nextwin-player #zplay-live-catalog .restored-catalog-search svg{color:#5b7d9a!important}
+html.nextwin-player #zplay-live-catalog .csa-filter-toggle{color:#35658d!important;background:#fff!important;box-shadow:0 3px 12px #3b669510!important}
+html.nextwin-player #zplay-live-catalog .csa-filter-panel label{color:#607d96!important}
+html.nextwin-player #zplay-live-catalog .csa-filter-panel select,html.nextwin-player #zplay-live-catalog .csa-reset{background:#fff!important;color:#2a5479!important;border-color:#d5e3ee!important}
+html.nextwin-player #zplay-live-catalog .csa-game-badge{background:#fae5aa!important;color:#795011!important}
+html.nextwin-player #zplay-live-catalog .csa-load-more{background:#eaf2ff!important;color:#2158bc!important;border-color:#c9dcf7!important}
+html.nextwin-player #zplay-live-catalog .restored-catalog-empty,html.nextwin-player #zplay-live-catalog .restored-catalog-empty p{color:#6e879c!important}
+html.nextwin-player #zplay-live-catalog .restored-catalog-empty strong{color:#325572!important}
+html.nextwin-player #zplay-live-catalog .csa-winners{background:#ffffffcf!important;border-top:1px solid #e4edf4!important;border-bottom:1px solid #e4edf4!important}
+html.nextwin-player #zplay-live-catalog .csa-winner-tabs{background:#eaf1fa!important}
+html.nextwin-player #zplay-live-catalog .csa-winner-tabs button{color:#72869e!important}
+html.nextwin-player #zplay-live-catalog .csa-winner-tabs button[aria-selected=true]{background:#fff!important;color:#225bd4!important}
+html.nextwin-player #zplay-live-catalog .csa-winner-label{color:#778da1!important}
+html.nextwin-player #zplay-live-catalog .csa-winner-card{background:linear-gradient(115deg,#f0f8ff,#fff8e9)!important;color:#34536f!important;border:1px solid #e0eaf1!important}
+html.nextwin-player #zplay-live-catalog .csa-winner-amount{color:#245cdb!important}
+html.nextwin-player #zplay-live-catalog .csa-winner-time,html.nextwin-player #zplay-live-catalog .csa-winner-arrow{color:#7c91a3!important}
+html.nextwin-player #zplay-game-detail-sheet[data-catalog-release]{background:#f8fbfe!important;color:#254662!important;border-color:#dbe7f0!important;box-shadow:0 -12px 50px #112e4e24!important}
+html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-header{background:#f8fbfe!important;border-color:#e0e9f2!important;color:#274b6b!important}
+html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-title{color:#274b6b!important}
+html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-handle{background:#a8c0d5!important}
+html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-copy{background:#f8fbfe!important;color:#264760!important}
+html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-edition,html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-category{color:#7d91a3!important}
+html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-play{background:linear-gradient(100deg,#0787b6,#285cdd)!important;color:#fff!important;border-color:#2773cd!important}
+html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-favorite{background:#fff5db!important;color:#9b701b!important;border-color:#eed8a5!important}
+html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-close{background:#edf3f8!important;color:#496b8d!important}
+html.nextwin-player #zplay-live-catalog.csa-r3 :is(button,a,input,select){-webkit-tap-highlight-color:#235cdb20}
+@media(min-width:700px){html.nextwin-player #zplay-live-catalog.csa-r3{box-shadow:0 0 65px #2e5e8d0a}html.nextwin-player #root#root#root#root .player-header .site-brand{font-size:25px!important}}
+@media(max-width:399px){html.nextwin-player #root#root#root#root .player-header .site-brand{font-size:18px!important;letter-spacing:-.9px!important}}
+@media(prefers-reduced-motion:no-preference){html.nextwin-player #zplay-live-catalog :is(.csa-filter-tabs button,.csa-view-tabs button,.csa-winner-tabs button){transition:color .15s ease,background .15s ease}html.nextwin-player #zplay-live-catalog .restored-game-card{transition:box-shadow .15s ease}}

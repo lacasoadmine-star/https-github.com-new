@@ -21,3 +21,11 @@ test('bad origins, player portal and gate refusal never reach the funding backen
  assert.equal((await app.fetch(new Request(origin+'/api/owner-funding'),{...env,PORTAL:'player'})).status,404);
  assert.equal((await app.fetch(new Request(origin+'/api/owner-funding'),env)).status,403);assert.equal(calls,0);
 });
+test('owned Agent hostname keeps original Lacaso session and canonical write origin',async()=>{
+ const alias='https://agentsystem.superwinn.net';let calls=0;
+ const app=installOwnerFunding({},{fetchBackend:async request=>{calls++;assert.equal(request.url,'https://superwin-csa-wallet-runtime-staging.up.railway.app/api/owner-funding');assert.equal(request.headers.get('origin'),origin);assert.equal(request.headers.get('cookie'),'sw_session=fixture');assert.equal(await request.text(),'{"confirmed":true}');return Response.json({ok:true});}});
+ const env={PORTAL:'agent',STUDIO_GAMES:{fetch:async()=>new Response(null,{status:204})}};
+ const good=await app.fetch(new Request(alias+'/api/owner-funding',{method:'POST',headers:{origin:alias,cookie:'sw_session=fixture','content-type':'application/json'},body:'{"confirmed":true}'}),env);
+ assert.equal(good.status,200);assert.equal(calls,1);
+ assert.equal((await app.fetch(new Request(alias+'/api/owner-funding',{method:'POST',headers:{origin:'https://foreign.test'},body:'{}'}),env)).status,403);assert.equal(calls,1);
+});

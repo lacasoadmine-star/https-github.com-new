@@ -17,7 +17,7 @@ async function open(manual=true){
   // valid launch on an unrelated context read. Never duplicate that gate here.
   const launch=await fetch('/api/csa/launch',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({game_id:match[1],mode:'real',device:matchMedia('(max-width:700px)').matches?'mobile':'desktop'}),signal:controller.signal}),game=await launch.json().catch(()=>null);if(!launch.ok)throw failure(game?.error);if(game?.currency!=='ETB'||game.demo!==false)throw failure('GAME_CONNECTION_UNAVAILABLE');
   if(disposed)return;
-  const gameName=typeof game.game_name==='string'?game.game_name.trim():'';if(gameName){$('title').textContent=gameName;document.title=gameName+' · ZPLAY';}
+  const gameName=typeof game.game_name==='string'?game.game_name.trim():'';if(gameName){$('title').textContent=gameName;document.title=gameName+' · superwinn.net';}
   let url;try{url=new URL(game.launch_url);}catch{throw failure('GAME_CONNECTION_UNAVAILABLE');}if(url.protocol!=='https:'||url.username||url.password||url.hostname!=='api.casinosoftwareaggregator.com'&&url.origin!==location.origin)throw failure('GAME_CONNECTION_UNAVAILABLE');
   // The provider documents an embedded native game on the existing site's
   // Play route. Its own ETB controls read the canonical wallet via callbacks.
