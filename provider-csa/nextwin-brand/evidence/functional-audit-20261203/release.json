@@ -1,0 +1,112 @@
+{
+  "at": "2026-12-03T08:00:57.686Z",
+  "scope": "Same Nextwin dashboard, admitted game menu routing and catalogue search recovery",
+  "release": {
+    "sourceCommit": "371e9d45bd0b18d2584eb35156321b8a162ca372",
+    "name": "superwin-studio-provider",
+    "previousVersion": "d4c3484b-19ff-4e12-9835-333741e8c87f",
+    "version": "2325f88a-51ba-4a34-8c62-bdae12ac4a56",
+    "number": 41,
+    "bindingsExact": true,
+    "runtimeExact": true,
+    "manifest": [
+      {
+        "name": "assets.mjs",
+        "sha256": "e321131c5c5d792ac735edcc1605fc4d778255d59f4b55f48afbad887182ad7a",
+        "changed": true
+      },
+      {
+        "name": "catalogue.mjs",
+        "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+        "changed": false
+      },
+      {
+        "name": "nextwin-brand/portal-links.mjs",
+        "sha256": "731a47d666f51e194f05f64c0546858ff2159ac689d1b8bc5bee51e5acace932",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-entry.mjs",
+        "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+        "changed": false
+      },
+      {
+        "name": "api.mjs",
+        "sha256": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+        "changed": false
+      },
+      {
+        "name": "entry.mjs",
+        "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+        "changed": false
+      },
+      {
+        "name": "security/durable-entry.mjs",
+        "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+        "changed": false
+      },
+      {
+        "name": "security/gate.mjs",
+        "sha256": "f13a47842fdcb878cbb4f11898d989e7d199c0b36b26b478626d9a576de4d615",
+        "changed": false
+      },
+      {
+        "name": "wallet-backend.mjs",
+        "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8",
+        "changed": false
+      },
+      {
+        "name": "dashboard-patch.mjs",
+        "sha256": "70873b2cd895dcf1610cc7123de0eadd5d76431459da01bb4fa529048b86ea8f",
+        "changed": true
+      },
+      {
+        "name": "play-context.mjs",
+        "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/ui-patch.mjs",
+        "sha256": "66122aaa57e39b97ac4a318ef62265636220b149e49cb028cb57b7c6938dfa02",
+        "changed": false
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "1f9a5c4e7f3a005bc8a65b45ef8796938994d289611fd8696f229dbc89149a6a",
+        "changed": true
+      },
+      {
+        "name": "play-errors.mjs",
+        "sha256": "01454358b9736495c4d3ddb6cd3803b43d461a7f9bc8ebc165a6b8d1959e2f21",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-bridge.mjs",
+        "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b",
+        "changed": false
+      }
+    ],
+    "activated": true,
+    "deployment": "899be9d7-5943-433e-b09e-7957e55ac8b9",
+    "traffic": [
+      {
+        "version_id": "2325f88a-51ba-4a34-8c62-bdae12ac4a56",
+        "percentage": 100
+      }
+    ]
+  },
+  "originalPlayerPackageUnchanged": true,
+  "agentPackageUnchanged": true,
+  "nativeRailwayBackendUnchanged": true,
+  "additionalAdministrativeCredit": 0,
+  "productionPaidWagers": 0,
+  "productionCashWithdrawals": 0,
+  "scopedNodeChecks": 32,
+  "retainedBrowserChecks": 24,
+  "recoveryWidths": [
+    320,
+    390,
+    1280
+  ],
+  "originalWorker": "https://superwin-player.apdiy61.workers.dev/"
+}
