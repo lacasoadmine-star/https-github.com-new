@@ -51,15 +51,16 @@
     "publicReadVisibleOnly60SecRefresh": true
   },
   "ownerCredit": {
-    "userRequest": "Latest request is an ADDITION, but states both500mETB and50mETB; exact-amount clarification pending. Prior target-total command superseded, do not run.",
-    "targetMinor": "50000000000",
+    "userRequest": "Final clarification: ADD500,000,000ETB once to existing lacaso owner100002 balance; not a target total.",
     "applied": false,
     "lastReadBalanceEtb": 85040.0,
     "receiptCount": 0,
-    "preparedCommand": null,
+    "preparedCommand": "server/operator-lacaso-credit-command.txt",
     "blocker": "Normal Railway SSH port22 refused; inherited proxy does not establish SSH. No trigger/cron/new HTTP money route used.",
-    "clarificationRequired": true,
-    "lastReadAt": "2026-12-03T00:17:20Z"
+    "clarificationRequired": false,
+    "lastReadAt": "2026-12-03T00:17:20Z",
+    "additionMinor": "50000000000",
+    "expectedAfterEtbIfBefore85040": 500085040
   },
   "tests": {
     "sourceAndBridge": 56,

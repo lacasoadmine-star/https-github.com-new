@@ -1,4 +1,10 @@
-# SUPERSEDED — DO NOT RUN the previous500m target-total command.
-# Latest user request is an addition, but states both500,000,000ETB and50,000,000ETB.
-# Exact-amount question is pending. No administrative credit has executed.
-# The helper is CLI-only, inactive, and never invoked by HTTP/startup/pre-deploy/cron.
+# Latest exact authorization: ADD500,000,000ETB once to existing lacaso owner100002 balance.
+# With85,040ETB before the addition, the result is500,085,040ETB; never replace the existing balance.
+# Uses existing admin_credit_allocation category, original clearing/ledger/funding/audit/notification.
+# Run only once from a normally authenticated Railway terminal. Replay never credits twice.
+railway ssh --project 5e2d5a78-b695-4d10-a0f1-7d7ded24b7f7 \
+  --service ff396b0b-c86b-410f-9bfc-d9288605b41a \
+  --environment 7ae2354a-69f3-4214-8b95-bcd276a84b89 \
+  -- env SW_OWNER_CREDIT_TASK=lacaso-owner-plus-500000000-etb-20261203 \
+  node /app/operator-lacaso-credit.mjs apply
+# No HTTP/startup/pre-deploy/cron trigger. SSH transport is currently unavailable here.

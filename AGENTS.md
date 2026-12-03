@@ -1,3 +1,13 @@
+# Latest resolved amount — 3 December2026: ADD500,000,000ETB once
+
+User's final clarification explicitly confirms **ADD500,000,000ETB** to the existing lacaso owner100002 balance; it supersedes the target-total and500k interpretations. Assistant restated the exact arithmetic:85,040ETB+500,000,000ETB=500,085,040ETB. No further amount or authorization question is pending.
+
+**Credit remains NOT EXECUTED.** The restored one-time ADD task/transfer retain the original immutable500m-addition IDs, validate exact active owner, preserve the locked existing balance, add50,000,000,000minor once through the original admin_credit_allocation/clearing/ledger/funding/audit/notification and refuse an unexpected superseded target receipt.10 disposable PostgreSQL entries pass, including20simultaneous requests and the exact85,040→500,085,040ETB arithmetic. No HTTP/startup/predeploy/cron money trigger. Existing native startup feature was read/tested only; it caps each allocation at1mETB and was not changed, enabled or looped. Normal Railway SSH is still unavailable here. Do not claim published code moved funds, execute the old target-total job, or bypass the prior persistent-trigger review rejection.
+
+Dashboard/Withdrawal Provider28 remains100% live and verified on the original long URL. Original Deposit/account/game runtime retained. Existing wallet image last verifiedd6eaf18f-a146-4eb2-bc70-5ea56c8184e0SUCCESSsourcef4c9f86c8fd6b01e0aeb6ad7c490c09cccef0c25; the final ADD helper revision will be published to the same dedicated service. Earlier pending-amount/target-total notes are superseded.
+
+---
+
 # Latest checkpoint — 3 December2026: published; money amount needs clarification
 
 Existing wallet helper image from full commit `f4c9f86c8fd6b01e0aeb6ad7c490c09cccef0c25` reachedSUCCESS, deployment `d6eaf18f-a146-4eb2-bc70-5ea56c8184e0`;200ETB/walletReady:true read back. Provider28 dashboard/withdrawal remains live and verified on the retained original long URL. Current tree's command text is intentionally disabled; it is not executed or imported by the server.
