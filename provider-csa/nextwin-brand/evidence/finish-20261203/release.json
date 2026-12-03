@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-03T05:37:22.316Z",
+  "sourceCommit": "0b762f7b29c4aeabd62ce9f66f2f32c435cb06dc",
+  "scope": "Presentation and owned public navigation on the same original Player/Agent application",
+  "player": "https://superwinn.net/",
+  "agent": "https://agentsystem.superwinn.net/",
+  "provider": {
+    "version": "2a676459-3a7d-4be7-80bb-a09a2ddd210e",
+    "number": 34,
+    "deployment": "f80db242-17d1-4f19-ad9e-d4bf1b98e48b",
+    "traffic": 100,
+    "verifiedModuleHashes": [
+      {
+        "name": "wallet-backend.mjs",
+        "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8"
+      },
+      {
+        "name": "api.mjs",
+        "sha256": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c"
+      },
+      {
+        "name": "dashboard-patch.mjs",
+        "sha256": "022ced524bc7c2908df3dd22bce27ae69908b7da447f39daf969977125bbc9a0"
+      },
+      {
+        "name": "entry.mjs",
+        "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a"
+      },
+      {
+        "name": "nextwin-brand/portal-links.mjs",
+        "sha256": "9d3bf18304463786e3fec074539b1e39ca8566908b1b81ddbb5c52d75e1c6795"
+      },
+      {
+        "name": "play-errors.mjs",
+        "sha256": "01454358b9736495c4d3ddb6cd3803b43d461a7f9bc8ebc165a6b8d1959e2f21"
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "ab9abca289966a18d6b568517dc351109d684ede1cb1bc25074139746c450a46"
+      },
+      {
+        "name": "security/durable-entry.mjs",
+        "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e"
+      },
+      {
+        "name": "withdrawal-code/durable-bridge.mjs",
+        "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b"
+      },
+      {
+        "name": "withdrawal-code/ui-patch.mjs",
+        "sha256": "373f659c520931929c95b07e9598a563d3a86802d9fe37995522a0448aee5dcd"
+      },
+      {
+        "name": "assets.mjs",
+        "sha256": "92ed2b7786fce78f52725eb5f1925a6af916e3ac819a976c2b11e8f30649595f"
+      },
+      {
+        "name": "play-context.mjs",
+        "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2"
+      },
+      {
+        "name": "security/gate.mjs",
+        "sha256": "ecf7d0dfbae147e96ac5bcb09683a3d6495e6d4214ea3b849e85dc05bb4b1447"
+      },
+      {
+        "name": "catalogue.mjs",
+        "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614"
+      },
+      {
+        "name": "withdrawal-code/durable-entry.mjs",
+        "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa"
+      }
+    ],
+    "originalFinancialModulesRetained": 11,
+    "bindingsExact": 15,
+    "runtimeAndSqliteExportsExact": true,
+    "namespaceMigration": false
+  },
+  "existingPlayerAndAgentPackagesChanged": false,
+  "domainRegistration": false,
+  "dnsChanges": 0,
+  "checks": {
+    "workerWrapperSecurityCases": 46,
+    "publicAnchorCases": 11,
+    "liveBrowserWidths": [
+      320,
+      390,
+      1280
+    ],
+    "menu": true,
+    "phonePasswordLogin": true,
+    "onePlayClickOwnedGamePage": true,
+    "extraTabs": 0,
+    "oldWorkerEntryRedirects": true,
+    "queryAndFragmentPreserved": true,
+    "finalAuthContrast": "contrast.json",
+    "pageErrors": 0
+  },
+  "credit": {
+    "completed": true,
+    "ownerPublicId": 100002,
+    "addedEtb": "10000000000.00",
+    "sameOriginalWallet": true,
+    "oneCanonicalAllocation": true,
+    "ledgerLegs": 2,
+    "ledgerNet": "0",
+    "instructionCleared": true,
+    "cleanupDeployment": "f8b62052-29df-43b3-b298-770b4d43c3b0",
+    "nativeSourceSha256": "b7941f9c47cd2ff7f63831f5d8ba6dbd649c928cc00a46eb12cd08fb48156802"
+  },
+  "authenticatedGameWagerTested": false,
+  "noNewWalletOrDashboard": true
+}
