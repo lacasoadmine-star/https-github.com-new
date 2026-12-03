@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-03T06:46:06.054Z",
+  "sourceCommit": "149630979aaf8b8d2245862ad8bd86e29a49e32e",
+  "scope": "Remove network-Intel outage full-page lockout on the same original Player and Agent",
+  "release": {
+    "sourceCommit": "149630979aaf8b8d2245862ad8bd86e29a49e32e",
+    "name": "superwin-studio-provider",
+    "previousVersion": "9f616647-c281-429a-9ea9-ee56dc05ea33",
+    "version": "6231329d-de95-468a-b1ed-a30791dc8637",
+    "number": 37,
+    "bindingsExact": true,
+    "runtimeExact": true,
+    "manifest": [
+      {
+        "name": "play-context.mjs",
+        "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2",
+        "changed": false
+      },
+      {
+        "name": "api.mjs",
+        "sha256": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+        "changed": false
+      },
+      {
+        "name": "assets.mjs",
+        "sha256": "4522685b991d069953f98257db4c6d1de2c285afb54c9c6b81b57a41b4fa0b52",
+        "changed": false
+      },
+      {
+        "name": "catalogue.mjs",
+        "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+        "changed": false
+      },
+      {
+        "name": "security/durable-entry.mjs",
+        "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+        "changed": false
+      },
+      {
+        "name": "wallet-backend.mjs",
+        "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/ui-patch.mjs",
+        "sha256": "945711a5d4f065a47454008eb3141a7003abbf9018ef01454355ef89275471c1",
+        "changed": false
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "0812b8c60070047cca344165a9d542b78179a6c34e2a292f4d28822047cb2749",
+        "changed": false
+      },
+      {
+        "name": "dashboard-patch.mjs",
+        "sha256": "022ced524bc7c2908df3dd22bce27ae69908b7da447f39daf969977125bbc9a0",
+        "changed": false
+      },
+      {
+        "name": "nextwin-brand/portal-links.mjs",
+        "sha256": "17f8c97e4ccd5a60fdb188acf6411182b9eb5ccb290c2beae4b5097fe33972c6",
+        "changed": false
+      },
+      {
+        "name": "security/gate.mjs",
+        "sha256": "f13a47842fdcb878cbb4f11898d989e7d199c0b36b26b478626d9a576de4d615",
+        "changed": true
+      },
+      {
+        "name": "withdrawal-code/durable-bridge.mjs",
+        "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b",
+        "changed": false
+      },
+      {
+        "name": "play-errors.mjs",
+        "sha256": "01454358b9736495c4d3ddb6cd3803b43d461a7f9bc8ebc165a6b8d1959e2f21",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-entry.mjs",
+        "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+        "changed": false
+      },
+      {
+        "name": "entry.mjs",
+        "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+        "changed": false
+      }
+    ],
+    "activated": true,
+    "deployment": "886ff67a-0c22-4679-b691-0ee6f3972975",
+    "traffic": 100
+  },
+  "originalPlayerPackageUnchanged": true,
+  "agentPackageUnchanged": true,
+  "nativeRailwayWithdrawalBackendUnchanged": true,
+  "additionalAdministrativeCredit": 0,
+  "productionPaidWagers": 0,
+  "productionCashWithdrawals": 0,
+  "policy": "Public HTML does not wait for supplementary Intel. Unclassified outage requests retain original canonical authentication and authorization. Confirmed positive VPN/threats, rates/origins/body limits remain enforced; structural edge/RPC failure still refuses APIs/mutations."
+}
