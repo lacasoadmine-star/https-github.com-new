@@ -27,7 +27,7 @@ export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
     const response=await fetchBackend(new Request(BACKEND+PATH,{method:request.method,headers:outbound,body,redirect:'manual',signal:AbortSignal.timeout(15000)}));
     if(response.status>=300&&response.status<400)throw Error('FUNDING_BACKEND_REDIRECT');
     return new Response(response.body,{status:response.status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'}});
-   }catch{return Response.json({error:'Maalgelinta lama xaqiijin. Ku celi isla codsiga.'},{status:503,headers:{'cache-control':'no-store'}});}
+   }catch{return Response.json({error:'Credit could not be confirmed. Retry the same request.'},{status:503,headers:{'cache-control':'no-store'}});}
   }
   const response=await previous.fetch(request,env,ctx);
   if(request.method!=='GET'||response.status!==200||!['/',APP].includes(url.pathname))return response;

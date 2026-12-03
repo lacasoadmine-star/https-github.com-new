@@ -33,6 +33,8 @@ try{
  await page.waitForFunction(()=>document.querySelector('#dynamic').getAttribute('href')==='https://agentsystem.superwinn.net/reports?day=today#totals');
  await page.locator('#dynamic').evaluate(link=>link.setAttribute('href','https://superwin-player.apdiy61.workers.dev/wallet?tab=history#today'));
  await page.waitForFunction(()=>document.querySelector('#dynamic').getAttribute('href')==='https://superwinn.net/wallet?tab=history#today');
+ await page.locator('#dynamic').evaluate(link=>{link.firstChild.nodeValue='https://superwin-player.apdiy61.workers.dev/wallet';});
+ await page.waitForFunction(()=>document.querySelector('#dynamic').textContent==='superwinn.net');
  assert.deepEqual(errors,[]);assert.equal(requests,1);
  const result={passed:true,isolated:true,networkRequests:0,productionWrites:0,cases:cases.map(item=>item.id),dynamicAnchor:true,updatedHref:true,inputAndFormUnchanged:true};
  const out=new URL('../evidence/',import.meta.url);await mkdir(out,{recursive:true});await writeFile(new URL('portal-links-browser.json',out),JSON.stringify(result,null,2));console.log(JSON.stringify(result));

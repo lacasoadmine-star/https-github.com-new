@@ -5,7 +5,7 @@ export function applyNextwinPlayerBrand(doc=document){
  doc.documentElement.classList.add('nextwin-player');
  if(doc.title!=='Superwinn.net')doc.title='Superwinn.net';
  const theme=doc.querySelector('meta[name="theme-color"]');
- if(theme&&theme.content!=='#f7fafc')theme.content='#f7fafc';
+ if(theme&&theme.content!=='#071321')theme.content='#071321';
  for(const node of doc.querySelectorAll('.app.player .site-brand,.drawer .site-brand')){
   if(node.textContent!=='Superwinn.net')node.textContent='Superwinn.net';
   if(node.getAttribute('aria-label')!=='Superwinn.net')node.setAttribute('aria-label','Superwinn.net');
@@ -27,8 +27,9 @@ export function applyNextwinPlayerBrand(doc=document){
 
 if(typeof document!=='undefined'){
  const apply=()=>applyNextwinPlayerBrand(document);
+ let frame=0;const schedule=()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;apply();});};
  apply();
  // React can replace the original shell after login or navigation.
- const observer=new MutationObserver(apply);
+ const observer=new MutationObserver(schedule);
  observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label']});
 }

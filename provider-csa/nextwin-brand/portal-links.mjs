@@ -11,13 +11,16 @@ export function installPublicPortalLinks({redirect=true}={}){
   for(const link of document.querySelectorAll('a[href]:not([download])')){
    const raw=link.getAttribute('href');if(!/^(?:https?:)?\/\//i.test(raw))continue;
    let url;try{url=new URL(raw,location.href);}catch{continue;}
-   const target=publicPortalTarget(url.href);if(!target)continue;
-   link.setAttribute('href',target);
+   if(/^\/(?:api|_csa|csa-assets-r\d+)(?:\/|$)/.test(url.pathname))continue;
+   const target=publicPortalTarget(url.href);
+   if(target)link.setAttribute('href',target);
+   else if(!['https://superwinn.net','https://agentsystem.superwinn.net'].includes(url.origin))continue;
    for(const node of link.childNodes)if(node.nodeType===3){const value=node.nodeValue.replace(/(?:https?:\/\/)?superwin-player\.apdiy61\.workers\.dev[^\s]*/gi,'superwinn.net').replace(/(?:https?:\/\/)?superwin-agent\.apdiy61\.workers\.dev[^\s]*/gi,'agentsystem.superwinn.net');if(value!==node.nodeValue)node.nodeValue=value;}
   }
  }
+ let frame=0;const schedule=()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;update();});};
  update();
- new MutationObserver(update).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
+ new MutationObserver(schedule).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['href']});
 }
 export function patchPublicPortalLinks(source){
  if(source.includes('/*superwinn-public-links-v2*/'))return source;
