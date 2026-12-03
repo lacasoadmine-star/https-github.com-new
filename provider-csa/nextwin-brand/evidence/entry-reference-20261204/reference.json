@@ -1,0 +1,50 @@
+{
+  "clientDate": "2026-12-04",
+  "scope": "Public Home entry, retained native account actions and supplied video navigation on the existing Nextwin site.",
+  "videos": [
+    {
+      "attachment": "file_0000000033988211b76bea9b312909fd",
+      "file": "Screen_Recording_20261203_235102_Chrome_1.mp4",
+      "sha256": "791ee82e0879d55d41645f3838b56037f5995414a07bd4141b9d581a7b6360b1",
+      "durationSeconds": 7.553578,
+      "reviewedSamples": 30,
+      "sampleSpacingSeconds": 0.25,
+      "reviewedFromStartThroughEnd": true,
+      "observed": "GAMES landscape, winners period tabs, studios, My Games and original details."
+    },
+    {
+      "attachment": "file_00000000e0288211b338fead9db8df56",
+      "file": "Screen_Recording_20261203_015515_Chrome_1.mp4",
+      "sha256": "deca040e910f1e77ad4222a1ae0cbf74fdb4c92bb93ee6c0f6a0eb997d2f8bb8",
+      "durationSeconds": 7.740844,
+      "reviewedSamples": 31,
+      "sampleSpacingSeconds": 0.25,
+      "reviewedFromStartThroughEnd": true,
+      "observed": "Casino portrait cards, saved landscape cards, menu, filters and winner controls."
+    },
+    {
+      "attachment": "file_00000000141082119910f7c4a617fa1d",
+      "file": "Screen_Recording_20261204_014307_Chrome.mp4",
+      "sha256": "396967a8c133bf9a3cc641f956ca7e9dcce68575ef31def0aba1b07b97f3e66f",
+      "durationSeconds": 16.1801,
+      "reviewedSamples": 65,
+      "sampleSpacingSeconds": 0.25,
+      "reviewedFromStartThroughEnd": true,
+      "observed": "Guest Home, swiped shortcuts/banner, Wallet actions, lower game sections and explicit Login tap."
+    }
+  ],
+  "screenshot": "Chrome omnibox/history is browser UI. The site already supplies its own Nextwin document title; no foreign domain/history entry is rewritten.",
+  "implemented": [
+    "Separate public Home presentation inside the existing catalogue host, with horizontal shortcuts, real catalogue banner/art, retained GAMES/Popular/My Games.",
+    "Configured owner Telegram link reused only when actually present. No invented promotion amounts, jackpot totals or foreign business contacts.",
+    "Home Wallet Deposit/Withdraw forward to existing native callbacks; guest sees original phone/password only after explicit protected action.",
+    "Touch swipe no longer swallows the next tap; release outside the banner resumes its timer. 44px indicators and reduced-motion handling.",
+    "No Somali, AI/build instructions or invented connection-success copy on Home. Existing Nextwin branding and release44 direct native Play retained."
+  ],
+  "preserved": [
+    "Original Player/Agent accounts, wallet, ledger, withdrawals, authentication and security.",
+    "Same original long Worker address and production data; no domain migration.",
+    "Twelve original application modules identical to release44; only worker/assets/dashboard-patch change.",
+    "No new owner allocation, wagers, odds or provider bet limits."
+  ]
+}

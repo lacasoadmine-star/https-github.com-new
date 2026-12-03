@@ -2,7 +2,7 @@
 const brandPattern=/\b(?:zplay(?:bet)?(?:\.(?:xyz|net|com|bet))?|superwinn?(?:\.(?:net|bet))?)\b/gi;
 const replace=value=>String(value).replace(brandPattern,'Nextwin');
 const excluded='script,style,textarea,input,code,pre,svg,[contenteditable="true"]';
-function text(node){if(node.parentElement&&!node.parentElement.closest(excluded)){const next=replace(node.nodeValue);if(next!==node.nodeValue)node.nodeValue=next;}}
+function text(node){if(node.parentElement&&!node.parentElement.closest(excluded)){let next=replace(node.nodeValue);if(node.parentElement.closest('footer'))next=next.replace(/\s*[·-]\s*v\d+\.\d+(?:\.\d+)?\b/g,'');if(next!==node.nodeValue)node.nodeValue=next;}}
 function element(node){
  if(node.closest(excluded))return;
  for(const key of['alt','title','aria-label','placeholder']){const value=node.getAttribute(key);if(value){const next=replace(value);if(next!==value)node.setAttribute(key,next);}}
