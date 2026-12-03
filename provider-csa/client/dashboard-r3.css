@@ -48,6 +48,10 @@ html.csa-dashboard-r3 #root#root#root#root #portal-r9-gallery{padding:0!importan
 #zplay-live-catalog .restored-catalog-search svg{flex:0 0 18px;width:18px;height:18px;color:#f0f5f8}
 #zplay-live-catalog .restored-catalog-search input{display:block;width:100%;height:46px;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;color:white;font-size:15px}
 #zplay-live-catalog .restored-catalog-search input::placeholder{color:#92a0af;opacity:1}
+#zplay-live-catalog .restored-catalog-search input{min-width:0}
+#zplay-live-catalog .restored-catalog-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+#zplay-live-catalog .csa-search-clear{flex:0 0 40px;width:40px;min-height:44px;padding:0;border:0;border-radius:4px;background:transparent;color:#f0f5f8;font-size:24px;touch-action:manipulation}
+#zplay-live-catalog .csa-search-clear:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
 #zplay-live-catalog .csa-filter-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 46px;width:46px;height:46px;background:var(--surface);border:0;border-radius:50%;color:white}
 #zplay-live-catalog .csa-filter-toggle svg{width:25px;height:25px}
 #zplay-live-catalog .csa-filter-toggle[aria-expanded=true],#zplay-live-catalog .csa-has-filter{color:var(--green);box-shadow:inset 0 0 0 1px #2dc960}

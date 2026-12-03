@@ -1,0 +1,115 @@
+{
+  "schema": "csa-public-paged-dashboard-qa-v1",
+  "at": "2026-12-03T07:54:05.596Z",
+  "checks": [
+    {
+      "name": "mobile: first48 actual games and exact11913 total with no full-catalogue request",
+      "passed": true
+    },
+    {
+      "name": "mobile: pagination appends48 and retains existing image/card nodes",
+      "passed": true
+    },
+    {
+      "name": "mobile: skipped off-screen cards keep their aspect ratio when scrolled into view",
+      "passed": true
+    },
+    {
+      "name": "mobile: search uses server paging; original modal and Play route are retained",
+      "passed": true
+    },
+    {
+      "name": "mobile: My Games retrieves saved off-page identities and preserves them after reload",
+      "passed": true
+    },
+    {
+      "name": "mobile: actual studio/category counts and reset work across remote queries",
+      "passed": true
+    },
+    {
+      "name": "mobile: aborted older search cannot overwrite latest visible result",
+      "passed": true
+    },
+    {
+      "name": "mobile: unchanged cached revalidation keeps card focus and DOM identity",
+      "passed": true
+    },
+    {
+      "name": "mobile: public cache is bounded and contains no account/contact/token/balance state",
+      "passed": true
+    },
+    {
+      "name": "mobile: API loss retains real cached games and a quiet refresh control without warning prose",
+      "passed": true
+    },
+    {
+      "name": "mobile: responsive geometry, deferred image requests, zero page errors",
+      "passed": true
+    },
+    {
+      "name": "desktop: first48 actual games and exact11913 total with no full-catalogue request",
+      "passed": true
+    },
+    {
+      "name": "desktop: pagination appends48 and retains existing image/card nodes",
+      "passed": true
+    },
+    {
+      "name": "desktop: skipped off-screen cards keep their aspect ratio when scrolled into view",
+      "passed": true
+    },
+    {
+      "name": "desktop: search uses server paging; original modal and Play route are retained",
+      "passed": true
+    },
+    {
+      "name": "desktop: My Games retrieves saved off-page identities and preserves them after reload",
+      "passed": true
+    },
+    {
+      "name": "desktop: actual studio/category counts and reset work across remote queries",
+      "passed": true
+    },
+    {
+      "name": "desktop: aborted older search cannot overwrite latest visible result",
+      "passed": true
+    },
+    {
+      "name": "desktop: unchanged cached revalidation keeps card focus and DOM identity",
+      "passed": true
+    },
+    {
+      "name": "desktop: public cache is bounded and contains no account/contact/token/balance state",
+      "passed": true
+    },
+    {
+      "name": "desktop: API loss retains real cached games and a quiet refresh control without warning prose",
+      "passed": true
+    },
+    {
+      "name": "desktop: responsive geometry, deferred image requests, zero page errors",
+      "passed": true
+    },
+    {
+      "name": "first-visit API loss keeps quiet placeholders and refresh without fabricating games",
+      "passed": true
+    },
+    {
+      "name": "a first transient catalogue failure reconnects automatically without warning prose or invented cards",
+      "passed": true
+    }
+  ],
+  "productionFinancialCalls": 0,
+  "liveProviderCalls": 0,
+  "externalImageCalls": 0,
+  "limits": [
+    "Controlled existing-shell fixture with labelled image fixtures; no production account or financial operation.",
+    "Slow-network values below measure the catalogue component, not all historical production application assets.",
+    "Offline check simulates catalogue API loss with shell assets available; it does not claim first-visit offline application support."
+  ],
+  "passed": true,
+  "passedChecks": 24,
+  "../dashboard-patch.mjs": "70873b2cd895dcf1610cc7123de0eadd5d76431459da01bb4fa529048b86ea8f",
+  "../client/dashboard-r3.mjs": "cfd0a047586ccab374615ab5b3589c4b7b51aa67f6e91b7f566cb471a76deec4",
+  "../client/dashboard-r3.css": "40c177451b31c026da359c05aef0e392ca4057f71849c9dd074a86fd9bc728fe"
+}
