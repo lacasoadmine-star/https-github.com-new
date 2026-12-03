@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-03T21:48:59.023Z",
+  "scope": "Supplied reference opening, banner motion and original native Play on same Nextwin",
+  "release": {
+    "name": "superwin-studio-provider",
+    "sourceCommit": "527ec67938c033794b92b350bcf85beb0061de9c",
+    "previousVersion": "9ef03211-f03c-449a-81ea-5747086b8442",
+    "version": "793a4997-82d2-4a3d-8087-f340b56a4014",
+    "number": 45,
+    "bindingsExact": true,
+    "runtimeExact": true,
+    "manifest": [
+      {
+        "name": "assets.mjs",
+        "sha256": "fd6c0419ed1f9946bc82926f85c0f78366cafae819045551989ab5522d7b7ea5",
+        "changed": true
+      },
+      {
+        "name": "security/gate.mjs",
+        "sha256": "f13a47842fdcb878cbb4f11898d989e7d199c0b36b26b478626d9a576de4d615",
+        "changed": false
+      },
+      {
+        "name": "security/durable-entry.mjs",
+        "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-entry.mjs",
+        "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+        "changed": false
+      },
+      {
+        "name": "api.mjs",
+        "sha256": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+        "changed": false
+      },
+      {
+        "name": "catalogue.mjs",
+        "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+        "changed": false
+      },
+      {
+        "name": "dashboard-patch.mjs",
+        "sha256": "d417542f1f730c3c148689294df0dfcbef05e7b1439b87adfb7db3d07c7597a1",
+        "changed": true
+      },
+      {
+        "name": "entry.mjs",
+        "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+        "changed": false
+      },
+      {
+        "name": "play-context.mjs",
+        "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2",
+        "changed": false
+      },
+      {
+        "name": "nextwin-brand/portal-links.mjs",
+        "sha256": "731a47d666f51e194f05f64c0546858ff2159ac689d1b8bc5bee51e5acace932",
+        "changed": false
+      },
+      {
+        "name": "play-errors.mjs",
+        "sha256": "f1b2d6b74c4c88d5668641ef9502295bb31e620a9021fb2356bf53017e006db7",
+        "changed": false
+      },
+      {
+        "name": "wallet-backend.mjs",
+        "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-bridge.mjs",
+        "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/ui-patch.mjs",
+        "sha256": "66122aaa57e39b97ac4a318ef62265636220b149e49cb028cb57b7c6938dfa02",
+        "changed": false
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "90277c48ccc1f7b3aafa6397c7acdca996438bd2dfef41e38af671216422a554",
+        "changed": true
+      }
+    ],
+    "activated": true,
+    "activation": {
+      "deployment": "5fc60bb7-0754-49b1-89f5-47a707d25f5b",
+      "versions": [
+        {
+          "version_id": "793a4997-82d2-4a3d-8087-f340b56a4014",
+          "percentage": 100
+        }
+      ],
+      "at": "2026-12-03T21:47:01.800364Z"
+    }
+  }
+}
