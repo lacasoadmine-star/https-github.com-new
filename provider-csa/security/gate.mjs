@@ -14,15 +14,16 @@ const abuseNames=new Set(['malware','botnetcc']);
 const internalPaths=new Set(['/api/me','/api/machine-session']);
 const internalTime='x-superwin-internal-read-time',internalProof='x-superwin-internal-read-proof';
 const messages={
- VPN_OR_PROXY_NOT_ALLOWED:['Xidhiidhkan lama oggola','VPN ama proxy ayaa la ogaaday. Demi VPN-ka, kadib isku day mar kale.'],
- NETWORK_REPUTATION_BLOCKED:['Xidhiidhkan lama oggola','Xidhiidhkan waxaa lagu aqoonsaday dhaqdhaqaaq waxyeello leh. Isticmaal xidhiidh kale.'],
- NETWORK_CHECK_UNAVAILABLE:['Hubinta xidhiidhka','Hubinta xidhiidhku way hakad gashay. Fadlan mar kale isku day.'],
- REQUEST_RATE_LIMIT:['Codsiyo badan','Codsiyo badan ayaa dhacay. Sug oo mar kale isku day.'],
- ORIGIN_NOT_ALLOWED:['Codsigan lama oggola','Fadlan bogga ciyaaraha dib uga fur xidhiidhka rasmiga ah.'],
- METHOD_NOT_ALLOWED:['Codsigan lama oggola','Habka codsigan lama taageero.'],
- BODY_TOO_LARGE:['Codsigu wuu weyn yahay','Yaree xogta codsiga, kadib mar kale isku day.'],
- INVALID_REQUEST:['Codsigu ma saxna','Fadlan bogga dib u fur oo mar kale isku day.'],
+ VPN_OR_PROXY_NOT_ALLOWED:['Connection restricted','Turn off your VPN or proxy, then reconnect.'],
+ NETWORK_REPUTATION_BLOCKED:['Connection restricted','This network has been identified as a source of harmful traffic. Use another connection.'],
+ NETWORK_CHECK_UNAVAILABLE:['Connection paused','Your request could not be completed. Please reconnect.'],
+ REQUEST_RATE_LIMIT:['Too many requests','Please wait a moment before continuing.'],
+ ORIGIN_NOT_ALLOWED:['Request not allowed','Open the site from its official address.'],
+ METHOD_NOT_ALLOWED:['Request not allowed','This request method is not supported.'],
+ BODY_TOO_LARGE:['Request too large','Reduce the request size and try again.'],
+ INVALID_REQUEST:['Invalid request','Please reopen the page and try again.'],
 };
+export const publicDocument=(path,method)=>['GET','HEAD'].includes(method)&&(path==='/'||/^\/games\/[a-zA-Z0-9_-]+\/?$/.test(path));
 export function normalizeIp(value){
  if(typeof value!=='string'||value.length>64||value.trim()!==value||/[\s%,/\\]/.test(value))return null;
  if(value.includes(':')){try{const u=new URL('https://['+value+']/');return u.hostname.slice(1,-1).toLowerCase();}catch{return null;}}
@@ -66,7 +67,7 @@ function reject(request,{status,error,retryAfter}){
   headers.set('Content-Type','application/json; charset=utf-8');return new Response(JSON.stringify({error,message}),{status,headers});
  }
  headers.set('Content-Type','text/html; charset=utf-8');
- return new Response(`<!doctype html><html lang="so"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · ZPLAY</title><style>body{margin:0;background:#0c1a2a;color:#edf4f8;font:16px Arial,sans-serif;display:grid;min-height:100dvh;place-items:center}main{max-width:28rem;padding:32px;line-height:1.6}h1{font-size:24px}a{display:inline-block;background:#22bd58;color:#041a0c;padding:12px 20px;border-radius:8px;font-weight:bold;text-decoration:none}</style><main><h1>${title}</h1><p>${message}</p><a href="/">Mar kale isku day</a></main></html>`,{status,headers});
+ return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Superwinn.net</title><style>body{margin:0;background:#071321;color:#edf5fc;font:16px Arial,sans-serif;display:grid;min-height:100dvh;place-items:center}main{max-width:28rem;padding:32px;line-height:1.6}h1{font-size:24px}a{display:inline-block;background:#45d9bd;color:#052a2d;padding:12px 20px;border-radius:10px;font-weight:bold;text-decoration:none}</style><main><h1>${title}</h1><p>${message}</p><a href="/">Return to Superwinn.net</a></main></html>`,{status,headers});
 }
 export function requestClass(path,method){
  if(!safeMethods.has(method)&&/^\/api\/(?:auth\/)?(?:login|register|sign-in|signup|forgot-password|reset-password)(?:\/|$)/.test(path))return 'auth';
@@ -88,13 +89,17 @@ export async function handleRequestGate(request,env){
   if(declared!==null&&Number(declared)>limit)return block(413,'BODY_TOO_LARGE');
  }
  const ip=normalizeIp(request.headers.get('cf-connecting-ip'));
- if(!ip||!env.REQUEST_GUARD?.getByName)return block(503,'NETWORK_CHECK_UNAVAILABLE',5);
+ // The public HTML shell has no wallet/session authority. It must still render
+ // during an infrastructure outage; API/auth/mutations remain guarded below.
+ const unavailable=()=>publicDocument(path,method)?new Response(null,{status:204}):block(503,'NETWORK_CHECK_UNAVAILABLE',5);
+ if(!ip||!env.REQUEST_GUARD?.getByName)return unavailable();
  try{
   const identity=await networkIdentity(env.REQUEST_GUARD_SECRET,ip);
   const result=await env.REQUEST_GUARD.getByName('network:'+identity).check({ip,path,method});
   if(result?.status===204)return new Response(null,{status:204});
-  return reject(request,{status:[403,429,503].includes(result?.status)?result.status:503,error:result?.error||'NETWORK_CHECK_UNAVAILABLE',retryAfter:result?.retryAfter});
- }catch{return block(503,'NETWORK_CHECK_UNAVAILABLE',5);}
+  if(result?.status!==403&&result?.status!==429)return unavailable();
+  return reject(request,{status:result.status,error:result.error||'NETWORK_CHECK_UNAVAILABLE',retryAfter:result.retryAfter});
+ }catch{return unavailable();}
 }
 const name=value=>String(value).trim().toLowerCase().replace(/[\s-]+/g,'_');
 export function classifyIntel(data,ip){
@@ -139,23 +144,32 @@ export class RequestGuardCoordinator {
    const cached={...verdict,checkedAt,expiresAt:checkedAt+ttl};this.put('reputation',cached);return cached;
   })();
   this.pending=work;
-  try{return await work;}finally{if(this.pending===work)this.pending=null;}
+  try{const verdict=await work;this.put('lookup_after',0);return verdict;}
+  catch(error){this.put('lookup_after',this.now()+30000);console.warn(JSON.stringify({event:'network_intel_temporarily_unavailable',retrySeconds:30}));throw error;}
+  finally{if(this.pending===work)this.pending=null;}
  }
  async check({ip,path,method}={}){
   if(!normalizeIp(ip)||normalizeIp(ip)!==ip||typeof path!=='string'||!path.startsWith('/')||typeof method!=='string'||!httpMethods.has(method))return{status:503,error:'NETWORK_CHECK_UNAVAILABLE',retryAfter:5};
   const limited=this.consume(path,method);if(limited)return limited;
   const now=this.now(),stored=this.get('reputation');
-  const cached=stored&&typeof stored.blocked==='boolean'&&Number.isSafeInteger(stored.checkedAt)&&Number.isSafeInteger(stored.expiresAt)&&stored.checkedAt<=stored.expiresAt&&stored.expiresAt-stored.checkedAt<=(stored.blocked?3600000:600000)&&(!stored.blocked||['VPN_OR_PROXY_NOT_ALLOWED','NETWORK_REPUTATION_BLOCKED'].includes(stored.error))?stored:null;
+  const cached=stored&&typeof stored.blocked==='boolean'&&Number.isSafeInteger(stored.checkedAt)&&Number.isSafeInteger(stored.expiresAt)&&stored.checkedAt<=now&&stored.checkedAt<=stored.expiresAt&&stored.expiresAt-stored.checkedAt<=(stored.blocked?3600000:600000)&&(!stored.blocked||['VPN_OR_PROXY_NOT_ALLOWED','NETWORK_REPUTATION_BLOCKED'].includes(stored.error))?stored:null;
+  const decision=value=>value?.blocked===true?{status:403,error:value.error}:value?.blocked===false?{status:204}:{status:204,coverage:'unclassified'};
+  const retained=cached&&(cached.blocked===true||now-cached.checkedAt<=86400000)?cached:null;
   let verdict=cached;
   if(!verdict||verdict.expiresAt<=now){
-   try{verdict=await this.lookup(ip);}
-   catch{
-    // A failed lookup never becomes a fabricated clean verdict. Previously
-    // verified clean networks remain usable briefly during an Intel outage.
-    if(cached&&cached.blocked===false&&now>=cached.checkedAt&&now-cached.checkedAt<=86400000)verdict=cached;
-    else return {status:503,error:'NETWORK_CHECK_UNAVAILABLE',retryAfter:5};
+   const retry=this.get('lookup_after'),cooling=Number.isSafeInteger(retry)&&retry>now&&retry<=now+30000;
+   if(cooling)return decision(retained);
+   const refresh=this.lookup(ip).catch(()=>null);
+   if(publicDocument(path,method)&&typeof this.ctx.waitUntil==='function'){
+    this.ctx.waitUntil(refresh);
+    return decision(retained);
    }
+   const updated=await refresh;
+   // Intel is supplementary network evidence, never account authorization.
+   // An outage is unclassified, not VPN evidence or a fabricated clean cache.
+   // Positive blocks remain in force until a successful reclassification.
+   verdict=updated||retained;
   }
-  return verdict.blocked===true?{status:403,error:verdict.error}:verdict.blocked===false?{status:204}:{status:503,error:'NETWORK_CHECK_UNAVAILABLE',retryAfter:5};
+  return decision(verdict);
  }
 }
