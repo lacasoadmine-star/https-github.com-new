@@ -30,7 +30,7 @@ export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
   if(request.method!=='GET'||response.status!==200||!['/',APP].includes(url.pathname))return response;
   const headers=new Headers(response.headers);for(const key of ['content-length','content-encoding','etag','last-modified'])headers.delete(key);headers.set('cache-control','no-store');headers.set('x-owner-funding','1');
   const source=await response.text();
-  const body=url.pathname===APP?patchOwnerFundingUi(source):source.replace(/(\/assets\/agent-reference-v2134\.js)(?:\?[^"']*)?/, '$1?owner-funding=20261203-r1');
+  const body=url.pathname===APP?patchOwnerFundingUi(source):source.replace(/(\/assets\/agent-reference-v2134\.js)(?:\?[^"']*)?/, '$1?owner-funding=20261203-r2');
   return new Response(body,{status:200,headers});
  }};
 }

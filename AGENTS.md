@@ -1,4 +1,14 @@
-# Current user request — 3 December2026: owner-only Maalgelinta page
+# Current user request — 3 December2026: Lacaso-only administrative credit
+
+Latest user narrows creation to **lacaso, public ID100002**, only. Both the original dashboard's **Abuur credit** shortcut and **Credit maamulka** menu/page are scoped to that exact owner. Amount input accepts the displayed `1,000,000`; review requires **Yes, continue**; **Successful** follows the committed canonical balance. Server reads/writes require the exact active owner identity, and reuse the existing immutable request/ledger transaction. The amount is an example, not an instruction to execute production credit in this turn. Do not run historical allocation commands.
+
+Focused backend and UI/proxy tests pass, including20 concurrent retries, exact1mETB once, unrelated-owner refusal and rollback. Original-bundle browser checks at390/1280 pass dashboard entry, comma amount, double click once, success/balance, reload/retry once, hidden entries for other owners/agents and original transfer sheets. All three original frontend builds pass. Release/read-back details are recorded under `provider-csa/owner-funding/evidence/lacaso-credit-20261203/`. Preserve the existing Player, Provider, other Agent modules, canonical backend and unrelated staged Railway patch.
+
+The earlier owner-wide implementation below is historical wherever conflicting.
+
+---
+
+# Prior request — 3 December2026: owner-only Maalgelinta page
 
 The current user explicitly requests a permanent **Maalgelinta** page in the original Agent portal, available only to owners: the owner types an amount, confirms, receives that addition in their own existing balance, then can transfer the credits to agents/players. This request supersedes the historical restriction against adding a funding page for the earlier one-off allocation. It does **not** ask this turn to execute the historical 500m task or to add any amount on the user's behalf. Do not run those historical operator commands.
 

@@ -27,7 +27,7 @@ async function owner(client,request,now){
  JOIN sw_rebuild.users u ON u.id=s.user_id WHERE s.token=ANY($1::text[]) AND s.expires>$2 FOR SHARE OF s,u`,[[token,hash(token)],now()]);
  if(result.rowCount!==1)fail('LOGIN_REQUIRED',401);
  const user=result.rows[0];
- if(user.role!=='owner'||user.status!=='active')fail('OWNER_ONLY',403);
+ if(user.role!=='owner'||user.status!=='active'||user.username!=='lacaso'||String(user.public_id)!=='100002')fail('OWNER_ONLY',403);
  return user;
 }
 async function readState(client,user){

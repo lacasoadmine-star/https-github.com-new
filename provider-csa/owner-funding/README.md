@@ -1,6 +1,6 @@
 # Owner Maalgelinta
 
-The owner opens **Maalgelinta**, enters an amount to add, reviews it and presses **Confirm**. The signed-in active owner is the only possible recipient. The existing To Agent and To Player transfer sheets spend the same canonical wallet balance. Agent, cashier and player sessions cannot access the funding API or see its menu entry.
+Only active owner **lacaso, ID 100002**, sees **Credit maamulka** and the dashboard's **Abuur credit** button. He enters an amount (including `1,000,000`), reviews it and presses **Yes, continue**. **Successful** appears after the canonical balance is credited. Other owners, agents, cashiers and players cannot read or use the API or see its entry points. The existing To Agent and To Player transfer sheets spend the same canonical wallet balance.
 
 `server/owner-funding.mjs` adds `/api/owner-funding` to the existing dedicated wallet service. It authenticates the original `sw_session` against the original sessions/users tables, checks the Agent origin on writes, validates decimal ETB amounts and confirmation, and records a canonical `admin_credit_allocation`. The existing clearing wallet, owner wallet, transfer, balanced ledger, funding, audit and notification records commit together. No schema migration, second wallet, automatic allocation or startup/predeploy credit command is used. Maximum per confirmation is 1,000,000,000 ETB; existing safe balance limits still apply.
 
@@ -11,7 +11,7 @@ The immutable request UUID is scoped to the authenticated owner and serialized w
 Validation uses isolated PostgreSQL on loopback port 55432, database `funding_qa`:
 
 ```sh
-node --test provider-csa/server/owner-funding.test.mjs provider-csa/owner-funding/agent-wrapper.test.mjs
+node --test provider-csa/server/owner-funding.test.mjs provider-csa/owner-funding/agent-wrapper.test.mjs provider-csa/owner-funding/ui-patch.test.mjs
 node --test provider-csa/server/node-http.test.mjs provider-csa/server/operator-inspect.test.mjs
 QA_PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs node provider-csa/owner-funding/qa/browser-check.mjs /absolute/path/to/fixtures
 ```
