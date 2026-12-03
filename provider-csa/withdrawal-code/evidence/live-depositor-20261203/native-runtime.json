@@ -1,0 +1,20 @@
+{
+  "deployment": "e9a732a1-3f88-48fa-a466-292a37d4b1d0",
+  "status": "SUCCESS",
+  "nativeSourceSha256": "0fde93cb096deb46e52fa75e4e30971487a737ab24ac25fe2c8b40131db85da0",
+  "adminCreditEnabled": false,
+  "internalRuntimeSha256": "acc38df2247983e5a406c0163d72bd4611291a70e46a0f5e6c1a9344e74cff4d",
+  "runtimeEvidence": [
+    {
+      "event": "postgres_isolated_qa",
+      "timestamp": "2026-12-03T06:29:40.943952318Z",
+      "passed": true,
+      "ledger_net": 0
+    },
+    {
+      "timestamp": "2026-12-03T06:29:43.079530795Z",
+      "event": "internal_game_routes_mounted",
+      "base_sha256": "0fde93cb096deb46e52fa75e4e30971487a737ab24ac25fe2c8b40131db85da0"
+    }
+  ]
+}
