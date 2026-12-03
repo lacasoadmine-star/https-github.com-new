@@ -1,0 +1,74 @@
+{
+  "dateLocal": "2026-12-03",
+  "originalPlayerUrl": "https://superwin-player.apdiy61.workers.dev/",
+  "scope": "Actual ETB Top Winners and existing Agent withdrawal only; original Deposit/account/game retained",
+  "provider": {
+    "version": "26782050-0050-4f7d-a2e3-621bf7822681",
+    "number": 28,
+    "deploymentId": "37a3c03c-93f9-445c-9430-69455d355cac",
+    "percentage": 100,
+    "moduleHashes": {
+      "play-errors.mjs": "01454358b9736495c4d3ddb6cd3803b43d461a7f9bc8ebc165a6b8d1959e2f21",
+      "withdrawal-code/durable-entry.mjs": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+      "withdrawal-code/ui-patch.mjs": "373f659c520931929c95b07e9598a563d3a86802d9fe37995522a0448aee5dcd",
+      "worker.mjs": "99c82cfbeb8206a16582891e143bf7665806db3f429216823e5ed52e452c3342",
+      "assets.mjs": "0093cce9a3a6a05d6a474a72309ff21df92387c89605daa379d6573f6727ca9d",
+      "entry.mjs": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+      "security/durable-entry.mjs": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+      "security/gate.mjs": "2541fafabc1af9e9f7004607ae04b720bf08c365273b19edbd9da755b70ce841",
+      "wallet-backend.mjs": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8",
+      "withdrawal-code/durable-bridge.mjs": "81d68c5d837bd0b87ccd66ac7a5671097ed2420e8cf71cc5601c427b12bb4266",
+      "api.mjs": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+      "catalogue.mjs": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+      "dashboard-patch.mjs": "022ced524bc7c2908df3dd22bce27ae69908b7da447f39daf969977125bbc9a0",
+      "play-context.mjs": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2"
+    },
+    "verifiedModuleCount": 14,
+    "bindingsExact": 15,
+    "runtimeAndExportsExact": true,
+    "originalPlayer499AndAgent50Unchanged": true
+  },
+  "railwayWallet": {
+    "deploymentId": "ed11a2fa-ed4b-42f8-97be-126e3ad343f3",
+    "status": "SUCCESS",
+    "sourceCommit": "8b79570c6bcc6c6bc986960671f1dc139e678a9e",
+    "health": "200 ETB walletReady:true",
+    "signedWinnerRead": "200ETB both periods;3 settled source records,2 catalogue-admitted public games"
+  },
+  "withdrawal": {
+    "minEtb": 200,
+    "maxEtb": 1000000,
+    "existingStricterAgentLimitsRetained": true,
+    "canonical500EtbPostgresProof": "withdrawal-code/evidence/canonical-500-etb-qa.json",
+    "actualProductionSettlement": false,
+    "depositUnchanged": true
+  },
+  "dashboard": {
+    "referenceRecordingsReviewed": true,
+    "livePhoneAndDesktopGuest": true,
+    "actualPublicWinners": true,
+    "legacyDetailAndSinglePlayRetained": true,
+    "publicReadVisibleOnly60SecRefresh": true
+  },
+  "ownerCredit": {
+    "userRequest": "target total500,000,000ETB to lacaso owner100002 only",
+    "targetMinor": "50000000000",
+    "applied": false,
+    "lastReadBalanceEtb": 85040,
+    "receiptCount": 0,
+    "preparedCommand": "server/operator-lacaso-credit-command.txt",
+    "blocker": "Normal Railway SSH port22 refused; inherited proxy does not establish SSH. No trigger/cron/new HTTP money route used."
+  },
+  "tests": {
+    "sourceAndBridge": 56,
+    "walletCallbackRegression": 42,
+    "winnersBrowser": 9,
+    "videoLayoutBrowser": 12,
+    "canonical500EtbQa": true,
+    "preparedOwnerCreditPostgres": 10
+  },
+  "limits": [
+    "Live browser was unauthenticated; no production wager or withdrawal settlement executed.",
+    "Administrative credit remains unexecuted; code deployment does not allocate funds."
+  ]
+}
