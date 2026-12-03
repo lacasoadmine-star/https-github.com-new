@@ -1,0 +1,63 @@
+{
+  "schema": "csa-embedded-native-etb-play-v3",
+  "at": "2026-12-03T20:14:34.182Z",
+  "checks": [
+    {
+      "name": "mobile: guest uses the original sign-in only, with no fake wallet, iframe, demo or extra profile form",
+      "passed": true
+    },
+    {
+      "name": "mobile: real ETB Play embeds the actual studio on the same website game page using one server-authenticated launch with the original cookie",
+      "passed": true
+    },
+    {
+      "name": "mobile: transient wallet recovery opens the native game automatically without another Play tap or warning prose",
+      "passed": true
+    },
+    {
+      "name": "mobile: a real provider refusal stays closed without asking for email, address, username or Profile; recovery uses the same real route",
+      "passed": true
+    },
+    {
+      "name": "mobile: forged demo and invalid canonical balances cannot navigate to a game",
+      "passed": true
+    },
+    {
+      "name": "desktop: guest uses the original sign-in only, with no fake wallet, iframe, demo or extra profile form",
+      "passed": true
+    },
+    {
+      "name": "desktop: real ETB Play embeds the actual studio on the same website game page using one server-authenticated launch with the original cookie",
+      "passed": true
+    },
+    {
+      "name": "desktop: transient wallet recovery opens the native game automatically without another Play tap or warning prose",
+      "passed": true
+    },
+    {
+      "name": "desktop: a real provider refusal stays closed without asking for email, address, username or Profile; recovery uses the same real route",
+      "passed": true
+    },
+    {
+      "name": "desktop: forged demo and invalid canonical balances cannot navigate to a game",
+      "passed": true
+    },
+    {
+      "name": "a failed optional account-context read cannot block the server-authenticated native launch",
+      "passed": true
+    },
+    {
+      "name": "one dashboard Play click opens the native game in the same website; Back returns to the existing dashboard",
+      "passed": true
+    },
+    {
+      "name": "an invalid local game route performs no profile or launch operation",
+      "passed": true
+    }
+  ],
+  "productionRequests": 0,
+  "productionMoneyMovements": 0,
+  "contextsAreIsolatedFixtures": true,
+  "passed": true,
+  "passedChecks": 13
+}

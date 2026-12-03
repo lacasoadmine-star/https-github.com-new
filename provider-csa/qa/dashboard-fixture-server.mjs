@@ -22,6 +22,7 @@ const server=https.createServer({key:await readFile(new URL('./fixture-key.pem',
  else if(path==='/zplay-player-20261119-play-now-r1/lobby.css'){body=css;type='text/css';}
  else if(path==='/csa-assets-r3/dashboard-r3.mjs'){body=await readFile(isBaseline&&baseline?new URL('dashboard-r3.mjs',baselineRoot):new URL('../client/dashboard-r3.mjs',root),'utf8');type='application/javascript';}
  else if(path==='/csa-assets-r3/dashboard-r3.css'){body=await readFile(isBaseline&&baseline?new URL('dashboard-r3.css',baselineRoot):new URL('../client/dashboard-r3.css',root),'utf8');type='text/css';}
+ else if(path==='/csa-assets-r3/preferences.mjs'){body=await readFile(new URL('../client/preferences.mjs',root),'utf8');type='application/javascript';}
  else if(path==='/api/csa/dashboard-catalog'&&isBaseline){state.catalogueRequests++;body=JSON.stringify({games});type='application/json';}
  else if(path==='/api/csa/winners'){
   const period=url.searchParams.get('period')||'month';body=JSON.stringify({currency:'ETB',period,winners:[{player:'10****003',amount_minor:period==='day'?50025:123456789,played_at:'2026-12-02T22:15:00.000Z',game:games.find(g=>g.title==='JetX')||games[0]}]});type='application/json';
