@@ -4,9 +4,9 @@ export function SWCanFund(user){return user?.role==='owner'&&(!user.status||user
 
 export function SWFundingAmount(value){
  const text=value.trim();
- if(!/^(?:\d{1,10}|\d{1,3}(?:,\d{3}){1,3})(?:\.\d{1,2})?$/.test(text))throw Error('Geli amount sax ah, tusaale 1,000,000.');
+ if(!/^(?:\d{1,11}|\d{1,3}(?:,\d{3}){1,3})(?:\.\d{1,2})?$/.test(text))throw Error('Geli amount sax ah, tusaale 1,000,000.');
  const amount=text.replaceAll(',','');
- if(Number(amount)<0.01||Number(amount)>1000000000)throw Error('Amount-ku waa inuu u dhexeeyaa 0.01 iyo 1,000,000,000 ETB.');
+ if(Number(amount)<0.01||Number(amount)>10000000000)throw Error('Amount-ku waa inuu u dhexeeyaa 0.01 iyo 10,000,000,000 ETB.');
  return amount;
 }
 

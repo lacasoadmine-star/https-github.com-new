@@ -5,7 +5,10 @@ import pg from 'pg';
 import {createOwnerFunding,fundingAmount,AGENT_ORIGIN,FUNDING_PATH} from './owner-funding.mjs';
 
 // This suite only connects to a disposable loopback database.
-const pool=new pg.Pool({connectionString:'postgres://postgres:local-test-only@127.0.0.1:55432/funding_qa',max:24});
+const qaAdmin=new pg.Pool({connectionString:'postgres://postgres:csa-local-test-only@127.0.0.1:55432/postgres',max:1});
+if(!(await qaAdmin.query("SELECT 1 FROM pg_database WHERE datname='funding_qa'")).rowCount)await qaAdmin.query('CREATE DATABASE funding_qa');
+await qaAdmin.end();
+const pool=new pg.Pool({connectionString:'postgres://postgres:csa-local-test-only@127.0.0.1:55432/funding_qa',max:24});
 const tokens={owner:'1'.repeat(64),owner2:'2'.repeat(64),agent:'3'.repeat(64),player:'4'.repeat(64),cashier:'5'.repeat(64),blocked:'6'.repeat(64),expired:'7'.repeat(64)};
 const app=createOwnerFunding({pool});
 const body=(extra={})=>({amount:'1250.25',notes:'Owner funding test',key:randomUUID(),confirmed:true,...extra});
@@ -32,7 +35,8 @@ async function reset(){
 }
 await test('owner funding on real isolated PostgreSQL',async t=>{
  const check=(name,run)=>t.test(name,async()=>{await reset();await run();});
- await check('exact decimal parsing and rejected malformed amounts',async()=>{assert.equal(fundingAmount('500000000'),50000000000n);assert.equal(fundingAmount('0.01'),1n);for(const n of ['0','-1','1e4','NaN','Infinity','1.001','1000000001',' 1',1,null])assert.throws(()=>fundingAmount(n));});
+ await check('exact decimal parsing and rejected malformed amounts',async()=>{assert.equal(fundingAmount('500000000'),50000000000n);assert.equal(fundingAmount('10000000000'),1000000000000n);assert.equal(fundingAmount('0.01'),1n);for(const n of ['0','-1','1e4','NaN','Infinity','1.001','10000000000.01',' 1',1,null])assert.throws(()=>fundingAmount(n));});
+ await check('exact ten billion ceiling funds once and rejects the next cent',async()=>{const payload=body({amount:'10000000000'});for(let i=0;i<2;i++){const response=await app(request('owner',payload));assert.equal(response.status,200);const result=await response.json();assert.equal(result.balance_minor,'1000008504000');assert.equal(result.receipt.amount_minor,'1000000000000');assert.equal(result.replayed,i===1);}assert.equal((await app(request('owner',body({amount:'10000000000.01'})))).status,400);assert.equal(await balance('owner'),1000008504000n);assert.deepEqual((await pool.query('SELECT count(*)::int legs,sum(delta)::text net FROM sw_rebuild.ledger')).rows[0],{legs:2,net:'0'});});
  await check('guests, other owners, agents, cashiers, players, expired and inactive owners cannot read or fund',async()=>{for(const who of ['guest','owner2','agent','cashier','player','blocked','expired'])for(const data of [undefined,body()])assert.ok([401,403].includes((await app(request(who,data))).status));assert.equal(await balance('owner'),8504000n);assert.equal(await balance('owner2'),0n);});
  await check('both Lacaso username and public ID 100002 are required for reads and writes',async()=>{for(const [username,publicId]of [['lacaso','999999'],['other-owner','100002']]){await pool.query("UPDATE sw_rebuild.users SET username=$1,public_id=$2 WHERE id='owner2'",[username,publicId]);for(const data of [undefined,body()])assert.equal((await app(request('owner2',data))).status,403);}assert.equal(await balance('owner2'),0n);assert.equal((await pool.query('SELECT count(*)::int n FROM sw_rebuild.transfers')).rows[0].n,0);});
  await check('origin, payload, amount and explicit confirmation are enforced before writes',async()=>{assert.equal((await app(request('owner',body(),'https://superwin-player.apdiy61.workers.dev'))).status,403);for(const extra of [{confirmed:false},{amount:'-1'},{key:'bad'},{recipient:'owner2'},{notes:'x'.repeat(301)}])assert.equal((await app(request('owner',body(extra)))).status,400);assert.equal(await balance('owner'),8504000n);});

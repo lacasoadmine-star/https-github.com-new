@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T04:17:38.519Z",
+  "at": "2026-12-03T04:30:04.740Z",
   "ownerPerTransactionLimitEtb": 10000000000,
   "database": "loopback native_owner_limits_qa only",
   "checks": [
@@ -11,6 +11,7 @@
     "Player withdrawal cap and original parser remain unchanged",
     "Owner ceiling and actual insufficient balance still refuse without modifying money",
     "All larger original administrative movements reconcile to zero ledger net",
+    "Exact10bETB Owner allocation, account-limit setting and transfer all succeed at the boundary",
     "The original production startup QA still passes unchanged"
   ],
   "productionMoneyMovements": 0,

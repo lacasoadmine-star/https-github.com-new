@@ -16,7 +16,8 @@ test('the displayed million is normalized without accepting malformed or out-of-
  assert.equal(SWFundingAmount(' 1,000,000.25 '),'1000000.25');
  assert.equal(SWFundingAmount('0.01'),'0.01');
  assert.equal(SWFundingAmount('1000000000'),'1000000000');
- for(const value of ['','0','-1','1e6','1,00,000','1,000.001','1000000000.01','Infinity','1 000 000'])assert.throws(()=>SWFundingAmount(value));
+ assert.equal(SWFundingAmount('10,000,000,000'),'10000000000');
+ for(const value of ['','0','-1','1e6','1,00,000','1,000.001','10000000000.01','Infinity','1 000 000'])assert.throws(()=>SWFundingAmount(value));
 });
 
 test('bundle drift fails before publishing an unguarded credit page',()=>{

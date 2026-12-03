@@ -2,15 +2,15 @@ import {createHash} from 'node:crypto';
 
 export const FUNDING_PATH='/api/owner-funding';
 export const AGENT_ORIGIN='https://superwin-agent.apdiy61.workers.dev';
-export const MAX_FUNDING_MINOR=100000000000n;
+export const MAX_FUNDING_MINOR=1000000000000n;
 const MAX_BALANCE=BigInt(Number.MAX_SAFE_INTEGER);
 const fail=(code,status=400)=>{throw Object.assign(Error(code),{code,status});};
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const json=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'private, no-store','x-content-type-options':'nosniff'}});
 export function fundingAmount(value){
- if(typeof value!=='string'||!/^\d{1,10}(?:\.\d{1,2})?$/.test(value))fail('Geli tiro ETB sax ah, ugu badnaan laba jajab.');
+ if(typeof value!=='string'||!/^\d{1,11}(?:\.\d{1,2})?$/.test(value))fail('Geli tiro ETB sax ah, ugu badnaan laba jajab.');
  const [whole,fraction='']=value.split('.'),minor=BigInt(whole)*100n+BigInt(fraction.padEnd(2,'0'));
- if(minor<1n||minor>MAX_FUNDING_MINOR)fail('Tirada waa inay u dhexeyso 0.01 iyo 1,000,000,000 ETB.');
+ if(minor<1n||minor>MAX_FUNDING_MINOR)fail('Tirada waa inay u dhexeyso 0.01 iyo 10,000,000,000 ETB.');
  return minor;
 }
 function submission(body){
