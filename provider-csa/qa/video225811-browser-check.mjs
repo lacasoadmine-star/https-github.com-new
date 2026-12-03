@@ -22,7 +22,8 @@ try{
   const boxes=await sheet.locator('.restored-sheet-preferences>button').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};}));
   assert.equal(boxes.length,2);assert.equal(boxes[0].y,boxes[1].y);assert(boxes.every(r=>r.height>=44));
   assert.equal(await sheet.locator('.restored-sheet-play').count(),1);const playBox=await sheet.locator('.restored-sheet-play').boundingBox();assert(playBox.y+playBox.height<=900);
-  await page.keyboard.press('Escape');assert(Math.abs(await page.evaluate(()=>scrollY)-scroll)<2);
+  await page.evaluate(value=>window.scrollTo(0,value+40),scroll);
+  await page.keyboard.press('Escape');await page.evaluate(()=>new Promise(requestAnimationFrame));assert(Math.abs(await page.evaluate(()=>scrollY)-scroll)<2,JSON.stringify({width,expected:scroll,actual:await page.evaluate(()=>scrollY)}));
   await page.reload({waitUntil:'domcontentloaded'});await settle(page);
   await page.locator('[data-catalog-filter=liked]').tap();await settle(page);assert.equal(await page.locator('[data-catalog-game]').count(),1);
   await page.locator('[data-catalog-game] [data-game-details]').tap();await page.waitForTimeout(190);
@@ -37,7 +38,7 @@ try{
   await Promise.all([page.waitForURL(origin+path),sheet.locator('.restored-sheet-play').evaluate(n=>{n.click();n.click();})]);
   const after=(await(await page.request.get(origin+'/__qa/state')).json()).launchNavigations.length;assert.equal(after-before,1);
   assert.equal(context.pages().length,1);assert.deepEqual(errors,[]);
-  results.push({width,portraitSheet:true,LikeAndStarIndependent:true,personalLikesNotInventedPublicTotals:true,persistedPreferences:true,scrollPositionRetained:true,reducedMotion:true,doubleTapOneNavigation:true,errors});await context.close();
+  results.push({width,portraitSheet:true,LikeAndStarIndependent:true,personalLikesNotInventedPublicTotals:true,persistedPreferences:true,scrollPositionRetained:true,programmaticBackgroundShiftRestored:true,reducedMotion:true,doubleTapOneNavigation:true,errors});await context.close();
  }
  const context=await browser.newContext({viewport:{width:390,height:900},ignoreHTTPSErrors:true});
  await context.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new DOMException('Blocked','QuotaExceededError');};});
