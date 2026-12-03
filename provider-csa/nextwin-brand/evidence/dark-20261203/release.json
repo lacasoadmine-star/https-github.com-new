@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-03T06:25:36.338Z",
+  "sourceCommit": "27892254eb631a6ab85b487956cd16bb427fbdc2",
+  "player": "https://superwinn.net/",
+  "agent": "https://agentsystem.superwinn.net/",
+  "provider": {
+    "sourceCommit": "27892254eb631a6ab85b487956cd16bb427fbdc2",
+    "name": "superwin-studio-provider",
+    "previousVersion": "2a676459-3a7d-4be7-80bb-a09a2ddd210e",
+    "version": "6d1a592c-8b5d-47e0-a283-0251b66637d1",
+    "number": 35,
+    "bindingsExact": true,
+    "runtimeExact": true,
+    "manifest": [
+      {
+        "name": "play-errors.mjs",
+        "sha256": "01454358b9736495c4d3ddb6cd3803b43d461a7f9bc8ebc165a6b8d1959e2f21",
+        "changed": false
+      },
+      {
+        "name": "security/durable-entry.mjs",
+        "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+        "changed": false
+      },
+      {
+        "name": "security/gate.mjs",
+        "sha256": "ecf7d0dfbae147e96ac5bcb09683a3d6495e6d4214ea3b849e85dc05bb4b1447",
+        "changed": false
+      },
+      {
+        "name": "dashboard-patch.mjs",
+        "sha256": "022ced524bc7c2908df3dd22bce27ae69908b7da447f39daf969977125bbc9a0",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-entry.mjs",
+        "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+        "changed": false
+      },
+      {
+        "name": "api.mjs",
+        "sha256": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+        "changed": false
+      },
+      {
+        "name": "play-context.mjs",
+        "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-bridge.mjs",
+        "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b",
+        "changed": false
+      },
+      {
+        "name": "catalogue.mjs",
+        "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+        "changed": false
+      },
+      {
+        "name": "nextwin-brand/portal-links.mjs",
+        "sha256": "17f8c97e4ccd5a60fdb188acf6411182b9eb5ccb290c2beae4b5097fe33972c6",
+        "changed": true
+      },
+      {
+        "name": "wallet-backend.mjs",
+        "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/ui-patch.mjs",
+        "sha256": "373f659c520931929c95b07e9598a563d3a86802d9fe37995522a0448aee5dcd",
+        "changed": false
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "3b44aa0a8682d524347ad879637d7a47afc1783e20ac220d0dbe7ffae87e12ae",
+        "changed": true
+      },
+      {
+        "name": "assets.mjs",
+        "sha256": "87a3980e3d7ce6f3a8609fb48c29167a55bcbac2c881d45bd5670a099c16f651",
+        "changed": true
+      },
+      {
+        "name": "entry.mjs",
+        "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+        "changed": false
+      }
+    ],
+    "activated": true,
+    "deployment": "82498373-5dec-413d-b065-639838e7d257",
+    "traffic": 100
+  },
+  "agentRelease": {
+    "sourceCommit": "27892254eb631a6ab85b487956cd16bb427fbdc2",
+    "name": "superwin-agent",
+    "previousVersion": "2f12b56e-612e-4f62-ba11-b2ccdc6c0c11",
+    "version": "d225e85c-08bb-4c87-9a06-580ea19f5bd1",
+    "number": 56,
+    "bindingsExact": true,
+    "runtimeExact": true,
+    "manifest": [
+      {
+        "name": "m40-agent-entry-20261201.mjs",
+        "sha256": "70b256486ba87ed4b665b7b32b2c6b8535e52920a8e7a43d1f9416a70e0485a5",
+        "changed": false
+      },
+      {
+        "name": "owner-funding-entry.mjs",
+        "sha256": "91811cb9be339f1be92202727e8d849318187af546d68bbb87fd8d9b235ec3f6",
+        "changed": false
+      },
+      {
+        "name": "owner-funding/agent-wrapper.mjs",
+        "sha256": "9d1f1a3d8de765abb3be25910ecc07ee220e6b0f46800271ad8b7e4ae5b9894f",
+        "changed": true
+      },
+      {
+        "name": "agent-dashboard.mjs",
+        "sha256": "d58ac49ab6b0fb5748ab6592f646683fa6c2093b3539e346707da98293a8feb5",
+        "changed": false
+      },
+      {
+        "name": "agent-integration.mjs",
+        "sha256": "23c09a686044d97473abf85d24fd1e1a9f0ffe1a5fd2ab0dbca8d615a18e2d80",
+        "changed": false
+      },
+      {
+        "name": "csar3-agent-entry.mjs",
+        "sha256": "c25a1f48be98c1dd0bde6cabb47e3bfeac8f06000c06979a4131cf26f1cd09f6",
+        "changed": false
+      },
+      {
+        "name": "owner-funding/ui-patch.mjs",
+        "sha256": "c24eb9ec1655513fac3cc9be0065eaee0a611d2f45eaba040909d56f2384e05c",
+        "changed": true
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "0f3a38159b4b940f23edf0a531ac01d9217a8a8f65fd5ce627d489361b8f3caf",
+        "changed": false
+      },
+      {
+        "name": "csar3-agent-wrapper.mjs",
+        "sha256": "d5cadf6fdf8d93f016b9bc7bd47e88b7792a65e2211db0636a38d567ed56ff7b",
+        "changed": false
+      }
+    ],
+    "activated": true,
+    "deployment": "1d9b6bde-7bd2-486e-be26-6785770198f3",
+    "traffic": 100
+  },
+  "unchangedOriginalPlayerVersion": "4e4e1a12-73ee-4618-9e80-55b3c9ffa58e",
+  "productionMoneyMovements": 0,
+  "authenticatedWager": false
+}

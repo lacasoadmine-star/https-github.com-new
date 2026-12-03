@@ -60,6 +60,18 @@ html.nextwin-player #zplay-game-detail-sheet[data-catalog-release] .restored-she
 html.nextwin-player .drawer{background:#0b1e31!important;color:var(--sw-ink)!important;box-shadow:none!important}
 html.nextwin-player .drawer button{min-height:48px!important;color:#d6e6f5!important;border-color:var(--sw-line)!important}
 html.nextwin-player .drawer :is(.brand,.site-brand){background:none!important;text-indent:0!important;color:#eff7ff!important;font-weight:800!important}
+html.nextwin-player .player-epos{background:var(--sw-bg)!important;color:var(--sw-ink)!important}
+html.nextwin-player .player-epos :is(header,.epos-method-card,.working-hours,.withdrawal-ticket,.address-sheet){background:var(--sw-panel)!important;color:var(--sw-ink)!important;border-color:var(--sw-line)!important}
+html.nextwin-player #root#root#root .player-epos :is(p,b,small,label,h2,h3){color:var(--sw-ink)!important}
+html.nextwin-player #root#root#root .player-epos .withdrawal-ticket-agent{color:var(--sw-muted)!important}
+html.nextwin-player .player-epos button{min-height:44px!important;touch-action:manipulation;color:var(--sw-ink);border-color:var(--sw-line)}
+html.nextwin-player .player-epos :is(.teal,.withdrawal-copy-code){background:var(--sw-accent)!important;color:#052a2d!important;font-weight:700!important;border-color:var(--sw-accent)!important}
+html.nextwin-player .player-epos .address-select{background:#143049!important;color:var(--sw-ink)!important;width:100%;text-align:left}
+html.nextwin-player .player-epos .address-sheet button{color:var(--sw-ink)!important;background:#132c42!important}
+html.nextwin-player .player-epos .withdrawal-code-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:20px}
+html.nextwin-player .player-epos .withdrawal-ticket-agent{flex:0 0 100%;color:var(--sw-muted);overflow-wrap:anywhere}
+html.nextwin-player .player-epos .withdrawal-ticket-code{user-select:text;color:#8af4d2!important;font-size:30px;letter-spacing:4px}
+html.nextwin-player .player-epos .withdrawal-copy-code{padding:10px 16px;border-radius:10px}
 html.nextwin-player #root#root#root#root .modal-backdrop.player-full{background:#081625!important;color:var(--sw-ink)!important}
 html.nextwin-player #root#root#root#root .player-dialog{background:transparent!important;color:var(--sw-ink)!important;box-shadow:none!important}
 html.nextwin-player #root#root#root#root .player-dialog .dialog-title{background:#0c2137!important;color:var(--sw-ink)!important;border-color:var(--sw-line)!important}

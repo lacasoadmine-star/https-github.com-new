@@ -6,7 +6,8 @@ for(const file of ['csa-player-app.mjs','csa-agent-main-app.mjs'])test('exact cu
  assert(after.includes('agent-withdrawal-request'));assert(after.includes('agent-withdrawal-settle'));assert(after.includes(WITHDRAWAL_UI_MARKER));assert.equal(patchWithdrawalUi(after),after);
  assert.throws(()=>patchWithdrawalUi(before.replace('pattern:"[0-9]{5}"','pattern:"bad"')),/ANCHOR_DRIFT/);
  // Non-UI code remains byte-identical outside the exact, accounted replacement regions.
- assert(Math.abs(after.length-before.length)<1400);
+ assert(Math.abs(after.length-before.length)<3600);
+ assert(after.includes('Copy withdrawal code'));assert(after.includes('withdrawal-ticket-agent'));
  assert.equal(after.split('agent-withdrawal-request').length,before.split('agent-withdrawal-request').length);assert.equal(after.split('withdrawal-options').length,before.split('withdrawal-options').length);assert.equal(after.split('telebirr-deposit').length,before.split('telebirr-deposit').length);
 });
 test('withdrawal-only options enforce200–1000000ETB while preserving stricter canonical Agent limits and identities',async()=>{
