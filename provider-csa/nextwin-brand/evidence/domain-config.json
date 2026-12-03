@@ -1,0 +1,78 @@
+{
+  "success": true,
+  "at": "2026-12-03T02:12:34.342Z",
+  "accountId": "288bc182291438b87a68193627f36ca0",
+  "zoneId": "604a76a5f9931deb9ff17205a6971781",
+  "publicPortals": {
+    "player": "https://superwinn.net/",
+    "agent": "https://agentsystem.superwinn.net/"
+  },
+  "accessChange": "Existing public applications retain old destinations and existing reusable policy; exact owned hostnames added.",
+  "unchangedAccessApplications": 9,
+  "unchangedRoutes": 4,
+  "routesAfter": [
+    {
+      "id": "4df98e9d593b494f9acccc8aeb475f14",
+      "pattern": "*.superwinn.net/*",
+      "script": "superwinn-api",
+      "request_limit_fail_open": true
+    },
+    {
+      "id": "94621d39db4d4b6f984df75af42e60f7",
+      "pattern": "agent.superwinn.net/*",
+      "script": "superwin-agent",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "9ef803fc4cd7450d95e638f443f7d334",
+      "pattern": "superwinn.net/*",
+      "script": "superwin-player",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "666258013a6145ddaccea5d3a5410099",
+      "pattern": "play.superwinn.net/*",
+      "script": "superwin-player",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "4c81bc3edbd04b81a891445c68255504",
+      "pattern": "agentsystem.superwinn.net/*",
+      "script": "superwin-agent",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "c0a7b2cd794a4029946b445661d7a62f",
+      "pattern": "superwinn.net/api/*",
+      "script": "superwin-player",
+      "request_limit_fail_open": false
+    }
+  ],
+  "financialRequests": 0,
+  "authenticationRequests": 0,
+  "dnsChanges": 0,
+  "guestReadback": [
+    {
+      "url": "https://superwinn.net/",
+      "status": 200,
+      "cloudflareAccess": false
+    },
+    {
+      "url": "https://superwinn.net/api/config",
+      "status": 200,
+      "portal": "player",
+      "cloudflareAccess": false
+    },
+    {
+      "url": "https://agentsystem.superwinn.net/",
+      "status": 200,
+      "cloudflareAccess": false
+    },
+    {
+      "url": "https://agentsystem.superwinn.net/api/config",
+      "status": 200,
+      "portal": "agent",
+      "cloudflareAccess": false
+    }
+  ]
+}

@@ -10,6 +10,37 @@ Production primary service8ff24aed-50d6-4aa8-8deb-186d086b3436 is the existing n
 
 The source plan/verification artifacts are being saved before any production configuration mutation. Current live Provider29, Player499, Agent50, wallet deployment0fea7a06-a7f6-4e5b-9f49-61c722584ce9 and all balances remain unchanged so far. Earlier SSH-only/old target-vs-add notes are historical wherever conflicting.
 
+
+---
+
+# Current user request — 3 December2026: owned Superwinn links and Player branding
+
+Latest clarification supersedes Nextwin names: use the existing owned **superwinn.net**. Public Player URL is `https://superwinn.net/`, Agent/owner URL is `https://agentsystem.superwinn.net/`. Replace visible Player ZPLAY branding with superwinn.net and a lightweight text/logo mark, add bright ivory/blue/cyan/gold Player colors, retain Agent colors and every existing account, game, wallet, backend and financial rule. Source is `provider-csa/nextwin-brand/`; its internal historical folder name does not change the requested brand.
+
+Existing root HTML and portal application presentation pass through the Provider service. Presentation assets, public navigation labels/known portal hrefs and exact owned alias handling are the only application changes. Preserve original API/provider callback URL and signed bytes. Do not run historical allocations, paid spins or production financial tests. Host-only sessions require normal login on the selected owned hostname; never extract or transfer session cookies.
+
+Exact public Access apps retain their existing reusable public policy and old destinations and add only the requested Player/Agent hostnames. Existing root API route points to original Player; exact Agent route points to original Agent. Preserve DNS, wildcard routes, unrelated Access apps, every namespace/secret/export and the original large Player module package. Actual publication/read-back evidence is saved under `provider-csa/nextwin-brand/evidence/`.
+
+---
+
+# Previous request — 3 December2026: Lacaso-only administrative credit
+
+Latest user narrows creation to **lacaso, public ID100002**, only. Both the original dashboard's **Abuur credit** shortcut and **Credit maamulka** menu/page are scoped to that exact owner. Amount input accepts the displayed `1,000,000`; review requires **Yes, continue**; **Successful** follows the committed canonical balance. Server reads/writes require the exact active owner identity, and reuse the existing immutable request/ledger transaction. The amount is an example, not an instruction to execute production credit in this turn. Do not run historical allocation commands.
+
+Focused backend and UI/proxy tests pass, including20 concurrent retries, exact1mETB once, unrelated-owner refusal and rollback. Original-bundle browser checks at390/1280 pass dashboard entry, comma amount, double click once, success/balance, reload/retry once, hidden entries for other owners/agents and original transfer sheets. All three original frontend builds pass. Release/read-back details are recorded under `provider-csa/owner-funding/evidence/lacaso-credit-20261203/`. Preserve the existing Player, Provider, other Agent modules, canonical backend and unrelated staged Railway patch.
+
+The earlier owner-wide implementation below is historical wherever conflicting.
+
+---
+
+# Prior request — 3 December2026: owner-only Maalgelinta page
+
+The current user explicitly requests a permanent **Maalgelinta** page in the original Agent portal, available only to owners: the owner types an amount, confirms, receives that addition in their own existing balance, then can transfer the credits to agents/players. This request supersedes the historical restriction against adding a funding page for the earlier one-off allocation. It does **not** ask this turn to execute the historical 500m task or to add any amount on the user's behalf. Do not run those historical operator commands.
+
+Implementation: `provider-csa/owner-funding/` and `provider-csa/server/owner-funding.mjs`. Every read/write authenticates the original active owner session; recipient is derived from that session, never client input. A reviewed confirmed POST atomically uses the original canonical clearing/wallet/transfer/ledger/funding/audit/notification mechanism. Scoped immutable request keys prevent repeat credit, including uncertain network retries and reloads. The original Agent UI transfer sheets and balance refresh are reused. Existing Provider29, Player499, other Agent modules, original broad backend and unrelated staged Railway patch must remain intact. No migration or automatic startup/predeploy financial action.
+
+12 focused test entries pass on isolated real PostgreSQL and the routing wrapper, plus four retained HTTP/inspection checks. Original-bundle browser checks pass at390px/1280px, confirmation, original transfer sheet opening, role-hidden menu and lost-response/reload/retry once only. No production money movement or authenticated production funding is claimed. Deployment evidence is recorded in `provider-csa/owner-funding/evidence/` after publication.
+
 ---
 
 # Published follow-up — 3 December2026: assigned staff Withdrawal roles fixed

@@ -1,0 +1,34 @@
+// Player presentation only. Links, sessions, provider names and games retain
+// their existing values and handlers.
+export function applyNextwinPlayerBrand(doc=document){
+ if(!doc.querySelector('.app.player'))return;
+ doc.documentElement.classList.add('nextwin-player');
+ if(doc.title!=='superwinn.net')doc.title='superwinn.net';
+ const theme=doc.querySelector('meta[name="theme-color"]');
+ if(theme&&theme.content!=='#f7fafc')theme.content='#f7fafc';
+ for(const node of doc.querySelectorAll('.app.player .site-brand')){
+  if(node.textContent!=='superwinn.net')node.textContent='superwinn.net';
+  if(node.getAttribute('aria-label')!=='superwinn.net')node.setAttribute('aria-label','superwinn.net');
+ }
+ for(const element of doc.querySelectorAll('.app.player .cashback,.app.player .player-support span,.app.player .release-version,.app.player .sw-hero-copy small,.app.player .rebrand-race>span')){
+  for(const node of element.childNodes){
+   if(node.nodeType!==3)continue;
+   const text=node.nodeValue.replace(/\b(?:ZPLAY(?:\.(?:NET|BET))?|SUPERWINN?\.NET|SUPERWIN)\b/gi,'superwinn.net');
+   if(text!==node.nodeValue)node.nodeValue=text;
+  }
+ }
+ // Only the displayed label changes; the existing destination stays intact.
+ for(const link of doc.querySelectorAll('.app.player a'))for(const node of link.childNodes){
+  if(node.nodeType!==3)continue;
+  const text=node.nodeValue.replace(/(?:https?:\/\/)?superwin-player\.apdiy61\.workers\.dev\/?/gi,'superwinn.net');
+  if(text!==node.nodeValue)node.nodeValue=text;
+ }
+}
+
+if(typeof document!=='undefined'){
+ const apply=()=>applyNextwinPlayerBrand(document);
+ apply();
+ // React can replace the original shell after login or navigation.
+ const observer=new MutationObserver(apply);
+ observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+}

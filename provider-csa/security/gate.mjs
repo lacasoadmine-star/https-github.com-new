@@ -4,6 +4,7 @@ const textEncoder=new TextEncoder();
 export const CALLBACK_PATH='/api/csa/wallet';
 export const ALLOWED_ORIGINS=Object.freeze([
  'https://superwin-player.apdiy61.workers.dev','https://superwin-agent.apdiy61.workers.dev',
+ 'https://superwinn.net','https://www.superwinn.net',
  'https://play.superwinn.net','https://agent.superwinn.net','https://agentsystem.superwinn.net'
 ]);
 const safeMethods=new Set(['GET','HEAD','OPTIONS']);

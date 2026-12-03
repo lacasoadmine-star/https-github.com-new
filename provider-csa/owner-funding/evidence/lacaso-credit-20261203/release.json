@@ -1,0 +1,94 @@
+{
+  "scope": "Lacaso 100002 administrative credit dashboard",
+  "sourceCommit": "13baa5d9d2acc5a1686355859145871156292d60",
+  "branch": "work/lacaso-credit-dashboard-20261203",
+  "url": "https://superwin-agent.apdiy61.workers.dev/",
+  "agent": {
+    "version": "38406893-a14e-4f81-b16c-1ac2a66efb72",
+    "number": 53,
+    "deployment": "fa8d5e2e-1fd5-473e-b9ad-99f80acaeb51",
+    "traffic": 100,
+    "moduleHashesVerified": [
+      {
+        "name": "agent-dashboard.mjs",
+        "sha256": "d58ac49ab6b0fb5748ab6592f646683fa6c2093b3539e346707da98293a8feb5",
+        "matches": true
+      },
+      {
+        "name": "agent-integration.mjs",
+        "sha256": "23c09a686044d97473abf85d24fd1e1a9f0ffe1a5fd2ab0dbca8d615a18e2d80",
+        "matches": true
+      },
+      {
+        "name": "csar3-agent-entry.mjs",
+        "sha256": "c25a1f48be98c1dd0bde6cabb47e3bfeac8f06000c06979a4131cf26f1cd09f6",
+        "matches": true
+      },
+      {
+        "name": "owner-funding-entry.mjs",
+        "sha256": "91811cb9be339f1be92202727e8d849318187af546d68bbb87fd8d9b235ec3f6",
+        "matches": true
+      },
+      {
+        "name": "owner-funding/agent-wrapper.mjs",
+        "sha256": "4e1d184fe9d7edf8da92e2715d79e296c902bf11f70682fa9f773b77c3f20740",
+        "matches": true
+      },
+      {
+        "name": "csar3-agent-wrapper.mjs",
+        "sha256": "bb5fd64d8f717fc7ba8d2653555fa212a55272bceab93768970b38e25e1e483f",
+        "matches": true
+      },
+      {
+        "name": "m40-agent-entry-20261201.mjs",
+        "sha256": "70b256486ba87ed4b665b7b32b2c6b8535e52920a8e7a43d1f9416a70e0485a5",
+        "matches": true
+      },
+      {
+        "name": "owner-funding/ui-patch.mjs",
+        "sha256": "a416f4f346669e2e33c09e0ecb453bcb784f19bd7aabe21aef87851978abcdfb",
+        "matches": true
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "0f3a38159b4b940f23edf0a531ac01d9217a8a8f65fd5ce627d489361b8f3caf",
+        "matches": true
+      }
+    ],
+    "bindingsRetained": 4,
+    "originalModulesRetained": 7
+  },
+  "wallet": {
+    "deployment": "b24d351c-93ee-4392-a3bf-d4f30cdc7065",
+    "status": "SUCCESS",
+    "sourceCommit": "b98200807ecd0ab795404aec819455a25e3d74ef",
+    "health": {
+      "walletReady": true,
+      "currency": "ETB"
+    }
+  },
+  "liveHttp": {
+    "htmlVersion": "20261203-r2",
+    "publishedLacasoGuard": true,
+    "dashboardShortcut": true,
+    "confirmation": "Yes, continue",
+    "success": "Successful",
+    "syntax": "passed",
+    "guestFundingStatus": 401,
+    "productionMoneyMovements": 0
+  },
+  "checks": {
+    "postgresEntries": 12,
+    "uiAndProxyEntries": 6,
+    "retainedTransportInspectionEntries": 4,
+    "frontendBuilds": 3,
+    "browserViewports": [
+      390,
+      1280
+    ],
+    "browser": "browser.json"
+  },
+  "runtimeFix": "Cloudflare Workers rejects redirect:error during Request construction; canonical proxy now uses manual and refuses 3xx without forwarding the session.",
+  "productionMoneyMovements": 0,
+  "authenticatedProductionFundingPerformed": false
+}
