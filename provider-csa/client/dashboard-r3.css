@@ -156,3 +156,22 @@ body:has(#zplay-live-catalog[data-card-layout=portrait]) #zplay-game-detail-shee
 @media(min-width:700px){#zplay-live-catalog .csa-winner-entry{flex-basis:44%}#zplay-live-catalog .csa-winner-card{height:110px}#zplay-live-catalog .csa-winner-card>img{height:92px}#zplay-live-catalog .csa-winner-amount{font-size:21px}}
 
 #zplay-live-catalog .csa-winner-arrow svg{width:20px;height:20px}
+
+/* Recorded navigation: stable artwork, short native motion and generous hits. */
+#zplay-live-catalog .csa-hero-track{display:flex;transition:transform 220ms cubic-bezier(.2,.7,.2,1)}
+#zplay-live-catalog .csa-hero-slide{flex:0 0 100%;min-width:0;touch-action:pan-y}
+#zplay-live-catalog .csa-hero-art{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;touch-action:pan-y}
+#zplay-live-catalog .csa-hero-art>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#zplay-live-catalog .csa-hero-play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;justify-content:center;min-width:112px;min-height:44px;padding:10px 20px;border-radius:24px;background:var(--green);color:#052114;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 2px 12px #0005}
+#zplay-live-catalog .csa-hero-dots{gap:0;bottom:9px}
+#zplay-live-catalog .csa-hero-dots button{width:44px;height:44px}
+#zplay-live-catalog .csa-hero-dots button::before{left:19px;top:19px}
+#zplay-live-catalog :is(.csa-category-rail,.csa-feature-rail,.csa-filter-tabs,.csa-studio-rail,.csa-winner-rail){scroll-snap-type:x proximity;scroll-padding-inline:16px}
+#zplay-live-catalog :is(.csa-category,.csa-feature-card,.csa-filter-tabs>button,.csa-studio-rail>button,.csa-winner-entry){scroll-snap-align:start}
+#zplay-live-catalog.csa-r3 .csa-category{font-size:11px}
+#zplay-live-catalog .csa-category-icon:not(:has(img)) svg{position:static;width:34px;height:34px;padding:0;background:transparent;box-shadow:none;color:#87e8a3}
+#zplay-live-catalog.csa-r3 :is(button,a):active{filter:brightness(1.12)}
+#zplay-live-catalog .csa-winners[data-empty=true]{padding-bottom:0;margin-top:16px}
+#zplay-live-catalog .csa-winners[data-empty=true] :is(.csa-winner-label,.csa-winner-rail){display:none}
+@media(prefers-reduced-motion:reduce){#zplay-live-catalog .csa-hero-track{transition:none}}
+@media(max-width:699px){#zplay-live-catalog .csa-hero-placeholder{height:auto;aspect-ratio:1.5}}
