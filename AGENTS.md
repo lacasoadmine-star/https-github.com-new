@@ -1,3 +1,17 @@
+# Published follow-up — 3 December2026: assigned staff Withdrawal roles fixed
+
+Provider29 version `e24a4e00-a9d3-4f5a-a583-c4a042501164`, deployment `82fe8aef-5cbd-4bd4-99d1-76a44949503a`, is100% live. Exactly one module changed: `withdrawal-code/durable-bridge.mjs`. All14 module hashes read back/verified; all15 bindings, DO namespace IDs, exports, runtime/compatibility exactly preserved. Player499/Agent50 retained, no DO migration or changes to Deposit, accounts, game runtime, amount rules or ticket storage. Assigned active Owner/Agent/Cashier sessions can now use the original cash lookup/settlement paths; Player-only issue, assignment-bound five-letter codes, original canonical hierarchy/limits and once-only payout remain intact.
+
+23 SQLite bridge cases,9 actual workerd entries,19 retained UI/router/inspection cases pass. Original canonical application code+hashed test sessions+real isolated PostgreSQL+SQLite bridge verifies500ETB through each of the three staff roles, wrong-owner/Player refusals and one original payout with four balanced ledger legs per case. Actual live guest checks on both original phone portals pass retained hostname/layout and401 on unauthenticated lookup/settlement. This is not an authenticated production cash settlement claim.
+
+Existing dedicated wallet deployment `0fea7a06-a7f6-4e5b-9f49-61c722584ce9` reachedSUCCESS from full exact commit `e7054df37be523e173b7afb4ebb236d97d73d7c5`, original repo/branch/root,200ETB/walletReady:true. Only existing private read-only operator inspection gained original credit state fields; callback/financial helper/startup commands unchanged. Broad original canonical backend8ff24... remains untouched; no unrelated staged changes accepted.
+
+Read-only investigation confirms the actual historical `admin_credit_allocation` mechanism and original funded `credit-line` API/UI. Owner balance and credit_limit/facility availability are distinct fields; setting a limit alone cannot create spendable funds. Native Agent/Cashier credit capacity is funded from the current funder's balance. Exact operator financial details remain in protected `/workspace/recovery/original-agent-credit-state.private.json`, not public evidence. The requested500m owner allocation remains NOT EXECUTED; most recent signed read is85,040ETB and no requested credit receipt. No missing permission or amount question; normal Railway SSH still blocked as recorded below. Do not repeat attempts/registration without new transport evidence or bypass the historical repeated-predeploy action rejection using a new financial trigger/public route or DB exposure.
+
+Evidence: `provider-csa/withdrawal-code/evidence/release29.json`, `live-staff-release29.json`, `canonical-staff-settlement-qa.json`, `workerd-results.json`. Earlier notes are historical wherever conflicting.
+
+---
+
 # Active follow-up — 3 December2026: original staff Withdrawal roles and actual credit state
 
 User requests publish correct existing Agent withdrawals, then investigate how existing administrative credit/balance is increased. Latest500m owner target remains authorized; no money has moved and no new permission/amount question is needed.

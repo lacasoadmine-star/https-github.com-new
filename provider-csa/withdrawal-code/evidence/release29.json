@@ -1,0 +1,69 @@
+{
+  "dateLocal": "2026-12-03",
+  "scope": "Existing staff Withdrawal roles and read-only investigation of original administrative/funded credit",
+  "provider": {
+    "version": "e24a4e00-a9d3-4f5a-a583-c4a042501164",
+    "number": 29,
+    "deployment": "82fe8aef-5cbd-4bd4-99d1-76a44949503a",
+    "percentage": 100,
+    "changedModules": [
+      "withdrawal-code/durable-bridge.mjs"
+    ],
+    "moduleHashes": {
+      "play-errors.mjs": "01454358b9736495c4d3ddb6cd3803b43d461a7f9bc8ebc165a6b8d1959e2f21",
+      "security/durable-entry.mjs": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+      "security/gate.mjs": "2541fafabc1af9e9f7004607ae04b720bf08c365273b19edbd9da755b70ce841",
+      "wallet-backend.mjs": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8",
+      "withdrawal-code/durable-bridge.mjs": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b",
+      "withdrawal-code/durable-entry.mjs": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+      "api.mjs": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+      "catalogue.mjs": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+      "entry.mjs": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+      "play-context.mjs": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2",
+      "withdrawal-code/ui-patch.mjs": "373f659c520931929c95b07e9598a563d3a86802d9fe37995522a0448aee5dcd",
+      "worker.mjs": "99c82cfbeb8206a16582891e143bf7665806db3f429216823e5ed52e452c3342",
+      "assets.mjs": "0093cce9a3a6a05d6a474a72309ff21df92387c89605daa379d6573f6727ca9d",
+      "dashboard-patch.mjs": "022ced524bc7c2908df3dd22bce27ae69908b7da447f39daf969977125bbc9a0"
+    },
+    "moduleCountVerified": 14,
+    "bindingsExact": 15,
+    "runtimeAndExportsExact": true,
+    "player499AndAgent50Unchanged": true
+  },
+  "wallet": {
+    "deployment": "0fea7a06-a7f6-4e5b-9f49-61c722584ce9",
+    "status": "SUCCESS",
+    "sourceCommit": "e7054df37be523e173b7afb4ebb236d97d73d7c5",
+    "change": "Existing independently signed read-only inspection includes original credit fields; callback and financial helpers unchanged",
+    "health": "200ETB walletReady:true"
+  },
+  "fix": {
+    "before": "Only role agent admitted for cash lookup/settlement; original API also permits owner/cashier",
+    "after": "Assigned active owner/agent/cashier supported; Player-only issue paths and existing canonical checks retained",
+    "newWallet": false,
+    "depositChanged": false,
+    "moneyMutation": false
+  },
+  "checks": {
+    "sqliteCases": 23,
+    "workerdTestEntries": 9,
+    "canonicalPostgresEndToEndRoles": [
+      "owner",
+      "agent",
+      "cashier"
+    ],
+    "actualCanonicalCodeWithRealPostgresAndSqlite": true,
+    "originalCashSettlementCallsPerTest": 1,
+    "actualProductionCashSettlement": false,
+    "liveGuestBothPortals": true
+  },
+  "creditInvestigation": {
+    "existingAdministrativeCreditHistoryConfirmed": true,
+    "originalFundedFacilityFieldsReadOnly": true,
+    "fundingSourceIsOwnerBalance": true,
+    "newFundsAdded": false,
+    "financialDetails": "Retained in protected operator inspection, not public evidence.",
+    "remainingOperation": "Authorized target-total500m owner allocation remains unexecuted; normal SSH transport still required."
+  },
+  "limit": "Live browser checks are unauthenticated. Actual staff500ETB flows were tested with isolated original backend/PostgreSQL and SQLite, not real cash payout."
+}
