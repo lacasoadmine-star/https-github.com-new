@@ -1,3 +1,11 @@
+# Latest checkpoint — 3 December2026: published; money amount needs clarification
+
+Existing wallet helper image from full commit `f4c9f86c8fd6b01e0aeb6ad7c490c09cccef0c25` reachedSUCCESS, deployment `d6eaf18f-a146-4eb2-bc70-5ea56c8184e0`;200ETB/walletReady:true read back. Provider28 dashboard/withdrawal remains live and verified on the retained original long URL. Current tree's command text is intentionally disabled; it is not executed or imported by the server.
+
+**No administrative credit has executed.** Latest user message changes target-total to an ADDITION to85,040ETB, but explicitly names both500mETB and50mETB. One concise exact-amount clarification is pending. Do not guess, run the superseded target-total command, treat elapsed time as approval, or claim owner funds were added. Authorization persists; only the exact addition is ambiguous. Normal Railway SSH remains unavailable. Exact owner100002 latest read still85,040ETB and no credit receipts. All UI/withdrawal changes are already saved/published. Earlier target-total notes below are historical wherever they conflict.
+
+---
+
 # Published update — 3 December 2026: existing withdrawal and actual ETB winners
 
 Provider28 `26782050-0050-4f7d-a2e3-621bf7822681`, deployment `37a3c03c-93f9-445c-9430-69455d355cac`, is100% live on the retained original long URL. All14 submitted module hashes were read back and verified;15 bindings, namespace IDs, exports and compatibility match27 exactly. Original Player499/Agent50 and the game runtime remain intact. Existing Railway wallet deployment `ed11a2fa-ed4b-42f8-97be-126e3ad343f3` reachedSUCCESS from8b79570c6bcc6c6bc986960671f1dc139e678a9e and returned200ETB/walletReady:true. No unrelated November staged change was accepted.

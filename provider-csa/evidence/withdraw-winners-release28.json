@@ -29,10 +29,10 @@
     "originalPlayer499AndAgent50Unchanged": true
   },
   "railwayWallet": {
-    "deploymentId": "ed11a2fa-ed4b-42f8-97be-126e3ad343f3",
+    "deploymentId": "d6eaf18f-a146-4eb2-bc70-5ea56c8184e0",
     "status": "SUCCESS",
-    "sourceCommit": "8b79570c6bcc6c6bc986960671f1dc139e678a9e",
-    "health": "200 ETB walletReady:true",
+    "sourceCommit": "f4c9f86c8fd6b01e0aeb6ad7c490c09cccef0c25",
+    "health": "200ETB walletReady:true",
     "signedWinnerRead": "200ETB both periods;3 settled source records,2 catalogue-admitted public games"
   },
   "withdrawal": {
@@ -51,13 +51,15 @@
     "publicReadVisibleOnly60SecRefresh": true
   },
   "ownerCredit": {
-    "userRequest": "target total500,000,000ETB to lacaso owner100002 only",
+    "userRequest": "Latest request is an ADDITION, but states both500mETB and50mETB; exact-amount clarification pending. Prior target-total command superseded, do not run.",
     "targetMinor": "50000000000",
     "applied": false,
-    "lastReadBalanceEtb": 85040,
+    "lastReadBalanceEtb": 85040.0,
     "receiptCount": 0,
-    "preparedCommand": "server/operator-lacaso-credit-command.txt",
-    "blocker": "Normal Railway SSH port22 refused; inherited proxy does not establish SSH. No trigger/cron/new HTTP money route used."
+    "preparedCommand": null,
+    "blocker": "Normal Railway SSH port22 refused; inherited proxy does not establish SSH. No trigger/cron/new HTTP money route used.",
+    "clarificationRequired": true,
+    "lastReadAt": "2026-12-03T00:17:20Z"
   },
   "tests": {
     "sourceAndBridge": 56,

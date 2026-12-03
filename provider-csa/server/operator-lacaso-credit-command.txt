@@ -1,9 +1,4 @@
-# Uses the existing admin_credit_allocation ledger category, canonical clearing and owner notification.
-# One authorized target total to lacaso owner100002 only; resolves the exact canonical UUID.
-# Run once from a normally authenticated Railway terminal. Replays do not credit twice.
-railway ssh --project 5e2d5a78-b695-4d10-a0f1-7d7ded24b7f7 \
-  --service ff396b0b-c86b-410f-9bfc-d9288605b41a \
-  --environment 7ae2354a-69f3-4214-8b95-bcd276a84b89 \
-  -- env SW_OWNER_CREDIT_TASK=lacaso-owner-target-500000000-etb-20261203 \
-  node /app/operator-lacaso-credit.mjs apply
-# Not a pre-deploy, startup, cron or HTTP action. Target total: 500,000,000 ETB. Adds only the locked difference once.
+# SUPERSEDED — DO NOT RUN the previous500m target-total command.
+# Latest user request is an addition, but states both500,000,000ETB and50,000,000ETB.
+# Exact-amount question is pending. No administrative credit has executed.
+# The helper is CLI-only, inactive, and never invoked by HTTP/startup/pre-deploy/cron.
