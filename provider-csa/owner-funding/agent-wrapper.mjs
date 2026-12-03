@@ -22,7 +22,8 @@ export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
      if(reader)try{while(true){const {value,done}=await reader.read();if(done)break;length+=value.length;if(length>4096){await reader.cancel();return Response.json({error:'REQUEST_TOO_LARGE'},{status:413});}chunks.push(value);}}finally{reader.releaseLock();}
      body=new Uint8Array(length);let offset=0;for(const chunk of chunks){body.set(chunk,offset);offset+=chunk.length;}
     }
-    const response=await fetchBackend(new Request(BACKEND+PATH,{method:request.method,headers:outbound,body,redirect:'error',signal:AbortSignal.timeout(15000)}));
+    const response=await fetchBackend(new Request(BACKEND+PATH,{method:request.method,headers:outbound,body,redirect:'manual',signal:AbortSignal.timeout(15000)}));
+    if(response.status>=300&&response.status<400)throw Error('FUNDING_BACKEND_REDIRECT');
     return new Response(response.body,{status:response.status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'}});
    }catch{return Response.json({error:'Maalgelinta lama xaqiijin. Ku celi isla codsiga.'},{status:503,headers:{'cache-control':'no-store'}});}
   }
