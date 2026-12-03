@@ -10,16 +10,6 @@ import {createWithdrawalBridgeHandler} from './withdrawal-code/durable-bridge.mj
 import {stripPublicPortalLinks} from './nextwin-brand/portal-links.mjs';
 const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
-const escapeMarkup=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function firstHeroHint(c,origin){
- const source=lobbyPage(c,new URL('/api/csa/lobby',origin)).hero[0]?.cover;if(!source)return '';
- const image=new URL(source,origin);if(image.protocol!=='https:'||image.username||image.password||image.origin!==origin&&image.hostname!=='cdn.imagesai.org')return '';
- const href=image.href.replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
- return '<link rel="preload" as="image" href="'+href+'" fetchpriority="high">';
-}
-async function criticalHeroHint(env,origin){
- let timer;try{return await Promise.race([catalog(env).then(c=>firstHeroHint(c,origin)),new Promise(resolve=>{timer=setTimeout(()=>resolve(''),120);})]);}catch{return '';}finally{clearTimeout(timer);}
-}
 export function retiredDashboardScript(path){
  return ['/native-library/existing-new/20261110-official-covers-r1/covers.mjs','/zplaybet-v232/gallery.js','/csa-assets-r1/lobby.mjs'].includes(path)||/^\/_zplay\/requested82-pair\/[a-f0-9]+\/app\.[a-f0-9]+\.mjs$/.test(path);
 }
@@ -62,9 +52,8 @@ export function installCsa(previous){
     if(target===lobby){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchDashboardSource(source),{headers});}
     if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchWithdrawalUi(stripPublicPortalLinks(source)),{headers});}
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
-    const heroHint=await criticalHeroHint(env,url.origin);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
-    return new HTMLRewriter().on('html',{element(e){e.setAttribute('class',((e.getAttribute('class')||'')+' nextwin-labels').trim());}}).on('title',{element(e){e.setInnerContent('Nextwin');}}).on('head',{element(e){e.append(heroHint+'<link rel=\"stylesheet\" href=\"/csa-assets-r3/brand.css?v=nextwin-20261203-r2\"><link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=reference-motion-20261204-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=reference-motion-20261204-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/withdrawal.css?v=original-20261203-r1\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=reference-motion-20261204-r1\"></script>',{html:true});}}).on('link[href]',{element(e){try{const p=new URL(e.getAttribute('href'),request.url).pathname;if(p==='/csa-assets-r3/nextwin-player.css')e.remove();}catch{}}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&(retiredDashboardScript(p)||p==='/csa-assets-r3/nextwin-player.mjs')){e.remove();return;}if(u.origin===url.origin&&p==='/zplay-ui-v194.js'){e.setAttribute('src','/csa-assets-r3/brand.mjs?v=nextwin-20261203-r1');e.setAttribute('type','module');return;}if(u.origin===url.origin&&p==='/zplaybet-v232/shell.js'){e.setAttribute('src','/csa-assets-r3/brand-shell.mjs?v=nextwin-20261203-r1');e.setAttribute('type','module');return;}if(p===lobby)e.setAttribute('src',p+'?csa=reference-motion-20261204-r1');else if(apps.includes(p))e.setAttribute('src',p+'?csa=original-worker-20261203-r1');}catch{}}}).transform(new Response(source,{headers}));
+    return new HTMLRewriter().on('html',{element(e){e.setAttribute('class',((e.getAttribute('class')||'')+' nextwin-labels').trim());}}).on('title',{element(e){e.setInnerContent('Nextwin');}}).on('head',{element(e){e.append('<link rel=\"stylesheet\" href=\"/csa-assets-r3/brand.css?v=nextwin-20261203-r2\"><link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=video-225811-20261203-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=video-225811-20261203-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/withdrawal.css?v=original-20261203-r1\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=video-225811-20261203-r1\"></script>',{html:true});}}).on('link[href]',{element(e){try{const p=new URL(e.getAttribute('href'),request.url).pathname;if(p==='/csa-assets-r3/nextwin-player.css')e.remove();}catch{}}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&(retiredDashboardScript(p)||p==='/csa-assets-r3/nextwin-player.mjs')){e.remove();return;}if(u.origin===url.origin&&p==='/zplay-ui-v194.js'){e.setAttribute('src','/csa-assets-r3/brand.mjs?v=nextwin-20261203-r1');e.setAttribute('type','module');return;}if(u.origin===url.origin&&p==='/zplaybet-v232/shell.js'){e.setAttribute('src','/csa-assets-r3/brand-shell.mjs?v=nextwin-20261203-r1');e.setAttribute('type','module');return;}if(p===lobby)e.setAttribute('src',p+'?csa=video-225811-20261203-r2');else if(apps.includes(p))e.setAttribute('src',p+'?csa=original-worker-20261203-r1');}catch{}}}).transform(new Response(source,{headers}));
    }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
   }
   if(path==='/_csa/patch-app'&&request.method==='POST'){
@@ -80,9 +69,9 @@ export function installCsa(previous){
   }
   if(path==='/provider-games/'||path==='/provider-games')return Response.redirect(url.origin+'/?view=games',302);
   const gamePage=/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/.test(path);
-  let launchProblem=null,nativeLaunch=null;
-  // A genuine document navigation embeds its original real ETB session once.
-  // Prefetch/HEAD/API reads never create a session.
+  let launchProblem=null;
+  // A genuine document navigation hands the original authenticated session to
+  // the provider directly. Prefetch/HEAD/API reads never create a session.
   if(gamePage&&request.method==='GET'&&request.headers.get('sec-fetch-mode')==='navigate'&&request.headers.get('sec-fetch-dest')==='document'&&!/prefetch|prerender/i.test((request.headers.get('purpose')||'')+' '+(request.headers.get('sec-purpose')||''))){
    try{
     const id=path.match(/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/)[1];
@@ -92,7 +81,8 @@ export function installCsa(previous){
      const checked=await handleRequestGate(new Request(new URL('/api/csa/launch',url),{method:'POST',headers,body}),env);if(checked.status!==204)return checked;
     }
     const result=await realSession(request,env,ctx,{game_id:id,mode:'real',device:mobile?'mobile':'desktop'}),data=await result.json();
-    if(result.ok)nativeLaunch=data;else launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
+    if(result.ok)return new Response(null,{status:303,headers:{location:data.launch_url,'cache-control':'private, no-store','referrer-policy':'strict-origin-when-cross-origin','x-content-type-options':'nosniff'}});
+    launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
    }catch(error){launchProblem=error instanceof ProviderError?error.code:'PROVIDER_CONNECTION_UNAVAILABLE';}
   }
   const assetPrefix=PREFIXES.find(prefix=>path.startsWith(prefix));
@@ -102,11 +92,6 @@ export function installCsa(previous){
    const headers={'content-type':a.type,'cache-control':name==='index.html'?'no-store':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'};
    if(name.endsWith('.html')){headers['cache-control']='no-store';headers['content-security-policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";}
    let body=a.body;
-   if(gamePage&&nativeLaunch){
-    const title=escapeMarkup(nativeLaunch.game_name||'Nextwin'),src=escapeMarkup(nativeLaunch.launch_url);
-    headers['cache-control']='private, no-store';headers['x-csa-play-mode']='real-etb';headers['referrer-policy']='strict-origin-when-cross-origin';
-    body=body.replace('<body data-state="loading">','<body data-state="native" data-native-session="1">').replace('<title>Nextwin · Game</title>','<title>'+title+' · Nextwin</title>').replace('<strong id="title">Nextwin</strong>','<strong id="title">'+title+'</strong>').replace('<main>','<main><iframe id="native-game" title="'+title+'" src="'+src+'" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>');
-   }
    if(gamePage&&launchProblem){const login=['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(launchProblem),state=login?'login':'idle',code=/^[A-Z0-9_]{1,64}$/.test(launchProblem)?launchProblem:'GAME_CONNECTION_UNAVAILABLE';body=body.replace('<body data-state="loading">','<body data-state="'+state+'" data-initial-state="'+state+'" data-initial-error="'+code+'">');}
    return new Response(request.method==='HEAD'?null:body,{headers});
   }
