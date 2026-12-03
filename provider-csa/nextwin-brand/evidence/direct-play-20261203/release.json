@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-03T20:54:21.406Z",
+  "scope": "One Play direct native real ETB game handoff on original Nextwin",
+  "release": {
+    "name": "superwin-studio-provider",
+    "sourceCommit": "22ba788bed7a46f52f811fb3f93ad66dd52c0703",
+    "previousVersion": "e63e8ae3-a673-478b-a48d-9ffd36646936",
+    "version": "9ef03211-f03c-449a-81ea-5747086b8442",
+    "number": 44,
+    "bindingsExact": true,
+    "runtimeExact": true,
+    "manifest": [
+      {
+        "name": "api.mjs",
+        "sha256": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+        "changed": false
+      },
+      {
+        "name": "catalogue.mjs",
+        "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+        "changed": false
+      },
+      {
+        "name": "play-context.mjs",
+        "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2",
+        "changed": false
+      },
+      {
+        "name": "play-errors.mjs",
+        "sha256": "f1b2d6b74c4c88d5668641ef9502295bb31e620a9021fb2356bf53017e006db7",
+        "changed": true
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "987ceb185247e6a1f704196f83e60c2fa9cb7dc2b1899ff93af822f823979e68",
+        "changed": true
+      },
+      {
+        "name": "assets.mjs",
+        "sha256": "bf3c604911066216a2716be7618195a7d51c9e58d40557c7e7b903a79604dc55",
+        "changed": true
+      },
+      {
+        "name": "dashboard-patch.mjs",
+        "sha256": "2811bbcab1ab706793d57ed2097aa246c44622cad6f9556108ab06cdc1db674b",
+        "changed": false
+      },
+      {
+        "name": "entry.mjs",
+        "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+        "changed": false
+      },
+      {
+        "name": "wallet-backend.mjs",
+        "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/ui-patch.mjs",
+        "sha256": "66122aaa57e39b97ac4a318ef62265636220b149e49cb028cb57b7c6938dfa02",
+        "changed": false
+      },
+      {
+        "name": "security/gate.mjs",
+        "sha256": "f13a47842fdcb878cbb4f11898d989e7d199c0b36b26b478626d9a576de4d615",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-bridge.mjs",
+        "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b",
+        "changed": false
+      },
+      {
+        "name": "nextwin-brand/portal-links.mjs",
+        "sha256": "731a47d666f51e194f05f64c0546858ff2159ac689d1b8bc5bee51e5acace932",
+        "changed": false
+      },
+      {
+        "name": "security/durable-entry.mjs",
+        "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-entry.mjs",
+        "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+        "changed": false
+      }
+    ],
+    "activated": true,
+    "activation": {
+      "deployment": "19d21311-997a-4bcd-9933-0ba0a35b819b",
+      "versions": [
+        {
+          "version_id": "9ef03211-f03c-449a-81ea-5747086b8442",
+          "percentage": 100
+        }
+      ],
+      "at": "2026-12-03T20:51:57.564324Z"
+    }
+  }
+}
