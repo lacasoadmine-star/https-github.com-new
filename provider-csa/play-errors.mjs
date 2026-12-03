@@ -2,6 +2,12 @@
 // or launch URL is retained. It never changes an application response.
 export function observePlayResponse(request,response,env,ctx){
  const path=new URL(request.url).pathname;
+ if(request.method==='GET'&&/^\/games\/csa_[a-z0-9_-]+\/?$/.test(path)&&response.status===303&&env.SSG_OFFICIAL_REFERENCES?.put){
+  let target;try{target=new URL(response.headers.get('location'));}catch{return;}
+  if(target.protocol!=='https:'||target.hostname!=='api.casinosoftwareaggregator.com'||target.username||target.password)return;
+  const task=env.SSG_OFFICIAL_REFERENCES.put('csa/last-play-result-v1',JSON.stringify({at:new Date().toISOString(),route:'game-navigation',status:303,code:'ETB_SESSION_REDIRECTED'}),{expirationTtl:3600}).catch(()=>{});
+  if(typeof ctx?.waitUntil==='function')ctx.waitUntil(task);else return task;return;
+ }
  if(!['/api/csa/play-context','/api/csa/launch'].includes(path)||!env.SSG_OFFICIAL_REFERENCES?.put)return;
  const task=(async()=>{
   const body=await response.clone().json(),offered=body?.error??body?.reason;

@@ -24,6 +24,21 @@ export async function refreshCatalog(env){
 }
 export function installCsa(previous){
  const retained=Object.fromEntries(Object.entries(previous).map(([k,v])=>[k,typeof v==='function'?v.bind(previous):v]));
+ async function realSession(request,env,ctx,b){
+  const url=new URL(request.url);
+  const c=await catalog(env),g=c.games.find(g=>g.game_id===b.game_id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
+  const payload={game_id:g.game_id,currency:'ETB',lang:'en',device:b.device==='mobile'?'mobile':'desktop',return_url:url.origin+'/?view=games'};
+  // Authenticate first; a provider callback never uses the browser cookie.
+  const probe=await previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:request.headers}),env,ctx);
+  const session=await probe.json().catch(()=>({}));if(!probe.ok||session.authenticated!==true)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
+  const readiness=await walletReadiness(env,url.origin);if(!readiness.ready)return json({error:readiness.reason},readiness.reason==='PROVIDER_CREDIT_REQUIRED'?402:503);
+  if(b.profile!==undefined)return json({error:'INVALID_PROFILE'},400);
+  const profileResponse=await walletBackend(env,'/api/csa/session',{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:env.PLAYER_ORIGIN||url.origin,'content-type':'application/json'},body:'{}'});
+  const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE',...(profile.error==='PLAYER_CONTACT_REQUIRED'&&Array.isArray(profile.missing)?{missing:profile.missing.filter(k=>['email','phone'].includes(k))}:{})},profileResponse.ok?422:profileResponse.status);
+  Object.assign(payload,{player_id:profile.player_id,...(profile.email?{email:profile.email}:{}),phone:profile.phone,...(profile.country?{country:profile.country}:{})});
+  const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB',game_name:g.name.trim(),phone_only:!profile.email});
+ }
+
  return {...retained,async fetch(request,env,ctx){
   if(env.PORTAL!=='player')return previous.fetch(request,env,ctx);
   const url=new URL(request.url),path=url.pathname,read=['GET','HEAD'].includes(request.method);
@@ -54,13 +69,31 @@ export function installCsa(previous){
   }
   if(path==='/provider-games/'||path==='/provider-games')return Response.redirect(url.origin+'/?view=games',302);
   const gamePage=/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/.test(path);
+  let launchProblem=null;
+  // A genuine document navigation hands the original authenticated session to
+  // the provider directly. Prefetch/HEAD/API reads never create a session.
+  if(gamePage&&request.method==='GET'&&request.headers.get('sec-fetch-mode')==='navigate'&&request.headers.get('sec-fetch-dest')==='document'&&!/prefetch|prerender/i.test((request.headers.get('purpose')||'')+' '+(request.headers.get('sec-purpose')||''))){
+   try{
+    const id=path.match(/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/)[1];
+    const mobile=request.headers.get('sec-ch-ua-mobile')==='?1'||/Android|iPhone|Mobile/i.test(request.headers.get('user-agent')||'');
+    if(env.SECURITY_ENFORCE==='true'){
+     const body=JSON.stringify({game_id:id,mode:'real',device:mobile?'mobile':'desktop'}),headers=new Headers(request.headers);headers.set('origin',url.origin);headers.set('content-type','application/json');headers.delete('content-length');headers.delete('content-encoding');headers.set('content-length',String(new TextEncoder().encode(body).length));
+     const checked=await handleRequestGate(new Request(new URL('/api/csa/launch',url),{method:'POST',headers,body}),env);if(checked.status!==204)return checked;
+    }
+    const result=await realSession(request,env,ctx,{game_id:id,mode:'real',device:mobile?'mobile':'desktop'}),data=await result.json();
+    if(result.ok)return new Response(null,{status:303,headers:{location:data.launch_url,'cache-control':'private, no-store','referrer-policy':'strict-origin-when-cross-origin','x-content-type-options':'nosniff'}});
+    launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
+   }catch(error){launchProblem=error instanceof ProviderError?error.code:'PROVIDER_CONNECTION_UNAVAILABLE';}
+  }
   const assetPrefix=PREFIXES.find(prefix=>path.startsWith(prefix));
   if(assetPrefix||gamePage){
    if(!read)return json({error:'METHOD_NOT_ALLOWED'},405);
    const name=gamePage?'game.html':path.slice(assetPrefix.length);const a=Object.hasOwn(assets,name)?assets[name]:null;if(!a)return json({error:'NOT_FOUND'},404);
    const headers={'content-type':a.type,'cache-control':name==='index.html'?'no-store':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'};
    if(name.endsWith('.html')){headers['cache-control']='no-store';headers['content-security-policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";}
-   return new Response(request.method==='HEAD'?null:a.body,{headers});
+   let body=a.body;
+   if(gamePage&&launchProblem){const login=['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(launchProblem),state=login?'login':'idle',code=/^[A-Z0-9_]{1,64}$/.test(launchProblem)?launchProblem:'GAME_CONNECTION_UNAVAILABLE';body=body.replace('<body data-state="loading">','<body data-state="'+state+'" data-initial-state="'+state+'" data-initial-error="'+code+'">');}
+   return new Response(request.method==='HEAD'?null:body,{headers});
   }
   if(path.startsWith('/api/csa/')){
    try{
@@ -114,17 +147,7 @@ export function installCsa(previous){
      const text=await request.text();if(text.length>4096)return json({error:'BODY_TOO_LARGE'},413);
      let b;try{b=JSON.parse(text);}catch{return json({error:'INVALID_JSON'},400);}
      if(!b||typeof b.game_id!=='string'||b.mode!=='real')return json({error:'REAL_PLAY_REQUIRED'},400);
-     const c=await catalog(env),g=c.games.find(g=>g.game_id===b.game_id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
-     const payload={game_id:g.game_id,currency:'ETB',lang:'en',device:b.device==='mobile'?'mobile':'desktop',return_url:url.origin+'/?view=games'};
-     // Authenticate first; a provider callback never uses the browser cookie.
-     const probe=await previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:request.headers}),env,ctx);
-     const session=await probe.json().catch(()=>({}));if(!probe.ok||session.authenticated!==true)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
-     const readiness=await walletReadiness(env,url.origin);if(!readiness.ready)return json({error:readiness.reason},readiness.reason==='PROVIDER_CREDIT_REQUIRED'?402:503);
-     if(b.profile!==undefined)return json({error:'INVALID_PROFILE'},400);
-     const profileResponse=await walletBackend(env,'/api/csa/session',{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:env.PLAYER_ORIGIN||url.origin,'content-type':'application/json'},body:'{}'});
-     const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE',...(profile.error==='PLAYER_CONTACT_REQUIRED'&&Array.isArray(profile.missing)?{missing:profile.missing.filter(k=>['email','phone'].includes(k))}:{})},profileResponse.ok?422:profileResponse.status);
-     Object.assign(payload,{player_id:profile.player_id,...(profile.email?{email:profile.email}:{}),phone:profile.phone,...(profile.country?{country:profile.country}:{})});
-     const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB',game_name:g.name.trim(),phone_only:!profile.email});
+     return await realSession(request,env,ctx,b);
     }
     return json({error:'NOT_FOUND'},404);
    }catch(e){return json({error:e instanceof ProviderError?e.code:'PROVIDER_CONNECTION_UNAVAILABLE',...(path==='/api/csa/refresh'&&env.CSA_REFRESH_SECRET&&request.headers.get('X-Csa-Refresh-Token')===env.CSA_REFRESH_SECRET?{diagnostic:e.diagnostic||'Provider response error'}:{})},e instanceof ProviderError?e.status:502);}

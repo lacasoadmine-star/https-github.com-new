@@ -1,10 +1,10 @@
-const $=id=>document.getElementById(id),status=$('status'),retry=$('retry'),signin=$('signin'),loader=$('loader'),stage=$('stage');
+const $=id=>document.getElementById(id),status=$('status'),retry=$('retry'),signin=$('signin');
 const match=/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/.exec(location.pathname),RETRY_MS=[750,2000,5000];
 const temporary=new Set(['NETWORK_ERROR','WALLET_CONNECTION_PENDING','WALLET_BACKEND_PENDING','CSA_WALLET_UNAVAILABLE','PROVIDER_CONNECTION_UNAVAILABLE','PROVIDER_UNAVAILABLE','PLAYER_SESSION_UNAVAILABLE','PLAYER_PROFILE_UNAVAILABLE']);
-let busy=false,disposed=false,active=false,frameTimer=null,retryTimer=null,retryAttempt=0,controller=null;
+let busy=false,disposed=false,active=false,retryTimer=null,retryAttempt=0,controller=null;
 const failure=code=>Object.assign(Error(code||'NETWORK_ERROR'),{code:code||'NETWORK_ERROR'});
 function state(value,code=''){
- document.body.dataset.state=value;status.dataset.errorCode=code;loader.hidden=value!=='loading';$('message').hidden=value==='playing';stage.hidden=value!=='playing';retry.hidden=value!=='idle';signin.hidden=value!=='login';
+ document.body.dataset.state=value;status.dataset.errorCode=code;retry.hidden=value!=='idle';signin.hidden=value!=='login';
  status.textContent=value==='loading'?'Loading game':value==='login'?'Sign in to play':value==='idle'?'Play connection paused':'';
 }
 function stopRetry(){if(retryTimer!==null)clearTimeout(retryTimer);retryTimer=null;}
@@ -19,10 +19,9 @@ async function open(manual=true){
   if(disposed)return;
   const gameName=typeof game.game_name==='string'?game.game_name.trim():'';if(gameName){$('title').textContent=gameName;document.title=gameName+' · Nextwin';}
   let url;try{url=new URL(game.launch_url);}catch{throw failure('GAME_CONNECTION_UNAVAILABLE');}if(url.protocol!=='https:'||url.username||url.password||url.hostname!=='api.casinosoftwareaggregator.com'&&url.origin!==location.origin)throw failure('GAME_CONNECTION_UNAVAILABLE');
-  // The provider documents an embedded native game on the existing site's
-  // Play route. Its own ETB controls read the canonical wallet via callbacks.
-  // Never add a second balance, demo session, dashboard or confirmation.
-  if(!disposed){const frame=document.createElement('iframe');frame.title=gameName||'Game';frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.addEventListener('load',()=>{if(frameTimer)clearTimeout(frameTimer);frameTimer=null;if(!disposed)state('playing');},{once:true});frame.addEventListener('error',()=>{active=false;if(frameTimer)clearTimeout(frameTimer);frameTimer=null;if(!disposed)state('idle','GAME_CONNECTION_UNAVAILABLE');},{once:true});active=true;frame.src=url.href;stage.replaceChildren(frame);stage.hidden=false;frameTimer=setTimeout(()=>{frameTimer=null;if(!disposed){active=false;frame.remove();state('idle','GAME_CONNECTION_UNAVAILABLE');}},25000);}
+  // Fallback for browsers without document Fetch Metadata. Use the same tab
+  // and real session URL; the studio renders its own loading and game UI.
+  if(!disposed){active=true;location.replace(url.href);}
  }catch(error){if(!disposed){const code=error.code||'NETWORK_ERROR',login=['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(code);if(login)state('login',code);else if(autoRetry(code))state('loading',code);else state('idle',code);}}
  finally{clearTimeout(timeout);controller=null;busy=false;retry.disabled=false;}
 }
@@ -30,5 +29,6 @@ if(match)signin.href='/?return_to='+encodeURIComponent(location.pathname);
 retry.addEventListener('click',()=>void open());
 window.addEventListener('online',()=>{if(!disposed&&!busy)void open();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopRetry();else if(!disposed&&!busy&&temporary.has(status.dataset.errorCode))void open();});
-window.addEventListener('pagehide',()=>{disposed=true;stopRetry();controller?.abort();if(frameTimer)clearTimeout(frameTimer);frameTimer=null;});window.addEventListener('pageshow',event=>{if(event.persisted){disposed=false;if(!active)void open();}});
-if(match)void open();else{state('idle','GAME_NOT_FOUND');retry.hidden=true;}
+window.addEventListener('pagehide',()=>{disposed=true;stopRetry();controller?.abort();});window.addEventListener('pageshow',event=>{if(event.persisted){disposed=false;if(!active)void open();}});
+function start(){const initial=document.body.dataset.initialState;if(!match){state('idle','GAME_NOT_FOUND');retry.hidden=true;}else if(initial==='login'||initial==='idle'){const code=document.body.dataset.initialError||'';state(initial,code);if(initial==='idle'&&autoRetry(code))state('loading',code);}else void open();}
+if(document.prerendering)document.addEventListener('prerenderingchange',start,{once:true});else start();

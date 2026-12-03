@@ -1,13 +1,13 @@
 {
-  "schema": "csa-embedded-native-etb-play-v3",
-  "at": "2026-12-02T23:12:08.369Z",
+  "schema": "csa-direct-native-etb-play-v4",
+  "at": "2026-12-03T20:47:55.430Z",
   "checks": [
     {
       "name": "mobile: guest uses the original sign-in only, with no fake wallet, iframe, demo or extra profile form",
       "passed": true
     },
     {
-      "name": "mobile: real ETB Play embeds the actual studio on the same website game page using one server-authenticated launch with the original cookie",
+      "name": "mobile: real ETB Play hands off in the same tab using one server-authenticated launch with the original cookie",
       "passed": true
     },
     {
@@ -27,7 +27,7 @@
       "passed": true
     },
     {
-      "name": "desktop: real ETB Play embeds the actual studio on the same website game page using one server-authenticated launch with the original cookie",
+      "name": "desktop: real ETB Play hands off in the same tab using one server-authenticated launch with the original cookie",
       "passed": true
     },
     {
@@ -47,7 +47,7 @@
       "passed": true
     },
     {
-      "name": "one dashboard Play click opens the native game in the same website; Back returns to the existing dashboard",
+      "name": "one dashboard Play click opens the native game in the same tab; Back returns to the existing dashboard",
       "passed": true
     },
     {
