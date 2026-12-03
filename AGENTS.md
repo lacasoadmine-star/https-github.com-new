@@ -1,3 +1,9 @@
+# Guard repair follow-up: no credit committed yet
+
+Repair deploymentfa48df9f-afd0-4735-939c-81024bb2bcb9SUCCESS runs source1f9d2b8f7334d8daba3bc918b557825ae2e78f85a3098bb8cace11918c2c7954. Independent DB inspection confirms M10 fix applied and clearing held0. Native request still refused atomically, now by SUPERWILDS_RESERVED_HOUSE_FUNDS, revealing another all-wallet copied guard. SW_ADMIN_CREDIT was immediately CLEARED again. Owner remains75,040ETB; exact requested transfer absent. Extend ONLY existing read-only inspection to inventory every wallet trigger containing RESERVED_HOUSE_FUNDS before further scope repair; retain all actual house and cross-game reservation protections. One-use immutable request key remains lacaso-add10b-20261203-a313e890ea1243e7913d; no replacement key or second credit. Current expiry refreshed05:08:59.765797+00:00 but setting is blank. Source repair needed is accounting of original negative clearing, not removal of reserved funds or unbacked player winnings.
+
+---
+
 # Prepared M10 accounting repair for the authorized10b allocation
 
 The actual unchanged native feature reached the DB and refused M10_RESERVED_HOUSE_FUNDS; no credit committed. Exact read-only production inspection confirmed sw_new_m10.enforce_house_floor is an all-wallet BEFORE UPDATE trigger checking NEW.balance < held even for external-clearing, whose canonical balance is legitimately negative and whose reservation count/held are zero. This contradicts the existing wallets CHECK allowing only external-clearing negative balances and blocks both old native allocation and existing Owner funding.
