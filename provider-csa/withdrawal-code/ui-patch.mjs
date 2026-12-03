@@ -30,7 +30,7 @@ export async function swCopyWithdrawalCode(value,button){
  if(copied&&button?.isConnected){button.textContent='Copied';setTimeout(()=>{if(button.isConnected)button.textContent='Copy code';},1600);}
 }
 export function patchWithdrawalTicketUi(source){
- if(source.includes(TICKET_MARKER))return source;
+ if(source.includes(TICKET_MARKER))return source.replace('className:"withdrawal-copy-code","aria-label":"Copy withdrawal code"','className:"teal withdrawal-copy-code","aria-label":"Copy withdrawal code"');
  const code=/a\.jsx\("strong",\{className:"withdrawal-ticket-code",children:([\w$]+)\.cash_code\}\)/g;
  const agent=/const ([\w$]+)=([\w$]+)\?\.find\(([\w$]+)=>\3\.id===([\w$]+)\),([\w$]+)=\1\?\.payment/;
  const rows=[...source.matchAll(code)],selected=source.match(agent);
@@ -38,7 +38,7 @@ export function patchWithdrawalTicketUi(source){
  const ticket=rows[0][1],name=selected[1],payment=selected[5];
  return source.replace('Withdrawal code (5 letters; legacy tickets use digits)','Withdrawal code')
   .replace('Give your Player ID and this withdrawal code only to your assigned Agent. The amount is reserved from your wallet. Your request remains pending until the Agent confirms cash payment. Keep this ticket until payment is complete.','Give this code and your Player ID only to this Agent. Your balance is reserved until cash payment is confirmed.')
-  .replace(code,`a.jsxs("div",{className:"withdrawal-code-row",children:[${name}&&a.jsxs("p",{className:"withdrawal-ticket-agent",children:["Agent: ",[${name}.username||${name}.name,${name}.public_id?"#"+${name}.public_id:null,${payment}?.address].filter(Boolean).join(" · ")]}),a.jsx("strong",{className:"withdrawal-ticket-code",children:${ticket}.cash_code}),a.jsx("button",{type:"button",className:"withdrawal-copy-code","aria-label":"Copy withdrawal code",onClick:event=>{void swCopyWithdrawalCode(${ticket}.cash_code,event.currentTarget);},children:"Copy code"})]})`)
+  .replace(code,`a.jsxs("div",{className:"withdrawal-code-row",children:[${name}&&a.jsxs("p",{className:"withdrawal-ticket-agent",children:["Agent: ",[${name}.username||${name}.name,${name}.public_id?"#"+${name}.public_id:null,${payment}?.address].filter(Boolean).join(" · ")]}),a.jsx("strong",{className:"withdrawal-ticket-code",children:${ticket}.cash_code}),a.jsx("button",{type:"button",className:"teal withdrawal-copy-code","aria-label":"Copy withdrawal code",onClick:event=>{void swCopyWithdrawalCode(${ticket}.cash_code,event.currentTarget);},children:"Copy code"})]})`)
   +'\n'+swCopyWithdrawalCode.toString()+'\n'+TICKET_MARKER+'\n';
 }
 

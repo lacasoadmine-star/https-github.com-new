@@ -1,3 +1,15 @@
+# ACTIVE: restore original ZPLAY dashboard and original long Worker only — 3 December 2026
+
+Latest user explicitly rejects the added branding/theme/domain migration and requests the ORIGINAL ZPLAY dashboard at https://superwin-player.apdiy61.workers.dev/ with existing Withdrawal only. This supersedes all previous Superwinn/emoji/new-theme work below. Do not revive the cancelled unpublished smooth/emoji changes, alter DNS, redirect the old Worker to a custom alias, create another dashboard or repeat financial allocation.
+
+Prepared targeted restoration removes ONLY injected nextwin-player theme/branding and appended public-domain navigation; retains the original ZPLAY presentation scripts, original huge Player package, original phone/password accounts, one-click real ETB game route, native wallet and latest actual depositor-bound Withdrawal/code/copy flow. Public aliases may still serve the same original application; the old Worker must remain at its own origin including Play. The scoped new withdrawal.css styles only code/copy controls. Fresh app/game cache keys prevent stale migration scripts. Security availability37 (gate SHA256f13a47842fdcb878cbb4f11898d989e7d199c0b36b26b478626d9a576de4d615), original bindings/runtime/namespace IDs and current native primary source0fde93cb096deb46e52fa75e4e30971487a737ab24ac25fe2c8b40131db85da0 MUST remain exact.
+
+31 focused worker/wrapper/public-link-removal/withdrawal UI entries pass without skips. Actual existing-site browser candidate390/1280 passes original long origin, original ZPLAY look with no nextwin injection, menu, original phone/password (no email), catalogue/detail/one Play to same Worker route and original guest Sign in; no page errors. Candidate intercepts only the proposed presentation changes and is NOT yet live evidence. Publish by replacing only worker.mjs, assets.mjs, nextwin-brand/portal-links.mjs and withdrawal-code/ui-patch.mjs in active Provider37 after exact full manifest guard; retain other11modules, all15bindings, namespace IDs/exports/runtime. Do not replace Player/Agent packages or Railway backend. Then verify actual live pages without interception and record the release.
+
+Owner ADD10,000,000,000ETB already completed ONCE under admin-credit:lacaso-add10b-20261203-a313e890ea1243e7913d. Never replay it or claim credit is pending from older quoted history. No production wager/cash withdrawal is part of this restoration.
+
+---
+
 # COMPLETED: network-check screenshot fixed on both existing public links — 3 December2026
 
 Provider37 version6231329d-de95-468a-b1ed-a30791dc8637 deployment886ff67a-0c22-4679-b691-0ee6f3972975100%LIVE from saved/pushed source149630979aaf8b8d2245862ad8bd86e29a49e32e. ONLY security/gate.mjs changed (SHA256f13a47842fdcb878cbb4f11898d989e7d199c0b36b26b478626d9a576de4d615); other14 module hashes, original15bindings/SQLiteexports/runtime exact. Original huge Player and Agent56 packages, native primary withdrawal source0fde... and every existing account/wallet/hold/settlement untouched. No credit allocation or finance deployment.

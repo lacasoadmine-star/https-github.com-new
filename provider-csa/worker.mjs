@@ -7,7 +7,7 @@ import {assets} from './assets.mjs';
 import {patchDashboardSource} from './dashboard-patch.mjs';
 import {patchWithdrawalUi} from './withdrawal-code/ui-patch.mjs';
 import {createWithdrawalBridgeHandler} from './withdrawal-code/durable-bridge.mjs';
-import {patchPublicPortalLinks} from './nextwin-brand/portal-links.mjs';
+import {stripPublicPortalLinks} from './nextwin-brand/portal-links.mjs';
 const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 export function retiredDashboardScript(path){
@@ -27,7 +27,6 @@ export function installCsa(previous){
  return {...retained,async fetch(request,env,ctx){
   if(env.PORTAL!=='player')return previous.fetch(request,env,ctx);
   const url=new URL(request.url),path=url.pathname,read=['GET','HEAD'].includes(request.method);
-  if(read&&url.origin==='https://superwin-player.apdiy61.workers.dev'&&/^\/games\/csa_[a-z0-9_-]+\/?$/.test(path)&&(request.headers.get('sec-fetch-mode')==='navigate'||request.headers.get('accept')?.includes('text/html')))return Response.redirect('https://superwinn.net'+path+url.search+url.hash,302);
   if(url.hostname==='gate'||path==='/api/csa/security-check')return handleRequestGate(request,env);
   if(env.SECURITY_ENFORCE==='true'&&(path.startsWith('/api/')||/^\/games\//.test(path))){const checked=await handleRequestGate(request,env);if(checked.status!==204)return checked;}
   if(path==='/_csa/presentation'&&request.method==='POST'){
@@ -36,12 +35,10 @@ export function installCsa(previous){
    try{
     const headers=new Headers(request.headers);for(const key of['content-length','content-encoding','host','cf-ray','cf-connecting-ip'])headers.delete(key);headers.set('cache-control','no-store');
     if(target===lobby){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchDashboardSource(source),{headers});}
-    if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchPublicPortalLinks(patchWithdrawalUi(source)),{headers});}
+    if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchWithdrawalUi(stripPublicPortalLinks(source)),{headers});}
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
-    const player=!['superwin-agent.apdiy61.workers.dev','agent.superwinn.net','agentsystem.superwinn.net'].includes(url.hostname);
-    const brand=player?'<link rel="stylesheet" href="/csa-assets-r3/nextwin-player.css?v=superwinn-dark-20261203-r2"><script type="module" src="/csa-assets-r3/nextwin-player.mjs?v=superwinn-dark-20261203-r2"></script>':'';
-    return new HTMLRewriter().on('title',{element(e){e.setInnerContent('superwinn.net');}}).on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=finance-20261203-r13\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=finance-20261203-r13\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=finance-20261203-r13\"></script>'+brand,{html:true});}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&retiredDashboardScript(p)){e.remove();return;}if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261203-finance-r13');}catch{}}}).transform(new Response(source,{headers}));
+    return new HTMLRewriter().on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=finance-20261203-r13\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=finance-20261203-r13\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/withdrawal.css?v=original-20261203-r1\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=finance-20261203-r13\"></script>',{html:true});}}).on('link[href]',{element(e){try{const p=new URL(e.getAttribute('href'),request.url).pathname;if(p==='/csa-assets-r3/nextwin-player.css')e.remove();}catch{}}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&(retiredDashboardScript(p)||p==='/csa-assets-r3/nextwin-player.mjs')){e.remove();return;}if(p===lobby)e.setAttribute('src',p+'?csa=20261203-finance-r13');else if(apps.includes(p))e.setAttribute('src',p+'?csa=original-worker-20261203-r1');}catch{}}}).transform(new Response(source,{headers}));
    }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
   }
   if(path==='/_csa/patch-app'&&request.method==='POST'){

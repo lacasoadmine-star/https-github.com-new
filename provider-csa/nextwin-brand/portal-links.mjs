@@ -28,3 +28,16 @@ export function patchPublicPortalLinks(source){
  if(old!==-1){const start=source.lastIndexOf('\n(function installPublicPortalLinks(',old);if(start===-1)throw Error('PUBLIC_LINKS_SOURCE_CHANGED');source=source.slice(0,start)+source.slice(old+'/*superwinn-public-links-v1*/'.length);}
  return source+'\n'+publicPortalTarget.toString()+'\n('+installPublicPortalLinks.toString()+')();\n/*superwinn-public-links-v2*/\n';
 }
+
+// Restore the original public Worker location without changing handlers or URLs.
+export function stripPublicPortalLinks(source){
+ if(typeof source!=='string')throw Error('PUBLIC_LINKS_SOURCE_REQUIRED');
+ for(const version of[3,2,1]){
+  const marker=`/*superwinn-public-links-v${version}*/`,at=source.indexOf(marker);if(at===-1)continue;
+  const install=source.lastIndexOf('\n(function installPublicPortalLinks(',at);if(install===-1)throw Error('PUBLIC_LINKS_SOURCE_CHANGED');
+  let start=install;
+  if(version>=2){start=source.lastIndexOf('\nfunction publicPortalTarget(',install);if(start===-1||source.slice(start,install).trim()!==publicPortalTarget.toString())throw Error('PUBLIC_LINKS_HELPER_CHANGED');}
+  source=source.slice(0,start)+source.slice(at+marker.length);
+ }
+ return source;
+}
