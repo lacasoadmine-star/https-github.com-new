@@ -66,3 +66,27 @@ html.nextwin-player #zplay-live-catalog.csa-r3 :is(button,a,input,select){-webki
 @media(min-width:700px){html.nextwin-player #zplay-live-catalog.csa-r3{box-shadow:0 0 65px #2e5e8d0a}html.nextwin-player #root#root#root#root .player-header .site-brand{font-size:25px!important}}
 @media(max-width:399px){html.nextwin-player #root#root#root#root .player-header .site-brand{font-size:18px!important;letter-spacing:-.9px!important}}
 @media(prefers-reduced-motion:no-preference){html.nextwin-player #zplay-live-catalog :is(.csa-filter-tabs button,.csa-view-tabs button,.csa-winner-tabs button){transition:color .15s ease,background .15s ease}html.nextwin-player #zplay-live-catalog .restored-game-card{transition:box-shadow .15s ease}}
+
+/* Existing controls: clear phone targets and restrained blue/cyan/gold feedback. */
+html.nextwin-player #root#root#root#root .player-header{gap:8px!important;padding:8px 12px!important;min-height:64px!important}
+html.nextwin-player #root#root#root#root .player-header .header-actions{margin-left:auto!important;gap:6px!important;flex-shrink:0!important}
+html.nextwin-player #root#root#root#root .player-header button{min-height:42px!important;border-radius:11px!important}
+html.nextwin-player #root#root#root#root .player-header .icon-button{min-width:40px!important}
+html.nextwin-player #root#root#root#root .bottom-nav{min-height:64px!important}
+html.nextwin-player #root#root#root#root .bottom-nav button{min-height:54px!important;font-size:11px!important;gap:5px!important}
+html.nextwin-player #zplay-live-catalog :is(.csa-filter-tabs button,.csa-studio-rail button,.csa-winner-tabs button,.csa-view-tabs button){min-height:44px!important}
+html.nextwin-player #zplay-live-catalog .restored-game-card{border:1px solid #dce7f2!important;border-radius:15px!important}
+html.nextwin-player #zplay-live-catalog .csa-load-more{min-height:48px!important;border-radius:12px!important;font-weight:700!important}
+html.nextwin-player :is(button,a,input,select):focus-visible{outline:3px solid #159fc7!important;outline-offset:3px!important}
+html.nextwin-player .drawer{background:linear-gradient(155deg,#143052,#091c35)!important;color:#edf7ff!important;box-shadow:12px 0 48px #08213d35!important}
+html.nextwin-player .drawer button{min-height:48px!important;color:#e9f4ff!important;border-color:#ffffff15!important}
+html.nextwin-player .drawer :is(.brand,.site-brand){background:none!important;text-indent:0!important;color:#fff!important;font-weight:800!important;letter-spacing:-.5px!important}
+html.nextwin-player .player-dialog{background:#f9fcff!important;color:#17314b!important;border-color:#dbe8f3!important;box-shadow:0 18px 70px #0b294a25!important}
+html.nextwin-player .player-dialog :is(h1,h2,h3,label){color:#17314b!important}
+html.nextwin-player .player-dialog input:not([type=checkbox]){background:#eef4fa!important;color:#183a59!important;border-color:#d1e0ef!important;min-height:48px!important;border-radius:10px!important}
+html.nextwin-player .player-dialog :is(input,button){font:inherit}
+html.nextwin-player .player-dialog button[type=submit]{min-height:48px!important;background:linear-gradient(115deg,#0784b6,#265bd9)!important;color:#fff!important;border-radius:11px!important}
+html.nextwin-player .player-dialog :is(p,small){color:#60788f}
+@media(max-width:420px){html.nextwin-player #root#root#root#root .player-header :is(.register-button,.login-button){padding:0 10px!important;font-size:12px!important}html.nextwin-player #root#root#root#root .player-header :is(.register-button,.login-button) svg{display:none!important}}
+@media(max-width:359px){html.nextwin-player #root#root#root#root .player-header{padding-inline:8px!important;gap:5px!important}html.nextwin-player #root#root#root#root .player-header .site-brand{font-size:16px!important;letter-spacing:-.7px!important}html.nextwin-player #root#root#root#root .player-header .site-brand::before{margin-right:5px!important;width:10px!important}html.nextwin-player #root#root#root#root .player-header :is(.register-button,.login-button){padding-inline:8px!important}}
+@media(prefers-reduced-motion:no-preference){html.nextwin-player :is(.player-header button,.restored-sheet-play,.csa-load-more){transition:transform .12s ease,background .12s ease}html.nextwin-player :is(.player-header button,.restored-sheet-play,.csa-load-more):active{transform:scale(.98)}}
