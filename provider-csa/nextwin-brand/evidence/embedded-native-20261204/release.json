@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-03T22:04:28.682Z",
+  "scope": "Real ETB game inside original game page without dashboard loader gate",
+  "release": {
+    "name": "superwin-studio-provider",
+    "sourceCommit": "44ca70955f9ae2d71675828de6866e4f54f58c01",
+    "previousVersion": "793a4997-82d2-4a3d-8087-f340b56a4014",
+    "version": "5070a519-b15b-4a92-a863-4f95391ce92b",
+    "number": 46,
+    "bindingsExact": true,
+    "runtimeExact": true,
+    "manifest": [
+      {
+        "name": "withdrawal-code/durable-bridge.mjs",
+        "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-entry.mjs",
+        "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/ui-patch.mjs",
+        "sha256": "66122aaa57e39b97ac4a318ef62265636220b149e49cb028cb57b7c6938dfa02",
+        "changed": false
+      },
+      {
+        "name": "api.mjs",
+        "sha256": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+        "changed": false
+      },
+      {
+        "name": "assets.mjs",
+        "sha256": "ea390d19d9e29bf2da0c7cb6164f1aeb6bf9445e87a8d5f4ccb20d481c56436b",
+        "changed": true
+      },
+      {
+        "name": "play-context.mjs",
+        "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2",
+        "changed": false
+      },
+      {
+        "name": "play-errors.mjs",
+        "sha256": "18e6eedb2859a9e992fa3eabb55100c43d11298dfb16cf99bb418443631f0af1",
+        "changed": true
+      },
+      {
+        "name": "wallet-backend.mjs",
+        "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8",
+        "changed": false
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "28de3c702f20ca09534b8d1e0dcdd363820398bbb832596838b257d7c383a0b3",
+        "changed": true
+      },
+      {
+        "name": "dashboard-patch.mjs",
+        "sha256": "d417542f1f730c3c148689294df0dfcbef05e7b1439b87adfb7db3d07c7597a1",
+        "changed": false
+      },
+      {
+        "name": "nextwin-brand/portal-links.mjs",
+        "sha256": "731a47d666f51e194f05f64c0546858ff2159ac689d1b8bc5bee51e5acace932",
+        "changed": false
+      },
+      {
+        "name": "security/durable-entry.mjs",
+        "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+        "changed": false
+      },
+      {
+        "name": "entry.mjs",
+        "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+        "changed": false
+      },
+      {
+        "name": "security/gate.mjs",
+        "sha256": "f13a47842fdcb878cbb4f11898d989e7d199c0b36b26b478626d9a576de4d615",
+        "changed": false
+      },
+      {
+        "name": "catalogue.mjs",
+        "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+        "changed": false
+      }
+    ],
+    "activated": true,
+    "activation": {
+      "deployment": "e5fb60ea-0cd9-486a-a568-d9a92614d4da",
+      "versions": [
+        {
+          "version_id": "5070a519-b15b-4a92-a863-4f95391ce92b",
+          "percentage": 100
+        }
+      ],
+      "at": "2026-12-03T22:02:27.37536Z"
+    }
+  }
+}
