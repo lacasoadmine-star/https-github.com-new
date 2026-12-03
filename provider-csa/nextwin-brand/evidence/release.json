@@ -1,0 +1,166 @@
+{
+  "sourceCommit": "895495314ec7c77976e02df6705d6f10e22e7c81",
+  "branch": "work/superwinn-brand-20261203",
+  "publicUrls": {
+    "player": "https://superwinn.net/",
+    "agent": "https://agentsystem.superwinn.net/"
+  },
+  "brand": "superwinn.net",
+  "playerColors": "light ivory, royal blue, cyan and warm gold",
+  "agentColors": "preserved",
+  "player": {
+    "version": "4e4e1a12-73ee-4618-9e80-55b3c9ffa58e",
+    "deployment": "3bb0c5be-560d-4420-afb2-aed9e655b642",
+    "number": 499,
+    "modulesRetained": 438,
+    "publication": "Original Player package retained; presentation delivered by its existing Provider binding."
+  },
+  "releases": {
+    "superwin-agent": {
+      "version": "a825d886-1417-4adf-b0a5-34124b7b316c",
+      "deployment": "9ca24bad-fd25-44c0-af47-75ef05d959b3",
+      "moduleHashes": [
+        {
+          "name": "agent-dashboard.mjs",
+          "sha256": "d58ac49ab6b0fb5748ab6592f646683fa6c2093b3539e346707da98293a8feb5"
+        },
+        {
+          "name": "csar3-agent-wrapper.mjs",
+          "sha256": "d5cadf6fdf8d93f016b9bc7bd47e88b7792a65e2211db0636a38d567ed56ff7b"
+        },
+        {
+          "name": "m40-agent-entry-20261201.mjs",
+          "sha256": "70b256486ba87ed4b665b7b32b2c6b8535e52920a8e7a43d1f9416a70e0485a5"
+        },
+        {
+          "name": "owner-funding/agent-wrapper.mjs",
+          "sha256": "0785c0ac7a2f243f8d2918c495a95b65706e1a16d11520cd7ba104dc6b66851f"
+        },
+        {
+          "name": "owner-funding/ui-patch.mjs",
+          "sha256": "a416f4f346669e2e33c09e0ecb453bcb784f19bd7aabe21aef87851978abcdfb"
+        },
+        {
+          "name": "worker.mjs",
+          "sha256": "0f3a38159b4b940f23edf0a531ac01d9217a8a8f65fd5ce627d489361b8f3caf"
+        },
+        {
+          "name": "agent-integration.mjs",
+          "sha256": "23c09a686044d97473abf85d24fd1e1a9f0ffe1a5fd2ab0dbca8d615a18e2d80"
+        },
+        {
+          "name": "csar3-agent-entry.mjs",
+          "sha256": "c25a1f48be98c1dd0bde6cabb47e3bfeac8f06000c06979a4131cf26f1cd09f6"
+        },
+        {
+          "name": "owner-funding-entry.mjs",
+          "sha256": "91811cb9be339f1be92202727e8d849318187af546d68bbb87fd8d9b235ec3f6"
+        }
+      ],
+      "runtimePreserved": true
+    },
+    "superwin-studio-provider": {
+      "version": "f204e885-ec38-4cff-a58c-70e728674768",
+      "deployment": "9e6ea9c2-fbee-41cd-b12d-d1595fd9b029",
+      "moduleHashes": [
+        {
+          "name": "withdrawal-code/ui-patch.mjs",
+          "sha256": "373f659c520931929c95b07e9598a563d3a86802d9fe37995522a0448aee5dcd"
+        },
+        {
+          "name": "assets.mjs",
+          "sha256": "89d1afbc7b9afec67fe1498004e64a2ee1ec620853468a7b7d66422089fa7122"
+        },
+        {
+          "name": "entry.mjs",
+          "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a"
+        },
+        {
+          "name": "withdrawal-code/durable-bridge.mjs",
+          "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b"
+        },
+        {
+          "name": "worker.mjs",
+          "sha256": "fffb7bf0dd97f8430e41ad53117b8c6592428aebae64446102275abc4284e9d4"
+        },
+        {
+          "name": "api.mjs",
+          "sha256": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c"
+        },
+        {
+          "name": "play-errors.mjs",
+          "sha256": "01454358b9736495c4d3ddb6cd3803b43d461a7f9bc8ebc165a6b8d1959e2f21"
+        },
+        {
+          "name": "wallet-backend.mjs",
+          "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8"
+        },
+        {
+          "name": "withdrawal-code/durable-entry.mjs",
+          "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa"
+        },
+        {
+          "name": "catalogue.mjs",
+          "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614"
+        },
+        {
+          "name": "dashboard-patch.mjs",
+          "sha256": "022ced524bc7c2908df3dd22bce27ae69908b7da447f39daf969977125bbc9a0"
+        },
+        {
+          "name": "nextwin-brand/portal-links.mjs",
+          "sha256": "1cd34e8558fe301e8d22d5851cf045f9b9259bec3fbf84b07945897519bc1674"
+        },
+        {
+          "name": "play-context.mjs",
+          "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2"
+        },
+        {
+          "name": "security/gate.mjs",
+          "sha256": "ecf7d0dfbae147e96ac5bcb09683a3d6495e6d4214ea3b849e85dc05bb4b1447"
+        },
+        {
+          "name": "security/durable-entry.mjs",
+          "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e"
+        }
+      ],
+      "runtimePreserved": true
+    }
+  },
+  "traffic": 100,
+  "backendChanges": 0,
+  "productionMoneyMovements": 0,
+  "providerCallback": "original canonical URL unchanged",
+  "domainConfig": "domain-config.json",
+  "localVisualQA": "browser.json",
+  "navigationQA": "portal-links-browser.json",
+  "actualOwnedDomainQA": "owned-domains-live.json",
+  "httpChecks": [
+    {
+      "url": "https://superwinn.net/",
+      "status": 200
+    },
+    {
+      "url": "https://superwinn.net/csa-assets-r3/nextwin-player.css?v=superwinn-20261203",
+      "status": 200
+    },
+    {
+      "url": "https://superwinn.net/csa-assets-r3/nextwin-player.mjs?v=superwinn-20261203",
+      "status": 200
+    },
+    {
+      "url": "https://agentsystem.superwinn.net/",
+      "status": 200
+    },
+    {
+      "url": "https://agentsystem.superwinn.net/api/owner-funding",
+      "status": 401
+    },
+    {
+      "url": "https://superwin-csa-wallet-runtime-staging.up.railway.app/health",
+      "status": 200
+    }
+  ],
+  "frontendBuilds": 3,
+  "authenticatedProductionActions": 0
+}
