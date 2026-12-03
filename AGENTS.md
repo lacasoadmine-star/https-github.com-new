@@ -1,3 +1,13 @@
+# Current user request — 3 December2026: owner-only Maalgelinta page
+
+The current user explicitly requests a permanent **Maalgelinta** page in the original Agent portal, available only to owners: the owner types an amount, confirms, receives that addition in their own existing balance, then can transfer the credits to agents/players. This request supersedes the historical restriction against adding a funding page for the earlier one-off allocation. It does **not** ask this turn to execute the historical 500m task or to add any amount on the user's behalf. Do not run those historical operator commands.
+
+Implementation: `provider-csa/owner-funding/` and `provider-csa/server/owner-funding.mjs`. Every read/write authenticates the original active owner session; recipient is derived from that session, never client input. A reviewed confirmed POST atomically uses the original canonical clearing/wallet/transfer/ledger/funding/audit/notification mechanism. Scoped immutable request keys prevent repeat credit, including uncertain network retries and reloads. The original Agent UI transfer sheets and balance refresh are reused. Existing Provider29, Player499, other Agent modules, original broad backend and unrelated staged Railway patch must remain intact. No migration or automatic startup/predeploy financial action.
+
+12 focused test entries pass on isolated real PostgreSQL and the routing wrapper, plus four retained HTTP/inspection checks. Original-bundle browser checks pass at390px/1280px, confirmation, original transfer sheet opening, role-hidden menu and lost-response/reload/retry once only. No production money movement or authenticated production funding is claimed. Deployment evidence is recorded in `provider-csa/owner-funding/evidence/` after publication.
+
+---
+
 # Published follow-up — 3 December2026: assigned staff Withdrawal roles fixed
 
 Provider29 version `e24a4e00-a9d3-4f5a-a583-c4a042501164`, deployment `82fe8aef-5cbd-4bd4-99d1-76a44949503a`, is100% live. Exactly one module changed: `withdrawal-code/durable-bridge.mjs`. All14 module hashes read back/verified; all15 bindings, DO namespace IDs, exports, runtime/compatibility exactly preserved. Player499/Agent50 retained, no DO migration or changes to Deposit, accounts, game runtime, amount rules or ticket storage. Assigned active Owner/Agent/Cashier sessions can now use the original cash lookup/settlement paths; Player-only issue, assignment-bound five-letter codes, original canonical hierarchy/limits and once-only payout remain intact.
