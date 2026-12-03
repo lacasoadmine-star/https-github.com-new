@@ -1,14 +1,15 @@
 {
-  "at": "2026-12-03T04:57:37.285Z",
+  "at": "2026-12-03T05:04:27.071Z",
   "database": "loopback native_reserve_floor_qa only",
   "checks": [
     "actual original floor reproduces atomic native administrative-credit refusal",
+    "second actual SuperWilds floor reproduces atomic refusal after M10 is repaired",
     "repair is idempotent and retains original SECURITY DEFINER/configuration/function identity",
     "complete native startup QA passes with the live M10 guard present and leaves its canonical function unchanged",
     "twenty concurrent native ten-billion allocations commit once, preserve existing balance and reconcile two ledger legs",
-    "house and open reservation are untouched; reserved house floor still rejects one-cent breach",
+    "both game reservations stay intact; the SuperWilds aggregate floor includes M10 and rejects a one-cent cross-game breach",
     "original READ COMMITTED isolation protection remains enforced",
-    "clearing exception is refused whenever that wallet has held game funds",
+    "clearing exception is refused whenever either game has held funds in that wallet",
     "unexpected live function drift refuses repair rather than overwriting it"
   ],
   "productionMoneyMovements": 0,
