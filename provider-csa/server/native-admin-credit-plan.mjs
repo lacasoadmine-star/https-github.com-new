@@ -1,8 +1,10 @@
 // Maintenance preparation only; not imported by HTTP/startup entries.
-// Original SW_ADMIN_CREDIT hook, seven audited Owner-only edits, exact10bETB amounts.
+// Original SW_ADMIN_CREDIT hook, exact10bETB Owner amounts, and the scoped existing negative-clearing floor repair.
 import{createHash}from'node:crypto';
+import{RESERVE_FLOOR_REPAIR_SQL}from'./native-reserve-floor-repair.mjs';
 export const ORIGINAL_NATIVE_SHA256="f1791ae1a7b8e6db0a82454556a0fb0514294e8714fde5995083089ec6fff81a";
 export const NATIVE_ADMIN_PATCHES=Object.freeze([
+  ["SET search_path TO sw_rebuild;\n", "SET search_path TO sw_rebuild;\n"+RESERVE_FLOOR_REPAIR_SQL],
   [
     "async function Bn(t,e,r=Date.now()){let i=Number(e.public_id),s=x(e.amount),n=Date.parse(e.expires_at);",
     "function swOwnerMoney(t,e=false,r=1000000000000n){let v=String(t);if(!/^\\d{1,14}(?:\\.\\d{1,2})?$/.test(v))throw Object.assign(Error(\"Enter an Owner amount with at most two decimal places\"),{status:400});let[w,f=\"\"]=v.split(\".\"),n=BigInt(w)*100n+BigInt(f.padEnd(2,\"0\"));if(n<(e?0n:1n)||n>r||n>BigInt(Number.MAX_SAFE_INTEGER))throw Object.assign(Error(\"Owner amount is outside the allowed range\"),{status:400});return Number(n)}async function Bn(t,e,r=Date.now()){let i=Number(e.public_id),s=swOwnerMoney(e.amount),n=Date.parse(e.expires_at);"
