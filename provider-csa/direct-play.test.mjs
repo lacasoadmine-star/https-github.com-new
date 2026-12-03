@@ -17,12 +17,12 @@ function fixture({authenticated=true,guardStatus=204}={}){
  const request=(id='1',options={})=>new Request(origin+'/games/csa_'+id,{...options,headers:{cookie,'cf-connecting-ip':'8.8.8.8','sec-fetch-mode':'navigate','sec-fetch-dest':'document','sec-fetch-site':'same-origin','user-agent':'Android Mobile',...options.headers}});
  return{worker,env,calls,fetcher,request};
 }
-test('one native document navigation authenticates the original cookie and redirects each catalogue game directly to its real ETB provider URL',async()=>{
+test('one native document navigation authenticates the original cookie and embeds each real ETB provider URL inside the original game page',async()=>{
  const saved=globalThis.fetch,f=fixture();globalThis.fetch=f.fetcher;
  try{for(const id of['1','2']){
   const r=await f.worker.fetch(f.request(id),f.env,{});
-  assert.equal(r.status,303);assert.equal(r.headers.get('location'),'https://api.casinosoftwareaggregator.com/play/isolated-fixture');
-  assert.equal(r.headers.get('cache-control'),'private, no-store');assert.equal(await r.text(),'');
+  assert.equal(r.status,200);assert.equal(r.headers.has('location'),false);assert.equal(r.headers.get('x-csa-play-mode'),'real-etb');
+  assert.equal(r.headers.get('cache-control'),'private, no-store');const html=await r.text();assert.match(html,/<body data-state="native" data-native-session="1">/);assert.match(html,/<iframe id="native-game"[^>]*src="https:\/\/api.casinosoftwareaggregator.com\/play\/isolated-fixture"/);assert.doesNotMatch(html,/id="loader"|onload=/);
  }
  assert.equal(f.calls.auth.length,2);assert.deepEqual(f.calls.profile,[{},{}]);assert.equal(f.calls.sessions.length,2);
  for(const [i,payload]of f.calls.sessions.entries()){assert.equal(payload.game_id,String(i+1));assert.equal(payload.player_id,'original-fixture-player');assert.equal(payload.currency,'ETB');assert.equal(payload.device,'mobile');assert.equal(payload.return_url,origin+'/?view=games');assert.equal(Object.hasOwn(payload,'email'),false);assert.equal(Object.hasOwn(payload,'demo'),false);}
@@ -32,6 +32,10 @@ test('one native document navigation authenticates the original cookie and redir
 test('an anonymous document renders the original Sign in once without probing a wallet or creating any provider session',async()=>{
  const saved=globalThis.fetch,f=fixture({authenticated:false});let external=0;globalThis.fetch=async()=>{external++;throw Error('Unexpected external call');};
  try{const r=await f.worker.fetch(f.request(),f.env,{}),html=await r.text();assert.equal(r.status,200);assert.match(html,/data-initial-state="login"/);assert.doesNotMatch(html,/<iframe|id="loader"|<form/);assert.equal(f.calls.auth.length,1);assert.equal(external,0);}finally{globalThis.fetch=saved;}
+});
+test('server-created frame markup escapes the genuine catalogue title and keeps session URLs out of reusable assets',async()=>{
+ const saved=globalThis.fetch,f=fixture();f.env.SSG_OFFICIAL_REFERENCES.get=async()=>({games:[{...games[0],name:'Game </title><script>bad()</script> "name"'}]});globalThis.fetch=f.fetcher;
+ try{const r=await f.worker.fetch(f.request(),f.env,{}),html=await r.text();assert.equal(r.status,200);assert.match(html,/Game &lt;\/title&gt;&lt;script&gt;/);assert.doesNotMatch(html,/<script>bad\(\)/);assert.equal((html.match(/<iframe /g)||[]).length,1);const asset=await f.worker.fetch(new Request(origin+'/csa-assets-r3/game.html'),f.env,{});assert.doesNotMatch(await asset.text(),/isolated-fixture|native-session/);}finally{globalThis.fetch=saved;}
 });
 test('HEAD, prefetch, prerender and passive document reads never create sessions',async()=>{
  const f=fixture();for(const options of[{method:'HEAD'},{headers:{purpose:'prefetch'}},{headers:{'sec-purpose':'prefetch;prerender'}},{headers:{'sec-fetch-dest':'empty','sec-fetch-mode':'cors'}}]){assert.equal((await f.worker.fetch(f.request('1',options),f.env,{})).status,200);}

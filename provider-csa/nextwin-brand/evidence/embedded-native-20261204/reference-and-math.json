@@ -1,0 +1,43 @@
+{
+  "reference": {
+    "file": "Screen_Recording_20261203_234231_Chrome_1_1.mp4",
+    "sha256": "0881cc1e9a08e403a39599b3249c445d4e8a8b563fda540210224ebada92091f",
+    "identicalToPreviouslyReviewedClip": true,
+    "seconds": 11.745967,
+    "quarterSecondSamplesReviewed": 47
+  },
+  "providerEvidence": {
+    "sessionEndpoint": "POST /v1/sessions",
+    "documentedDisplay": "iframe or new window",
+    "documentedBetMinimumField": null,
+    "documentedHitProbabilityField": null,
+    "catalogueGames": 11913,
+    "catalogueBetOrRtpFields": []
+  },
+  "money": {
+    "ETBMinorUnitsPerBirr": 100,
+    "existingWalletAccepts100MinorUnitsInIsolatedValidation": true,
+    "providerMinimumChanged": false,
+    "winProbabilityChanged": false,
+    "returnToPlayerChanged": false
+  },
+  "hypotheticalArithmeticOnly": {
+    "assumptions": [
+      "Binary outcomes, zero return on loss; payouts include the stake.",
+      "4% is the assumed win probability, not an established property of any provider game.",
+      "Expected counts are not a guaranteed distribution."
+    ],
+    "bets": 100,
+    "stakeETB": 1,
+    "totalStakedETB": 100,
+    "assumedWinProbabilityPercent": 4,
+    "expectedWins": 4,
+    "assumedGrossPayoutPerWinETB": 24,
+    "expectedPayoutETB": 96,
+    "expectedRTPPercent": 96,
+    "expectedOperatorMarginETB": 4,
+    "breakEvenGrossPayoutPerWinETB": 25
+  },
+  "publishedDashboardOddsTextAdded": false,
+  "providerSettlementLogicChanged": false
+}
