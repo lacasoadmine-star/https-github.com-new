@@ -1,8 +1,10 @@
 {
   "schema": "withdrawal-durable-sqlite-qa-v1",
-  "passed": 20,
+  "passed": 22,
   "cases": [
     "200–1000000ETB boundaries apply before reserve; a500ETB wallet can withdraw500ETB with one five-letter ticket",
+    "assigned original Owner, Agent and Cashier sessions can look up and settle the same five-letter ticket once",
+    "blocked staff, unknown roles and Player sessions never reach original cash settlement",
     "Durable SQLite bridge keeps original reserve POST exact, returns five letters and stores no raw codes",
     "twenty concurrent Confirm retries invoke original financial route once",
     "changed amount with accepted request key rejects and never repeats debit",

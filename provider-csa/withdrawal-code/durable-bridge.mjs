@@ -58,7 +58,8 @@ export function createWithdrawalBridgeHandler({namespace,allowedOrigins,canonica
     return cors(json({...history.result,withdrawals:rows},history.status));
    }
    const role=['issue','ticket'].includes(op)?'player':'agent';
-   if(!profile||profile.role!==role||!['string','number'].includes(typeof profile.id)||(profile.status&&profile.status!=='active'))throw error('ACTIVE_'+role.toUpperCase()+'_SESSION_REQUIRED',401);
+   const roleAllowed=role==='player'?profile?.role==='player':['owner','agent','cashier'].includes(profile?.role);
+   if(!roleAllowed||!['string','number'].includes(typeof profile.id)||(profile.status&&profile.status!=='active'))throw error('ACTIVE_'+role.toUpperCase()+'_SESSION_REQUIRED',401);
    const agentId=role==='player'?String(op==='issue'?keyBody(body).agent_id:body.agent_id||''):String(profile.id);
    const publicId=role==='player'?String(profile.public_id??''):String(body.player_id??'');
    if(!publicId||publicId.length>100||!agentId||agentId.length>200)throw error('PLAYER_AND_ASSIGNED_AGENT_REQUIRED',422);

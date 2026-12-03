@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-03T00:34:45.736Z",
+  "actualCanonicalSourceSha256": "f1791ae1a7b8e6db0a82454556a0fb0514294e8714fde5995083089ec6fff81a",
+  "database": "loopback canonical_staff_withdrawal_qa only",
+  "cases": [
+    {
+      "role": "owner",
+      "amountEtb": 500,
+      "fiveLetterTicket": true,
+      "originalSessionAndHierarchy": true,
+      "wrongOwnerAndPlayerRefused": true,
+      "originalCashSettlementCalls": 1,
+      "repeatDoesNotPayTwice": true,
+      "originalLedgerLegs": 4,
+      "ledgerNet": "0",
+      "originalCreditInspectionReadOnly": true
+    },
+    {
+      "role": "agent",
+      "amountEtb": 500,
+      "fiveLetterTicket": true,
+      "originalSessionAndHierarchy": true,
+      "wrongOwnerAndPlayerRefused": true,
+      "originalCashSettlementCalls": 1,
+      "repeatDoesNotPayTwice": true,
+      "originalLedgerLegs": 4,
+      "ledgerNet": "0",
+      "originalCreditInspectionReadOnly": true
+    },
+    {
+      "role": "cashier",
+      "amountEtb": 500,
+      "fiveLetterTicket": true,
+      "originalSessionAndHierarchy": true,
+      "wrongOwnerAndPlayerRefused": true,
+      "originalCashSettlementCalls": 1,
+      "repeatDoesNotPayTwice": true,
+      "originalLedgerLegs": 4,
+      "ledgerNet": "0",
+      "originalCreditInspectionReadOnly": true
+    }
+  ],
+  "productionCalls": 0,
+  "productionMoneyMovements": 0,
+  "passed": true
+}

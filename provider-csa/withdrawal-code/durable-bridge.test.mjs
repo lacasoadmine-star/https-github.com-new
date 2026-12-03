@@ -2,10 +2,10 @@ import test from 'node:test';import assert from 'node:assert/strict';import{Data
 import{WithdrawalCodeCoordinator,createWithdrawalBridgeHandler,CANONICAL_API}from'./durable-bridge.mjs';
 const secret='isolated-durable-bridge-test-key-over-thirty-two-bytes',origin='https://player.test',agentOrigin='https://agent.test';
 function sqliteState(){const db=new DatabaseSync(':memory:');return {db,storage:{sql:{exec(sql,...bindings){const stmt=db.prepare(sql),rows=stmt.all(...bindings);return {toArray:()=>rows};}},transactionSync(fn){db.exec('BEGIN');try{const r=fn();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}}}};}
-function fixture({balanceMinor=1000000,minMinor=50000,maxMinor=3000000}={}){
+function fixture({balanceMinor=1000000,minMinor=50000,maxMinor=3000000,staffRole='agent'}={}){
  let now=Date.now(),playerBalance=balanceMinor,cashPaid=0,issueCalls=0,settleCalls=0,lookupCalls=0,failAfterIssue=false,failAfterSettle=false,historyKeys=true,terminal='settled';
  const tickets=new Map(),states=new Map(),instances=new Map();
- const profiles={player:{id:'player',public_id:'123456',role:'player',status:'active'},agent:{id:'agent',role:'agent',status:'active'},wrong:{id:'wrong-agent',role:'agent',status:'active'}};
+ const profiles={player:{id:'player',public_id:'123456',role:'player',status:'active'},agent:{id:'agent',role:staffRole,status:'active'},wrong:{id:'wrong-agent',role:staffRole,status:'active'}};
  const response=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json'}});
  const backend=async(url,options)=>{
   assert.equal(new URL(url).origin,CANONICAL_API);assert.equal(options.redirect,'manual');
@@ -22,7 +22,7 @@ function fixture({balanceMinor=1000000,minMinor=50000,maxMinor=3000000}={}){
   }
   if(path==='/api/agent-withdrawal-lookup'||path==='/api/agent-withdrawal-settle'){
    if(path.endsWith('lookup'))lookupCalls++;
-   if(actor.role!=='agent'||actor.id!=='agent'||body.player_id!=='123456'||body.code!=='97381')return response({error:'INVALID_WITHDRAWAL_CODE'},404);
+   if(!['owner','agent','cashier'].includes(actor.role)||actor.id!=='agent'||body.player_id!=='123456'||body.code!=='97381')return response({error:'INVALID_WITHDRAWAL_CODE'},404);
    const ticket=[...tickets.values()].find(t=>!body.id||t.id===body.id);if(!ticket)return response({error:'NOT_FOUND'},404);
    if(path.endsWith('settle')){settleCalls++;assert.equal(body.confirm_cash_paid,true);if(ticket.status==='pending'){ticket.status=terminal;cashPaid+=ticket.amount;}if(failAfterSettle)throw Error('lost settle response');}
    return response({...ticket,available_balance:playerBalance,can_settle:ticket.status==='pending'});
@@ -42,6 +42,16 @@ await check('200–1000000ETB boundaries apply before reserve; a500ETB wallet ca
  for(const amount of['199.99','1000000.01']){const f=fixture();assert.equal((await f.issue('boundary-request',{amount})).status,422);assert.equal(f.counts().issueCalls,0);}
  for(const amount of['200','500','1000000']){const minor=Number(amount)*100,f=fixture({balanceMinor:minor,minMinor:20000,maxMinor:100000000}),r=await f.issue('boundary-request',{amount});assert.equal(r.status,200);assert.match(r.body.cash_code,/^[A-Z]{5}$/);assert.equal(f.counts().playerBalance,0);const paid=await f.call('agent-withdrawal-settle',{id:r.body.id,player_id:'123456',code:r.body.cash_code,confirm_cash_paid:true},'agent');assert.equal(paid.status,200);assert.equal(f.counts().cashPaid,minor);}
  const f=fixture({balanceMinor:50000,minMinor:20000,maxMinor:100000000});assert.equal((await f.issue('overdraw-request',{amount:'501'})).status,409);assert.equal(f.counts().playerBalance,50000);
+});
+await check('assigned original Owner, Agent and Cashier sessions can look up and settle the same five-letter ticket once',async()=>{
+ for(const staffRole of['owner','agent','cashier']){
+  const f=fixture({staffRole}),r=await f.issue(),data={id:r.body.id,player_id:'123456',code:r.body.cash_code,confirm_cash_paid:true};assert.equal(r.status,200);
+  assert.equal((await f.call('agent-withdrawal-lookup',data,'agent')).status,200);assert.equal((await f.call('agent-withdrawal-lookup',data,'wrong')).status,404);
+  assert.equal((await f.call('agent-withdrawal-settle',data,'agent')).status,200);assert.equal((await f.call('agent-withdrawal-settle',data,'agent')).status,200);assert.equal(f.counts().settleCalls,1);assert.equal(f.counts().cashPaid,50000);assert.equal(f.counts().issueCalls,1);
+ }
+});
+await check('blocked staff, unknown roles and Player sessions never reach original cash settlement',async()=>{
+ for(const staffRole of['owner','agent','cashier','system']){const f=fixture({staffRole}),r=await f.issue(),body={id:r.body.id,player_id:'123456',code:r.body.cash_code,confirm_cash_paid:true};if(staffRole!=='system')f.profiles.agent.status='blocked';assert.equal((await f.call('agent-withdrawal-settle',body,'agent')).status,401);assert.equal(f.counts().settleCalls,0);assert.equal((await f.call('agent-withdrawal-settle',body,'player')).status,401);}
 });
 await check('Durable SQLite bridge keeps original reserve POST exact, returns five letters and stores no raw codes',async()=>{const f=fixture(),r=await f.issue();assert.equal(r.status,200);assert.match(r.body.cash_code,/^[A-Z]{5}$/);assert.equal(r.body.code_format,'letters');assert.equal(f.counts().playerBalance,950000);for(const s of f.states.values()){const text=JSON.stringify(s.db.prepare('SELECT * FROM cash_state').all());assert(!text.includes('97381'));assert(!text.includes(r.body.cash_code));}});
 await check('twenty concurrent Confirm retries invoke original financial route once',async()=>{const f=fixture(),all=await Promise.all(Array.from({length:20},()=>f.issue()));assert(all.every(r=>r.status===200));assert.equal(new Set(all.map(r=>r.body.cash_code)).size,1);assert.equal(f.counts().issueCalls,1);assert.equal(f.counts().playerBalance,950000);});
