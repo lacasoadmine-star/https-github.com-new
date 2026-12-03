@@ -40,7 +40,7 @@ export function installCsa(previous){
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
     const player=!['superwin-agent.apdiy61.workers.dev','agent.superwinn.net','agentsystem.superwinn.net'].includes(url.hostname);
-    const brand=player?'<link rel="stylesheet" href="/csa-assets-r3/nextwin-player.css?v=superwinn-20261203-r2"><script type="module" src="/csa-assets-r3/nextwin-player.mjs?v=superwinn-20261203-r2"></script>':'';
+    const brand=player?'<link rel="stylesheet" href="/csa-assets-r3/nextwin-player.css?v=superwinn-20261203-r3"><script type="module" src="/csa-assets-r3/nextwin-player.mjs?v=superwinn-20261203-r3"></script>':'';
     return new HTMLRewriter().on('title',{element(e){e.setInnerContent('superwinn.net');}}).on('head',{element(e){e.append('<link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=finance-20261203-r13\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=finance-20261203-r13\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=finance-20261203-r13\"></script>'+brand,{html:true});}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&retiredDashboardScript(p)){e.remove();return;}if(p===lobby||apps.includes(p))e.setAttribute('src',p+'?csa=20261203-finance-r13');}catch{}}}).transform(new Response(source,{headers}));
    }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
   }

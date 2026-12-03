@@ -30,5 +30,5 @@ if(typeof document!=='undefined'){
  apply();
  // React can replace the original shell after login or navigation.
  const observer=new MutationObserver(apply);
- observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+ observer.observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label']});
 }
