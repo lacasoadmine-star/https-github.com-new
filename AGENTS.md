@@ -1,3 +1,13 @@
+# ACTIVE: Nextwin display name on the same working Worker — 3 December 2026
+
+Latest user now explicitly requests replacing all displayed ZPLAY operator branding with Nextwin while retaining the current long Worker link, existing dashboard, original all-game Play/account/wallet/Withdrawal operation. This supersedes only the previous requirement to retain the ZPLAY display name; it does NOT authorize a new dashboard/domain migration or another financial allocation.
+
+Prepared worker/assets presentation-only change maps the two old operator-branding scripts to equivalent Nextwin labels/shell presentation, overrides only operator wordmark/promotion artwork CSS, changes game page/title suffix to Nextwin, and retains native element/event handlers, URLs, local storage keys, provider titles, original direct real ETB launch and Withdrawal. No global nextwin-player theme or public custom-domain navigation is loaded. Original phone/password login remains. Only worker.mjs and assets.mjs need replace in active Provider38; other13module hashes, all15bindings/SQLite namespaces/runtime/security gate, original Player/Agent and current native Railway finance backend must remain identical.
+
+32 focused worker/wrapper/dashboard/withdrawal UI checks and13 existing isolated native ETB/browser cases pass (one launch with original cookie, no duplicate context, temporary recovery, original guest auth and refused demo). Existing-site candidate390/1280 passes Nextwin visible/pseudo logo/title/menu/Login, no displayed ZPLAY, original phone/password/no email, same Worker one Play route and original guest auth. No authenticated production wager/cash withdrawal is claimed. Publish then verify actual live without presentation interception. Candidate report remains private until publication evidence. Owner allocation already complete once; never replay historical requests.
+
+---
+
 # COMPLETED: original ZPLAY dashboard and original long Worker restored — 3 December 2026
 
 Latest user explicitly rejects the added branding/theme/domain migration and requests the ORIGINAL ZPLAY dashboard at https://superwin-player.apdiy61.workers.dev/ with existing Withdrawal only. This supersedes all previous Superwinn/emoji/new-theme work below. Do not revive the cancelled unpublished smooth/emoji changes, alter DNS, redirect the old Worker to a custom alias, create another dashboard or repeat financial allocation.

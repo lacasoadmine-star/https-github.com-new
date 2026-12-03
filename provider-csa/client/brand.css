@@ -1,0 +1,10 @@
+/* Only the operator wordmark and its own promotion artwork change. */
+html.nextwin-labels body .player-header .site-brand.brand,
+html.nextwin-labels body .drawer-top .site-brand,
+html.nextwin-labels body .player-dialog .site-brand.auth-brand{background:none!important}
+html.nextwin-labels body .player-header .site-brand.brand::after,
+html.nextwin-labels body .drawer-top .site-brand::after,
+html.nextwin-labels body .player-dialog .site-brand.auth-brand::after{display:block!important;content:'Nextwin'!important;background:none!important;color:#e7fbff!important;-webkit-text-fill-color:#e7fbff!important;font:italic 850 19px/36px system-ui,Arial,sans-serif!important;letter-spacing:-1px!important;filter:none!important}
+html.nextwin-labels body .drawer-top .site-brand::after,
+html.nextwin-labels body .player-dialog .site-brand.auth-brand::after{font-size:27px!important;line-height:42px!important}
+html.nextwin-labels body .player-main>.sw-player-hero[data-zp-hero=ready]{background-image:url('/csa-assets-r3/brand-promo.svg?v=nextwin-20261203-r1')!important}
