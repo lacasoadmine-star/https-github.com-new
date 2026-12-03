@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-03T07:26:31.666Z",
+  "sourceCommit": "5c13a099a2198a9a0dc6c2dcc285613b8e32f106",
+  "scope": "Restore original ZPLAY dashboard and long Worker navigation; retain existing depositor-bound withdrawal only",
+  "release": {
+    "sourceCommit": "5c13a099a2198a9a0dc6c2dcc285613b8e32f106",
+    "name": "superwin-studio-provider",
+    "previousVersion": "6231329d-de95-468a-b1ed-a30791dc8637",
+    "version": "f3a2ffbf-4981-40d9-bc80-46e8fc4dc01f",
+    "number": 38,
+    "bindingsExact": true,
+    "runtimeExact": true,
+    "manifest": [
+      {
+        "name": "play-context.mjs",
+        "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2",
+        "changed": false
+      },
+      {
+        "name": "play-errors.mjs",
+        "sha256": "01454358b9736495c4d3ddb6cd3803b43d461a7f9bc8ebc165a6b8d1959e2f21",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-entry.mjs",
+        "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+        "changed": false
+      },
+      {
+        "name": "catalogue.mjs",
+        "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614",
+        "changed": false
+      },
+      {
+        "name": "dashboard-patch.mjs",
+        "sha256": "022ced524bc7c2908df3dd22bce27ae69908b7da447f39daf969977125bbc9a0",
+        "changed": false
+      },
+      {
+        "name": "nextwin-brand/portal-links.mjs",
+        "sha256": "731a47d666f51e194f05f64c0546858ff2159ac689d1b8bc5bee51e5acace932",
+        "changed": true
+      },
+      {
+        "name": "wallet-backend.mjs",
+        "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/durable-bridge.mjs",
+        "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b",
+        "changed": false
+      },
+      {
+        "name": "assets.mjs",
+        "sha256": "d36d6cdc8cc2f343f240d3f3c57ec3e95962449b82a0cf6b195438af15ffc225",
+        "changed": true
+      },
+      {
+        "name": "security/durable-entry.mjs",
+        "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+        "changed": false
+      },
+      {
+        "name": "security/gate.mjs",
+        "sha256": "f13a47842fdcb878cbb4f11898d989e7d199c0b36b26b478626d9a576de4d615",
+        "changed": false
+      },
+      {
+        "name": "worker.mjs",
+        "sha256": "68c33534ed0dfffb3fb46e253c311f662ece2a0cbc7747aa137d604d66ed277a",
+        "changed": true
+      },
+      {
+        "name": "api.mjs",
+        "sha256": "64e488718450353a05946569300197083e364e3b5d06e8c9e564762efe09be1c",
+        "changed": false
+      },
+      {
+        "name": "entry.mjs",
+        "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a",
+        "changed": false
+      },
+      {
+        "name": "withdrawal-code/ui-patch.mjs",
+        "sha256": "66122aaa57e39b97ac4a318ef62265636220b149e49cb028cb57b7c6938dfa02",
+        "changed": true
+      }
+    ],
+    "activated": true,
+    "deployment": "e4bc6aa7-c053-4a00-819e-d908fa276af0",
+    "traffic": [
+      {
+        "version_id": "f3a2ffbf-4981-40d9-bc80-46e8fc4dc01f",
+        "percentage": 100
+      }
+    ]
+  },
+  "originalPlayerPackageUnchanged": true,
+  "agentPackageUnchanged": true,
+  "nativeRailwayWithdrawalBackendUnchanged": true,
+  "additionalAdministrativeCredit": 0,
+  "productionPaidWagers": 0,
+  "productionCashWithdrawals": 0,
+  "originalWorker": "https://superwin-player.apdiy61.workers.dev/",
+  "onlyChangedModules": [
+    "nextwin-brand/portal-links.mjs",
+    "assets.mjs",
+    "worker.mjs",
+    "withdrawal-code/ui-patch.mjs"
+  ],
+  "retainedGateSha256": "f13a47842fdcb878cbb4f11898d989e7d199c0b36b26b478626d9a576de4d615"
+}
