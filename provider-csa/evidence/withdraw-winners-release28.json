@@ -51,16 +51,22 @@
     "publicReadVisibleOnly60SecRefresh": true
   },
   "ownerCredit": {
-    "userRequest": "Final clarification: ADD500,000,000ETB once to existing lacaso owner100002 balance; not a target total.",
+    "userRequest": "Latest instruction: make lacaso owner100002 administrative wallet total500,000,000ETB; no other running-system changes.",
     "applied": false,
     "lastReadBalanceEtb": 85040.0,
     "receiptCount": 0,
     "preparedCommand": "server/operator-lacaso-credit-command.txt",
     "blocker": "Normal Railway SSH port22 refused; inherited proxy does not establish SSH. No trigger/cron/new HTTP money route used.",
     "clarificationRequired": false,
-    "lastReadAt": "2026-12-03T00:17:20Z",
-    "additionMinor": "50000000000",
-    "expectedAfterEtbIfBefore85040": 500085040
+    "lastReadAt": "2026-12-03T00:25:18Z",
+    "targetMinor": "50000000000",
+    "attempt": {
+      "method": "official Railway5.77.1 SSH with a temporarily registered task-only key",
+      "result": "ssh: connect to host ssh.railway.com port22: Connection refused",
+      "exitCode": 255,
+      "financialCommandReachedServer": false,
+      "temporaryKeyRevokedAndRemoved": true
+    }
   },
   "tests": {
     "sourceAndBridge": 56,

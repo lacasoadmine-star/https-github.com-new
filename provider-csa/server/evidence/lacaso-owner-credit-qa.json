@@ -1,13 +1,13 @@
 {
-  "at": "2026-12-03T00:21:02.456Z",
+  "at": "2026-12-03T00:13:32.558Z",
   "passed": true,
   "cases": [
     "unarmed requests never access PostgreSQL",
     "credits only the exact active lacaso owner using canonical clearing, two balanced ledger legs and an audit receipt",
-    "twenty simultaneous calls and a later restart/replay apply the authorized addition once",
+    "twenty simultaneous calls and a later restart/replay apply the authorized target once",
     "an agent, inactive owner, changed public ID, changed username or wrong recipient ID cannot receive the credit",
-    "existing balance receives the full authorized addition and is never replaced",
-    "the completed addition never refills subsequent spending; an unrelated target receipt refuses without adding again",
+    "existing balance receives only the difference to the authorized total",
+    "the completed task never refills later spending and a balance already at target creates no money transfer",
     "audit failure rolls back every money, transfer, funding and ledger change",
     "missing canonical clearing and unsafe balances fail without inventing another wallet",
     "a reused task ID with changed transfer identity or missing balanced legs is never accepted"

@@ -1,3 +1,13 @@
+# Final instruction and actual attempt — 3 December2026: owner total500m only
+
+The user's latest message says make the existing lacaso owner administrative balance500,000,000ETB and change nothing else in the working system. This supersedes the prior ADD interpretation. The tested target-total helper/source and command were restored byte-for-byte from the **already live** wallet commit `f4c9f86c8fd6b01e0aeb6ad7c490c09cccef0c25`. The interim ADD source commit4cff2d2 was pushed but **never deployed or executed**. No new production deployment was made after the balance-only instruction. Existing wallet deploymentd6eaf18f-a146-4eb2-bc70-5ea56c8184e0 remainsSUCCESS; Provider28 remains100% live on the original long URL.
+
+**Credit NOT APPLIED.** Actual official Railway5.77.1 one-shot target-total command was attempted with a normally registered task-only SSH key, exact project/env/service and explicit target task. It failed exit255: `ssh: connect to host ssh.railway.com port22: Connection refused`. The financial command did not reach the server. Temporary key was revoked at Railway and both local copies removed. Fresh independently signed read-only owner inspection after the attempt confirms **85,040ETB**, zero credit receipts. No missing user permission or further amount question exists; the remaining blocker is working normal SSH/terminal transport. Do not claim money moved, execute the interim ADD helper, add a persistent trigger/public financial endpoint, expose the DB or bypass the prior automatic rejection of repeated predeploy money execution.
+
+All requested dashboard/withdrawal work already published/verified remains unchanged; no production authenticated wager or withdrawal settlement is claimed. See `provider-csa/evidence/withdraw-winners-release28.json` and the concrete normal terminal target command `provider-csa/server/operator-lacaso-credit-command.txt`. Earlier amount/target/addition notes are historical wherever conflicting.
+
+---
+
 # Latest resolved amount — 3 December2026: ADD500,000,000ETB once
 
 User's final clarification explicitly confirms **ADD500,000,000ETB** to the existing lacaso owner100002 balance; it supersedes the target-total and500k interpretations. Assistant restated the exact arithmetic:85,040ETB+500,000,000ETB=500,085,040ETB. No further amount or authorization question is pending.
