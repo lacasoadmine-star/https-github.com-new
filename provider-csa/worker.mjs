@@ -10,6 +10,7 @@ import {createWithdrawalBridgeHandler} from './withdrawal-code/durable-bridge.mj
 import {stripPublicPortalLinks} from './nextwin-brand/portal-links.mjs';
 const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
+const escapeMarkup=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function retiredDashboardScript(path){
  return ['/native-library/existing-new/20261110-official-covers-r1/covers.mjs','/zplaybet-v232/gallery.js','/csa-assets-r1/lobby.mjs'].includes(path)||/^\/_zplay\/requested82-pair\/[a-f0-9]+\/app\.[a-f0-9]+\.mjs$/.test(path);
 }
@@ -69,9 +70,9 @@ export function installCsa(previous){
   }
   if(path==='/provider-games/'||path==='/provider-games')return Response.redirect(url.origin+'/?view=games',302);
   const gamePage=/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/.test(path);
-  let launchProblem=null;
-  // A genuine document navigation hands the original authenticated session to
-  // the provider directly. Prefetch/HEAD/API reads never create a session.
+  let launchProblem=null,nativeLaunch=null;
+  // A genuine document navigation embeds its original real ETB session once.
+  // Prefetch/HEAD/API reads never create a session.
   if(gamePage&&request.method==='GET'&&request.headers.get('sec-fetch-mode')==='navigate'&&request.headers.get('sec-fetch-dest')==='document'&&!/prefetch|prerender/i.test((request.headers.get('purpose')||'')+' '+(request.headers.get('sec-purpose')||''))){
    try{
     const id=path.match(/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/)[1];
@@ -81,8 +82,7 @@ export function installCsa(previous){
      const checked=await handleRequestGate(new Request(new URL('/api/csa/launch',url),{method:'POST',headers,body}),env);if(checked.status!==204)return checked;
     }
     const result=await realSession(request,env,ctx,{game_id:id,mode:'real',device:mobile?'mobile':'desktop'}),data=await result.json();
-    if(result.ok)return new Response(null,{status:303,headers:{location:data.launch_url,'cache-control':'private, no-store','referrer-policy':'strict-origin-when-cross-origin','x-content-type-options':'nosniff'}});
-    launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
+    if(result.ok)nativeLaunch=data;else launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
    }catch(error){launchProblem=error instanceof ProviderError?error.code:'PROVIDER_CONNECTION_UNAVAILABLE';}
   }
   const assetPrefix=PREFIXES.find(prefix=>path.startsWith(prefix));
@@ -90,8 +90,13 @@ export function installCsa(previous){
    if(!read)return json({error:'METHOD_NOT_ALLOWED'},405);
    const name=gamePage?'game.html':path.slice(assetPrefix.length);const a=Object.hasOwn(assets,name)?assets[name]:null;if(!a)return json({error:'NOT_FOUND'},404);
    const headers={'content-type':a.type,'cache-control':name==='index.html'?'no-store':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'};
-   if(name.endsWith('.html')){headers['cache-control']='no-store';headers['content-security-policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";}
+   if(name.endsWith('.html')){headers['cache-control']=gamePage?'private, no-store':'no-store';headers['content-security-policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";}
    let body=a.body;
+   if(gamePage&&nativeLaunch){
+    const title=escapeMarkup(nativeLaunch.game_name||'Nextwin'),src=escapeMarkup(nativeLaunch.launch_url);
+    headers['cache-control']='private, no-store';headers['x-csa-play-mode']='real-etb';headers['referrer-policy']='strict-origin-when-cross-origin';
+    body=body.replace('<body data-state="loading">','<body data-state="native" data-native-session="1">').replace('<title>Nextwin games</title>','<title>'+title+' · Nextwin games</title>').replace('<strong id="title">Nextwin games</strong>','<strong id="title">'+title+'</strong>').replace('<main>','<main><iframe id="native-game" title="'+title+'" src="'+src+'" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>');
+   }
    if(gamePage&&launchProblem){const login=['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(launchProblem),state=login?'login':'idle',code=/^[A-Z0-9_]{1,64}$/.test(launchProblem)?launchProblem:'GAME_CONNECTION_UNAVAILABLE';body=body.replace('<body data-state="loading">','<body data-state="'+state+'" data-initial-state="'+state+'" data-initial-error="'+code+'">');}
    return new Response(request.method==='HEAD'?null:body,{headers});
   }
