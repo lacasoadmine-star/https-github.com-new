@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-05",
+  "candidateSourceCommit": "a1175eac8e943e7f5f5b8bc70343d9ad66a26458",
+  "sourceTestsPassed": 48,
+  "sourceTestsFailed": 0,
+  "actualSmtpDeliveryVerified": false,
+  "providerManagedContactAcceptanceVerified": false,
+  "originalProviderAdapterDeployed": false,
+  "primaryProviderActive": [
+    {
+      "version_id": "73df8c6f-313d-4d16-b9df-1554d5b3e316",
+      "percentage": 100
+    }
+  ],
+  "newMailboxWorker": {
+    "created": true,
+    "bindings": [
+      {
+        "class_name": "PlayerInbox",
+        "name": "INBOX",
+        "namespace_id": "5275f0fc104440d8bb7751e63e5b8591",
+        "type": "durable_object_namespace"
+      },
+      {
+        "name": "MAIL_DOMAIN",
+        "text": "players.superwinn.net",
+        "type": "plain_text"
+      },
+      {
+        "name": "MAIL_TRANSPORT_READY",
+        "text": "false",
+        "type": "plain_text"
+      }
+    ]
+  },
+  "originalMx": [
+    {
+      "name": "superwinn.net",
+      "content": "mx3-hosting.jellyfish.systems",
+      "priority": 20
+    },
+    {
+      "name": "superwinn.net",
+      "content": "mx2-hosting.jellyfish.systems",
+      "priority": 10
+    },
+    {
+      "name": "superwinn.net",
+      "content": "mx1-hosting.jellyfish.systems",
+      "priority": 5
+    }
+  ],
+  "proposedSubdomainDnsCount": 0,
+  "automaticApprovalReviewRejected": true,
+  "rejectedAction": "POST zone email/routing/dns; name=players.superwinn.net",
+  "rejectionReason": "Production email-routing DNS and new managed inbox workflow were not specifically authorized; subdomain/service-impact risk.",
+  "specificDnsApprovalPending": true,
+  "productionPlayerAliasesIssued": 0,
+  "productionMoneyMovements": 0
+}
