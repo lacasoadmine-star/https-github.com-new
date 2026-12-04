@@ -1,4 +1,25 @@
 export const WITHDRAWAL_UI_MARKER='/*sw-five-letter-withdrawal-ui-v1*/';
+const VIDEO_ACCOUNT_MARKER='/*nextwin-video-account-20261205-v1*/';
+// The Player already signed in with a phone and password. Account is a read
+// view, not another registration/profile gate. Existing staff settings remain.
+export function videoPlayerAccount(props){
+ const user=props.user;if(!user)return null;
+ if(user.role!=='player')return a.jsx(swOriginalStaffProfile,props);
+ return a.jsxs('section',{className:'profile-page video-player-account',children:[a.jsx('h1',{children:'Account'}),a.jsxs('section',{className:'player-panel',children:[a.jsxs('div',{className:'row spread',children:[a.jsx('span',{children:'Balance'}),a.jsxs('strong',{children:[rc(user.balance),' ETB']})]}),a.jsxs('div',{className:'id-row',children:[a.jsx('span',{children:'Player ID'}),a.jsx('b',{children:user.public_id}),a.jsx(Em,{value:user.public_id,label:'Copy Player ID'})]}),a.jsxs('div',{className:'row spread',children:[a.jsx('span',{children:'Mobile Number'}),a.jsx('b',{children:user.phone||user.username})]})]}),a.jsxs('section',{className:'player-panel video-account-security',children:[a.jsx('button',{className:'text-teal',onClick:()=>props.open('password'),children:'Change Password'}),a.jsx('button',{className:'text-teal',onClick:()=>props.open('sessions'),children:'Active sessions'})]})]});
+}
+export function patchVideoAccountUi(source){
+ if(source.includes(VIDEO_ACCOUNT_MARKER))return source;
+ const start=source.indexOf('function sm({user:c,action:f,open:o}){'),end=source.indexOf('function cm(',start);
+ if(start<0||end<start)throw Error('VIDEO_ACCOUNT_PROFILE_ANCHOR_DRIFT');
+ const original=source.slice(start,end).replace('function sm(','function swOriginalStaffProfile(');
+ let next=source.slice(0,start)+original+videoPlayerAccount.toString().replace('function videoPlayerAccount(','function sm(')+source.slice(end);
+ const request=/(className:"teal",disabled:[\w$]+\|\|[\w$]+==="agent"&&![\w$]+,onClick:[\w$]+,children:)"Confirm"/;
+ if((next.match(new RegExp(request.source,'g'))||[]).length!==1)throw Error('VIDEO_WITHDRAWAL_REQUEST_ANCHOR_DRIFT');
+ next=next.replace(request,'$1"Request"').replace('children:"Withdrawal requested"','children:"Request Done!"').replace('a.jsx("p",{children:"Withdrawal code"})','a.jsx("p",{children:"Code:"})');
+ // Keep the actual pending/paid status and real Agent/amount; never announce
+ // that cash has been paid just because a withdrawal was reserved.
+ return next+'\n'+VIDEO_ACCOUNT_MARKER+'\n';
+}
 const replacements=[
  ['Use the Player ID and 5-digit secret code from the same pending player withdrawal. Find the request, then check its amount and status before paying cash.','Use the Player ID and five-letter withdrawal code from the same pending ticket. Older five-digit tickets are also accepted. Check the amount and status before paying cash.'],
  ['Secret code (5 digits) *','Withdrawal code (5 letters or legacy digits) *'],

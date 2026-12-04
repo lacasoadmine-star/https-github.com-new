@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import{readFile}from'node:fs/promises';import{patchWithdrawalUi,patchAgentAddressUi,patchAgentWithdrawalPolicy,WITHDRAWAL_UI_MARKER}from'./ui-patch.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import{readFile}from'node:fs/promises';import{patchWithdrawalUi,patchVideoAccountUi,patchAgentAddressUi,patchAgentWithdrawalPolicy,WITHDRAWAL_UI_MARKER}from'./ui-patch.mjs';
 for(const file of ['csa-player-app.mjs','csa-agent-main-app.mjs'])test('exact current '+file+' keeps routes and Player ID validation while updating withdrawal controls',async t=>{
  let before;try{before=await readFile('/workspace/recovery/'+file,'utf8');}catch(e){if(e.code==='ENOENT'){t.skip('Exact recovered live bundle is intentionally private; run in the release workspace');return;}throw e;}const after=patchWithdrawalUi(before);
  assert(after.includes('pattern:"(?:[A-Za-z]{5}|[0-9]{5})"'));assert(after.includes('inputMode:"text"'));assert(after.includes('.target.value.toUpperCase()'));
@@ -9,6 +9,16 @@ for(const file of ['csa-player-app.mjs','csa-agent-main-app.mjs'])test('exact cu
  assert(Math.abs(after.length-before.length)<3600);
  assert(after.includes('Copy withdrawal code'));assert(after.includes('withdrawal-ticket-agent'));
  assert.equal(after.split('agent-withdrawal-request').length,before.split('agent-withdrawal-request').length);assert.equal(after.split('withdrawal-options').length,before.split('withdrawal-options').length);assert.equal(after.split('telebirr-deposit').length,before.split('telebirr-deposit').length);
+});
+test('video Player account removes optional forms while retaining exact staff settings and withdrawal settlement routes',async t=>{
+ let before;try{before=await readFile('/workspace/recovery/video-20261205-player-app.private.mjs','utf8');}catch(e){if(e.code==='ENOENT'){t.skip('Exact recovered public renderer is private; run in the release workspace');return;}throw e;}
+ const start=before.indexOf('function sm({user:c,action:f,open:o}){'),end=before.indexOf('function cm(',start),staff=before.slice(start,end).replace('function sm(','function swOriginalStaffProfile('),after=patchVideoAccountUi(before);
+ assert.ok(start>=0&&end>start);assert.ok(after.includes(staff));assert.equal(patchVideoAccountUi(after),after);
+ const player=after.slice(after.indexOf('function sm('),after.indexOf('function cm(',after.indexOf('function sm(')));
+ assert.match(player,/user.role!=='player'/);assert.match(player,/swOriginalStaffProfile/);assert.match(player,/Player ID/);assert.doesNotMatch(player,/a\.jsx\('(?:form|input|textarea)'|children:'Save'|email|address/);
+ for(const route of ['agent-withdrawal-request','agent-withdrawal-settle','withdrawal-options','telebirr-deposit'])assert.equal(after.split(route).length,before.split(route).length);
+ assert.match(after,/children:"Request Done!"/);assert.match(after,/children:"Code:"/);assert.doesNotMatch(after,/Your Payment has been processed successfully/);
+ assert.throws(()=>patchVideoAccountUi(before.replace('function sm({user:c,action:f,open:o}){','function changedProfile(){')),/VIDEO_ACCOUNT_PROFILE_ANCHOR_DRIFT/);
 });
 test('withdrawal-only options enforce200–1000000ETB while preserving stricter canonical Agent limits and identities',async()=>{
  const source='const S=await api("withdrawal-options");[se.name,Y?.city,Y?.address];[ie.name,ie.payment?.city,ie.payment?.address]';

@@ -3,3 +3,17 @@
 .player-epos .withdrawal-ticket-agent{flex:0 0 100%;overflow-wrap:anywhere}
 .player-epos .withdrawal-ticket-code{user-select:text}
 .player-epos .withdrawal-copy-code{min-height:44px;padding:10px 16px;border-radius:8px;touch-action:manipulation}
+/* Scoped to the existing Player account/EPOS screens. */
+.video-player-account .player-panel{padding:18px;margin-bottom:16px}
+.video-player-account .row,.video-player-account .id-row{min-height:48px;gap:12px;align-items:center;overflow-wrap:anywhere}
+.video-player-account .row{display:flex;justify-content:space-between}
+.video-player-account .row strong{font-size:22px;color:#57df91}
+.video-account-security{display:flex;flex-wrap:wrap;gap:12px}
+.video-account-security button{min-height:44px;padding:10px 14px;touch-action:manipulation}
+.player-epos .withdrawal-ticket h2{color:#57df91}
+.player-epos .withdrawal-ticket-code{font-size:clamp(24px,7vw,36px);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.player-epos .withdrawal-code-row{padding:14px;border:1px solid #2b555a;border-radius:10px;background:#132c3c}
+.player-epos .withdrawal-ticket .withdrawal-ticket-agent{color:#d7e9ef}
+.player-epos .address-sheet{max-height:min(75dvh,600px);overflow:auto;overscroll-behavior:contain}
+.player-epos .address-sheet button,.player-epos .epos-buttons button{min-height:44px;touch-action:manipulation}
+.dialog-login .auth-form button,.dialog-register .auth-form button{min-height:44px;touch-action:manipulation}

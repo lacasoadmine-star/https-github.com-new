@@ -1,0 +1,63 @@
+{
+  "url": "https://play.superwinn.net/?view=games&return_to=%2Fgames%2Fcsa_58069",
+  "title": "Nextwin games",
+  "loginFields": [
+    {
+      "type": "search",
+      "name": ""
+    },
+    {
+      "type": "search",
+      "name": ""
+    },
+    {
+      "type": "text",
+      "name": ""
+    },
+    {
+      "type": "text",
+      "name": "username"
+    },
+    {
+      "type": "password",
+      "name": "password"
+    }
+  ],
+  "responses": [
+    {
+      "path": "/games/csa_58069",
+      "status": 303
+    },
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/api/machine-session",
+      "status": 200
+    },
+    {
+      "path": "/api/csa/lobby",
+      "status": 200
+    },
+    {
+      "path": "/api/csa/lobby",
+      "status": 200
+    },
+    {
+      "path": "/api/me",
+      "status": 401
+    },
+    {
+      "path": "/api/config",
+      "status": 200
+    },
+    {
+      "path": "/api/config",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "authenticated": false,
+  "productionMoneyMovements": 0
+}
