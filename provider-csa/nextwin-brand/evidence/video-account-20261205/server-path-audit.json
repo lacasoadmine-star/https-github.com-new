@@ -66,5 +66,30 @@
     "currentCredentialsOnlyApiKeyIdAndSecret": true,
     "authenticatedOperatorSettingsNotAvailable": true,
     "noCredentialsGuessedOrReused": true
-  }
+  },
+  "latestUserClarification": {
+    "providerApprovalAlreadyGranted": true,
+    "requestedPhoneOnlyNoExtraProfile": true,
+    "requestedWinLossPercentages": {
+      "win": 4,
+      "loss": 96
+    },
+    "newPermissionNotNeeded": true,
+    "technicalApprovedExceptionOrInterfaceNotProvided": true,
+    "winLossParametersApplied": false
+  },
+  "legacyIntegrationMetadataReview": [
+    {
+      "service": "superwin-catalog-bridge",
+      "kind": "Playwright browser bridge",
+      "providerAccountApiVariablesPresent": false,
+      "configurationChanged": false
+    },
+    {
+      "service": "superwin-native-family-engine",
+      "kind": "Existing owned native game engine",
+      "providerAccountApiVariablesPresent": false,
+      "configurationChanged": false
+    }
+  ]
 }
