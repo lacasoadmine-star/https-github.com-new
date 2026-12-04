@@ -1,0 +1,93 @@
+{
+  "id": "73df8c6f-313d-4d16-b9df-1554d5b3e316",
+  "number": 54,
+  "all15ModuleHashesExact": true,
+  "bindingsExact": true,
+  "runtimeExact": true,
+  "manifest": [
+    {
+      "name": "catalogue.mjs",
+      "sha256": "403e2aa5a3f0322fd12d006a0c0095b674cc81ced1217359036203788638a614"
+    },
+    {
+      "name": "nextwin-brand/portal-links.mjs",
+      "sha256": "731a47d666f51e194f05f64c0546858ff2159ac689d1b8bc5bee51e5acace932"
+    },
+    {
+      "name": "play-context.mjs",
+      "sha256": "b2d35081384159596c85d8384280fb019657644e2956484d02f2f55a4908b3c2"
+    },
+    {
+      "name": "security/gate.mjs",
+      "sha256": "086fe077d907e6224dfb2621e7d14273842d3797a1aebbf531b68fd56c078afb"
+    },
+    {
+      "name": "withdrawal-code/durable-entry.mjs",
+      "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa"
+    },
+    {
+      "name": "api.mjs",
+      "sha256": "6372619e08af8ea3bcbf3e97a883bbb9d159a2005df94f6940593b0a11a658eb"
+    },
+    {
+      "name": "dashboard-patch.mjs",
+      "sha256": "f9f64c919e6d60ffcad6b3580706963cfbc698c82fa3850814f5d20b0fcfd568"
+    },
+    {
+      "name": "play-errors.mjs",
+      "sha256": "f1b2d6b74c4c88d5668641ef9502295bb31e620a9021fb2356bf53017e006db7"
+    },
+    {
+      "name": "security/durable-entry.mjs",
+      "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e"
+    },
+    {
+      "name": "wallet-backend.mjs",
+      "sha256": "c5dcd32f78e7667012bd99796dc2f374be1c0c26be547b7bbcbda81b9816c2a8"
+    },
+    {
+      "name": "entry.mjs",
+      "sha256": "131e7760e87d24f808f8145c823c90659b604b32a8fa31e57d1b17cb95f5511a"
+    },
+    {
+      "name": "assets.mjs",
+      "sha256": "e9bd399a0dcaf23dc68fc042fbd6e96c2a78c82de7a3614444be23f964c082d4"
+    },
+    {
+      "name": "withdrawal-code/durable-bridge.mjs",
+      "sha256": "9429c96670e42fcda848d6a93a58e863100aecefd1411bb8af97f87b6bce049b"
+    },
+    {
+      "name": "withdrawal-code/ui-patch.mjs",
+      "sha256": "266f806008b54613709191e0603b49eab1cb884d4c1b9d81606f6f800a902e4a"
+    },
+    {
+      "name": "worker.mjs",
+      "sha256": "ed8ffb79d8efd5ef97042306f33c6944f5cf880f3365a44fee51e79c5433a675"
+    }
+  ],
+  "sourceCommit": "5f5a16a673a93e3994c42ffdb2e96dbc041b3397",
+  "previousVersion": "a5eb46f3-c623-49bb-914f-6998994ef103",
+  "deploymentId": "72239c84-34c0-4d49-b8a1-dc4b391193ed",
+  "active": [
+    {
+      "version_id": "73df8c6f-313d-4d16-b9df-1554d5b3e316",
+      "percentage": 100
+    }
+  ],
+  "createdOn": "2026-12-04T22:40:13.3878Z",
+  "sourceTestsPassed": 39,
+  "actualGuestCases": 6,
+  "isolatedProtectedUiCases": 3,
+  "productionMoneyMovements": 0,
+  "authenticatedProductionGameRenderingVerified": false,
+  "latestAuthenticatedDiagnostic": {
+    "at": "2026-12-04T22:36:12.335Z",
+    "route": "launch",
+    "status": 400,
+    "code": "PLAYER_CONTACT_REQUIRED",
+    "observedBeforeThisDeployment": true,
+    "gameIdNotRecorded": true
+  },
+  "remainingDependency": "Provider real-money phone-only Player session policy. No contact values invented and no error hidden."
+}
