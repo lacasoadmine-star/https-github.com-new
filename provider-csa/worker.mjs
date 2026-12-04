@@ -8,6 +8,8 @@ import {patchDashboardSource} from './dashboard-patch.mjs';
 import {patchWithdrawalUi,patchVideoAccountUi} from './withdrawal-code/ui-patch.mjs';
 import {createWithdrawalBridgeHandler} from './withdrawal-code/durable-bridge.mjs';
 import {stripPublicPortalLinks} from './nextwin-brand/portal-links.mjs';
+import {providerContact,playerMessages} from './mailbox/provider.mjs';
+import {patchPlayerMailbox} from './mailbox/ui-patch.mjs';
 const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 export function retiredDashboardScript(path){
@@ -35,7 +37,8 @@ export function installCsa(previous){
   if(b.profile!==undefined)return json({error:'INVALID_PROFILE'},400);
   const profileResponse=await walletBackend(env,'/api/csa/session',{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:env.PLAYER_ORIGIN||url.origin,'content-type':'application/json'},body:'{}'});
   const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE',...(profile.error==='PLAYER_CONTACT_REQUIRED'&&Array.isArray(profile.missing)?{missing:profile.missing.filter(k=>['email','phone'].includes(k))}:{})},profileResponse.ok?422:profileResponse.status);
-  Object.assign(payload,{player_id:profile.player_id,...(profile.email?{email:profile.email}:{}),phone:profile.phone,...(profile.country?{country:profile.country}:{})});
+  const contact=await providerContact(profile,env);
+  Object.assign(payload,{player_id:profile.player_id,...(contact.email?{email:contact.email}:{}),phone:profile.phone,...(profile.country?{country:profile.country}:{})});
   const data=await providerRequest(env,'POST','/v1/sessions',payload);return json({launch_url:launchUrl(data),demo:false,currency:'ETB',game_name:g.name.trim(),phone_only:!profile.email});
  }
 
@@ -50,7 +53,7 @@ export function installCsa(previous){
    try{
     const headers=new Headers(request.headers);for(const key of['content-length','content-encoding','host','cf-ray','cf-connecting-ip'])headers.delete(key);headers.set('cache-control','no-store');
     if(target===lobby){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchDashboardSource(source),{headers});}
-    if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');const patched=patchWithdrawalUi(stripPublicPortalLinks(source));return new Response(target===apps[0]?patchVideoAccountUi(patched):patched,{headers});}
+    if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');const patched=patchWithdrawalUi(stripPublicPortalLinks(source));return new Response(target===apps[0]?patchPlayerMailbox(patchVideoAccountUi(patched)):patched,{headers});}
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
     return new HTMLRewriter().on('html',{element(e){e.setAttribute('class',((e.getAttribute('class')||'')+' nextwin-labels').trim());}}).on('title',{element(e){e.setInnerContent('Nextwin.bet');}}).on('head',{element(e){e.append('<link rel=\"stylesheet\" href=\"/csa-assets-r3/brand.css?v=video-touch-20261205-r1\"><link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=video-touch-20261205-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=video-touch-20261205-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/withdrawal.css?v=video-touch-20261205-r1\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=video-touch-20261205-r1\"></script>',{html:true});e.append('<script type="module" src="/csa-assets-r3/play-resume.mjs?v=one-play-20261204-r2"></script>',{html:true});}}).on('link[href]',{element(e){try{const p=new URL(e.getAttribute('href'),request.url).pathname;if(p==='/csa-assets-r3/nextwin-player.css')e.remove();}catch{}}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&(retiredDashboardScript(p)||p==='/csa-assets-r3/nextwin-player.mjs')){e.remove();return;}if(u.origin===url.origin&&p==='/zplay-ui-v194.js'){e.setAttribute('src','/csa-assets-r3/brand.mjs?v=video-touch-20261205-r1');e.setAttribute('type','module');return;}if(u.origin===url.origin&&p==='/zplaybet-v232/shell.js'){e.setAttribute('src','/csa-assets-r3/brand-shell.mjs?v=video-touch-20261205-r1');e.setAttribute('type','module');return;}if(p===lobby)e.setAttribute('src',p+'?csa=video-touch-20261205-r1');else if(apps.includes(p))e.setAttribute('src',p+'?csa=video-touch-20261205-r1');}catch{}}}).transform(new Response(source,{headers}));
@@ -106,6 +109,7 @@ export function installCsa(previous){
   }
   if(path.startsWith('/api/csa/')){
    try{
+    if(path==='/api/csa/messages')return await playerMessages(request,env);
     if(path==='/api/csa/wallet-status'&&request.method==='GET'){
      try{const r=await walletBackend(env,'/health'),b=await r.json();const ready=r.ok&&b.service==='superwin-csa-wallet'&&b.walletReady===true&&b.currency==='ETB';return json({currency:'ETB',walletReady:ready},ready?200:503);}catch{return json({currency:'ETB',walletReady:false},503);}
     }
