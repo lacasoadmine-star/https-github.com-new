@@ -1,0 +1,70 @@
+{
+  "scope": "Original real ETB Play server path; no UI-only explanation assumed",
+  "at": "2026-12-05",
+  "railway": {
+    "projectId": "5e2d5a78-b695-4d10-a0f1-7d7ded24b7f7",
+    "serviceId": "ff396b0b-c86b-410f-9bfc-d9288605b41a",
+    "deploymentId": "b6658b37-cad6-41a1-af98-99ce85243197",
+    "sourceCommit": "00e5cae6b78ee381f60dd309543cbd3f8cd993b8",
+    "sessionRequests": [
+      {
+        "path": "/api/csa/session",
+        "httpStatus": 200,
+        "method": "POST",
+        "timestamp": "2026-12-04T22:35:17.332559835Z",
+        "totalDuration": 2010
+      },
+      {
+        "path": "/api/csa/session",
+        "httpStatus": 200,
+        "method": "POST",
+        "timestamp": "2026-12-04T22:35:22.601717132Z",
+        "totalDuration": 1405
+      },
+      {
+        "path": "/api/csa/session",
+        "httpStatus": 200,
+        "method": "POST",
+        "timestamp": "2026-12-04T22:36:07.074828987Z",
+        "totalDuration": 1991
+      },
+      {
+        "path": "/api/csa/session",
+        "httpStatus": 200,
+        "method": "POST",
+        "timestamp": "2026-12-04T22:36:12.201938088Z",
+        "totalDuration": 1398
+      }
+    ],
+    "deployedStandaloneSourceMatchesSavedCommit": true,
+    "phoneOnlyContactParserAlreadyPresent": true,
+    "profileFailureStatusWouldBe422": true,
+    "variablesNotRead": true,
+    "noRailwayMutation": true,
+    "existingPendingPatchNotApplied": true
+  },
+  "provider": {
+    "at": "2026-12-04T22:36:12.335Z",
+    "route": "launch",
+    "status": 400,
+    "code": "PLAYER_CONTACT_REQUIRED"
+  },
+  "documentation": {
+    "url": "https://casinosoftwareaggregator.com/docs/",
+    "checkedCurrent": true,
+    "newRealMoneyPlayerRequiresActualEmailAndInternationalPhone": true,
+    "phoneOnlySettingOrMutationNotDocumented": true
+  },
+  "conclusion": "Canonical authenticated Railway session succeeds; external provider rejects new real-money session before launch URL. Removing the optional dashboard form does not change external provider policy.",
+  "requiredResolution": "Provider-supported phone-only real-money Player contract for the existing operator account, preserving canonical per-player identity and original ETB wallet. No replacement demo, fabricated contact or shared Player identity.",
+  "authenticatedProductionNativeGameVerified": false,
+  "productionMoneyMovements": 0,
+  "operatorPortal": {
+    "url": "https://casinosoftwareaggregator.com/portal/",
+    "publicLoginInspected": true,
+    "requiresSeparateOperatorEmailPassword": true,
+    "currentCredentialsOnlyApiKeyIdAndSecret": true,
+    "authenticatedOperatorSettingsNotAvailable": true,
+    "noCredentialsGuessedOrReused": true
+  }
+}
