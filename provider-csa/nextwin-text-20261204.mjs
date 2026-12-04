@@ -14,6 +14,7 @@ export function applyNextwinText(worker,source){
  replace('brand-shell.mjs',"'Nextwin'","'Nextwin.bet'");
  replace('brand-shell.mjs',"'Nextwin player promotion'","'Nextwin.bet player promotion'");
  replace('brand.css',"content:'Nextwin'","content:'Nextwin.bet'");
+ replace('brand.css','nextwin-20261203-r1',TEXT_RELEASE);
  replace('brand-promo.svg','>Nextwin</text>','>Nextwin.bet</text>');
  replace('brand-promo.svg','Nextwin · Instant access','Nextwin.bet · Instant access');
  replace('game.html','Nextwin · Game','Nextwin games');

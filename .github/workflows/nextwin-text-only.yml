@@ -1,5 +1,6 @@
 name: Nextwin text-only validation
 on:
+  pull_request:
   push:
     branches: ['work/nextwin-text-only-20261204']
 permissions:
