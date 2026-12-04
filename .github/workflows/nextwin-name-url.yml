@@ -1,0 +1,20 @@
+name: Nextwin public name and URL
+on:
+  push:
+    branches: ['work/nextwin-name-url-20261204']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node --test provider-csa/nextwin-name-url.test.mjs
+      - run: npm ci --no-audit --no-fund
+      - run: node --test tests/frontend-regression.test.mjs
+      - run: npm run build --workspaces
+      - run: git diff --check
