@@ -29,9 +29,18 @@ test('one native document navigation authenticates the original cookie and redir
  assert.deepEqual(f.calls.guard.map(c=>[c.path,c.method]),[['/games/csa_1','GET'],['/api/csa/launch','POST'],['/games/csa_2','GET'],['/api/csa/launch','POST']]);assert.deepEqual(f.calls.other,[]);
  }finally{globalThis.fetch=saved;}
 });
-test('an anonymous document renders the original Sign in once without probing a wallet or creating any provider session',async()=>{
+test('an anonymous document returns to the original login with the same intended game, without wallet or provider requests',async()=>{
  const saved=globalThis.fetch,f=fixture({authenticated:false});let external=0;globalThis.fetch=async()=>{external++;throw Error('Unexpected external call');};
- try{const r=await f.worker.fetch(f.request(),f.env,{}),html=await r.text();assert.equal(r.status,200);assert.match(html,/data-initial-state="login"/);assert.doesNotMatch(html,/<iframe|id="loader"|<form/);assert.equal(f.calls.auth.length,1);assert.equal(external,0);}finally{globalThis.fetch=saved;}
+ try{const r=await f.worker.fetch(f.request(),f.env,{}),html=await r.text();assert.equal(r.status,303);assert.equal(new URL(r.headers.get('location')).searchParams.get('return_to'),'/games/csa_1');assert.equal(new URL(r.headers.get('location')).origin,origin);assert.equal(html,'');assert.equal(f.calls.auth.length,1);assert.equal(external,0);}finally{globalThis.fetch=saved;}
+});
+test('HTML navigation survives the original service boundary losing Fetch Metadata, with the same original cookie and mutation gate',async()=>{
+ const saved=globalThis.fetch,f=fixture();globalThis.fetch=f.fetcher;
+ try{for(const headers of[{accept:'text/html,application/xhtml+xml'},{accept:'text/html','sec-fetch-mode':'cors','sec-fetch-dest':'empty'}]){
+  const request=f.request('1',{headers});request.headers.delete('sec-fetch-mode');request.headers.delete('sec-fetch-dest');
+  if(headers['sec-fetch-mode']){request.headers.set('sec-fetch-mode',headers['sec-fetch-mode']);request.headers.set('sec-fetch-dest',headers['sec-fetch-dest']);}
+  const response=await f.worker.fetch(request,f.env,{});assert.equal(response.status,303);assert.match(response.headers.get('location'),/^https:\/\/api\.casinosoftwareaggregator\.com\/play\//);
+ }assert.equal(f.calls.sessions.length,2);assert.equal(f.calls.auth.length,2);assert.equal(f.calls.guard.filter(r=>r.method==='POST').length,2);
+ }finally{globalThis.fetch=saved;}
 });
 test('HEAD, prefetch, prerender and passive document reads never create sessions',async()=>{
  const f=fixture();for(const options of[{method:'HEAD'},{headers:{purpose:'prefetch'}},{headers:{'sec-purpose':'prefetch;prerender'}},{headers:{'sec-fetch-dest':'empty','sec-fetch-mode':'cors'}}]){assert.equal((await f.worker.fetch(f.request('1',options),f.env,{})).status,200);}

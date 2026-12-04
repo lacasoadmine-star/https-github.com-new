@@ -28,7 +28,9 @@ export function preparePlayLink(link){
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
   if(link.dataset.launching){event.preventDefault();return;}
   link.dataset.launching='1';link.setAttribute('aria-busy','true');
-  setTimeout(()=>{delete link.dataset.launching;link.removeAttribute('aria-busy');},1200);
+  setTimeout(()=>{delete link.dataset.launching;link.removeAttribute('aria-busy');},8000);
  });
 }
 if(typeof window!=='undefined')window.addEventListener('storage',event=>{if(event.key===KEY||event.key===null){memoryOnly=false;for(const button of document.querySelectorAll('.restored-sheet-like'))paint(button);window.dispatchEvent(new Event('nextwin-likes-change'));}});
+// A restored lobby must accept its next intentional Play immediately.
+if(typeof window!=='undefined')for(const event of['pagehide','pageshow'])window.addEventListener(event,()=>{for(const link of document.querySelectorAll('[data-launching]')){delete link.dataset.launching;link.removeAttribute('aria-busy');}});

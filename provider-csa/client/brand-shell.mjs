@@ -8,12 +8,12 @@ function refresh(){
  document.documentElement.dataset.zplayRelease=presentationRelease;
  // Only fixed presentation labels change; account fields and control nodes stay intact.
  for(const label of document.querySelectorAll('.cashback,.auth-welcome b,.drawer>button')){
-  for(const node of label.childNodes){if(node.nodeType!==3)continue;const next=node.textContent.replace(/superwinn\.net/g,'Nextwin').replace(/SUPERWIN JETX/g,'Nextwin JETX');if(next!==node.textContent)node.textContent=next;}
+  for(const node of label.childNodes){if(node.nodeType!==3)continue;const next=node.textContent.replace(/superwinn\.net/g,'Nextwin.bet').replace(/SUPERWIN JETX/g,'Nextwin JETX');if(next!==node.textContent)node.textContent=next;}
  }
  const logo=document.querySelector('.player-header .site-brand');
- if(logo&&logo.getAttribute('aria-label')!=='Nextwin')logo.setAttribute('aria-label','Nextwin');
+ if(logo&&logo.getAttribute('aria-label')!=='Nextwin.bet')logo.setAttribute('aria-label','Nextwin.bet');
  const hero=document.querySelector('.player-main>.sw-player-hero');
- if(hero){if(hero.dataset.zpHero!=='ready')hero.dataset.zpHero='ready';if(hero.getAttribute('aria-label')!=='Nextwin player promotion')hero.setAttribute('aria-label','Nextwin player promotion');}
+ if(hero){if(hero.dataset.zpHero!=='ready')hero.dataset.zpHero='ready';if(hero.getAttribute('aria-label')!=='Nextwin.bet player promotion')hero.setAttribute('aria-label','Nextwin.bet player promotion');}
  for(const extra of document.querySelectorAll('[id="sw-v116-games"]')){
   if(extra.dataset.collectionVersion!==presentationRelease)extra.remove();
  }

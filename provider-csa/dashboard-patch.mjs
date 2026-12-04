@@ -3,7 +3,7 @@
 const IMPORT="import {games, CATALOG_RELEASE} from './catalog-data.mjs';";
 const SOURCE_MARKER='// CSA_EXISTING_DASHBOARD_R3';
 const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=entry-reference-20261204-r1';
-import {createLikeButton,preparePlayLink} from '/csa-assets-r3/preferences.mjs?v=video-225811-20261203-r1';
+import {createLikeButton,preparePlayLink} from '/csa-assets-r3/preferences.mjs?v=one-play-20261204-r2';
 ${SOURCE_MARKER}
 const CATALOG_RELEASE='csa-original-studios-fast-v1';
 const dashboardStyle=document.createElement('link');dashboardStyle.rel='stylesheet';dashboardStyle.href='/csa-assets-r3/dashboard-r3.css?v=entry-reference-20261204-r1';dashboardStyle.dataset.csaDashboard='fast-v1';document.head.append(dashboardStyle);

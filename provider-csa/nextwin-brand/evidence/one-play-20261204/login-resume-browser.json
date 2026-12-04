@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "fixtureOnly": true,
+  "productionRequests": 0,
+  "productionMoneyMovements": 0,
+  "rows": [
+    {
+      "width": 390,
+      "case": "one Play → original login → same intended native game",
+      "prompts": 1,
+      "successfulSessions": 1
+    },
+    {
+      "width": 390,
+      "case": "a non-Player account cannot cause an endless Play/login loop",
+      "gameGets": 0
+    },
+    {
+      "width": 390,
+      "case": "Back restores a usable Play button immediately"
+    },
+    {
+      "width": 1280,
+      "case": "one Play → original login → same intended native game",
+      "prompts": 1,
+      "successfulSessions": 1
+    },
+    {
+      "width": 1280,
+      "case": "a non-Player account cannot cause an endless Play/login loop",
+      "gameGets": 0
+    },
+    {
+      "width": 1280,
+      "case": "Back restores a usable Play button immediately"
+    }
+  ]
+}

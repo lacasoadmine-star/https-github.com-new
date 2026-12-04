@@ -20,6 +20,6 @@ export async function providerRequest(env,method,path,payload,{fetcher=fetch,now
 }
 export function launchUrl(data){
  let u;try{u=new URL(data?.launch_url);}catch{throw new ProviderError('PROVIDER_LAUNCH_INVALID');}
- if(u.protocol!=='https:'||u.username||u.password||u.hostname!=='api.casinosoftwareaggregator.com')throw new ProviderError('PROVIDER_LAUNCH_INVALID');
+ if(u.protocol!=='https:'||u.username||u.password||!(u.hostname==='api.casinosoftwareaggregator.com'||(u.hostname==='eu-server.ssgportal.com'&&u.pathname==='/GameLauncher/Loader.aspx')))throw new ProviderError('PROVIDER_LAUNCH_INVALID');
  return u.href;
 }

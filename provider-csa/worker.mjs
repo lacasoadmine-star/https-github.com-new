@@ -53,7 +53,7 @@ export function installCsa(previous){
     if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');return new Response(patchWithdrawalUi(stripPublicPortalLinks(source)),{headers});}
     if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
     const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
-    return new HTMLRewriter().on('html',{element(e){e.setAttribute('class',((e.getAttribute('class')||'')+' nextwin-labels').trim());}}).on('title',{element(e){e.setInnerContent('Nextwin');}}).on('head',{element(e){e.append('<link rel=\"stylesheet\" href=\"/csa-assets-r3/brand.css?v=nextwin-20261203-r2\"><link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=entry-reference-20261204-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=entry-reference-20261204-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/withdrawal.css?v=original-20261203-r1\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=entry-reference-20261204-r1\"></script>',{html:true});}}).on('link[href]',{element(e){try{const p=new URL(e.getAttribute('href'),request.url).pathname;if(p==='/csa-assets-r3/nextwin-player.css')e.remove();}catch{}}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&(retiredDashboardScript(p)||p==='/csa-assets-r3/nextwin-player.mjs')){e.remove();return;}if(u.origin===url.origin&&p==='/zplay-ui-v194.js'){e.setAttribute('src','/csa-assets-r3/brand.mjs?v=entry-reference-20261204-r1');e.setAttribute('type','module');return;}if(u.origin===url.origin&&p==='/zplaybet-v232/shell.js'){e.setAttribute('src','/csa-assets-r3/brand-shell.mjs?v=nextwin-20261203-r1');e.setAttribute('type','module');return;}if(p===lobby)e.setAttribute('src',p+'?csa=entry-reference-20261204-r1');else if(apps.includes(p))e.setAttribute('src',p+'?csa=original-worker-20261203-r1');}catch{}}}).transform(new Response(source,{headers}));
+    return new HTMLRewriter().on('html',{element(e){e.setAttribute('class',((e.getAttribute('class')||'')+' nextwin-labels').trim());}}).on('title',{element(e){e.setInnerContent('Nextwin.bet');}}).on('head',{element(e){e.append('<link rel=\"stylesheet\" href=\"/csa-assets-r3/brand.css?v=nextwin-text-20261204-r1\"><link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=nextwin-text-20261204-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=nextwin-text-20261204-r1\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/withdrawal.css?v=original-20261203-r1\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=nextwin-text-20261204-r1\"></script>',{html:true});e.append('<script type="module" src="/csa-assets-r3/play-resume.mjs?v=one-play-20261204-r2"></script>',{html:true});}}).on('link[href]',{element(e){try{const p=new URL(e.getAttribute('href'),request.url).pathname;if(p==='/csa-assets-r3/nextwin-player.css')e.remove();}catch{}}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&(retiredDashboardScript(p)||p==='/csa-assets-r3/nextwin-player.mjs')){e.remove();return;}if(u.origin===url.origin&&p==='/zplay-ui-v194.js'){e.setAttribute('src','/csa-assets-r3/brand.mjs?v=nextwin-text-20261204-r1');e.setAttribute('type','module');return;}if(u.origin===url.origin&&p==='/zplaybet-v232/shell.js'){e.setAttribute('src','/csa-assets-r3/brand-shell.mjs?v=nextwin-text-20261204-r1');e.setAttribute('type','module');return;}if(p===lobby)e.setAttribute('src',p+'?csa=one-play-20261204-r2');else if(apps.includes(p))e.setAttribute('src',p+'?csa=original-worker-20261203-r1');}catch{}}}).transform(new Response(source,{headers}));
    }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
   }
   if(path==='/_csa/patch-app'&&request.method==='POST'){
@@ -72,7 +72,10 @@ export function installCsa(previous){
   let launchProblem=null;
   // A genuine document navigation hands the original authenticated session to
   // the provider directly. Prefetch/HEAD/API reads never create a session.
-  if(gamePage&&request.method==='GET'&&request.headers.get('sec-fetch-mode')==='navigate'&&request.headers.get('sec-fetch-dest')==='document'&&!/prefetch|prerender/i.test((request.headers.get('purpose')||'')+' '+(request.headers.get('sec-purpose')||''))){
+  // The original Player service boundary can rewrite Fetch Metadata. Preserve
+  // HTML navigation intent while retaining the full synthetic API/auth gate.
+  const htmlNavigation=request.headers.get('sec-fetch-mode')==='navigate'&&request.headers.get('sec-fetch-dest')==='document'||/(?:^|,)\s*text\/html(?:\s*[;,]|$)/i.test(request.headers.get('accept')||'');
+  if(gamePage&&request.method==='GET'&&htmlNavigation&&!/prefetch|prerender/i.test((request.headers.get('purpose')||'')+' '+(request.headers.get('sec-purpose')||''))){
    try{
     const id=path.match(/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/)[1];
     const mobile=request.headers.get('sec-ch-ua-mobile')==='?1'||/Android|iPhone|Mobile/i.test(request.headers.get('user-agent')||'');
@@ -83,6 +86,12 @@ export function installCsa(previous){
     const result=await realSession(request,env,ctx,{game_id:id,mode:'real',device:mobile?'mobile':'desktop'}),data=await result.json();
     if(result.ok)return new Response(null,{status:303,headers:{location:data.launch_url,'cache-control':'private, no-store','referrer-policy':'strict-origin-when-cross-origin','x-content-type-options':'nosniff'}});
     launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
+    if(result.status===401&&['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(launchProblem)){
+      const destination=new URL('/',url.origin);
+      destination.searchParams.set('view','games');
+      destination.searchParams.set('return_to',path);
+      return new Response(null,{status:303,headers:{location:destination.href,'cache-control':'no-store','referrer-policy':'same-origin'}});
+    }
    }catch(error){launchProblem=error instanceof ProviderError?error.code:'PROVIDER_CONNECTION_UNAVAILABLE';}
   }
   const assetPrefix=PREFIXES.find(prefix=>path.startsWith(prefix));

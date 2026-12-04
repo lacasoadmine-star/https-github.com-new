@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-04T17:10:34.662Z",
+  "productionMoneyMovements": 0,
+  "rows": [
+    {
+      "label": "worker",
+      "site": "https://superwin-player.apdiy61.workers.dev/",
+      "initialToCardMs": 9399,
+      "playAfterMs": 2779,
+      "playHref": "/games/csa_58059",
+      "final": {
+        "origin": "https://superwin-player.apdiy61.workers.dev",
+        "path": "/games/csa_58059"
+      },
+      "state": "login",
+      "body": "← Games\nNextwin games\n\nSign in to play\n\nSign in",
+      "frames": [
+        "https://superwin-player.apdiy61.workers.dev"
+      ],
+      "network": [
+        {
+          "origin": "https://superwin-player.apdiy61.workers.dev",
+          "path": "/",
+          "status": 200
+        },
+        {
+          "origin": "https://superwin-player.apdiy61.workers.dev",
+          "path": "/games/csa_58059",
+          "status": 200
+        },
+        {
+          "origin": "https://superwin-player.apdiy61.workers.dev",
+          "path": "/api/csa/launch",
+          "status": 401,
+          "code": "PLAYER_LOGIN_REQUIRED"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "label": "nextwin",
+      "site": "https://nextwin.superwinn.net/?signed_out=1",
+      "initialToCardMs": 7669,
+      "playAfterMs": 2770,
+      "playHref": "/games/csa_58059",
+      "final": {
+        "origin": "https://nextwin.superwinn.net",
+        "path": "/games/csa_58059"
+      },
+      "state": "login",
+      "body": "← Games\nNextwin games\n\nSign in to play\n\nSign in",
+      "frames": [
+        "https://nextwin.superwinn.net"
+      ],
+      "network": [
+        {
+          "origin": "https://nextwin.superwinn.net",
+          "path": "/",
+          "status": 200
+        },
+        {
+          "origin": "https://nextwin.superwinn.net",
+          "path": "/games/csa_58059",
+          "status": 200
+        },
+        {
+          "origin": "https://nextwin.superwinn.net",
+          "path": "/api/csa/launch",
+          "status": 401,
+          "code": "PLAYER_LOGIN_REQUIRED"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
