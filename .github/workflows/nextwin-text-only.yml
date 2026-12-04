@@ -1,0 +1,21 @@
+name: Nextwin text-only validation
+on:
+  push:
+    branches: ['work/nextwin-text-only-20261204']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node --test provider-csa/worker.test.mjs provider-csa/player-wrapper.test.mjs provider-csa/direct-play.test.mjs provider-csa/play-errors.test.mjs
+      - run: node --check provider-csa/worker.mjs
+      - run: node --check provider-csa/assets.mjs
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build --workspaces
+      - run: git diff --check
