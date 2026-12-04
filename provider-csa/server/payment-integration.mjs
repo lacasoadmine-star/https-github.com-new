@@ -1,4 +1,5 @@
 import {readFile} from 'node:fs/promises';
+import {inspectDepositLedgerSurface} from './deposits-readiness.mjs';
 import {initializeTelegramProof,createTelegramProof,configureTelegram} from './telegram-proof.mjs';
 import {createChecketClient,MERCHANTS,phone} from './deposits-core.mjs';
 import {createDepositStore} from './deposits-store.mjs';
@@ -25,12 +26,13 @@ export async function configureChecketRecipients(env,{fetcher=fetch}={}){
  return {configured:true,recipients_confirmed:true};
 }
 export async function createPaymentIntegration({pool,env=process.env,fetcher=fetch}){
- const state={database:false,checket:false,recipients_confirmed:false,telegram:false,automatic_credit:false,reason:'PAYMENT_INITIALIZING'};
+ const state={ledger_surface:null,database:false,checket:false,recipients_confirmed:false,telegram:false,automatic_credit:false,reason:'PAYMENT_INITIALIZING'};
  let handler=null,telegram=null;
  try{
   await initializeTelegramProof(pool);
   await pool.query(await readFile(new URL('./deposits-schema.sql',import.meta.url),'utf8'));
   state.database=true;
+  state.ledger_surface=await inspectDepositLedgerSurface(pool);
   const client=createChecketClient({env,fetcher});
   // The deployed canonical legacy verification source is currently opaque.
   // Never substitute an unconditional true callback for its global claim guard.

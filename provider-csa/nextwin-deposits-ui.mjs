@@ -21,7 +21,8 @@ const messages={
  RECEIPT_PENDING:'The provider has not confirmed this payment yet.',
 };
 function explain(code){return messages[code]||'Payment is not yet confirmed. Your wallet has not changed. ('+String(code||'PENDING').replace(/[^A-Z0-9_]/g,'').slice(0,64)+')';}
-let open=false;
+let open=false,directAvailable=false;
+api('config').then(c=>{directAvailable=c.ready===true||c.reason==='PAYER_PHONE_VERIFICATION_REQUIRED';}).catch(()=>{});
 async function showDeposits(){
  if(open)return;open=true;
  const dialog=document.createElement('dialog');dialog.className='nextwin-direct-deposit';
@@ -77,7 +78,7 @@ if(!document.getElementById('nextwin-deposit-style')){
  document.addEventListener('click',event=>{
   const target=event.target.closest('button,a');if(!target||target.closest('.nextwin-direct-deposit'))return;
   const label=(target.getAttribute('aria-label')||target.textContent||'').trim();
-  if(/^deposit$/i.test(label)){event.preventDefault();event.stopImmediatePropagation();void showDeposits();}
+  if(directAvailable&&/^deposit$/i.test(label)){event.preventDefault();event.stopImmediatePropagation();void showDeposits();}
  },true);
- const params=new URL(location.href).searchParams;if(params.get('view')==='deposit')void showDeposits();
+ const params=new URL(location.href).searchParams;if(params.get('view')==='deposit')api('config').then(c=>{if(c.ready||c.reason==='PAYER_PHONE_VERIFICATION_REQUIRED')void showDeposits();}).catch(()=>{});
 }

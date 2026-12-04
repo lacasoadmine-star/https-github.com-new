@@ -34,7 +34,7 @@ jobs:
           DEPOSITS_QA_CONFIRMED: disposable-only
           TELEGRAM_QA_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:55532/nextwin_telegram_qa
         run: |
-          node --test provider-csa/server/deposits-*.test.mjs provider-csa/server/telegram-proof.test.mjs provider-csa/server/nextwin-uniform-model.test.mjs provider-csa/nextwin-deposits-edge.test.mjs
+          node --test provider-csa/server/deposits-*.test.mjs provider-csa/server/telegram-proof.test.mjs provider-csa/server/nextwin-uniform-model.test.mjs provider-csa/nextwin-deposits-edge.test.mjs provider-csa/nextwin-english-entry.test.mjs provider-csa/server/payment-integration.test.mjs
           node --check provider-csa/server/payment-integration.mjs
           node --check provider-csa/server/node-host.mjs
           node --check provider-csa/nextwin-deposits-ui.mjs

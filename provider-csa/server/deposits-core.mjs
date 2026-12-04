@@ -19,7 +19,7 @@ export function validateReceipt(payload,intent,now=Date.now()){
  const ref=reference(d.transaction_number);if(ref!==reference(intent.reference))fail('PAYMENT_REFERENCE_MISMATCH');
  const at=validDate(r.transaction_date),created=Date.parse(intent.created_at);
  if(!Number.isFinite(created)||at<created||at>now+60000||at<now-30*60000)fail('PAYMENT_DATE_OUTSIDE_INTENT');
- const verification=String(d.verification_id??'');if(!/^[A-Za-z0-9_-]{6,100}$/.test(verification))fail('PROVIDER_VERIFICATION_ID_REQUIRED');
+ const verification=d.verification_id;if(typeof verification!=='string'||!/^[A-Za-z0-9_-]{6,100}$/.test(verification))fail('PROVIDER_VERIFICATION_ID_REQUIRED');
  return Object.freeze({bank:b,reference:ref,verification_id:verification,amount_minor:minor(r.amount).toString(),currency:'ETB',payer_phone:phone(r.payer_account),merchant_phone:expected,paid_at:new Date(at).toISOString()});
 }
 export function createChecketClient({env={},fetcher=fetch,now=Date.now}={}){
