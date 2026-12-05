@@ -1,12 +1,12 @@
 # OFFICIAL GAMES API — WALLET, CALLBACK & LEDGER ENGINE
 
-This service settles signed official provider amounts against the existing canonical ETB wallet. It does not spin reels, choose outcomes, seed an RNG, force losses, implement 4%/96%, set 24x payouts, or suppress legitimate provider wins. A wallet cannot guarantee a loss frequency while leaving results to the provider. Provider game configuration and published rules determine outcomes; the wallet records each actual debit, credit and reversal.
+Official callbacks settle signed provider amounts against the existing canonical ETB wallet. They never choose or alter provider outcomes or multipliers. The explicitly separate LOCAL_ATOMIC game uses server-side cryptographic RNG under its disclosed 4% / 24x gross policy, with separate immutable records and observed metrics. It cannot intercept official results. See ATOMIC-IMPLEMENTATION.md for the mounted local game, live dashboard and confirmed-cash withdrawal lifecycle.
 
 ## Run
 
 Node 22+, PostgreSQL 16+. `npm ci && npm run build && npm run typecheck`. Copy `.env.example` to an untracked `.env`, configure actual server credentials, then `node --env-file=.env start.mjs`. Production uses the included Dockerfile and retains the original `node-host.mjs` support routes. No API key, database URL or HMAC secret belongs in frontend code. `CSA_SECRET` is the existing provider HMAC secret; do not introduce a second `HMAC_SECRET` with a different value.
 
-For a brand-new empty database, apply `canonical-bootstrap.sql` then `migration.sql`. Existing production applies **only migration.sql** to the original `sw_rebuild` wallet; it refuses initialization if the original tables are missing. `schema.sql` combines both files for a full new-installation schema. No schema file seeds money or creates a second wallet. Configure the established system/house account and approved reserve through the existing administration mechanism before accepting paid games. No credit task is replayed by this change.
+For a brand-new empty database, apply `schema.sql`, which combines canonical-bootstrap.sql, migration.sql, local-bootstrap.sql and local-schema.sql. Existing production applies migration.sql and the additive local-schema.sql to the original `sw_rebuild` wallet; it refuses initialization if the original tables are missing. No schema file seeds money or creates a second wallet. Configure the established system/house account and approved reserve through the existing administration mechanism before accepting paid games. No credit task is replayed by this change.
 
 All amounts, balances and winAmount values are safe integer **ETB minor units**, not floating-point birr: `100 = 1.00 ETB`. The database stores bigint. The browser formats minor units once. A provider stake of 100 is representable; the provider controls its own playable stake ladder.
 

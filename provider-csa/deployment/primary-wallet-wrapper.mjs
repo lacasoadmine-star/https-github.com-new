@@ -3,8 +3,10 @@
 // Do not switch original origins, logins, assets or dashboard renderers here.
 import{officialWalletPath}from'../server/route-contract.mjs';
 import{nativeOutcomePath}from'../official-only.mjs';
-export function installStudioGames(previous){return{...previous,async fetch(request,env,ctx){
+import{atomicBridge}from'../player-wrapper.mjs';
+export function installStudioGames(previous,{fetchBackend=fetch}={}){return{...previous,async fetch(request,env,ctx){
  const path=new URL(request.url).pathname,service=env.STUDIO_GAMES;
+ if(env.PORTAL==='player'){const atomic=await atomicBridge(request,env,{fetcher:fetchBackend});if(atomic)return atomic;}
  if(env.PORTAL==='player'&&['GET','HEAD'].includes(request.method)&&/^\/games\/(?!csa_)/.test(path))return Response.redirect(new URL('/?view=games',request.url).href,302);
  if(env.PORTAL==='player'&&nativeOutcomePath(path))return Response.json({status:'ERROR',error:'OFFICIAL_PROVIDER_REQUIRED'},{status:410,headers:{'cache-control':'private, no-store'}});
  if(env.PORTAL==='player'&&officialWalletPath(path))return service.fetch(request);

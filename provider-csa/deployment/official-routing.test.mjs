@@ -4,11 +4,20 @@ import{OFFICIAL_CALLBACK_ACTIONS,OFFICIAL_CLIENT_PATHS}from'../server/route-cont
 import{callbackExempt}from'../security/gate.mjs';
 import{walletBackend}from'../wallet-backend.mjs';
 test('exact official callbacks delegate signed raw body, headers and Request without the bodyless native guard',async()=>{
- for(const path of[...Object.keys(OFFICIAL_CALLBACK_ACTIONS),...OFFICIAL_CLIENT_PATHS]){
+ for(const path of[...Object.keys(OFFICIAL_CALLBACK_ACTIONS).filter(p=>!p.startsWith('/api/official/')),...OFFICIAL_CLIENT_PATHS]){
   let delegated;const request=new Request('https://play.superwinn.net'+path,{method:'POST',headers:{'x-csa-signature':'preserved','content-type':'application/json'},body:' { "raw": 1 }\n'});
   const app=installStudioGames({fetch(){throw Error('Original wallet must not process official callback');}});
   assert.equal(await(await app.fetch(request,{PORTAL:'player',STUDIO_GAMES:{fetch:r=>{delegated=r;return new Response('official');}}},{})).text(),'official');
   assert.equal(delegated,request);assert.equal(delegated.headers.get('x-csa-signature'),'preserved');assert.equal(await delegated.text(),' { "raw": 1 }\n');
+ }
+});
+test('new official aliases and local/withdrawal routes reach the canonical server, preserve raw signatures and strip operator proofs',async()=>{
+ for(const path of['/api/official/callback/debit','/api/local/spin','/api/withdrawals','/api/dashboard/overview?period=month','/operations']){
+  const get=path.startsWith('/operations')||path.startsWith('/api/dashboard'),callback=path.includes('/official/');let forwarded;
+  const app=installStudioGames({fetch(){throw Error('Native handler reached');}},{fetchBackend:async(url,init)=>{forwarded=new Request(url,init);return new Response(callback?'{}':get&&path==='/operations'?'<!doctype html>':'{}');}});
+  const request=new Request('https://play.superwinn.net'+path,{method:get?'GET':'POST',headers:{origin:'https://play.superwinn.net',cookie:'sw_session=owner-fixture','x-operator-signature':'MUST_NOT_FORWARD','x-csa-signature':'RAW_SIGNATURE','content-type':'application/json'},body:get?undefined:' {"raw":1}\n'});
+  assert.equal((await app.fetch(request,{PORTAL:'player',STUDIO_GAMES:{fetch:async()=>new Response(null,{status:204})}},{})).status,200);
+  assert.equal(forwarded.url,'https://superwin-csa-wallet-runtime-staging.up.railway.app'+path);assert.equal(forwarded.headers.get('x-operator-signature'),null);assert.equal(forwarded.headers.get('x-csa-signature'),callback?'RAW_SIGNATURE':null);if(!get)assert.equal(await forwarded.text(),' {"raw":1}\n');
  }
 });
 test('only named callback POSTs are exempt from browser checks; backend still requires HMAC',()=>{

@@ -4,7 +4,7 @@ BEGIN;
 CREATE SCHEMA IF NOT EXISTS sw_rebuild;
 CREATE TABLE IF NOT EXISTS sw_rebuild.users (
  id text PRIMARY KEY CHECK(length(id) BETWEEN 1 AND 256),
- role text NOT NULL CHECK(role IN('player','agent','owner','admin','system')),
+ role text NOT NULL CHECK(role IN('player','agent','owner','admin','cashier','system')),
  status text NOT NULL CHECK(status IN('active','blocked','disabled')),
  username text, email text, phone text, country text
 );

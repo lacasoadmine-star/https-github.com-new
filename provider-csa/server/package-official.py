@@ -10,6 +10,8 @@ root = Path(__file__).resolve().parent
 output = Path(sys.argv[1] if len(sys.argv) > 1 else '/workspace/artifacts/official-games-wallet')
 output.mkdir(parents=True, exist_ok=True)
 files = '''.env.example package.json package-lock.json tsconfig.json OFFICIAL-GAMES.md DEPLOYMENT.md
+ATOMIC-IMPLEMENTATION.md local-schema.sql local-bootstrap.sql local-engine.mjs local-routes.mjs index.html server.js
+dashboard-contract.mjs dashboard-overview.mjs dashboard-overview.test.mjs local-engine.test.mjs verify-curl.sh
 canonical-bootstrap.sql migration.sql schema.sql contract.mjs contacts.mjs handler.mjs postgres.mjs
 official-contract.mjs route-contract.mjs standalone.mjs function-entry.mjs express-server.ts
 build-express.mjs build-standalone.mjs build-release.mjs bootstrap.mjs start.mjs node-host.mjs
@@ -18,7 +20,8 @@ operator-lacaso-credit.mjs owner-funding.mjs winners.mjs callback-curl.mjs contr
 contacts.test.mjs postgres.test.mjs official-http.test.mjs standalone.test.mjs schema-diagnostic.test.mjs
 release/csa-wallet-standalone-r1.tsx release/standalone-pin.json release/official-app.mjs
 release/express-server.mjs release/csa-wallet-r1.mjs release/pin.json
-evidence/official-http-results.json evidence/postgres-results.json evidence/official-live.json evidence/official-release.json evidence/official-dashboard-live.json'''.split()
+evidence/official-http-results.json evidence/postgres-results.json evidence/official-live.json evidence/official-release.json evidence/official-dashboard-live.json
+evidence/dashboard-overview-qa.json evidence/local-atomic-qa.json evidence/atomic-browser-qa.json'''.split()
 for name in files:
     target = output / name
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -26,7 +29,11 @@ for name in files:
 (output / 'README.md').write_text((root / 'OFFICIAL-GAMES.md').read_text() + '''
 This archive contains the runnable official wallet and its focused tests. Start its
 disposable test database with `docker compose -f compose.test.yml up -d --wait`, then
-`npm ci && npm run build && npm run typecheck && npm test`. Stop it with
+Create the additional disposable test databases with:
+`docker compose -f compose.test.yml exec postgres createdb -U postgres owner_credit_qa`
+and `docker compose -f compose.test.yml exec postgres createdb -U postgres lacaso_credit_qa`.
+Then `npm ci && npm run build && npm run typecheck && npm test`. The local-engine and
+overview suites create their own additional test databases on this local server. Stop it with
 `docker compose -f compose.test.yml down`. Existing production applies only migration.sql.
 ''')
 (output / 'compose.test.yml').write_text('''services:

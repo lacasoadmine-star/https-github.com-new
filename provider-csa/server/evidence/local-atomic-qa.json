@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-05T01:52:59.488Z",
+  "cases": [
+    "health, HTML and auth use mounted live handlers without exposing secrets",
+    "one real local spin records one round, correct arithmetic and balanced immutable entries",
+    "twenty concurrent same-key spins commit once and return the recorded result",
+    "insufficient balance, reserve shortage, CSRF and invalid currency cannot mutate state",
+    "batch dry run is explicit, defaults on, never writes wallets or game rounds",
+    "atomic batches track every round, 24x gross payouts, actual wins/losses and exact money",
+    "all-or-nothing batch validation rejects insufficient coverage before any request or round is committed",
+    "existing database house reservation guards are checked before drawing and cannot turn accepted wins into losses",
+    "uniform policy sync is owner-only, changes no balances and cannot override odds",
+    "withdrawal reservation is unique and remains pending until confirmed by the actual deposit Agent",
+    "Agent settlement closes atomically with timestamp and immutable ledger reference; concurrent retries pay once",
+    "wrong Agent, code, missing paid confirmation and insufficient balance never close a withdrawal",
+    "cancellation racing settlement produces exactly one closed result and conserves all funds",
+    "a failed closing ledger insertion rolls back payout and leaves the original reservation pending",
+    "official alias verifies signed action, actual amount and original debit; never routes through local RNG",
+    "invalid signature, missing signed action, bad currency and insufficient balance reject safely",
+    "dashboard aggregates distinct real local rounds and separate provider movements without fabricating official win counts",
+    "ledger/round mutations, blocked account, tampered reservation, amount floor and 24x arithmetic are enforced"
+  ],
+  "passed": 18,
+  "runningHttpServer": true,
+  "realPostgres": true,
+  "productionMoneyMutations": 0,
+  "authenticatedProductionPlayVerified": false
+}

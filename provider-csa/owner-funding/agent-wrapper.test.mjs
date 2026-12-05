@@ -29,3 +29,9 @@ test('owned Agent hostname keeps original Lacaso session and canonical write ori
  assert.equal(good.status,200);assert.equal(calls,1);
  assert.equal((await app.fetch(new Request(alias+'/api/owner-funding',{method:'POST',headers:{origin:'https://foreign.test'},body:'{}'}),env)).status,403);assert.equal(calls,1);
 });
+test('administrative overview is GET-only, keeps query/session, and strips operator/provider proofs at the browser boundary',async()=>{
+ let calls=0;const app=installOwnerFunding({},{fetchBackend:async request=>{calls++;assert.equal(request.url,'https://superwin-csa-wallet-runtime-staging.up.railway.app/api/dashboard/overview?period=month');assert.equal(request.headers.get('cookie'),'sw_session=fixture');assert.equal(request.headers.get('x-operator-signature'),null);assert.equal(request.headers.get('x-csa-signature'),null);return Response.json({status:'OK'});}});
+ const env={PORTAL:'agent',STUDIO_GAMES:{fetch:async r=>{assert.equal(r.url,'https://gate/api/dashboard/overview');return new Response(null,{status:204});}}};
+ assert.equal((await app.fetch(new Request('https://agentsystem.superwinn.net/api/dashboard/overview?period=month',{headers:{cookie:'sw_session=fixture','x-operator-signature':'not-forwarded','x-csa-signature':'not-forwarded'}}),env)).status,200);
+ assert.equal((await app.fetch(new Request('https://agentsystem.superwinn.net/api/dashboard/overview',{method:'POST',body:'{}'}),env)).status,405);assert.equal(calls,1);
+});

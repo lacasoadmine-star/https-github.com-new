@@ -1,8 +1,8 @@
 {
   "schema": "csa-cloudflare-wallet-r1",
   "file": "csa-wallet-cloudflare-r1.mjs",
-  "bytes": 236602,
-  "sha256": "f6124917452c147fd446da68000d1e3a645e7125eff174bcc784fdf1bc6a091f",
+  "bytes": 245587,
+  "sha256": "3bf66646461fd68f977ddca3c9cfd7a131ddbc7b71f9096955dff82d52c308fe",
   "database": "existing canonical PostgreSQL only",
   "missingSecret": "DATABASE_URL: use the original Postgres DATABASE_PUBLIC_URL",
   "routes": [
@@ -13,7 +13,12 @@
     "/api/wallet/callback/credit",
     "/api/wallet/callback/rollback",
     "/api/wallet/callback/cancel",
+    "/api/official/callback/debit",
+    "/api/official/callback/credit",
+    "/api/official/callback/rollback",
+    "/api/official/callback/cancel",
     "/api/wallet/balance",
-    "/api/wallet/status"
+    "/api/wallet/status",
+    "/api/dashboard/overview"
   ]
 }

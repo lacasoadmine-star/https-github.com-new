@@ -2,6 +2,7 @@ import { CALLBACK_PATH, PROFILE_PATH, CsaWalletError, readBody, verifySignature,
 import { createCsaPostgresStore } from './postgres.mjs';
 import {OFFICIAL_CALLBACK_ACTIONS,OFFICIAL_CLIENT_PATHS,officialCallback} from './route-contract.mjs';
 import {officialMovement,officialResponse} from './official-contract.mjs';
+import {createDashboardOverview}from'./dashboard-overview.mjs';
 
 export function createCsaWalletHandler({ store, keyId, secret, origin, now = Date.now, onError = () => {} } = {}) {
   if (!store || typeof store.apply !== 'function' || typeof store.profile !== 'function') throw Error('CSA_STORE_REQUIRED');
@@ -22,7 +23,7 @@ export function createCsaWalletHandler({ store, keyId, secret, origin, now = Dat
         const raw = await readBody(request);
         if (!verifySignature(request.headers, raw, { keyId, secret, now })) fail('INVALID_SIGNATURE', 401);
         let parsed; try { parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw)); } catch { fail('INVALID_JSON'); }
-        if(strict){const {message,options}=officialMovement(parsed,OFFICIAL_CALLBACK_ACTIONS[path]);const result=await store.apply(message,options);return response(officialResponse(result,message.round_id,OFFICIAL_CALLBACK_ACTIONS[path],message.amount),result.status==='INSUFFICIENT_FUNDS'?409:200);}
+        if(strict){const alias=path.startsWith('/api/official/');if(alias&&parsed&&typeof parsed==='object'&&!Array.isArray(parsed)){if(parsed.userId!==undefined&&parsed.playerId!==undefined)fail('AMBIGUOUS_PLAYER_FIELD');if(parsed.playerId!==undefined){parsed.userId=parsed.playerId;delete parsed.playerId;}}const {message,options}=officialMovement(parsed,OFFICIAL_CALLBACK_ACTIONS[path]);const result=await store.apply(message,{...options,...(alias?{originalDebitOnly:true}:{})});return response(officialResponse(result,message.round_id,OFFICIAL_CALLBACK_ACTIONS[path],message.amount),result.status==='INSUFFICIENT_FUNDS'?409:200);}
         return response(await store.apply(validateMessage(parsed)));
       } catch (error) { report(error);const known=error instanceof CsaWalletError;return invalid(known?error.code:'WALLET_UNAVAILABLE',known?error.status:503); }
     }
@@ -50,7 +51,7 @@ export function createCsaWalletHandler({ store, keyId, secret, origin, now = Dat
  */
 export async function installCsaWallet(previous, options = {}) {
   if (!previous || typeof previous.fetch !== 'function') throw Error('CSA_EXISTING_FETCH_REQUIRED');
-  const { pool, installSchema = false, migrationSql, ...configuration } = options;
+  const { pool, overviewPool=pool, installSchema = false, migrationSql, ...configuration } = options;
   if (installSchema) {
     if (typeof migrationSql !== 'string' || !migrationSql.includes('CREATE SCHEMA IF NOT EXISTS sw_csa;')) throw Error('CSA_MIGRATION_REQUIRED');
     const client = await pool.connect();
@@ -58,9 +59,10 @@ export async function installCsaWallet(previous, options = {}) {
   }
   const store = createCsaPostgresStore({ pool, ...configuration });
   const handler = createCsaWalletHandler({ store, ...configuration });
+  const overview=createDashboardOverview({pool:overviewPool,...configuration});
   return Object.freeze({ ...previous,
     async fetch(request, ...context) {
-      const result = await handler.handle(request);
+      const result = await overview(request)??await handler.handle(request);
       return result ?? previous.fetch(request, ...context);
     },
   });

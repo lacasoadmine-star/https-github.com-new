@@ -7,6 +7,24 @@ const portalAliases=Object.freeze({
  agent:Object.freeze(['https://agent.superwinn.net','https://agentsystem.superwinn.net'])
 });
 const brandedOrigins=Object.freeze({player:'https://superwinn.net',agent:'https://agentsystem.superwinn.net'});
+const atomicPaths=new Set(['/operations','/api/local/spin','/api/local/batch-sim','/api/local/players/policy-sync','/api/local/metrics','/api/local/session','/api/withdrawals','/api/dashboard/overview']);
+export async function atomicBridge(request,env,{fetcher=fetch}={}){
+ const url=new URL(request.url),callback=/^\/api\/official\/callback\/(debit|credit|rollback|cancel)$/.test(url.pathname);
+ if(!atomicPaths.has(url.pathname)&&!callback)return null;
+ const get=['/operations','/api/local/metrics','/api/local/session','/api/dashboard/overview'].includes(url.pathname);
+ if(request.method!==(get?'GET':'POST'))return Response.json({error:'METHOD_NOT_ALLOWED'},{status:405});
+ const canonical=canonicalPortalRequest(request,env.PORTAL);
+ if(!callback){const h=new Headers(canonical.headers);h.set('x-guard-content-length',h.get('content-length')||'0');h.delete('content-length');h.delete('content-encoding');const gate=await env.STUDIO_GAMES.fetch(new Request('https://gate'+url.pathname,{method:request.method,headers:h}));if(gate.status!==204)return gate;
+  if(!get&&request.headers.get('origin')!==url.origin)return Response.json({error:'ORIGIN_NOT_ALLOWED'},{status:403});}
+ const headers=new Headers();for(const name of ['cookie','origin','content-type',...(callback?['x-csa-key-id','x-csa-timestamp','x-csa-signature']:[])])if(canonical.headers.has(name))headers.set(name,canonical.headers.get(name));
+ try{
+  let body;if(!get){const reader=canonical.body?.getReader(),chunks=[];let size=0;if(reader)try{while(true){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>(callback?65536:8192)){await reader.cancel();return Response.json({error:'BODY_TOO_LARGE'},{status:413});}chunks.push(value);}}finally{reader.releaseLock();}body=new Uint8Array(size);let at=0;for(const chunk of chunks){body.set(chunk,at);at+=chunk.length;}}
+  const result=await fetcher('https://superwin-csa-wallet-runtime-staging.up.railway.app'+url.pathname+url.search,{method:request.method,headers,body,redirect:'manual',signal:AbortSignal.timeout(12000)});
+  if(result.status>=300&&result.status<400)throw Error('ATOMIC_REDIRECT');
+  const out=new Headers({'content-type':url.pathname==='/operations'?'text/html; charset=utf-8':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'});if(result.headers.has('content-security-policy'))out.set('content-security-policy',result.headers.get('content-security-policy'));
+  return new Response(result.body,{status:result.status,headers:out});
+ }catch{return Response.json({error:'ATOMIC_SERVICE_UNAVAILABLE'},{status:503});}
+}
 export function canonicalPortalRequest(request,portal){
  const url=new URL(request.url),canonical=portalOrigins[portal];
  if(!canonical||!portalAliases[portal].includes(url.origin))return request;
@@ -34,6 +52,7 @@ export function brandedPortalRedirect(request,portal){
 export function installStudioGames(previous){
  return {...previous,async fetch(request,env,ctx){
   const path=new URL(request.url).pathname,service=env.STUDIO_GAMES;
+  if(env.PORTAL==='player'){const atomic=await atomicBridge(request,env);if(atomic)return atomic;}
   if(env.PORTAL==='player'&&['GET','HEAD'].includes(request.method)&&/^\/games\/(?!csa_)/.test(path))return Response.redirect(new URL('/?view=games',request.url).href,302);
   if(env.PORTAL==='player'&&nativeOutcomePath(path))return Response.json({status:'ERROR',error:'OFFICIAL_PROVIDER_REQUIRED'},{status:410,headers:{'cache-control':'private, no-store'}});
   if(env.PORTAL==='player'&&officialWalletPath(path))return service.fetch(request);

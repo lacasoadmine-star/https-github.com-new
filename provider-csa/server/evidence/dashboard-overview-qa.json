@@ -1,0 +1,15 @@
+{
+  "passed": 7,
+  "cases": [
+    "anonymous requests, invalid methods and caller-controlled scope never allocate a database connection",
+    "only active owner/admin original sessions see aggregate data; legacy raw and hashed tokens both work",
+    "multiple financial legs are not reported as completed rounds or wins; reversals and refusals reconcile",
+    "another provider account does not contribute to this account overview",
+    "operator read-only proof is time- and path-bound and cannot be replaced by the provider callback signature",
+    "large aggregate sums remain exact strings beyond JavaScript safe integer range",
+    "missing analytics storage fails safely without changing the existing wallet"
+  ],
+  "actualPostgres": true,
+  "readOnlySnapshotsVerified": 7,
+  "productionFinancialWrites": 0
+}

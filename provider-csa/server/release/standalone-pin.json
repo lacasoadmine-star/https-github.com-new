@@ -1,8 +1,8 @@
 {
   "schema": "csa-wallet-standalone-r1",
   "file": "csa-wallet-standalone-r1.tsx",
-  "bytes": 147943,
-  "sha256": "e513c3509e2cf53eb36e27be8d14b3ad29f98a98b845b261288d3fa8eea27bda",
+  "bytes": 190975,
+  "sha256": "b6480ad5a12126a8ffac7a05c0effa002f8b671bbbccac28dd2b610d49f4df76",
   "onlyRoutes": [
     "/health",
     "/api/csa/wallet",
@@ -11,8 +11,20 @@
     "/api/wallet/callback/credit",
     "/api/wallet/callback/rollback",
     "/api/wallet/callback/cancel",
+    "/api/official/callback/debit",
+    "/api/official/callback/credit",
+    "/api/official/callback/rollback",
+    "/api/official/callback/cancel",
     "/api/wallet/balance",
-    "/api/wallet/status"
+    "/api/wallet/status",
+    "/api/dashboard/overview",
+    "/operations",
+    "/api/local/spin",
+    "/api/local/batch-sim",
+    "/api/local/players/policy-sync",
+    "/api/local/metrics",
+    "/api/local/session",
+    "/api/withdrawals"
   ],
   "canonicalWallet": true,
   "unrelatedRuntimeBytes": 0

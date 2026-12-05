@@ -127,6 +127,7 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
       if(cancelling){
         const source=await client.query('SELECT user_id,player_id,currency,round_id,amount_minor,movement_type,rollback,result_status FROM sw_csa.transactions WHERE account_id=$1 AND transaction_id=$2',[accountId,originalId]);
         const original=source.rows[0];if(!original)fail('ORIGINAL_TRANSACTION_NOT_FOUND',409);
+        if(options.originalDebitOnly&&original.movement_type!=='debit')fail('ROLLBACK_DEBIT_REQUIRED',409);
         if(original.result_status!=='OK'||original.rollback||original.user_id!==userId||original.player_id!==message.player_id||original.currency!==message.currency||original.round_id!==message.round_id||BigInt(original.amount_minor)!==BigInt(message.amount))fail('ROLLBACK_REFERENCE_CONFLICT',409);
         const reversed=await client.query("SELECT transaction_id FROM sw_csa.transactions WHERE account_id=$1 AND original_transaction_id=$2 AND result_status='OK'",[accountId,originalId]);if(reversed.rowCount)fail('TRANSACTION_ALREADY_ROLLED_BACK',409);
         message={...message,type:original.movement_type==='debit'?'credit':'debit'};
