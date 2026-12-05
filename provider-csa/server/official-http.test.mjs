@@ -70,6 +70,7 @@ try{await test('official callbacks: actual Express HTTP and PostgreSQL transacti
  });
  await check('invalid HMAC, wrong key, expired, future and tampered requests mutate nothing',async()=>{
   const p=body('debit','invalid');for(const h of[{'X-CSA-Signature':'0'.repeat(64)},{'X-CSA-Key-Id':'other'},{'X-CSA-Timestamp':String(Math.floor(Date.now()/1000)-61)},{'X-CSA-Timestamp':String(Math.floor(Date.now()/1000)+61)}])assert.equal((await send('debit',p,h)).status,401);
+  const ts=String(Math.floor(Date.now()/1000)),original=JSON.stringify(p),signature=createHmac('sha256',secret).update(ts+'.'+original).digest('hex');assert.equal((await send('debit',{...p,amount:999},{'X-CSA-Timestamp':ts,'X-CSA-Signature':signature})).status,401);
   const r=await send('credit',body('debit','path-tamper'));assert.equal(r.status,400);assert.equal(await funds(),10000);assert.deepEqual(await counts(),{receipts:0,ledger:0,transfers:0});
  });
  await check('strict ETB positive minor units and required identity/transaction/round fields',async()=>{
@@ -92,6 +93,10 @@ try{await test('official callbacks: actual Express HTTP and PostgreSQL transacti
   const p=body('debit','pretty');const raw=JSON.stringify(p,null,2);assert.equal((await send('debit',p,{},raw)).status,200);
   assert.equal((await send('debit',body('debit','oversize'),{},' '.repeat(65537))).status,413);
   assert.equal((await send('debit',p,{'content-encoding':'gzip'})).status,415);assert.equal((await counts()).transfers,1);
+ });
+ await check('database SQLSTATE and SQL details never escape a failed callback',async()=>{
+  const client=await pool.connect();await client.query('BEGIN');await client.query("CREATE FUNCTION sw_csa.reject_private_fixture() RETURNS trigger LANGUAGE plpgsql AS $$BEGIN RAISE EXCEPTION 'private database details';END$$;CREATE TRIGGER fixture_fail BEFORE INSERT ON sw_csa.transactions FOR EACH ROW EXECUTE FUNCTION sw_csa.reject_private_fixture()");await client.query('COMMIT');client.release();
+  const r=await send('debit',body('debit','private-failure'));assert.equal(r.status,503);assert.deepEqual(await r.json(),{status:'ERROR',error:'WALLET_UNAVAILABLE'});assert.equal(await funds(),10000);assert.equal((await counts()).transfers,0);
  });
 });await mkdir(new URL('./evidence/',import.meta.url),{recursive:true});await writeFile(new URL('./evidence/official-http-results.json',import.meta.url),JSON.stringify({schema:'official-wallet-http-qa-v1',passed:cases.length,cases,productionDatabaseUsed:false,productionWagers:0},null,2)+'\n');}
 finally{await new Promise(r=>server.close(r));await pool.end();}

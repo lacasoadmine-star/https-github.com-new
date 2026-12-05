@@ -1,0 +1,42 @@
+{
+  "source": "work/nextwin-managed-inbox-20261205",
+  "provider": {
+    "version": "3b497e38-d407-4711-928c-d07e33a00023",
+    "number": 56,
+    "deployment": "19a17ceb-82b0-4dec-811c-f62355c43199",
+    "all19ModuleHashesExact": true,
+    "originalSecurityNamespacePreserved": true,
+    "originalWithdrawalNamespacePreserved": true,
+    "managedPlayerInboxSmtpVerified": true
+  },
+  "primary": {
+    "version": "1313b85c-0f63-4b50-84a1-ec27df697cd2",
+    "number": 500,
+    "deployment": "3df8bd47-8143-4c72-817a-e914699f1781",
+    "totalModules": 438,
+    "other436ModulesExact": true,
+    "other436Aggregate": "c57294c1e4582ddc0fc9d4066a9eed16af2d9cc42c59fa0da78e23bea5b3d087",
+    "originalBindingsRuntimeAndAssetsPreserved": true,
+    "replaced": [
+      "csar1/player-wrapper.mjs",
+      "native-machine-data/contract.mjs.bin"
+    ]
+  },
+  "nativeFamily": {
+    "deployment": "f2e6bef1-af27-4944-baf8-a292ddfd018b",
+    "newCustomRoundsDisabled": true
+  },
+  "qa": {
+    "serverPassed": 107,
+    "gatewayPassed": 55,
+    "additionalPrimaryPassed": 19,
+    "mailPassed": 9,
+    "actualLiveNegativeChecks": 27,
+    "actualLiveDashboardCases": 6,
+    "productionMoneyMovements": 0,
+    "authenticatedNativeGameplayVerified": false,
+    "fullStandaloneArchiveVerified": true
+  },
+  "temporaryMailProbeCleanupComplete": true,
+  "ownerCreditReplayed": false
+}

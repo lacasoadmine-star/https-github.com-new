@@ -1,4 +1,4 @@
-import { CALLBACK_PATH, PROFILE_PATH, readBody, verifySignature, validateMessage, response, fail } from './contract.mjs';
+import { CALLBACK_PATH, PROFILE_PATH, CsaWalletError, readBody, verifySignature, validateMessage, response, fail } from './contract.mjs';
 import { createCsaPostgresStore } from './postgres.mjs';
 import {OFFICIAL_CALLBACK_ACTIONS,OFFICIAL_CLIENT_PATHS,officialCallback} from './route-contract.mjs';
 import {officialMovement,officialResponse} from './official-contract.mjs';
@@ -24,7 +24,7 @@ export function createCsaWalletHandler({ store, keyId, secret, origin, now = Dat
         let parsed; try { parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw)); } catch { fail('INVALID_JSON'); }
         if(strict){const {message,options}=officialMovement(parsed,OFFICIAL_CALLBACK_ACTIONS[path]);const result=await store.apply(message,options);return response(officialResponse(result,message.round_id,OFFICIAL_CALLBACK_ACTIONS[path],message.amount),result.status==='INSUFFICIENT_FUNDS'?409:200);}
         return response(await store.apply(validateMessage(parsed)));
-      } catch (error) { report(error);const code=error?.code||'WALLET_UNAVAILABLE';return invalid(code,error?.status||503); }
+      } catch (error) { report(error);const known=error instanceof CsaWalletError;return invalid(known?error.code:'WALLET_UNAVAILABLE',known?error.status:503); }
     }
     try {
       if (!['GET', 'POST'].includes(request.method)) return response({ error: 'METHOD_NOT_ALLOWED' }, 405);

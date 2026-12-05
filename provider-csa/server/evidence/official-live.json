@@ -1,0 +1,238 @@
+{
+  "at": "2026-12-05T00:30:33.853Z",
+  "productionFinancialMutations": 0,
+  "validProductionWagers": 0,
+  "authenticatedNativeGameplayVerified": false,
+  "health": {
+    "service": "superwin-csa-wallet",
+    "walletReady": true,
+    "currency": "ETB"
+  },
+  "rows": [
+    {
+      "origin": "https://play.superwinn.net",
+      "checks": [
+        {
+          "path": "/api/wallet/callback/debit",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/wallet/callback/credit",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/wallet/callback/rollback",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/wallet/callback/cancel",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/csa/wallet",
+          "status": 200,
+          "body": {
+            "status": "ERROR"
+          }
+        },
+        {
+          "path": "/api/wallet/balance",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "PLAYER_LOGIN_REQUIRED"
+          }
+        },
+        {
+          "path": "/api/wallet/status",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "PLAYER_LOGIN_REQUIRED"
+          }
+        },
+        {
+          "path": "/api/csa/messages",
+          "status": 401,
+          "body": {
+            "error": "PLAYER_LOGIN_REQUIRED"
+          }
+        },
+        {
+          "path": "/api/slots/spin",
+          "status": 410,
+          "body": {
+            "status": "ERROR",
+            "error": "OFFICIAL_PROVIDER_REQUIRED"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "https://nextwin.superwinn.net",
+      "checks": [
+        {
+          "path": "/api/wallet/callback/debit",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/wallet/callback/credit",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/wallet/callback/rollback",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/wallet/callback/cancel",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/csa/wallet",
+          "status": 200,
+          "body": {
+            "status": "ERROR"
+          }
+        },
+        {
+          "path": "/api/wallet/balance",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "PLAYER_LOGIN_REQUIRED"
+          }
+        },
+        {
+          "path": "/api/wallet/status",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "PLAYER_LOGIN_REQUIRED"
+          }
+        },
+        {
+          "path": "/api/csa/messages",
+          "status": 401,
+          "body": {
+            "error": "PLAYER_LOGIN_REQUIRED"
+          }
+        },
+        {
+          "path": "/api/slots/spin",
+          "status": 410,
+          "body": {
+            "status": "ERROR",
+            "error": "OFFICIAL_PROVIDER_REQUIRED"
+          }
+        }
+      ]
+    },
+    {
+      "origin": "https://superwin-player.apdiy61.workers.dev",
+      "checks": [
+        {
+          "path": "/api/wallet/callback/debit",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/wallet/callback/credit",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/wallet/callback/rollback",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/wallet/callback/cancel",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "INVALID_SIGNATURE"
+          }
+        },
+        {
+          "path": "/api/csa/wallet",
+          "status": 200,
+          "body": {
+            "status": "ERROR"
+          }
+        },
+        {
+          "path": "/api/wallet/balance",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "PLAYER_LOGIN_REQUIRED"
+          }
+        },
+        {
+          "path": "/api/wallet/status",
+          "status": 401,
+          "body": {
+            "status": "ERROR",
+            "error": "PLAYER_LOGIN_REQUIRED"
+          }
+        },
+        {
+          "path": "/api/csa/messages",
+          "status": 401,
+          "body": {
+            "error": "PLAYER_LOGIN_REQUIRED"
+          }
+        },
+        {
+          "path": "/api/slots/spin",
+          "status": 410,
+          "body": {
+            "status": "ERROR",
+            "error": "OFFICIAL_PROVIDER_REQUIRED"
+          }
+        }
+      ]
+    }
+  ]
+}

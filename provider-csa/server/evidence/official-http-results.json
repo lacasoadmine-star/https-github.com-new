@@ -1,6 +1,6 @@
 {
   "schema": "official-wallet-http-qa-v1",
-  "passed": 14,
+  "passed": 15,
   "cases": [
     "valid debit and provider credit return only safe fields and preserve double entry",
     "insufficient balance is stable across replay, even after a later provider payout",
@@ -15,7 +15,8 @@
     "blocked account refuses new movements but matching accepted replays remain readable",
     "authenticated client balance/status has no ledger/contact/secret fields",
     "journal and both ledgers are immutable; the schema migration can run twice",
-    "raw JSON bytes and signed action are preserved, body limits and compression fail closed"
+    "raw JSON bytes and signed action are preserved, body limits and compression fail closed",
+    "database SQLSTATE and SQL details never escape a failed callback"
   ],
   "productionDatabaseUsed": false,
   "productionWagers": 0

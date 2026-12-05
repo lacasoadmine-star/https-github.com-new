@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build-standalone.mjs && node build-express.mjs",
+    "build": "node build-standalone.mjs && node build-express.mjs && node build-release.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test --test-concurrency=1 *.test.mjs",
     "test:postgres": "node --test postgres.test.mjs",

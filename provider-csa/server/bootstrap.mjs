@@ -1,5 +1,6 @@
 import { installCsaWallet } from './handler.mjs';
 import migrationSql from './migration.sql';
+import {officialWalletPath} from './route-contract.mjs';
 
 // Called only around the existing fully constructed fetch handler and its
 // canonical pool. Failure leaves that original handler serving old routes.
@@ -21,6 +22,7 @@ export async function attachCsaWalletFetch(previousFetch, pool, env = process.en
       const path = new URL(request.url).pathname;
       if (path === '/api/csa/wallet') return Response.json({ status: 'ERROR' }, { headers: { 'cache-control': 'private, no-store' } });
       if (path === '/api/csa/session') return Response.json({ error: 'CSA_WALLET_UNAVAILABLE' }, { status: 503, headers: { 'cache-control': 'private, no-store' } });
+      if(officialWalletPath(path))return Response.json({status:'ERROR',error:'WALLET_UNAVAILABLE'},{status:503,headers:{'cache-control':'private, no-store'}});
       return previousFetch(request, ...context);
     };
   }
