@@ -5,6 +5,7 @@ import{officialWalletPath}from'../server/route-contract.mjs';
 import{nativeOutcomePath}from'../official-only.mjs';
 export function installStudioGames(previous){return{...previous,async fetch(request,env,ctx){
  const path=new URL(request.url).pathname,service=env.STUDIO_GAMES;
+ if(env.PORTAL==='player'&&['GET','HEAD'].includes(request.method)&&/^\/games\/(?!csa_)/.test(path))return Response.redirect(new URL('/?view=games',request.url).href,302);
  if(env.PORTAL==='player'&&nativeOutcomePath(path))return Response.json({status:'ERROR',error:'OFFICIAL_PROVIDER_REQUIRED'},{status:410,headers:{'cache-control':'private, no-store'}});
  if(env.PORTAL==='player'&&officialWalletPath(path))return service.fetch(request);
  if(/^\/api\/(?:agent-withdrawal-(?:request|lookup|settle)|withdrawal-code-ticket)$/.test(path)||env.PORTAL==='player'&&(/^\/api\/(?:history$|csa\/)/.test(path)||/^\/(?:csa-assets-r[23]\/|games\/csa_|provider-games(?:\/|$))/.test(path)))return service.fetch(request);

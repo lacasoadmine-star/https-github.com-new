@@ -1,0 +1,1 @@
+throw new Error('OFFICIAL_PROVIDER_REQUIRED');

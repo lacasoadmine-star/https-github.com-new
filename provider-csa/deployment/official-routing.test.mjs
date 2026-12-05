@@ -27,3 +27,7 @@ test('wallet backend admits only exact shared routes and retains raw signed byte
  }
  await assert.rejects(walletBackend({},'/api/wallet/callback/debit/extra'),/WALLET_PATH_NOT_ALLOWED/);
 });
+test('retired local-game documents lead to the original official lobby rather than executing local math',async()=>{
+ const app=installStudioGames({fetch(){throw Error('Retired game renderer reached');}});
+ const r=await app.fetch(new Request('https://play.superwinn.net/games/multi_hot_5_native'),{PORTAL:'player'},{});assert.equal(r.status,302);assert.equal(r.headers.get('location'),'https://play.superwinn.net/?view=games');
+});
