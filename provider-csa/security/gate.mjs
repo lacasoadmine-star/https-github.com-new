@@ -1,5 +1,6 @@
 // This gate is invoked only through the site's private Provider service binding.
 // It does not authenticate players or authorize any wallet movement.
+import {officialCallback} from '../server/route-contract.mjs';
 const textEncoder=new TextEncoder();
 export const CALLBACK_PATH='/api/csa/wallet';
 export const ALLOWED_ORIGINS=Object.freeze([
@@ -55,7 +56,7 @@ export async function verifyInternalRead(request,env,{now=Date.now}={}){
  try{const expected=await guardMac(env.REQUEST_GUARD_SECRET,await internalMessage(request,timestamp));let different=0;for(let i=0;i<64;i++)different|=proof.charCodeAt(i)^expected.charCodeAt(i);return different===0;}catch{return false;}
 }
 export function callbackExempt(path,method,env={}){
- if(method!=='POST')return false;if(path===CALLBACK_PATH)return true;
+ if(method!=='POST')return false;if(path===CALLBACK_PATH||officialCallback(path))return true;
  let extra;try{extra=JSON.parse(env.REQUEST_GUARD_CALLBACK_PATHS||'[]');}catch{return false;}
  return Array.isArray(extra)&&extra.some(item=>typeof item==='string'&&item===path&&/^\/api\/[a-zA-Z0-9/_-]+$/.test(item));
 }

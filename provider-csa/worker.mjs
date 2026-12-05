@@ -10,6 +10,7 @@ import {createWithdrawalBridgeHandler} from './withdrawal-code/durable-bridge.mj
 import {stripPublicPortalLinks} from './nextwin-brand/portal-links.mjs';
 import {providerContact,playerMessages} from './mailbox/provider.mjs';
 import {patchPlayerMailbox} from './mailbox/ui-patch.mjs';
+import {officialWalletPath} from './server/route-contract.mjs';
 const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 export function retiredDashboardScript(path){
@@ -47,6 +48,10 @@ export function installCsa(previous){
   const url=new URL(request.url),path=url.pathname,read=['GET','HEAD'].includes(request.method);
   if(url.hostname==='gate'||path==='/api/csa/security-check')return handleRequestGate(request,env);
   if(env.SECURITY_ENFORCE==='true'&&(path.startsWith('/api/')||/^\/games\//.test(path))){const checked=await handleRequestGate(request,env);if(checked.status!==204)return checked;}
+  if(officialWalletPath(path)){
+   try{return await walletBackend(env,path,request);}
+   catch{return json({status:'ERROR',error:'WALLET_UNAVAILABLE'},503);}
+  }
   if(path==='/_csa/presentation'&&request.method==='POST'){
    const source=await request.text();if(source.length>524288)return json({error:'BODY_TOO_LARGE'},413);
    const target=url.searchParams.get('path'),lobby='/zplay-player-20261119-play-now-r1/lobby.mjs',apps=['/zplay-player-20261119-play-now-r1/player-app.mjs','/assets/agent-reference-v2134.js'];

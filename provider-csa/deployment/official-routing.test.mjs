@@ -1,0 +1,29 @@
+import test from'node:test';import assert from'node:assert/strict';
+import{installStudioGames}from'./primary-wallet-wrapper.mjs';
+import{OFFICIAL_CALLBACK_ACTIONS,OFFICIAL_CLIENT_PATHS}from'../server/route-contract.mjs';
+import{callbackExempt}from'../security/gate.mjs';
+import{walletBackend}from'../wallet-backend.mjs';
+test('exact official callbacks delegate signed raw body, headers and Request without the bodyless native guard',async()=>{
+ for(const path of[...Object.keys(OFFICIAL_CALLBACK_ACTIONS),...OFFICIAL_CLIENT_PATHS]){
+  let delegated;const request=new Request('https://play.superwinn.net'+path,{method:'POST',headers:{'x-csa-signature':'preserved','content-type':'application/json'},body:' { "raw": 1 }\n'});
+  const app=installStudioGames({fetch(){throw Error('Original wallet must not process official callback');}});
+  assert.equal(await(await app.fetch(request,{PORTAL:'player',STUDIO_GAMES:{fetch:r=>{delegated=r;return new Response('official');}}},{})).text(),'official');
+  assert.equal(delegated,request);assert.equal(delegated.headers.get('x-csa-signature'),'preserved');assert.equal(await delegated.text(),' { "raw": 1 }\n');
+ }
+});
+test('only named callback POSTs are exempt from browser checks; backend still requires HMAC',()=>{
+ for(const path of Object.keys(OFFICIAL_CALLBACK_ACTIONS)){assert(callbackExempt(path,'POST'));assert(!callbackExempt(path,'GET'));assert(!callbackExempt(path+'/extra','POST'));}
+ for(const path of OFFICIAL_CLIENT_PATHS)assert(!callbackExempt(path,'POST'));
+});
+test('historical outcome endpoints cannot run any native fetch or provider callback',async()=>{
+ const app=installStudioGames({fetch(){throw Error('Historical engine reached');}});
+ for(const path of['/api/spin','/api/slots/spin','/api/slots/gamble','/api/remaining20/demo/1','/api/jetx/bet','/api/internal-games/play','/api/library/spin']){
+  const r=await app.fetch(new Request('https://play.superwinn.net'+path,{method:'POST',body:'{}'}),{PORTAL:'player',STUDIO_GAMES:{fetch(){throw Error('Native engine reached');}}},{});assert.equal(r.status,410);
+ }
+});
+test('wallet backend admits only exact shared routes and retains raw signed bytes',async()=>{
+ for(const path of Object.keys(OFFICIAL_CALLBACK_ACTIONS)){
+  const result=await walletBackend({CSA_WALLET_ORIGIN:'https://wallet.example'},path,{method:'POST',headers:{'x-csa-signature':'exact'},body:'raw'},async request=>{assert.equal(request.url,'https://wallet.example'+path);assert.equal(request.headers.get('x-csa-signature'),'exact');assert.equal(await request.text(),'raw');return new Response('ok');});assert.equal(await result.text(),'ok');
+ }
+ await assert.rejects(walletBackend({},'/api/wallet/callback/debit/extra'),/WALLET_PATH_NOT_ALLOWED/);
+});

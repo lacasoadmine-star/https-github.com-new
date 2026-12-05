@@ -3,12 +3,22 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test *.test.mjs",
-    "test:postgres": "node --test postgres.test.mjs"
+    "build": "node build-standalone.mjs && node build-express.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --test-concurrency=1 *.test.mjs",
+    "test:postgres": "node --test postgres.test.mjs",
+    "test:official": "node --test official-http.test.mjs",
+    "start": "node --env-file=.env start.mjs"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "pg": "8.23.1",
+    "libphonenumber-js": "1.12.29"
   },
   "devDependencies": {
-    "esbuild": "0.25.12",
-    "libphonenumber-js": "1.12.29",
-    "pg": "8.23.1"
+    "typescript": "5.9.3",
+    "@types/node": "22.19.0",
+    "@types/express": "5.0.5",
+    "esbuild": "0.25.12"
   }
 }

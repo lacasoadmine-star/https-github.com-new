@@ -1,22 +1,30 @@
 import { CALLBACK_PATH, PROFILE_PATH, readBody, verifySignature, validateMessage, response, fail } from './contract.mjs';
 import { createCsaPostgresStore } from './postgres.mjs';
+import {OFFICIAL_CALLBACK_ACTIONS,OFFICIAL_CLIENT_PATHS,officialCallback} from './route-contract.mjs';
+import {officialMovement,officialResponse} from './official-contract.mjs';
 
 export function createCsaWalletHandler({ store, keyId, secret, origin, now = Date.now, onError = () => {} } = {}) {
   if (!store || typeof store.apply !== 'function' || typeof store.profile !== 'function') throw Error('CSA_STORE_REQUIRED');
   const report = error => { try { onError({ event: 'csa_request_failed', code: error?.code || 'INTERNAL_ERROR' }); } catch {} };
   async function handle(request) {
     const path = new URL(request.url).pathname;
-    if (path !== CALLBACK_PATH && path !== PROFILE_PATH) return null;
-    if (path === CALLBACK_PATH) {
+    if (path !== CALLBACK_PATH && path !== PROFILE_PATH&&!officialCallback(path)&&!OFFICIAL_CLIENT_PATHS.includes(path)) return null;
+    if(OFFICIAL_CLIENT_PATHS.includes(path)){
+      if(request.method!=='GET')return response({status:'ERROR',error:'METHOD_NOT_ALLOWED'},405);
+      try{return response(await store.clientBalance(request));}catch(error){report(error);return response({status:'ERROR',error:['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(error.code)?'PLAYER_LOGIN_REQUIRED':'WALLET_UNAVAILABLE'},error.status||503);}
+    }
+    if (path === CALLBACK_PATH||officialCallback(path)) {
+      const strict=officialCallback(path),invalid=(error,status)=>strict?response({status:'ERROR',error},status):response({status:'ERROR'});
       // Provider contract uses HTTP200 for accepted, refused and failed legs.
-      if (request.method !== 'POST') return response({ status: 'ERROR' });
+      if (request.method !== 'POST') return invalid('METHOD_NOT_ALLOWED',405);
       try {
         if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type') || '')) fail('JSON_REQUIRED');
         const raw = await readBody(request);
         if (!verifySignature(request.headers, raw, { keyId, secret, now })) fail('INVALID_SIGNATURE', 401);
         let parsed; try { parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw)); } catch { fail('INVALID_JSON'); }
+        if(strict){const {message,options}=officialMovement(parsed,OFFICIAL_CALLBACK_ACTIONS[path]);const result=await store.apply(message,options);return response(officialResponse(result,message.round_id,OFFICIAL_CALLBACK_ACTIONS[path],message.amount),result.status==='INSUFFICIENT_FUNDS'?409:200);}
         return response(await store.apply(validateMessage(parsed)));
-      } catch (error) { report(error); return response({ status: 'ERROR' }); }
+      } catch (error) { report(error);const code=error?.code||'WALLET_UNAVAILABLE';return invalid(code,error?.status||503); }
     }
     try {
       if (!['GET', 'POST'].includes(request.method)) return response({ error: 'METHOD_NOT_ALLOWED' }, 405);

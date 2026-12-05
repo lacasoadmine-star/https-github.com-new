@@ -1,0 +1,22 @@
+{
+  "schema": "official-wallet-http-qa-v1",
+  "passed": 14,
+  "cases": [
+    "valid debit and provider credit return only safe fields and preserve double entry",
+    "insufficient balance is stable across replay, even after a later provider payout",
+    "twenty concurrent duplicate callbacks move money exactly once",
+    "distinct concurrent debits never overspend or create a negative balance",
+    "idempotent response uses current balance; conflicting payload reusing a key is rejected",
+    "rollback/cancel reverses the exact successful debit once, with its own receipt",
+    "rollback rejects nonexistent, refused, mismatched and cross-player originals",
+    "reversing a credit cannot overdraw a player; a retry retains the refused outcome",
+    "invalid HMAC, wrong key, expired, future and tampered requests mutate nothing",
+    "strict ETB positive minor units and required identity/transaction/round fields",
+    "blocked account refuses new movements but matching accepted replays remain readable",
+    "authenticated client balance/status has no ledger/contact/secret fields",
+    "journal and both ledgers are immutable; the schema migration can run twice",
+    "raw JSON bytes and signed action are preserved, body limits and compression fail closed"
+  ],
+  "productionDatabaseUsed": false,
+  "productionWagers": 0
+}

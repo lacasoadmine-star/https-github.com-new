@@ -1,4 +1,6 @@
 // Keep the large historical module package intact. Presentation work runs on its service binding.
+import {officialWalletPath} from './server/route-contract.mjs';
+import {nativeOutcomePath} from './official-only.mjs';
 const portalOrigins=Object.freeze({player:'https://superwin-player.apdiy61.workers.dev',agent:'https://superwin-agent.apdiy61.workers.dev'});
 const portalAliases=Object.freeze({
  player:Object.freeze(['https://superwinn.net','https://www.superwinn.net','https://play.superwinn.net']),
@@ -32,6 +34,8 @@ export function brandedPortalRedirect(request,portal){
 export function installStudioGames(previous){
  return {...previous,async fetch(request,env,ctx){
   const path=new URL(request.url).pathname,service=env.STUDIO_GAMES;
+  if(env.PORTAL==='player'&&nativeOutcomePath(path))return Response.json({status:'ERROR',error:'OFFICIAL_PROVIDER_REQUIRED'},{status:410,headers:{'cache-control':'private, no-store'}});
+  if(env.PORTAL==='player'&&officialWalletPath(path))return service.fetch(request);
   if(/^\/api\/(?:agent-withdrawal-(?:request|lookup|settle)|withdrawal-code-ticket)$/.test(path)||env.PORTAL==='player'&&(/^\/api\/(?:history$|csa\/)/.test(path)||/^\/(?:csa-assets-r[23]\/|games\/csa_|provider-games(?:\/|$))/.test(path)))return service.fetch(request);
   const canonical=canonicalPortalRequest(request,env.PORTAL);
   if(path==='/'||/^\/(api|games)\//.test(path)){

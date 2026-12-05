@@ -15,7 +15,7 @@
     "replaying an applied transaction answers with the current balance rather than historical balanceAfter",
     "changed amount/type/player/currency cannot reuse an applied transaction ID",
     "negative, fractional, overflowing amounts and unmapped players reject before any transfer",
-    "blocked player rejects new debits while accepted replays and legitimate outstanding credits settle",
+    "blocked player rejects every new movement while accepted replays stay idempotent",
     "house reserve refusal rolls back all money/journal changes and can later retry the same credit",
     "journal failure after transfer rolls back canonical debit, credit, transfers and ledger",
     "signed HTTP callback produces a balanced canonical transaction; altered/expired/future signatures return HTTP200 ERROR",

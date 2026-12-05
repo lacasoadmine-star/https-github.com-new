@@ -19,8 +19,8 @@ export const SQL = Object.freeze({
  SELECT (SELECT count(*) FROM d)::int debited,(SELECT count(*) FROM cr)::int credited,
  (SELECT count(*) FROM t)::int transferred,(SELECT count(*) FROM l)::int ledger_entries`,
   journal: `INSERT INTO sw_csa.transactions(account_id,transaction_id,player_id,currency,user_id,movement_type,
- amount_minor,fingerprint,rollback,reason,round_id,game_id,result_status,transfer_id,balance_after)
- VALUES($1,$2,$3,$4,$5,$6,$7::bigint,$8,$9,$10,$11,$12,$13,$14,$15::bigint)`,
+ amount_minor,fingerprint,rollback,reason,round_id,game_id,result_status,transfer_id,balance_after,balance_before,entry_type,original_transaction_id)
+ VALUES($1,$2,$3,$4,$5,$6,$7::bigint,$8,$9,$10,$11,$12,$13,$14,$15::bigint,$16::bigint,$17,$18)`,
 });
 const hash = text => createHash('sha256').update(text).digest('hex');
 export function createCsaPostgresStore({ pool, accountId, authenticate, houseWalletId = 'house', now = Date.now, acquireTimeoutMs = 1000, transactionTimeoutMs = 6000 } = {}) {
@@ -95,10 +95,14 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
         ...(details.country ? { country: details.country } : {}), mapped: register || old.rowCount === 1 };
     });
   }
-  async function apply(input) {
-    const message = validateMessage(input), requestFingerprint = fingerprint(message);
+  async function apply(input, options = {}) {
+    const cancelling=input?.type==='rollback',originalId=options.originalTransactionId||null;
+    let message=validateMessage(cancelling?{...input,type:'debit',rollback:true}:input);
+    if(options.strict&&(!Number.isSafeInteger(message.amount)||message.amount<=0||!message.round_id))fail('INVALID_OFFICIAL_MOVEMENT');
+    if(cancelling&&(typeof originalId!=='string'||!originalId||originalId.length>256||originalId===message.transaction_id))fail('ORIGINAL_TRANSACTION_REQUIRED');
+    const requestFingerprint=cancelling?hash(JSON.stringify({...message,type:'rollback',original_transaction_id:originalId})):fingerprint(message);
     return transaction(async client => {
-      if (message.type !== 'balance') await client.query(SQL.lockTransaction, [JSON.stringify(['csa', accountId, message.transaction_id])]);
+      if (message.type !== 'balance') for(const key of [...new Set([message.transaction_id,...(originalId?[originalId]:[])])].sort())await client.query(SQL.lockTransaction, [JSON.stringify(['csa', accountId, key])]);
       const mapped = await client.query(SQL.mapping, [accountId, message.player_id, message.currency]);
       if (mapped.rowCount !== 1 || mapped.rows[0].role !== 'player') fail('PLAYER_UNKNOWN', 404);
       const mapping = mapped.rows[0], userId = mapping.user_id;
@@ -107,6 +111,7 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
       if (locked.rowCount !== 2) fail('CANONICAL_WALLET_MISSING', 503);
       const player = locked.rows.find(row => row.id === userId), house = locked.rows.find(row => row.id === houseWalletId);
       if (!player || !house) fail('CANONICAL_WALLET_MISSING', 503);
+      safeBalance(house.balance);
       const balance = safeBalance(player.balance), active = mapping.enabled && mapping.status === 'active';
       if (message.type === 'balance') {
         if (!active) fail('PLAYER_BLOCKED', 403);
@@ -118,7 +123,14 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
         // Already accepted credits/debits remain replayable after a block.
         return { status: old.rows[0].result_status, balance };
       }
-      if (message.type === 'debit' && !active) fail('PLAYER_BLOCKED', 403);
+      if (!active) fail('PLAYER_BLOCKED', 403);
+      if(cancelling){
+        const source=await client.query('SELECT user_id,player_id,currency,round_id,amount_minor,movement_type,rollback,result_status FROM sw_csa.transactions WHERE account_id=$1 AND transaction_id=$2',[accountId,originalId]);
+        const original=source.rows[0];if(!original)fail('ORIGINAL_TRANSACTION_NOT_FOUND',409);
+        if(original.result_status!=='OK'||original.rollback||original.user_id!==userId||original.player_id!==message.player_id||original.currency!==message.currency||original.round_id!==message.round_id||BigInt(original.amount_minor)!==BigInt(message.amount))fail('ROLLBACK_REFERENCE_CONFLICT',409);
+        const reversed=await client.query("SELECT transaction_id FROM sw_csa.transactions WHERE account_id=$1 AND original_transaction_id=$2 AND result_status='OK'",[accountId,originalId]);if(reversed.rowCount)fail('TRANSACTION_ALREADY_ROLLED_BACK',409);
+        message={...message,type:original.movement_type==='debit'?'credit':'debit'};
+      }
       const amount = BigInt(message.amount), before = BigInt(player.balance);
       let status = 'OK', after = before, tid = null;
       if (message.type === 'debit' && before < amount) status = 'INSUFFICIENT_FUNDS';
@@ -126,6 +138,7 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
         after = message.type === 'debit' ? before - amount : before + amount;
         safeBalance(after);
         if (message.type === 'credit' && BigInt(house.balance) < amount) fail('HOUSE_RESERVE_INSUFFICIENT', 503);
+        safeBalance(message.type==='debit'?BigInt(house.balance)+amount:BigInt(house.balance)-amount);
         tid = transferId(accountId, message.transaction_id);
         const debit = message.type === 'debit', transferred = await client.query(SQL.transfer,
           [debit ? userId : houseWalletId, debit ? houseWalletId : userId, amount.toString(), tid, debit ? 'bet' : 'win', userId]);
@@ -133,9 +146,10 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
         if (!counts || counts.debited !== 1 || counts.credited !== 1 || counts.transferred !== 1 || counts.ledger_entries !== 2) fail('CANONICAL_TRANSFER_FAILED', 503);
       }
       await client.query(SQL.journal, [accountId, message.transaction_id, message.player_id, message.currency, userId, message.type,
-        message.amount.toString(), requestFingerprint, message.rollback, message.reason, message.round_id, message.game_id, status, tid, after.toString()]);
+        message.amount.toString(), requestFingerprint, message.rollback, message.reason, message.round_id, message.game_id, status, tid, after.toString(),before.toString(),options.strict?(message.rollback?'ROLLBACK':message.type.toUpperCase()):null,originalId]);
       return { status, balance: safeBalance(after) };
     });
   }
-  return Object.freeze({ apply, profile, transaction });
+  async function clientBalance(request){return transaction(async client=>{const userId=await authenticatePlayer(request,client,true);const result=await client.query('SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR SHARE',[userId]);if(result.rowCount!==1)fail('WALLET_NOT_CONFIGURED',503);return{status:'OK',balance:safeBalance(result.rows[0].balance)};});}
+  return Object.freeze({ apply, profile, clientBalance, transaction });
 }
