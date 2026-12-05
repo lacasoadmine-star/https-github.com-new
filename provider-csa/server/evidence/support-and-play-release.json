@@ -1,0 +1,89 @@
+{
+  "verifiedAt": "2026-12-05T04:30:33.713589+00:00",
+  "deployments": {
+    "publicPlayerWorker": "bd63bc9f-5aa2-4078-a288-90220471e55b",
+    "agentWorker": "c3eb70bc-d95b-49fc-b18e-744e1ad40cbf",
+    "providerWorker": "86fb5ba9-f6d5-4293-a023-d1816104528f",
+    "supportWorker": "9e9f9c12-38dd-4ea1-8e6b-c46515d10917",
+    "nativeRailway": "f45ab273-9d6e-4812-84e5-7f72eb0bccce",
+    "walletRailway": "72bcff1a-6501-488f-8917-506012c79953"
+  },
+  "public": {
+    "playerUrl": "https://nextwin.superwinn.net/?signed_out=1",
+    "dashboardStatus": 200,
+    "retiredDashboardStatus": 410,
+    "retiredGameDocumentStatus": 410,
+    "retainedMachineConfigStatus": 200,
+    "paymentOperationsGuestShell": 200,
+    "paymentOperationsGuestState": "Sign in to the Agent system to continue.",
+    "releaseCbeAccountConfigured": true,
+    "checkEtConnectivityStatus": 200
+  },
+  "telegram": {
+    "bot": "NEXTwinbet_both_24_7_bot",
+    "supportChat": "Nextwinsupportofficail",
+    "telegramContactPage": 200,
+    "miniApp": "https://nextwin.superwinn.net/?signed_out=1",
+    "registeredCommands": 15,
+    "webhookConfigured": true,
+    "receivesCallbackQueries": true,
+    "scheduledModel": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "syntheticModelResponseSaved": "DONE",
+    "sentToCustomerAsTest": false
+  },
+  "officialPlay": {
+    "game": "Multihot5",
+    "playTaps": 1,
+    "loginVisible": true,
+    "returnPath": "/games/csa_58069",
+    "elapsedToLoginMs": 3777,
+    "navigation": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/games/csa_58069",
+        "status": 303
+      },
+      {
+        "path": "/",
+        "status": 200
+      }
+    ]
+  },
+  "localPostgresSpinTest": {
+    "scope": "Isolated PostgreSQL, local HTTP, one birr per round",
+    "rounds": 1000,
+    "wins": 45,
+    "losses": 955,
+    "medianMs": 5.86,
+    "p95Ms": 10.68,
+    "balancesReconciled": true
+  },
+  "tests": {
+    "backendPassed": 148,
+    "edgePassed": 90,
+    "ownerAndAgentMobileAndDesktopFinanceCases": 6,
+    "btMobileTabsByRole": {
+      "owner": 9,
+      "authorizedAgent": 4
+    },
+    "duplicateReceiptsAndConcurrentSettlementTested": true,
+    "nativeStartupQaPassed": true
+  },
+  "boundaries": {
+    "authenticatedPaidProviderSpinObserved": false,
+    "realBankTransferSubmitted": false,
+    "ownerCreditIssuedAsTest": false,
+    "telegramMessageDeliveredToCustomerAsTest": false
+  },
+  "verify": [
+    "node provider-csa/qa/verify-public-play.mjs",
+    "npm --prefix provider-csa/server run build",
+    "npm --prefix provider-csa/server run typecheck",
+    "NEXTWIN_NATIVE_QA_MODULE=/workspace/recovery/canonical-agent-support-module.private.mjs npm --prefix provider-csa/server test",
+    "node provider-csa/owner-funding/qa/bt-management-browser.mjs",
+    "node --test provider-csa/*.test.mjs provider-csa/client/*.test.mjs provider-csa/deployment/*.test.mjs provider-csa/support-assistant/*.test.mjs provider-csa/owner-funding/*.test.mjs"
+  ]
+}
