@@ -1,0 +1,289 @@
+{
+  "cloudflare": {
+    "superwin-studio-provider": {
+      "version": "06c9ed3f-6ce8-4198-8f92-635a82cd3c54",
+      "traffic": 100,
+      "modules": 20,
+      "bindings": 16
+    },
+    "nextwin-support-assistant": {
+      "version": "31f0f0d8-8387-4797-a634-3c406ec659ee",
+      "traffic": 100,
+      "modules": 1,
+      "bindings": 2
+    }
+  },
+  "telegram": {
+    "bot": "NEXTwinbet_both_24_7_bot",
+    "menuUrl": "https://nextwin.superwinn.net/?view=games",
+    "commands": 15
+  },
+  "walletRelease": "82473e44-8e5c-4cca-a8f6-760e6ec070af",
+  "walletCommit": "d5c7c37c76096e322a31058704958ed6f08a76be",
+  "botCommit": "f6a8347ba4f8e753f193ad51e92f06cd63a42b80",
+  "nativeRelease": "0323919d-983f-4006-b522-70647f0c7b98",
+  "verifiedAt": "2026-12-05T05:20:48.383958+00:00",
+  "publicHealth": {
+    "portal": 200,
+    "operations": 200,
+    "matchingApplicationHtml": true,
+    "guestSpinStatus": 401,
+    "retired": 410,
+    "wallet": 200,
+    "walletReady": true,
+    "localEngineReady": true
+  },
+  "officialPlay": {
+    "game": "Multihot5",
+    "playTaps": 1,
+    "loginVisible": true,
+    "returnPath": "/games/csa_58069",
+    "elapsedToLoginMs": 2907,
+    "navigation": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/games/csa_58069",
+        "status": 303
+      },
+      {
+        "path": "/",
+        "status": 200
+      }
+    ]
+  },
+  "localGuestLink": {
+    "gamesPage": 200,
+    "localGameLink": true,
+    "localPage": "/operations",
+    "signInResumesLocalGame": true,
+    "newSoundAndSettlementCode": true
+  },
+  "gameButtonHitTests": [
+    {
+      "width": 320,
+      "height": 568,
+      "hit": true,
+      "hitClass": "restored-sheet-play",
+      "playTop": 492.609375,
+      "playBottom": 546,
+      "sheetScrollWidth": 318,
+      "sheetWidth": 318,
+      "docScrollWidth": 320,
+      "screen": 320,
+      "openSheets": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "hit": true,
+      "hitClass": "restored-sheet-play",
+      "playTop": 768.609375,
+      "playBottom": 822,
+      "sheetScrollWidth": 388,
+      "sheetWidth": 388,
+      "docScrollWidth": 390,
+      "screen": 390,
+      "openSheets": 1
+    },
+    {
+      "width": 740,
+      "height": 360,
+      "hit": true,
+      "hitClass": "restored-sheet-play",
+      "playTop": 263.40625,
+      "playBottom": 316.796875,
+      "sheetScrollWidth": 618,
+      "sheetWidth": 618,
+      "docScrollWidth": 740,
+      "screen": 740,
+      "openSheets": 1
+    }
+  ],
+  "isolatedSpinSample": {
+    "scope": "Loopback HTTP with isolated PostgreSQL",
+    "rounds": 1000,
+    "stakeEtb": 1,
+    "wins": 38,
+    "losses": 962,
+    "grossPayoutEtb": 912,
+    "netPlayerChangeEtb": -88,
+    "observedRtpPercent": 91.2,
+    "theoreticalRtpPercent": 96,
+    "medianMs": 5.39,
+    "p95Ms": 8.28,
+    "reconciledEveryRound": true,
+    "observations": [
+      {
+        "rounds": 10,
+        "actualWins": 1,
+        "actualLosses": 9,
+        "expectedWins": 0.4,
+        "central95PercentWinInterval": [
+          0,
+          2
+        ]
+      },
+      {
+        "rounds": 20,
+        "actualWins": 1,
+        "actualLosses": 19,
+        "expectedWins": 0.8,
+        "central95PercentWinInterval": [
+          0,
+          3
+        ]
+      },
+      {
+        "rounds": 30,
+        "actualWins": 1,
+        "actualLosses": 29,
+        "expectedWins": 1.2,
+        "central95PercentWinInterval": [
+          0,
+          4
+        ]
+      },
+      {
+        "rounds": 40,
+        "actualWins": 1,
+        "actualLosses": 39,
+        "expectedWins": 1.6,
+        "central95PercentWinInterval": [
+          0,
+          4
+        ]
+      },
+      {
+        "rounds": 50,
+        "actualWins": 2,
+        "actualLosses": 48,
+        "expectedWins": 2,
+        "central95PercentWinInterval": [
+          0,
+          5
+        ]
+      },
+      {
+        "rounds": 100,
+        "actualWins": 2,
+        "actualLosses": 98,
+        "expectedWins": 4,
+        "central95PercentWinInterval": [
+          1,
+          8
+        ]
+      },
+      {
+        "rounds": 200,
+        "actualWins": 7,
+        "actualLosses": 193,
+        "expectedWins": 8,
+        "central95PercentWinInterval": [
+          3,
+          14
+        ]
+      },
+      {
+        "rounds": 300,
+        "actualWins": 9,
+        "actualLosses": 291,
+        "expectedWins": 12,
+        "central95PercentWinInterval": [
+          6,
+          19
+        ]
+      },
+      {
+        "rounds": 1000,
+        "actualWins": 38,
+        "actualLosses": 962,
+        "expectedWins": 40,
+        "central95PercentWinInterval": [
+          28,
+          53
+        ]
+      }
+    ]
+  },
+  "tests": {
+    "backend": 148,
+    "edgeAndPresentation": 118,
+    "browserWidths": [
+      320,
+      390,
+      1280
+    ]
+  },
+  "officialCatalogue": {
+    "at": "2026-12-05T05:10:46.351Z",
+    "method": "GET",
+    "path": "/v1/games",
+    "status": 200,
+    "gameCount": 8669,
+    "catalogueFields": [
+      "category",
+      "demo",
+      "featured",
+      "game_id",
+      "images",
+      "mobile",
+      "name",
+      "new",
+      "studio",
+      "studio_logo",
+      "studio_name"
+    ],
+    "exposedMathFields": [],
+    "documentedSessionFields": [
+      "player_id",
+      "game_id",
+      "currency",
+      "email",
+      "phone",
+      "country",
+      "lang",
+      "device",
+      "return_url"
+    ],
+    "documentedOddsConfiguration": false,
+    "productionMutations": 0
+  },
+  "productionPaidRoundVerified": false,
+  "agentSignInWidths": [
+    {
+      "width": 320,
+      "documentWidth": 320,
+      "visibleIconWidths": [
+        32,
+        18
+      ]
+    },
+    {
+      "width": 390,
+      "documentWidth": 390,
+      "visibleIconWidths": [
+        32,
+        18
+      ]
+    },
+    {
+      "width": 768,
+      "documentWidth": 753,
+      "visibleIconWidths": [
+        32,
+        18
+      ]
+    },
+    {
+      "width": 1280,
+      "documentWidth": 1265,
+      "visibleIconWidths": [
+        32,
+        18
+      ]
+    }
+  ]
+}

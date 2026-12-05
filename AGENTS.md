@@ -1,8 +1,8 @@
 # Current player, agent, payment and support deployment
 
-Public Player and Telegram Mini App use https://nextwin.superwinn.net/?signed_out=1. The long superwin-player.apdiy61.workers.dev dashboard documents return HTTP 410. Machine endpoints still serve the existing provider integrations. The human support chat is @Nextwinsupportofficail. The player bot is @NEXTwinbet_both_24_7_bot.
+Public Player and Telegram Mini App use https://nextwin.superwinn.net/?view=games. The long superwin-player.apdiy61.workers.dev dashboard documents return HTTP 410. Machine endpoints still serve the existing provider integrations. The human support chat is @Nextwinsupportofficail. The player bot is @NEXTwinbet_both_24_7_bot.
 
-The active original native API uses the guarded, pinned build 0160abb383f1a5dd99e851ee6ab2e8520260b16b. The wallet uses b9fbeb33abda0eb965a535f421e176387d49641c. The provider Worker uses the Play fix in d491ae27c3378610eaec1be316a76416c54f8b78. For the complete deployment IDs, tests and limitations, see provider-csa/server/evidence/support-and-play-release.json.
+The native API runs f6a8347ba4f8e753f193ad51e92f06cd63a42b80. The wallet runs d5c7c37c76096e322a31058704958ed6f08a76be. Live deployment IDs and readbacks are in provider-csa/server/evidence/games-entry-spin-release.json. The local game accepts a 1 ETB stake. The official catalogue and session contract do not expose a per-title minimum bet, reel speed, or payout-policy override.
 
 Owner configures receiving accounts and commission plans. Verified bank deposits require an authorized accept/reject decision. Default accrual rates are 8% for deposits and 5% for withdrawals. Keep local game probabilities independent of traffic. Only the official provider settles official game outcomes. The release used a single synthetic question to confirm the private scheduled support consumer, without a customer recipient. No historic funding command should be replayed on restarts.
 
