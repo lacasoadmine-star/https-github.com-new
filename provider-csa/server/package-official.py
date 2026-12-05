@@ -9,7 +9,7 @@ import zipfile
 root = Path(__file__).resolve().parent
 output = Path(sys.argv[1] if len(sys.argv) > 1 else '/workspace/artifacts/official-games-wallet')
 output.mkdir(parents=True, exist_ok=True)
-files = '''.env.example package.json package-lock.json tsconfig.json OFFICIAL-GAMES.md DEPLOYMENT.md
+files = '''.env.example package.json package-lock.json tsconfig.json OFFICIAL-GAMES.md DEPLOYMENT.md wallet.mjs express-server.mjs
 ATOMIC-IMPLEMENTATION.md local-schema.sql local-bootstrap.sql local-engine.mjs local-routes.mjs index.html server.js
 dashboard-contract.mjs dashboard-overview.mjs dashboard-overview.test.mjs local-engine.test.mjs verify-curl.sh
 canonical-bootstrap.sql migration.sql schema.sql contract.mjs contacts.mjs handler.mjs postgres.mjs
@@ -21,7 +21,8 @@ contacts.test.mjs postgres.test.mjs official-http.test.mjs standalone.test.mjs s
 release/csa-wallet-standalone-r1.tsx release/standalone-pin.json release/official-app.mjs
 release/express-server.mjs release/csa-wallet-r1.mjs release/pin.json
 evidence/official-http-results.json evidence/postgres-results.json evidence/official-live.json evidence/official-release.json evidence/official-dashboard-live.json
-evidence/dashboard-overview-qa.json evidence/local-atomic-qa.json evidence/atomic-browser-qa.json'''.split()
+evidence/dashboard-overview-qa.json evidence/local-atomic-qa.json evidence/atomic-browser-qa.json
+evidence/atomic-production-live.json evidence/atomic-release.json'''.split()
 for name in files:
     target = output / name
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -34,7 +35,7 @@ Create the additional disposable test databases with:
 and `docker compose -f compose.test.yml exec postgres createdb -U postgres lacaso_credit_qa`.
 Then `npm ci && npm run build && npm run typecheck && npm test`. The local-engine and
 overview suites create their own additional test databases on this local server. Stop it with
-`docker compose -f compose.test.yml down`. Existing production applies only migration.sql.
+`docker compose -f compose.test.yml down`. Existing production applies migration.sql and additive local-schema.sql.
 ''')
 (output / 'compose.test.yml').write_text('''services:
   postgres:

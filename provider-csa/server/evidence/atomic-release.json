@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "62f12a0b5c0380ba52d61542b6885d6cc9112a6a",
+  "edgeSourceCommit": "9ac8388f12c03b02c7cca1fd4f23d6d79b6aa2b5",
+  "agent": {
+    "script": "superwin-agent",
+    "versionId": "60298c52-2eac-446b-9df7-7637da27a404",
+    "number": 57,
+    "deploymentId": "b6c6d1c8-0858-4d1f-8033-f4e118ee57ae",
+    "moduleCount": 11,
+    "verifiedUnchangedOriginalModules": 8,
+    "traffic": 100
+  },
+  "player": {
+    "script": "superwin-player",
+    "number": 501,
+    "versionId": "a194d010-d6ea-4e9f-ad04-e297aa01506e",
+    "deploymentId": "7edd52aa-3679-4204-9f7e-d5db419006f4",
+    "traffic": 100,
+    "moduleCount": 438,
+    "unchangedModules": 437,
+    "unchangedModuleHash": "76c11d0cc773f86ed1d72b2b6156058fd38eef8875c9dc264d0b514033686df3",
+    "staticAssetsRetained": true,
+    "doNamespacesRetained": true,
+    "bindingsRetained": true
+  },
+  "providerUnchanged": {
+    "version": 56,
+    "id": "3b497e38-d407-4711-928c-d07e33a00023"
+  },
+  "productionVerificationMutations": 0,
+  "railway": {
+    "serviceId": "ff396b0b-c86b-410f-9bfc-d9288605b41a",
+    "deploymentId": "f40798ca-ad5e-45e8-8830-2cc2634c2b04",
+    "status": "SUCCESS",
+    "sourceCommit": "62f12a0b5c0380ba52d61542b6885d6cc9112a6a"
+  },
+  "checks": {
+    "backend": 135,
+    "edge": 68,
+    "browserViewports": [
+      320,
+      390,
+      1280
+    ],
+    "nativeAdminReactWidths": [
+      390,
+      1280
+    ],
+    "productionPaidNativePlayVerified": false,
+    "productionCashPaidVerified": false
+  },
+  "staticAssetRetentionReference": "https://developers.cloudflare.com/workers/static-assets/direct-upload/"
+}

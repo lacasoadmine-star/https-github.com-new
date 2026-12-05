@@ -1,0 +1,160 @@
+{
+  "at": "2026-12-05T02:23:30.798Z",
+  "productionFinancialMutations": 0,
+  "authenticatedNativePaidGameplayVerified": false,
+  "actualCashPaymentVerified": false,
+  "checks": [
+    {
+      "origin": "https://play.superwinn.net",
+      "operations": 200,
+      "anonymousRequests": [
+        {
+          "path": "/api/local/session",
+          "status": 401
+        },
+        {
+          "path": "/api/local/metrics",
+          "status": 401
+        },
+        {
+          "path": "/api/dashboard/overview",
+          "status": 401
+        },
+        {
+          "path": "/api/local/spin",
+          "status": 401
+        },
+        {
+          "path": "/api/withdrawals",
+          "status": 401
+        },
+        {
+          "path": "/api/official/callback/debit",
+          "status": 401
+        }
+      ],
+      "noPageErrors": true
+    },
+    {
+      "origin": "https://nextwin.superwinn.net",
+      "operations": 200,
+      "anonymousRequests": [
+        {
+          "path": "/api/local/session",
+          "status": 401
+        },
+        {
+          "path": "/api/local/metrics",
+          "status": 401
+        },
+        {
+          "path": "/api/dashboard/overview",
+          "status": 401
+        },
+        {
+          "path": "/api/local/spin",
+          "status": 401
+        },
+        {
+          "path": "/api/withdrawals",
+          "status": 401
+        },
+        {
+          "path": "/api/official/callback/debit",
+          "status": 401
+        }
+      ],
+      "noPageErrors": true
+    },
+    {
+      "origin": "https://superwin-player.apdiy61.workers.dev",
+      "operations": 200,
+      "anonymousRequests": [
+        {
+          "path": "/api/local/session",
+          "status": 401
+        },
+        {
+          "path": "/api/local/metrics",
+          "status": 401
+        },
+        {
+          "path": "/api/dashboard/overview",
+          "status": 401
+        },
+        {
+          "path": "/api/local/spin",
+          "status": 401
+        },
+        {
+          "path": "/api/withdrawals",
+          "status": 401
+        },
+        {
+          "path": "/api/official/callback/debit",
+          "status": 401
+        }
+      ],
+      "noPageErrors": true
+    },
+    {
+      "origin": "https://agentsystem.superwinn.net",
+      "operations": 200,
+      "anonymousRequests": [
+        {
+          "path": "/api/local/session",
+          "status": 401
+        },
+        {
+          "path": "/api/local/metrics",
+          "status": 401
+        },
+        {
+          "path": "/api/dashboard/overview",
+          "status": 401
+        },
+        {
+          "path": "/api/local/spin",
+          "status": 401
+        },
+        {
+          "path": "/api/withdrawals",
+          "status": 401
+        },
+        {
+          "path": "/api/official/callback/debit",
+          "status": 401
+        }
+      ],
+      "noPageErrors": true
+    }
+  ],
+  "health": {
+    "service": "superwin-csa-wallet",
+    "walletReady": true,
+    "currency": "ETB",
+    "localEngineReady": true
+  },
+  "actualPostgresOverview": {
+    "status": 200,
+    "officialSource": "OFFICIAL_PROVIDER",
+    "localSource": "LOCAL_ATOMIC",
+    "localMode": "ACTUAL_LOCAL_ROUNDS",
+    "benchmarkTargetOnly": true,
+    "legacyWithdrawalRead": true,
+    "finalOfficialWinCountsFabricated": false
+  },
+  "nativeAgentBundle": {
+    "status": 200,
+    "overviewMarkerCount": 1,
+    "originalOwnerFundingRetained": true
+  },
+  "guestNativeGame": {
+    "route": "/games/csa_58069",
+    "finalPath": "/",
+    "bodyLength": 1777,
+    "hasLogin": true,
+    "hasPlay": true,
+    "providerFrame": 0
+  }
+}
