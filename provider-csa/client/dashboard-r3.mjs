@@ -104,7 +104,6 @@ export function createDashboard({createCard,openDetails:originalDetails,getFavor
  function updateHomeLink(){const link=[...document.querySelectorAll('footer a')].find(n=>{try{const u=new URL(n.href);return u.protocol==='https:'&&u.hostname==='t.me'&&u.pathname.length>1;}catch{return false;}});if(link){homeTelegram.href=link.href;homeTelegram.target='_blank';homeTelegram.rel='noopener noreferrer';homeTelegram.hidden=false;}}
  const tabs=el('div','csa-view-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Game collection');
  for(const[value,label]of[['all','ALL GAMES'],['mine','MY GAMES']]){const b=button('',label,()=>{view=value;startQuery();});b.dataset.csaView=value;b.setAttribute('role','tab');b.id='csa-tab-'+value;b.setAttribute('aria-controls','csa-collection');tabs.append(b);}root.append(tabs);
- const localGame=el('a','csa-local-game','Nextwin Local · From 1 ETB');localGame.href='/operations#local-game';root.append(localGame);
  const collection=el('div','csa-collection');collection.id='csa-collection';collection.setAttribute('role','tabpanel');root.append(collection);
  const discover=el('div','csa-discover');collection.append(discover);
  const hero=el('section','csa-hero csa-hero-placeholder');hero.setAttribute('aria-label','Discover games');const track=el('div','csa-hero-track');hero.append(track);
