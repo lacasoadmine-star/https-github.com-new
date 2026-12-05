@@ -107,7 +107,7 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
     await c.query('SAVEPOINT local_reserve_coverage');
     try{await c.query("UPDATE sw_rebuild.wallets SET balance=balance-$1::bigint WHERE id='house'",[maxNetPayout.toString()]);}
     catch{localFail('HOUSE_RESERVE_UNAVAILABLE',503);}
-    await c.query('ROLLBACK TO SAVEPOINT local_reserve_coverage');await c.query('RELEASE SAVEPOINT local_reserve_coverage');
+    await c.query('ROLLBACK TO SAVEPOINT local_reserve_coverage; RELEASE SAVEPOINT local_reserve_coverage');
     const rounds=[];let balance=b[u.id];
     for(let i=0;i<count;i++){
      const roundId=randomUUID(),result=computeLocalOutcome(bet.toString()),win=BigInt(result.winAmount);

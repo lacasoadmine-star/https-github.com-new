@@ -15,7 +15,7 @@ try{for(const site of (live?['https://nextwin.superwinn.net','https://play.super
  const context=await browser.newContext({viewport:{width,height:900},isMobile:width<700,hasTouch:true}),page=await context.newPage(),errors=[],navigations=[],writes=[];lastPage=page;
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{const u=new URL(r.url());if(u.origin===site){if(r.isNavigationRequest()&&r.frame()===page.mainFrame()&&u.pathname.startsWith('/games/'))navigations.push(u.pathname);if(r.method()==='POST'&&u.pathname.startsWith('/api/'))writes.push(u.pathname);}});
  if(!live)await context.route('**/*',async r=>{const u=new URL(r.request().url());if(u.origin!==site)return r.continue();
-  if(u.pathname==='/'){const response=await r.fetch(),body=(await response.text()).replace(/dashboard-r3\.(mjs|css)\?v=[^"'<>]+/g,'dashboard-r3.$1?v=video-touch-20261205-r1').replace(/withdrawal\.css\?v=[^"'<>]+/g,'withdrawal.css?v=video-touch-20261205-r1');return r.fulfill({response,body});}
+  if(u.pathname==='/'){const response=await r.fetch(),body=(await response.text()).replace(/dashboard-r3\.(mjs|css)\?v=[^"'<>]+/g,'dashboard-r3.$1?v=games-entry-20261205-r2').replace(/withdrawal\.css\?v=[^"'<>]+/g,'withdrawal.css?v=video-touch-20261205-r1');return r.fulfill({response,body});}
   if(u.pathname==='/zplay-player-20261119-play-now-r1/lobby.mjs')return r.fulfill({contentType:'text/javascript',body:lobby});
   if(u.pathname==='/zplay-player-20261119-play-now-r1/player-app.mjs')return r.fulfill({contentType:'text/javascript',body:native});
   if(u.pathname.startsWith('/csa-assets-r3/')){const a=assets[u.pathname.slice('/csa-assets-r3/'.length)];if(a)return r.fulfill({contentType:a.type,body:a.body});}return r.continue();

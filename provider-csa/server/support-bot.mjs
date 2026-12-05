@@ -2,7 +2,7 @@ import {swCleanSupportText,swAnswerQueue,swDeliverSupportAnswer} from './support
 // Runs inside the original canonical API. Private chat identity comes only from
 // its existing, expiring, website-generated Telegram linking token.
 export const SUPPORT_ORIGIN='https://nextwin.superwinn.net';
-export const SUPPORT_URL=SUPPORT_ORIGIN+'/?signed_out=1';
+export const SUPPORT_URL=SUPPORT_ORIGIN+'/?view=games';
 export const SUPPORT_CHAT_URL='https://t.me/Nextwinsupportofficail';
 export const SUPPORT_COMMANDS=[['start','Open menu'],['play','Browse games'],['casino','Open casino'],['deposit','Telebirr and CBE Birr'],['withdraw','Withdrawal and cash code'],['balance','Your linked wallet'],['transactions','Your transactions'],['bets','Your recent bets'],['profile','Your linked account'],['language','Choose language'],['promotions','Published promotions'],['subscribe','Subscribe to promotions'],['unsubscribe','Stop promotions'],['support','Contact support on Telegram'],['help','Get support']];
 export function supportIntent(text){

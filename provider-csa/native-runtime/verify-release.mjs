@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 
 // Verify the effective Railway configuration before the existing launcher runs.
-const digest = '036d24a0f3c861386a7b89ea2321871e93bb065d880725883c13b9c4d0c26ec2';
+const digest = '259d9152e82589700460b42fcb9522717b54fa3bfaaca341dc88af90dc2ba9f7';
 const parts = [1, 2, 3, 4].map(index => process.env['SW_SERVER_' + index]);
 if (parts.some(part => !part)) throw new Error('Native release source is incomplete');
 const source = gunzipSync(Buffer.from(parts.join(''), 'base64'));

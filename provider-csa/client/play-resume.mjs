@@ -1,6 +1,6 @@
 // Continue an intended game launch after an authenticated Player login; no wallet changes.
 const returnTo = new URL(location.href).searchParams.get('return_to') || '';
-if (/^\/games\/csa_[a-z0-9_-]{1,64}\/?$/.test(returnTo)) {
+if (returnTo === '/operations#local-game' || /^\/games\/csa_[a-z0-9_-]{1,64}\/?$/.test(returnTo)) {
   let finished = false, checking = false, prompted = false, loginPresent = false;
   let observer = null, startupTimer = null;
   const scheduled = new Set();

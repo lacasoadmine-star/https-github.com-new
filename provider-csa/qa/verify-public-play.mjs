@@ -4,9 +4,9 @@ const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sa
 try{
  const p=await b.newPage({viewport:{width:390,height:844},ignoreHTTPSErrors:true,hasTouch:true});
  const nav=[];p.on('response',r=>{if(r.request().isNavigationRequest()&&r.frame()===p.mainFrame()){const u=new URL(r.url());nav.push({path:u.pathname,status:r.status()});}});
- await p.goto('https://nextwin.superwinn.net/?signed_out=1',{waitUntil:'domcontentloaded'});
+ await p.goto('https://nextwin.superwinn.net/?view=games',{waitUntil:'domcontentloaded'});
  assert.equal(await p.getByRole('link',{name:'Support chat',exact:true}).first().getAttribute('href'),'https://t.me/Nextwinsupportofficail');
- await p.getByRole('button',{name:'GAMES',exact:true}).first().tap();
+ await p.getByRole('link',{name:'Nextwin Local · From 1 ETB',exact:true}).first().waitFor();
  const search=p.locator('input[type=search]:visible').first();if(await search.count())await search.fill('Multihot5');
  const tile=p.getByRole('button',{name:/Multihot5/i}).first();
  if(!await p.locator('a[href="/games/csa_58069"]:visible').count()){

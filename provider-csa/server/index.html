@@ -4,15 +4,16 @@
 :root{color-scheme:dark;font:16px system-ui;background:#071422;color:#e9f4f6}*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}a{color:#48dbbc}h1{margin:0}h2{font-size:1.15rem}section{background:#102438;border:1px solid #284357;border-radius:16px;padding:20px;margin-top:18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.grid section{margin-top:0}button,input,select{font:inherit;min-height:46px;border-radius:9px;padding:10px 14px;border:1px solid #52707b;background:#092033;color:inherit}button{cursor:pointer;background:#37cfb2;color:#032a27;font-weight:650;touch-action:manipulation}button:disabled{opacity:.55;cursor:wait}label{display:grid;gap:7px;margin:14px 0}input{width:100%}small,.muted{color:#b7cbd3}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#06121d;padding:12px;border-radius:9px}p{line-height:1.5}.actions{display:flex;flex-wrap:wrap;gap:10px}#notice{min-height:24px}dl{display:grid;grid-template-columns:1fr auto;gap:12px}dt,dd{margin:0}dd{text-align:right}details{margin-top:15px}summary{cursor:pointer}output{display:block;margin-top:12px;overflow-wrap:anywhere}@media(prefers-reduced-motion:no-preference){button{transition:background .1s,transform .1s}button:active{transform:scale(.98)}}
 </style></head><body><main>
 <header><h1>Nextwin</h1><a href="/?view=games">Official games</a><button id="refresh">Refresh live data</button></header>
+<a id="signIn" href="/?view=games&amp;return_to=%2Foperations%23local-game" hidden>Sign in to play</a>
 <p id="notice" role="status" aria-live="polite"></p>
 <section><h2>Benchmark · Target only</h2><p>4% WIN / 96% LOSS · 24× gross payout, including the stake · 96% theoretical RTP.</p><small>Actual outcomes vary. This benchmark does not control official provider games. Local play is a separate, explicitly named game using your existing ETB wallet. Minimum stake: 1 ETB.</small></section>
-<section><h2>Live figures</h2><div id="metrics" class="grid" aria-live="polite"></div><details id="official"><summary>Administrator overview</summary><label>Reporting period<select id="period"><option value="day">Daily</option><option value="month">Monthly</option></select></label><div id="overview"></div></details></section>
+<section><h2>Live figures</h2><div id="metrics" class="grid" aria-live="polite"></div><details id="official" hidden><summary>Administrator overview</summary><label>Reporting period<select id="period"><option value="day">Daily</option><option value="month">Monthly</option></select></label><div id="overview"></div></details></section>
 <div class="grid">
-<section><h2>Local game</h2><p>Nextwin Local · 4% win probability · 24× gross payout on a win.</p><form id="spin"><label>Stake (ETB)<input name="bet" inputmode="decimal" value="1" required></label><button>Play local game</button></form><output id="spinResult"></output><small>One request key is retained after a network interruption. Retry submits the same action.</small></section>
-<section><h2>Withdraw ETB</h2><p>Funds are reserved immediately. Your deposit agent closes the withdrawal after confirming cash payment.</p><form id="withdraw"><label>Amount (ETB)<input name="amount" inputmode="decimal" min="200" required></label><button>Request withdrawal</button></form><output id="withdrawResult"></output>
+<section id="local-game" hidden><h2>Local game</h2><p>Nextwin Local · 4% win probability · 24× gross payout on a win.</p><form id="spin"><label>Stake (ETB)<input name="bet" inputmode="decimal" value="1" required></label><button>Play local game</button></form><label><span><input type="checkbox" id="spinSound" style="width:auto;min-height:auto"> Sound</span></label><output id="spinResult"></output><small>One request key is retained after a network interruption. Retry submits the same action.</small></section>
+<section hidden><h2>Withdraw ETB</h2><p>Funds are reserved immediately. Your deposit agent closes the withdrawal after confirming cash payment.</p><form id="withdraw"><label>Amount (ETB)<input name="amount" inputmode="decimal" min="200" required></label><button>Request withdrawal</button></form><output id="withdrawResult"></output>
 <div class="actions"><button id="withdrawStatus" hidden>Check status</button><button id="withdrawCancel" hidden>Cancel and refund</button></div></section>
-<section><h2>Agent payment confirmation</h2><form id="settle"><label>Withdrawal ID<input name="id" required autocomplete="off"></label><label>Withdrawal code<input name="code" required autocomplete="off"></label><label><span><input name="paid" type="checkbox" style="width:auto;min-height:auto" required> Cash has been paid to this player</span></label><button>Confirm payment and close</button></form><output id="settleResult"></output></section>
-<section><h2>Simulation · No wallet changes</h2><form id="simulate"><label>Rounds<input name="count" type="number" min="1" max="10000" value="100" required></label><button>Run dry simulation</button></form><output id="simulationResult"></output></section>
+<section hidden><h2>Agent payment confirmation</h2><form id="settle"><label>Withdrawal ID<input name="id" required autocomplete="off"></label><label>Withdrawal code<input name="code" required autocomplete="off"></label><label><span><input name="paid" type="checkbox" style="width:auto;min-height:auto" required> Cash has been paid to this player</span></label><button>Confirm payment and close</button></form><output id="settleResult"></output></section>
+<section hidden><h2>Simulation · No wallet changes</h2><form id="simulate"><label>Rounds<input name="count" type="number" min="1" max="10000" value="100" required></label><button>Run dry simulation</button></form><output id="simulationResult"></output></section>
 </div></main><script>
 'use strict';
 const $=id=>document.getElementById(id),money=v=>{const n=BigInt(v),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';};
@@ -21,13 +22,67 @@ async function api(path,body){const controller=new AbortController(),timer=setTi
 function line(parent,label,value){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;parent.append(dt,dd);}
 function card(parent,title,entries){const s=document.createElement('section'),h=document.createElement('h2'),dl=document.createElement('dl');h.textContent=title;s.append(h,dl);for(const[k,v]of entries)line(dl,k,v);parent.append(s);}
 let loadSequence=0;
-async function refresh(){const seq=++loadSequence;$('notice').textContent='Loading live data…';try{const who=await api('/api/local/session');if(seq!==loadSequence)return;const player=who.role==='player',admin=['owner','admin'].includes(who.role);$('spin').closest('section').hidden=!player;$('withdraw').closest('section').hidden=!player;$('settle').closest('section').hidden=!['owner','agent','cashier'].includes(who.role);$('simulate').closest('section').hidden=!player&&!admin;$('official').hidden=!admin;if(!player&&!admin){$('metrics').replaceChildren();card($('metrics'),'Your wallet',[['Balance',money(who.balance)]]);$('notice').textContent='Agent account · Live';return;}const d=await api('/api/local/metrics');if(seq!==loadSequence)return;const a=d.actual;$('metrics').replaceChildren();card($('metrics'),'Actual local rounds',[['Completed rounds',a.rounds],['Wins',a.wins],['Losses',a.losses],['Total stakes',money(a.totalBetsMinor)],['Total payouts',money(a.totalPayoutsMinor)],...a.observedLossGapsBetweenWins.map(g=>[g.losses+' losses between wins',g.occurrences+' observed'])]);const w=d.withdrawals.byStatus;card($('metrics'),'Atomic withdrawals',Object.entries(w).map(([k,v])=>[k,v.count+' · '+money(v.amountMinor)]));$('notice').textContent='Live · '+new Date().toLocaleTimeString();try{const o=await api('/api/dashboard/overview?period='+$('period').value);if(seq!==loadSequence)return;const b=o.officialBackend;$('overview').replaceChildren();card($('overview'),'Official provider · observed financial movements',[['Bet movements',b.debitMovementCount],['Payout movements',b.creditMovementCount],['Gross bets',money(b.grossBetsMinor)],['Gross payouts',money(b.grossPayoutsMinor)],['Net GGR movement',money(b.netGgrMovementMinor)]]);const p=document.createElement('p');p.textContent='Final official win/loss counts require provider round closure; payout callbacks are not winning-round counts.';$('overview').append(p);}catch(e){$('official').hidden=e.status===403||e.status===401;}}catch(e){if(seq===loadSequence)$('notice').textContent=e.status===401?'Sign in using your existing Nextwin account, then return to this page.':e.message;}}
+async function refresh(){const seq=++loadSequence;$('notice').textContent='Loading live data…';try{const who=await api('/api/local/session');if(seq!==loadSequence)return;$('signIn').hidden=true;const player=who.role==='player',admin=['owner','admin'].includes(who.role);$('spin').closest('section').hidden=!player;$('withdraw').closest('section').hidden=!player;$('settle').closest('section').hidden=!['owner','agent','cashier'].includes(who.role);$('simulate').closest('section').hidden=!player&&!admin;$('official').hidden=!admin;if(!player&&!admin){$('metrics').replaceChildren();card($('metrics'),'Your wallet',[['Balance',money(who.balance)]]);$('notice').textContent='Agent account · Live';return;}const d=await api('/api/local/metrics');if(seq!==loadSequence)return;const a=d.actual;$('metrics').replaceChildren();card($('metrics'),'Actual local rounds',[['Completed rounds',a.rounds],['Wins',a.wins],['Losses',a.losses],['Total stakes',money(a.totalBetsMinor)],['Total payouts',money(a.totalPayoutsMinor)],...a.observedLossGapsBetweenWins.map(g=>[g.losses+' losses between wins',g.occurrences+' observed'])]);const w=d.withdrawals.byStatus;card($('metrics'),'Atomic withdrawals',Object.entries(w).map(([k,v])=>[k,v.count+' · '+money(v.amountMinor)]));$('notice').textContent='Live · '+new Date().toLocaleTimeString();if(!admin)return;try{const o=await api('/api/dashboard/overview?period='+$('period').value);if(seq!==loadSequence)return;const b=o.officialBackend;$('overview').replaceChildren();card($('overview'),'Official provider · observed financial movements',[['Bet movements',b.debitMovementCount],['Payout movements',b.creditMovementCount],['Gross bets',money(b.grossBetsMinor)],['Gross payouts',money(b.grossPayoutsMinor)],['Net GGR movement',money(b.netGgrMovementMinor)]]);const p=document.createElement('p');p.textContent='Final official win/loss counts require provider round closure; payout callbacks are not winning-round counts.';$('overview').append(p);}catch(e){if(seq===loadSequence)$('official').hidden=e.status===403||e.status===401;}}catch(e){if(seq!==loadSequence)return;if(e.status===401){$('signIn').hidden=false;for(const id of ['spin','withdraw','settle','simulate'])$(id).closest('section').hidden=true;$('official').hidden=true;$('metrics').replaceChildren();} $('notice').textContent=e.status===401?'Sign in using your existing Nextwin account, then return to this page.':e.message;}}
 function intent(name,payload){const k='nextwin-intent-'+name,old=JSON.parse(sessionStorage.getItem(k)||'null'),fingerprint=JSON.stringify(payload);if(old&&old.fingerprint!==fingerprint)throw Error('Retry the pending request with the same values before starting a different request.');const saved=old||{fingerprint,body:{...payload,idempotencyKey:crypto.randomUUID()}};sessionStorage.setItem(k,JSON.stringify(saved));return saved.body;}
 function clearIntent(name){sessionStorage.removeItem('nextwin-intent-'+name);}
-async function submit(form,output,work){const button=form.querySelector('button');button.disabled=true;$(output).textContent='Processing…';try{await work();}catch(e){$(output).textContent=e.message;if([400,415,422].includes(e.status)){if(form.id==='spin')clearIntent('spin');if(form.id==='withdraw')clearIntent('withdrawal');}}finally{button.disabled=form.id==='withdraw'&&!!withdrawalId;}}
+async function submit(form,output,work){const button=form.querySelector('button');if(button.disabled)return;button.disabled=true;$(output).textContent='Processing…';try{await work();}catch(e){$(output).textContent=e.message;if([400,415,422].includes(e.status)){if(form.id==='spin')clearIntent('spin');if(form.id==='withdraw')clearIntent('withdrawal');}}finally{button.disabled=form.id==='withdraw'&&!!withdrawalId;}}
 let withdrawalId=sessionStorage.getItem('nextwin-withdrawal-id');
 function controls(){for(const id of['withdrawStatus','withdrawCancel'])$(id).hidden=!withdrawalId;$('withdraw').querySelector('button').disabled=!!withdrawalId;}
-$('spin').onsubmit=e=>{e.preventDefault();submit(e.target,'spinResult',async()=>{const d=await api('/api/local/spin',intent('spin',{currency:'ETB',betAmount:toMinor(e.target.bet.value)}));clearIntent('spin');$('spinResult').textContent=d.outcome+' · Payout '+money(d.winAmount)+' · Balance after round '+money(d.balance);await refresh();});};
+let spinRefreshRunning=false;
+let spinRefreshPending=false;
+async function refreshAfterSpin(){
+  if(spinRefreshRunning){
+    spinRefreshPending=true;
+    ++loadSequence;
+    return;
+  }
+  spinRefreshRunning=true;
+  try{
+    do{
+      spinRefreshPending=false;
+      await refresh();
+    }while(spinRefreshPending);
+  }finally{
+    spinRefreshRunning=false;
+  }
+}
+let spinAudio;
+function enableSpinAudio(){
+  if(!$('spinSound').checked)return;
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)return;
+    spinAudio??=new Audio();
+    if(spinAudio.state!=='running')void spinAudio.resume().catch(()=>{});
+  }catch{}
+}
+function soundSettledSpin(outcome){
+  if(!$('spinSound').checked||spinAudio?.state!=='running')return;
+  try{
+    const oscillator=spinAudio.createOscillator(),volume=spinAudio.createGain(),now=spinAudio.currentTime;
+    oscillator.frequency.value=outcome==='WIN'?660:330;
+    volume.gain.setValueAtTime(0.06,now);
+    volume.gain.exponentialRampToValueAtTime(0.001,now+0.085);
+    oscillator.connect(volume).connect(spinAudio.destination);
+    oscillator.start(now);
+    oscillator.stop(now+0.09);
+  }catch{}
+}
+$('spinSound').onchange=enableSpinAudio;
+$('spin').onsubmit=event=>{
+  event.preventDefault();
+  const form=event.target;
+  submit(form,'spinResult',async()=>{
+    const betAmount=toMinor(form.bet.value);
+    if(BigInt(betAmount)<100n)throw Error('Minimum stake is 1 ETB.');
+    enableSpinAudio();
+    const result=await api('/api/local/spin',intent('spin',{currency:'ETB',betAmount}));
+    clearIntent('spin');
+    $('spinResult').textContent=result.outcome+' · Payout '+money(result.winAmount)+' · Balance after round '+money(result.balance);
+    soundSettledSpin(result.outcome);
+    void refreshAfterSpin();
+  });
+};
 $('withdraw').onsubmit=e=>{e.preventDefault();submit(e.target,'withdrawResult',async()=>{const d=await api('/api/withdrawals',intent('withdrawal',{operation:'request',currency:'ETB',amount:toMinor(e.target.amount.value)}));clearIntent('withdrawal');withdrawalId=d.id;sessionStorage.setItem('nextwin-withdrawal-id',d.id);$('withdrawResult').textContent=d.status+' · '+d.id+' · Code '+d.withdrawalCode+' · Agent '+d.agentId;controls();await refresh();});};
 for(const[button,operation]of[['withdrawStatus','status'],['withdrawCancel','cancel']])$(button).onclick=async()=>{const b=$(button);b.disabled=true;try{const d=await api('/api/withdrawals',{operation,id:withdrawalId});$('withdrawResult').textContent=d.status+' · '+d.id+(d.withdrawalCode?' · Code '+d.withdrawalCode:'')+(d.closedAt?' · Closed '+d.closedAt:'');if(d.status!=='PENDING'){withdrawalId=null;sessionStorage.removeItem('nextwin-withdrawal-id');controls();}await refresh();}catch(e){$('withdrawResult').textContent=e.message;}finally{b.disabled=false;}};
 $('settle').onsubmit=e=>{e.preventDefault();submit(e.target,'settleResult',async()=>{const d=await api('/api/withdrawals',{operation:'settle',id:e.target.elements.namedItem('id').value.trim(),code:e.target.code.value.trim(),confirmCashPaid:e.target.paid.checked});$('settleResult').textContent=d.status+' · '+d.id+' · Closed '+d.closedAt;await refresh();});};

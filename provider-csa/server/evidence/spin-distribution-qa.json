@@ -1,0 +1,106 @@
+{
+  "scope": "Loopback HTTP with isolated PostgreSQL",
+  "rounds": 1000,
+  "stakeEtb": 1,
+  "wins": 42,
+  "losses": 958,
+  "grossPayoutEtb": 1008,
+  "netPlayerChangeEtb": 8,
+  "observedRtpPercent": 100.8,
+  "theoreticalRtpPercent": 96,
+  "medianMs": 5.66,
+  "p95Ms": 9.61,
+  "reconciledEveryRound": true,
+  "observations": [
+    {
+      "rounds": 10,
+      "actualWins": 1,
+      "actualLosses": 9,
+      "expectedWins": 0.4,
+      "central95PercentWinInterval": [
+        0,
+        2
+      ]
+    },
+    {
+      "rounds": 20,
+      "actualWins": 1,
+      "actualLosses": 19,
+      "expectedWins": 0.8,
+      "central95PercentWinInterval": [
+        0,
+        3
+      ]
+    },
+    {
+      "rounds": 30,
+      "actualWins": 1,
+      "actualLosses": 29,
+      "expectedWins": 1.2,
+      "central95PercentWinInterval": [
+        0,
+        4
+      ]
+    },
+    {
+      "rounds": 40,
+      "actualWins": 1,
+      "actualLosses": 39,
+      "expectedWins": 1.6,
+      "central95PercentWinInterval": [
+        0,
+        4
+      ]
+    },
+    {
+      "rounds": 50,
+      "actualWins": 1,
+      "actualLosses": 49,
+      "expectedWins": 2,
+      "central95PercentWinInterval": [
+        0,
+        5
+      ]
+    },
+    {
+      "rounds": 100,
+      "actualWins": 3,
+      "actualLosses": 97,
+      "expectedWins": 4,
+      "central95PercentWinInterval": [
+        1,
+        8
+      ]
+    },
+    {
+      "rounds": 200,
+      "actualWins": 7,
+      "actualLosses": 193,
+      "expectedWins": 8,
+      "central95PercentWinInterval": [
+        3,
+        14
+      ]
+    },
+    {
+      "rounds": 300,
+      "actualWins": 10,
+      "actualLosses": 290,
+      "expectedWins": 12,
+      "central95PercentWinInterval": [
+        6,
+        19
+      ]
+    },
+    {
+      "rounds": 1000,
+      "actualWins": 42,
+      "actualLosses": 958,
+      "expectedWins": 40,
+      "central95PercentWinInterval": [
+        28,
+        53
+      ]
+    }
+  ]
+}
