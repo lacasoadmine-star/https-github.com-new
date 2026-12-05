@@ -2,11 +2,11 @@
 // dialog, account/session handling and financial routes remain unchanged.
 const IMPORT="import {games, CATALOG_RELEASE} from './catalog-data.mjs';";
 const SOURCE_MARKER='// CSA_EXISTING_DASHBOARD_R3';
-const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=games-entry-20261205-r2';
+const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=dashboard-clean-20261205-r1';
 import {createLikeButton,preparePlayLink} from '/csa-assets-r3/preferences.mjs?v=one-play-20261204-r2';
 ${SOURCE_MARKER}
 const CATALOG_RELEASE='csa-original-studios-fast-v1';
-const dashboardStyle=document.createElement('link');dashboardStyle.rel='stylesheet';dashboardStyle.href='/csa-assets-r3/dashboard-r3.css?v=games-entry-20261205-r2';dashboardStyle.dataset.csaDashboard='fast-v1';document.head.append(dashboardStyle);
+const dashboardStyle=document.createElement('link');dashboardStyle.rel='stylesheet';dashboardStyle.href='/csa-assets-r3/dashboard-r3.css?v=dashboard-clean-20261205-r1';dashboardStyle.dataset.csaDashboard='fast-v1';document.head.append(dashboardStyle);
 document.documentElement.classList.add('csa-dashboard-r3');
 const games=[];`;
 
@@ -41,6 +41,10 @@ function createCatalogue(){
  return dashboard.element;
 }
 `);
- result=replaceOnce(result,'style.remove();root?.remove();shortcut?.remove();','style.remove();dashboardStyle.remove();dashboard?.dispose();root?.remove();shortcut?.remove();');
+ // The Games tab already opens the catalogue. Omit the old duplicate link on Home.
+ result=replaceBetween(result," const main=document.querySelector('.player-main');\n if(main){\n  const current=main.querySelector('#'+shortcutId);"," if(new URL(location.href).searchParams.get('view')",'');
+ result=replaceOnce(result,",shortcutId='zplay-live-shortcut'",'');
+ result=replaceOnce(result,',shortcut=null;',';');
+ result=replaceOnce(result,'style.remove();root?.remove();shortcut?.remove();','style.remove();dashboardStyle.remove();dashboard?.dispose();root?.remove();');
  return result;
 }

@@ -1,3 +1,4 @@
+import {patchAgentRoleUi,agentRoleCss} from './agent-role-ui.mjs';
 import {patchOwnerFundingUi} from './ui-patch.mjs';
 import {patchAgentFinanceUi,agentMobileCss} from './agent-finance-ui.mjs';
 import {patchOverviewUi}from'./overview-ui-patch.mjs';
@@ -11,6 +12,16 @@ const operationPaths=new Set(['/management','/api/bt-management','/api/agent-ope
 export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
  return {...previous,async fetch(request,env,ctx){
   const url=new URL(request.url);
+  const restricted=url.pathname===DASHBOARD_OVERVIEW_PATH||['/management','/api/bt-management','/operations'].includes(url.pathname)||url.pathname.startsWith('/api/local/');
+  const configWrite=!['GET','HEAD','OPTIONS'].includes(request.method)&&['/api/account-payment-settings','/api/payment-settings','/api/profile','/api/permissions','/api/account-limits','/api/credit-line','/api/commissions','/api/user-status','/api/account-parent','/api/telegram-settings','/api/reserve','/api/tournaments','/api/shops','/api/users'].includes(url.pathname);
+  if(restricted&&url.pathname===DASHBOARD_OVERVIEW_PATH&&request.method!=='GET')return Response.json({error:'METHOD_NOT_ALLOWED'},{status:405});
+  if(restricted||configWrite){
+   if(env.PORTAL!=='agent'||!AGENT_ORIGINS.has(url.origin))return Response.json({error:'NOT_FOUND'},{status:404});
+   const identity=await previous.fetch(new Request(new URL('/api/me',url.origin),{headers:{cookie:request.headers.get('cookie')||'',accept:'application/json'}}),env,ctx);
+   if(!identity.ok)return Response.json({error:'LOGIN_REQUIRED'},{status:identity.status===403?403:401,headers:{'cache-control':'no-store'}});
+   const user=await identity.json().catch(()=>null);
+   if(user?.role!=='owner'||user.status&&user.status!=='active')return Response.json({error:'OWNER_ACCESS_REQUIRED'},{status:403,headers:{'cache-control':'no-store'}});
+  }
   if(url.pathname===PATH||url.pathname===DASHBOARD_OVERVIEW_PATH||operationPaths.has(url.pathname)){
    if(env.PORTAL!=='agent'||!AGENT_ORIGINS.has(url.origin))return Response.json({error:'NOT_FOUND'},{status:404});
    const overview=url.pathname===DASHBOARD_OVERVIEW_PATH,operation=operationPaths.has(url.pathname),getOnly=overview||['/api/agent-operations','/api/bt-management'].includes(url.pathname)&&request.method==='GET'||['/management','/operations','/api/local/metrics','/api/local/session'].includes(url.pathname);
@@ -39,7 +50,7 @@ export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
   if(request.method!=='GET'||response.status!==200||!['/',APP].includes(url.pathname))return response;
   const headers=new Headers(response.headers);for(const key of ['content-length','content-encoding','etag','last-modified'])headers.delete(key);headers.set('cache-control','no-store');headers.set('x-owner-funding','1');
   const source=await response.text();
-  const body=url.pathname===APP?patchAgentFinanceUi(patchOverviewUi(patchOwnerFundingUi(source))):source.replace(/<meta\s+name=[\"']viewport[\"'][^>]*>/i,'<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">').replace('</head>','<style>'+agentMobileCss+'</style></head>').replace(/(\/assets\/agent-reference-v2134\.js)(?:\?[^"']*)?/, '$1?owner-funding=20261205-agent-finance-r1');
+  const body=url.pathname===APP?patchAgentRoleUi(patchAgentFinanceUi(patchOverviewUi(patchOwnerFundingUi(source)))):source.replace(/<meta\s+name=[\"']viewport[\"'][^>]*>/i,'<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">').replace('</head>','<style>'+agentMobileCss+agentRoleCss+'</style></head>').replace(/(\/assets\/agent-reference-v2134\.js)(?:\?[^"']*)?/, '$1?owner-funding=20261205-owner-access-r2');
   return new Response(body,{status:200,headers});
  }};
 }

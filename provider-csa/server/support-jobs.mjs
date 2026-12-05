@@ -27,10 +27,33 @@ export async function swAnswerQueue(request,db,env){
  await c.query("SELECT pg_advisory_xact_lock(hashtextextended($1,0))",['support:'+b.lease]);
  const old=(await c.query('SELECT id,question,language,status FROM sw_support.ai_jobs WHERE lease=$1',[b.lease])).rows[0];if(old)return old.status==='RUNNING'?{id:old.id,question:old.question,language:old.language}:null;
  return(await c.query("UPDATE sw_support.ai_jobs j SET status='RUNNING',lease=$1,updated_at=now() FROM(SELECT id FROM sw_support.ai_jobs WHERE (status='QUEUED' OR status='RUNNING' AND updated_at<now()-interval '90 seconds') AND (chat_id IS NULL OR created_at>now()-interval '30 minutes') ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1) q WHERE j.id=q.id RETURNING j.id,j.question,j.language",[b.lease])).rows[0]||null;
- });return Response.json({job:row},{headers:{'cache-control':'no-store'}});
+ });return Response.json({job:row?await swSupportJobPayload(row,db,env):null},{headers:{'cache-control':'no-store'}});
  }
  if(b.operation!=='finish'||typeof b.id!=='string'||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>1400)return deny(400);
  const r=await db.query("UPDATE sw_support.ai_jobs SET answer=$3,status=CASE WHEN chat_id IS NULL THEN 'DONE' ELSE 'READY' END,updated_at=now() WHERE id=$1 AND lease=$2 AND status='RUNNING' RETURNING id",[b.id,b.lease,b.answer]);if(b.id==='release-check-v1'&&r.rowCount===1)console.log(JSON.stringify({event:'support_model_live_check',answered:true}));return Response.json({saved:r.rowCount===1},{headers:{'cache-control':'no-store'}});
+}
+// Telegram file identifiers and download credentials never leave the native API.
+// The model consumer receives only bounded image bytes and cleaned caption text.
+export async function swSupportJobPayload(job,db,env,{fetcher=fetch,configuration=Vr,decrypt=Qe}={}){
+ if(!job.question.startsWith('[nextwin-photo-v1]'))return job;
+ const fallback={id:job.id,language:job.language,question:'The screenshot could not be opened. Ask the player to type the error or send a smaller screenshot.'};
+ try{
+  const photo=JSON.parse(job.question.slice('[nextwin-photo-v1]'.length));
+  if(!/^[a-zA-Z0-9_-]{10,250}$/.test(photo.fileId)||!Number.isSafeInteger(photo.size)||photo.size<1||photo.size>512000) return fallback;
+  const config=await configuration(db);if(!config?.token||config.username?.toLowerCase()!=='nextwinbet_both_24_7_bot')return fallback;
+  const token=decrypt(config.token,env);
+  const response=await fetcher('https://api.telegram.org/bot'+token+'/getFile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({file_id:photo.fileId}),redirect:'error',signal:AbortSignal.timeout(8000)});
+  const file=await response.json(),path=file?.result?.file_path;
+  if(!response.ok||file.ok!==true||typeof path!=='string'||path.length>200||path.includes('..')||!/^[a-zA-Z0-9_/.-]+$/.test(path))return fallback;
+  const image=await fetcher('https://api.telegram.org/file/bot'+token+'/'+path,{redirect:'error',signal:AbortSignal.timeout(8000)});
+  if(!image.ok||Number(image.headers.get('content-length'))>512000)return fallback;
+  const reader=image.body?.getReader();if(!reader)return fallback;
+  const chunks=[];let size=0;
+  try{while(true){const{value,done}=await reader.read();if(done)break;size+=value.length;if(size>512000){await reader.cancel();return fallback;}chunks.push(value);}}finally{reader.releaseLock();}
+  const bytes=Buffer.concat(chunks),jpeg=bytes[0]===255&&bytes[1]===216,png=bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71;
+  if(!jpeg&&!png)return fallback;
+  return{id:job.id,language:job.language,question:swCleanSupportText(photo.caption||'Help the player with the visible screenshot.'),image:{mimeType:jpeg?'image/jpeg':'image/png',data:bytes.toString('base64')}};
+ }catch{return fallback;}
 }
 export async function swDeliverSupportAnswer(db,env){
  if(env.SW_CONNECT_TELEGRAM!=='true')return;
