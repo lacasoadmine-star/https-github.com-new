@@ -5,7 +5,23 @@ async function work(env){
  const path='/api/support/jobs';
  const key=await crypto.subtle.importKey('raw',encoder.encode(env.SUPPORT_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
  async function call(body){const t=String(Math.floor(Date.now()/1000)),raw=JSON.stringify(body);const sig=Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,encoder.encode(t+'\n'+path+'\n'+raw))),b=>b.toString(16).padStart(2,'0')).join('');const r=await fetch('https://zplay-rebuild-api-staging.up.railway.app'+path,{method:'POST',headers:{'content-type':'application/json','x-nextwin-time':t,'x-nextwin-signature':sig},body:raw,redirect:'manual',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Support queue HTTP '+r.status);return r.json();}
- for(let n=0;n<8;n++){const lease=crypto.randomUUID(),{job}=await call({operation:'claim',lease});if(!job)return;const answer=await modelAnswer(env,job.language,job.question);await call({operation:'finish',id:job.id,lease,answer});}
+
+ for(let n=0;n<8;n++){
+  const lease=crypto.randomUUID(),{job}=await call({operation:'claim',lease});
+  if(!job)return;
+  let answer;
+  try{answer=await modelAnswer(env,job.language,job.question);}
+  catch(error){
+   if(job.id==='release-check-v1'){
+    // No user text, identifiers or credentials are included in this test record.
+    const code=String(error?.message||'Empty model result').replace(/https?:\/\/\S+|[A-Za-z0-9_-]{24,}/g,' ').replace(/[^a-zA-Z0-9 _./:-]/g,' ').trim().slice(0,150)||'Model unavailable';
+    await call({operation:'canary-error',lease,reason:'MODEL_ERROR:'+code});
+    return;
+   }
+   answer=job.language==='so'?'Caawiyaha hadda ma jawaabi karo. Taabo Support chat si aad ula hadasho @Nextwinsupportofficail.':'Support is available at @Nextwinsupportofficail. Tap Support chat to speak to the team.';
+  }
+  await call({operation:'finish',id:job.id,lease,answer});
+ }
 }
 export default{async scheduled(event,env,ctx){ctx.waitUntil(work(env));},async fetch(request,env){
  if(request.method!=='POST'||new URL(request.url).pathname!=='/answer')return new Response(null,{status:404});

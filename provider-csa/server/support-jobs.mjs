@@ -12,6 +12,15 @@ export async function swAnswerQueue(request,db,env){
  if(!await crypto.subtle.verify('HMAC',key,Uint8Array.from(sig.match(/../g).map(h=>parseInt(h,16))),new TextEncoder().encode(t+'\n/api/support/jobs\n'+raw)))return deny(403);
  let b;try{b=JSON.parse(raw);}catch{return deny(400);}
  if(!b||typeof b.lease!=='string'||!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(b.lease))return deny(400);
+ // A signed release check reads only the fixed synthetic job, which has no recipient.
+ if(b.operation==='canary'){
+  const row=(await db.query("SELECT status, CASE WHEN status='RUNNING' AND answer LIKE 'MODEL_ERROR:%' THEN answer ELSE NULL END AS reason FROM sw_support.ai_jobs WHERE id='release-check-v1' AND chat_id IS NULL")).rows[0];
+  return Response.json({status:row?.status||'MISSING',reason:row?.reason||null},{headers:{'cache-control':'no-store'}});
+ }
+ if(b.operation==='canary-error' && /^MODEL_ERROR:[a-zA-Z0-9 _./:-]{1,150}$/.test(b.reason||'')){
+  await db.query("UPDATE sw_support.ai_jobs SET answer=$2 WHERE id='release-check-v1' AND chat_id IS NULL AND lease=$1 AND status='RUNNING'",[b.lease,b.reason]);
+  return Response.json({ok:true});
+ }
  if(b.operation==='claim'){
  const row=await db.transaction(async c=>{
  await c.query("DELETE FROM sw_support.ai_jobs WHERE created_at<now()-interval '1 day' AND chat_id IS NOT NULL");
