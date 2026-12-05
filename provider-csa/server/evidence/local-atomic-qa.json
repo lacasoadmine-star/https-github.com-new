@@ -1,9 +1,10 @@
 {
-  "at": "2026-12-05T01:52:59.488Z",
+  "at": "2026-12-05T02:12:53.406Z",
   "cases": [
     "health, HTML and auth use mounted live handlers without exposing secrets",
     "one real local spin records one round, correct arithmetic and balanced immutable entries",
     "twenty concurrent same-key spins commit once and return the recorded result",
+    "concurrent account blocking is rechecked under the session/account locks before any accepted spin",
     "insufficient balance, reserve shortage, CSRF and invalid currency cannot mutate state",
     "batch dry run is explicit, defaults on, never writes wallets or game rounds",
     "atomic batches track every round, 24x gross payouts, actual wins/losses and exact money",
@@ -20,7 +21,7 @@
     "dashboard aggregates distinct real local rounds and separate provider movements without fabricating official win counts",
     "ledger/round mutations, blocked account, tampered reservation, amount floor and 24x arithmetic are enforced"
   ],
-  "passed": 18,
+  "passed": 19,
   "runningHttpServer": true,
   "realPostgres": true,
   "productionMoneyMutations": 0,

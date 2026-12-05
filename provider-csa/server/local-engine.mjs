@@ -64,10 +64,10 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
    return await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>{dead=true;c.release(true);reject(Object.assign(Error('ATOMIC_DEADLINE'),{code:'ATOMIC_DEADLINE',status:503}));},6000);})]);
   }catch(e){if(!dead)await c.query('ROLLBACK').catch(()=>{});throw e;}finally{clearTimeout(timer);if(!dead)c.release();}
  }
- async function actor(c,request,roles){
+ async function actor(c,request,roles,locked=false){
   const token=request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];if(!token)localFail('LOGIN_REQUIRED',401);
   const r=await c.query(`SELECT u.id,u.role,u.status FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id
-   WHERE s.token=ANY($1::text[]) AND s.expires>$2`,[[token,hash(token)],now()]);
+   WHERE s.token=ANY($1::text[]) AND s.expires>$2${locked?' FOR SHARE OF s,u':''}`,[[token,hash(token)],now()]);
   if(r.rowCount!==1)localFail('LOGIN_REQUIRED',401);const u=r.rows[0];
   if(u.status!=='active')localFail('ACTIVE_ACCOUNT_REQUIRED',403);if(!roles.includes(u.role))localFail('ROLE_NOT_ALLOWED',403);return u;
  }
@@ -95,9 +95,9 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
   if(batch&&input.dryRun!==false)return tx(async c=>{await actor(c,request,['owner','admin','player']);let wins=0;for(let i=0;i<count;i++)if(computeLocalOutcome(bet.toString()).outcome==='WIN')wins++;
    return {status:'OK',currency:'ETB',moneyUnit:'MINOR',dryRun:true,ledgerWrites:0,rounds:count,wins,losses:count-wins,totalBetsMinor:(bet*BigInt(count)).toString(),totalPayoutsMinor:(bet*24n*BigInt(wins)).toString(),benchmark:{...LOCAL_BENCHMARK,isTargetOnly:true}};},true);
   return tx(async c=>{
-   const u=await actor(c,request,['player']);
+   const u=await actor(c,request,['player'],true);
    // Lock the account row against blocking/deletion before executing a new financial action.
-   const active=await c.query("SELECT id FROM sw_rebuild.users WHERE id=$1 AND status='active' FOR SHARE",[u.id]);if(!active.rowCount)localFail('ACTIVE_ACCOUNT_REQUIRED',403);
+   const active=await c.query("SELECT id FROM sw_rebuild.users WHERE id=$1 AND role=$2 AND status='active' FOR SHARE",[u.id,u.role]);if(!active.rowCount)localFail('ACTIVE_ACCOUNT_REQUIRED',403);
    return receipt(c,u,batch?'BATCH':'SPIN',input,{currency:'ETB',bet:bet.toString(),count},async requestId=>{
     const b=await wallets(c,[u.id,'house']),n=BigInt(count),totalBet=bet*n,maxNetPayout=bet*23n*n;
     if(b[u.id]<totalBet)localFail('INSUFFICIENT_FUNDS',409);
@@ -126,7 +126,7 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
  async function metrics(request){return tx(async c=>{const u=await actor(c,request,['owner','admin','player']),range={from:new Date(0),to:new Date(now()),userId:u.role==='player'?u.id:null};return {status:'OK',currency:'ETB',moneyUnit:'MINOR',actual:await readLocalMetrics(c,range),withdrawals:await readWithdrawalMetrics(c,range),benchmark:{...LOCAL_BENCHMARK,isTargetOnly:true}};},true);}
  async function session(request){return tx(async c=>{const u=await actor(c,request,['player','owner','admin','agent','cashier']),r=await c.query('SELECT balance FROM sw_rebuild.wallets WHERE id=$1',[u.id]);if(r.rowCount!==1)localFail('CANONICAL_WALLET_REQUIRED',503);return {status:'OK',role:u.role,balance:r.rows[0].balance,currency:'ETB',moneyUnit:'MINOR'};},true);}
  async function policySync(request,input){strict(input,['policyVersion']);if(input.policyVersion!==POLICY_VERSION)localFail('UNSUPPORTED_POLICY',422);
-  return tx(async c=>{await actor(c,request,['owner','admin']);const r=await c.query(`INSERT INTO sw_local.player_policies(user_id,policy_version)
+  return tx(async c=>{await actor(c,request,['owner','admin'],true);const r=await c.query(`INSERT INTO sw_local.player_policies(user_id,policy_version)
    SELECT id,$1 FROM sw_rebuild.users WHERE role='player' AND status='active'
    ON CONFLICT(user_id) DO UPDATE SET policy_version=excluded.policy_version,updated_at=now() RETURNING user_id`,[POLICY_VERSION]);
    return {status:'OK',policyVersion:POLICY_VERSION,playersSynced:r.rowCount,uniformPolicy:true,benchmark:{...LOCAL_BENCHMARK,isTargetOnly:true}};});
@@ -150,10 +150,10 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
   strict(input,['operation','idempotencyKey','amount','currency','id','code','confirmCashPaid']);const op=input.operation||'request';
   if(!['request','settle','cancel','status'].includes(op))localFail('INVALID_WITHDRAWAL_OPERATION');
   if(op==='request'){currency(input);minor(input.amount,20000n,100000000n);key(input.idempotencyKey);}
-  else if(typeof input.id!=='string'||!/^[a-f0-9-]{36}$/.test(input.id))localFail('INVALID_WITHDRAWAL_ID');
+  else if(typeof input.id!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(input.id))localFail('INVALID_WITHDRAWAL_ID');
   return tx(async c=>{
-   const u=await actor(c,request,op==='settle'?['owner','agent','cashier']:['player']);
-   const activeActor=await c.query("SELECT id FROM sw_rebuild.users WHERE id=$1 AND status='active' FOR SHARE",[u.id]);if(!activeActor.rowCount)localFail('ACTIVE_ACCOUNT_REQUIRED',403);
+   const u=await actor(c,request,op==='settle'?['owner','agent','cashier']:['player'],true);
+   const activeActor=await c.query("SELECT id FROM sw_rebuild.users WHERE id=$1 AND role=$2 AND status='active' FOR SHARE",[u.id,u.role]);if(!activeActor.rowCount)localFail('ACTIVE_ACCOUNT_REQUIRED',403);
    if(op==='request'){
     const n=minor(input.amount,20000n,100000000n);
     return receipt(c,u,'WITHDRAWAL',input,{currency:'ETB',amount:n.toString()},async requestId=>{
