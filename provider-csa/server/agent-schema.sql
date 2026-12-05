@@ -28,7 +28,8 @@ CREATE OR REPLACE FUNCTION sw_agent.accrue_commission() RETURNS trigger LANGUAGE
 DECLARE kind text; staff sw_rebuild.users%ROWTYPE; owner_key text; policy sw_agent.policies%ROWTYPE; rate integer;
 BEGIN
  IF NEW.created_at < (SELECT activated_at FROM sw_agent.settings WHERE id=1) THEN RETURN NEW; END IF;
- IF NEW.kind='agent_transfer' AND NEW.sender=NEW.actor AND EXISTS(SELECT 1 FROM sw_rebuild.users WHERE id=NEW.recipient AND role='player') THEN kind:='deposit';
+ IF NEW.kind IN('telebirr_deposit','cbebirr_deposit') AND NEW.sender='external-clearing' AND EXISTS(SELECT 1 FROM sw_rebuild.users WHERE id=NEW.recipient AND role='player') THEN kind:='deposit';
+ ELSIF NEW.kind='agent_transfer' AND NEW.sender=NEW.actor AND EXISTS(SELECT 1 FROM sw_rebuild.users WHERE id=NEW.recipient AND role='player') THEN kind:='deposit';
  ELSIF NEW.kind='agent_withdrawal' AND NEW.recipient=NEW.actor AND EXISTS(SELECT 1 FROM sw_rebuild.users WHERE id=NEW.sender AND role='player') THEN kind:='withdrawal';
  ELSIF NEW.kind='agent_cash_withdrawal' AND NEW.recipient=NEW.actor AND NEW.sender='escrow' THEN kind:='withdrawal';
  ELSE RETURN NEW; END IF;

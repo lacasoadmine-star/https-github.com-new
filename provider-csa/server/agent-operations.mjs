@@ -39,11 +39,11 @@ async function savePolicy(c,u,b){
 async function promotion(c,u,b){
  if(u.role!=='owner')fail('OWNER_ONLY',403);keys(b,['operation','message','idempotencyKey']);const id=uuid(b.idempotencyKey);
  if(typeof b.message!=='string'||b.message.trim().length<1||b.message.length>1500)fail('INVALID_PROMOTION');
- const message=b.message.trim();for(const match of message.matchAll(/https?:\/\/[^\s]+/g)){try{if(new URL(match[0]).origin!=='https://nextwin.superwinn.net')fail('PLAYER_LINK_ONLY');}catch(e){if(e.status)throw e;fail('PLAYER_LINK_ONLY');}}
+ const message=b.message.trim();for(const match of message.matchAll(/https?:\/\/[^\s]+/g)){try{if(new URL(match[0]).href!=='https://nextwin.superwinn.net/?signed_out=1')fail('PLAYER_LINK_ONLY');}catch(e){if(e.status)throw e;fail('PLAYER_LINK_ONLY');}}
  await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['promotion:'+id]);const old=(await c.query('SELECT owner_id,message FROM sw_support.campaigns WHERE id=$1',[id])).rows[0];if(old&&(old.owner_id!==u.id||old.message!==message))fail('REQUEST_KEY_CONFLICT',409);
  if(!old){await c.query('INSERT INTO sw_support.campaigns(id,owner_id,message) VALUES($1,$2,$3)',[id,u.id,message]);
  const users=(await c.query("SELECT u.id FROM sw_support.chats c JOIN sw_rebuild.telegram_links l ON l.chat_id=c.chat_id JOIN sw_rebuild.users u ON u.id=l.user_id LEFT JOIN sw_rebuild.notification_preferences p ON p.user_id=u.id WHERE c.promotions=true AND u.role='player' AND u.status='active' AND coalesce(p.muted,false)=false LIMIT 1000")).rows;
- for(const user of users){const notificationId='promotion:'+id+':'+user.id;await c.query('INSERT INTO sw_rebuild.notifications(id,user_id,message) VALUES($1,$2,$3)',[notificationId,user.id,message+'\nhttps://nextwin.superwinn.net/']);await c.query('INSERT INTO sw_support.deliveries(campaign_id,user_id,notification_id) VALUES($1,$2,$3)',[id,user.id,notificationId]);}}
+ for(const user of users){const notificationId='promotion:'+id+':'+user.id;await c.query('INSERT INTO sw_rebuild.notifications(id,user_id,message) VALUES($1,$2,$3)',[notificationId,user.id,message+'\nhttps://nextwin.superwinn.net/?signed_out=1']);await c.query('INSERT INTO sw_support.deliveries(campaign_id,user_id,notification_id) VALUES($1,$2,$3)',[id,user.id,notificationId]);}}
  const count=(await c.query('SELECT count(*)::text total FROM sw_support.deliveries WHERE campaign_id=$1',[id])).rows[0].total;return{status:'PUBLISHED',campaignId:id,queued:count,replayed:!!old};
 }
 async function settle(c,u,b){

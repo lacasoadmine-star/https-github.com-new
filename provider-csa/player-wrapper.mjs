@@ -1,12 +1,12 @@
 // Keep the large historical module package intact. Presentation work runs on its service binding.
 import {officialWalletPath} from './server/route-contract.mjs';
 import {nativeOutcomePath} from './official-only.mjs';
-const portalOrigins=Object.freeze({player:'https://superwin-player.apdiy61.workers.dev',agent:'https://superwin-agent.apdiy61.workers.dev'});
-const portalAliases=Object.freeze({
- player:Object.freeze(['https://superwinn.net','https://www.superwinn.net','https://play.superwinn.net']),
+const portalOrigins=/* @__PURE__ */Object.freeze({player:'https://superwin-player.apdiy61.workers.dev',agent:'https://superwin-agent.apdiy61.workers.dev'});
+const portalAliases=/* @__PURE__ */Object.freeze({
+ player:Object.freeze(['https://nextwin.superwinn.net','https://superwinn.net','https://www.superwinn.net','https://play.superwinn.net']),
  agent:Object.freeze(['https://agent.superwinn.net','https://agentsystem.superwinn.net'])
 });
-const brandedOrigins=Object.freeze({player:'https://superwinn.net',agent:'https://agentsystem.superwinn.net'});
+const brandedOrigins=/* @__PURE__ */Object.freeze({player:'https://superwinn.net',agent:'https://agentsystem.superwinn.net'});
 const atomicPaths=new Set(['/operations','/api/local/spin','/api/local/batch-sim','/api/local/players/policy-sync','/api/local/metrics','/api/local/session','/api/withdrawals','/api/dashboard/overview']);
 export async function atomicBridge(request,env,{fetcher=fetch}={}){
  const url=new URL(request.url),callback=/^\/api\/official\/callback\/(debit|credit|rollback|cancel)$/.test(url.pathname);

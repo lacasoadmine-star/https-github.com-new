@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {prepareMobileMoneySource,PAYMENT_BASELINE_SHA256} from './native-mobile-money-plan.mjs';
+import {patchNativeBt} from './native-bt-plan.mjs';
 import {serializedSupportBot} from './support-bot.mjs';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 export function prepareAgentSupportSource(source){
@@ -16,7 +17,7 @@ export function prepareAgentSupportSource(source){
  ['WHERE t.created_at>=$2 AND u.role=\'player\' AND t.actor=$3', 'WHERE t.created_at>=$2 AND t.created_at<(SELECT activated_at FROM sw_agent.settings WHERE id=1) AND u.role=\'player\' AND t.actor=$3'],
  ["WHERE t.kind='agent_cash_withdrawal' AND t.actor=$1 AND t.created_at>=$2", "WHERE t.kind='agent_cash_withdrawal' AND t.actor=$1 AND t.created_at>=$2 AND t.created_at<(SELECT activated_at FROM sw_agent.settings WHERE id=1)"],
  ["WHERE u.status='active' AND COALESCE(p.muted,false)=false AND n.telegram_sent_at", "WHERE u.status='active' AND COALESCE(p.muted,false)=false AND (n.id NOT LIKE 'promotion:%' OR EXISTS(SELECT 1 FROM sw_support.chats sc WHERE sc.chat_id=t.chat_id AND sc.promotions)) AND n.telegram_sent_at"],
- ['var ps=!1;setInterval', 'try{console.log(JSON.stringify({event:"nextwin_support_configuration",...await swConfigureSupportBot(ne,q)}))}catch{console.log(JSON.stringify({event:"nextwin_support_configuration",configured:false}))}var ps=!1;setInterval'],
+ ['var ps=!1;setInterval', 'try{console.log(JSON.stringify({event:"nextwin_support_configuration",...await swConfigureSupportBot(ne,q)}))}catch{console.log(JSON.stringify({event:"nextwin_support_configuration",configured:false}))}setInterval(()=>swDispatchChannel(ne,q).catch(()=>{}),15000).unref();var ps=!1;setInterval'],
  ['allowed_updates:["message"]' ,'allowed_updates:["message","callback_query"]']
  ];
  for(const[from,to]of patches){if(next.split(from).length!==2)throw Error('NATIVE_SUPPORT_ANCHOR_DRIFT:'+from.slice(0,80));next=next.replace(from,to);}
@@ -25,5 +26,5 @@ export function prepareAgentSupportSource(source){
  next=next.slice(0,shopStart)+newShopQa+next.slice(shopEnd);
  let restored=next.replace(newShopQa,oldShopQa);for(const[from,to]of [...patches].reverse())restored=restored.replace(to,from);restored=restored.replace(serializedSupportBot()+'\nasync function $n(t,e,r){return swSupportWebhook(t,e,r)}',oldBot);
  if(restored!==payments.source)throw Error('NATIVE_SUPPORT_UNRELATED_CHANGE');
- return {source:next,originalSha256:sha(source),preparedSha256:sha(next),changedAnchors:payments.changedAnchors+patches.length+1,officialOutcomesUntouched:true};
+ const bt=patchNativeBt(next);return {source:bt.source,originalSha256:sha(source),preparedSha256:sha(bt.source),changedAnchors:payments.changedAnchors+patches.length+1+bt.changedAnchors,officialOutcomesUntouched:true};
 }

@@ -7,13 +7,13 @@ const ORIGIN='https://superwin-agent.apdiy61.workers.dev';
 const AGENT_ORIGINS=new Set([ORIGIN,'https://agent.superwinn.net','https://agentsystem.superwinn.net']);
 const BACKEND='https://superwin-csa-wallet-runtime-staging.up.railway.app';
 const APP='/assets/agent-reference-v2134.js';
-const operationPaths=new Set(['/api/agent-operations','/operations','/api/local/spin','/api/local/batch-sim','/api/local/players/policy-sync','/api/local/metrics','/api/local/session','/api/withdrawals']);
+const operationPaths=new Set(['/management','/api/bt-management','/api/agent-operations','/operations','/api/local/spin','/api/local/batch-sim','/api/local/players/policy-sync','/api/local/metrics','/api/local/session','/api/withdrawals']);
 export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
  return {...previous,async fetch(request,env,ctx){
   const url=new URL(request.url);
   if(url.pathname===PATH||url.pathname===DASHBOARD_OVERVIEW_PATH||operationPaths.has(url.pathname)){
    if(env.PORTAL!=='agent'||!AGENT_ORIGINS.has(url.origin))return Response.json({error:'NOT_FOUND'},{status:404});
-   const overview=url.pathname===DASHBOARD_OVERVIEW_PATH,operation=operationPaths.has(url.pathname),getOnly=overview||url.pathname==='/api/agent-operations'&&request.method==='GET'||['/operations','/api/local/metrics','/api/local/session'].includes(url.pathname);
+   const overview=url.pathname===DASHBOARD_OVERVIEW_PATH,operation=operationPaths.has(url.pathname),getOnly=overview||['/api/agent-operations','/api/bt-management'].includes(url.pathname)&&request.method==='GET'||['/management','/operations','/api/local/metrics','/api/local/session'].includes(url.pathname);
    if(!(getOnly?['GET']:operation?['POST']:['GET','POST']).includes(request.method))return Response.json({error:'METHOD_NOT_ALLOWED'},{status:405});
    if(request.method==='POST'&&request.headers.get('origin')!==url.origin)return Response.json({error:'ORIGIN_NOT_ALLOWED'},{status:403});
    // Apply the same existing private origin/VPN/rate preflight as all Agent APIs.
@@ -31,7 +31,7 @@ export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
     }
     const response=await fetchBackend(new Request(BACKEND+url.pathname+(overview?url.search:''),{method:request.method,headers:outbound,body,redirect:'manual',signal:AbortSignal.timeout(15000)}));
     if(response.status>=300&&response.status<400)throw Error('FUNDING_BACKEND_REDIRECT');
-    const resultHeaders=new Headers({'content-type':url.pathname==='/operations'?'text/html; charset=utf-8':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'});if(response.headers.has('content-security-policy'))resultHeaders.set('content-security-policy',response.headers.get('content-security-policy'));
+    const resultHeaders=new Headers({'content-type':['/operations','/management'].includes(url.pathname)?'text/html; charset=utf-8':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'});if(response.headers.has('content-security-policy'))resultHeaders.set('content-security-policy',response.headers.get('content-security-policy'));
     return new Response(response.body,{status:response.status,headers:resultHeaders});
    }catch{return Response.json({error:overview?'Overview could not be loaded.':'Credit could not be confirmed. Retry the same request.'},{status:503,headers:{'cache-control':'no-store'}});}
   }

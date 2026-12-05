@@ -1,15 +1,16 @@
 // Runs inside the original canonical API. Private chat identity comes only from
 // its existing, expiring, website-generated Telegram linking token.
 export const SUPPORT_ORIGIN='https://nextwin.superwinn.net';
-export const SUPPORT_COMMANDS=[['start','Open menu'],['play','Browse games'],['deposit','Telebirr and CBE Birr'],['withdraw','Withdrawal and cash code'],['balance','Your linked wallet'],['transactions','Your transactions'],['bets','Your recent bets'],['profile','Your linked account'],['language','Choose language'],['promotions','Published promotions'],['subscribe','Subscribe to promotions'],['unsubscribe','Stop promotions'],['help','Get support']];
+export const SUPPORT_URL=SUPPORT_ORIGIN+'/?signed_out=1';
+export const SUPPORT_COMMANDS=[['start','Open menu'],['play','Browse games'],['casino','Open casino'],['deposit','Telebirr and CBE Birr'],['withdraw','Withdrawal and cash code'],['balance','Your linked wallet'],['transactions','Your transactions'],['bets','Your recent bets'],['profile','Your linked account'],['language','Choose language'],['promotions','Published promotions'],['subscribe','Subscribe to promotions'],['unsubscribe','Stop promotions'],['help','Get support']];
 export function supportIntent(text){
- const s=String(text||'').trim().toLowerCase();const command=s.match(/^\/(\w+)(?:@\w+)?(?:\s|$)/)?.[1];if(command)return command;
+ const s=String(text||'').trim().toLowerCase();const command=s.match(/^\/(\w+)(?:@\w+)?(?:\s|$)/)?.[1];if(command)return command==='casino'?'play':command;
  if(/somali|af soomaali|af somali/.test(s))return 'somali';if(/english/.test(s))return 'english';
  if(/are you (?:an? )?(?:ai|bot|human)|artificial intelligence/.test(s))return 'identity';
  if(/deposit|telebirr|cbe|payment|receipt|sms/.test(s))return 'deposit';if(/withdraw|cash.?out|cash code/.test(s))return 'withdraw';if(/balance|wallet/.test(s))return 'balance';if(/transaction|history/.test(s))return 'transactions';if(/profile|account/.test(s))return 'profile';if(/promotion|bonus/.test(s))return 'promotions';if(/bet/.test(s))return 'bets';if(/casino|games|play/.test(s))return 'play';return 'assistant';
 }
 export function supportKeyboard(language='en'){
- const so=language==='so';return{inline_keyboard:[[{text:so?'Ciyaaraha':'🎮 Games',web_app:{url:SUPPORT_ORIGIN+'/?view=games'}},{text:'💳 Deposit',callback_data:'deposit'}],[{text:'🏧 Withdraw',callback_data:'withdraw'},{text:so?'Hadhaaga':'💰 Balance',callback_data:'balance'}],[{text:so?'Dhaqdhaqaaqa':'📋 Transactions',callback_data:'transactions'},{text:so?'Ciyaarihii':'🎟 My bets',callback_data:'bets'}],[{text:so?'Akoonkayga':'👤 My profile',callback_data:'profile'},{text:so?'Xayaysiisyada':'🎁 Promotions',callback_data:'promotions'}],[{text:'🌐 Language',callback_data:'language'},{text:so?'Caawin':'❓ Help',callback_data:'help'}],[{text:'Nextwin.bet · Play',url:SUPPORT_ORIGIN+'/'}]]};
+ const so=language==='so';return{inline_keyboard:[[{text:so?'Ciyaaraha':'🎮 Games',web_app:{url:SUPPORT_URL}},{text:'Casino',web_app:{url:SUPPORT_URL}}],[{text:'💳 Deposit',callback_data:'deposit'}],[{text:'🏧 Withdraw',callback_data:'withdraw'},{text:so?'Hadhaaga':'💰 Balance',callback_data:'balance'}],[{text:so?'Dhaqdhaqaaqa':'📋 Transactions',callback_data:'transactions'},{text:so?'Ciyaarihii':'🎟 My bets',callback_data:'bets'}],[{text:so?'Akoonkayga':'👤 My profile',callback_data:'profile'},{text:so?'Xayaysiisyada':'🎁 Promotions',callback_data:'promotions'}],[{text:'🌐 Language',callback_data:'language'},{text:so?'Caawin':'❓ Help',callback_data:'help'}],[{text:'Nextwin.bet · Play',url:SUPPORT_URL}]]};
 }
 export async function supportBotResponse(db,update,{link,answer,now=Date.now}={}){
  const message=update?.message,callback=update?.callback_query,chat=message?.chat||callback?.message?.chat,from=message?.from||callback?.from;
@@ -26,7 +27,7 @@ export async function supportBotResponse(db,update,{link,answer,now=Date.now}={}
  let text=so?'Nextwin.bet Support\nDooro adeegga aad rabto.':'Nextwin.bet Support\nChoose an option below.',keyboard=supportKeyboard(language);
  const needsAccount=['balance','transactions','bets','profile','subscribe','unsubscribe'];
  if(needsAccount.includes(intent)&&!u)text=so?'Akoonkaaga website-ka gal, kadib ku xidh Telegram si aad xogtaada u aragto.':'Sign in on the player website and connect Telegram from your account to view your private information. Never send your password here.';
- else if(intent==='deposit')text=so?'Deposit\nTelebirr: 0999999138\nCBE Birr: 0986227776\nMustafa Maxamed Daahir\nWebsite-ka geli SMS-ka lacag-bixinta. Hadhaaga waxaa la kordhiyaa keliya marka rasiidka saxda ah la xaqiijiyo.':'Deposit\nTelebirr: 0999999138\nCBE Birr: 0986227776\nAccount holder: Mustafa Maxamed Daahir\nOpen Deposit on the player website and paste the payment SMS. Your wallet is credited once the official receipt, recipient and amount are verified. A pasted SMS alone does not confirm payment.';
+ else if(intent==='deposit'){const p=(await db.query('SELECT telebirr_account,cbebirr_account,account_name FROM sw_bt.settings WHERE id=1')).rows[0];text='Deposit\nTelebirr: '+p.telebirr_account+'\nCBE Birr: '+p.cbebirr_account+'\n'+p.account_name+'\n'+(so?'Website-ka geli SMS-ka lacag-bixinta. Rasiidka waa la xaqiijinayaa, kadib maamulka ayaa aqbalaya ama diidaya.':'Open Deposit on the player website and paste your payment SMS. Official receipt verification is followed by administrator acceptance or rejection. Your wallet is credited once after acceptance.');}
  else if(intent==='withdraw'){
   text=so?'Withdrawal\nWebsite-ka ka dooro Withdraw. Agent-kii deposit-ka kuu sameeyey ayaa lagu aqoonsanayaa. Code-ka u sheeg Agent-kaaga keliya marka aad lacagta qaadanayso.':'Withdrawal\nOpen Withdraw on the player website. Your eligible deposit agent is identified automatically. Share your cash code only with that agent when collecting your money. A pending request is not a completed cash payment.';
   if(u){const rows=(await db.query("SELECT amount::text,status,cash_code FROM withdrawals WHERE user_id=$1 AND method='agent' ORDER BY created_at DESC LIMIT 1",[u.id])).rows;if(rows[0])text+='\n'+(so?'Codsigii ugu dambeeyey: ':'Latest request: ')+money(rows[0].amount)+' · '+rows[0].status+(rows[0].status==='pending'&&rows[0].cash_code?'\nCode: '+rows[0].cash_code:'');}
@@ -42,7 +43,7 @@ export async function supportBotResponse(db,update,{link,answer,now=Date.now}={}
  else if(intent==='play')text=so?'Ciyaaraha ka fur badhanka hoose.':'Open Games below, choose a game and tap Play. Use the same website account and ETB wallet.';
  else if(intent==='assistant'&&answer){text=await answer(input,language)||text;}
  else if(intent==='help'||intent==='assistant')text=so?'Waxaan kaa caawin karaa Deposit, Withdrawal, hadhaaga iyo ciyaaraha. Dooro badhanka ama qor dhibaatada. Ha soo dirin password ama PIN.':'How can we help? Choose Deposit, Withdraw, Balance or Games, or describe the problem. Never send your password, OTP or mobile money PIN. Account and payment actions are completed securely on the player website.';
- if(intent==='deposit'||intent==='withdraw')keyboard.inline_keyboard.unshift([{text:intent==='deposit'?'Open Deposit':'Open Withdraw',web_app:{url:SUPPORT_ORIGIN+'/?view=deposit'}}]);
+ if(intent==='deposit'||intent==='withdraw')keyboard.inline_keyboard.unshift([{text:intent==='deposit'?'Open Deposit':'Open Withdraw',web_app:{url:SUPPORT_URL}}]);
  return{method:'sendMessage',chat_id:chat.id,text:text.slice(0,4000),reply_markup:keyboard,link_preview_options:{is_disabled:true},...(intent==='assistant'?{_support:{question:input,language}}:{})};
 }
 export async function swBotAi(question,language,env){
@@ -72,7 +73,23 @@ export async function swConfigureSupportBot(db,env){
  await api('setMyCommands',{commands:SUPPORT_COMMANDS.map(([command,description])=>({command,description}))});
  await api('setMyName',{name:'Nextwin.bet Support'});
  await api('setMyDescription',{description:'Play Nextwin games, view your linked ETB wallet and get help with deposits and withdrawals. Account actions use the player website. Never share passwords, PINs or OTPs.'});
- await api('setChatMenuButton',{menu_button:{type:'web_app',text:'Nextwin.bet',web_app:{url:SUPPORT_ORIGIN+'/'}}});
+ await api('setChatMenuButton',{menu_button:{type:'web_app',text:'Nextwin.bet',web_app:{url:SUPPORT_URL}}});
  const webhook=await api('getWebhookInfo',{});return{configured:true,username:me.username,commands:SUPPORT_COMMANDS.length,playerUrl:SUPPORT_ORIGIN,callbackUpdates:!!webhook.allowed_updates?.includes('callback_query')};
 }
-export function serializedSupportBot(){return'const SUPPORT_ORIGIN='+JSON.stringify(SUPPORT_ORIGIN)+';const SUPPORT_COMMANDS='+JSON.stringify(SUPPORT_COMMANDS)+';\n'+[supportIntent,supportKeyboard,supportBotResponse,swBotAi,swSupportWebhook,swConfigureSupportBot].map(f=>f.toString()).join('\n');}
+export async function swDispatchChannel(db,env){
+ if(env.SW_CONNECT_TELEGRAM!=='true')return;
+ const config=await Vr(db);if(!config?.token||config.username?.toLowerCase()!=='nextwinbet_both_24_7_bot')return;
+ const token=Qe(config.token,env);
+ await db.query("UPDATE sw_bt.channel_posts SET status='UNKNOWN',updated_at=now() WHERE status='SENDING' AND updated_at<now()-interval '2 minutes'");
+ const job=(await db.query("UPDATE sw_bt.channel_posts p SET status='SENDING',updated_at=now() FROM (SELECT p.id FROM sw_bt.channel_posts p JOIN sw_bt.channels c USING(chat_id) WHERE p.status='QUEUED' AND c.enabled ORDER BY p.created_at FOR UPDATE OF p SKIP LOCKED LIMIT 1) next WHERE p.id=next.id RETURNING p.id,p.chat_id,p.message")).rows[0];
+ if(!job)return;
+ const api=async(method,body)=>{const r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(10000)});const v=await r.json();if(!r.ok||v.ok!==true)throw Object.assign(Error('Telegram rejected request'),{definite:r.status>=400&&r.status<500});return v.result;};
+ let status='FAILED',messageId=null,submitting=false;
+ try{const member=await api('getChatMember',{chat_id:job.chat_id,user_id:Number(token.split(':')[0])});
+ if(member.status!=='creator'&&(member.status!=='administrator'||member.can_post_messages===false))throw Error('Publishing permission required');
+ if(!(await db.query('SELECT 1 FROM sw_bt.channels WHERE chat_id=$1 AND enabled',[job.chat_id])).rowCount)status='CANCELLED';
+ else{submitting=true;const sent=await api('sendMessage',{chat_id:job.chat_id,text:job.message,reply_markup:{inline_keyboard:[[{text:'Nextwin.bet',url:SUPPORT_URL}]]}});messageId=sent.message_id;status='SENT';}
+ }catch(e){if(submitting&&!e.definite)status='UNKNOWN';}
+ await db.query("UPDATE sw_bt.channel_posts SET status=$2,message_id=$3,updated_at=now() WHERE id=$1 AND status='SENDING'",[job.id,status,messageId]);
+}
+export function serializedSupportBot(){return'const SUPPORT_ORIGIN='+JSON.stringify(SUPPORT_ORIGIN)+';const SUPPORT_URL='+JSON.stringify(SUPPORT_URL)+';const SUPPORT_COMMANDS='+JSON.stringify(SUPPORT_COMMANDS)+';\n'+[supportIntent,supportKeyboard,supportBotResponse,swBotAi,swSupportWebhook,swConfigureSupportBot,swDispatchChannel].map(f=>f.toString()).join('\n');}
