@@ -60,7 +60,7 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
  async function tx(fn,readOnly=false){
   const c=await(readOnly?readPool:pool).connect();let dead=false,timer;
   try{
-   const work=(async()=>{await c.query(readOnly?'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY':'BEGIN');await c.query('SET LOCAL search_path=pg_catalog,sw_rebuild,public');await c.query("SET LOCAL lock_timeout='1000ms'");await c.query("SET LOCAL statement_timeout='3000ms'");const result=await fn(c);await c.query('COMMIT');return result;})();
+   const work=(async()=>{await c.query(readOnly?'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY':'BEGIN');await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL lock_timeout='1000ms'; SET LOCAL statement_timeout='3000ms'");const result=await fn(c);await c.query('COMMIT');return result;})();
    return await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>{dead=true;c.release(true);reject(Object.assign(Error('ATOMIC_DEADLINE'),{code:'ATOMIC_DEADLINE',status:503}));},6000);})]);
   }catch(e){if(!dead)await c.query('ROLLBACK').catch(()=>{});throw e;}finally{clearTimeout(timer);if(!dead)c.release();}
  }
@@ -96,8 +96,6 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
    return {status:'OK',currency:'ETB',moneyUnit:'MINOR',dryRun:true,ledgerWrites:0,rounds:count,wins,losses:count-wins,totalBetsMinor:(bet*BigInt(count)).toString(),totalPayoutsMinor:(bet*24n*BigInt(wins)).toString(),benchmark:{...LOCAL_BENCHMARK,isTargetOnly:true}};},true);
   return tx(async c=>{
    const u=await actor(c,request,['player'],true);
-   // Lock the account row against blocking/deletion before executing a new financial action.
-   const active=await c.query("SELECT id FROM sw_rebuild.users WHERE id=$1 AND role=$2 AND status='active' FOR SHARE",[u.id,u.role]);if(!active.rowCount)localFail('ACTIVE_ACCOUNT_REQUIRED',403);
    return receipt(c,u,batch?'BATCH':'SPIN',input,{currency:'ETB',bet:bet.toString(),count},async requestId=>{
     const b=await wallets(c,[u.id,'house']),n=BigInt(count),totalBet=bet*n,maxNetPayout=bet*23n*n;
     if(b[u.id]<totalBet)localFail('INSUFFICIENT_FUNDS',409);
