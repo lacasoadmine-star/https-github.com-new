@@ -1,0 +1,68 @@
+{
+  "hypothetical": true,
+  "providerConfigurationVerified": false,
+  "outcomeGeneration": false,
+  "walletWrites": false,
+  "currency": "ETB",
+  "minorUnits": 2,
+  "assumptions": {
+    "independentRounds": true,
+    "oneFixedStake": true,
+    "zeroPayoutOnLoss": true,
+    "grossMultiplierIncludesStake": true,
+    "noBonusesOrJackpots": true
+  },
+  "input": {
+    "winProbabilityBps": 400,
+    "grossMultiplier": 24,
+    "betMinor": 100,
+    "rounds": 100
+  },
+  "winProbability": {
+    "numerator": "1",
+    "denominator": "25"
+  },
+  "lossProbability": {
+    "numerator": "24",
+    "denominator": "25"
+  },
+  "theoreticalRtpPercent": {
+    "numerator": "96",
+    "denominator": "1"
+  },
+  "theoreticalHouseEdgePercent": {
+    "numerator": "4",
+    "denominator": "1"
+  },
+  "grossPayoutPerWinMinor": "2400",
+  "netProfitPerWinMinor": "2300",
+  "totalStakeMinor": "10000",
+  "expectedWins": {
+    "numerator": "4",
+    "denominator": "1"
+  },
+  "expectedGrossPayoutMinor": {
+    "numerator": "9600",
+    "denominator": "1"
+  },
+  "expectedPlayerNetMinor": {
+    "numerator": "-400",
+    "denominator": "1"
+  },
+  "expectedHouseGrossGamingRevenueMinor": {
+    "numerator": "400",
+    "denominator": "1"
+  },
+  "returnVarianceInStakeMultiples": {
+    "numerator": "13824",
+    "denominator": "625"
+  },
+  "finiteSample": {
+    "approximate": true,
+    "noWinsProbability": 0.01687031935884965,
+    "houseLossProbability": 0.3711359335546979,
+    "breakEvenProbability": 0
+  },
+  "guaranteesExactWinCount": false,
+  "predictsNextOutcome": false
+}
