@@ -10,6 +10,7 @@ export function prepareAgentSupportSource(source){
  if(start<0||end<start)throw Error('NATIVE_BOT_ANCHOR_DRIFT');
  const oldBot=next.slice(start,end);next=next.slice(0,start)+serializedSupportBot()+'\nasync function $n(t,e,r){return swSupportWebhook(t,e,r)}'+next.slice(end);
  const patches=[
+ ['if(a==="shops")return u(await oe(t,l,o?c:void 0,n.searchParams.get("id")));','if(o&&["shops","permissions","account-limits","credit-line","commissions","user-status","account-parent","telegram-settings","payment-settings","reserve","tournaments"].includes(a)&&l.role!=="owner")_("Owner access required",403);if(a==="shops")return u(await oe(t,l,o?c:void 0,n.searchParams.get("id")));'],
  ['if(a==="telegram/webhook")return await $n(i,t,e);','if(a==="support/jobs")return await swAnswerQueue(i,t,e);if(a==="telegram/webhook")return await $n(i,t,e);'],
  ['async function Ft(t,e,r){["owner","agent"].includes(e.role)||C("Agent access required",403);','async function Ft(t,e,r){e.role==="owner"||C("Owner access required",403);'],
  ['for(let[s,n]of Object.entries(cn))i[s]=typeof r[s]=="boolean"?r[s]:i[n];return i}', 'for(let[s,n]of Object.entries(cn))i[s]=typeof r[s]=="boolean"?r[s]:i[n];for(let k of["create_agents","create_players","block_accounts","block_agents","block_players","non_direct_block_agents","non_direct_block_players"])i[k]=false;return i}'],
