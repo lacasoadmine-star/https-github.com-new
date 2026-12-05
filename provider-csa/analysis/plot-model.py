@@ -26,3 +26,5 @@ ax.legend(frameon=False, loc='upper right')
 fig.supxlabel('1 ETB per bet. Expected RTP: 96%; expected house GGR: 4 ETB. Neither figure guarantees a sample result.\nHypothetical mathematics only — not a provider profile, live configuration or forecast.', fontsize=9)
 fig.savefig(output / 'hypothetical-distribution.png', dpi=160)
 fig.savefig(output / 'hypothetical-distribution.svg')
+svg = output / 'hypothetical-distribution.svg'
+svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines()) + '\n')
