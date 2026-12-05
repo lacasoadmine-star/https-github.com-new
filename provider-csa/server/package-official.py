@@ -9,7 +9,7 @@ import zipfile
 root = Path(__file__).resolve().parent
 output = Path(sys.argv[1] if len(sys.argv) > 1 else '/workspace/artifacts/official-games-wallet')
 output.mkdir(parents=True, exist_ok=True)
-files = '''.env.example package.json package-lock.json tsconfig.json OFFICIAL-GAMES.md
+files = '''.env.example package.json package-lock.json tsconfig.json OFFICIAL-GAMES.md DEPLOYMENT.md
 canonical-bootstrap.sql migration.sql schema.sql contract.mjs contacts.mjs handler.mjs postgres.mjs
 official-contract.mjs route-contract.mjs standalone.mjs function-entry.mjs express-server.ts
 build-express.mjs build-standalone.mjs build-release.mjs bootstrap.mjs start.mjs node-host.mjs
@@ -18,7 +18,7 @@ operator-lacaso-credit.mjs owner-funding.mjs winners.mjs callback-curl.mjs contr
 contacts.test.mjs postgres.test.mjs official-http.test.mjs standalone.test.mjs schema-diagnostic.test.mjs
 release/csa-wallet-standalone-r1.tsx release/standalone-pin.json release/official-app.mjs
 release/express-server.mjs release/csa-wallet-r1.mjs release/pin.json
-evidence/official-http-results.json evidence/postgres-results.json evidence/official-live.json'''.split()
+evidence/official-http-results.json evidence/postgres-results.json evidence/official-live.json evidence/official-release.json evidence/official-dashboard-live.json'''.split()
 for name in files:
     target = output / name
     target.parent.mkdir(parents=True, exist_ok=True)
