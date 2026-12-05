@@ -31,11 +31,18 @@ export function installCsa(previous){
  const retained=Object.fromEntries(Object.entries(previous).map(([k,v])=>[k,typeof v==='function'?v.bind(previous):v]));
  async function realSession(request,env,ctx,b){
   const url=new URL(request.url);
-  const c=await catalog(env),g=c.games.find(g=>g.game_id===b.game_id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
+  const [catalogue,probe]=await Promise.all([
+   catalog(env),
+   previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:request.headers}),env,ctx)
+  ]);
+  const g=catalogue.games.find(game=>game.game_id===b.game_id);
+  if(!g)return json({error:'GAME_NOT_FOUND'},404);
+  if(probe.status===401)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
+  if(!probe.ok)return json({error:'PLAYER_SESSION_UNAVAILABLE'},503);
+  const session=await probe.json().catch(()=>null);
+  if(session?.authenticated===false)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
+  if(session?.authenticated!==true)return json({error:'PLAYER_SESSION_UNAVAILABLE'},503);
   const payload={game_id:g.game_id,currency:'ETB',lang:'en',device:b.device==='mobile'?'mobile':'desktop',return_url:url.origin+'/?view=games'};
-  // Authenticate first; a provider callback never uses the browser cookie.
-  const probe=await previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:request.headers}),env,ctx);
-  const session=await probe.json().catch(()=>({}));if(!probe.ok||session.authenticated!==true)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
   const readiness=await walletReadiness(env,url.origin);if(!readiness.ready)return json({error:readiness.reason},readiness.reason==='PROVIDER_CREDIT_REQUIRED'?402:503);
   if(b.profile!==undefined)return json({error:'INVALID_PROFILE'},400);
   const profileResponse=await walletBackend(env,'/api/csa/session',{method:'POST',headers:{cookie:request.headers.get('cookie')||'',origin:env.PLAYER_ORIGIN||url.origin,'content-type':'application/json'},body:'{}'});

@@ -50,3 +50,16 @@ test('public Top Winners exposes only masked settled payouts joined to genuine c
   globalThis.fetch=async()=>Response.json({currency:'USD',period:'day',winners:[]});assert.equal((await f.worker.fetch(new Request('https://player.test/api/csa/winners?period=day'),f.env,{})).status,503);
  }finally{globalThis.fetch=saved;}
 });
+
+test('temporary session failures on Play stay retryable without a false sign-out',async()=>{
+ const {env}=setup();
+ for(const response of [new Response(null,{status:503}),new Response('unavailable',{status:200})]){
+  const worker=installCsa({fetch:async()=>response});
+  const result=await worker.fetch(new Request('https://player.test/api/csa/launch',{
+   method:'POST',headers:{origin:'https://player.test','content-type':'application/json'},
+   body:JSON.stringify({game_id:'1',mode:'real'})
+  }),env,{});
+  assert.equal(result.status,503);
+  assert.deepEqual(await result.json(),{error:'PLAYER_SESSION_UNAVAILABLE'});
+ }
+});
