@@ -40,10 +40,10 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
     } finally { clearTimeout(acquireTimer); }
     let released = false, deadline;
     const work = (async () => {
-      await client.query('BEGIN');
-      await client.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public");
-      await client.query("SET LOCAL lock_timeout='1500ms'");
-      await client.query("SET LOCAL statement_timeout='4000ms'");
+      await client.query(`BEGIN;
+        SET LOCAL search_path=pg_catalog,sw_rebuild,public;
+        SET LOCAL lock_timeout='1500ms';
+        SET LOCAL statement_timeout='4000ms'`);
       const result = await operation(client);
       await client.query('COMMIT');
       return result;

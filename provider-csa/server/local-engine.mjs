@@ -60,7 +60,7 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
  async function tx(fn,readOnly=false){
   const c=await(readOnly?readPool:pool).connect();let dead=false,timer;
   try{
-   const work=(async()=>{await c.query(readOnly?'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY':'BEGIN');await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL lock_timeout='1000ms'; SET LOCAL statement_timeout='3000ms'");const result=await fn(c);await c.query('COMMIT');return result;})();
+   const work=(async()=>{const begin=readOnly?'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY':'BEGIN';await c.query(begin+"; SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL lock_timeout='1000ms'; SET LOCAL statement_timeout='3000ms'");const result=await fn(c);await c.query('COMMIT');return result;})();
    return await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>{dead=true;c.release(true);reject(Object.assign(Error('ATOMIC_DEADLINE'),{code:'ATOMIC_DEADLINE',status:503}));},6000);})]);
   }catch(e){if(!dead)await c.query('ROLLBACK').catch(()=>{});throw e;}finally{clearTimeout(timer);if(!dead)c.release();}
  }
@@ -78,12 +78,16 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
  }
  async function receipt(c,u,operation,input,normalized,run){
   const k=key(input.idempotencyKey),fp=hash(JSON.stringify([operation,normalized]));
-  await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',[JSON.stringify(['nextwin-local-request',u.id,k])]);
-  const previous=(await c.query('SELECT * FROM sw_local.requests WHERE user_id=$1 AND idempotency_key=$2',[u.id,k])).rows[0];
-  if(previous){if(previous.fingerprint!==fp||previous.operation!==operation)localFail('IDEMPOTENCY_CONFLICT',409);if(!previous.response)localFail('REQUEST_INCOMPLETE',503);
+  const id=randomUUID();
+  const claimed=await c.query(`INSERT INTO sw_local.requests(id,user_id,idempotency_key,operation,fingerprint)
+    VALUES($1,$2,$3,$4,$5) ON CONFLICT(user_id,idempotency_key) DO NOTHING`,[id,u.id,k,operation,fp]);
+  if(!claimed.rowCount){
+   // A conflicting insert waits for the first writer. READ COMMITTED sees its final receipt here.
+   const previous=(await c.query('SELECT id,fingerprint,operation,response FROM sw_local.requests WHERE user_id=$1 AND idempotency_key=$2',[u.id,k])).rows[0];
+   if(!previous)localFail('REQUEST_INCOMPLETE',503);
+   if(previous.fingerprint!==fp||previous.operation!==operation)localFail('IDEMPOTENCY_CONFLICT',409);if(!previous.response)localFail('REQUEST_INCOMPLETE',503);
    if(operation==='WITHDRAWAL'){const w=(await c.query('SELECT status,closed_at FROM sw_local.withdrawals WHERE request_id=$1',[previous.id])).rows[0];if(!w)localFail('REQUEST_INCOMPLETE',503);return {...previous.response,status:w.status,closedAt:w.closed_at?new Date(w.closed_at).toISOString():null,...(w.status==='PENDING'?{withdrawalCode:code(previous.response.id)}:{}),replayed:true};}
    return {...previous.response,replayed:true};}
-  const id=randomUUID();await c.query('INSERT INTO sw_local.requests(id,user_id,idempotency_key,operation,fingerprint) VALUES($1,$2,$3,$4,$5)',[id,u.id,k,operation,fp]);
   const result=await run(id),stored={...result};if(operation==='WITHDRAWAL')delete stored.withdrawalCode;
   await c.query('UPDATE sw_local.requests SET response=$2::jsonb WHERE id=$1',[id,JSON.stringify(stored)]);return result;
  }

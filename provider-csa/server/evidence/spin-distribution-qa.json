@@ -2,14 +2,14 @@
   "scope": "Loopback HTTP with isolated PostgreSQL",
   "rounds": 1000,
   "stakeEtb": 1,
-  "wins": 42,
-  "losses": 958,
-  "grossPayoutEtb": 1008,
-  "netPlayerChangeEtb": 8,
-  "observedRtpPercent": 100.8,
+  "wins": 38,
+  "losses": 962,
+  "grossPayoutEtb": 912,
+  "netPlayerChangeEtb": -88,
+  "observedRtpPercent": 91.2,
   "theoreticalRtpPercent": 96,
-  "medianMs": 5.66,
-  "p95Ms": 9.61,
+  "medianMs": 5.39,
+  "p95Ms": 8.28,
   "reconciledEveryRound": true,
   "observations": [
     {
@@ -54,8 +54,8 @@
     },
     {
       "rounds": 50,
-      "actualWins": 1,
-      "actualLosses": 49,
+      "actualWins": 2,
+      "actualLosses": 48,
       "expectedWins": 2,
       "central95PercentWinInterval": [
         0,
@@ -64,8 +64,8 @@
     },
     {
       "rounds": 100,
-      "actualWins": 3,
-      "actualLosses": 97,
+      "actualWins": 2,
+      "actualLosses": 98,
       "expectedWins": 4,
       "central95PercentWinInterval": [
         1,
@@ -84,8 +84,8 @@
     },
     {
       "rounds": 300,
-      "actualWins": 10,
-      "actualLosses": 290,
+      "actualWins": 9,
+      "actualLosses": 291,
       "expectedWins": 12,
       "central95PercentWinInterval": [
         6,
@@ -94,8 +94,8 @@
     },
     {
       "rounds": 1000,
-      "actualWins": 42,
-      "actualLosses": 958,
+      "actualWins": 38,
+      "actualLosses": 962,
       "expectedWins": 40,
       "central95PercentWinInterval": [
         28,
