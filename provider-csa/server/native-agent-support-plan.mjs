@@ -10,6 +10,7 @@ export function prepareAgentSupportSource(source){
  if(start<0||end<start)throw Error('NATIVE_BOT_ANCHOR_DRIFT');
  const oldBot=next.slice(start,end);next=next.slice(0,start)+serializedSupportBot()+'\nasync function $n(t,e,r){return swSupportWebhook(t,e,r)}'+next.slice(end);
  const patches=[
+ ['if(a==="telegram/webhook")return await $n(i,t,e);','if(a==="support/jobs")return await swAnswerQueue(i,t,e);if(a==="telegram/webhook")return await $n(i,t,e);'],
  ['async function Ft(t,e,r){["owner","agent"].includes(e.role)||C("Agent access required",403);','async function Ft(t,e,r){e.role==="owner"||C("Owner access required",403);'],
  ['for(let[s,n]of Object.entries(cn))i[s]=typeof r[s]=="boolean"?r[s]:i[n];return i}', 'for(let[s,n]of Object.entries(cn))i[s]=typeof r[s]=="boolean"?r[s]:i[n];for(let k of["create_agents","create_players","block_accounts","block_agents","block_players","non_direct_block_agents","non_direct_block_players"])i[k]=false;return i}'],
  // Old, already-earned commission plans retain their pre-cutover sources.
@@ -17,7 +18,7 @@ export function prepareAgentSupportSource(source){
  ['WHERE t.created_at>=$2 AND u.role=\'player\' AND t.actor=$3', 'WHERE t.created_at>=$2 AND t.created_at<(SELECT activated_at FROM sw_agent.settings WHERE id=1) AND u.role=\'player\' AND t.actor=$3'],
  ["WHERE t.kind='agent_cash_withdrawal' AND t.actor=$1 AND t.created_at>=$2", "WHERE t.kind='agent_cash_withdrawal' AND t.actor=$1 AND t.created_at>=$2 AND t.created_at<(SELECT activated_at FROM sw_agent.settings WHERE id=1)"],
  ["WHERE u.status='active' AND COALESCE(p.muted,false)=false AND n.telegram_sent_at", "WHERE u.status='active' AND COALESCE(p.muted,false)=false AND (n.id NOT LIKE 'promotion:%' OR EXISTS(SELECT 1 FROM sw_support.chats sc WHERE sc.chat_id=t.chat_id AND sc.promotions)) AND n.telegram_sent_at"],
- ['var ps=!1;setInterval', 'try{console.log(JSON.stringify({event:"nextwin_support_configuration",...await swConfigureSupportBot(ne,q)}))}catch{console.log(JSON.stringify({event:"nextwin_support_configuration",configured:false}))}setInterval(()=>swDispatchChannel(ne,q).catch(()=>{}),15000).unref();var ps=!1;setInterval'],
+ ['var ps=!1;setInterval', 'try{console.log(JSON.stringify({event:"nextwin_support_configuration",...await swConfigureSupportBot(ne,q)}))}catch{console.log(JSON.stringify({event:"nextwin_support_configuration",configured:false}))}setInterval(()=>Promise.allSettled([swDispatchChannel(ne,q),swDeliverSupportAnswer(ne,q)]),5000).unref();var ps=!1;setInterval'],
  ['allowed_updates:["message"]' ,'allowed_updates:["message","callback_query"]']
  ];
  for(const[from,to]of patches){if(next.split(from).length!==2)throw Error('NATIVE_SUPPORT_ANCHOR_DRIFT:'+from.slice(0,80));next=next.replace(from,to);}

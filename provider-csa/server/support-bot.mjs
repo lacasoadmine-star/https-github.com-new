@@ -1,3 +1,4 @@
+import {swCleanSupportText,swAnswerQueue,swDeliverSupportAnswer} from './support-jobs.mjs';
 // Runs inside the original canonical API. Private chat identity comes only from
 // its existing, expiring, website-generated Telegram linking token.
 export const SUPPORT_ORIGIN='https://nextwin.superwinn.net';
@@ -46,13 +47,6 @@ export async function supportBotResponse(db,update,{link,answer,now=Date.now}={}
  if(intent==='deposit'||intent==='withdraw')keyboard.inline_keyboard.unshift([{text:intent==='deposit'?'Open Deposit':'Open Withdraw',web_app:{url:SUPPORT_URL}}]);
  return{method:'sendMessage',chat_id:chat.id,text:text.slice(0,4000),reply_markup:keyboard,link_preview_options:{is_disabled:true},...(intent==='assistant'?{_support:{question:input,language}}:{})};
 }
-export async function swBotAi(question,language,env){
- if(!env.NEXTWIN_SUPPORT_AI_SECRET)return null;
- const raw=JSON.stringify({question:String(question).slice(0,800),language}),ts=String(Math.floor(Date.now()/1000));
- const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.NEXTWIN_SUPPORT_AI_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
- const signature=Array.from(new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(ts+'\n/answer\n'+raw))),b=>b.toString(16).padStart(2,'0')).join('');
- try{const r=await fetch('https://nextwin-support-assistant.apdiy61.workers.dev/answer',{method:'POST',headers:{'content-type':'application/json','x-nextwin-time':ts,'x-nextwin-signature':signature},body:raw,signal:AbortSignal.timeout(9000)});if(!r.ok)return null;const out=await r.json();return typeof out.answer==='string'?out.answer.slice(0,1400):null;}catch{return null;}
-}
 export async function swSupportWebhook(request,db,env){
  if(request.method!=='POST')return Response.json({error:'Method not allowed'},{status:405});
  const config=await Vr(db);if(!config?.token)return Response.json({error:'Bot unavailable'},{status:503});
@@ -60,8 +54,7 @@ export async function swSupportWebhook(request,db,env){
  if(given.length!==secret.length||!Dc(Buffer.from(given),Buffer.from(secret)))return Response.json({error:'Invalid webhook secret'},{status:403});
  const reader=request.body?.getReader();if(!reader)return Response.json({error:'Invalid update'},{status:400});let length=0,chunks=[];try{while(true){const{value,done}=await reader.read();if(done)break;length+=value.length;if(length>16384){await reader.cancel();return Response.json({error:'Payload too large'},{status:413});}chunks.push(value);}}finally{reader.releaseLock();}
  let update;try{update=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{return Response.json({error:'Invalid JSON'},{status:400});}if(!Number.isSafeInteger(update.update_id))return Response.json({error:'Invalid update'},{status:400});
- const result=await db.transaction(async c=>{if(!(await c.query('INSERT INTO telegram_updates(id) VALUES($1) ON CONFLICT DO NOTHING RETURNING id',[update.update_id])).rowCount)return {ok:true};return supportBotResponse(c,update,{link:(code,chat)=>Dn({query:(...args)=>c.query(...args),transaction:fn=>fn(c)},code,chat)});});
- if(result._support){const question=result._support;delete result._support;const answer=await swBotAi(question.question,question.language,env);if(answer)result.text=answer;}
+ const result=await db.transaction(async c=>{if(!(await c.query('INSERT INTO telegram_updates(id) VALUES($1) ON CONFLICT DO NOTHING RETURNING id',[update.update_id])).rowCount)return {ok:true};const reply=await supportBotResponse(c,update,{link:(code,chat)=>Dn({query:(...args)=>c.query(...args),transaction:fn=>fn(c)},code,chat)});if(reply._support){const q=reply._support;delete reply._support;await c.query("INSERT INTO sw_support.ai_jobs(id,chat_id,question,language)VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING",['telegram:'+update.update_id,String(reply.chat_id),swCleanSupportText(q.question),q.language]);reply.text=q.language==='so'?'Su’aashaada waa la helay. Jawaabta waxaa laguu soo dirayaa halkan.':'Your support question is queued. The reply will appear here.';}return reply;});
  // End the callback spinner independently; it has no account or money authority.
  if(update.callback_query?.id)try{await fetch('https://api.telegram.org/bot'+Qe(config.token,env)+'/answerCallbackQuery',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({callback_query_id:update.callback_query.id}),signal:AbortSignal.timeout(3000)});}catch{}
  return Response.json(result);
@@ -74,7 +67,7 @@ export async function swConfigureSupportBot(db,env){
  await api('setMyName',{name:'Nextwin.bet Support'});
  await api('setMyDescription',{description:'Play Nextwin games, view your linked ETB wallet and get help with deposits and withdrawals. Account actions use the player website. Never share passwords, PINs or OTPs.'});
  await api('setChatMenuButton',{menu_button:{type:'web_app',text:'Nextwin.bet',web_app:{url:SUPPORT_URL}}});
- const webhook=await api('getWebhookInfo',{});return{configured:true,username:me.username,commands:SUPPORT_COMMANDS.length,playerUrl:SUPPORT_ORIGIN,callbackUpdates:!!webhook.allowed_updates?.includes('callback_query')};
+ const webhook=await api('getWebhookInfo',{});return{configured:true,username:me.username,commands:SUPPORT_COMMANDS.length,playerUrl:SUPPORT_URL,callbackUpdates:!!webhook.allowed_updates?.includes('callback_query')};
 }
 export async function swDispatchChannel(db,env){
  if(env.SW_CONNECT_TELEGRAM!=='true')return;
@@ -92,4 +85,4 @@ export async function swDispatchChannel(db,env){
  }catch(e){if(submitting&&!e.definite)status='UNKNOWN';}
  await db.query("UPDATE sw_bt.channel_posts SET status=$2,message_id=$3,updated_at=now() WHERE id=$1 AND status='SENDING'",[job.id,status,messageId]);
 }
-export function serializedSupportBot(){return'const SUPPORT_ORIGIN='+JSON.stringify(SUPPORT_ORIGIN)+';const SUPPORT_URL='+JSON.stringify(SUPPORT_URL)+';const SUPPORT_COMMANDS='+JSON.stringify(SUPPORT_COMMANDS)+';\n'+[supportIntent,supportKeyboard,supportBotResponse,swBotAi,swSupportWebhook,swConfigureSupportBot,swDispatchChannel].map(f=>f.toString()).join('\n');}
+export function serializedSupportBot(){return'const SUPPORT_ORIGIN='+JSON.stringify(SUPPORT_ORIGIN)+';const SUPPORT_URL='+JSON.stringify(SUPPORT_URL)+';const SUPPORT_COMMANDS='+JSON.stringify(SUPPORT_COMMANDS)+';\n'+[supportIntent,supportKeyboard,supportBotResponse,swCleanSupportText,swAnswerQueue,swDeliverSupportAnswer,swSupportWebhook,swConfigureSupportBot,swDispatchChannel].map(f=>f.toString()).join('\n');}

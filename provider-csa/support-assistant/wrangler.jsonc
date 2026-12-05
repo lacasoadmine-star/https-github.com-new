@@ -2,7 +2,8 @@
  "name":"nextwin-support-assistant",
  "main":"worker.mjs",
  "compatibility_date":"2026-12-05",
- "workers_dev":true,
+ "workers_dev":false,
+ "triggers":{"crons":["* * * * *"]},
  "ai":{"binding":"AI"},
  "observability":{"enabled":true,"head_sampling_rate":0.1,"traces":{"enabled":true,"head_sampling_rate":0.1}}
 }
