@@ -65,4 +65,14 @@ export async function swSupportWebhook(request,db,env){
  if(update.callback_query?.id)try{await fetch('https://api.telegram.org/bot'+Qe(config.token,env)+'/answerCallbackQuery',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({callback_query_id:update.callback_query.id}),signal:AbortSignal.timeout(3000)});}catch{}
  return Response.json(result);
 }
-export function serializedSupportBot(){return'const SUPPORT_ORIGIN='+JSON.stringify(SUPPORT_ORIGIN)+';\n'+[supportIntent,supportKeyboard,supportBotResponse,swBotAi,swSupportWebhook].map(f=>f.toString()).join('\n');}
+export async function swConfigureSupportBot(db,env){
+ if(env.SW_CONNECT_TELEGRAM!=='true')return{configured:false};const settings=await Vr(db);if(!settings?.token)return{configured:false};const token=Qe(settings.token,env);
+ const api=async(method,body)=>{const r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(5000)});const out=await r.json();if(!r.ok||out.ok!==true)throw Error('TELEGRAM_CONFIGURATION_FAILED');return out.result;};
+ const me=await api('getMe',{});if(String(me.username).toLowerCase()!==String(settings.username).toLowerCase())throw Error('TELEGRAM_BOT_IDENTITY_MISMATCH');
+ await api('setMyCommands',{commands:SUPPORT_COMMANDS.map(([command,description])=>({command,description}))});
+ await api('setMyName',{name:'Nextwin.bet Support'});
+ await api('setMyDescription',{description:'Play Nextwin games, view your linked ETB wallet and get help with deposits and withdrawals. Account actions use the player website. Never share passwords, PINs or OTPs.'});
+ await api('setChatMenuButton',{menu_button:{type:'web_app',text:'Nextwin.bet',web_app:{url:SUPPORT_ORIGIN+'/'}}});
+ const webhook=await api('getWebhookInfo',{});return{configured:true,username:me.username,commands:SUPPORT_COMMANDS.length,playerUrl:SUPPORT_ORIGIN,callbackUpdates:!!webhook.allowed_updates?.includes('callback_query')};
+}
+export function serializedSupportBot(){return'const SUPPORT_ORIGIN='+JSON.stringify(SUPPORT_ORIGIN)+';const SUPPORT_COMMANDS='+JSON.stringify(SUPPORT_COMMANDS)+';\n'+[supportIntent,supportKeyboard,supportBotResponse,swBotAi,swSupportWebhook,swConfigureSupportBot].map(f=>f.toString()).join('\n');}

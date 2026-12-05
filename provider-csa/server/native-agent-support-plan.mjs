@@ -16,6 +16,7 @@ export function prepareAgentSupportSource(source){
  ['WHERE t.created_at>=$2 AND u.role=\'player\' AND t.actor=$3', 'WHERE t.created_at>=$2 AND t.created_at<(SELECT activated_at FROM sw_agent.settings WHERE id=1) AND u.role=\'player\' AND t.actor=$3'],
  ["WHERE t.kind='agent_cash_withdrawal' AND t.actor=$1 AND t.created_at>=$2", "WHERE t.kind='agent_cash_withdrawal' AND t.actor=$1 AND t.created_at>=$2 AND t.created_at<(SELECT activated_at FROM sw_agent.settings WHERE id=1)"],
  ["WHERE u.status='active' AND COALESCE(p.muted,false)=false AND n.telegram_sent_at", "WHERE u.status='active' AND COALESCE(p.muted,false)=false AND (n.id NOT LIKE 'promotion:%' OR EXISTS(SELECT 1 FROM sw_support.chats sc WHERE sc.chat_id=t.chat_id AND sc.promotions)) AND n.telegram_sent_at"],
+ ['var ps=!1;setInterval', 'try{console.log(JSON.stringify({event:"nextwin_support_configuration",...await swConfigureSupportBot(ne,q)}))}catch{console.log(JSON.stringify({event:"nextwin_support_configuration",configured:false}))}var ps=!1;setInterval'],
  ['allowed_updates:["message"]' ,'allowed_updates:["message","callback_query"]']
  ];
  for(const[from,to]of patches){if(next.split(from).length!==2)throw Error('NATIVE_SUPPORT_ANCHOR_DRIFT:'+from.slice(0,80));next=next.replace(from,to);}
