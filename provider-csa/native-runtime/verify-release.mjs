@@ -1,6 +1,8 @@
 import {createHash} from 'node:crypto';
 import {gunzipSync,gzipSync} from 'node:zlib';
-import {repairSupportRuntime} from './support-runtime.mjs';
+import {repairSupportRuntime,installOwnerHttpBoundary} from './support-runtime.mjs';
+import http from 'node:http';
+installOwnerHttpBoundary(http.Server);
 
 // Verify the effective Railway configuration before the existing launcher runs.
 const digest = '259d9152e82589700460b42fcb9522717b54fa3bfaaca341dc88af90dc2ba9f7';
