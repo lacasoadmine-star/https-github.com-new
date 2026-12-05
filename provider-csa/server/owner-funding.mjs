@@ -57,6 +57,7 @@ export function createOwnerFunding({pool,now=Date.now,onError=()=>{}}){
    }
    client=await pool.connect();
    await client.query('BEGIN');
+   await client.query('SET LOCAL search_path=pg_catalog,sw_rebuild,public');
    await client.query("SET LOCAL lock_timeout='2000ms'");
    await client.query("SET LOCAL statement_timeout='5000ms'");
    const user=await owner(client,request,now);

@@ -1,4 +1,5 @@
 import {patchOwnerFundingUi} from './ui-patch.mjs';
+import {patchAgentFinanceUi,agentMobileCss} from './agent-finance-ui.mjs';
 import {patchOverviewUi}from'./overview-ui-patch.mjs';
 import {DASHBOARD_OVERVIEW_PATH}from'../server/dashboard-contract.mjs';
 const PATH='/api/owner-funding';
@@ -6,13 +7,13 @@ const ORIGIN='https://superwin-agent.apdiy61.workers.dev';
 const AGENT_ORIGINS=new Set([ORIGIN,'https://agent.superwinn.net','https://agentsystem.superwinn.net']);
 const BACKEND='https://superwin-csa-wallet-runtime-staging.up.railway.app';
 const APP='/assets/agent-reference-v2134.js';
-const operationPaths=new Set(['/operations','/api/local/spin','/api/local/batch-sim','/api/local/players/policy-sync','/api/local/metrics','/api/local/session','/api/withdrawals']);
+const operationPaths=new Set(['/api/agent-operations','/operations','/api/local/spin','/api/local/batch-sim','/api/local/players/policy-sync','/api/local/metrics','/api/local/session','/api/withdrawals']);
 export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
  return {...previous,async fetch(request,env,ctx){
   const url=new URL(request.url);
   if(url.pathname===PATH||url.pathname===DASHBOARD_OVERVIEW_PATH||operationPaths.has(url.pathname)){
    if(env.PORTAL!=='agent'||!AGENT_ORIGINS.has(url.origin))return Response.json({error:'NOT_FOUND'},{status:404});
-   const overview=url.pathname===DASHBOARD_OVERVIEW_PATH,operation=operationPaths.has(url.pathname),getOnly=overview||['/operations','/api/local/metrics','/api/local/session'].includes(url.pathname);
+   const overview=url.pathname===DASHBOARD_OVERVIEW_PATH,operation=operationPaths.has(url.pathname),getOnly=overview||url.pathname==='/api/agent-operations'&&request.method==='GET'||['/operations','/api/local/metrics','/api/local/session'].includes(url.pathname);
    if(!(getOnly?['GET']:operation?['POST']:['GET','POST']).includes(request.method))return Response.json({error:'METHOD_NOT_ALLOWED'},{status:405});
    if(request.method==='POST'&&request.headers.get('origin')!==url.origin)return Response.json({error:'ORIGIN_NOT_ALLOWED'},{status:403});
    // Apply the same existing private origin/VPN/rate preflight as all Agent APIs.
@@ -38,7 +39,7 @@ export function installOwnerFunding(previous,{fetchBackend=fetch}={}){
   if(request.method!=='GET'||response.status!==200||!['/',APP].includes(url.pathname))return response;
   const headers=new Headers(response.headers);for(const key of ['content-length','content-encoding','etag','last-modified'])headers.delete(key);headers.set('cache-control','no-store');headers.set('x-owner-funding','1');
   const source=await response.text();
-  const body=url.pathname===APP?patchOverviewUi(patchOwnerFundingUi(source)):source.replace(/(\/assets\/agent-reference-v2134\.js)(?:\?[^"']*)?/, '$1?owner-funding=20261205-overview-r1');
+  const body=url.pathname===APP?patchAgentFinanceUi(patchOverviewUi(patchOwnerFundingUi(source))):source.replace(/<meta\s+name=[\"']viewport[\"'][^>]*>/i,'<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">').replace('</head>','<style>'+agentMobileCss+'</style></head>').replace(/(\/assets\/agent-reference-v2134\.js)(?:\?[^"']*)?/, '$1?owner-funding=20261205-agent-finance-r1');
   return new Response(body,{status:200,headers});
  }};
 }
