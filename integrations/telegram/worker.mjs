@@ -152,7 +152,7 @@ export {commands};
 export default {
  async fetch(request,env,ctx){
   const url=new URL(request.url);
-  if(url.pathname==='/health'&&request.method==='GET')
+  if((url.pathname==='/health'||url.pathname==='/telegram/health')&&request.method==='GET')
    return Response.json({service:'superwin-telegram-support',
     configured:Boolean(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_WEBHOOK_SECRET),
     aiConnected:Boolean(env.SUPPORT&&env.TELEGRAM_BRIDGE_SECRET)},
