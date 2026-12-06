@@ -35,7 +35,8 @@ export default {
    +'<meta property="og:description" content="'+escape(DESC)+'">'
    +'<meta property="og:url" content="'+CANONICAL+'">'
    +'<meta name="twitter:card" content="summary">'
-   +'<script type="application/ld+json">'+JSONLD+'</script>';
+   +'<script type="application/ld+json">'+JSONLD+'</script>'
+   +'<script>if(location.pathname==="/"&&!location.search){const t="Superwin | Player Games",apply=()=>{if(document.title!==t)document.title=t};document.addEventListener("DOMContentLoaded",apply,{once:true});window.addEventListener("load",apply,{once:true})}</script>';
   return new HTMLRewriter()
    .on('title',{element(e){e.setInnerContent('Superwin | Player Games');}})
    .on('head',{element(e){e.append(extra,{html:true});}})
