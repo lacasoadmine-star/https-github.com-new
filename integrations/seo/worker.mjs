@@ -7,6 +7,7 @@ const DESC='Superwin Player portal: browse games, sign in, view your ETB balance
 const ROBOTS='User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /operations\nSitemap: https://superwinn.net/sitemap.xml\n';
 const SITEMAP='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://superwinn.net/</loc></url></urlset>';
 const JSONLD=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Superwin',alternateName:['Superwinnbet','superwinn.net'],url:CANONICAL});
+const TITLE_JS="(()=>{if(location.pathname!=='/'||location.search)return;const title='Superwin | Player Games';const apply=()=>{if(!location.search&&document.title!==title)document.title=title;};apply();const node=document.querySelector('title');if(node){const observer=new MutationObserver(()=>{if(location.search){observer.disconnect();return;}apply();});observer.observe(node,{childList:true,characterData:true,subtree:true});}addEventListener('pageshow',apply,{passive:true});})();";
 const escape=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function staticResponse(body,type,request){
  return new Response(request.method==='HEAD'?null:body,{status:200,headers:{'content-type':type,'cache-control':'public, max-age=3600','x-content-type-options':'nosniff','access-control-allow-origin':'*'}});
@@ -21,6 +22,7 @@ export default {
    const bytes=Uint8Array.from(atob(ICON),c=>c.charCodeAt(0));
    return staticResponse(bytes,'image/png',request);
   }
+  if(url.pathname==='/seo-title.js')return staticResponse(TITLE_JS,'application/javascript; charset=utf-8',request);
   if(url.pathname==='/robots.txt')return staticResponse(ROBOTS,'text/plain; charset=utf-8',request);
   if(url.pathname==='/sitemap.xml')return staticResponse(SITEMAP,'application/xml; charset=utf-8',request);
   if(url.pathname!=='/')return new Response('Not found',{status:404});
@@ -36,7 +38,7 @@ export default {
    +'<meta property="og:url" content="'+CANONICAL+'">'
    +'<meta name="twitter:card" content="summary">'
    +'<script type="application/ld+json">'+JSONLD+'</script>'
-   +'<script>if(location.pathname==="/"&&!location.search){const t="Superwin | Player Games",apply=()=>{if(document.title!==t)document.title=t};document.addEventListener("DOMContentLoaded",apply,{once:true});window.addEventListener("load",apply,{once:true})}</script>';
+   +'<script src="/seo-title.js" defer></script>';
   return new HTMLRewriter()
    .on('title',{element(e){e.setInnerContent('Superwin | Player Games');}})
    .on('head',{element(e){e.append(extra,{html:true});}})
