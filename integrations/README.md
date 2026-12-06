@@ -29,6 +29,7 @@ Worker `superwin-seo-edge` is routed only at:
 - `superwinn.net/favicon.png`
 - `superwinn.net/robots.txt`
 - `superwinn.net/sitemap.xml`
+- `superwinn.net/seo-title.js` (CSP-compliant homepage title helper; not loaded on games routes)
 
 The homepage is forwarded through a service binding to the **existing** `superwin-player` Worker. Only its HTML `<head>` is augmented with the preferred Superwin title, meta description, canonical URL, WebSite JSON-LD, OpenGraph site name and PNG favicon. Games URLs, `/?view=games`, agent URLs and APIs stay on their original routes. The logo/favicon is a simple 96x96 Superwin lettermark, and may be replaced with a confirmed official brand asset.
 
@@ -42,3 +43,22 @@ Google chooses site names and snippets automatically; these signals do not guara
 - favicon, robots and sitemap serve 200
 - `/telegram/health` reports AI connected but Telegram unconfigured until token secret is added
 - End-to-end Telegram messages and player-authenticated game operations were not tested; no wagering/account changes performed
+
+## Live catalog verification (December 7, 2026)
+
+Read-only audit of all public `/api/csa/lobby?offset=N&filter=all` pages:
+- 11,913 catalog entries and 11,913 distinct `csa_*` IDs.
+- 249 paginated pages; 48 games on each full page and nine on the final page.
+- Zero duplicate IDs, missing names, malformed `accountPath` launch routes or failed page requests.
+- Twelve simultaneous read-only catalog requests returned HTTP 200; observed browser response times ranged from 111 to 722 ms.
+- The Player dashboard displays 48 cards initially, then adds more on demand. This is pagination, not a game-count limit.
+- Catalog integrity alone does not prove that every game can start an authenticated provider session or make a real-money spin; those require authorized integration QA.
+
+Read-only test source: `integrations/qa/catalog-integrity.mjs`. Its `--full` option enumerates the entire catalog without changing accounts or game state.
+
+Browser checks after SEO update:
+- `https://superwinn.net/` HTTP 200, live browser title `Superwin | Player Games`, metadata, structured data and favicon present.
+- `https://superwinn.net/?view=games` HTTP 200, existing games still populate.
+- `https://agentsystem.superwinn.net/` HTTP 200, Agent login page still works.
+- Player, Agent and provider core Workers were not changed for this bot/SEO update.
+- A duplicate cached Dashboard stylesheet remains. Removing it requires a separate core-worker change and was deliberately excluded.
