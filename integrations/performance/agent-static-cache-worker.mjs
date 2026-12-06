@@ -21,6 +21,7 @@ const ASSET='/assets/agent-reference-v2134.js';
 const QA='/_qa/agent-static-cache-v1';
 const ASSET_HASH='5771cd5ca0e55d90ad75007c9c9eef6c4a89f118e2017e8d82dbfc81308c2a93';
 const PUBLIC_TTL=60;
+const EXPIRY_HEADER='x-superwin-cache-expires';
 
 function headerSafe(result){
   return result.status===200 &&
@@ -33,6 +34,8 @@ function responseWithHeaders(bytes,source,cacheState,ttl){
   headers.delete('content-length');
   headers.delete('content-encoding');
   headers.set('cache-control',ttl?'public, max-age='+PUBLIC_TTL:'private, no-store');
+  if(ttl)headers.set(EXPIRY_HEADER,String(Date.now()+PUBLIC_TTL*1000));
+  else headers.delete(EXPIRY_HEADER);
   headers.set('x-superwin-agent-static-cache',cacheState);
   headers.set('x-content-type-options','nosniff');
   return new Response(bytes,{status:source.status,headers});
@@ -58,8 +61,9 @@ export default {
   if(cache){
     try{
       const hit=await cache.match(key);
-      if(hit){
+      if(hit&&Number(hit.headers.get(EXPIRY_HEADER))>Date.now()){
         const headers=new Headers(hit.headers);
+        headers.set('cache-control','public, max-age='+PUBLIC_TTL);
         headers.set('x-superwin-agent-static-cache','HIT');
         return new Response(isHead?null:hit.body,{status:200,headers});
       }
