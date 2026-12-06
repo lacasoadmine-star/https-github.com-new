@@ -1,0 +1,175 @@
+// SuperwinSupport_bot: an isolated Telegram ingress; Player, Agent, and wallet
+// are untouched. The existing support AI stays behind an authenticated binding.
+const ROOT='https://superwinn.net/';
+const GAMES=ROOT+'?view=games';
+const PAY=ROOT+'?view=deposit';
+const PROFILE=ROOT+'?view=profile';
+const BOT='https://t.me/SuperwinSupport_bot';
+const recent=new Map();
+const traffic=new Map();
+const commands=[
+ {command:'start',description:'Start Superwin support'},
+ {command:'help',description:'Commands and support options'},
+ {command:'games',description:'Open all Superwin games'},
+ {command:'deposit',description:'Deposit through your Player account'},
+ {command:'withdraw',description:'Withdraw through your Player account'},
+ {command:'account',description:'Open your Player profile'},
+ {command:'balance',description:'View balance inside Player account'},
+ {command:'support',description:'Contact Superwin support'},
+ {command:'language',description:'Somali and English help'},
+ {command:'ai',description:'Ask the Superwin assistant'}
+];
+const S={
+ so:{
+  start:'Ku soo dhowow Superwin Support. Ciyaaraha, akoonka, lacag-dhigista iyo lacag-bixinta waxaad ka geli kartaa website-ka rasmiga ah. Ha noo soo dirin password, PIN, OTP ama xogta lacag-bixinta.',
+  help:'Amarrada: /games, /deposit, /withdraw, /account, /balance, /support, /language iyo /ai su’aashaada. Ciyaaraha iyo lacagaha waxaa maamula website-ka rasmiga ah.',
+  games:'Dhammaan ciyaaraha Superwin ka fur bogga rasmiga ah.',
+  deposit:'Deposit-ka waxaad ka samayn kartaa akoonka Player-ka. Ka eeg gudaha website-ka qaataha iyo tilmaamaha hadda jira. Bot-ku lacag ma xaqiijiyo.',
+  withdraw:'Withdrawal-ka ka codso qaybta lacagaha ee Player-ka. Bot-ku ma ansixiyo lacag-bixin.',
+  account:'Aqoonsigaaga iyo xogtaada akoonka ka eeg Player-ka adigoo login galay.',
+  balance:'Hadhaaga ETB waxaa lagu eegaa gudaha Player-ka. Bot-kan ma arko ama ma beddelo wallet-ka.',
+  support:'Su’aalaha guud halkan ku qor, AI-ga taageeraduna wuu ka jawaabaa. Dhibaato lacag ama akoon gaar ah kala xiriir taageerada gudaha website-ka.',
+  language:'Af-Soomaali ama English waad isticmaali kartaa. U qor su’aashaada luqadda aad doorato.',
+  error:'AI-ga jawaabtiisa hadda lama heli karo. Amarrada Games, Account, Deposit iyo Withdraw weli way shaqaynayaan.',
+  slow:'Codsiyo badan ayaa is xigay. Fadlan ku qor su’aashaada hal fariin.',
+  ai:'Isticmaal /ai kadibna qor su’aashaada. Tusaale: /ai Sideen u furaa ciyaaraha?'
+ },
+ en:{
+  start:'Welcome to Superwin Support. Open games, account, deposit and withdrawal options on the official website. Never share your password, PIN, OTP or payment credentials here.',
+  help:'Commands: /games, /deposit, /withdraw, /account, /balance, /support, /language and /ai followed by a question. Accounts and transactions remain on the official website.',
+  games:'Open all Superwin games on the official Player site.',
+  deposit:'Use the Deposit section of your Player account and check the current instructions there. This bot does not confirm payments.',
+  withdraw:'Request withdrawals in the Player payments section. The bot does not approve payouts.',
+  account:'Open your Player profile and sign in to see your account information.',
+  balance:'View your ETB balance inside the Player website. This bot cannot view or modify your wallet.',
+  support:'Ask general questions here. For an account or payment issue, contact support through the website.',
+  language:'You can write in Somali or English. The assistant will respond in the same language.',
+  error:'The AI assistant is temporarily unavailable. Games, Account, Deposit and Withdraw links still work.',
+  slow:'Please send one question at a time.',
+  ai:'Use /ai followed by your question. Example: /ai How do I open games?'
+ }
+};
+const keyboard=()=>({inline_keyboard:[
+ [{text:'Games / Ciyaaraha',url:GAMES},{text:'Player account',url:PROFILE}],
+ [{text:'Deposit / Withdraw',url:PAY},{text:'Support',url:BOT}]
+]});
+const langKeyboard=()=>({inline_keyboard:[
+ [{text:'Af-Soomaali',callback_data:'lang_so'},{text:'English',callback_data:'lang_en'}],
+ [{text:'Open Games',url:GAMES}]
+]});
+const safeText=s=>String(s||'').slice(0,4000);
+const reply=(chat,text,markup=keyboard())=>({chat_id:chat,text:safeText(text),disable_web_page_preview:true,reply_markup:markup});
+function language(message,text=''){
+ const data=message?.from?.language_code||'';
+ if(/\b(sidee|xagee|halkee|maxaa|waan|waxaan|ciyaar|lacag|akhbaar|rabaa|somali|soomaali)\b/i.test(text)||/[^\x00-\x7F]/.test(text)&&/\b(wax|lagu|ka|iyo|in)/i.test(text))return 'so';
+ return data.toLowerCase().startsWith('so')?'so':'en';
+}
+function redact(text){
+ return text.slice(0,750).replace(/\b\d{6,}\b/g,'[number]')
+  .replace(/\b(?:sk_|sk-|chk_|Bearer\s+)[a-zA-Z0-9_-]+/gi,'[private]')
+  .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[email]');
+}
+async function telegram(env,method,data){
+ const url='https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/'+method;
+ const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify(data),signal:AbortSignal.timeout(13000)});
+ const v=await r.json().catch(()=>null);
+ if(!r.ok||v?.ok!==true)throw Error('TELEGRAM_DELIVERY_FAILED');
+ return v.result;
+}
+async function askAI(env,question,lang){
+ if(!env.SUPPORT||!env.TELEGRAM_BRIDGE_SECRET)return null;
+ const r=await env.SUPPORT.fetch('https://support.internal/tg-answer',{
+  method:'POST',headers:{'content-type':'application/json','x-superwin-bridge-key':env.TELEGRAM_BRIDGE_SECRET},
+  body:JSON.stringify({question:redact(question),language:lang})
+ });
+ const data=await r.json().catch(()=>null);
+ if(!r.ok||typeof data?.answer!=='string')return null;
+ return data.answer.slice(0,2500);
+}
+function accepted(updateId){
+ if(!Number.isSafeInteger(updateId))return false;
+ const now=Date.now();
+ for(const [key,at] of recent)if(now-at>300000)recent.delete(key);
+ if(recent.has(updateId))return false;
+ recent.set(updateId,now);
+ if(recent.size>1000)recent.delete(recent.keys().next().value);
+ return true;
+}
+async function handle(update,env){
+ const cb=update.callback_query;
+ if(cb?.id&&cb?.message?.chat?.id){
+  const lang=cb.data==='lang_so'?'so':'en';
+  await telegram(env,'answerCallbackQuery',{callback_query_id:cb.id,text:lang==='so'?'Af-Soomaali':'English'});
+  if(cb.data==='lang_so'||cb.data==='lang_en')
+   await telegram(env,'sendMessage',reply(cb.message.chat.id,S[lang].language));
+  return;
+ }
+ const msg=update.message;
+ if(!msg?.chat?.id||msg.from?.is_bot||typeof msg.text!=='string')return;
+ const text=msg.text.trim();if(!text)return;
+ const raw=text.split(/\s+/)[0];
+ const command=/^\/[A-Za-z_]+(?:@[A-Za-z0-9_]+)?$/.test(raw)?
+  raw.split('@')[0].toLowerCase():'';
+ const isGroup=msg.chat.type!=='private';
+ if(isGroup&&!command&&!text.toLowerCase().includes('@superwinsupport_bot'))return;
+ if(isGroup&&command&&raw.includes('@')&&!raw.toLowerCase().endsWith('@superwinsupport_bot'))return;
+ const chat=msg.chat.id,lang=language(msg,text),s=S[lang];
+ const quick={
+  '/start':['start',keyboard()],
+  '/help':['help',keyboard()],
+  '/menu':['help',keyboard()],
+  '/games':['games', {inline_keyboard:[[{text:'Open Games',url:GAMES}]]}],
+  '/deposit':['deposit',{inline_keyboard:[[{text:'Deposit',url:PAY}]]}],
+  '/withdraw':['withdraw',{inline_keyboard:[[{text:'Withdraw',url:PAY}]]}],
+  '/account':['account',{inline_keyboard:[[{text:'Player account',url:PROFILE}]]}],
+  '/balance':['balance',{inline_keyboard:[[{text:'View balance',url:PROFILE}]]}],
+  '/support':['support',keyboard()],
+  '/language':['language',langKeyboard()],
+  '/ai':text.length<=raw.length?['ai',keyboard()]:null
+ };
+ if(Object.hasOwn(quick,command)&&quick[command]){
+  const [key,kb]=quick[command];
+  await telegram(env,'sendMessage',reply(chat,s[key],kb));
+  return;
+ }
+ const q=command==='/ai'?text.slice(raw.length).trim():text.replace(/@superwinsupport_bot/ig,'').trim();
+ if(!q)return;
+ if(q.length>750){await telegram(env,'sendMessage',reply(chat,s.ai));return;}
+ const id=String(chat),now=Date.now(),last=traffic.get(id)||0;
+ if(now-last<2000){await telegram(env,'sendMessage',reply(chat,s.slow));return;}
+ traffic.set(id,now);if(traffic.size>5000)traffic.clear();
+ let answer=null;
+ try{answer=await askAI(env,q,lang)}catch{}
+ await telegram(env,'sendMessage',reply(chat,answer||s.error));
+}
+function same(a,b){
+ if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;
+ let n=0;for(let i=0;i<a.length;i++)n|=a.charCodeAt(i)^b.charCodeAt(i);
+ return n===0;
+}
+export {commands};
+export default {
+ async fetch(request,env,ctx){
+  const url=new URL(request.url);
+  if(url.pathname==='/health'&&request.method==='GET')
+   return Response.json({service:'superwin-telegram-support',
+    configured:Boolean(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_WEBHOOK_SECRET),
+    aiConnected:Boolean(env.SUPPORT&&env.TELEGRAM_BRIDGE_SECRET)},
+    {headers:{'cache-control':'no-store'}});
+  if(url.pathname!=='/telegram/webhook'||request.method!=='POST')
+   return new Response('Not found',{status:404});
+  if(!env.TELEGRAM_BOT_TOKEN||!env.TELEGRAM_WEBHOOK_SECRET)
+   return new Response('Not configured',{status:503});
+  if(!same(request.headers.get('x-telegram-bot-api-secret-token')||'',env.TELEGRAM_WEBHOOK_SECRET))
+   return new Response('Unauthorized',{status:403});
+  if(!/^application\/json(?:;|$)/i.test(request.headers.get('content-type')||''))
+   return new Response('Unsupported media type',{status:415});
+  const body=await request.text();
+  if(new TextEncoder().encode(body).length>16000)return new Response('Too large',{status:413});
+  let update;try{update=JSON.parse(body)}catch{return new Response('Bad JSON',{status:400})}
+  if(!accepted(update.update_id))return new Response('OK');
+  ctx.waitUntil(handle(update,env).catch(()=>{}));
+  return new Response('OK',{headers:{'cache-control':'no-store'}});
+ }
+};
