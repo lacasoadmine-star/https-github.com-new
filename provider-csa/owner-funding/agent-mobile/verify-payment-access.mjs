@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {Script} from 'node:vm';
+import {patchAgentMobile} from './workflows.mjs';
+import {patchAgentWrapper} from './release.mjs';
+import {agentPaymentsRevision,patchPlayerPaymentControls,patchPlayerPaymentWrapper} from './player-payments.mjs';
+
+const [bundle,wrapper]=process.argv.slice(2);
+const base=patchAgentMobile(await readFile(bundle,'utf8'));
+const result=patchPlayerPaymentControls(base);
+new Script(result);
+assert.match(result,/h==="players"&&a\.jsxs\("div",\{className:"am-player-payments"/);
+assert.match(result,/onClick:\(\)=>Ee\("transfer",\{targetRole:"player"\}\),children:"Deposit"/);
+assert.match(result,/onClick:\(\)=>Je\("cash-withdrawals"\),children:"Withdrawal"/);
+assert.match(result,/h==="cash-withdrawals"&&a\.jsxs\(a.Fragment,\{children:\[a.jsx\(yy,\{action:ve,busy:D\}\),a.jsx\(SRAgentPayments/);
+const finance=source=>source.slice(source.indexOf('function yy('),source.indexOf('class xy'));
+assert.equal(finance(result),finance(base));
+const original=patchAgentWrapper(await readFile(wrapper,'utf8'));
+const wrapped=patchPlayerPaymentWrapper(original);
+assert.ok(wrapped.includes(agentPaymentsRevision));
+const guard=source=>source.slice(source.indexOf('  const restricted='),source.indexOf('  const source=await response.text();'));
+assert.equal(guard(wrapped),guard(original));
+console.log('PASS: one-tap Player payment controls and original authorization and withdrawal code checks.');
