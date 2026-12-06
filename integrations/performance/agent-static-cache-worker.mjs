@@ -72,10 +72,11 @@ export default {
   }
   const fetched=await upstream('GET');
   if(!headerSafe(fetched))return fetched;
+  const unmodified=fetched.clone();
   const bytes=await fetched.arrayBuffer();
   let integrity=false;
   try{integrity=(await sha256(bytes))===ASSET_HASH;}catch{}
-  if(!integrity)return responseWithHeaders(bytes,fetched,'BYPASS',false);
+  if(!integrity)return unmodified;
   const delivered=responseWithHeaders(bytes,fetched,'MISS',true);
   if(cache&&ctx?.waitUntil)
     ctx.waitUntil(cache.put(key,delivered.clone()).catch(()=>{}));
