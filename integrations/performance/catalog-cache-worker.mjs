@@ -60,15 +60,14 @@ function result(response, tag) {
   });
 }
 
-async function originFetch(env, url) {
+async function originFetch(env, url, originalRequest) {
   if (!env.PLAYER || typeof env.PLAYER.fetch !== "function") {
     return new Response("Catalog temporarily unavailable", { status: 503 });
   }
-  return env.PLAYER.fetch(new Request(url.href, {
-    method: "GET",
-    headers: { accept: "application/json" },
-    redirect: "follow",
-  }));
+  // Preserve Cloudflare's incoming network metadata and request headers so
+  // the original security guard performs the same check as a direct browser
+  // visit. Never fabricate client IPs or disable an existing guard.
+  return env.PLAYER.fetch(new Request(url.href, originalRequest));
 }
 
 export default {
@@ -115,7 +114,7 @@ export default {
     }
 
     const originUrl = new URL(LIVE_PATH + key.search, ORIGIN);
-    const origin = await originFetch(env, originUrl);
+    const origin = await originFetch(env, originUrl, request);
     if (origin.status !== 200 ||
         !/^application\/json(?:;|$)/i.test(origin.headers.get("content-type") || "") ||
         origin.headers.has("set-cookie")) {
