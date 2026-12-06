@@ -49,7 +49,7 @@ export default {
  async fetch(request,env,ctx){
   const url=new URL(request.url);
   if(url.pathname!==ASSET&&url.pathname!==QA)
-    return new Response('Not found',{status:404});
+    return env.AGENT?.fetch?.(request) ?? new Response('Service unavailable',{status:503});
   const originUrl=new URL(ASSET+url.search,ORIGIN);
   const upstream=(method='GET')=>env.AGENT.fetch(new Request(originUrl.href,{method}));
   if(!env.AGENT||typeof env.AGENT.fetch!=='function')
