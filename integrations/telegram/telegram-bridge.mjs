@@ -23,8 +23,11 @@ export async function answerTelegram(request,env,modelAnswer) {
     .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[email]');
   try{
     const answer=await modelAnswer(env,data.language,question);
-    return Response.json({answer:answer.replaceAll('https://nextwin.superwinn.net/?view=games',
-      'https://superwinn.net/?view=games')},{headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
+    const official=answer
+      .replaceAll('https://nextwin.superwinn.net/?view=games','https://superwinn.net/?view=games')
+      .replace(/\bNextwin(?:\.bet)?\b/gi,'Superwin')
+      .replace(/\bSuperwin\.bet\b/gi,'superwinn.net');
+    return Response.json({answer:official},{headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
   }catch{
     return Response.json({error:'AI_TEMPORARILY_UNAVAILABLE'},{status:503,headers:{'cache-control':'no-store'}});
   }
