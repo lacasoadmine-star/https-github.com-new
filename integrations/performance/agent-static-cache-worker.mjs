@@ -20,6 +20,7 @@ const ORIGIN='https://agentsystem.superwinn.net';
 const ASSET='/assets/agent-reference-v2134.js';
 const QA='/_qa/agent-static-cache-v1';
 const ASSET_HASH='5771cd5ca0e55d90ad75007c9c9eef6c4a89f118e2017e8d82dbfc81308c2a93';
+const TRUSTED_QUERY='?staff-agent=superwin-staff-agent-20261206-r6';
 const PUBLIC_TTL=60;
 const EXPIRY_HEADER='x-superwin-cache-expires';
 
@@ -53,7 +54,7 @@ export default {
   const upstream=(method='GET')=>env.AGENT.fetch(new Request(originUrl.href,{method}));
   if(!env.AGENT||typeof env.AGENT.fetch!=='function')
     return new Response('Service unavailable',{status:503});
-  if(!['GET','HEAD'].includes(request.method) || url.search)
+  if(!['GET','HEAD'].includes(request.method) || (url.search && url.search!==TRUSTED_QUERY))
     return upstream(request.method);
   const isHead=request.method==='HEAD';
   const key=new Request(new URL(ASSET,ORIGIN).href,{method:'GET'});
