@@ -15,7 +15,7 @@
  * Original Player Worker and Agent Worker remain 100% unmodified.
  */
 
-const RELEASE = "catalog-cache-20261207-r1";
+const RELEASE = "catalog-cache-20261207-r2";
 const ORIGIN = "https://superwinn.net";
 const TTL_SECONDS = 20;
 const QA_PATH = "/_qa/catalog-lobby-20261207";
@@ -40,7 +40,7 @@ function publicCacheKey(inputUrl) {
   if (studio && !/^[a-zA-Z0-9_-]{1,64}$/.test(studio)) return null;
   if (category && !/^[a-zA-Z0-9_-]{1,64}$/.test(category)) return null;
   if (type && !["baccarat", "roulette", "blackjack", "poker", "card", "christmas"].includes(type)) return null;
-  const key = new URL(LIVE_PATH, ORIGIN);
+  const key = new URL("/_edge-cache/superwin-public-catalog-20261207-r2", ORIGIN);
   key.searchParams.set("offset", String(Number(offset)));
   key.searchParams.set("filter", filter);
   if (studio) key.searchParams.set("studio", studio);
@@ -84,6 +84,19 @@ export default {
         : request);
     }
 
+    // A logged-in Player's catalog request may include personalized fields.
+    // NEVER share its response across users: forward all identity-bearing
+    // requests unchanged to the authenticated Player Worker.
+    if (request.headers.has("cookie") ||
+        request.headers.has("authorization") ||
+        request.headers.has("x-api-key") ||
+        request.headers.has("x-player-token") ||
+        request.headers.has("x-session-token")) {
+      return env.PLAYER.fetch(isQa
+        ? new Request(new URL(LIVE_PATH + input.search, ORIGIN), request)
+        : request);
+    }
+
     const key = publicCacheKey(input);
     if (!key) {
       return env.PLAYER.fetch(isQa
@@ -101,7 +114,8 @@ export default {
       } catch { /* Keep public catalog functional on cache errors. */ }
     }
 
-    const origin = await originFetch(env, key);
+    const originUrl = new URL(LIVE_PATH + key.search, ORIGIN);
+    const origin = await originFetch(env, originUrl);
     if (origin.status !== 200 ||
         !/^application\/json(?:;|$)/i.test(origin.headers.get("content-type") || "") ||
         origin.headers.has("set-cookie")) {
