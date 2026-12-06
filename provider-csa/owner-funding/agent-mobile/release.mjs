@@ -1,4 +1,4 @@
-export const revision = 'agent-mobile-20261206-r6';
+export const revision = 'agent-mobile-20261206-r7';
 
 function replaceOnce(source, from, to) {
   if (source.split(from).length !== 2) throw Error('Agent wrapper changed: '+from.slice(0,75));

@@ -1,6 +1,16 @@
 // Extends the current Agent bundle without changing the API or financial actions.
 export const marker = '/* superwin-agent-mobile-workflows-v1 */';
 
+export function AMMenuClock() {
+  const [now,setNow] = m.useState(()=>Date.now());
+  m.useEffect(()=>{
+    const timer = setInterval(()=>setNow(Date.now()),1000);
+    return ()=>clearInterval(timer);
+  },[]);
+  const timestamp = new Date(now).toISOString();
+  return a.jsx('time',{className:'am-drawer-time',dateTime:timestamp,children:SRDate(timestamp)});
+}
+
 export function AMNetwork({accounts, user, open}) {
   const [type, setType] = m.useState('agent');
   const [query, setQuery] = m.useState('');
@@ -95,6 +105,12 @@ export function patchAgentMobile(source) {
   source = one(source, '["agents",xm,"Agents"],["payments"', '["agents",xm,"Agents"],["network-overview",_l,"Network Overview"],["payments"');
   source = one(source, "['agents','shops','cashiers','permissions','credit-lines','commissions']",
     "['agents','permissions','network-overview','shops','cashiers','credit-lines','commissions']");
+  source = one(source, 'const [expanded,setExpanded]=m.useState({system:false,payments:false,reports:true});',
+    "const [expanded,setExpanded]=m.useState(()=>({system:['agents','permissions','network-overview','shops','cashiers','credit-lines','commissions'].includes(view),payments:['cash-withdrawals','payments'].includes(view),reports:['reports','commission-calculations','performance-report','product-report'].includes(view)}));");
+  source = one(source, 'Re?a.jsx("b",{children:"Agent System"}):a.jsx(em,{})',
+    'Re?a.jsx("span",{className:"am-drawer-brand",role:"img","aria-label":"ZPLAY"}):a.jsx(em,{})');
+  source = one(source, 'd&&a.jsxs("button",{onClick:Dt,children:[a.jsx(wr,{}),"Logout"]})]})}),a.jsx("main",',
+    'd&&a.jsxs("button",{className:Re?"am-drawer-logout":void 0,onClick:Dt,children:[a.jsx(wr,{}),"Logout"]}),Re&&a.jsx(AMMenuClock,{})]})}),a.jsx("main",');
   source = one(source, "'commission-calculations','bets','profile'", "'commission-calculations','bets','profile','network-overview'");
   source = one(source, "'commission-calculations','bets'].includes(item[0])", "'commission-calculations','bets','network-overview'].includes(item[0])");
   source = one(source, 'children:[["agents","players","cashiers"].includes(h)',
@@ -111,5 +127,5 @@ export function patchAgentMobile(source) {
   source = one(source, 'a.jsx(C1,{action})', 'a.jsx(C1,{action,openFilters:true})');
   source = one(source, 'onClick:()=>U({id:G.id,tab:"Participants"}),children:"2 Participants"',
     'onClick:()=>U({id:G.id,tab:"Participants"}),children:Number(G.participant_count)>0?G.participant_count+" Participants":"View participants"');
-  return source+'\n'+[AMNetwork,AMFilterSheet,AMFilterForm,AMBetHistory].map(fn=>fn.toString()).join('\n')+'\n'+marker;
+  return source+'\n'+[AMMenuClock,AMNetwork,AMFilterSheet,AMFilterForm,AMBetHistory].map(fn=>fn.toString()).join('\n')+'\n'+marker;
 }
