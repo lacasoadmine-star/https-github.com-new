@@ -40,4 +40,35 @@ export const mobileWorkflowCss = `
  .app.agent .sr-page>.sr-tabs{padding:4px}
  .app.agent .am-bets .history-row{margin-inline:12px}
 }
+
+.app.agent .sr-heading h1,.app.agent .agent-main .page-heading h1,
+.app.agent .account-detail-heading h2{font-weight:750;letter-spacing:-.015em;line-height:1.22}
+.app.agent .account-card label,.app.agent .transaction-card label,
+.app.agent .balance-detail>label,.app.agent .sr-field>span,
+.app.agent .am-network-list small,.app.agent .am-filter label{color:#42574a;font-weight:550}
+.app.agent .account-card b,.app.agent .transaction-card b,.app.agent .sr-field>strong,
+.app.agent .account-card .user-link,.app.agent .balance-detail>b,
+.app.agent .sr-sheet .sr-details>.sr-field>strong,.app.agent .sr-sheet .sr-participant>strong{
+ color:#173829;font-weight:650;line-height:1.4
+}
+.app.agent .sr-field>strong.sr-debit,.app.agent .sr-participant .sr-debit{color:#a92150!important}
+.app.agent .sr-field>strong.sr-credit,.app.agent .sr-participant .sr-credit{color:#146747!important}
+.app.agent .sr-tabs button,.app.agent .account-tabs button,
+.app.agent .agent-navigation button,.app.agent .am-filter-actions button{font-weight:600}
+.app.agent .sr-tabs button.active,.app.agent .account-tabs button.active{font-weight:700}
+.app.agent .sr-sheet h2,.app.agent .report-filter-sheet h2{font-weight:750;line-height:1.25}
+.app.agent .sr-sheet>header>button,.app.agent .agent-header button,.app.agent .account-tabs button{min-height:44px}
+.app.agent .account-tabs{scroll-padding-inline:12px}
+@media(max-width:699px){
+ .app.agent .sr-heading h1,.app.agent .agent-main .page-heading h1,.app.agent .account-detail-heading h2{font-size:21px}
+ .app.agent .sr-field>span,.app.agent .account-card label,.app.agent .transaction-card label{font-size:14px}
+ .app.agent .sr-field>strong,.app.agent .account-card b,.app.agent .transaction-card b,.app.agent .account-card .user-link{font-size:15px}
+ .app.agent .sr-tabs button,.app.agent .account-tabs button{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .app.agent .agent-drawer{animation:sw-agent-drawer-enter 165ms ease-out both}
+ .app.agent .sr-sheet[open],.app.agent .report-filter-sheet{animation:sw-agent-sheet-enter 165ms ease-out both}
+}
+@keyframes sw-agent-drawer-enter{from{transform:translateX(-20px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes sw-agent-sheet-enter{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
 `;
