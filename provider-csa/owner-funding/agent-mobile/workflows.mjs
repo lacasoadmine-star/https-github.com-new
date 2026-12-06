@@ -108,7 +108,7 @@ export function patchAgentMobile(source) {
   source = one(source, 'const [expanded,setExpanded]=m.useState({system:false,payments:false,reports:true});',
     "const [expanded,setExpanded]=m.useState(()=>({system:['agents','permissions','network-overview','shops','cashiers','credit-lines','commissions'].includes(view),payments:['cash-withdrawals','payments'].includes(view),reports:['reports','commission-calculations','performance-report','product-report'].includes(view)}));");
   source = one(source, 'Re?a.jsx("b",{children:"Agent System"}):a.jsx(em,{})',
-    'Re?a.jsx("span",{className:"am-drawer-brand",role:"img","aria-label":"ZPLAY"}):a.jsx(em,{})');
+    'Re?a.jsx("span",{className:"am-drawer-brand",children:"Superwinnbet"}):a.jsx(em,{})');
   source = one(source, 'd&&a.jsxs("button",{onClick:Dt,children:[a.jsx(wr,{}),"Logout"]})]})}),a.jsx("main",',
     'd&&a.jsxs("button",{className:Re?"am-drawer-logout":void 0,onClick:Dt,children:[a.jsx(wr,{}),"Logout"]}),Re&&a.jsx(AMMenuClock,{})]})}),a.jsx("main",');
   source = one(source, "'commission-calculations','bets','profile'", "'commission-calculations','bets','profile','network-overview'");

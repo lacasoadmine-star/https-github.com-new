@@ -18,8 +18,9 @@ assert.ok(patched.endsWith(marker));
 const nextWrapper = patchAgentWrapper(wrapper);
 assert.match(nextWrapper,/patchAgentMobile\(patchAgentReferenceUi/);
 assert.match(nextWrapper,/agent-reference-v2134/);
-assert.match(nextWrapper,/agent-mobile-20261206-r7/);
-assert.match(patched,/className:"am-drawer-brand",role:"img","aria-label":"ZPLAY"/);
+assert.match(nextWrapper,/agent-brand-20261206-r8/);
+assert.match(patched,/className:"am-drawer-brand",children:"Superwinnbet"/);
+assert.doesNotMatch(patched,/className:"am-drawer-brand",role:"img"/);
 assert.match(patched,/Re&&a.jsx\(AMMenuClock/);
 assert.equal(nextWrapper.split('// The nested read')[1].split('const response=await previous.fetch(request,env,ctx)')[0],
   wrapper.split('// The nested read')[1].split('const response=await previous.fetch(request,env,ctx)')[0]);
