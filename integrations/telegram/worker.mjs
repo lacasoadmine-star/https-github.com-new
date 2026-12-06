@@ -149,7 +149,27 @@ function same(a,b){
  return n===0;
 }
 export {commands};
+async function ensureWebhookAndCommands(env){
+ if(!env.TELEGRAM_BOT_TOKEN||!env.TELEGRAM_WEBHOOK_SECRET)return;
+ const target='https://superwinn.net/telegram/webhook';
+ const info=await telegram(env,'getWebhookInfo',{});
+ if(info?.url!==target){
+  await telegram(env,'setWebhook',{
+   url:target,secret_token:env.TELEGRAM_WEBHOOK_SECRET,
+   allowed_updates:['message','callback_query'],max_connections:20,
+   drop_pending_updates:false
+  });
+ }
+ const current=await telegram(env,'getMyCommands',{});
+ if(!Array.isArray(current) || current.map(x=>x.command).join(',')!==commands.map(x=>x.command).join(',')){
+  await telegram(env,'setMyCommands',{commands});
+  await telegram(env,'setMyShortDescription',{short_description:'Superwin Support: Games, ETB wallet links, account help, Somali and English.'});
+  await telegram(env,'setMyDescription',{description:'Official Superwin support bot. Open Games, Player account, Deposit and Withdrawal. Ask general questions in Somali or English. Never share passwords or OTP codes.'});
+ }
+}
+
 export default {
+ async scheduled(event,env,ctx){ctx.waitUntil(ensureWebhookAndCommands(env).catch(()=>{}));},
  async fetch(request,env,ctx){
   const url=new URL(request.url);
   if((url.pathname==='/health'||url.pathname==='/telegram/health')&&request.method==='GET')
