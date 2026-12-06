@@ -77,6 +77,7 @@ function language(message,text=''){
 }
 function redact(text){
  return text.slice(0,750).replace(/\b\d{6,}\b/g,'[number]')
+  .replace(/\b(?:OTP|PIN|passcode|password)\s*(?:is|:|=)?\s*\d{4,8}\b/gi,'[private]')
   .replace(/\b(?:sk_|sk-|chk_|Bearer\s+)[a-zA-Z0-9_-]+/gi,'[private]')
   .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi,'[email]');
 }
@@ -110,7 +111,7 @@ function accepted(updateId){
 async function handle(update,env){
  const cb=update.callback_query;
  if(cb?.id&&cb?.message?.chat?.id){
-  const lang=cb.data==='lang_so'?'so':cb.data==='lang_en'?'en':language(cb.message);
+  const lang=cb.data==='lang_so'?'so':cb.data==='lang_en'?'en':language({from:cb.from});
   await telegram(env,'answerCallbackQuery',{callback_query_id:cb.id});
   if(cb.data==='lang_so'||cb.data==='lang_en')
    await telegram(env,'sendMessage',reply(cb.message.chat.id,S[lang].language));
