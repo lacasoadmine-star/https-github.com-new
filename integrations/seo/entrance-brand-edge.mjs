@@ -19,7 +19,7 @@ const SCOPES=new Map([
  ['agentsystem.superwinn.net',{binding:'AGENT',canonical:'https://agentsystem.superwinn.net/',label:'Agent System'}],
  ['agent.superwinn.net',{binding:'AGENT',canonical:'https://agentsystem.superwinn.net/',label:'Agent System'}],
 ]);
-const CLIENT="(()=>{'use strict';if(!/^(?:agentsystem|agent)\\.superwinn\\.net$/.test(location.hostname))return;\nif(location.pathname!=='/'&&location.pathname!=='/_qa/superwin-brand-20261207')return;\nconst title='Superwin | Agent System';\nfunction apply(){if(location.pathname!=='/'&&location.pathname!=='/_qa/superwin-brand-20261207')return;\nif(document.title!==title)document.title=title;\nconst b=document.querySelector('header.agent-login-brand b');\nif(b&&b.textContent.trim()==='superwinn.net')b.textContent='Superwin';\n}\napply();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});\naddEventListener('pageshow',apply,{passive:true});\nconst t=document.querySelector('title');\nif(t&&typeof MutationObserver==='function'){const ob=new MutationObserver(()=>{if(document.title!==title)document.title=title;});\nob.observe(t,{childList:true,characterData:true,subtree:true});}\n})();";
+const CLIENT="(()=>{'use strict';\nconst host=location.hostname;\nif(host!=='agentsystem.superwinn.net'&&host!=='agent.superwinn.net')return;\nif(location.pathname!=='/'&&location.pathname!=='/_qa/superwin-brand-20261207')return;\nconst title='Superwin | Agent System';\nfunction update(){\n if(document.title!==title)document.title=title;\n const brand=document.querySelector('header.agent-login-brand b');\n if(brand&&brand.textContent.trim()==='superwinn.net')brand.textContent='Superwin';\n return !!brand;\n}\nupdate();\nif(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});\naddEventListener('pageshow',update,{passive:true});\nif(!document.querySelector('header.agent-login-brand b')&&typeof MutationObserver==='function'){\n const mount=new MutationObserver(()=>{if(update())mount.disconnect()});\n mount.observe(document.documentElement,{childList:true,subtree:true});\n setTimeout(()=>mount.disconnect(),5000);\n}\nconst node=document.querySelector('title');\nif(node&&typeof MutationObserver==='function'){\n const observer=new MutationObserver(()=>{if(document.title!==title)document.title=title;});\n observer.observe(node,{childList:true,characterData:true,subtree:true});\n}\n})();";
 const escapeHTML=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function metadata(cfg,host){
  const isAgent=cfg.binding==='AGENT';
@@ -39,7 +39,7 @@ function metadata(cfg,host){
   '<link rel="icon" href="'+ICON+'" type="image/png" sizes="96x96">',
   '<script type="application/ld+json">'+jsonld+'</script>',
  ];
- if(isAgent)parts.push('<script defer src="'+SCRIPT_PATH+'?v=20261207-r1"></script>');
+ if(isAgent)parts.push('<script defer src="'+SCRIPT_PATH+'?v=20261207-r2"></script>');
  return parts.join('');
 }
 export default{
