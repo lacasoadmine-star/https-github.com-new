@@ -49,3 +49,15 @@ Read-only mobile browser testing on `https://superwinn.net/?view=games`:
 ## Next safe performance candidates (not applied here)
 
 The versioned `/player-portal-20261106-r9/cover-art.mjs` (about 718 KB decoded) is already marked immutable and does not require another wrapper. The `player-app.mjs` JavaScript module (about 442 KB decoded) currently returns `no-store`, but caching this session-sensitive code requires its own content stability and compatibility checks. Preserve real-player game sessions rather than making speculative changes.
+
+## Mixed studio presentation — live after QA
+
+- Production source: `integrations/performance/catalog-cache-worker.mjs`, feature `MIX_LIVE = true`, revision `mixed-studios-20261207-r2`.
+- A **presentation-only permutation** of the first two public catalog pages (offsets 0 and 48, exactly 96 titles); all remaining 11,817 games and every filtered query retain their original server order.
+- The first two familiar cards (JetX and Multihot5) remain at the front; the remainder is distributed to spread studios throughout both pages.
+- Original first page: one studio. Live first page: **9 studios**. Live second page: **5 studios**.
+- QA compared all 96 original IDs with the new order: **96 unique, 0 missing, 0 changed accountPath, 0 changed providerGameId**. Global total remained **11,913**.
+- Filtered studio pages, unknown query keys, authenticated/cookie-bearing requests, wallet and session endpoints bypass the mixing code. `Load more games` still returns 48 then 96 cards, no duplicate UI cards or JavaScript errors.
+- After the live change, Play taps on first-page JetX (`csa_58059`), `csa_69184`, and the second-page `csa_64946` each sent **one** matching `POST /games/csa_ID`; guest Player Login still applies, with zero dialogs or JavaScript exceptions.
+- Cache Worker previous version for the mixing release: `ca0a471e-50c4-449c-a20c-e02f13a6b3c4`. Current mixed-live Worker version: `08c64405-6fbd-4385-96bc-77088d512ee4`. For emergency rollback, either redeploy the previous version at 100% or remove only the catalog Worker route specified above; never delete the existing Player/Agent Workers.
+- Cloudflare original `superwin-player`, `superwin-agent`, and the production game provider code were untouched **by this catalog-cache change**.
