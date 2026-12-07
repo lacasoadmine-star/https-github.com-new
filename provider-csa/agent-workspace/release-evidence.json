@@ -1,0 +1,54 @@
+{
+  "schema": "superwin-agent-workspace-release-v1",
+  "revision": "agent-workspace-20261208-r3",
+  "source_commit": "6ff7c436032571f1dbf2bb7def19a08ea0c333a1",
+  "public_url": "https://agentsystem.superwinn.net/",
+  "deployment": {
+    "id": "e8d1b60b-20a6-4f1d-a9dd-928b46cab4c1",
+    "version": "3969399b-358d-46ce-aa3f-6a571bc053dc",
+    "percentage": 100
+  },
+  "verification": {
+    "original_modules_retained": 22,
+    "new_modules_verified": 4,
+    "module_mismatches": [],
+    "settings_unchanged": true,
+    "player_unchanged": true,
+    "studio_provider_unchanged": true
+  },
+  "tests": {
+    "focused": 7,
+    "isolated_dom": 86,
+    "frontend_builds": [
+      "player",
+      "agent",
+      "admin"
+    ],
+    "legacy_backend_tests": 9,
+    "production_financial_submissions": 0
+  },
+  "live_read_only_checks": [
+    "Existing Agent session survives publication and page reload",
+    "Agents search, Columns toggle, Filters apply, Totals and expanded wallet show real data",
+    "General, Wallets, Commission Plans, Limits, Permissions And Groups, Additional Accesses, Sessions and Payments open",
+    "Account Payments Configs and EPOS schedule/contact sections open",
+    "Permissions groups expand using actual grants; Network list/tree views open",
+    "Payment Requests and Deposit/Withdrawal History open",
+    "User Transactions and retained transaction participant detail load",
+    "Commission Calculations loads existing accrued records",
+    "Performance Agent/Player tables aggregate actual loaded payments",
+    "Product Report opens without calling unavailable reports endpoint; current Agent round list is empty",
+    "Players Find and Enter call normal authorized lookup and preserve server not-found response",
+    "Real Time Bets and Bet History Casino/Sport tabs open",
+    "Deposit lookup finds a known player; amount form opens without Transfer",
+    "Withdrawal heading corrected; original Player ID, security code and cash confirmation controls preserved",
+    "Notifications All/Unread tabs and Profile General/Format Settings open"
+  ],
+  "limitations": [
+    "Live browser role was Agent. Owner controls were checked with isolated fixtures, not a production Owner login.",
+    "Normal account lookup returned Account not found for the tested player while the pre-existing payment-purpose lookup found it. No wider read permissions were granted.",
+    "Report totals cover available scoped records. Lifetime FTD and provider-specific fields absent from source data remain unavailable.",
+    "No deposit, cash settlement, credit, password, account, permission or ledger write was submitted in production QA.",
+    "No claim of paid-game testing, every upstream record, exact Agent-video parity or physical-device frame-rate acceptance."
+  ]
+}
