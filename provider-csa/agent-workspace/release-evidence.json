@@ -1,11 +1,11 @@
 {
   "schema": "superwin-agent-workspace-release-v1",
-  "revision": "agent-workspace-20261208-r3",
-  "source_commit": "6ff7c436032571f1dbf2bb7def19a08ea0c333a1",
+  "revision": "agent-workspace-20261208-r5",
+  "source_commit": "e564cb4702c1f2f52b04dbd2aafe5bfba2d5d86d",
   "public_url": "https://agentsystem.superwinn.net/",
   "deployment": {
-    "id": "e8d1b60b-20a6-4f1d-a9dd-928b46cab4c1",
-    "version": "3969399b-358d-46ce-aa3f-6a571bc053dc",
+    "id": "bd368c02-5f8a-416a-8d83-4988fea4e415",
+    "version": "c79a6b93-eb1e-48b2-887e-f5bd723c26c7",
     "percentage": 100
   },
   "verification": {
@@ -42,7 +42,8 @@
     "Real Time Bets and Bet History Casino/Sport tabs open",
     "Deposit lookup finds a known player; amount form opens without Transfer",
     "Withdrawal heading corrected; original Player ID, security code and cash confirmation controls preserved",
-    "Notifications All/Unread tabs and Profile General/Format Settings open"
+    "Notifications All/Unread tabs and Profile General/Format Settings open",
+    "Expanded desktop rail is 256px and main starts at 256px; nested Network navigation works; collapsed rail remains 56px"
   ],
   "limitations": [
     "Live browser role was Agent. Owner controls were checked with isolated fixtures, not a production Owner login.",
