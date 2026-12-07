@@ -72,7 +72,7 @@ async function originFetch(env, url, originalRequest) {
 
 
 const MIX_RELEASE = "mixed-studios-20261207-r2";
-const MIX_LIVE = false; // Enable only after isolated QA and full regression pass.
+const MIX_LIVE = true; // Enabled after QA: lossless 96-game permutation only.
 const MIX_PAGE_SIZE = 48;
 const MIX_POOL_OFFSETS = [0, 48];
 
