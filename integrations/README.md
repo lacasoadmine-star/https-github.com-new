@@ -62,3 +62,13 @@ Browser checks after SEO update:
 - `https://agentsystem.superwinn.net/` HTTP 200, Agent login page still works.
 - Player, Agent and provider core Workers were not changed for this bot/SEO update.
 - A duplicate cached Dashboard stylesheet remains. Removing it requires a separate core-worker change and was deliberately excluded.
+
+## Search/Chrome branding adjustment — 2026-12-07
+
+- Official brand site name: `Superwin`; WebSite structured data now uses `alternateName: ['Superwin Games', 'superwinn.net']` rather than the old `Superwinnbet` variant.
+- The SEO-only `superwin-seo-edge` Worker serves `/site.webmanifest` and sets a manifest link and brand-theme color on the canonical homepage.
+- Browser URL: `https://superwinn.net/` renders `Superwin | Player Games`, and JSON-LD `WebSite.name=Superwin`, canonical, description, favicon, manifest, robots and sitemap all return HTTP 200.
+- New `superwinn.net/site.webmanifest` route ID: `cb5ff051175041a78096bb877e583f0c`. Existing SEO Worker version before this adjustment: `7518f916-aeab-4915-8034-7d7f2d19d6de`; after: `3bbb85db-4c59-4627-99b3-977f42d40021`.
+- A distinct presentation-only Games title fix (live provider Worker version `895d6d10-375d-4616-b6f0-b39c15034227`) renders `Superwin | All Games` and clean canonical `https://superwinn.net/?view=games`. Its code and rollback instructions are in `fix/superwin-games-seo-title-20261207`.
+- **Google ranking and Chrome address-bar suggestions are not directly controlled by the site.** Google Search Console URL Inspection is required for an owner-initiated recrawl; Google decides when results update.
+- These search-branding updates do not change live Player/Agent/ETB wallet code.
