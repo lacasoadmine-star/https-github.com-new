@@ -1,0 +1,47 @@
+{
+  "worker": "superwin-agent",
+  "baseline_version": "6957086a-127e-45ad-a786-b3c3cb054820",
+  "new_main_module": "agent-workspace/entry.mjs",
+  "previous_main_module": "staff-agent-entry.mjs",
+  "retained_modules": {
+    "owner-funding-entry.mjs": "91811cb9be339f1be92202727e8d849318187af546d68bbb87fd8d9b235ec3f6",
+    "owner-funding/agent-wrapper.mjs": "8681055b2a75089864c42ae17c93ffa96d19e86bccdd05652b213d8688c69aac",
+    "owner-funding/overview-ui-patch.mjs": "d2e2fced219de6384c53e23ee749c6f2badb60f9c3e16432b0a11597f0a056ee",
+    "staff-agent-dashboard.mjs": "8db39a6d5d6ae97223eee79ee173f0585d59962157c6080107c7922209eeedbb",
+    "staff-agent-entry.mjs": "b739f464667762bc43d5d076d4d72a586c5e660fea35a2f44416b62a1a0b67c4",
+    "worker.mjs": "0f3a38159b4b940f23edf0a531ac01d9217a8a8f65fd5ce627d489361b8f3caf",
+    "csar3-agent-entry.mjs": "dbc530e34a57d584494e67d9cc6c1f97d5f30b8d04c41764b949b4b0728fff61",
+    "owner-funding/agent-role-ui.mjs": "a88e9945d412aacf17f10ab9ea470013f54e0be10842f49b7c0e62593f40f365",
+    "owner-funding/ui-patch.mjs": "c24eb9ec1655513fac3cc9be0065eaee0a611d2f45eaba040909d56f2384e05c",
+    "staff-agent-records.mjs": "1d66292a08849db05efdf756fff2bb48b905b1125a31bbe8dbf7cbb19a254223",
+    "agent-integration.mjs": "23c09a686044d97473abf85d24fd1e1a9f0ffe1a5fd2ab0dbca8d615a18e2d80",
+    "csar3-agent-wrapper.mjs": "3c8b0c6592d5266dc4ebefe7f36c62409f7ac32f7ab1e3598ca5418e7b7521a3",
+    "m40-agent-entry-20261201.mjs": "70b256486ba87ed4b665b7b32b2c6b8535e52920a8e7a43d1f9416a70e0485a5",
+    "owner-funding/agent-mobile/player-payments.mjs": "c14f6fd72a01ec185ebab9c231d12d70661e79d413ec4f94e84c9911fe16738e",
+    "owner-funding/agent-mobile/workflows.mjs": "bcfffd1323c0d27cf83b08f83cbb2eaa62e926d711addbd8b6beae5f6321dedc",
+    "owner-funding/agent-reference-ui.mjs": "085bed81daa44f1531904cb605cf5e34a0833e65c3adec53ddc78c36b3132f7c",
+    "server/dashboard-contract.mjs": "b16f5d6962832911a91ab3f7fe812b3ef14eea81d70eb31d4cc0799af94a68c7",
+    "agent-dashboard.mjs": "d58ac49ab6b0fb5748ab6592f646683fa6c2093b3539e346707da98293a8feb5",
+    "owner-funding/agent-finance-ui.mjs": "8dafcf95aca367daa35621b09c72e440db67e8275ecd038f1b484bee48790c70",
+    "owner-funding/agent-mobile/style.mjs": "764eddf2f7edb138bff4eb853b005e8e948297600f3f3f38b78b71fd42bf6d38",
+    "persistent-portal.mjs": "eec55962c6d1b4eaa5bc2407b4cb62cebc6dadc71c8848b49d4f888fd8c1a6c8",
+    "portal-entry.mjs": "abdfcf0ea67da4528c3d6a33702f2481ed3d901f86d698bc10f047716873e339"
+  },
+  "added_modules": {
+    "agent-workspace/entry.mjs": "85bf243f95a6ef4a0d0f4d4c6b7cc9713db15a4b96df49b8d0c3e7d4511ee189",
+    "agent-workspace/wrapper.mjs": "a84c08af450b0d52bde41ad85f2fd46d56f7d63785d30afd02f1a2ef15273e5f",
+    "agent-workspace/ui.mjs": "fb3603be7c56d2f68edc86618bb28713959d165fa7b27bff9d05eb8ee86390fa",
+    "agent-workspace/style.mjs": "4d2668f006e0098cf4c58eb82987690ee461829719d0a57bcf2d4a25b05e1671"
+  },
+  "tests": {
+    "focused": 6,
+    "isolated_dom": 72,
+    "frontend_builds": [
+      "player",
+      "agent",
+      "admin"
+    ],
+    "legacy_backend": 9
+  },
+  "finance_mutations_during_qa": 0
+}
