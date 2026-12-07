@@ -1,5 +1,5 @@
 // An additive Agent workspace. Data and mutations use the existing authenticated API.
-export const WORKSPACE_REVISION = 'agent-workspace-20261208-r1';
+export const WORKSPACE_REVISION = 'agent-workspace-20261208-r2';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -199,12 +199,49 @@ export function AWTransactions({user}) {
     selected&&AWEl(SWStaffTransactionDetail,{id:selected,onClose:()=>setSelected(null)}));
 }
 
-export function AWReports({type,user}) {
+// Aggregate only the authenticated, already-loaded records. No lifetime or FTD
+// figures are inferred from a possibly bounded payment/round response.
+export function AWReportRows(accounts,operations,filters={}) {
+  const inRange=row=>{
+    const value=row.created_at||row.day;
+    if(!filters.from&&!filters.to)return true;
+    if(!value||!Number.isFinite(Date.parse(value)))return false;
+    const day=new Date(Date.parse(value)+10800000).toISOString().slice(0,10);
+    return (!filters.from||day>=filters.from)&&(!filters.to||day<=filters.to);
+  };
+  const unique=rows=>{const seen=new Set();return (rows||[]).filter((row,index)=>{const key=String(row.transaction_id||row.transfer_id||row.id||index);if(seen.has(key))return false;seen.add(key);return true;});};
+  const paid=rows=>unique(rows).filter(row=>['approved','completed','settled','confirmed','paid','processed'].includes(String(row.status||row.state||'').toLowerCase())&&/^\d+$/.test(String(row.amount))&&inRange(row));
+  const deposits=paid(operations.deposits),withdrawals=paid(operations.withdrawals);
+  const byId=new Map(accounts.map(row=>[String(row.id),row]));
+  const base=row=>({...row,signups:0,ftd_count:null,deposit_count:0,withdrawal_count:0,deposit_amount:'0',withdrawal_amount:'0'});
+  const agents=accounts.filter(row=>['owner','agent','cashier'].includes(row.role)).map(base),players=accounts.filter(row=>row.role==='player').map(base);
+  function playerFor(row){
+    const id=row.user_id||row.player_id,publicId=row.public_id||row.player_public_id;
+    let player=players.find(value=>id&&String(value.id)===String(id)||publicId&&String(value.public_id)===String(publicId));
+    if(!player&&(id||publicId)&&!byId.has(String(id))){player=base({id:id||'player:'+publicId,public_id:publicId,username:row.username||row.player_username,role:'player'});players.push(player);}
+    return player;
+  }
+  for(const [kind,records] of [['deposit',deposits],['withdrawal',withdrawals]])for(const row of records){
+    const player=playerFor(row),agent=agents.find(value=>row.agent_id&&String(value.id)===String(row.agent_id)||row.agent_username&&value.username===row.agent_username)||agents.find(value=>player?.parent_id&&String(value.id)===String(player.parent_id));
+    for(const target of [player,agent].filter(Boolean)){target[kind+'_count']++;target[kind+'_amount']=(BigInt(target[kind+'_amount'])+BigInt(row.amount)).toString();}
+  }
+  for(const player of players)if(player.created_at&&inRange(player)){const agent=agents.find(row=>String(row.id)===String(player.parent_id));if(agent)agent.signups++;}
+  const products=new Map();
+  for(const row of unique(operations.rounds)){
+    if(!inRange(row)||['pending','open','failed','cancelled','refunded','reversed'].includes(String(row.status||row.state||'').toLowerCase())||!/^\d+$/.test(String(row.bet))||!/^\d+$/.test(String(row.payout)))continue;
+    const game=row.game||row.game_id||'—';
+    if(!products.has(game))products.set(game,{id:game,game,bet_count:0,bets:0n,returns:0n,identities:new Set(),missingIdentity:false});
+    const product=products.get(game),identity=row.user_id||row.player_id||row.public_id||row.username;
+    product.bet_count++;product.bets+=BigInt(row.bet);product.returns+=BigInt(row.payout);if(identity)product.identities.add(String(identity));else product.missingIdentity=true;
+  }
+  return {agents,players,items:[...products.values()].map(row=>({id:row.id,game:row.game,players:row.missingIdentity?null:row.identities.size,bet_count:row.bet_count,bets:row.bets.toString(),returns:row.returns.toString(),ggr:(row.bets-row.returns).toString()}))};
+}
+
+export function AWReports({type,user,accounts=[],operations={},loading=false,onRefresh}) {
   const [scope,setScope]=m.useState('agents'),[query,setQuery]=m.useState(''),[filters,setFilters]=m.useState({}),[showFilter,setFilter]=m.useState(false),[selected,setSelected]=m.useState(null);
   const commission=type==='commissions',product=type==='product',title=commission?'Commission Calculations':product?'Product Report':'Performance Report';
-  const params=new URLSearchParams({type});if(filters.from)params.set('from',filters.from+'T00:00:00+03:00');if(filters.to)params.set('to',filters.to+'T23:59:59.999+03:00');
-  const load=AWUseLoad(commission?'agent-operations':'reports?'+params);
-  const rows=(commission?load.data?.daily:product?load.data?.items:load.data?.[scope])||[];
+  const load=AWUseLoad(commission?'agent-operations':null),report=AWReportRows(accounts,operations,filters);
+  const rows=(commission?load.data?.daily:product?report.items:report[scope])||[];
   const records=rows.filter(row=>!commission||SRMatches({...row,created_at:row.day},'',filters.from,filters.to));
   const columns=commission?[
     AWColumn('id','Calculation ID',row=>row.calculation_id||row.id,{required:true,copy:true}),AWColumn('name','Commission Name',row=>row.name||'Daily commission'),AWColumn('from','From',row=>row.from||row.day),AWColumn('to','To',row=>row.to||row.day),
@@ -219,7 +256,8 @@ export function AWReports({type,user}) {
     AWColumn('depositAmount','Deposit Amount',row=>AWMoney(row.deposit_amount),{sortValue:row=>row.deposit_amount}),AWColumn('withdrawalAmount','Withdrawal Amount',row=>AWMoney(row.withdrawal_amount),{sortValue:row=>row.withdrawal_amount})
   ];
   return AWEl(m.Fragment,null,!commission&&!product&&AWEl(SRTabs,{label:'Account type',items:[['agents','Agent'],['players','Player']],value:scope,onChange:value=>{setScope(value);setQuery('');}}),
-    AWEl(AWTable,{key:title+scope,name:title,columns,rows:records,query,setQuery,loading:load.loading,error:load.error,onRefresh:load.reload,onOpen:setSelected,
+    !commission&&AWEl('p',{className:'aw-record-scope'},'Totals cover available records.'+(!product?' Lifetime FTD is unavailable.':'')),
+    AWEl(AWTable,{key:title+scope,name:title,columns,rows:records,query,setQuery,loading:commission?load.loading:loading,error:load.error,onRefresh:commission?load.reload:onRefresh,onOpen:setSelected,
       totals:items=>commission?[['Calculations',items.length],['Calculated Amount',AWMoney(AWSum(items,'earned_minor'))]]:product?[['Products',items.length],['Bets',AWMoney(AWSum(items,'bets'))],['Returns',AWMoney(AWSum(items,'returns'))],['GGR',AWMoney(AWSum(items,'ggr'))]]:[['Accounts',items.length],['Deposit Amount',AWMoney(AWSum(items,'deposit_amount'))],['Withdrawal Amount',AWMoney(AWSum(items,'withdrawal_amount'))]],
       tools:AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters',onClick:()=>setFilter(true)},AWEl(SWStaffIcon,{name:'filter',size:19}))}),
     showFilter&&AWEl(AWFilters,{value:filters,onApply:setFilters,onClose:()=>setFilter(false),fields:[{id:'from',label:'From · Addis Ababa',type:'date'},{id:'to',label:'To · Addis Ababa',type:'date'}]}),
@@ -325,7 +363,7 @@ export function AWApp({user,busy,action,logout,notice}) {
   else if(view==='permissions')content=AWEl(SWStaffPermissions,{user});
   else if(view==='history'||view==='requests')content=AWEl(AWPayments,{key:view,operations,requests:view==='requests',user,action:run,busy,open,onRefresh:refresh});
   else if(view==='transactions')content=AWEl(AWTransactions,{user});
-  else if(['commissions','performance','product'].includes(view))content=AWEl(AWReports,{key:view,type:view,user});
+  else if(['commissions','performance','product'].includes(view))content=AWEl(AWReports,{key:view,type:view,user,accounts:all,operations,loading,onRefresh:refresh});
   else if(view==='profile')content=AWEl(m.Fragment,null,AWEl('div',{className:'aw-page-actions'},AWEl('button',{type:'button',onClick:()=>setSheet({kind:'password'})},'Change Password')),AWEl(AWProfile,{user}));
   else if(view==='credit-lines'&&owner)content=AWEl(N1,{user,action:run,busy});
   else if(view==='commission-plans'&&owner)content=AWEl(Jh,{user,action:run,busy});
@@ -362,7 +400,7 @@ export function AWApp({user,busy,action,logout,notice}) {
 }
 
 export function patchAgentWorkspace(source) {
-  const marker='/*agent-workspace-20261208-r1*/';
+  const marker='/*agent-workspace-20261208-r2*/';
   if(source.includes(marker))return source;
   if(!source.includes('/*superwin-staff-agent-20261206-r6*/'))throw Error('AGENT_WORKSPACE_BASE_CHANGED');
   const root='Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,';
@@ -371,6 +409,6 @@ export function patchAgentWorkspace(source) {
   const start=source.indexOf('function SWStaffApp('),end=source.indexOf('\nfunction ',start+20);
   if(start<0||end<start)throw Error('AGENT_WORKSPACE_APP_CHANGED');
   source=source.slice(0,start)+'function SWStaffApp(props){return AWEl(AWApp,props);}\n'+source.slice(end);
-  const functions=[AWEl,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWEmpty,AWTable,AWFilters,AWAccountWallet,AWAccounts,AWRecordDetail,AWPayments,AWTransactions,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
+  const functions=[AWEl,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWEmpty,AWTable,AWFilters,AWAccountWallet,AWAccounts,AWRecordDetail,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
   return source+'\n'+functions.map(fn=>fn.toString()).join('\n')+'\n'+marker;
 }

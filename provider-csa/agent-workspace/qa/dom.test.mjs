@@ -47,6 +47,8 @@ for(const role of ['agent','owner']){
  for(const page of ['permissions','network','players','history','requests','transactions','commissions','performance','product','real-time-bets','bet-history','profile']){
   await route(page);await pause();record(role+': navigation '+page);
   if(['history','transactions','commissions','performance','product','bet-history'].includes(page))await until(()=>doc.querySelector('.aw-table'),'loaded '+page);
+  if(page==='performance'){assert.ok(doc.querySelector('main').textContent.includes('Lifetime FTD is unavailable.'));await textButton('Player',doc.querySelector('main .sr-tabs'));assert.ok(doc.querySelector('main').textContent.includes('186.00'));record(role+': performance uses loaded payment records');}
+  if(page==='product'){assert.ok(doc.querySelector('main').textContent.includes('Isolated QA Game'));assert.ok(doc.querySelector('main').textContent.includes('1.00'));record(role+': product uses settled operation rounds');}
   if(page==='history'){await textButton('Withdrawal',doc.querySelector('main .sr-tabs'));record(role+': withdrawal history tab');}
   if(page==='players'){assert.ok(doc.querySelector('.aw-empty').textContent.includes('Enter player'));await fill('[aria-label="Search Players"]','QA_Player');await until(()=>doc.querySelector('.aw-table'),'player result');record(role+': player search');}
  }
@@ -55,6 +57,7 @@ for(const role of ['agent','owner']){
  if(role==='owner'){await textButton('To Player',doc.querySelector('dialog[open]'));}
  await until(()=>[...doc.querySelectorAll('dialog[open] label')].some(value=>value.textContent.includes('Player ID')),'deposit lookup');record(role+': retained deposit lookup form');
  assert.equal(requests.filter(value=>value.method!=='GET').length,0);record(role+': no write request during UI checks');
+ assert.equal(requests.filter(value=>value.path==='/api/reports').length,0);record(role+': does not call the unavailable reports endpoint');
  assert.deepEqual(errors,[]);record(role+': no React/DOM errors');dom.window.close();
 }
 await writeFile(process.env.AGENT_DOM_EVIDENCE||'agent-dom-evidence.json',JSON.stringify(evidence,null,2));

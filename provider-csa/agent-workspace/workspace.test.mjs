@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Script} from 'node:vm';
-import {AWRows,AWCompare,AWCSV,AWRoute,AWSum,AWColumn,patchAgentWorkspace} from './ui.mjs';
+import {AWRows,AWCompare,AWCSV,AWRoute,AWSum,AWColumn,AWReportRows,WORKSPACE_REVISION,patchAgentWorkspace} from './ui.mjs';
 import {installAgentWorkspace} from './wrapper.mjs';
 
 test('sorts ETB minor units and large identifiers without floating point loss',()=>{
@@ -29,6 +29,20 @@ test('Back/deep links only accept known Agent pages and public numeric account I
   assert.deepEqual(AWRoute('#page=profile'),{view:'profile',account:''});
 });
 
+test('reports aggregate real scoped records exactly, deduplicate and exclude pending/reversed money',()=>{
+  const accounts=[{id:'a',public_id:100100,username:'Agent',role:'agent'},{id:'p',public_id:100501,username:'Player',role:'player',parent_id:'a',created_at:'2026-12-06T21:30:00Z'}];
+  const deposit={id:'d',transaction_id:'t',user_id:'p',agent_username:'Agent',amount:'90071992547409932',status:'completed',created_at:'2026-12-06T21:30:00Z'};
+  const round={id:'r',user_id:'p',game:'Game',bet:'101',payout:'50',status:'settled',created_at:deposit.created_at};
+  const operations={deposits:[deposit,{...deposit,id:'duplicate'}, {...deposit,id:'pending',transaction_id:'pending',status:'pending'}],withdrawals:[{...deposit,id:'w',transaction_id:'w',amount:'25',status:'approved'}],rounds:[round,{...round},{...round,id:'void',status:'refunded'}]};
+  const report=AWReportRows(accounts,operations,{from:'2026-12-07',to:'2026-12-07'});
+  assert.equal(report.agents[0].deposit_amount,deposit.amount);assert.equal(report.agents[0].deposit_count,1);
+  assert.equal(report.players[0].withdrawal_amount,'25');assert.equal(report.agents[0].signups,1);assert.equal(report.agents[0].ftd_count,null);
+  assert.deepEqual(report.items,[{id:'Game',game:'Game',players:1,bet_count:1,bets:'101',returns:'50',ggr:'51'}]);
+  assert.equal(AWReportRows(accounts,operations,{to:'2026-12-06'}).agents[0].deposit_count,0);
+  assert.equal(AWReportRows(accounts,operations,{to:'2026-12-06'}).items.length,0);
+  assert.equal(operations.deposits.length,3);
+});
+
 test('all API, financial, login, game, non-Agent and failed responses are identical pass-through',async()=>{
   const paths=['/api/transfer','/api/agent-withdrawal-settle','/api/permissions','/api/account-limits','/api/login','/api/logout','/api/owner-funding','/api/local/spin','/games/csa_58069'];
   for(const path of paths){
@@ -48,7 +62,7 @@ test('HTML transformation changes only Agent presentation and preserves CSP/cook
   const response=await installAgentWorkspace(prior).fetch(new Request('https://agentsystem.superwinn.net/'),{PORTAL:'agent'},{});
   assert.equal(response.headers.get('content-security-policy'),"default-src 'self'");assert.equal(response.headers.get('set-cookie'),'unchanged');
   assert.equal(response.headers.get('etag'),null);assert.equal(response.headers.get('cache-control'),'private, no-store');
-  const next=await response.text();assert.ok(next.includes('data-agent-workspace'));assert.ok(next.includes('?workspace=agent-workspace-20261208-r1'));assert.ok(next.includes('<div id="root"></div>'));
+  const next=await response.text();assert.ok(next.includes('data-agent-workspace'));assert.ok(next.includes('?workspace='+WORKSPACE_REVISION));assert.ok(next.includes('<div id="root"></div>'));
 });
 
 test('active compiled Agent patch keeps original financial forms, auth and outcome code byte-identical',async context=>{

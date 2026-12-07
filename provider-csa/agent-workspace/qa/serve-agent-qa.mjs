@@ -50,7 +50,6 @@ export const server=createServer(async(req,res)=>{
     else if(path==='transactions')value=transactions;
     else if(path==='transaction-details')value={transaction:transactions.find(row=>row.id===url.searchParams.get('id'))||transactions[0],participants:[{wallet_id:'qa-wallet-a',username:'QA_Agent',role:'agent',balance_before:'100000',balance_after:'99000',delta:'-1000'},{wallet_id:'qa-wallet-p',username:'QA_Player',role:'player',balance_before:'20000',balance_after:'21000',delta:'1000'}]};
     else if(path==='report-options')value={kinds:[{id:'agent_transfer',label:'Player Deposit From Balance'}],participant_roles:['owner','agent','player']};
-    else if(path==='reports')value=url.searchParams.get('type')==='product'?{items:[{id:'qa-product',game:'Isolated QA Game',players:1,bet_count:1,bets:'100',returns:'0',ggr:'100'}]}:{agents:accounts.filter(row=>row.role==='agent').map(row=>({...row,signups:1,ftd_count:1,deposit_count:12,withdrawal_count:1,deposit_amount:'18600',withdrawal_amount:'1000'})),players:[{...accounts.at(-1),signups:0,ftd_count:1,deposit_count:12,withdrawal_count:1,deposit_amount:'18600',withdrawal_amount:'1000'}]};
     else if(path==='agent-operations')value={daily:[{id:'qa-calculation',day:'2026-12-06',username:'QA_Agent',deposit_minor:'18600',withdrawal_minor:'1000',earned_minor:'1488',paid_minor:'0',pending_minor:'1488'}]};
     else if(path==='notifications')value=[];
     else if(path==='notification-preferences')value={muted:false};
