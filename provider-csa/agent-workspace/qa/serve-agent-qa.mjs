@@ -16,6 +16,7 @@ const styles=agentReferenceCss+compactReferenceCss+mobileWorkflowCss+staffRecord
 const html=(await readFile(join(root,'index.html'),'utf8')).replace('</head>','<style>'+styles+'</style></head>');
 const base={id:'fixture-agent',public_id:100100,username:'QA_Agent',name:'Isolated QA Agent',role:'agent',status:'active',balance:'100000',currency:'ETB',created_at:'2026-12-01T08:00:00Z',credit_facility:{outstanding:'0',available:'0'},permissions:{deposit_players:true,withdraw_players:true,view_reports:true}};
 const accounts=[base,...Array.from({length:24},(_,i)=>({...base,id:'fixture-agent-'+i,public_id:100200+i,username:'QA_Agent_'+String(i+1).padStart(2,'0'),parent_id:base.id,balance:String((i+1)*12345),created_at:'2026-12-02T08:00:00Z'})),{...base,id:'fixture-player',public_id:100501,username:'QA_Player',name:'Isolated QA Player',role:'player',parent_id:base.id,balance:'23400'}];
+const external={...accounts.at(-1),id:'fixture-external-player',public_id:100777,username:'QA_External_Player'};
 const deposits=Array.from({length:12},(_,i)=>({id:'qa-deposit-'+i,transfer_id:'qa-transfer-'+i,transaction_id:'qa-transaction-'+i,request_id:'qa-request-'+i,user_id:'fixture-player',username:'QA_Player',public_id:100501,currency:'ETB',amount:String(1000+i*100),method:'agent',status:'completed',agent_username:'QA_Agent',created_at:'2026-12-06T08:00:00Z',notes:'Isolated QA record'}));
 const withdrawals=[{...deposits[0],id:'qa-withdrawal-1',status:'pending'}];
 const transactions=deposits.map((row,i)=>({...row,id:'qa-tx-'+i,group_id:'qa-group-'+i,kind:'agent_transfer',participant_count:2,amount:row.amount}));
@@ -43,7 +44,7 @@ export const server=createServer(async(req,res)=>{
     else if(path==='operations')value={deposits:[],withdrawals:[],rounds,transfers:[]};
     else if(path==='agent-payment-history')value={deposits,withdrawals};
     else if(path==='account-detail'){
-      const account=accounts.find(row=>row.id===url.searchParams.get('id'))||user;
+      const account=[...accounts,external].find(row=>row.id===url.searchParams.get('id'))||user;
       value={user:account,wallet:{balance:account.balance},parent:account.parent_id?base:null,ledger:transactions,commissions:[{id:'qa-plan',name:'QA Deposit Plan',basis:'deposit',rate_bps:800,active:true}],operation_limits:{max_balance:'10000000',max_deposit:'1000000',max_withdrawal:'1000000'},credit_facility:{capacity:'0',available:'0',outstanding:'0'},permissions:user.permissions,sessions:[{id:'qa-session',created_at:'2026-12-06T08:00:00Z',ended_at:null,expires:Date.now()+3600000,application:'Back Office'}]};
     }
     else if(path==='account-payment-settings')value={city:'QA City',address:'QA Address',min_amount:'100',max_amount:'100000',model:'EPOS',schedule:{Monday:{open:'00:00',close:'23:59'},Tuesday:{open:'00:00',close:'23:59'}},channels:[{channel:'Telegram',contact:'qa_example',url:'https://example.test/qa'}]};
@@ -56,7 +57,10 @@ export const server=createServer(async(req,res)=>{
     else if(path==='favourites')value=[];
     else if(path==='sync')value={revision:'qa-1'};
     else if(path==='commissions')value=[];
-    else if(path==='lookup')value=accounts.at(-1);
+    else if(path==='lookup'){
+      if(url.searchParams.get('q')==='restricted'){res.statusCode=403;value={error:'Account access denied'};}
+      else value=url.searchParams.get('q')==='100777'?external:accounts.at(-1);
+    }
     else {res.statusCode=404;value={error:'Unspecified isolated QA API: '+path};}
     return res.end(JSON.stringify(value));
   }

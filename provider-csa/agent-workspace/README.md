@@ -8,7 +8,7 @@ The imported `staff-agent-*.mjs` files are the exact already-deployed baseline. 
 
 | Section | Implemented behavior | Existing source |
 | --- | --- | --- |
-| Agents / Players | Search, scoped filters, sort, Columns, copy, CSV export, pagination, wallet row expansion, account details | `/api/users`, `/api/account-detail` |
+| Agents / Players | Search, scoped filters, sort, Columns, copy, CSV export, pagination, wallet row expansion, account details; Players Find/Enter also queries the normal authorized lookup | `/api/users`, `/api/lookup?q=…`, `/api/account-detail` |
 | Account | General, Wallets, Commission Plans, Limits, Permissions And Groups, Additional Accesses, Sessions, Payments | Existing account detail and configuration APIs |
 | Payments | Deposit/withdrawal history, requests, filters, details, EPOS info, existing withdrawal lookup | `/api/operations`, `/api/agent-payment-history` and retained forms |
 | Reports | User Transactions, Commission Calculations, Performance Report, Product Report, exact minor-unit totals | Existing transactions, Agent operations, users, payment history and operation rounds |
@@ -24,7 +24,7 @@ Current direct observations came from the signed-in reference site and four supp
 Validation:
 
 - Seven focused source/data/passthrough tests. Run `AGENT_BASELINE_JS=/path/to/current-patched-agent.js node --test provider-csa/agent-workspace/workspace.test.mjs`.
-- 78 isolated DOM interactions on the real compiled React frontend for Agent and Owner, using explicitly isolated fixture APIs. These include unavailable-report-endpoint regression checks and real record aggregation. They are component/interaction checks, not production ledger or physical-device performance acceptance.
+- 86 isolated DOM interactions on the real compiled React frontend for Agent and Owner, using explicitly isolated fixture APIs. These include unavailable-report-endpoint regression checks, real record aggregation, remote Player lookup, account opening, and preserved server denials. They are component/interaction checks, not production ledger or physical-device performance acceptance.
 - All three repository frontend builds and nine legacy backend tests using a disposable SQLite database.
 
 For the portable DOM harness, install the pinned dependency in `qa/`, supply `AGENT_BASELINE_JS`, `AGENT_BASELINE_DIR` and `AGENT_STATIC_BASELINE` from the active Worker export, and run `node qa/dom.test.mjs`. The fixture server rejects every write and has no production bindings or credentials. Browser inspection of the real signed-in production Agent remains a separate release check.

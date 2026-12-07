@@ -41,6 +41,8 @@ test('reports aggregate real scoped records exactly, deduplicate and exclude pen
   assert.equal(AWReportRows(accounts,operations,{to:'2026-12-06'}).agents[0].deposit_count,0);
   assert.equal(AWReportRows(accounts,operations,{to:'2026-12-06'}).items.length,0);
   assert.equal(operations.deposits.length,3);
+  const alias=AWReportRows(accounts,{deposits:[{id:'external',player_external_id:100777,player_username:'External',agent_username:'Agent',status:'approved',amount:'50'}]});
+  assert.equal(alias.players.find(row=>row.public_id===100777).deposit_amount,'50');
 });
 
 test('all API, financial, login, game, non-Agent and failed responses are identical pass-through',async()=>{
@@ -65,16 +67,17 @@ test('HTML transformation changes only Agent presentation and preserves CSP/cook
   const next=await response.text();assert.ok(next.includes('data-agent-workspace'));assert.ok(next.includes('?workspace='+WORKSPACE_REVISION));assert.ok(next.includes('<div id="root"></div>'));
 });
 
-test('active compiled Agent patch keeps original financial forms, auth and outcome code byte-identical',async context=>{
+test('compiled patch retains auth, outcomes and financial forms except the corrected withdrawal heading',async context=>{
   const path=process.env.AGENT_BASELINE_JS;
   if(!path)return context.skip('Set AGENT_BASELINE_JS to the exported active frontend.');
   const original=await readFile(path,'utf8'),next=patchAgentWorkspace(original);
   new Script(next);assert.equal(patchAgentWorkspace(next),next);
   const before=original.slice(0,original.indexOf('function SWStaffApp('));
-  assert.equal(next.slice(0,next.indexOf('function SWStaffApp(')).replace('Re&&["owner","agent","cashier"].includes(d?.role)&&(d?.role!=="owner"||!new URLSearchParams(location.search).has("owner-tools"))?a.jsx(SWStaffApp,','Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,'),before);
+  assert.equal(next.slice(0,next.indexOf('function SWStaffApp(')).replace('Re&&["owner","agent","cashier"].includes(d?.role)&&(d?.role!=="owner"||!new URLSearchParams(location.search).has("owner-tools"))?a.jsx(SWStaffApp,','Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,').replace("title:'Withdraw From Player'","title:'Transfer To Player'"),before);
   for(const name of ['SWStaffTransfer','SWStaffWithdrawal','SWStaffTransactionDetail']){
     const start=original.indexOf('function '+name+'('),end=original.indexOf('\nfunction ',start+20);
-    assert.ok(next.includes(original.slice(start,end)),'Retained '+name);
+    const retained=original.slice(start,end);
+    assert.ok(next.includes(name==='SWStaffWithdrawal'?retained.replace("title:'Transfer To Player'","title:'Withdraw From Player'"):retained),'Retained '+name+' payload and guards');
   }
   assert.throws(()=>patchAgentWorkspace('unexpected source'),/BASE_CHANGED/);
 });

@@ -18,7 +18,7 @@ for(const role of ['agent','owner']){
  w.crypto.randomUUID=randomUUID;w.AbortController=AbortController;w.Blob=Blob;
  w.URL.createObjectURL=blob=>{exports.push(blob);return 'blob:qa-export';};w.URL.revokeObjectURL=()=>{};
  Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async value=>{copied=value;}}});
- w.fetch=async(input,init={})=>{const url=new URL(typeof input==='string'?input:input.url,origin);assert.equal(url.origin,origin);requests.push({method:init.method||'GET',path:url.pathname});return fetch(url,{...init,headers:{...init.headers,cookie:'qa_role='+role}});};
+ w.fetch=async(input,init={})=>{const url=new URL(typeof input==='string'?input:input.url,origin);assert.equal(url.origin,origin);requests.push({method:init.method||'GET',path:url.pathname,search:url.search});return fetch(url,{...init,headers:{...init.headers,cookie:'qa_role='+role}});};
  new Script(source).runInContext(dom.getInternalVMContext());
  const pause=()=>new Promise(resolve=>setTimeout(resolve,20));
  async function until(predicate,label){for(let i=0;i<100;i++){if(predicate())return;await pause();}throw Error(role+': timed out '+label+'; errors='+JSON.stringify(errors)+'; body='+w.document.body.innerHTML.slice(0,5000)+'; requests='+JSON.stringify(requests));}
@@ -50,7 +50,13 @@ for(const role of ['agent','owner']){
   if(page==='performance'){assert.ok(doc.querySelector('main').textContent.includes('Lifetime FTD is unavailable.'));await textButton('Player',doc.querySelector('main .sr-tabs'));assert.ok(doc.querySelector('main').textContent.includes('186.00'));record(role+': performance uses loaded payment records');}
   if(page==='product'){assert.ok(doc.querySelector('main').textContent.includes('Isolated QA Game'));assert.ok(doc.querySelector('main').textContent.includes('1.00'));record(role+': product uses settled operation rounds');}
   if(page==='history'){await textButton('Withdrawal',doc.querySelector('main .sr-tabs'));record(role+': withdrawal history tab');}
-  if(page==='players'){assert.ok(doc.querySelector('.aw-empty').textContent.includes('Enter player'));await fill('[aria-label="Search Players"]','QA_Player');await until(()=>doc.querySelector('.aw-table'),'player result');record(role+': player search');}
+  if(page==='players'){
+   assert.ok(doc.querySelector('.aw-empty').textContent.includes('Enter player'));await fill('[aria-label="Search Players"]','QA_Player');await until(()=>doc.querySelector('.aw-table'),'player result');record(role+': player search');
+   await fill('[aria-label="Search Players"]','restricted');await click('[aria-label="Find Player"]');await until(()=>doc.querySelector('[role="alert"]'),'lookup denied');assert.ok(doc.querySelector('[role="alert"]').textContent.includes('Account access denied'));record(role+': lookup preserves server access denial');
+   await fill('[aria-label="Search Players"]','100777');await click('[aria-label="Find Player"]');await until(()=>doc.querySelector('main').textContent.includes('QA_External_Player'),'server-only player result');record(role+': lookup finds an authorized account outside the loaded list');
+   const lookup=requests.filter(value=>value.path==='/api/lookup').at(-1);assert.equal(lookup.search,'?q=100777');record(role+': account lookup uses normal read scope');
+   await click('.aw-open-cell button');await until(()=>doc.querySelector('.aw-account input')?.value==='QA_External_Player','looked-up account detail');record(role+': looked-up player account opens');
+  }
  }
  await textButton('Format Settings',doc.querySelector('.aw-profile .sr-tabs'));await until(()=>doc.querySelector('.aw-profile form'),'format form');record(role+': profile format settings');
  await route('agents');await click('[aria-label="Deposit and withdrawal"]');await until(()=>doc.querySelector('dialog[open]'),'money menu');await textButton('Deposit',doc.querySelector('dialog[open]'));await pause();

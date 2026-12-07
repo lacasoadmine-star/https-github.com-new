@@ -1,5 +1,5 @@
 // An additive Agent workspace. Data and mutations use the existing authenticated API.
-export const WORKSPACE_REVISION = 'agent-workspace-20261208-r2';
+export const WORKSPACE_REVISION = 'agent-workspace-20261208-r3';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -75,7 +75,7 @@ export function AWEmpty({message='No Data Found'}) {
   return AWEl('div',{className:'aw-empty'},AWEl(SWStaffIcon,{name:'file',size:48}),AWEl('strong',null,'No Data'),AWEl('small',null,message));
 }
 
-export function AWTable({name,columns,rows=[],query='',setQuery,tools,totals,expand,onOpen,onRefresh,loading=false,error='',emptyMessage}) {
+export function AWTable({name,columns,rows=[],query='',setQuery,onSearch,tools,totals,expand,onOpen,onRefresh,loading=false,error='',emptyMessage}) {
   const [sort,setSort]=m.useState(null),[size,setSize]=m.useState(10),[page,setPage]=m.useState(1),[expanded,setExpanded]=m.useState(null),[showTotals,setTotals]=m.useState(false),[copyNotice,setCopyNotice]=m.useState('');
   const [hidden,setHidden]=m.useState(()=>{
     try {const value=JSON.parse(localStorage.getItem('superwin:agent:columns:'+name)||'[]');return new Set(Array.isArray(value)?value:[]);} catch {return new Set();}
@@ -95,7 +95,7 @@ export function AWTable({name,columns,rows=[],query='',setQuery,tools,totals,exp
   }
   return AWEl('section',{className:'aw-data','aria-label':name,'aria-busy':loading},
     AWEl('div',{className:'aw-toolbar'},
-      setQuery&&AWEl('label',{className:'aw-search'},AWEl(SWStaffIcon,{name:'search',size:19}),AWEl('input',{type:'search',value:query,placeholder:'Username Or Id','aria-label':'Search '+name,onChange:event=>setQuery(event.target.value)})),
+      setQuery&&AWEl('label',{className:'aw-search'},AWEl(SWStaffIcon,{name:'search',size:19}),AWEl('input',{type:'search',value:query,placeholder:'Username Or Id','aria-label':'Search '+name,onChange:event=>setQuery(event.target.value),onKeyDown:event=>{if(onSearch&&event.key==='Enter'){event.preventDefault();onSearch();}}})),
       AWEl('div',{className:'aw-tools'},tools,
         AWEl('details',{className:'aw-columns'},AWEl('summary',null,'Columns ',AWEl('span',{'aria-hidden':true},'⌄')),
           AWEl('div',{className:'aw-column-menu'},AWEl('button',{type:'button',onClick:()=>setHidden(new Set()),children:'Select All'}),
@@ -144,8 +144,18 @@ export function AWAccountWallet({account}) {
 
 export function AWAccounts({accounts,user,kind,open,onRefresh,loading}) {
   const [query,setQuery]=m.useState(''),[filters,setFilters]=m.useState({}),[showFilter,setFilter]=m.useState(false);
-  const players=kind==='players',byId=new Map(accounts.map(row=>[String(row.id),row]));
-  const records=accounts.filter(row=>(players?row.role==='player':['agent','cashier','owner'].includes(row.role))&&
+  const [found,setFound]=m.useState(null),[lookupError,setLookupError]=m.useState(''),[finding,setFinding]=m.useState(false),sequence=m.useRef(0);
+  const players=kind==='players',all=found&&!accounts.some(row=>row.id===found.id)?[...accounts,found]:accounts,byId=new Map(all.map(row=>[String(row.id),row]));
+  m.useEffect(()=>()=>{sequence.current++;},[]);
+  const changeQuery=value=>{sequence.current++;setFinding(false);setFound(null);setLookupError('');setQuery(value);};
+  async function find(){
+    if(!query.trim()||finding)return;
+    const request=++sequence.current;setFinding(true);setLookupError('');
+    try{const row=await ie('lookup?q='+encodeURIComponent(query.trim()));if(request!==sequence.current)return;if(row.role!=='player')throw Error('No matching Player account.');setFound(row);}
+    catch(error){if(request===sequence.current){setFound(null);setLookupError(error.message||'No matching Player account.');}}
+    finally{if(request===sequence.current)setFinding(false);}
+  }
+  const records=all.filter(row=>(players?row.role==='player':['agent','cashier','owner'].includes(row.role))&&
     (!filters.status||row.status===filters.status)&&(!filters.from||SRDate(row.created_at).slice(0,10)>=filters.from)&&(!filters.to||SRDate(row.created_at).slice(0,10)<=filters.to)&&
     ['email','country','phone'].every(key=>!filters[key]||String(row[key]||'').toLowerCase().includes(filters[key].toLowerCase()))&&
     (!filters.parent||String(byId.get(String(row.parent_id))?.username||row.parent_username||row.parent_id||'').toLowerCase().includes(filters.parent.toLowerCase())));
@@ -155,9 +165,9 @@ export function AWAccounts({accounts,user,kind,open,onRefresh,loading}) {
     ...(!players?[AWColumn('agents','Sub Agents',row=>row.subagents??accounts.filter(child=>String(child.parent_id)===String(row.id)&&['agent','cashier'].includes(child.role)).length),AWColumn('players','Players',row=>row.players??accounts.filter(child=>String(child.parent_id)===String(row.id)&&child.role==='player').length)]:[]),
     AWColumn('registration','Registration Date',row=>AWDisplayDate(row.created_at),{sortValue:row=>row.created_at}),AWColumn('login','Last Login Date',row=>AWDisplayDate(row.last_login||row.last_login_at)),AWColumn('label','Label',row=>row.label)];
   const searched=Boolean(query.trim()||Object.values(filters).some(Boolean));
-  return AWEl(m.Fragment,null,AWEl(AWTable,{key:kind,name:players?'Players':'Agents',columns,rows:players&&!searched?[]:records,query,setQuery,loading,onRefresh,onOpen:open,expand:row=>AWEl(AWAccountWallet,{account:row}),
+  return AWEl(m.Fragment,null,AWEl(AWTable,{key:kind,name:players?'Players':'Agents',columns,rows:players&&!searched?[]:records,query,setQuery:changeQuery,onSearch:players?find:undefined,loading:loading||finding,error:lookupError,onRefresh,onOpen:open,expand:row=>AWEl(AWAccountWallet,{account:row}),
     totals:players?undefined:rows=>[['Accounts',rows.length],['Currency','ETB']],emptyMessage:players&&!searched?'Enter player username/ID or use the filter in order to find player':'No Data Found',
-    tools:AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters',onClick:()=>setFilter(true)},AWEl(SWStaffIcon,{name:'filter',size:19}))}),
+    tools:AWEl(m.Fragment,null,players&&AWEl('button',{type:'button',className:'aw-text-button','aria-label':'Find Player',disabled:finding||!query.trim(),onClick:find},'Find'),AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters',onClick:()=>setFilter(true)},AWEl(SWStaffIcon,{name:'filter',size:19})))}),
     showFilter&&AWEl(AWFilters,{value:filters,onApply:setFilters,onClose:()=>setFilter(false),fields:[{id:'from',label:'Registration Date · From',type:'date'},{id:'to',label:'Registration Date · To',type:'date'},{id:'status',label:'Status',options:[['','All'],['active','Active'],['blocked','Blocked']]},{id:'email',label:'Email'},{id:'phone',label:'Phone Number'},{id:'parent',label:'Belongs To'},{id:'country',label:'Country'}]}));
 }
 
@@ -216,7 +226,7 @@ export function AWReportRows(accounts,operations,filters={}) {
   const base=row=>({...row,signups:0,ftd_count:null,deposit_count:0,withdrawal_count:0,deposit_amount:'0',withdrawal_amount:'0'});
   const agents=accounts.filter(row=>['owner','agent','cashier'].includes(row.role)).map(base),players=accounts.filter(row=>row.role==='player').map(base);
   function playerFor(row){
-    const id=row.user_id||row.player_id,publicId=row.public_id||row.player_public_id;
+    const id=row.user_id||row.player_id,publicId=row.public_id||row.player_public_id||row.player_external_id;
     let player=players.find(value=>id&&String(value.id)===String(id)||publicId&&String(value.public_id)===String(publicId));
     if(!player&&(id||publicId)&&!byId.has(String(id))){player=base({id:id||'player:'+publicId,public_id:publicId,username:row.username||row.player_username,role:'player'});players.push(player);}
     return player;
@@ -400,12 +410,15 @@ export function AWApp({user,busy,action,logout,notice}) {
 }
 
 export function patchAgentWorkspace(source) {
-  const marker='/*agent-workspace-20261208-r2*/';
+  const marker='/*agent-workspace-20261208-r3*/';
   if(source.includes(marker))return source;
   if(!source.includes('/*superwin-staff-agent-20261206-r6*/'))throw Error('AGENT_WORKSPACE_BASE_CHANGED');
   const root='Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,';
   if(source.split(root).length!==2)throw Error('AGENT_WORKSPACE_ROOT_CHANGED');
   source=source.replace(root,'Re&&["owner","agent","cashier"].includes(d?.role)&&(d?.role!=="owner"||!new URLSearchParams(location.search).has("owner-tools"))?a.jsx(SWStaffApp,');
+  const withdrawalStart=source.indexOf('function SWStaffWithdrawal('),withdrawalEnd=source.indexOf('\nfunction ',withdrawalStart+20),withdrawal=source.slice(withdrawalStart,withdrawalEnd);
+  if(withdrawalStart<0||!withdrawal.includes("title:'Transfer To Player'"))throw Error('AGENT_WORKSPACE_WITHDRAWAL_HEADING_CHANGED');
+  source=source.slice(0,withdrawalStart)+withdrawal.replace("title:'Transfer To Player'","title:'Withdraw From Player'")+source.slice(withdrawalEnd);
   const start=source.indexOf('function SWStaffApp('),end=source.indexOf('\nfunction ',start+20);
   if(start<0||end<start)throw Error('AGENT_WORKSPACE_APP_CHANGED');
   source=source.slice(0,start)+'function SWStaffApp(props){return AWEl(AWApp,props);}\n'+source.slice(end);
