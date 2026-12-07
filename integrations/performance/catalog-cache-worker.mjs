@@ -15,7 +15,7 @@
  * Original Player Worker and Agent Worker remain 100% unmodified.
  */
 
-const RELEASE = "catalog-cache-20261207-r2";
+const RELEASE = "catalog-cache-20261207-r3";
 const ORIGIN = "https://superwinn.net";
 const TTL_SECONDS = 20;
 const QA_PATH = "/_qa/catalog-lobby-20261207";
@@ -70,6 +70,122 @@ async function originFetch(env, url, originalRequest) {
   return env.PLAYER.fetch(new Request(url.href, originalRequest));
 }
 
+
+const MIX_RELEASE = "mixed-studios-20261207-r1";
+const MIX_LIVE = false; // Enable only after isolated QA and full regression pass.
+const MIX_PAGE_SIZE = 48;
+const MIX_POOL_OFFSETS = [0, 48];
+
+function mixedEligible(url, isQa) {
+  if (!isQa && !MIX_LIVE) return false;
+  const params = url.searchParams;
+  for (const name of params.keys()) if (name !== "offset" && name !== "filter") return false;
+  if (params.getAll("offset").length > 1 || params.getAll("filter").length > 1) return false;
+  if ((params.get("filter") ?? "all") !== "all") return false;
+  return MIX_POOL_OFFSETS.includes(Number(params.get("offset") ?? "0"));
+}
+
+function mixedKey(offset) {
+  return new Request(ORIGIN + "/_edge-cache/" + MIX_RELEASE
+    + "?offset=" + offset + "&filter=all", { method: "GET" });
+}
+
+function interleaveStudios(first, second) {
+  // Preserve every source game and every exact accountPath. Round-robin
+  // only rearranges cards in the first 96 PUBLIC catalog positions.
+  const combined = [...first, ...second];
+  const lead = combined.slice(0, 2);
+  const groups = new Map();
+  for (const game of combined.slice(2)) {
+    const name = game.studio;
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(game);
+  }
+  const output = [...lead];
+  while (output.length < combined.length) {
+    let added = 0;
+    for (const group of groups.values()) {
+      if (group.length) { output.push(group.shift()); added++; }
+    }
+    if (!added) return null;
+  }
+  return output;
+}
+
+async function mixCatalogPage(request, env, ctx, cache, offset) {
+  const entry = mixedKey(offset);
+  if (cache) {
+    try {
+      const hit = await cache.match(entry);
+      if (hit) return result(hit, "MIX-HIT");
+    } catch { /* fail back to original unmodified catalog */ }
+  }
+  try {
+    const endpoints = MIX_POOL_OFFSETS.map(n => new URL(
+      LIVE_PATH + "?offset=" + n + "&filter=all", ORIGIN
+    ));
+    // Keep Cloudflare's original client/network metadata for the existing
+    // security guard; do not invent headers or skip authentication checks.
+    const responses = await Promise.all(
+      endpoints.map(url => originFetch(env, url, request))
+    );
+    if (responses.some(r =>
+      r.status !== 200 ||
+      !/^application\/json(?:;|$)/i.test(r.headers.get("content-type") || "") ||
+      r.headers.has("set-cookie")
+    )) return null;
+
+    const pages = await Promise.all(responses.map(r => r.json()));
+    if (pages.some((p, i) =>
+      !p || p.offset !== MIX_POOL_OFFSETS[i] ||
+      p.limit !== MIX_PAGE_SIZE ||
+      !Array.isArray(p.games) || p.games.length !== MIX_PAGE_SIZE ||
+      !Array.isArray(p.studios) ||
+      !Number.isSafeInteger(p.total) || p.total < 96 ||
+      !Number.isSafeInteger(p.overallTotal) ||
+      p.overallTotal < p.total
+    ) || pages[0].total !== pages[1].total ||
+      pages[0].overallTotal !== pages[1].overallTotal ||
+      (pages[0].updated_at && pages[1].updated_at &&
+       pages[0].updated_at !== pages[1].updated_at)
+    ) return null;
+
+    const originals = [...pages[0].games, ...pages[1].games];
+    if (new Set(originals.map(g => g.id)).size !== 96 ||
+        originals.some(g =>
+          typeof g.id !== "string" || !/^csa_\d+$/.test(g.id) ||
+          g.accountPath !== "/games/" + g.id ||
+          typeof g.studio !== "string" ||
+          !g.studio || !g.title
+        )) return null;
+
+    const ordered = interleaveStudios(pages[0].games, pages[1].games);
+    if (!ordered || ordered.length !== 96 ||
+        new Set(ordered.map(g => g.id)).size !== 96) return null;
+
+    const mixedPages = MIX_POOL_OFFSETS.map((n, i) => ({
+      ...pages[i], games: ordered.slice(i * MIX_PAGE_SIZE, (i + 1) * MIX_PAGE_SIZE)
+    }));
+    const stored = mixedPages.map(p => new Response(JSON.stringify(p), {
+      status: 200,
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "public, max-age=" + TTL_SECONDS,
+        "x-content-type-options": "nosniff"
+      }
+    }));
+    if (cache && ctx?.waitUntil) {
+      ctx.waitUntil(Promise.all(
+        MIX_POOL_OFFSETS.map((n, i) => cache.put(mixedKey(n), stored[i].clone()))
+      ).catch(() => {}));
+    }
+    const index = offset === 0 ? 0 : 1;
+    return result(stored[index], "MIX-MISS");
+  } catch {
+    return null; // Never block the existing catalog on enrichment failure.
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const input = new URL(request.url);
@@ -104,6 +220,12 @@ export default {
     }
 
     const cache = typeof caches !== "undefined" ? caches.default : null;
+    if (mixedEligible(input, isQa)) {
+      const mixed = await mixCatalogPage(request, env, ctx, cache,
+        Number(input.searchParams.get("offset") ?? "0"));
+      if (mixed) return mixed;
+    }
+
     const cacheRequest = new Request(key.href, { method: "GET" });
 
     if (cache) {
