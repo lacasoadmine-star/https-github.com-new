@@ -71,7 +71,7 @@ async function originFetch(env, url, originalRequest) {
 }
 
 
-const MIX_RELEASE = "mixed-studios-20261207-r1";
+const MIX_RELEASE = "mixed-studios-20261207-r2";
 const MIX_LIVE = false; // Enable only after isolated QA and full regression pass.
 const MIX_PAGE_SIZE = 48;
 const MIX_POOL_OFFSETS = [0, 48];
@@ -91,23 +91,22 @@ function mixedKey(offset) {
 }
 
 function interleaveStudios(first, second) {
-  // Preserve every source game and every exact accountPath. Round-robin
-  // only rearranges cards in the first 96 PUBLIC catalog positions.
+  // Preserve all IDs and original launch URLs. Show a stable variety of
+  // studios on both of the first two pages, instead of clustering studios.
   const combined = [...first, ...second];
-  const lead = combined.slice(0, 2);
-  const groups = new Map();
-  for (const game of combined.slice(2)) {
-    const name = game.studio;
-    if (!groups.has(name)) groups.set(name, []);
-    groups.get(name).push(game);
-  }
+  const lead = combined.slice(0, 2); // Keep familiar JetX / Multi Hot near top.
+  const primaryStudio = lead[0]?.studio;
+  const primary = combined.slice(2).filter(g => g.studio === primaryStudio);
+  const others = combined.slice(2).filter(g => g.studio !== primaryStudio);
   const output = [...lead];
   while (output.length < combined.length) {
-    let added = 0;
-    for (const group of groups.values()) {
-      if (group.length) { output.push(group.shift()); added++; }
-    }
-    if (!added) return null;
+    // Approximately every fourth card from an alternate studio.
+    // Spread the variety across both 48-card pages, not only page one.
+    const alternateTurn = (output.length - 2) % 4 === 2;
+    if (alternateTurn && others.length) output.push(others.shift());
+    else if (primary.length) output.push(primary.shift());
+    else if (others.length) output.push(others.shift());
+    else return null;
   }
   return output;
 }
