@@ -43,13 +43,13 @@ export function patchBrand(modules){
  changed['assets.mjs']=(prefix+JSON.stringify(assets)+';').replaceAll(OLD,NEXT);
  if(changed['worker.mjs'].replaceAll(NEXT,OLD)!==modules['worker.mjs'])
   throw Error('Unexpected main worker source change');
- const newAssets=JSON.parse(changed['assets.mjs'].slice(prefix.length).replace(/;$/,''));
+ const newAssets=JSON.parse(changed['assets.mjs'].slice(prefix.length).trim().replace(/;$/,''));
  if(Object.keys(newAssets).length!==19||
     Object.entries(assets).some(([name,a])=>
       !touched.includes(name)&&a.body!==newAssets[name].body))
   throw Error('Unrelated asset changed');
  if(newAssets['dashboard-r3.mjs'].body!==
-    JSON.parse(modules['assets.mjs'].slice(prefix.length).replace(/;$/,''))
+    JSON.parse(modules['assets.mjs'].slice(prefix.length).trim().replace(/;$/,''))
     ['dashboard-r3.mjs'].body)
   throw Error('Game Dashboard changed');
  if(modules['play-context.mjs'].includes('WALLET_CONNECTION_PENDING')===false)
