@@ -20,7 +20,29 @@
           "preserve_query_string": false
         }
       }
-    }
+    },
+    "extra_tracking_only_landing_redirects": [
+      {
+        "hostname": "agentsystem.superwinn.net",
+        "ref": "superwin_agent_remove_tracking_20261207",
+        "rule_id": "c4f5b90d81cb4939a2016279a8710015",
+        "enabled": true,
+        "expression": "(http.host eq \"agentsystem.superwinn.net\" and http.request.uri.path eq \"/\" and http.request.method in {\"GET\" \"HEAD\"} and http.request.uri.query eq \"utm_source=chatgpt.com\")",
+        "target": "https://agentsystem.superwinn.net/",
+        "status_code": 302,
+        "preserve_query_string": false
+      },
+      {
+        "hostname": "play.superwinn.net",
+        "ref": "superwin_player_alias_remove_tracking_20261207",
+        "rule_id": "2023e208cafa4baea549fbac36c9a1e1",
+        "enabled": true,
+        "expression": "(http.host eq \"play.superwinn.net\" and http.request.uri.path eq \"/\" and http.request.method in {\"GET\" \"HEAD\"} and http.request.uri.query eq \"utm_source=chatgpt.com\")",
+        "target": "https://play.superwinn.net/",
+        "status_code": 302,
+        "preserve_query_string": false
+      }
+    ]
   },
   "rollback": {
     "operation": "Disable only live_rule_id in the zone's http_request_dynamic_redirect ruleset; do not delete or redeploy any Worker or modify the database",
@@ -28,6 +50,16 @@
       "superwin-player": "47492ca9-9cd4-4926-b597-5f0e2e2100b0",
       "superwin-agent": "6957086a-127e-45ad-a786-b3c3cb054820",
       "superwin-studio-provider": "5e621d52-e0f7-46b1-8dcc-5fd8e9ce1aa6"
-    }
+    },
+    "extra_rules": "Disable c4f5b90d81cb4939a2016279a8710015 and 2023e208cafa4baea549fbac36c9a1e1 independently without editing Player, Agent, Studio Provider, wallets or the original root rule."
+  },
+  "verification": {
+    "date": "2026-12-07",
+    "source": "Cloudflare live Browser Rendering",
+    "public_url_no_tracking": true,
+    "agent_login_with_clean_url_http200": true,
+    "player_alias_tracking_removed": true,
+    "core_worker_deployments_unchanged": true,
+    "notes": "Only a 302 response for exact tracking-only root GET/HEAD query. No API, POST, game paths or authenticated return_to altered."
   }
 }
