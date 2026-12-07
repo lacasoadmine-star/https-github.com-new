@@ -1,5 +1,5 @@
 // An additive Agent workspace. Data and mutations use the existing authenticated API.
-export const WORKSPACE_REVISION = 'agent-workspace-20261208-r4';
+export const WORKSPACE_REVISION = 'agent-workspace-20261208-r5';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -410,7 +410,7 @@ export function AWApp({user,busy,action,logout,notice}) {
 }
 
 export function patchAgentWorkspace(source) {
-  const marker='/*agent-workspace-20261208-r4*/';
+  const marker='/*agent-workspace-20261208-r5*/';
   if(source.includes(marker))return source;
   if(!source.includes('/*superwin-staff-agent-20261206-r6*/'))throw Error('AGENT_WORKSPACE_BASE_CHANGED');
   const root='Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,';
