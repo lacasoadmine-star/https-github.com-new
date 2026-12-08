@@ -1,3 +1,15 @@
+# Current live release r19 — 8 December 2026
+
+Latest user request replaces the earlier visual-only scope with readable mobile typography, the supplied white/cyan Agent login, visible disabled management controls for non-Owners, Owner management/permissions and separate Player/staff authentication. Public Player display name and metadata are exactly Superwin.
+
+Code persisted on `fix/mobile-owner-isolation-20261208`, final code `57d70133e9db0ddd59ed9f8daea323344b5a9a37`. Agent99, Provider109, SEO8 and Search Entrance6 are each 100% active. All 439 original Primary Player modules/assets remain on version506. Exact public Player login/me/logout routes use the existing SEO edge; no game, callback, transfer, deposit or withdrawal routing changed. See release-mobile-owner-20261208.json for rollback IDs and exact new route IDs.
+
+137 compiled React Agent/Owner checks, 23 portal/login/workspace checks, 34 existing helper checks, 32 retained Owner/finance boundary checks, nine Player navigation tests, nine isolated backend tests and all three frontend builds pass. Public mobile sign-in renders at360/390/430. Existing signed-in Agent session retained; nine management controls visibly disabled; original To Player deposit lookup opens. Player live shows11,913 games and separate phone/password autofill. No production financial submission or permission grant was used for QA.
+
+Google's retrieved indexed title is still old and needs recrawling. Chrome may still suggest old saved passwords. Actual Owner permission saves were not exercised in production. Automatic approval rejected an optional compiled-HTML render payload; visual checks used only public live URLs instead. Do not replay historical credit tasks or replace existing game/account/ledger state.
+
+---
+
 # Agent dashboard correction — 8 December 2026
 
 Continue the existing Superwin Agent System. The user wants exact reference behavior and mobile dimensions, not a new app or a renamed site. Keep Player, games, wallet, approvals, permissions and authentication unchanged.

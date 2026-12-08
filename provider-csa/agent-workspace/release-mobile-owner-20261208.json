@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-08",
+  "status": "deployed",
+  "repository": "lacasoadmine-star/https-github.com-new",
+  "branch": "fix/mobile-owner-isolation-20261208",
+  "finalCodeCommit": "57d70133e9db0ddd59ed9f8daea323344b5a9a37",
+  "deployments": [
+    {
+      "worker": "superwin-agent",
+      "activated": true,
+      "version": "1e624141-22f7-4dd4-a67e-ec21dc40ac8f",
+      "deployment": "93d03549-95b9-461c-aa2d-247e07810c9c",
+      "sourceCommit": "e72a46d6b1174449b9e10e61814f4b203c760c64",
+      "rollback": "a20442df-9d4b-4d6d-99bd-15f98d93168a"
+    },
+    {
+      "worker": "superwin-studio-provider",
+      "activated": true,
+      "version": "4522b6af-edad-497c-9acd-bd4ece360ac4",
+      "deployment": "96e4c1b0-cdec-452b-b48f-6a8e846a033c",
+      "sourceCommit": "57d70133e9db0ddd59ed9f8daea323344b5a9a37",
+      "rollback": "c360a5e1-aa0d-4cdc-a716-4a65f83912fc"
+    },
+    {
+      "worker": "superwin-seo-edge",
+      "activated": true,
+      "version": "41a184ac-7934-45e4-bf34-b6eece067c52",
+      "deployment": "4c05dd87-842b-451a-95dd-a2640a0bb60c",
+      "sourceCommit": "57d70133e9db0ddd59ed9f8daea323344b5a9a37",
+      "rollback": "899dc621-3a52-4908-8914-b01b2f644f6f"
+    },
+    {
+      "worker": "superwin-search-entrance-edge",
+      "activated": true,
+      "version": "15148ba4-b2cd-40e3-9726-7b677bdfc49e",
+      "deployment": "53071e0d-1bf3-4c2f-a13d-18913a4b9015",
+      "sourceCommit": "57d70133e9db0ddd59ed9f8daea323344b5a9a37",
+      "rollback": "a54bf297-52b8-409a-9ca9-d06296823e55"
+    }
+  ],
+  "primaryPlayer": {
+    "version": "47492ca9-9cd4-4926-b597-5f0e2e2100b0",
+    "number": 506,
+    "unchangedOriginalModules": 439,
+    "assetsUnchanged": true
+  },
+  "preservation": {
+    "agentOriginalModulesPreserved": 31,
+    "providerOriginalModulesPreserved": 27,
+    "originalRouteMappingsPreserved": true,
+    "bindingsPreserved": true,
+    "databaseBalancesOrPermissionGrantsChanged": false,
+    "gameOrFinancialHandlersChanged": false
+  },
+  "newAuthRoutes": [
+    {
+      "id": "94a2b9e20c5c4b239ba91d9b391fee8b",
+      "pattern": "superwinn.net/api/logout",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "661354a0774c4f738ff028b1facc7e47",
+      "pattern": "nextwin.superwinn.net/api/login",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "7b442dc6103948e9829b77aa68438d98",
+      "pattern": "play.superwinn.net/api/me",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "79bb886884e344aa9dd8c640ecd51bd6",
+      "pattern": "www.superwinn.net/api/login",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "09d20fd09f08475983f6fa9f1a292865",
+      "pattern": "www.superwinn.net/api/logout",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "e74d074ba2af4421b23a76a26a1b9698",
+      "pattern": "www.superwinn.net/api/me",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "818b8b1a6ae1466a92fb05fdc09c8558",
+      "pattern": "superwinn.net/api/login",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "d377752dd3be4c1c9344e5a263c3f526",
+      "pattern": "nextwin.superwinn.net/api/logout",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "38f320c5f2ba4db8986db0bea3568a99",
+      "pattern": "play.superwinn.net/api/login",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "e5e068a3eb994491994995d5eaa57f10",
+      "pattern": "superwinn.net/api/me",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "3f9ba5d10d1f490d89ad27e3bed0583d",
+      "pattern": "nextwin.superwinn.net/api/me",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "f4e6b95b1c81455b87e201ae2053cd73",
+      "pattern": "play.superwinn.net/api/logout",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    }
+  ],
+  "checks": {
+    "compiledReactAgentOwner": 137,
+    "portalLoginWorkspace": 23,
+    "accountPaymentPermissionReport": 34,
+    "retainedOwnerAuthorizationAndFinanceBoundary": 32,
+    "playerPaymentNavigation": 9,
+    "backendTemporarySQLite": 9,
+    "frontendBuilds": [
+      "player",
+      "agent",
+      "admin"
+    ],
+    "mobilePublicLoginWidths": [
+      360,
+      390,
+      430
+    ],
+    "liveSignedInAgent": {
+      "sessionRetained": true,
+      "visibleDisabledManagementButtons": 9,
+      "depositToPlayerLookupOpened": true,
+      "productionFinancialSubmissions": 0
+    },
+    "livePlayer": {
+      "title": "Superwin",
+      "catalogueGames": 11913,
+      "phoneAutofillSection": "section-superwin-player username",
+      "agentAutofillSection": "section-superwin-agent username"
+    },
+    "liveAnonymousMeStatus": 401,
+    "liveForeignOriginLoginStatus": 403
+  },
+  "limitations": {
+    "ownerPermissionSave": "Validated in isolated tests and retained server-side Owner enforcement; no production grant was changed for QA.",
+    "search": "Public metadata and runtime title are Superwin; retrieved search results still contain the old indexed name and require recrawling.",
+    "passwordManager": "Browser-managed saved suggestions can still contain older credentials.",
+    "optionalCompiledHtmlRendering": "Automatic approval rejected sending a compiled HTML payload to the external renderer. Replaced with public live URL rendering at 360, 390 and 430; no private payload was sent."
+  }
+}
