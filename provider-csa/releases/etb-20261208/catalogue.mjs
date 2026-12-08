@@ -1,6 +1,12 @@
 import{ProviderError}from'./api.mjs';
 // Coalesce public catalogue reads per binding/isolate. Never cache sessions or balances.
 const snapshots=new WeakMap();
+const gameIndices=new WeakMap();
+export function gameById(catalogue,id){
+ let index=gameIndices.get(catalogue);
+ if(!index){index=new Map(catalogue.games.map(game=>[game.game_id,game]));gameIndices.set(catalogue,index);}
+ return index.get(id);
+}
 export function invalidateCatalogue(binding){if(binding&&typeof binding==='object')snapshots.delete(binding);}
 export async function readCatalogue(env){
  const binding=env.SSG_OFFICIAL_REFERENCES;if(!binding||typeof binding.get!=='function')throw new ProviderError('CATALOGUE_UNAVAILABLE',503);

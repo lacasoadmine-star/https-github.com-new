@@ -5,7 +5,7 @@ const mobileCss='.player-support{display:flex;flex-wrap:wrap;justify-content:cen
 import {providerRequest,ProviderError} from './api.mjs';
 import {realEtbLaunch,currencyStatus,coalesceLaunch} from './etb-session.mjs';
 import {playContext,walletReadiness} from './play-context.mjs';
-import {readCatalogue as catalog,lobbyPage,invalidateCatalogue,gameDto} from './catalogue.mjs';
+import {readCatalogue as catalog,lobbyPage,invalidateCatalogue,gameDto,gameById} from './catalogue.mjs';
 import {handleRequestGate} from './security/gate.mjs';
 import {walletBackend,readWinnerFeed} from './wallet-backend.mjs';
 import {assets} from './assets.mjs';
@@ -47,7 +47,7 @@ export function installCsa(previous){
    previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:identityHeaders}),env,ctx),
    walletReadiness(env,url.origin)
   ]);
-  const g=catalogue.games.find(game=>game.game_id===b.game_id);
+  const g=gameById(catalogue,b.game_id);
   if(!g)return json({error:'GAME_NOT_FOUND'},404);
   if(probe.status===401)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
   if(!probe.ok)return json({error:'PLAYER_SESSION_UNAVAILABLE'},503);
@@ -232,7 +232,7 @@ export function installCsa(previous){
      const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:'/games/csa_'+g.game_id,cover:g.images.square||g.images.landscape||g.images.portrait,landscape:g.images.landscape||g.images.square||g.images.portrait,portrait:g.images.portrait||g.images.square,studioLogo:g.studio_logo,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
     }
     if(request.method==='GET'&&path==='/api/csa/play-context'){
-     const id=url.searchParams.get('game_id'),c=await catalog(env),g=c.games.find(g=>g.game_id===id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
+     const id=url.searchParams.get('game_id'),c=await catalog(env),g=gameById(c,id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
      return json(await playContext({request,previous,env,ctx,game:g}));
     }
     if(request.method==='POST'&&path==='/api/csa/launch'){

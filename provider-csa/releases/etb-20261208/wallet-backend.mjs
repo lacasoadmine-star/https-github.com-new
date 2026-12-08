@@ -6,7 +6,9 @@ export async function walletBackend(env,path,init={},fetcher=fetch){
  if(env.CSA_WALLET?.handle)return env.CSA_WALLET.handle(new Request('https://wallet'+path,init),{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,origin:env.PLAYER_ORIGIN});
  if(!env.CSA_WALLET_ORIGIN)throw Error('WALLET_NOT_CONFIGURED');
  const url=new URL(path,env.CSA_WALLET_ORIGIN);if(url.protocol!=='https:')throw Error('WALLET_ORIGIN_INVALID');
- return fetcher(new Request(url,init),{redirect:'error',signal:AbortSignal.timeout(path==='/health'?4000:7500)});
+ const response=await fetcher(new Request(url,init),{redirect:'manual',signal:AbortSignal.timeout(path==='/health'?4000:7500)});
+ if(response.status>=300&&response.status<400)throw Error('WALLET_REDIRECT_REFUSED');
+ return response;
 }
 
 // Read-only public results use a separate path-bound proof, never a player
@@ -16,5 +18,7 @@ export async function readWinnerFeed(env,period,{fetcher=fetch,now=Date.now()}={
  const path='/api/csa/winners?period='+period,url=new URL(path,env.CSA_WALLET_ORIGIN);if(url.protocol!=='https:')throw Error('WALLET_ORIGIN_INVALID');
  const ts=String(Math.floor(now/1000)),bytes=new TextEncoder(),key=await crypto.subtle.importKey('raw',bytes.encode(env.CSA_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);
  const signature=await crypto.subtle.sign('HMAC',key,bytes.encode('superwin-public-winners-v1\n'+ts+'\nGET\n'+path)),proof=Array.from(new Uint8Array(signature),x=>x.toString(16).padStart(2,'0')).join('');
- return fetcher(new Request(url,{headers:{'x-sw-winners-time':ts,'x-sw-winners-proof':proof}}),{redirect:'error',signal:AbortSignal.timeout(4500)});
+ const response=await fetcher(new Request(url,{headers:{'x-sw-winners-time':ts,'x-sw-winners-proof':proof}}),{redirect:'manual',signal:AbortSignal.timeout(4500)});
+ if(response.status>=300&&response.status<400)throw Error('WINNERS_REDIRECT_REFUSED');
+ return response;
 }

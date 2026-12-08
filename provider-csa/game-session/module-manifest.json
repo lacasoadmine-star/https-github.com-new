@@ -1,0 +1,378 @@
+{
+  "date": "2026-12-08",
+  "worker": "superwin-studio-provider",
+  "baselineVersion": "e0025d0c-4f69-46fb-8f94-14410a178d72",
+  "baselineDeployment": "1eb2d04e-6eba-4029-a6b1-9893034e9892",
+  "mainModule": "player-services/entry.mjs",
+  "compatibilityDate": "2026-12-01",
+  "compatibilityFlags": [
+    "global_fetch_strictly_public",
+    "fetch_redirect_error"
+  ],
+  "changedModules": [
+    "api.mjs",
+    "assets.mjs",
+    "catalogue.mjs",
+    "entry.mjs",
+    "play-errors.mjs",
+    "play-shell.mjs",
+    "wallet-backend.mjs",
+    "worker.mjs"
+  ],
+  "before": [
+    {
+      "name": "security/durable-entry.mjs",
+      "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+      "bytes": 611,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "server/route-contract.mjs",
+      "sha256": "21fb85a10569cb2d5788839f5c1623019538e751623fcfa7ab0ce791555b910a",
+      "bytes": 597,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "worker.mjs",
+      "sha256": "b60b327a6f2e8c55bd6917cc4a05d7191d3f78704e51b0866415e4c0100c2154",
+      "bytes": 27631,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "catalogue.mjs",
+      "sha256": "1fb9b3d085a5e8cf0c6e5bd5180d4eff2a291e80c4d2e8401d6acb4b8394d62e",
+      "bytes": 5211,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "deposit-ui-patch.mjs",
+      "sha256": "ccdf4890c0fd78a31054c2b661d81480dbf4334b9aabc2bb67e5fb408d90410e",
+      "bytes": 9088,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "mailbox/provider.mjs",
+      "sha256": "6825ad0769424b0ee56bd774f32aa9dfe5cc715ec0c18bc0e4a3719db2155190",
+      "bytes": 1954,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "mailbox/ui-patch.mjs",
+      "sha256": "5cd2feb28e75311098e8bdcdee5072dbbe851edd3d944ec0fdd47b151233a67a",
+      "bytes": 2367,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "player-activity-ui.mjs",
+      "sha256": "5f8071001969b80043b3e93e17417c005c22b8b8cf86fcd229fd7c362a609b17",
+      "bytes": 4091,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "player-services/identity.mjs",
+      "sha256": "6f25def223cf74b6ae7fbd0d14a76e1060d5cc3a03fdd609ecb11043b1553de7",
+      "bytes": 3345,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "portal-entry.mjs",
+      "sha256": "abdfcf0ea67da4528c3d6a33702f2481ed3d901f86d698bc10f047716873e339",
+      "bytes": 2127,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "assets.mjs",
+      "sha256": "f9e69dc8e230799ac4f2403175d833f12683f8cb1eec332531381cb4f2237fc5",
+      "bytes": 116308,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "player-services/style.mjs",
+      "sha256": "aa30e7fe25f63cf7eb9621bcd210cf2c3157a20a09d21a2429705d155614262b",
+      "bytes": 10388,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "withdrawal-code/durable-bridge.mjs",
+      "sha256": "deec4367cdf04d88a921bd682c9ff06203665d35ebcf5a89832c7635a2d75e59",
+      "bytes": 23497,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "mailbox/core.mjs",
+      "sha256": "caa93e51bc6ef1212041b534b601053a72d0470b3f8eb9f45cad68723afc0b75",
+      "bytes": 2220,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "play-shell.mjs",
+      "sha256": "fec848bca2e575f546a4b59709ba3e77d1c0d2c2248b55b6ce6af74eb2952da8",
+      "bytes": 3279,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "api.mjs",
+      "sha256": "6372619e08af8ea3bcbf3e97a883bbb9d159a2005df94f6940593b0a11a658eb",
+      "bytes": 2209,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "play-context.mjs",
+      "sha256": "10131bf776994ab691c9b8b5dff84d91d76c440dc49904d53f805a3b4e7041b0",
+      "bytes": 3648,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "play-errors.mjs",
+      "sha256": "f1b2d6b74c4c88d5668641ef9502295bb31e620a9021fb2356bf53017e006db7",
+      "bytes": 2507,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "player-services/client.mjs",
+      "sha256": "2b49a3589cae8c126f0463f3e0ce99c24b3f1a564ac42e13bb1095027bda7e49",
+      "bytes": 17642,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "security/gate.mjs",
+      "sha256": "0da80f4a873558e48d7c6ded86f2ba7e612b33fb27902d34eab2ad0b9788be3e",
+      "bytes": 13926,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "wallet-backend.mjs",
+      "sha256": "5dda53e20e8091b46dec250349294a7dad39d519b3f17ac9795fba081329b499",
+      "bytes": 1918,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "withdrawal-code/durable-entry.mjs",
+      "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+      "bytes": 327,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "withdrawal-code/ui-patch.mjs",
+      "sha256": "abde539f13553fda9ce73f5b5688a029d0c873fceb41d44e192c09e5dd807af9",
+      "bytes": 12557,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "studio-landing.mjs",
+      "sha256": "cd670aaaeea5cbb487ff8c5217ff1df2ca59b79c0cc004561fc7fb2ab3f222e2",
+      "bytes": 3284,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "support-logos.mjs",
+      "sha256": "792f4462afd9b582b60112add7e8e32f1d26d2139715f2ba39a1e5ed9ebcefbb",
+      "bytes": 175338,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "entry.mjs",
+      "sha256": "60eb120fde9f2d8b64133e3986a2272134c38b5d68850a4db66cc6aaf4d14f57",
+      "bytes": 1050,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "player-services/wrapper.mjs",
+      "sha256": "d404b90afcc657cc64f28f6fd46a8e9e87bcfe1d1cf7789c9c47b729c66d8eb2",
+      "bytes": 2662,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "round-history.mjs",
+      "sha256": "b5f509a090ad0a12c08fdeaa9e0635e3960727ea246a997f29853c0460c5f7c9",
+      "bytes": 1148,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "dashboard-patch.mjs",
+      "sha256": "5ab47481c4fe490762737b0c5b9eb038ee26a1e82b8372eaa8dcd77a9b8f4b0c",
+      "bytes": 4808,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "etb-session.mjs",
+      "sha256": "cfebfe86e9a79deaec683792b6ebd58c1409c983fb5c557355b1e11d7cc02799",
+      "bytes": 3227,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "nextwin-brand/portal-links.mjs",
+      "sha256": "731a47d666f51e194f05f64c0546858ff2159ac689d1b8bc5bee51e5acace932",
+      "bytes": 3338,
+      "type": "application/javascript+module"
+    },
+    {
+      "name": "player-services/entry.mjs",
+      "sha256": "f634b42caccb0a99826309483111657870dac7b3e52dd8b3b27680dc4efd2283",
+      "bytes": 417,
+      "type": "application/javascript+module"
+    }
+  ],
+  "after": [
+    {
+      "name": "api.mjs",
+      "sha256": "c328022edd3edad9028f51d59655c82589925deb29c0001a60aedb1693b438bd",
+      "bytes": 2449
+    },
+    {
+      "name": "assets.mjs",
+      "sha256": "f63f5d6dd88faef9985b66aee4d4771e3d23ab64442cd2995a28778ec7e8dff2",
+      "bytes": 118404
+    },
+    {
+      "name": "catalogue.mjs",
+      "sha256": "a091fced76313e1b6c8a1d624069f037e1d1a55026489a67372a236685d53302",
+      "bytes": 5457
+    },
+    {
+      "name": "dashboard-patch.mjs",
+      "sha256": "5ab47481c4fe490762737b0c5b9eb038ee26a1e82b8372eaa8dcd77a9b8f4b0c",
+      "bytes": 4808
+    },
+    {
+      "name": "deposit-ui-patch.mjs",
+      "sha256": "ccdf4890c0fd78a31054c2b661d81480dbf4334b9aabc2bb67e5fb408d90410e",
+      "bytes": 9097
+    },
+    {
+      "name": "entry.mjs",
+      "sha256": "dd40fb0580cd36fb68e1519f897b2af25b0e3cc45a835abd9ba6a61a57287505",
+      "bytes": 1356
+    },
+    {
+      "name": "etb-session.mjs",
+      "sha256": "cfebfe86e9a79deaec683792b6ebd58c1409c983fb5c557355b1e11d7cc02799",
+      "bytes": 3227
+    },
+    {
+      "name": "mailbox/core.mjs",
+      "sha256": "caa93e51bc6ef1212041b534b601053a72d0470b3f8eb9f45cad68723afc0b75",
+      "bytes": 2220
+    },
+    {
+      "name": "mailbox/provider.mjs",
+      "sha256": "6825ad0769424b0ee56bd774f32aa9dfe5cc715ec0c18bc0e4a3719db2155190",
+      "bytes": 1954
+    },
+    {
+      "name": "mailbox/ui-patch.mjs",
+      "sha256": "5cd2feb28e75311098e8bdcdee5072dbbe851edd3d944ec0fdd47b151233a67a",
+      "bytes": 2367
+    },
+    {
+      "name": "nextwin-brand/portal-links.mjs",
+      "sha256": "731a47d666f51e194f05f64c0546858ff2159ac689d1b8bc5bee51e5acace932",
+      "bytes": 3338
+    },
+    {
+      "name": "play-context.mjs",
+      "sha256": "10131bf776994ab691c9b8b5dff84d91d76c440dc49904d53f805a3b4e7041b0",
+      "bytes": 3648
+    },
+    {
+      "name": "play-errors.mjs",
+      "sha256": "178c22007bf4538ee1309a7dec5636e1d4ab6eea3bda1c0c7c459bd3919d58fc",
+      "bytes": 3762
+    },
+    {
+      "name": "play-shell.mjs",
+      "sha256": "8993b71eee442d7e194baf854674a8f777fa42c521f516df81cbbfec0e2882dc",
+      "bytes": 3496
+    },
+    {
+      "name": "player-activity-ui.mjs",
+      "sha256": "5f8071001969b80043b3e93e17417c005c22b8b8cf86fcd229fd7c362a609b17",
+      "bytes": 4101
+    },
+    {
+      "name": "player-services/client.mjs",
+      "sha256": "2b49a3589cae8c126f0463f3e0ce99c24b3f1a564ac42e13bb1095027bda7e49",
+      "bytes": 17671
+    },
+    {
+      "name": "player-services/entry.mjs",
+      "sha256": "f634b42caccb0a99826309483111657870dac7b3e52dd8b3b27680dc4efd2283",
+      "bytes": 417
+    },
+    {
+      "name": "player-services/identity.mjs",
+      "sha256": "6f25def223cf74b6ae7fbd0d14a76e1060d5cc3a03fdd609ecb11043b1553de7",
+      "bytes": 3345
+    },
+    {
+      "name": "player-services/style.mjs",
+      "sha256": "aa30e7fe25f63cf7eb9621bcd210cf2c3157a20a09d21a2429705d155614262b",
+      "bytes": 10388
+    },
+    {
+      "name": "player-services/wrapper.mjs",
+      "sha256": "d404b90afcc657cc64f28f6fd46a8e9e87bcfe1d1cf7789c9c47b729c66d8eb2",
+      "bytes": 2662
+    },
+    {
+      "name": "portal-entry.mjs",
+      "sha256": "abdfcf0ea67da4528c3d6a33702f2481ed3d901f86d698bc10f047716873e339",
+      "bytes": 2129
+    },
+    {
+      "name": "round-history.mjs",
+      "sha256": "b5f509a090ad0a12c08fdeaa9e0635e3960727ea246a997f29853c0460c5f7c9",
+      "bytes": 1148
+    },
+    {
+      "name": "security/durable-entry.mjs",
+      "sha256": "c382880422d157a604d67844a1162260e429e9c51c7a144768514eec6636180e",
+      "bytes": 611
+    },
+    {
+      "name": "security/gate.mjs",
+      "sha256": "0da80f4a873558e48d7c6ded86f2ba7e612b33fb27902d34eab2ad0b9788be3e",
+      "bytes": 13927
+    },
+    {
+      "name": "server/route-contract.mjs",
+      "sha256": "21fb85a10569cb2d5788839f5c1623019538e751623fcfa7ab0ce791555b910a",
+      "bytes": 597
+    },
+    {
+      "name": "studio-landing.mjs",
+      "sha256": "cd670aaaeea5cbb487ff8c5217ff1df2ca59b79c0cc004561fc7fb2ab3f222e2",
+      "bytes": 3284
+    },
+    {
+      "name": "support-logos.mjs",
+      "sha256": "792f4462afd9b582b60112add7e8e32f1d26d2139715f2ba39a1e5ed9ebcefbb",
+      "bytes": 175338
+    },
+    {
+      "name": "wallet-backend.mjs",
+      "sha256": "ebe0eb5ba67c4c7f10757dfa928c881d442b30223e6e826718c1cc4d62f580ed",
+      "bytes": 2157
+    },
+    {
+      "name": "withdrawal-code/durable-bridge.mjs",
+      "sha256": "deec4367cdf04d88a921bd682c9ff06203665d35ebcf5a89832c7635a2d75e59",
+      "bytes": 23497
+    },
+    {
+      "name": "withdrawal-code/durable-entry.mjs",
+      "sha256": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+      "bytes": 327
+    },
+    {
+      "name": "withdrawal-code/ui-patch.mjs",
+      "sha256": "abde539f13553fda9ce73f5b5688a029d0c873fceb41d44e192c09e5dd807af9",
+      "bytes": 12568
+    },
+    {
+      "name": "worker.mjs",
+      "sha256": "a290b0575677f1d49055c78ca5c4b69b7f9ac864776299a4354c8c0de4b4a401",
+      "bytes": 27600
+    }
+  ]
+}
