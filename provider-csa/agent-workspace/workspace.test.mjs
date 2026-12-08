@@ -2,8 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Script} from 'node:vm';
+import {createHash} from 'node:crypto';
 import {AWRows,AWCompare,AWCSV,AWRoute,AWSum,AWColumn,AWReportRows,AWTransactionQuery,WORKSPACE_REVISION,patchAgentWorkspace} from './ui.mjs';
 import {installAgentWorkspace} from './wrapper.mjs';
+import {AWLivePermissionModel} from './permissions-live-helpers.mjs';
+import {liveReferenceFontAssets} from './reference-assets.mjs';
+
+test('live permission matrix retains each original boolean and does not invent missing action grants',()=>{
+ const grants={deposit_players:true,withdraw_players:false,view_reports:false,edit_permissions:true,create_agents:'false',cashier_limit:100,notes:'Granted',extra:{view_reports:true}};
+ const original=structuredClone(grants),model=AWLivePermissionModel(grants),entries=model.flatMap(group=>group.entries);
+ assert.equal(entries.length,4);assert.deepEqual(Object.fromEntries(entries.map(entry=>[entry.key,entry.value])),{view_reports:false,deposit_players:true,withdraw_players:false,edit_permissions:true});
+ const player=model.find(group=>group.name==='Players').rows[0];assert.equal(player.cells.Deposit[0].value,true);assert.equal(player.cells.Withdraw[0].value,false);assert.equal(player.cells.View,undefined);assert.equal(player.cells.Create,undefined);
+ assert.equal(model.find(group=>group.name==='Reports').rows[0].cells.View[0].value,false);assert.equal(model.find(group=>group.name==='Agents').rows.length,0);assert.equal(AWLivePermissionModel(null).flatMap(group=>group.entries).length,0);
+ assert.deepEqual(grants,original);
+});
 
 test('transaction filters retain multiple kinds, exact participant IDs and Addis Ababa dates',()=>{
  const params=new URLSearchParams(AWTransactionQuery({kinds:['agent_transfer','agent_withdrawal','agent_transfer'],from:'2026-12-07T05:00',to:'2026-12-09T00:00',participant_1_type:'player',participant_1_id:'90071992547409932',include_related:false}));
@@ -65,11 +77,33 @@ test('all API, financial, login, game, non-Agent and failed responses are identi
   }
 });
 
+test('native font GET/HEAD responses preserve original binary bytes, length and MIME without calling the prior Worker',async()=>{
+  const known={'latin-ext':'cedb374b05a35034cf96db185db4eeb8f8ce49e1a56197673702ff11b5533d6e','latin':'1404ca348bd75ef836f4dd8b6f2cc719458642d1237c368296b2fc652dca47dc'};
+  assert.deepEqual(Object.keys(liveReferenceFontAssets).sort(),Object.keys(known).sort());
+  const worker=installAgentWorkspace({fetch:async()=>assert.fail('Native Agent font must be served locally')});
+  for(const [name,asset] of Object.entries(liveReferenceFontAssets)){
+    const get=await worker.fetch(new Request('https://agentsystem.superwinn.net'+asset.path),{PORTAL:'agent'},{}),bytes=Buffer.from(await get.arrayBuffer());
+    assert.equal(get.status,200);assert.equal(get.headers.get('content-type'),'font/woff2');assert.equal(get.headers.get('x-content-type-options'),'nosniff');assert.equal(get.headers.get('content-length'),String(bytes.length));assert.equal(bytes.subarray(0,4).toString(),'wOF2');assert.equal(createHash('sha256').update(bytes).digest('hex'),known[name]);assert.equal(asset.sha256,known[name]);assert.equal(get.headers.get('set-cookie'),null);
+    const head=await worker.fetch(new Request('https://agentsystem.superwinn.net'+asset.path,{method:'HEAD'}),{PORTAL:'agent'},{});
+    assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);for(const name of ['content-type','content-length','cache-control','x-content-type-options'])assert.equal(head.headers.get(name),get.headers.get(name));
+  }
+});
+
+test('font serving leaves unknown assets, other portals and mutation requests untouched',async()=>{
+  const path=Object.values(liveReferenceFontAssets)[0].path;
+  for(const [urlPath,method,portal] of [[path,'GET','player'],[path,'HEAD','admin'],[path,'POST','agent'],['/assets/unknown-font.woff2','GET','agent']]){
+    const request=new Request('https://agentsystem.superwinn.net'+urlPath,{method,...method==='POST'?{body:'original'}:{}}),response=new Response('unchanged-font-route',{status:418,headers:{'set-cookie':'existing','content-security-policy':"default-src 'none'"}});
+    let calls=0;const worker=installAgentWorkspace({fetch:async actual=>{calls++;assert.equal(actual,request);return response;}});
+    assert.equal(await worker.fetch(request,{PORTAL:portal},{}),response);assert.equal(calls,1);
+  }
+});
+
 test('HTML transformation changes only Agent presentation and preserves CSP/cookies',async()=>{
   const html='<html><head><title>Existing</title><script src="/assets/agent-reference-v2134.js?old=1"></script></head><body><div id="root"></div></body></html>';
-  const prior={fetch:async()=>new Response(html,{headers:{'content-type':'text/html','content-security-policy':"default-src 'self'",'set-cookie':'unchanged','etag':'old'}})};
+  const csp="default-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'";
+  const prior={fetch:async()=>new Response(html,{headers:{'content-type':'text/html','content-security-policy':csp,'set-cookie':'unchanged','etag':'old'}})};
   const response=await installAgentWorkspace(prior).fetch(new Request('https://agentsystem.superwinn.net/'),{PORTAL:'agent'},{});
-  assert.equal(response.headers.get('content-security-policy'),"default-src 'self'");assert.equal(response.headers.get('set-cookie'),'unchanged');
+  assert.equal(response.headers.get('content-security-policy'),csp);assert.equal(response.headers.get('set-cookie'),'unchanged');
   assert.equal(response.headers.get('etag'),null);assert.equal(response.headers.get('cache-control'),'private, no-store');
   const next=await response.text();assert.ok(next.includes('data-agent-workspace'));assert.ok(next.includes('?workspace='+WORKSPACE_REVISION));assert.ok(next.includes('<div id="root"></div>'));
 });

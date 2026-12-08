@@ -1,3 +1,4 @@
+import {liveReferenceFontAssets} from './reference-assets.mjs';
 import {patchAgentWorkspace,WORKSPACE_REVISION} from './ui.mjs';
 import {workspaceCss} from './style.mjs';
 
@@ -5,8 +6,15 @@ import {workspaceCss} from './style.mjs';
 // forwarded to the exact existing Worker without cloning or rewriting its body.
 export function installAgentWorkspace(previous) {
   return {...previous,async fetch(request,env,ctx) {
-    const response=await previous.fetch(request,env,ctx);
     const path=new URL(request.url).pathname;
+    if(env.PORTAL==='agent'&&['GET','HEAD'].includes(request.method)) {
+      const font=Object.values(liveReferenceFontAssets).find(asset=>asset.path===path);
+      if(font) {
+        const bytes=Uint8Array.from(atob(font.base64),character=>character.charCodeAt(0));
+        return new Response(request.method==='HEAD'?null:bytes,{headers:{'content-type':font.contentType,'content-length':String(bytes.byteLength),'cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}});
+      }
+    }
+    const response=await previous.fetch(request,env,ctx);
     if(env.PORTAL!=='agent'||request.method!=='GET'||response.status!==200||!['/','/assets/agent-reference-v2134.js'].includes(path))return response;
     const source=await response.text();
     // Player-only injected resources return 404 on the Agent host.
@@ -15,6 +23,7 @@ export function installAgentWorkspace(previous) {
       .replace(/<link\b[^>]*href=["'][^"']*\/csa-assets-r3\/(?:brand|dashboard-r3|withdrawal)\.css(?:\?[^"']*)?["'][^>]*>/gi,'')
       .replace(/<script\b[^>]*src=["'][^"']*\/csa-assets-r3\/(?:dashboard-r3|play-resume)\.mjs(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi,'')
       .replace(/<link\b[^>]*href=["'][^"']*\/csa-assets-r3\/(?:dashboard-r3|play-resume)\.mjs(?:\?[^"']*)?["'][^>]*>/gi,'')
+      .replace(/<script\b[^>]*src=["'][^"']*\/_superwin-brand\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi,'')
       :source;
     const body=path==='/'?agentSource.replace('</head>','<style data-agent-workspace="'+WORKSPACE_REVISION+'">'+workspaceCss+'</style></head>').replace(/(\/assets\/agent-reference-v2134\.js)(?:\?[^"']*)?/,'$1?workspace='+WORKSPACE_REVISION):patchAgentWorkspace(source);
     const headers=new Headers(response.headers);
@@ -23,3 +32,4 @@ export function installAgentWorkspace(previous) {
     return new Response(body,{status:response.status,statusText:response.statusText,headers});
   }};
 }
+
