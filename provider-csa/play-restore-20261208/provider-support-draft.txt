@@ -1,0 +1,17 @@
+To: contact@casinosoftwareaggregator.com
+Subject: Superwin: live game launches failing with HTTP 502
+
+Hello CSA Support,
+
+Superwin real-money game launches are failing at POST https://api.casinosoftwareaggregator.com/v1/sessions.
+
+We reproduced Game unavailable with an authenticated Player for JetX (game_id 58059) and 888 Dragons (game_id 47584). The Player readiness check reports authenticated=true, currency=ETB, launch_mode=real and reason=null. The operator portal confirms positive credit, wallet URL https://superwinn.net/api/csa/wallet, ETB enabled/default, and both game IDs in the current catalogue.
+
+Read-only production telemetry recorded 235 HTTP 502 and 6 HTTP 404 session request spans from 2026-12-08 19:54:00 to 20:05:57 UTC. The 2026-12-07 08:30–09:30 UTC sample recorded 22 HTTP 200 spans. Our signed provider transport is byte-identical to that previous Play version. These are observed requests, not unique players or games.
+
+Please investigate and restore the session-launch service/upstream studio connection, explain the 502 responses, and confirm ETB launch availability for these titles. Please also confirm the current enabled catalogue count; the portal now lists 8,662 games while our retained cached catalogue lists 11,913.
+
+No API secrets, credentials, player identities, session tokens or customer transaction data are included in this report.
+
+Thank you,
+Superwin

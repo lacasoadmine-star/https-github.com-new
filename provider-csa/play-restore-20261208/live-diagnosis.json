@@ -1,0 +1,123 @@
+{
+  "observedOn": "2026-12-08",
+  "timezone": "Africa/Addis_Ababa",
+  "task": "Restore Player Play behavior from 7 December noon; verify actual signed-in launches.",
+  "active": {
+    "providerVersion": "ee08d8a3-5408-410d-b59f-c6aeb35490b1",
+    "providerNumber": 115,
+    "sourceCommit": "1d3ad8cc17a7c8a50773c9ea4671cf3a7122b354",
+    "historicalPlayVersion": "9d93e633-437c-490d-8aba-0ba719f265da",
+    "historicalPlayNumber": 97
+  },
+  "observations": {
+    "playerSignedIn": true,
+    "readOnlyJetXContext": {
+      "game_id": "58059",
+      "game_name": "JetX",
+      "currency": "ETB",
+      "authenticated": true,
+      "launch_mode": "real",
+      "reason": null
+    },
+    "liveUiLaunches": [
+      {
+        "game_id": "58059",
+        "name": "JetX",
+        "result": "Game unavailable",
+        "documentStatus": 502
+      },
+      {
+        "game_id": "47584",
+        "name": "888 Dragons",
+        "result": "Game unavailable",
+        "documentStatus": null,
+        "note": "Failure page observed; its individual HTTP status was not separately captured."
+      }
+    ],
+    "operatorPortal": {
+      "authenticated": true,
+      "company": "Superwin",
+      "positiveCredit": true,
+      "walletUrl": "https://superwinn.net/api/csa/wallet",
+      "defaultCurrency": "ETB",
+      "etbEnabled": true,
+      "jetXGameIdConfirmed": "58059",
+      "dragonsGameIdConfirmed": "47584",
+      "listedGames": 8662
+    },
+    "frontendCatalogue": {
+      "listedGames": 11913,
+      "changed": false
+    },
+    "walletDeployment": {
+      "id": "768774a2-84f6-4006-94da-61cea1184b9b",
+      "sourceCommit": "d5c7c37c76096e322a31058704958ed6f08a76be",
+      "createdAt": "2026-12-06T03:21:39.473Z",
+      "changed": false
+    }
+  },
+  "providerTelemetry": {
+    "method": "POST",
+    "endpoint": "https://api.casinosoftwareaggregator.com/v1/sessions",
+    "samples": [
+      {
+        "from": "2026-12-07T08:30:00Z",
+        "to": "2026-12-07T09:30:00Z",
+        "localPeriod": "7 December 11:30–12:30 EAT",
+        "statusCounts": {
+          "200": 22
+        }
+      },
+      {
+        "from": "2026-12-08T19:54:00.000Z",
+        "to": "2026-12-08T20:05:57.776Z",
+        "statusCounts": {
+          "404": 6,
+          "502": 235
+        }
+      }
+    ],
+    "interpretation": "Observed request spans, not unique players, game titles, completed sessions, or accepted rounds. A successful noon sample does not prove every title worked."
+  },
+  "moduleComparison": {
+    "equalModules": 22,
+    "exactHistorical": [
+      "api.mjs",
+      "entry.mjs",
+      "play-context.mjs",
+      "catalogue.mjs",
+      "mailbox/provider.mjs",
+      "security/gate.mjs"
+    ],
+    "changedExisting": [
+      "assets.mjs",
+      "play-shell.mjs",
+      "wallet-backend.mjs",
+      "worker.mjs"
+    ],
+    "added": [
+      "etb-session.mjs",
+      "player-services/client.mjs",
+      "player-services/entry.mjs",
+      "player-services/identity.mjs",
+      "player-services/style.mjs",
+      "player-services/wrapper.mjs"
+    ],
+    "sameCompatibilityDate": "2026-12-01",
+    "sameCompatibilityFlags": [
+      "global_fetch_strictly_public",
+      "fetch_redirect_error"
+    ],
+    "originsUnchanged": true
+  },
+  "outcome": {
+    "fixed": false,
+    "allGamesVerified": false,
+    "productionCodeChanged": false,
+    "financialActionPerformed": false,
+    "accountsCreated": false,
+    "externalMessageSent": false,
+    "blocker": "Provider session creation returns upstream HTTP 502 after local authentication/readiness succeed. No restart or session-service recovery control is exposed in the authenticated operator portal. Provider intervention is required to diagnose/recover its launch service."
+  },
+  "dataHandling": "No credentials, contacts, customer identities, balances, full HTTP responses, launch URLs, tokens, cookies, signatures or transaction identifiers are included. A broad full-response telemetry query was rejected by automatic review; only status/timing diagnostics were used afterward."
+}
