@@ -10,7 +10,7 @@ const origin='http://127.0.0.1:4183',source=patchAgentWorkspace(await readFile(p
 const evidence={kind:'isolated DOM with compiled React and local fixture API',checks:[],errors:[],productionTransactions:0};
 function record(name){evidence.checks.push(name);}
 for(const role of ['agent','owner']){
- const vc=new VirtualConsole(),errors=[],requests=[],exports=[];let copied='';
+ const vc=new VirtualConsole(),errors=[],requests=[],exports=[];let copied='',holdPath='',releaseRead=null;
  vc.on('jsdomError',error=>{if(!/navigation|scrollTo/.test(error.message))errors.push(error.stack||error.message);});
  vc.on('error',(...items)=>errors.push(items.map(value=>value?.stack||String(value)).join(' ')));
  const dom=new JSDOM('<html><head></head><body><div id="root"></div></body></html>',{url:origin+'/',runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc});
@@ -18,7 +18,7 @@ for(const role of ['agent','owner']){
  w.crypto.randomUUID=randomUUID;w.AbortController=AbortController;w.Blob=Blob;
  w.URL.createObjectURL=blob=>{exports.push(blob);return 'blob:qa-export';};w.URL.revokeObjectURL=()=>{};
  Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async value=>{copied=value;}}});
- w.fetch=async(input,init={})=>{const url=new URL(typeof input==='string'?input:input.url,origin);assert.equal(url.origin,origin);requests.push({method:init.method||'GET',path:url.pathname,search:url.search});return fetch(url,{...init,headers:{...init.headers,cookie:'qa_role='+role}});};
+ w.fetch=async(input,init={})=>{const url=new URL(typeof input==='string'?input:input.url,origin);assert.equal(url.origin,origin);requests.push({method:init.method||'GET',path:url.pathname,search:url.search});if(url.pathname===holdPath)await new Promise(resolve=>{releaseRead=resolve;});return fetch(url,{...init,headers:{...init.headers,cookie:'qa_role='+role}});};
  new Script(source).runInContext(dom.getInternalVMContext());
  const pause=()=>new Promise(resolve=>setTimeout(resolve,20));
  async function until(predicate,label){for(let i=0;i<100;i++){if(predicate())return;await pause();}throw Error(role+': timed out '+label+'; errors='+JSON.stringify(errors)+'; body='+w.document.body.innerHTML.slice(0,5000)+'; requests='+JSON.stringify(requests));}
@@ -27,11 +27,12 @@ for(const role of ['agent','owner']){
  async function textButton(text,root=doc){const element=[...root.querySelectorAll('button')].find(value=>value.textContent.trim()===text);assert.ok(element,'Missing button '+text);element.click();await pause();}
  async function fill(selector,value){const element=doc.querySelector(selector);assert.ok(element,'Missing '+selector);const prototype=element.tagName==='SELECT'?w.HTMLSelectElement.prototype:w.HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(prototype,'value').set.call(element,value);element.dispatchEvent(new w.Event(element.tagName==='SELECT'?'change':'input',{bubbles:true}));await pause();}
  async function route(page){w.location.hash='page='+page;await pause();await until(()=>doc.querySelector('.aw-breadcrumb')?.textContent.includes(({transactions:'User Transactions',commissions:'Commission Calculations',performance:'Performance Report',product:'Product Report',history:'History',requests:'Payment Requests',permissions:'Permissions',network:'Network Overview',players:'Players','real-time-bets':'Real Time Bets','bet-history':'Bet History',profile:'Profile'})[page]||'Agents'),page);}
- await until(()=>doc.querySelector('.aw-table tbody tr'),'initial table');
+ await until(()=>doc.querySelector('.aw-data')?.getAttribute('aria-busy')==='false'&&doc.querySelectorAll('.aw-table tbody tr').length===10,'initial accounts complete');
  const summary=[...doc.querySelectorAll('.aw-mobile-summary tbody tr:first-child td[data-column]:not(.aw-desktop-only)')].sort((a,b)=>Number(a.style.getPropertyValue('--aw-card-order'))-Number(b.style.getPropertyValue('--aw-card-order')));
  assert.deepEqual(summary.map(el=>el.dataset.column),['username','registration','country','currency','status']);
  assert.ok(doc.querySelector('.aw-open-cell button svg path'));record(role+': reference Agent summary order and vector edit control');
- const initialLoads=requests.filter(value=>value.path==='/api/operations').length;const refreshButton=doc.querySelector('[aria-label="Refresh Agents"]');refreshButton.click();refreshButton.click();await pause();await until(()=>requests.filter(value=>value.path==='/api/operations').length===initialLoads+1,'coalesced refresh');record(role+': rapid refreshes share one read batch');
+ assert.equal(requests.filter(value=>['/api/operations','/api/agent-payment-history'].includes(value.path)).length,0);record(role+': Agents does not wait for or fetch operation history');
+ const initialLoads=requests.filter(value=>value.path==='/api/users').length;const refreshButton=doc.querySelector('[aria-label="Refresh Agents"]');refreshButton.click();refreshButton.click();assert.equal(requests.filter(value=>value.path==='/api/users').length,initialLoads+1);await pause();record(role+': rapid refreshes share one read batch');
  await click('.aw-view-record');assert.equal(doc.querySelectorAll('dialog[open]').length,1);await until(()=>doc.querySelector('dialog[open]')?.textContent.includes('Full View'),'record preview');await click('dialog[open] header button');await pause();record(role+': eye opens read-only Full View separately from edit');
  assert.equal(doc.querySelectorAll('.aw-table tbody tr').length,10);record(role+': 25 Agent accounts, ten-row first page');
  await click('[aria-label="Next Page"]');assert.ok(doc.querySelector('.aw-pagination').textContent.includes('11 - 20'));record(role+': pagination');
@@ -46,7 +47,15 @@ for(const role of ['agent','owner']){
  for(const tab of ['General','Wallets','Commission Plans','Limits','Permissions And Groups','Additional Accesses','Sessions','Payments']){
   await textButton(tab,doc.querySelector('.aw-account .sr-tabs'));await pause();assert.ok(doc.querySelector('.aw-account'));record(role+': account '+tab);
  }
- await until(()=>[...doc.querySelectorAll('.aw-account .sr-tabs button')].some(value=>value.textContent==='EPOS'),'payment tabs');await textButton('EPOS');await until(()=>doc.querySelector('.aw-epos table'),'EPOS schedule');record(role+': EPOS schedule/contact');
+ if(role==='agent'){
+  await until(()=>[...doc.querySelectorAll('.aw-account .sr-tabs button')].some(value=>value.textContent==='EPOS'),'payment tabs');await textButton('EPOS');await until(()=>doc.querySelector('.aw-epos table'),'EPOS schedule');
+  assert.equal(doc.querySelectorAll('.aw-epos h3').length,3);assert.equal(doc.querySelectorAll('.aw-epos .aw-toolbar').length,0);
+  assert.deepEqual([...doc.querySelectorAll('.aw-epos section[aria-label="Schedule Of Work"] td[data-column=day]')].map(el=>el.textContent),['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']);
+  assert.deepEqual([...doc.querySelectorAll('.aw-epos td[data-column=language]')].map(el=>el.textContent),['EN','FR']);record(role+': EPOS has one heading per section, ordered week and actual translations');
+ }else{
+  await until(()=>doc.querySelector('.epos-settings'),'Owner payment editor');assert.equal(doc.querySelectorAll('[aria-label="Payment settings tabs"]').length,1);assert.equal(doc.querySelectorAll('.aw-account-payments').length,0);record(role+': one retained Owner payment editor, no duplicated tabs');
+ }
+ assert.equal(requests.filter(row=>row.path==='/api/account-payment-settings').length,1);record(role+': one payment settings request');
  await click('[aria-label="Back to accounts"]');await until(()=>doc.querySelector('.aw-table'),'account return');
  await click('[aria-label="Filters"]');await until(()=>doc.querySelector('dialog[open] .aw-filter-form'),'filters');await fill('[aria-label="Registration Date · From"]','2026-12-05');await textButton('Apply',doc.querySelector('dialog[open]'));await pause();assert.ok(doc.querySelector('.aw-empty'));record(role+': draft date filter apply');
  for(const page of ['permissions','network','players','history','requests','transactions','commissions','performance','product','real-time-bets','bet-history','profile']){
@@ -56,6 +65,8 @@ for(const role of ['agent','owner']){
   if(page==='product'){assert.ok(doc.querySelector('main').textContent.includes('Isolated QA Game'));assert.ok(doc.querySelector('main').textContent.includes('1.00'));record(role+': product uses settled operation rounds');}
   if(page==='history'){await textButton('Withdrawal',doc.querySelector('main .sr-tabs'));record(role+': withdrawal history tab');}
   if(page==='transactions'){
+   holdPath='/api/transactions';await click('[aria-label="Refresh User Transactions"]');await until(()=>releaseRead,'held refresh');
+   assert.ok(doc.querySelector('.aw-table tbody tr'));assert.equal(doc.querySelectorAll('.aw-loading').length,0);releaseRead();holdPath='';releaseRead=null;await pause();record(role+': refreshing retains loaded transactions instead of flashing Loading');
    assert.ok(doc.querySelector('[aria-label="Date range"]'));
    await click('[aria-label="Filters"]');await until(()=>doc.querySelector('.aw-transaction-filters'),'transaction filters');
    const before=requests.length;await click('[aria-label="Transaction Type"]');await until(()=>doc.querySelector('.report-picker'),'nested type picker');

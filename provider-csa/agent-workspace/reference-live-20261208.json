@@ -80,5 +80,25 @@
     "No financial submit, permission change, credential reset or real-money game test was performed.",
     "All account fields and all backend features are not certified identical."
   ],
-  "production_mutations": 0
+  "production_mutations": 0,
+  "r12_changes": [
+    "Accounts load independently; operation/history reads start only on the pages that use them",
+    "Retain already-loaded records during refresh; suppress duplicate in-flight reads",
+    "Correct inherited 12px submit font to measured desktop 14px and mobile 16px; footer remains in normal flow",
+    "EPOS: one heading per section, Monday-Sunday order, actual language/address rows",
+    "Owner retains one original payment-settings editor, one request and one set of tabs",
+    "Page-specific search placeholders and no pagination for a single page of ten or fewer records"
+  ],
+  "r12_validation": {
+    "workspace_tests": 8,
+    "isolated_dom_checks": 106,
+    "frontend_builds": [
+      "player",
+      "agent",
+      "admin"
+    ],
+    "financial_submits": 0,
+    "live_verification": "pending",
+    "mobile_live_viewport_now": "Browser changed to 1363x936; r12 mobile geometry awaits a mobile viewport."
+  }
 }
