@@ -33,8 +33,8 @@ function installPortalBoundary(previous, { portal } = {}) {
   if (!previous?.fetch || !["player", "agent"].includes(portal)) throw Error("PORTAL_BOUNDARY_CONFIGURATION");
   return { ...previous, async fetch(request, env, ctx) {
     const url = new URL(request.url), path = url.pathname;
-    if (!["/api/login", "/api/me", "/api/logout"].includes(path)) return previous.fetch(request, env, ctx);
-    if (["/api/login", "/api/logout"].includes(path) && request.method === "POST" && request.headers.get("origin") !== url.origin) {
+    if (!["/api/login", "/api/register", "/api/me", "/api/logout"].includes(path)) return previous.fetch(request, env, ctx);
+    if (["/api/login", "/api/register", "/api/logout"].includes(path) && request.method === "POST" && request.headers.get("origin") !== url.origin) {
       return Response.json({ error: "ORIGIN_NOT_ALLOWED" }, { status: 403, headers: { "cache-control": "no-store" } });
     }
     const response = await previous.fetch(request, env, ctx);
@@ -43,7 +43,7 @@ function installPortalBoundary(previous, { portal } = {}) {
       const identity = await response.clone().json().catch(() => null);
       return privateResponse(response, { portal, reject: !portalIdentityAllowed(identity, portal) });
     }
-    if (path === "/api/login" && request.method === "POST") {
+    if (["/api/login", "/api/register"].includes(path) && request.method === "POST") {
       const issued = cookies(response);
       const session = issued.find((value) => /^sw_session=[a-f0-9]{64}(?:;|$)/i.test(value));
       if (!session) return privateResponse(response, { portal, reject: true });
@@ -144,7 +144,7 @@ function staticResponse(body, type, request) {
 var seo_edge_default = {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (["/api/login", "/api/me", "/api/logout"].includes(url.pathname)) return installPortalBoundary(env.PLAYER, { portal: "player" }).fetch(request, env, ctx);
+    if (["/api/login", "/api/register", "/api/me", "/api/logout"].includes(url.pathname)) return installPortalBoundary(env.PLAYER, { portal: "player" }).fetch(request, env, ctx);
     if (!["GET", "HEAD"].includes(request.method)) {
       return env.PLAYER.fetch(new Request(CANONICAL + url.search, request));
     }

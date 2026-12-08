@@ -39,8 +39,8 @@ export function installPortalBoundary(previous, {portal} = {}) {
   if (!previous?.fetch || !['player','agent'].includes(portal)) throw Error('PORTAL_BOUNDARY_CONFIGURATION');
   return {...previous, async fetch(request, env, ctx) {
     const url = new URL(request.url), path = url.pathname;
-    if (!['/api/login','/api/me','/api/logout'].includes(path)) return previous.fetch(request, env, ctx);
-    if (['/api/login','/api/logout'].includes(path) && request.method === 'POST' &&
+    if (!['/api/login','/api/register','/api/me','/api/logout'].includes(path)) return previous.fetch(request, env, ctx);
+    if (['/api/login','/api/register','/api/logout'].includes(path) && request.method === 'POST' &&
         request.headers.get('origin') !== url.origin) {
       return Response.json({error:'ORIGIN_NOT_ALLOWED'}, {status:403, headers:{'cache-control':'no-store'}});
     }
@@ -50,7 +50,7 @@ export function installPortalBoundary(previous, {portal} = {}) {
       const identity = await response.clone().json().catch(()=>null);
       return privateResponse(response,{portal,reject:!portalIdentityAllowed(identity,portal)});
     }
-    if (path === '/api/login' && request.method === 'POST') {
+    if (['/api/login','/api/register'].includes(path) && request.method === 'POST') {
       // Always confirm the new cookie against the original server. A success
       // envelope or a client-supplied role is never an authorization signal.
       const issued = cookies(response);

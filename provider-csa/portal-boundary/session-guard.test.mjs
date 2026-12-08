@@ -108,3 +108,23 @@ test('a valid signed Player presence lease passes the retained production sessio
  const missingLease=await sessionGate(new Request(base+'/api/me',{headers:{cookie:'sw_session='+token}}),env,previous,{});
  assert.equal(missingLease.status,401);
 });
+
+test('Player registration keeps the original native payload and both fresh cookies on its own host',async()=>{
+ let profileCalls=0;const original={fetch:async request=>{
+  if(new URL(request.url).pathname==='/api/register'){
+   assert.deepEqual(await request.json(),{username:'fixture-phone',password:'fixture-only',confirm_password:'fixture-only',currency:'ETB'});
+   const headers=new Headers();headers.append('set-cookie','sw_session='+token+'; Domain=.superwinn.net; Path=/; Secure; HttpOnly');headers.append('set-cookie','__Host-zplay_presence=fresh-fixture; Path=/; Secure; HttpOnly');return Response.json({ok:true},{headers});
+  }
+  profileCalls++;assert.equal(request.headers.get('cookie'),'sw_session='+token+'; __Host-zplay_presence=fresh-fixture');return Response.json(user('player'));
+ }};
+ for(const host of ['superwinn.net','nextwin.superwinn.net','play.superwinn.net','www.superwinn.net']){
+  const origin='https://'+host,request=new Request(origin+'/api/register',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({username:'fixture-phone',password:'fixture-only',confirm_password:'fixture-only',currency:'ETB'})});
+  const response=await installPortalBoundary(original,{portal:'player'}).fetch(request);assert.equal(response.status,200);assert(!response.headers.getSetCookie().some(c=>/Domain=/i.test(c)));assert.equal(response.headers.getSetCookie().length,2);
+ }
+ assert.equal(profileCalls,4);
+});
+
+test('foreign-origin registration is refused before the native service can create an account',async()=>{
+ const original={fetch:()=>assert.fail('No account must be created')};
+ const r=await installPortalBoundary(original,{portal:'player'}).fetch(new Request(base+'/api/register',{method:'POST',headers:{origin:'https://agentsystem.superwinn.net'},body:'{}'}));assert.equal(r.status,403);
+});

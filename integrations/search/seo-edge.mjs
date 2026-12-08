@@ -18,7 +18,7 @@ function staticResponse(body,type,request){
 export default {
  async fetch(request,env,ctx){
   const url=new URL(request.url);
-  if(['/api/login','/api/me','/api/logout'].includes(url.pathname))return installPortalBoundary(env.PLAYER,{portal:'player'}).fetch(request,env,ctx);
+  if(['/api/login','/api/register','/api/me','/api/logout'].includes(url.pathname))return installPortalBoundary(env.PLAYER,{portal:'player'}).fetch(request,env,ctx);
   if(!['GET','HEAD'].includes(request.method)){
    return env.PLAYER.fetch(new Request(CANONICAL+url.search,request));
   }
