@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r13';
+export const SERVICES_REVISION='superwin-services-20261208-r14';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -52,6 +52,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
  function mount(){
   scheduled=false;if(disposed||win.location.pathname.startsWith('/games/')||doc.body.dataset.superwinPlaying==='true')return;
   const header=doc.querySelector('.player-header');
+  for(const banner of doc.querySelectorAll('.player-dialog [aria-label="ZPLAY player promotion"]'))banner.setAttribute('aria-label','Superwin player promotion');
   // Separate phone-login autofill from staff usernames without changing the
   // original field names, credential values or submit handler.
   for(const form of doc.querySelectorAll('.player-dialog:is(.dialog-login,.dialog-register) .auth-form')){
@@ -61,7 +62,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
     const phone=field.type==='tel'||['phone','phone_number','mobile','username'].includes(field.name);
     if(phone){field.autocomplete='section-superwin-player username';field.inputMode='tel';field.id='superwin-player-phone';if(!field.pattern)field.pattern='[+]?[0-9]{7,20}';}
     else if(['password','confirm_password'].includes(field.name)){
-     const confirm=field.name==='confirm_password';
+     const confirm=field.name==='confirm_password';field.setAttribute('aria-label',confirm?'Confirm Password':'Password');
      field.autocomplete='section-superwin-player '+(registering||confirm?'new-password':'current-password');
      field.id=confirm?'superwin-player-confirm-password':'superwin-player-password';
      const group=field.closest('.field')||field.parentElement;
