@@ -1,4 +1,5 @@
 import app,{closeWalletPool} from './wallet.mjs';
+import {withSessionTransport} from './session-transport.mjs';
 import {createWalletExpressServer} from './express-server.mjs';
 import pg from 'pg';
 import {createSchemaDiagnostic} from './schema-diagnostic.mjs';
@@ -11,6 +12,6 @@ const winnersPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,c
 const winners=createWinnersReader({pool:winnersPool});
 const fundingPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:3,connectionTimeoutMillis:2000,idleTimeoutMillis:1000});
 const ownerFunding=createOwnerFunding({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
-const server=createWalletExpressServer({async fetch(request){return await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);}});
+const server=createWalletExpressServer(withSessionTransport({async fetch(request){return await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);}}));
 server.listen(Number(process.env.PORT||3000),'0.0.0.0');
 process.on('SIGTERM',()=>{server.close(()=>{void winnersPool.end();void fundingPool.end();void closeWalletPool();});server.closeIdleConnections();});
