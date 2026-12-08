@@ -32,6 +32,13 @@
         "result": "Game unavailable",
         "documentStatus": null,
         "note": "Failure page observed; its individual HTTP status was not separately captured."
+      },
+      {
+        "game_id": "58069",
+        "name": "Multihot5",
+        "result": "Game unavailable",
+        "documentStatus": 502,
+        "backendProof": "backend-path-verification.json"
       }
     ],
     "operatorPortal": {
@@ -117,7 +124,9 @@
     "financialActionPerformed": false,
     "accountsCreated": false,
     "externalMessageSent": false,
-    "blocker": "Provider session creation returns upstream HTTP 502 after local authentication/readiness succeed. No restart or session-service recovery control is exposed in the authenticated operator portal. Provider intervention is required to diagnose/recover its launch service."
+    "blocker": "Provider session creation returns upstream HTTP 502 after local authentication/readiness succeed. No restart or session-service recovery control is exposed in the authenticated operator portal. Provider intervention is required to diagnose/recover its launch service.",
+    "externalSendAuthorization": "Not granted: user directed continued backend diagnosis.",
+    "backendPathVerified": true
   },
   "dataHandling": "No credentials, contacts, customer identities, balances, full HTTP responses, launch URLs, tokens, cookies, signatures or transaction identifiers are included. A broad full-response telemetry query was rejected by automatic review; only status/timing diagnostics were used afterward."
 }

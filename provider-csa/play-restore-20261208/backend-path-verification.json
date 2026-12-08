@@ -1,0 +1,82 @@
+{
+  "observedAt": "2026-12-08T20:38:16.973Z",
+  "game": {
+    "name": "Multihot5",
+    "game_id": "58069"
+  },
+  "signedIn": true,
+  "method": "One deliberate live Play Now click in the authenticated browser; the resulting request's trace was inspected through status/timing-only telemetry.",
+  "stages": [
+    {
+      "stage": "Player authentication",
+      "method": "GET",
+      "path": "/api/machine-session",
+      "status": 200,
+      "durationMs": 550
+    },
+    {
+      "stage": "Provider account readiness",
+      "method": "GET",
+      "path": "/v1/account",
+      "destination": "provider",
+      "status": 200,
+      "durationMs": 106
+    },
+    {
+      "stage": "Wallet health",
+      "method": "GET",
+      "path": "/health",
+      "destination": "wallet",
+      "status": 200,
+      "durationMs": 288
+    },
+    {
+      "stage": "Create one-use Play grant",
+      "method": "POST",
+      "path": "/api/csa/play-session",
+      "destination": "wallet",
+      "status": 200,
+      "durationMs": 345
+    },
+    {
+      "stage": "Open original Play grant",
+      "method": "POST",
+      "path": "/api/csa/play-session",
+      "destination": "wallet",
+      "status": 200,
+      "durationMs": 326
+    },
+    {
+      "stage": "Create provider game session",
+      "method": "POST",
+      "path": "/v1/sessions",
+      "destination": "provider",
+      "status": 502,
+      "durationMs": 284
+    },
+    {
+      "stage": "Observed game document",
+      "method": "POST",
+      "path": "/games/csa_58069",
+      "status": 502,
+      "durationMs": 1950
+    }
+  ],
+  "interpretation": "The two sequential wallet POSTs correspond to create then open in the unchanged realSession implementation. Their bodies were not read. This exact launch passed the local authentication, account, wallet and Play-grant gates before the provider session request failed.",
+  "callbackWindow": {
+    "from": "2026-12-08T20:38:16Z",
+    "to": "2026-12-08T20:38:21Z",
+    "observedWalletCallbackRequests": 0,
+    "walletRuntimeErrorLogs": 0,
+    "scope": "Only this bounded time window; not a guarantee of every callback or game."
+  },
+  "result": {
+    "localGateRejectedThisLaunch": false,
+    "providerSessionCreated": false,
+    "gameRendered": false,
+    "productionCodeChanged": false,
+    "financialActionPerformed": false
+  },
+  "nextAction": "Provider session-launch service needs diagnosis/recovery; do not disable authentication or wallet/session safeguards. User directed continued work on our backend and did not authorize sending the prepared external support report.",
+  "privacy": "Only public game/path names, response status and duration. No customer identifiers, contact data, full responses, tokens, credentials, transaction IDs or balances."
+}
