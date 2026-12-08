@@ -45,7 +45,7 @@ export default {
    +'<meta property="og:url" content="'+CANONICAL+'">'
    +'<meta name="twitter:card" content="summary">'
    +'<script type="application/ld+json">'+JSONLD+'</script>'
-   +'<script src="/seo-title.js" defer></script>';
+   +'<script src="/seo-title.js?v=20261208-r19" defer></script>';
   return identityResponse(res,{title:'Superwin',extra});
  }
 };

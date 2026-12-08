@@ -158,7 +158,7 @@ var seo_edge_default = {
     if (url.pathname !== "/") return new Response("Not found", { status: 404 });
     const res = await env.PLAYER.fetch(new Request(CANONICAL + url.search, request));
     if (request.method === "HEAD" || res.status !== 200 || !/^text\/html/i.test(res.headers.get("content-type") || "")) return res;
-    const extra = '<meta name="description" content="' + escape(DESC) + '"><link rel="canonical" href="' + CANONICAL + '"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#071321"><meta property="og:site_name" content="Superwin"><meta property="og:type" content="website"><meta property="og:title" content="Superwin"><meta property="og:description" content="' + escape(DESC) + '"><meta property="og:url" content="' + CANONICAL + '"><meta name="twitter:card" content="summary"><script type="application/ld+json">' + JSONLD + '<\/script><script src="/seo-title.js" defer><\/script>';
+    const extra = '<meta name="description" content="' + escape(DESC) + '"><link rel="canonical" href="' + CANONICAL + '"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#071321"><meta property="og:site_name" content="Superwin"><meta property="og:type" content="website"><meta property="og:title" content="Superwin"><meta property="og:description" content="' + escape(DESC) + '"><meta property="og:url" content="' + CANONICAL + '"><meta name="twitter:card" content="summary"><script type="application/ld+json">' + JSONLD + '<\/script><script src="/seo-title.js?v=20261208-r19" defer><\/script>';
     return identityResponse(res, { title: "Superwin", extra });
   }
 };

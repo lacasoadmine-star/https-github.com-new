@@ -41,7 +41,7 @@ function metadata(cfg,host){
   '<link rel="icon" href="'+ICON+'" type="image/png" sizes="96x96">',
   isAgent?'<meta name="robots" content="noindex, nofollow">':'<script type="application/ld+json">'+jsonld+'</script>',
  ];
- if(isAgent)parts.push('<script defer src="'+SCRIPT_PATH+'?v=20261207-r2"></script>');
+ if(isAgent)parts.push('<script defer src="'+SCRIPT_PATH+'?v=20261208-r19"></script>');
  return parts.join('');
 }
 export default{
