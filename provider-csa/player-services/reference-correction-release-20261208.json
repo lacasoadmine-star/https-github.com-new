@@ -1,0 +1,83 @@
+{
+  "checkedAt": "2026-12-08T01:15:00.304Z",
+  "results": [
+    {
+      "worker": "superwin-studio-provider",
+      "versionMatches": true,
+      "deploymentId": "80f89dee-0f25-492d-b905-5775e8951c1d",
+      "versions": [
+        {
+          "version_id": "1e1e1598-cd52-40be-8411-c542b439d722",
+          "percentage": 100
+        }
+      ],
+      "retainedOriginals": 26,
+      "ownMatched": 4,
+      "moduleCount": 30,
+      "mismatches": []
+    },
+    {
+      "worker": "superwin-agent",
+      "versionMatches": true,
+      "deploymentId": "8c621f13-5c94-4bc7-a7bf-b4813a0b3e00",
+      "versions": [
+        {
+          "version_id": "53bfaeb5-6230-4170-a00d-4518ed3dfceb",
+          "percentage": 100
+        }
+      ],
+      "retainedOriginals": 22,
+      "ownMatched": 4,
+      "moduleCount": 26,
+      "mismatches": []
+    },
+    {
+      "worker": "superwin-telegram-support",
+      "versionMatches": true,
+      "deploymentId": "db6f34b3-a00b-49aa-90d3-392f1bc699e8",
+      "versions": [
+        {
+          "version_id": "ee5879c2-e4ea-4f51-8333-d4f3ae5413a0",
+          "percentage": 100
+        }
+      ],
+      "retainedOriginals": 0,
+      "ownMatched": 2,
+      "moduleCount": 2,
+      "mismatches": []
+    }
+  ],
+  "sourceCommit": "2a8e9f96beb4973b32808f48ba332ebeae867ae0",
+  "tests": {
+    "focused": 14,
+    "isolatedAgentOwner": 94,
+    "frontendBuilds": [
+      "player",
+      "agent",
+      "admin"
+    ],
+    "productionFinancialMutations": 0
+  },
+  "live": {
+    "playerRevision": "superwin-services-20261208-r9",
+    "agentRevision": "agent-workspace-20261208-r7",
+    "playerCanonicalCount": 1,
+    "playerWebsiteSchemaCount": 1,
+    "playerWebsiteName": "Superwin",
+    "telegramIdentityVerified": true,
+    "telegramWebhookReady": true,
+    "telegramAIConnected": true,
+    "telegramWithdrawalReachesNativeLogin": true,
+    "agentEyeOpensFullView": true,
+    "agentWithdrawalHeading": "Transfer To Player",
+    "agentWithdrawalSecurityCodePreserved": true,
+    "physicalPhoneVerification": false
+  },
+  "remaining": [
+    "Exact parity for every reference screen and every transaction filter is not complete.",
+    "Cashback settlement, Owner financial reversals and Telegram Accept/Reject decisions have not been verified or implemented by this presentation-only release.",
+    "Native Agent phone/email lookup remains unverified live.",
+    "Reference bank providers, reward amounts, historical promotions, referral and World Cup flows are not fabricated.",
+    "Google search ranking and Chrome personal autocomplete are controlled independently of the site metadata."
+  ]
+}

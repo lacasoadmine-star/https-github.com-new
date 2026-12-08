@@ -1,6 +1,6 @@
 {
   "worker": "superwin-agent",
-  "baseline_version": "6957086a-127e-45ad-a786-b3c3cb054820",
+  "baseline_version": "c89691ec-d8eb-4571-825b-e92b2085d727",
   "new_main_module": "agent-workspace/entry.mjs",
   "previous_main_module": "staff-agent-entry.mjs",
   "retained_modules": {
@@ -30,8 +30,8 @@
   "added_modules": {
     "agent-workspace/entry.mjs": "85bf243f95a6ef4a0d0f4d4c6b7cc9713db15a4b96df49b8d0c3e7d4511ee189",
     "agent-workspace/wrapper.mjs": "a84c08af450b0d52bde41ad85f2fd46d56f7d63785d30afd02f1a2ef15273e5f",
-    "agent-workspace/ui.mjs": "f78f02a91aeab6ea982de8107f95fe299067b7193bb1fd241f846538ed0d4e17",
-    "agent-workspace/style.mjs": "fdfa0089aaa9ed6652e8a7140b3ad700a11b70fb5ee6a33c433f3a01a9c825b2"
+    "agent-workspace/ui.mjs": "b3566d15b05be1efe2d9122377bc977aad71a7cc6743ace9dab8b5e5e8779f4f",
+    "agent-workspace/style.mjs": "206c4400e24f0c62554eaf22a8e631b88610aa19ee840a2d643ba9db502275dd"
   },
   "tests": {
     "focused": 7,
@@ -42,8 +42,9 @@
       "admin"
     ],
     "legacy_backend": 9,
-    "isolated_dom_checks": 90
+    "isolated_dom_checks": 94
   },
   "finance_mutations_during_qa": 0,
-  "revision": "agent-workspace-20261208-r6"
+  "revision": "agent-workspace-20261208-r7",
+  "deployed_version": "53bfaeb5-6230-4170-a00d-4518ed3dfceb"
 }
