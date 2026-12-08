@@ -55,6 +55,13 @@ export function installPortalBoundary(previous, {portal} = {}) {
       // envelope or a client-supplied role is never an authorization signal.
       const issued = cookies(response);
       const session = issued.find(value=>/^sw_session=[a-f0-9]{64}(?:;|$)/i.test(value));
+      // Native Player sign-up returns a creation receipt, then its retained
+      // client performs a separate password login. A receipt creates no
+      // session: requiring one here strands an already-created account and
+      // repeated Register taps eventually hit the original rate limiter.
+      const creationReceipt = portal === 'player' && path === '/api/register' &&
+        response.status === 201 && !issued.some(value=>/^(?:sw_session|__Host-zplay_presence)=/i.test(value));
+      if (creationReceipt) return privateResponse(response,{portal});
       if (!session) return privateResponse(response,{portal,reject:true});
       const headers = new Headers(request.headers);
       for (const name of ['content-type','content-length','content-encoding','x-guard-content-length']) headers.delete(name);

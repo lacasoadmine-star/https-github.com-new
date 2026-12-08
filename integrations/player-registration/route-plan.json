@@ -1,0 +1,287 @@
+{
+  "purpose": "Correct native Player create-then-login continuation without altering original registration validation or limits.",
+  "new_worker": "superwin-player-registration",
+  "player_binding": "superwin-player",
+  "updates": [
+    {
+      "id": "89298e7202d8499a96e00311a4a4aa7c",
+      "pattern": "www.superwinn.net/api/register",
+      "previous": "superwin-seo-edge",
+      "next": "superwin-player-registration"
+    },
+    {
+      "id": "9aa176b8623743f6bbf984171b99939b",
+      "pattern": "nextwin.superwinn.net/api/register",
+      "previous": "superwin-seo-edge",
+      "next": "superwin-player-registration"
+    },
+    {
+      "id": "11f7800b469c47c5a93ee59b88d2c147",
+      "pattern": "play.superwinn.net/api/register",
+      "previous": "superwin-seo-edge",
+      "next": "superwin-player-registration"
+    },
+    {
+      "id": "1ce13aa9ecf04514807b19fbf281d478",
+      "pattern": "superwinn.net/api/register",
+      "previous": "superwin-seo-edge",
+      "next": "superwin-player-registration"
+    }
+  ],
+  "preserve": [
+    {
+      "id": "4df98e9d593b494f9acccc8aeb475f14",
+      "pattern": "*.superwinn.net/*",
+      "script": "superwinn-api"
+    },
+    {
+      "id": "94621d39db4d4b6f984df75af42e60f7",
+      "pattern": "agent.superwinn.net/*",
+      "script": "superwin-agent"
+    },
+    {
+      "id": "4c81bc3edbd04b81a891445c68255504",
+      "pattern": "agentsystem.superwinn.net/*",
+      "script": "superwin-agent"
+    },
+    {
+      "id": "c0a7b2cd794a4029946b445661d7a62f",
+      "pattern": "superwinn.net/api/*",
+      "script": "superwin-player"
+    },
+    {
+      "id": "500ae22f8d30455d8dc2b66fd5751099",
+      "pattern": "superwinn.net/sitemap.xml",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "cdb749d164c14a5fbeccd198a1364b33",
+      "pattern": "superwinn.net/favicon.png",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "866cf57cd5a046a8ba0677beb59f273e",
+      "pattern": "superwinn.net/",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "8887b20659a643a9a8a8c61cccedfc2b",
+      "pattern": "superwinn.net/telegram/*",
+      "script": "superwin-telegram-support"
+    },
+    {
+      "id": "92eaaae7a2a64b3b96791a2087639bd4",
+      "pattern": "superwinn.net/robots.txt",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "aae61376a36f4d4284e9b8b4fb4eb20f",
+      "pattern": "superwinn.net/seo-title.js",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "4cf4b25eecf84cf7ac23dccee5d87411",
+      "pattern": "agentsystem.superwinn.net/assets/agent-reference-v2134.js*",
+      "script": "superwin-agent-static-cache"
+    },
+    {
+      "id": "cb5ff051175041a78096bb877e583f0c",
+      "pattern": "superwinn.net/site.webmanifest",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "a23705b128ab44d58dce6baed0ef3bee",
+      "pattern": "superwinn.net/_qa/catalog-lobby-20261207*",
+      "script": "superwin-public-catalog-cache"
+    },
+    {
+      "id": "8c6307a213b24a1d990d232d6f834660",
+      "pattern": "superwinn.net/_qa/catalog-lobby-20261207",
+      "script": "superwin-public-catalog-cache"
+    },
+    {
+      "id": "1779987627a148d4ab17cac2fdcd37fc",
+      "pattern": "agentsystem.superwinn.net/assets/agent-reference-v2134.js",
+      "script": "superwin-agent-static-cache"
+    },
+    {
+      "id": "789da451274041fa9c6c9b064460f632",
+      "pattern": "agent.superwinn.net/_superwin-brand.js*",
+      "script": "superwin-search-entrance-edge"
+    },
+    {
+      "id": "5a901ebb80454d22a464233a9db64bc7",
+      "pattern": "agentsystem.superwinn.net/",
+      "script": "superwin-search-entrance-edge"
+    },
+    {
+      "id": "be7c8de0abd54c9ab08146d30abea15e",
+      "pattern": "play.superwinn.net/",
+      "script": "superwin-player-canonical"
+    },
+    {
+      "id": "ddbdea2949344ba58631ea9e9f14fd88",
+      "pattern": "play.superwinn.net/favicon.png",
+      "script": "superwin-search-entrance-edge"
+    },
+    {
+      "id": "1fe29095c8f64461b1e156b0acd8c410",
+      "pattern": "agentsystem.superwinn.net/favicon.png",
+      "script": "superwin-search-entrance-edge"
+    },
+    {
+      "id": "d71896b0816b4e23a8052905cfe2762a",
+      "pattern": "agentsystem.superwinn.net/_superwin-brand.js*",
+      "script": "superwin-search-entrance-edge"
+    },
+    {
+      "id": "99ce495028b04d10b3e38ccd31f89a5a",
+      "pattern": "nextwin.superwinn.net/favicon.png",
+      "script": "superwin-search-entrance-edge"
+    },
+    {
+      "id": "94a2b9e20c5c4b239ba91d9b391fee8b",
+      "pattern": "superwinn.net/api/logout",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "661354a0774c4f738ff028b1facc7e47",
+      "pattern": "nextwin.superwinn.net/api/login",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "7b442dc6103948e9829b77aa68438d98",
+      "pattern": "play.superwinn.net/api/me",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "79bb886884e344aa9dd8c640ecd51bd6",
+      "pattern": "www.superwinn.net/api/login",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "09d20fd09f08475983f6fa9f1a292865",
+      "pattern": "www.superwinn.net/api/logout",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "e74d074ba2af4421b23a76a26a1b9698",
+      "pattern": "www.superwinn.net/api/me",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "818b8b1a6ae1466a92fb05fdc09c8558",
+      "pattern": "superwinn.net/api/login",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "d377752dd3be4c1c9344e5a263c3f526",
+      "pattern": "nextwin.superwinn.net/api/logout",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "38f320c5f2ba4db8986db0bea3568a99",
+      "pattern": "play.superwinn.net/api/login",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "e5e068a3eb994491994995d5eaa57f10",
+      "pattern": "superwinn.net/api/me",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "3f9ba5d10d1f490d89ad27e3bed0583d",
+      "pattern": "nextwin.superwinn.net/api/me",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "f4e6b95b1c81455b87e201ae2053cd73",
+      "pattern": "play.superwinn.net/api/logout",
+      "script": "superwin-seo-edge"
+    },
+    {
+      "id": "aeab2408442b43feb21be5dbe1f89b08",
+      "pattern": "nextwin.superwinn.net/*",
+      "script": "superwin-player-canonical"
+    },
+    {
+      "id": "0c3e8c491db64313bfe10779a4a57e7d",
+      "pattern": "superwinn.net/_player/session-transfer/*",
+      "script": "superwin-player-canonical"
+    },
+    {
+      "id": "9ef76a1f59b344b48c5f67c059e462c6",
+      "pattern": "www.superwinn.net/*",
+      "script": "superwin-player-canonical"
+    },
+    {
+      "id": "666258013a6145ddaccea5d3a5410099",
+      "pattern": "play.superwinn.net/*",
+      "script": "superwin-player-canonical"
+    },
+    {
+      "id": "07a47d06fa284f2381c987a11712e86a",
+      "pattern": "nextwin.superwinn.net/",
+      "script": "superwin-player-canonical"
+    },
+    {
+      "id": "9ef803fc4cd7450d95e638f443f7d334",
+      "pattern": "superwinn.net/*",
+      "script": "superwin-player-canonical"
+    }
+  ],
+  "expected_existing_routes": 44,
+  "protected_workers": [
+    {
+      "worker": "superwin-player",
+      "deployment": "8a9c9b92-49f3-47fe-8fee-ac7736520eba",
+      "versions": [
+        {
+          "version_id": "47492ca9-9cd4-4926-b597-5f0e2e2100b0",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-seo-edge",
+      "deployment": "faa5d421-9d08-4cf8-a280-99cb0b4dc057",
+      "versions": [
+        {
+          "version_id": "8cd832c3-fd6c-49a3-b0c8-eceace0b1977",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-agent",
+      "deployment": "666e1494-9825-4b62-a3f7-8e46a695d498",
+      "versions": [
+        {
+          "version_id": "1e1b8fdf-6721-44ff-9ce1-aeb972782186",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-studio-provider",
+      "deployment": "1eb2d04e-6eba-4029-a6b1-9893034e9892",
+      "versions": [
+        {
+          "version_id": "e0025d0c-4f69-46fb-8f94-14410a178d72",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-player-canonical",
+      "deployment": "d68a7d89-c5e6-4db7-9231-10c2a08590b2",
+      "versions": [
+        {
+          "version_id": "74ed94ef-0d3d-4645-b8e8-b91f731250e4",
+          "percentage": 100
+        }
+      ]
+    }
+  ],
+  "rollback": "Restore only the four registration route assignments to superwin-seo-edge. No account/session/ledger migrations."
+}
