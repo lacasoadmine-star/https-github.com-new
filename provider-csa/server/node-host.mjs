@@ -1,5 +1,6 @@
 import app,{closeWalletPool} from './wallet.mjs';
 import {withSessionTransport} from './session-transport.mjs';
+import {auditPlaySchema} from './play-schema-audit.mjs';
 import {createWalletExpressServer} from './express-server.mjs';
 import pg from 'pg';
 import {createSchemaDiagnostic} from './schema-diagnostic.mjs';
@@ -7,6 +8,7 @@ import {createOperatorInspection} from './operator-inspect.mjs';
 import {createWinnersReader} from './winners.mjs';
 import {createOwnerFunding} from './owner-funding.mjs';
 const createPool=()=>new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
+void auditPlaySchema(createPool);
 const diagnostic=createSchemaDiagnostic({createPool}),operatorInspection=createOperatorInspection({createPool});
 const winnersPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1000,idleTimeoutMillis:1000});
 const winners=createWinnersReader({pool:winnersPool});

@@ -20,7 +20,7 @@ function grant(payload){
  if(!origins.has(u.origin)||u.username||u.password||u.pathname!=='/api/csa/play-exit'||u.searchParams.get('game_id')!==payload.game_id||! /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id||''))return null;
  return id;
 }
-export function createSessionTransport({env=process.env,fetcher=fetch,now=Date.now,log=record=>console.info(JSON.stringify(record))}={}){
+export function createSessionTransport({env=process.env,fetcher=fetch,now=Date.now,log=record=>console.info(JSON.stringify(record)),onBegin=()=>{},onEnd=()=>{}}={}){
  const used=new Map();
  return async function handle(request){
   const url=new URL(request.url);
@@ -42,20 +42,31 @@ export function createSessionTransport({env=process.env,fetcher=fetch,now=Date.n
   if(used.has(id))return json('PLAY_SESSION_ALREADY_SENT',409);
   if(used.size>=30000)return json('PROVIDER_CONNECTION_UNAVAILABLE',503);
   used.set(id,time+300000); // reserve before the only upstream attempt
+  onBegin(payload.player_id);
   try{
    const response=await fetcher(UPSTREAM,{method:'POST',redirect:'error',headers:{accept:'application/json','content-type':'application/json','user-agent':'Superwin-CSA-Integration/1','X-Key-Id':env.CSA_KEY_ID,'X-Timestamp':timestamp,'X-Signature':signature},body,signal:AbortSignal.timeout(15000)});
    const result=await readBounded(response,1048576);
    log({event:'superwin_railway_session_transport',status:response.status,durationMs:Math.max(0,now()-time)});
    return new Response(result,{status:response.status,headers:{'content-type':response.headers.get('content-type')||'application/octet-stream','cache-control':'private, no-store','x-content-type-options':'nosniff'}});
-  }catch(error){log({event:'superwin_railway_session_transport',status:502,kind:['TimeoutError','AbortError'].includes(error?.name)?'timeout':'network_failure',durationMs:Math.max(0,now()-time)});return json('PROVIDER_CONNECTION_UNAVAILABLE',502);}
+  }catch(error){log({event:'superwin_railway_session_transport',status:502,kind:['TimeoutError','AbortError'].includes(error?.name)?'timeout':'network_failure',durationMs:Math.max(0,now()-time)});return json('PROVIDER_CONNECTION_UNAVAILABLE',502);}finally{onEnd(payload.player_id);}
  };
 }
 // The original wallet already owns this route. Existing create/open/heartbeat,
 // financial callbacks and every other request retain the original handler.
 export function withSessionTransport(previous,options={}){
- const send=createSessionTransport(options);
+ const inFlight=new Map(),log=options.log||((record)=>console.info(JSON.stringify(record)));
+ const send=createSessionTransport({...options,onBegin:id=>inFlight.set(id,(inFlight.get(id)||0)+1),onEnd:id=>{const count=inFlight.get(id)||0;if(count<=1)inFlight.delete(id);else inFlight.set(id,count-1);}});
  return {...previous,async fetch(request,...context){
   if(request.method==='POST'&&new URL(request.url).pathname==='/api/csa/play-session'&&request.headers.has('X-Superwin-Transport-Signature'))return send(new Request('https://transport.internal/internal/csa/sessions',request));
+  if(request.method==='POST'&&new URL(request.url).pathname==='/api/csa/wallet'&&inFlight.size){
+   // Boolean correlation only: no Player/session identifier or callback data
+   // leaves this process. The unchanged wallet remains the only authority.
+   let message;try{message=JSON.parse((await readBounded(request.clone(),65536)).toString('utf8'));}catch{}
+   const matches=inFlight.has(message?.player_id),response=await previous.fetch(request,...context);
+   let result;try{result=await response.clone().json();}catch{}
+   log({event:'superwin_wallet_launch_check',matchesInFlight:matches,operation:['balance','debit','credit'].includes(message?.type)?message.type:'other',currencyEtb:message?.currency==='ETB',result:['OK','ERROR','INSUFFICIENT_FUNDS'].includes(result?.status)?result.status:'other'});
+   return response;
+  }
   return previous.fetch(request,...context);
  }};
 }
