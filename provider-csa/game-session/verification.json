@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-08",
+  "publicPlayer": "https://superwinn.net/",
+  "scope": "Existing Play launch and read-only session status only",
+  "sourceCommit": "6e5612ad1602e3890bdc5c655fb0409669086bd9",
+  "release": {
+    "worker": "superwin-studio-provider",
+    "version": "f234b228-48c2-4c06-857d-efc8776013d2",
+    "number": 114,
+    "deployment": "d65eb1bd-d308-4176-9147-34577e958a3d",
+    "percentage": 100
+  },
+  "activation": {
+    "activated": "d65eb1bd-d308-4176-9147-34577e958a3d",
+    "activeDeployment": "d65eb1bd-d308-4176-9147-34577e958a3d",
+    "versions": [
+      {
+        "version_id": "f234b228-48c2-4c06-857d-efc8776013d2",
+        "percentage": 100
+      }
+    ],
+    "verified": true,
+    "all32ModulesVerified": true,
+    "all16BindingsPreserved": true,
+    "settingsPreservedExceptReleaseAnnotations": true
+  },
+  "preservation": {
+    "workers": [
+      {
+        "worker": "superwin-player",
+        "deployment": "8a9c9b92-49f3-47fe-8fee-ac7736520eba",
+        "versions": [
+          {
+            "version_id": "47492ca9-9cd4-4926-b597-5f0e2e2100b0",
+            "percentage": 100
+          }
+        ],
+        "unchanged": true
+      },
+      {
+        "worker": "superwin-player-canonical",
+        "deployment": "d68a7d89-c5e6-4db7-9231-10c2a08590b2",
+        "versions": [
+          {
+            "version_id": "74ed94ef-0d3d-4645-b8e8-b91f731250e4",
+            "percentage": 100
+          }
+        ],
+        "unchanged": true
+      },
+      {
+        "worker": "superwin-seo-edge",
+        "deployment": "faa5d421-9d08-4cf8-a280-99cb0b4dc057",
+        "versions": [
+          {
+            "version_id": "8cd832c3-fd6c-49a3-b0c8-eceace0b1977",
+            "percentage": 100
+          }
+        ],
+        "unchanged": true
+      },
+      {
+        "worker": "superwin-player-registration",
+        "deployment": "20c8d8b5-450b-4087-ad64-8837dfa54aca",
+        "versions": [
+          {
+            "version_id": "be96ccaf-d23c-419f-9d32-c729e93d91c1",
+            "percentage": 100
+          }
+        ],
+        "unchanged": true
+      },
+      {
+        "worker": "superwin-agent",
+        "deployment": "666e1494-9825-4b62-a3f7-8e46a695d498",
+        "versions": [
+          {
+            "version_id": "1e1b8fdf-6721-44ff-9ce1-aeb972782186",
+            "percentage": 100
+          }
+        ],
+        "unchanged": true
+      }
+    ],
+    "otherWorkersUnchanged": true,
+    "routeCount": 44,
+    "routesHash": "7483eeab627a3e255f47e8cd47937fe25318760bc1cad4a783ab46ddb1b25981",
+    "routesUnchanged": true,
+    "diagnostics": [
+      {
+        "key": "csa/last-game-result-v1",
+        "missing": true
+      },
+      {
+        "key": "csa/last-game-error-v1",
+        "value": {
+          "at": "2026-12-08T19:37:36.995Z",
+          "route": "game-navigation",
+          "status": 502,
+          "code": "PROVIDER_INVALID_RESPONSE"
+        }
+      }
+    ]
+  },
+  "tests": {
+    "focusedNode": {
+      "passed": 44,
+      "failed": 0
+    },
+    "actualWorkerd": {
+      "passed": 3,
+      "failed": 0,
+      "version": "1.20261207.1",
+      "compatibilityDate": "2026-12-01",
+      "compatibilityFlags": [
+        "global_fetch_strictly_public",
+        "fetch_redirect_error"
+      ],
+      "concurrentDuplicatePlays": 100,
+      "providerSessionRequests": 1,
+      "createdGrants": 1,
+      "openedGrants": 1,
+      "productionNetwork": false
+    },
+    "backend": {
+      "passed": 9,
+      "disposableSqlite": true,
+      "productionNetwork": false
+    },
+    "frontendBuilds": {
+      "passed": 3
+    }
+  },
+  "controlledLoad": {
+    "clients": 1000,
+    "windowSeconds": 60,
+    "oldStatusChecks": 5000,
+    "newStatusChecks": 3000,
+    "reductionPercent": 40,
+    "hiddenPeriodicChecks": 0,
+    "productionCapacityBenchmark": false
+  },
+  "publicHttp": [
+    {
+      "path": "/csa-assets-r3/play-session.mjs?v=play-scalability-20261208-r1",
+      "status": 200,
+      "sha256": "59fbff7a6014f6333dbbcea0bc993378196385081a99826ea242f0b00e34a8e8"
+    },
+    {
+      "path": "/csa-assets-r3/play-heartbeat.mjs?v=play-scalability-20261208-r1",
+      "status": 200,
+      "sha256": "42504f42282238eaa7ebe97aaf0d6c3b18e50b75f8141442fd6dc09a37aa73b4"
+    },
+    {
+      "path": "/api/csa/currency-status",
+      "status": 200,
+      "currency": "ETB",
+      "ready": true
+    },
+    {
+      "path": "/api/csa/wallet-status",
+      "status": 200,
+      "currency": "ETB",
+      "walletReady": true
+    }
+  ],
+  "browser": {
+    "title": "Superwin",
+    "catalogueGames": 11913,
+    "observedFlow": "Guest JetX card -> ETB Play link -> original native Player phone/password login with game return path. No credentials or production wager submitted.",
+    "paidProviderRenderingVerified": false
+  },
+  "upstream": {
+    "endpoint": "https://api.casinosoftwareaggregator.com/v1/sessions",
+    "method": "POST",
+    "observedFailure": "HTTP 502; local direct navigation diagnostic PROVIDER_INVALID_RESPONSE",
+    "comparison": [
+      {
+        "window": {
+          "name": "before",
+          "from": "2026-12-08T19:00:00Z",
+          "to": "2026-12-08T19:30:00Z"
+        },
+        "run": "COMPLETED",
+        "counts": [
+          {
+            "status": 502,
+            "count": 787
+          },
+          {
+            "status": 404,
+            "count": 10
+          },
+          {
+            "status": 200,
+            "count": 7
+          }
+        ]
+      },
+      {
+        "window": {
+          "name": "after",
+          "from": "2026-12-08T19:36:00Z",
+          "to": "2026-12-08T19:41:03.664Z"
+        },
+        "run": "COMPLETED",
+        "counts": [
+          {
+            "status": 502,
+            "count": 133
+          },
+          {
+            "status": 404,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "conclusion": "Provider session responses were already failing before this release. Upstream outage remains unresolved; do not claim every game works or production capacity is proven.",
+    "requestBodiesOrCredentialsCollected": false
+  },
+  "rollbackVersion": "e0025d0c-4f69-46fb-8f94-14410a178d72",
+  "productionAccountsCreated": 0,
+  "productionWagers": 0,
+  "balancesModified": 0
+}

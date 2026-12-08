@@ -1,3 +1,11 @@
+# Current Play release and provider incident — 8 December 2026
+
+Provider114 version f234b228-48c2-4c06-857d-efc8776013d2 is active100%, deployment d65eb1bd-d308-4176-9147-34577e958a3d, source6e5612ad1602e3890bdc5c655fb0409669086bd9. The exact32-module readback preserved24 unrelated modules,16bindings and44routes. Player, Agent, canonical, SEO and registration deployments are unchanged. New Play lifecycle pauses hidden read-only checks and coalesces restoration events; catalogue lookup indexes original objects once. Wallet authority, original provider requests and revocations remain intact.44focused checks,3actual workerd tests,9isolated backend checks and3frontend builds passed; controlled1000-client status simulation reduced this component's checks40%, not a production capacity guarantee.
+
+IMPORTANT: upstream POST https://api.casinosoftwareaggregator.com/v1/sessions still returns HTTP502. Read-only telemetry proves this preceded the release (19:00–19:30UTC:787HTTP502,10HTTP404,7HTTP200); after sample19:36–19:41:03UTC:133HTTP502,1HTTP404. Currency and wallet health both return200/ETB ready. Guest Play opens original native phone/password login; authenticated paid game rendering remains unverified. Do not claim all11913 games work. Do not auto-retry uncertain session POSTs, substitute demo play, change balances or weaken login. The provider's session service needs investigation/restoration; see provider-csa/game-session/PROVIDER-INCIDENT.md and verification.json. No third-party message sent or production wager/account created. Previous Provider113 rollback version e0025d0c-4f69-46fb-8f94-14410a178d72.
+
+---
+
 # 2026-11-23 — independent verification of new 1–90 directive
 
 User's latest directive requires exactly 90 **new** distinct games, excludes MultiHot5, FoxyHot20 and HabeshaFortune5, and requires BOTH (a) real Player launch with functioning controls/media and (b) seven genuine authenticated ETB-server rounds with unique round IDs, settlement and idempotency evidence before COMPLETED. Batch order: 1–10 through 81–90. Preserve all earlier games and account/ledger/session/Telebirr data; never simulate production ETB or execute financial spins against real customer accounts.
