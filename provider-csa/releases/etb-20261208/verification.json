@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-08",
+  "sourceCommit": "d51f578aa14767b4f1c400e921ebc621c2f04b62",
+  "branch": "fix/etb-auth-telegram-logo-20261208",
+  "scope": [
+    "Player phone login and registration, fresh signed companion cookie confirmation, host-only cookies and preserved server role checks",
+    "Provider-confirmed real ETB sessions and pending launch coalescing, with no currency/balance relabeling",
+    "17 Telegram navigation buttons, persistent language preferences, retryable delivery, registered commands and existing support AI",
+    "Bounded Superwin Agent wordmark",
+    "Superwin server HTML title, canonical, Open Graph name and WebSite identity on Player query URLs"
+  ],
+  "deployments": {
+    "player": {
+      "worker": "superwin-player",
+      "deployment": "8a9c9b92-49f3-47fe-8fee-ac7736520eba",
+      "versions": [
+        {
+          "version_id": "47492ca9-9cd4-4926-b597-5f0e2e2100b0",
+          "percentage": 100
+        }
+      ]
+    },
+    "agent": {
+      "worker": "superwin-agent",
+      "deployment": "666e1494-9825-4b62-a3f7-8e46a695d498",
+      "version": "1e1b8fdf-6721-44ff-9ce1-aeb972782186",
+      "active": true
+    },
+    "provider": {
+      "worker": "superwin-studio-provider",
+      "version": "18ebcbc1-e4e8-4473-bd44-77a7d4e52e8d",
+      "deployment": "49505967-fe74-4750-8ce4-15b0b6d33c59",
+      "active": true
+    },
+    "seo": {
+      "worker": "superwin-seo-edge",
+      "deployment": "faa5d421-9d08-4cf8-a280-99cb0b4dc057",
+      "version": "8cd832c3-fd6c-49a3-b0c8-eceace0b1977",
+      "active": true
+    },
+    "entrance": {
+      "worker": "superwin-search-entrance-edge",
+      "deployment": "53071e0d-1bf3-4c2f-a13d-18913a4b9015",
+      "versions": [
+        {
+          "version_id": "15148ba4-b2cd-40e3-9726-7b677bdfc49e",
+          "percentage": 100
+        }
+      ]
+    },
+    "telegram": {
+      "worker": "superwin-telegram-support",
+      "deployment": "c5a9f839-16e7-4d78-89fc-0dca17f56682",
+      "versions": [
+        {
+          "version_id": "71f645c9-97ea-4b62-bac7-832f22521b16",
+          "percentage": 100
+        }
+      ]
+    }
+  },
+  "verification": {
+    "compiledAgentOwnerDomChecks": 137,
+    "focusedNodeTests": 63,
+    "temporarySQLiteBackendTests": 9,
+    "frontendBuilds": 3,
+    "realNativePresenceGateRegression": true,
+    "publicCatalog": {
+      "games": 11913,
+      "studios": 62,
+      "preserved": true
+    },
+    "providerCurrencyStatus": {
+      "currency": "ETB",
+      "enabled": true,
+      "minor_units": 2,
+      "ready": true
+    },
+    "walletStatus": {
+      "currency": "ETB",
+      "walletReady": true
+    },
+    "telegram": {
+      "identityVerified": true,
+      "webhookReady": true,
+      "appMenuReady": true,
+      "commandsReady": true,
+      "aiConnected": true,
+      "languagePreferences": true,
+      "navigationButtons": 17,
+      "liveAiAnswerReceived": true
+    },
+    "liveBrowser": {
+      "playerAliasesGuest": true,
+      "nativePhoneLogin": true,
+      "nativeRegister": true,
+      "duplicatePasswordButtonsRemoved": true,
+      "agentWordmarkLoaded": true,
+      "agentWordmarkWithinNavigation": true,
+      "representativeGame": {
+        "name": "Multi Hot 5",
+        "studio": "SmartSoft Gaming",
+        "safePage": "https://nextwin.superwinn.net/games/csa_58069",
+        "opened": true,
+        "visibleCurrency": "ETB",
+        "agentPerformedWager": false
+      }
+    },
+    "serverHtml": [
+      {
+        "url": "https://nextwin.superwinn.net/?view=games",
+        "title": "Superwin",
+        "canonical": "https://superwinn.net/",
+        "websiteName": "Superwin"
+      },
+      {
+        "url": "https://superwinn.net/?signed_out=1",
+        "title": "Superwin",
+        "http": 200
+      },
+      {
+        "url": "https://nextwin.superwinn.net/?signed_out=1",
+        "title": "Superwin",
+        "canonical": "https://superwinn.net/",
+        "websiteName": "Superwin"
+      }
+    ],
+    "registrationRoutes": "Four exact Player-host /api/register routes, same-origin and server-role checks, original form payload retained",
+    "cronRestored": [
+      "*/10 * * * *"
+    ]
+  },
+  "preservation": {
+    "primaryPlayerVersionUnchanged": true,
+    "primaryPlayerModuleCount": 439,
+    "gameInventoryUnchanged": true,
+    "railwayBackendNotDeployed": true,
+    "noProductionWagersOrTransfersByAgent": true,
+    "noAccountPasswordChangesByAgent": true,
+    "noSecretValuesStored": true
+  },
+  "limitations": [
+    "Representative live SmartSoft launch confirmed ETB; every one of 11,913 production titles has not been individually wager-tested.",
+    "A provider may refuse ETB for a particular game or country. Its currency/token/outcome is not rewritten.",
+    "Google Search currently has cached older naming. Server metadata is now Superwin; indexing and ranking updates remain controlled by Google.",
+    "No load test was run against production player accounts. Concurrency tests used isolated fixtures."
+  ]
+}
