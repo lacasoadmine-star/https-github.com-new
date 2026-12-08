@@ -50,3 +50,12 @@ export function createSessionTransport({env=process.env,fetcher=fetch,now=Date.n
   }catch(error){log({event:'superwin_railway_session_transport',status:502,kind:['TimeoutError','AbortError'].includes(error?.name)?'timeout':'network_failure',durationMs:Math.max(0,now()-time)});return json('PROVIDER_CONNECTION_UNAVAILABLE',502);}
  };
 }
+// The original wallet already owns this route. Existing create/open/heartbeat,
+// financial callbacks and every other request retain the original handler.
+export function withSessionTransport(previous,options={}){
+ const send=createSessionTransport(options);
+ return {...previous,async fetch(request,...context){
+  if(request.method==='POST'&&new URL(request.url).pathname==='/api/csa/play-session'&&request.headers.has('X-Superwin-Transport-Signature'))return send(new Request('https://transport.internal/internal/csa/sessions',request));
+  return previous.fetch(request,...context);
+ }};
+}

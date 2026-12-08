@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createHmac} from 'node:crypto';
-import {createSessionTransport} from './transport.mjs';
+import {createSessionTransport,withSessionTransport} from './transport.mjs';
 const env={CSA_KEY_ID:'fixture-key',CSA_SECRET:'fixture-secret'},time=1796766000000;
 const payload={game_id:'58059',currency:'ETB',lang:'en',device:'mobile',player_id:'private-fixture-player',email:'private-fixture@example.test',phone:'private-fixture-phone',return_url:'https://superwinn.net/api/csa/play-exit?id=01000000-0000-4000-8000-000000000001&game_id=58059'};
 const mac=value=>createHmac('sha256',env.CSA_SECRET).update(value).digest('hex');
@@ -28,4 +28,13 @@ test('an ambiguous connection failure never retries, and a duplicate cannot open
 test('provider refusal bytes and status remain intact without response headers or sensitive logging',async()=>{
  const logs=[],handle=createSessionTransport({env,now:()=>time,log:r=>logs.push(r),fetcher:async()=>new Response('private-fixture-upstream',{status:502,headers:{'content-type':'text/plain','set-cookie':'private-fixture-cookie'}})});
  const r=await handle(request());assert.equal(r.status,502);assert.equal(await r.text(),'private-fixture-upstream');assert.equal(r.headers.get('set-cookie'),null);assert.doesNotMatch(JSON.stringify(logs),/private-fixture/);
+});
+test('the existing wallet route relays only signed launch traffic; original auth, grants and callbacks are untouched',async()=>{
+ const previousCalls=[],upstream=[],response=Response.json({original:true});
+ const original={async fetch(...args){previousCalls.push(args);return response;}};
+ const app=withSessionTransport(original,{env,now:()=>time,log:()=>{},fetcher:async(url,init)=>{upstream.push({url,...init});return Response.json({launch_url:'https://api.casinosoftwareaggregator.com/play/private-fixture-token'});}});
+ for(const path of ['/api/csa/play-session','/api/csa/wallet','/api/me','/api/login','/api/register','/health']){
+  const req=new Request('https://wallet.test'+path,{method:'POST',headers:{cookie:'private-fixture-cookie'},body:'original-body'});assert.equal(await app.fetch(req,'original-context'),response);assert.equal(previousCalls.at(-1)[0],req);assert.equal(previousCalls.at(-1)[1],'original-context');assert.equal(await req.text(),'original-body');
+ }
+ assert.equal(upstream.length,0);const signed=request();const req=new Request('https://wallet.test/api/csa/play-session',signed);assert.equal((await app.fetch(req)).status,200);assert.equal(upstream.length,1);assert.equal(previousCalls.length,6);
 });
