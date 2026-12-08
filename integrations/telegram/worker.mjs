@@ -9,12 +9,14 @@ const PROFILE=ROOT+'?view=profile';
 const HISTORY=ROOT+'?view=history';
 const PAYMENT_GUIDE=PAY;
 const BOT='https://t.me/SuperwinSupport_bot';
+const appMenu={type:'web_app',text:'Superwin',web_app:{url:ROOT}};
+const isAppMenu=value=>value?.type==='web_app'&&value?.text===appMenu.text&&value?.web_app?.url===ROOT;
 const recent=new Map();
 const traffic=new Map();
 let readinessCache=null,readinessAt=0;
 async function botReadiness(env){
  if(readinessCache&&Date.now()-readinessAt<60000)return readinessCache;
- try{const [identity,webhook]=await Promise.all([telegram(env,'getMe',{}),telegram(env,'getWebhookInfo',{})]);readinessCache={identityVerified:identity?.username?.toLowerCase()==='superwinsupport_bot',webhookReady:webhook?.url==='https://superwinn.net/telegram/webhook'};}catch{readinessCache={identityVerified:false,webhookReady:false};}
+ try{const [identity,webhook,menu]=await Promise.all([telegram(env,'getMe',{}),telegram(env,'getWebhookInfo',{}),telegram(env,'getChatMenuButton',{})]);readinessCache={identityVerified:identity?.username?.toLowerCase()==='superwinsupport_bot',webhookReady:webhook?.url==='https://superwinn.net/telegram/webhook',appMenuReady:isAppMenu(menu)};}catch{readinessCache={identityVerified:false,webhookReady:false,appMenuReady:false};}
  readinessAt=Date.now();return readinessCache;
 }
 const commands=[
@@ -206,6 +208,9 @@ async function ensureWebhookAndCommands(env){
   await telegram(env,'setMyShortDescription',{short_description:'Superwin Support | Games, account guidance and payments. English & Somali.'});
   await telegram(env,'setMyDescription',{description:'Superwin Support provides secure links to Player Games, account and payment services. Ask our assistant general questions in English or Somali. For your protection, never share passwords, OTP codes or payment credentials.'});
  }
+ const menu=await telegram(env,'getChatMenuButton',{});
+ if(!isAppMenu(menu))await telegram(env,'setChatMenuButton',{menu_button:appMenu});
+ readinessCache=null;
 }
 
 export default {

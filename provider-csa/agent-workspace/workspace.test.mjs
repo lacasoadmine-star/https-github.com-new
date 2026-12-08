@@ -2,8 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Script} from 'node:vm';
-import {AWRows,AWCompare,AWCSV,AWRoute,AWSum,AWColumn,AWReportRows,WORKSPACE_REVISION,patchAgentWorkspace} from './ui.mjs';
+import {AWRows,AWCompare,AWCSV,AWRoute,AWSum,AWColumn,AWReportRows,AWTransactionQuery,WORKSPACE_REVISION,patchAgentWorkspace} from './ui.mjs';
 import {installAgentWorkspace} from './wrapper.mjs';
+
+test('transaction filters retain multiple kinds, exact participant IDs and Addis Ababa dates',()=>{
+ const params=new URLSearchParams(AWTransactionQuery({kinds:['agent_transfer','agent_withdrawal','agent_transfer'],from:'2026-12-07T05:00',to:'2026-12-09T00:00',participant_1_type:'player',participant_1_id:'90071992547409932',include_related:false}));
+ assert.deepEqual(params.getAll('kind'),['agent_transfer','agent_withdrawal']);assert.equal(params.get('participant_1_id'),'90071992547409932');
+ assert.equal(params.get('from'),'2026-12-07T05:00:00+03:00');assert.equal(params.get('include_related'),'false');
+ assert.equal(new URLSearchParams(AWTransactionQuery({from:'2026-12-07T05:00:00+03:00'})).get('from'),'2026-12-07T05:00:00+03:00');
+});
 
 test('sorts ETB minor units and large identifiers without floating point loss',()=>{
   assert.equal(AWCompare('90071992547409931','90071992547409932'),-1);

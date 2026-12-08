@@ -1,0 +1,27 @@
+{
+  "video": "1000004808.mp4",
+  "duration_seconds": 126.079467,
+  "review": "126 sampled frames, one per second, across seven contact sheets; no account details or raw frames included",
+  "surface": "Reference Agent System; not the Superwin production backend",
+  "observed": [
+    {"seconds": "0-17", "flow": "Sign in, Agents, Balance, money menu, Transfer To Player, Player ID lookup, amount and notes. Reference transfer was not replayed."},
+    {"seconds": "18-42", "flow": "Drawer, Permissions, Payment Requests, History Deposit/Withdrawal, Full View Details/EPOS Info, nested Payment Method selector and date/time range."},
+    {"seconds": "43-50", "flow": "User Transactions, date range, Totals, Filters, nested searchable transaction-type checkbox list, Select All, two selected chips, participant selectors and include-related checkbox."},
+    {"seconds": "51-75", "flow": "Players search, Product Report Agent/Player tabs, Totals, Full View Details/Wallets, Agents preview, grouped Permissions."},
+    {"seconds": "76-106", "flow": "Account General, Wallets, Commission Plans previews, Limits, Additional Accesses, Sessions, Payments Configs/EPOS, contact and translated address fields."},
+    {"seconds": "107-125", "flow": "Network Overview, transactions and reports, account menu, explicit Logout, login screen."}
+  ],
+  "confirmed_superwin_differences": [
+    "Transactions used a single select; restored nested multi-select using the existing repeated-kind API contract.",
+    "Generic filter choices used native selects; restored the existing nested picker component.",
+    "Root public identity metadata was duplicated by the SEO edge and Player presentation; normalize the existing head instead of appending another identity.",
+    "Telegram default app menu was absent; connect one Superwin Web App menu to the canonical Player URL."
+  ],
+  "preserved": ["Original financial and auth modules", "Server-authorized account scope", "All game and provider routes", "Staff and Player session separation", "Support-only AI"],
+  "remaining": [
+    "Reference calendar widget and every report/account field are not yet pixel-identical.",
+    "Cashback settlement, financial reversals and Telegram administrator decisions require separate backend verification; this correction makes no money mutations.",
+    "Google controls indexing, ranking and displayed search names; Chrome personal history cannot be changed by site metadata.",
+    "Telegram native chat UI is blocked by HTTP 403 in the available browser; API configuration is verified separately."
+  ]
+}

@@ -1,5 +1,5 @@
 // An additive Agent workspace. Data and mutations use the existing authenticated API.
-export const WORKSPACE_REVISION = 'agent-workspace-20261208-r7';
+export const WORKSPACE_REVISION = 'agent-workspace-20261208-r8';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -75,7 +75,7 @@ export function AWEmpty({message='No Data Found'}) {
   return AWEl('div',{className:'aw-empty'},AWEl(SWStaffIcon,{name:'file',size:48}),AWEl('strong',null,'No Data'),AWEl('small',null,message));
 }
 
-export function AWTable({name,columns,rows=[],query='',setQuery,onSearch,tools,totals,expand,onOpen,onView,onRefresh,loading=false,error='',emptyMessage}) {
+export function AWTable({name,columns,rows=[],query='',setQuery,onSearch,tools,beforeRows,totals,expand,onOpen,onView,onRefresh,loading=false,error='',emptyMessage}) {
   const [sort,setSort]=m.useState(null),[size,setSize]=m.useState(10),[page,setPage]=m.useState(1),[expanded,setExpanded]=m.useState(null),[showTotals,setTotals]=m.useState(false),[copyNotice,setCopyNotice]=m.useState(''),[mobileSearch,setMobileSearch]=m.useState(false),searchInput=m.useRef(null);
   const [hidden,setHidden]=m.useState(()=>{
     try {const value=JSON.parse(localStorage.getItem('superwin:agent:columns:'+name)||'[]');return new Set(Array.isArray(value)?value:[]);} catch {return new Set();}
@@ -102,6 +102,7 @@ export function AWTable({name,columns,rows=[],query='',setQuery,onSearch,tools,t
             columns.filter(column=>!column.required).map(column=>AWEl('label',{key:column.id},AWEl('input',{type:'checkbox',checked:!hidden.has(column.id),onChange:()=>toggleColumn(column.id)}),column.label)))),
         AWEl('button',{type:'button',className:'aw-text-button',onClick:exportRows,disabled:!shown.length,'aria-label':'Export '+name},'Export ↓'),
         onRefresh&&AWEl('button',{type:'button',className:'aw-icon-button',onClick:onRefresh,disabled:loading,'aria-label':'Refresh '+name},'↻'))),
+    beforeRows&&AWEl('div',{className:'aw-before-rows'},beforeRows),
     error&&AWEl('p',{role:'alert',className:'aw-error'},error),
     AWEl('div',{className:'aw-panel'},
       totals&&AWEl('section',{className:'aw-totals'},AWEl('button',{type:'button','aria-expanded':showTotals,onClick:()=>setTotals(!showTotals)},AWEl('span',{'aria-hidden':true},showTotals?'⌃':'⌄'),' Totals'),showTotals&&AWEl(SRFields,{grid:true,rows:totals(shown)})),
@@ -127,13 +128,38 @@ export function AWTable({name,columns,rows=[],query='',setQuery,onSearch,tools,t
 }
 
 export function AWFilters({fields,value,onApply,onClose}) {
-  const [draft,setDraft]=m.useState({...value}),[error,setError]=m.useState('');
+  const [draft,setDraft]=m.useState({...value}),[error,setError]=m.useState(''),[picker,setPicker]=m.useState(null);
   return AWEl(SWStaffSheet,{title:'Filters',onClose},AWEl('form',{className:'aw-filter-form',onSubmit:event=>{
     event.preventDefault();if(draft.from&&draft.to&&draft.from>draft.to){setError('End date must be on or after the start date.');return;}onApply({...draft});onClose();
   }},fields.map(field=>AWEl('label',{key:field.id},field.label,field.options?
-    AWEl('select',{value:draft[field.id]||'',onChange:event=>setDraft(previous=>({...previous,[field.id]:event.target.value}))},field.options.map(option=>AWEl('option',{key:option[0],value:option[0]},option[1]))):
+    AWEl('button',{type:'button',className:'aw-filter-select','aria-label':field.label,onClick:()=>setPicker(field)},AWEl('span',null,field.options.find(option=>option[0]===(draft[field.id]||''))?.[1]||'All'),AWEl('span',{'aria-hidden':true},'⌄')):
     AWEl('input',{type:field.type||'text',value:draft[field.id]||'','aria-label':field.label,onChange:event=>setDraft(previous=>({...previous,[field.id]:event.target.value}))}))),error&&AWEl('p',{role:'alert',className:'aw-error'},error),
-    AWEl('footer',null,AWEl('button',{type:'button',onClick:()=>{setDraft({});setError('');}},'Reset'),AWEl('button',{type:'submit',className:'teal'},'Apply'))));
+    AWEl('footer',null,AWEl('button',{type:'button',onClick:()=>{setDraft({...value,...Object.fromEntries(fields.map(field=>[field.id,'']))});setError('');}},'Reset'),AWEl('button',{type:'submit',className:'teal'},'Apply'))),
+    picker&&AWEl(_1,{title:'Select '+picker.label,options:picker.options.map(([id,label])=>({id,label})),value:[draft[picker.id]||''],multiple:false,onChange:values=>{setDraft(previous=>({...previous,[picker.id]:values[0]}));setPicker(null);},onClose:()=>setPicker(null)}));
+}
+
+export function AWTransactionQuery(filters={}) {
+  const params=new URLSearchParams();
+  for(const key of ['from','to'])if(filters[key])params.set(key,filters[key].length===16?filters[key]+':00+03:00':filters[key]);
+  for(const kind of [...new Set(filters.kinds||[])])if(kind)params.append('kind',kind);
+  for(const key of ['participant_1_type','participant_2_type','participant_1_id','participant_2_id'])if(filters[key])params.set(key,filters[key]);
+  params.set('include_related',String(filters.include_related!==false));
+  return params.toString();
+}
+
+export function AWTransactionFilters({value,options,onApply,onClose}) {
+  const [draft,setDraft]=m.useState({...value,kinds:[...(value.kinds||[])],include_related:value.include_related!==false}),[picker,setPicker]=m.useState(null);
+  const update=(key,next)=>setDraft(previous=>({...previous,[key]:next}));
+  const kinds=options?.kinds||[],roles=[{id:'',label:'All'},...(options?.participant_roles||[]).map(id=>({id,label:id[0].toUpperCase()+id.slice(1)}))];
+  return AWEl(SWStaffSheet,{title:'Filters',onClose},AWEl('form',{className:'aw-filter-form aw-transaction-filters',onSubmit:event=>{event.preventDefault();onApply(draft);onClose();}},
+    AWEl('label',null,'Transaction Type',AWEl('button',{type:'button',className:'aw-filter-select','aria-label':'Transaction Type',disabled:!options,onClick:()=>setPicker('kinds')},AWEl('span',null,draft.kinds.length?draft.kinds.length+' selected':'Select Transaction Type'),AWEl('span',{'aria-hidden':true},'⌄'))),
+    draft.kinds.length>0&&AWEl('div',{className:'aw-filter-chips'},draft.kinds.map(kind=>AWEl('button',{type:'button',key:kind,'aria-label':'Remove '+(kinds.find(row=>row.id===kind)?.label||kind),onClick:()=>update('kinds',draft.kinds.filter(row=>row!==kind))},kinds.find(row=>row.id===kind)?.label||kind,' ×'))),
+    [1,2].map(index=>{const key='participant_'+index+'_type',id='participant_'+index+'_id';return AWEl('fieldset',{key:index},AWEl('legend',null,'Participant '+index),
+      AWEl('label',null,'Participant Type',AWEl('button',{type:'button',className:'aw-filter-select','aria-label':'Participant '+index+' Type',disabled:!options,onClick:()=>setPicker(key)},AWEl('span',null,roles.find(row=>row.id===(draft[key]||''))?.label||'All'),AWEl('span',{'aria-hidden':true},'⌄'))),
+      (draft[key]||draft[id])&&AWEl('label',null,'Participant '+index+' ID',AWEl('input',{'aria-label':'Participant '+index+' ID',inputMode:'numeric',pattern:'[0-9]{0,20}',maxLength:20,value:draft[id]||'',onChange:event=>update(id,event.target.value)})));}),
+    AWEl('label',{className:'aw-related-check'},AWEl('input',{type:'checkbox',checked:draft.include_related,onChange:event=>update('include_related',event.target.checked)}),'Include related transactions out of this filters'),
+    AWEl('footer',null,AWEl('button',{type:'button',onClick:()=>setDraft({from:value.from,to:value.to,kinds:[],include_related:true})},'Reset'),AWEl('button',{type:'submit',className:'teal'},'Apply'))),
+    picker&&AWEl(_1,{title:picker==='kinds'?'Select Transaction Type':'Select Participant Type',multiple:picker==='kinds',options:picker==='kinds'?kinds:roles,value:picker==='kinds'?draft.kinds:[draft[picker]||''],onChange:values=>{update(picker,picker==='kinds'?values:values[0]);if(picker!=='kinds')setPicker(null);},onClose:()=>setPicker(null)}));
 }
 
 export function AWAccountWallet({account}) {
@@ -223,21 +249,17 @@ export function AWPayments({operations,requests,user,action,busy,open,onRefresh}
 }
 
 export function AWTransactions({user}) {
-  const [filters,setFilters]=m.useState({}),[showFilter,setFilter]=m.useState(false),[query,setQuery]=m.useState(''),[selected,setSelected]=m.useState(null);
-  const params=new URLSearchParams();
-  if(filters.from)params.set('from',filters.from+':00+03:00');
-  if(filters.to)params.set('to',filters.to+':00+03:00');
-  for(const key of ['kind','participant_1_type','participant_2_type','participant_1_id','participant_2_id'])if(filters[key])params.set(key,filters[key]);
+  const [filters,setFilters]=m.useState({kinds:[],include_related:true}),[showFilter,setFilter]=m.useState(false),[showDate,setDate]=m.useState(false),[query,setQuery]=m.useState(''),[selected,setSelected]=m.useState(null);
+  const params=AWTransactionQuery(filters);
   const load=AWUseLoad('transactions?'+params),options=AWUseLoad('report-options');
   const columns=[AWColumn('group','Transaction Group Id',row=>row.group_id,{required:true,copy:true}),AWColumn('date','Date',row=>AWDisplayDate(row.created_at),{sortValue:row=>row.created_at}),
     AWColumn('amount','Amount (Br)',row=>AWMoney(row.amount),{sortValue:row=>row.amount}),AWColumn('type','Transaction Type',row=>(options.data?.kinds||[]).find(option=>option.id===row.kind)?.label||SRTransactionLabel(row)),
     AWColumn('participants','Participants',row=>row.participant_count,{render:row=>AWEl('button',{type:'button',className:'aw-participants',onClick:()=>setSelected(row.id)},row.participant_count?row.participant_count+' Participants':'View participants')})];
-  const roles=[['','All'],...(options.data?.participant_roles||[]).map(value=>[value,value[0].toUpperCase()+value.slice(1)])];
   return AWEl(m.Fragment,null,AWEl(AWTable,{name:'User Transactions',columns,rows:Array.isArray(load.data)?load.data:[],query,setQuery,onRefresh:load.reload,loading:load.loading,error:load.error,onOpen:row=>setSelected(row.id),
+    beforeRows:AWEl(SRRange,{from:filters.from?.replace('T',' '),to:filters.to?.replace('T',' '),onClick:()=>setDate(true)}),
     totals:rows=>[['Transactions',rows.length],['Movement Amount',AWMoney(AWSum(rows,'amount'))+' ETB']],tools:AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters',onClick:()=>setFilter(true)},AWEl(SWStaffIcon,{name:'filter',size:19}))}),
-    showFilter&&AWEl(AWFilters,{value:filters,onApply:setFilters,onClose:()=>setFilter(false),fields:[{id:'from',label:'From · Addis Ababa',type:'datetime-local'},{id:'to',label:'To · Addis Ababa',type:'datetime-local'},
-      {id:'kind',label:'Transaction Type',options:[['','All'],...(options.data?.kinds||[]).map(option=>[option.id,option.label])]},
-      {id:'participant_1_type',label:'Participant 1 Type',options:roles},{id:'participant_1_id',label:'Participant 1 ID'},{id:'participant_2_type',label:'Participant 2 Type',options:roles},{id:'participant_2_id',label:'Participant 2 ID'}]}),
+    showFilter&&AWEl(AWTransactionFilters,{value:filters,options:options.data,onApply:setFilters,onClose:()=>setFilter(false)}),
+    showDate&&AWEl(AWFilters,{value:filters,onApply:values=>setFilters(previous=>({...previous,...values})),onClose:()=>setDate(false),fields:[{id:'from',label:'From · Addis Ababa',type:'datetime-local'},{id:'to',label:'To · Addis Ababa',type:'datetime-local'}]}),
     selected&&AWEl(SWStaffTransactionDetail,{id:selected,onClose:()=>setSelected(null)}));
 }
 
@@ -444,7 +466,7 @@ export function AWApp({user,busy,action,logout,notice}) {
 }
 
 export function patchAgentWorkspace(source) {
-  const marker='/*agent-workspace-20261208-r7*/';
+  const marker='/*agent-workspace-20261208-r8*/';
   if(source.includes(marker))return source;
   if(!source.includes('/*superwin-staff-agent-20261206-r6*/'))throw Error('AGENT_WORKSPACE_BASE_CHANGED');
   const root='Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,';
@@ -456,6 +478,6 @@ export function patchAgentWorkspace(source) {
   const start=source.indexOf('function SWStaffApp('),end=source.indexOf('\nfunction ',start+20);
   if(start<0||end<start)throw Error('AGENT_WORKSPACE_APP_CHANGED');
   source=source.slice(0,start)+'function SWStaffApp(props){return AWEl(AWApp,props);}\n'+source.slice(end);
-  const functions=[AWEl,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWEmpty,AWTable,AWFilters,AWAccountWallet,AWAccounts,AWRecordDetail,AWTransferToPlayer,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
+  const functions=[AWEl,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWEmpty,AWTable,AWFilters,AWTransactionQuery,AWTransactionFilters,AWAccountWallet,AWAccounts,AWRecordDetail,AWTransferToPlayer,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
   return source+'\n'+functions.map(fn=>fn.toString()).join('\n')+'\n'+marker;
 }

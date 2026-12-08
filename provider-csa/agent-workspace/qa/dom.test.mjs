@@ -52,6 +52,23 @@ for(const role of ['agent','owner']){
   if(page==='performance'){assert.ok(doc.querySelector('main').textContent.includes('Lifetime FTD is unavailable.'));await textButton('Player',doc.querySelector('main .sr-tabs'));assert.ok(doc.querySelector('main').textContent.includes('186.00'));record(role+': performance uses loaded payment records');}
   if(page==='product'){assert.ok(doc.querySelector('main').textContent.includes('Isolated QA Game'));assert.ok(doc.querySelector('main').textContent.includes('1.00'));record(role+': product uses settled operation rounds');}
   if(page==='history'){await textButton('Withdrawal',doc.querySelector('main .sr-tabs'));record(role+': withdrawal history tab');}
+  if(page==='transactions'){
+   assert.ok(doc.querySelector('[aria-label="Date range"]'));
+   await click('[aria-label="Filters"]');await until(()=>doc.querySelector('.aw-transaction-filters'),'transaction filters');
+   const before=requests.length;await click('[aria-label="Transaction Type"]');await until(()=>doc.querySelector('.report-picker'),'nested type picker');
+   await fill('[aria-label="Search transaction types"]','Withdrawal');await click('.report-picker input[type="checkbox"]');
+   await fill('[aria-label="Search transaction types"]','');await click('.report-picker input[type="checkbox"]');await textButton('Done',doc.querySelector('.report-picker'));
+   assert.equal(doc.querySelectorAll('.aw-filter-chips button').length,2);assert.equal(requests.length,before);
+   await click('[aria-label="Participant 1 Type"]');await textButton('Player',doc.querySelector('.report-picker'));await fill('[aria-label="Participant 1 ID"]','100501');
+   await click('.aw-related-check input');await textButton('Apply',doc.querySelector('dialog[open]'));
+   await until(()=>requests.some(row=>row.search.includes('include_related=false')),'applied filters');
+   const q=new URLSearchParams(requests.filter(row=>row.path==='/api/transactions').at(-1).search);
+   assert.deepEqual(q.getAll('kind'),['agent_withdrawal','agent_transfer']);assert.equal(q.get('participant_1_id'),'100501');assert.equal(q.get('include_related'),'false');
+   record(role+': nested searchable multi-select and participant filters send one authenticated read on Apply');
+   await click('[aria-label="Filters"]');await until(()=>doc.querySelector('.aw-transaction-filters'),'reopen filters');await textButton('Reset',doc.querySelector('dialog[open]'));await textButton('Apply',doc.querySelector('dialog[open]'));await pause();
+   const reset=new URLSearchParams(requests.filter(row=>row.path==='/api/transactions').at(-1).search);assert.deepEqual(reset.getAll('kind'),[]);assert.equal(reset.get('include_related'),'true');
+   record(role+': Reset clears selections without altering dates or transactions');
+  }
   if(page==='players'){
    assert.ok(doc.querySelector('.aw-empty').textContent.includes('Enter player'));await fill('[aria-label="Search Players"]','QA_Player');await until(()=>doc.querySelector('.aw-table'),'player result');record(role+': player search');
    await fill('[aria-label="Search Players"]','restricted');await click('[aria-label="Find Player"]');await until(()=>doc.querySelector('[role="alert"]'),'lookup denied');assert.ok(doc.querySelector('[role="alert"]').textContent.includes('Account access denied'));record(role+': lookup preserves server access denial');

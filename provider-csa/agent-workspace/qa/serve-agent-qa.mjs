@@ -50,7 +50,7 @@ export const server=createServer(async(req,res)=>{
     else if(path==='account-payment-settings')value={city:'QA City',address:'QA Address',min_amount:'100',max_amount:'100000',model:'EPOS',schedule:{Monday:{open:'00:00',close:'23:59'},Tuesday:{open:'00:00',close:'23:59'}},channels:[{channel:'Telegram',contact:'qa_example',url:'https://example.test/qa'}]};
     else if(path==='transactions')value=transactions;
     else if(path==='transaction-details')value={transaction:transactions.find(row=>row.id===url.searchParams.get('id'))||transactions[0],participants:[{wallet_id:'qa-wallet-a',username:'QA_Agent',role:'agent',balance_before:'100000',balance_after:'99000',delta:'-1000'},{wallet_id:'qa-wallet-p',username:'QA_Player',role:'player',balance_before:'20000',balance_after:'21000',delta:'1000'}]};
-    else if(path==='report-options')value={kinds:[{id:'agent_transfer',label:'Player Deposit From Balance'}],participant_roles:['owner','agent','player']};
+    else if(path==='report-options')value={kinds:[{id:'agent_transfer',label:'Player Deposit From Balance'},{id:'agent_withdrawal',label:'Player Withdrawal'}],participant_roles:['owner','agent','player']};
     else if(path==='agent-operations')value={daily:[{id:'qa-calculation',day:'2026-12-06',username:'QA_Agent',deposit_minor:'18600',withdrawal_minor:'1000',earned_minor:'1488',paid_minor:'0',pending_minor:'1488'}]};
     else if(path==='notifications')value=[];
     else if(path==='notification-preferences')value={muted:false};

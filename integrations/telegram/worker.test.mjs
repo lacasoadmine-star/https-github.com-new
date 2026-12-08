@@ -1,8 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker from './worker.mjs';
+import worker,{commands} from './worker.mjs';
 const env={TELEGRAM_BOT_TOKEN:'fixture-token',TELEGRAM_WEBHOOK_SECRET:'fixture-webhook',TELEGRAM_BRIDGE_SECRET:'fixture-bridge'};
 const request=(question,ip='192.0.2.1',origin='https://superwinn.net')=>new Request('https://superwinn.net/telegram/answer',{method:'POST',headers:{origin,'cf-connecting-ip':ip,'content-type':'application/json'},body:JSON.stringify({question,language:'en'})});
+test('scheduled menu setup is idempotent, uses only the official Player entrance and preserves the webhook',async()=>{
+ const original=globalThis.fetch,calls=[],jobs=[];let menu={type:'commands'};
+ globalThis.fetch=async(url,init)=>{const method=String(url).split('/').at(-1),body=JSON.parse(init.body);calls.push({method,body});let result;
+  if(method==='getMe')result={username:'SuperwinSupport_bot'};
+  else if(method==='getWebhookInfo')result={url:'https://superwinn.net/telegram/webhook'};
+  else if(method==='getMyCommands')result=commands;
+  else if(method==='getChatMenuButton')result=menu;
+  else if(method==='setChatMenuButton'){menu=body.menu_button;result=true;}
+  else throw Error('Unexpected Telegram mutation '+method);
+  return Response.json({ok:true,result});
+ };
+ try{
+  await worker.scheduled({},env,{waitUntil:job=>jobs.push(job)});await Promise.all(jobs);
+  assert.deepEqual(menu,{type:'web_app',text:'Superwin',web_app:{url:'https://superwinn.net/'}});
+  await worker.scheduled({},env,{waitUntil:job=>jobs.push(job)});await Promise.all(jobs);
+  assert.equal(calls.filter(call=>call.method==='setChatMenuButton').length,1);
+  const status=await (await worker.fetch(new Request('https://superwinn.net/telegram/health'),env,{})).json();
+  assert.equal(status.appMenuReady,true);assert.equal(status.identityVerified,true);assert.equal(status.webhookReady,true);
+ }finally{globalThis.fetch=original;}
+});
 test('website support shares the authenticated AI binding and rejects foreign origins',async()=>{
  let calls=0;const support={fetch:async(url,init)=>{calls++;assert.equal(url,'https://support.internal/tg-answer');assert.equal(init.headers['x-superwin-bridge-key'],env.TELEGRAM_BRIDGE_SECRET);const body=JSON.parse(init.body);assert.ok(!body.question.includes('0911000000'));return Response.json({answer:'Open Games in the Player website.'});}};
  assert.equal((await worker.fetch(request('Games','','https://foreign.test'),{...env,SUPPORT:support},{})).status,403);
