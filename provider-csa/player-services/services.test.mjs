@@ -18,4 +18,7 @@ test('wrapper leaves every game, API and financial response untouched',async()=>
   const response=new Response('original'),request=new Request('https://superwinn.net'+path,{method:'POST',body:'original'});const previous={fetch:async r=>{assert.equal(r,request);return response;}};assert.equal(await installPlayerServices(previous,'client').fetch(request,{},{}),response);
  }
  const response=await installPlayerServices({fetch:async()=>new Response('export const original=true;')},'client').fetch(new Request('https://superwinn.net/csa-assets-r3/dashboard-r3.mjs'),{},{});assert.match(await response.text(),/original=true;[\s\S]*installPlayerServices/);
+ const html='<html><head><title>Superwin</title></head><body><div id="root"></div></body></html>';
+ const result=await installPlayerServices({fetch:async()=>new Response(html,{headers:{'content-type':'text/html','content-security-policy':"script-src 'self'",'set-cookie':'original'}})},'client').fetch(new Request('https://superwinn.net/_csa/presentation?path=/',{method:'POST',body:html}),{},{});
+ assert.equal(result.headers.get('set-cookie'),'original');assert.equal(result.headers.get('content-security-policy'),"script-src 'self'");assert.match(await result.text(),/player-services.mjs[\s\S]*<body><div id="root"><\/div><\/body>/);
 });

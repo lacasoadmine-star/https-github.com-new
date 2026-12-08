@@ -2,9 +2,11 @@ import {servicesCss} from './style.mjs';
 const REVISION='superwin-services-20261208-r1';
 export function installPlayerServices(previous,client){return {...previous,async fetch(request,env,ctx){
  const url=new URL(request.url),path=url.pathname;
- if(request.method==='GET'&&['/csa-assets-r3/player-services.mjs','/csa-assets-r3/player-services.css'].includes(path))return new Response(path.endsWith('.mjs')?client:servicesCss,{headers:{'content-type':path.endsWith('.mjs')?'application/javascript; charset=utf-8':'text/css; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff','x-superwin-services':REVISION}});
+ if(request.method==='GET'&&['/csa-assets-r3/player-services.mjs','/csa-assets-r3/player-services.css'].includes(path))return new Response(path.endsWith('.mjs')?client+'\ninstallPlayerServices();\n':servicesCss,{headers:{'content-type':path.endsWith('.mjs')?'application/javascript; charset=utf-8':'text/css; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff','x-superwin-services':REVISION}});
  const response=await previous.fetch(request,env,ctx);
- if(request.method!=='GET'||path!=='/csa-assets-r3/dashboard-r3.mjs'||response.status!==200)return response;
+ const html=request.method==='POST'&&path==='/_csa/presentation'&&url.searchParams.get('path')==='/'&&response.headers.get('content-type')?.includes('text/html');
+ if(response.status!==200||(!html&&(request.method!=='GET'||path!=='/csa-assets-r3/dashboard-r3.mjs')))return response;
  const source=await response.text(),headers=new Headers(response.headers);for(const key of ['content-length','content-encoding','etag'])headers.delete(key);headers.set('cache-control','public, max-age=60');headers.set('x-superwin-services',REVISION);
- return new Response(source+"\nimport {installPlayerServices} from '/csa-assets-r3/player-services.mjs?v="+REVISION+"';\ninstallPlayerServices();\n",{status:response.status,headers});
+ const body=html?source.replace(/<\/head>/i,'<script type="module" src="/csa-assets-r3/player-services.mjs?v='+REVISION+'"></script></head>'):source+"\nimport {installPlayerServices} from '/csa-assets-r3/player-services.mjs?v="+REVISION+"';\ninstallPlayerServices();\n";
+ return new Response(body,{status:response.status,headers});
 }};}
