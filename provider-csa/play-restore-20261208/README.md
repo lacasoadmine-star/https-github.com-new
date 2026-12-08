@@ -1,0 +1,11 @@
+# Restore yesterday's Play — 8 December 2026
+
+The owner requested only the Play behavior that worked on 7 December. The source is Provider97, version `9d93e633-437c-490d-8aba-0ba719f265da`, created 7 December at 04:32 East Africa time. The new complete release package is `../releases/play-restored-20261207`; the current Player-services entry and all 16 bindings remain in place.
+
+Restore the original signed provider transport, original identity read, catalogue lookup, launch implementation, launch response contract, game shell and game lifecycle script. Preserve the Superwin display name, public read-only currency status and today's working JetX menu submission. Restore the old script using a fresh immutable URL so browsers receive the correct body. Keep all 25 unrelated modules and all 18 unrelated served assets exactly as currently deployed. Remove the unused new heartbeat asset. Payment, withdrawal, login/registration, current portal separation, main dashboard and routing stay unchanged.
+
+The original trusted provider contract requests ETB and rejects an explicit foreign currency, demo session or different Player. It accepts the original response when the provider omits the newer optional echo fields. Native launch URLs, signed payloads and server account/wallet authority remain intact. Never invent or rewrite a provider balance/token, substitute a demo session, or retry an uncertain session-creation POST.
+
+Validation: three actual workerd checks passed with production's compatibility date and flags, covering original and legacy provider receipts, explicit USD/EUR rejection and redirect refusal. Eighteen existing portal/session/registration checks passed; nine backend checks passed against disposable SQLite with production network disabled; all three frontend builds passed. No production account, wager, balance or callback was created for QA. See plan.json for exact before/after hashes and verification.json for activation readback.
+
+This restores the requested local Play behavior. Previous live telemetry also showed upstream `/v1/sessions` HTTP502 before the last performance release. A source rollback alone does not prove every provider game is now playable; authenticated paid gameplay remains unverified. No third-party message was sent.
