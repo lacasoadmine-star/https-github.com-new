@@ -29,12 +29,9 @@ for(const role of ['agent','owner']){
  async function click(selector){const element=doc.querySelector(selector);assert.ok(element,'Missing '+selector);element.click();await pause();}
  async function textButton(text,root=doc){const element=[...root.querySelectorAll('button')].find(value=>value.textContent.trim()===text);assert.ok(element,'Missing button '+text);element.click();await pause();}
  async function fill(selector,value){const element=doc.querySelector(selector);assert.ok(element,'Missing '+selector);const prototype=element.tagName==='SELECT'?w.HTMLSelectElement.prototype:w.HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(prototype,'value').set.call(element,value);element.dispatchEvent(new w.Event(element.tagName==='SELECT'?'change':'input',{bubbles:true}));await pause();}
- async function route(page){w.location.hash='page='+page;await pause();await until(()=>doc.querySelector('.aw-breadcrumb')?.textContent.includes(({transactions:'User Transactions',commissions:'Commission Calculations',performance:'Performance Report',product:'Product Report',history:'History',requests:'Payment Requests',permissions:'Permissions',network:'Network Overview',players:'Players','real-time-bets':'Real Time Bets','bet-history':'Bet History',profile:'Profile'})[page]||'Agents'),page);}
+ async function route(page){w.location.hash='page='+page;await pause();await until(()=>doc.querySelector('.aw-breadcrumb')?.textContent.includes(({'owner-accounts':'Accounts',transactions:'User Transactions',commissions:'Commission Calculations',performance:'Performance Report',product:'Product Report',history:'History',requests:'Payment Requests',permissions:'Permissions',network:'Network Overview',players:'Players','real-time-bets':'Real Time Bets','bet-history':'Bet History',profile:'Profile'})[page]||'Agents'),page);}
  await until(()=>doc.querySelector('.aw-data')?.getAttribute('aria-busy')==='false'&&doc.querySelectorAll('.aw-table tbody tr').length===10,'initial accounts complete');
- const logo=doc.querySelector('.aw-brand img');assert.ok(logo);assert.equal(logo.alt,'ZPLAY');assert.equal(logo.getAttribute('src'),zplayLogoDataUri);
- const logoBytes=Buffer.from(logo.getAttribute('src').split(',')[1],'base64'),logoHash=createHash('sha256').update(logoBytes).digest('hex');
- const knownLogoSizes={'5a7691c0ac78cc06baf5650d6325fd45cbf48dd577a46b78320f3917f7772e77':[1024,1024],'22b07c71b3329f76ffeb64305c35dd2c3b99bbfbb29f5de8b42f1843f5e90595':[769,377]};
- assert.ok(knownLogoSizes[logoHash],'Logo must be the native source or its literal alpha crop');const logoSize=[logoBytes.readUInt32BE(16),logoBytes.readUInt32BE(20)];assert.deepEqual(logoSize,knownLogoSizes[logoHash]);assert.ok(Math.abs(Number(logo.getAttribute('width'))/Number(logo.getAttribute('height'))-logoSize[0]/logoSize[1])<.01,'Logo aspect ratio must preserve the original pixels');record(role+': original live ZPLAY asset bytes and aspect ratio reach the dashboard');
+ const logo=doc.querySelector('.aw-brand .aw-superwin-logo');assert.ok(logo);assert.equal(logo.textContent,'Superwin');assert.ok(logo.querySelector('svg[aria-label=Superwin]'));record(role+': Superwin Agent wordmark and vector mark render');
  const navButton=doc.querySelector('.aw-mobile-menu');const navWasOpen=navButton.getAttribute('aria-expanded')==='true';navButton.click();await pause();assert.equal(navButton.getAttribute('aria-expanded'),String(!navWasOpen));navButton.click();await pause();assert.equal(navButton.getAttribute('aria-expanded'),String(navWasOpen));
  for(const label of ['Agent System','Payments','Reports','Players','Bets'])assert.ok(doc.querySelector('.aw-rail [aria-label="'+label+'"] svg path'));
  const menuPaths=[...doc.querySelectorAll('.aw-rail .aw-rail-group>svg path')].map(el=>el.getAttribute('d'));assert.ok(new Set(menuPaths).size>=4);record(role+': drawer toggles and distinct reference resource icons render');
@@ -186,6 +183,23 @@ for(const role of ['agent','owner']){
  assert.equal(doc.querySelector('input[name="funding"]').value,'balance');record(role+': payment lookup opens retained amount and notes form');
  await textButton('‹ Back',doc.querySelector('dialog[open]'));await until(()=>doc.querySelector('select[aria-label="Find By"]'),'lookup return');
  record(role+': deposit back preserves form navigation');
+
+ if(doc.querySelector('dialog[open] header button'))await click('dialog[open] header button');
+ if(doc.querySelector('.aw-mobile-menu').getAttribute('aria-expanded')!=='true')await click('.aw-mobile-menu');
+ const management=[...doc.querySelectorAll('.aw-owner-nav button')];assert.equal(management.length,9);
+ assert.ok(management.every(button=>button.disabled===(role!=='owner')));record(role+': all management buttons remain visible and only Owner can activate them');
+ if(role==='owner'){
+  await click('.aw-owner-nav [data-management="owner-center"]');await until(()=>doc.querySelectorAll('.aw-owner-grid button').length===8,'Owner management dashboard');
+  assert.ok([...doc.querySelectorAll('.aw-owner-grid button')].every(button=>!button.disabled));assert.equal(doc.querySelector('.aw-owner-links a').getAttribute('href'),'/?owner-tools=1');
+  await click('.aw-owner-grid [data-management="owner-permissions"]');await until(()=>doc.querySelector('select[aria-label="Manage account"] option[value="fixture-agent-0"]'),'Owner permission account selector');
+  await fill('select[aria-label="Manage account"]','fixture-agent-0');await until(()=>doc.querySelectorAll('.aw-owner-permissions .management-form').length===2,'both enforced permission editors');
+  assert.ok([...doc.querySelectorAll('.aw-owner-permissions input[type=checkbox]')].every(input=>!input.disabled));record(role+': selected account opens both existing General and Agent/Player permission editors');
+  await route('owner-accounts');await until(()=>doc.querySelector('.aw-owner-accounts'),'Owner accounts');await textButton('Create account');await until(()=>doc.querySelector('.aw-owner-accounts form [name=password]'),'Owner create form');
+  assert.deepEqual([...doc.querySelectorAll('.aw-owner-accounts form [name]')].map(el=>el.name),['username','name','password','role']);record(role+': Owner create account uses original field contract');
+ }else{
+  const hash=w.location.hash;management[0].click();await pause();assert.equal(w.location.hash,hash);
+  w.location.hash='page=owner-permissions';await until(()=>doc.querySelector('.aw-owner-locked'),'manual Owner URL rejected');assert.equal(doc.querySelector('select[aria-label="Manage account"]'),null);record(role+': manual Owner route cannot reveal edit controls');
+ }
  assert.equal(requests.filter(value=>value.method!=='GET').length,0);record(role+': no write request during UI checks');
  assert.equal(requests.filter(value=>value.path==='/api/reports').length,0);record(role+': does not call the unavailable reports endpoint');
  assert.deepEqual(errors,[]);record(role+': no React/DOM errors');dom.window.close();

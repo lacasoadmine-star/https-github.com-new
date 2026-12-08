@@ -9,7 +9,7 @@ const ROBOTS='User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /operations\nS
 const SITEMAP='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://superwinn.net/</loc></url></urlset>';
 const JSONLD=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Superwin',url:CANONICAL});
 const MANIFEST=JSON.stringify({name:'Superwin',short_name:'Superwin',description:DESC,start_url:'/',scope:'/',display:'browser',background_color:'#071321',theme_color:'#071321',icons:[{src:'/favicon.png',sizes:'96x96',type:'image/png'}]});
-const TITLE_JS="(()=>{if(location.pathname!=='/'||location.search)return;const title='Superwin | Player Games';const apply=()=>{if(!location.search&&document.title!==title)document.title=title;};apply();const node=document.querySelector('title');if(node){const observer=new MutationObserver(()=>{if(location.search){observer.disconnect();return;}apply();});observer.observe(node,{childList:true,characterData:true,subtree:true});}addEventListener('pageshow',apply,{passive:true});})();";
+const TITLE_JS="(()=>{if(location.pathname!=='/')return;const title='Superwin';const apply=()=>{if(document.title!==title)document.title=title;};apply();const node=document.querySelector('title');if(node){const observer=new MutationObserver(()=>{apply();});observer.observe(node,{childList:true,characterData:true,subtree:true});}addEventListener('pageshow',apply,{passive:true});})();";
 const escape=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function staticResponse(body,type,request){
  return new Response(request.method==='HEAD'?null:body,{status:200,headers:{'content-type':type,'cache-control':'public, max-age=3600','x-content-type-options':'nosniff','access-control-allow-origin':'*'}});
@@ -38,13 +38,13 @@ export default {
    +'<meta name="theme-color" content="#071321">'
    +'<meta property="og:site_name" content="Superwin">'
    +'<meta property="og:type" content="website">'
-   +'<meta property="og:title" content="Superwin | Player Games">'
+   +'<meta property="og:title" content="Superwin">'
    +'<meta property="og:description" content="'+escape(DESC)+'">'
    +'<meta property="og:url" content="'+CANONICAL+'">'
    +'<meta name="twitter:card" content="summary">'
    +'<script type="application/ld+json">'+JSONLD+'</script>'
    +'<script src="/seo-title.js" defer></script>';
-  return identityResponse(res,{title:'Superwin | Player Games',extra});
+  return identityResponse(res,{title:'Superwin',extra});
  }
 };
 

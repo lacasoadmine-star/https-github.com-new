@@ -21,11 +21,11 @@ const SCOPES=new Map([
  ['agentsystem.superwinn.net',{binding:'AGENT',canonical:'https://agentsystem.superwinn.net/',label:'Agent System'}],
  ['agent.superwinn.net',{binding:'AGENT',canonical:'https://agentsystem.superwinn.net/',label:'Agent System'}],
 ]);
-const CLIENT="(()=>{'use strict';\nconst host=location.hostname;\nif(host!=='agentsystem.superwinn.net'&&host!=='agent.superwinn.net')return;\nif(location.pathname!=='/'&&location.pathname!=='/_qa/superwin-brand-20261207')return;\nconst title='Superwin | Agent System';\nfunction update(){\n if(document.title!==title)document.title=title;\n const brand=document.querySelector('header.agent-login-brand b');\n if(brand&&brand.textContent.trim()==='superwinn.net')brand.textContent='Superwin';\n return !!brand;\n}\nupdate();\nif(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});\naddEventListener('pageshow',update,{passive:true});\nif(!document.querySelector('header.agent-login-brand b')&&typeof MutationObserver==='function'){\n const mount=new MutationObserver(()=>{if(update())mount.disconnect()});\n mount.observe(document.documentElement,{childList:true,subtree:true});\n setTimeout(()=>mount.disconnect(),5000);\n}\nconst node=document.querySelector('title');\nif(node&&typeof MutationObserver==='function'){\n const observer=new MutationObserver(()=>{if(document.title!==title)document.title=title;});\n observer.observe(node,{childList:true,characterData:true,subtree:true});\n}\n})();";
+const CLIENT="(()=>{'use strict';\nconst host=location.hostname;\nif(host!=='agentsystem.superwinn.net'&&host!=='agent.superwinn.net')return;\nif(location.pathname!=='/'&&location.pathname!=='/_qa/superwin-brand-20261207')return;\nconst title='Superwin Agent System';\nfunction update(){\n if(document.title!==title)document.title=title;\n const brand=document.querySelector('header.agent-login-brand b');\n if(brand&&brand.textContent.trim()==='superwinn.net')brand.textContent='Superwin';\n return !!brand;\n}\nupdate();\nif(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});\naddEventListener('pageshow',update,{passive:true});\nif(!document.querySelector('header.agent-login-brand b')&&typeof MutationObserver==='function'){\n const mount=new MutationObserver(()=>{if(update())mount.disconnect()});\n mount.observe(document.documentElement,{childList:true,subtree:true});\n setTimeout(()=>mount.disconnect(),5000);\n}\nconst node=document.querySelector('title');\nif(node&&typeof MutationObserver==='function'){\n const observer=new MutationObserver(()=>{if(document.title!==title)document.title=title;});\n observer.observe(node,{childList:true,characterData:true,subtree:true});\n}\n})();";
 const escapeHTML=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function metadata(cfg,host){
  const isAgent=cfg.binding==='AGENT';
- const title='Superwin | '+cfg.label;
+ const title=isAgent?'Superwin Agent System':'Superwin';
  const description=isAgent?
   'Superwin Agent System: secure sign-in for authorized staff and account management.':
   'Superwin Player Games: browse casino games, explore studios and securely access your ETB account.';
@@ -68,7 +68,7 @@ export default{
   const origin=await svc.fetch(upstream);
   if(request.method==='HEAD'||origin.status!==200||
    !/^text\/html(?:;|$)/i.test(origin.headers.get('content-type')||''))return origin;
-  const title='Superwin | '+scope.label;
+  const title=scope.binding==='AGENT'?'Superwin Agent System':'Superwin';
   return identityResponse(origin,{title,extra:metadata(scope,url.hostname),privatePortal:scope.binding==='AGENT'});
  }
 };

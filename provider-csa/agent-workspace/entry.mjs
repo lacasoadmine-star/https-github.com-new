@@ -1,4 +1,5 @@
 import previous from '../staff-agent-entry.mjs';
 export * from '../staff-agent-entry.mjs';
 import {installAgentWorkspace} from './wrapper.mjs';
-export default installAgentWorkspace(previous);
+import {installPortalBoundary} from '../portal-boundary/session-guard.mjs';
+export default installPortalBoundary(installAgentWorkspace(previous),{portal:'agent'});

@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r10';
+export const SERVICES_REVISION='superwin-services-20261208-r11';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -52,6 +52,17 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
  function mount(){
   scheduled=false;if(disposed||win.location.pathname.startsWith('/games/')||doc.body.dataset.superwinPlaying==='true')return;
   const header=doc.querySelector('.player-header');
+  // Separate phone-login autofill from staff usernames without changing the
+  // original field names, credential values or submit handler.
+  for(const form of doc.querySelectorAll('.player-dialog:is(.dialog-login,.dialog-register) .auth-form')){
+   const registering=Boolean(form.closest('.dialog-register'));
+   form.id=registering?'superwin-player-register':'superwin-player-login';
+   for(const field of form.querySelectorAll('input')){
+    const phone=field.type==='tel'||['phone','phone_number','mobile','username'].includes(field.name);
+    if(phone){field.autocomplete='section-superwin-player username';field.inputMode='tel';field.id='superwin-player-phone';if(!field.pattern)field.pattern='[+]?[0-9]{7,20}';}
+    else if(field.name==='password'){field.autocomplete='section-superwin-player '+(registering?'new-password':'current-password');field.id='superwin-player-password';}
+   }
+  }
   for(const id of ['sw-daily-cashback','sw-cashback-bonus','sw-support-launcher']){let legacy=doc.getElementById(id);if(!legacy){legacy=el('span');legacy.id=id;doc.body.append(legacy);}if(!legacy.hidden){legacy.hidden=true;legacy.setAttribute('aria-hidden','true');legacy.setAttribute('tabindex','-1');}}
   const banner=doc.querySelector('.app.player > .cashback');if(banner&&!banner.dataset.swCashback){banner.dataset.swCashback='true';banner.setAttribute('role','img');banner.setAttribute('aria-label','5% daily cashback');banner.style.setProperty('font-size','0','important');banner.style.setProperty('color','transparent','important');}
   if(header&&!doc.getElementById('sw-support-launcher-r5')){const button=btn('💬',event=>open('support',event.currentTarget),'sw-support-launcher');button.id='sw-support-launcher-r5';button.setAttribute('aria-label','Chat with Superwin support');doc.body.append(button);}

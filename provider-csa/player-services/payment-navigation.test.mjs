@@ -101,7 +101,7 @@ async function nativePlayerFixture({direct=false}={}){
   const pause=(ms=20)=>new Promise(resolve=>setTimeout(resolve,ms));
   async function until(fn,label){for(let i=0;i<150;i++){if(fn())return;await pause();}throw Error(label+'; errors='+JSON.stringify(errors)+'; requests='+JSON.stringify(requests.map(({path,method})=>({path,method}))));}
   async function fill(selector,value){const input=doc.querySelector(selector);assert.ok(input,selector);Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype,'value').set.call(input,value);input.dispatchEvent(new win.Event('input',{bubbles:true}));await pause();}
-  async function login(){await fill('.auth-form [name=username]','isolated-player');await fill('.auth-form [name=password]','isolated-password');doc.querySelector('.auth-form').dispatchEvent(new win.Event('submit',{bubbles:true,cancelable:true}));}
+  async function login(){await fill('.auth-form [name=username]','0990000000');await fill('.auth-form [name=password]','isolated-password');doc.querySelector('.auth-form').dispatchEvent(new win.Event('submit',{bubbles:true,cancelable:true}));}
   try{
     new Script(baseline).runInContext(dom.getInternalVMContext());
     await until(()=>doc.querySelector('.bottom-nav button'),'retained native Player navigation');
@@ -125,7 +125,7 @@ test('guest Withdraw resumes the original native form only after a successful na
     assert.equal(f.doc.querySelector('.dialog-withdrawal'),null);assert.equal(f.requests.some(r=>r.path==='withdrawal-options'),false);
     f.state.denyLogin=false;await f.login();await f.until(()=>f.doc.querySelector('.dialog-withdrawal')&&f.requests.some(r=>r.path==='withdrawal-options'),'native withdrawal after login');
     assert.equal(f.doc.querySelectorAll('.dialog-withdrawal').length,1);assert.equal(f.doc.querySelector('.auth-form'),null);
-    const writes=f.requests.filter(r=>r.method!=='GET');assert.equal(writes.length,2);for(const request of writes){assert.equal(request.path,'login');assert.deepEqual(request.body,{username:'isolated-player',password:'isolated-password'});}
+    const writes=f.requests.filter(r=>r.method!=='GET');assert.equal(writes.length,2);for(const request of writes){assert.equal(request.path,'login');assert.deepEqual(request.body,{username:'0990000000',password:'isolated-password'});}
     f.doc.querySelector('.dialog-withdrawal [aria-label="Close dialog"]').click();await f.pause(40);
     f.doc.body.append(f.doc.createElement('span'));await f.pause(40);assert.equal(f.doc.querySelector('.dialog-withdrawal'),null);assert.deepEqual(f.errors,[]);
   }finally{f.dispose();}
@@ -137,7 +137,7 @@ test('the direct native Withdrawal choice also resumes its original form after g
   try{
     await f.login();await f.until(()=>f.doc.querySelector('.dialog-withdrawal')&&f.requests.some(r=>r.path==='withdrawal-options'),'direct native withdrawal after login');
     assert.equal(f.doc.querySelectorAll('.dialog-withdrawal').length,1);assert.equal(f.doc.querySelector('.auth-form'),null);
-    const writes=f.requests.filter(r=>r.method!=='GET');assert.equal(writes.length,1);assert.equal(writes[0].path,'login');assert.deepEqual(writes[0].body,{username:'isolated-player',password:'isolated-password'});assert.deepEqual(f.errors,[]);
+    const writes=f.requests.filter(r=>r.method!=='GET');assert.equal(writes.length,1);assert.equal(writes[0].path,'login');assert.deepEqual(writes[0].body,{username:'0990000000',password:'isolated-password'});assert.deepEqual(f.errors,[]);
   }finally{f.dispose();}
 });
 

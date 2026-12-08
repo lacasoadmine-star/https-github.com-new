@@ -28,7 +28,7 @@ test('presentation injection preserves original login form, authentication and l
   if(!original)return context.skip('Set AGENT_BASELINE_JS to the exported pre-workspace frontend.');
   for(const [start,end] of [['function bm(', 'function f1('],['async function vl(', 'async function Dt('],['async function Dt(', 'const It=']]){
     const before=original.slice(original.indexOf(start),original.indexOf(end,original.indexOf(start)));
-    const after=candidate.slice(candidate.indexOf(start),candidate.indexOf(end,candidate.indexOf(start)));
+    const after=candidate.slice(candidate.indexOf(start),candidate.indexOf(end,candidate.indexOf(start))).replace('id:"superwin-agent-username",autoComplete:"section-superwin-agent username"','autoComplete:"username"').replace('id:"superwin-agent-password",autoComplete:"section-superwin-agent current-password"','autoComplete:"current-password"');
     assert.ok(before.length>60);assert.equal(after,before);
   }
   assert.equal(candidate.split('a.jsx(AWLogin,{').length,2);
@@ -72,10 +72,10 @@ test('original guest login/logout and restored Player actions work with isolated
   const submit=selector=>d.querySelector(selector).dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
   try{
     new Script(candidate).runInContext(dom.getInternalVMContext());
-    await until(()=>d.querySelector('.aw-login-page form')&&d.title==='ZPLAY | Sign In','guest sign-in');
-    assert.equal(d.title,'ZPLAY | Sign In');assert.equal(d.querySelector('.aw-login-header img').alt,'ZPLAY');assert.equal(d.querySelector('.aw-login-aside img').alt,'ZPLAY');
+    await until(()=>d.querySelector('.aw-login-page form')&&d.title==='Superwin Agent System','guest sign-in');
+    assert.equal(d.title,'Superwin Agent System');assert.ok(d.querySelector('.aw-login-header svg[aria-label=Superwin]'));assert.ok(d.querySelector('.aw-login-aside .aw-superwin-logo'));
     assert.equal(d.querySelectorAll('form').length,1);assert.equal(d.querySelectorAll('[name=username]').length,1);assert.equal(d.querySelectorAll('[name=password]').length,1);
-    assert.equal(d.querySelector('[name=username]').autocomplete,'username');assert.equal(d.querySelector('[name=password]').autocomplete,'current-password');
+    assert.equal(d.querySelector('[name=username]').autocomplete,'section-superwin-agent username');assert.equal(d.querySelector('[name=password]').autocomplete,'section-superwin-agent current-password');
     assert.equal(d.querySelector('[name=password]').type,'password');d.querySelector('[aria-label="Show password"]').click();await pause();assert.equal(d.querySelector('[name=password]').type,'text');d.querySelector('[aria-label="Hide password"]').click();await pause();
     checks.push('Original credential fields, password toggle and own-brand guest wrapper retained');
     await fill('[name=username]','isolated-user');await fill('[name=password]','isolated-password');submit('.aw-login-page form');
@@ -92,8 +92,8 @@ test('original guest login/logout and restored Player actions work with isolated
     assert.equal(d.querySelector('dialog[open] input[placeholder="Enter Security Code"]').getAttribute('pattern'),'(?:[A-Z]{5}|[0-9]{5})');assert.equal(d.querySelector('dialog[open] input[placeholder="Enter Player ID"]').getAttribute('pattern'),'[0-9]{1,20}');
     d.querySelector('dialog[open] header button').click();await until(()=>!d.querySelector('dialog[open]'),'close withdrawal');
     checks.push('Players Deposit and Withdrawal open the retained balance-funded transfer and ticket-code forms');
-    d.querySelector('.aw-account-menu').click();await until(()=>d.querySelector('.aw-logout'),'account logout');d.querySelector('.aw-logout').click();await until(()=>d.querySelector('.aw-login-page form')&&d.title==='ZPLAY | Sign In','post-logout sign-in');
-    assert.equal(d.title,'ZPLAY | Sign In');assert.equal(d.querySelector('.aw-app'),null);assert.equal(requests.filter(x=>x.path==='/api/logout').length,1);
+    d.querySelector('.aw-account-menu').click();await until(()=>d.querySelector('.aw-logout'),'account logout');d.querySelector('.aw-logout').click();await until(()=>d.querySelector('.aw-login-page form')&&d.title==='Superwin Agent System','post-logout sign-in');
+    assert.equal(d.title,'Superwin Agent System');assert.equal(d.querySelector('.aw-app'),null);assert.equal(requests.filter(x=>x.path==='/api/logout').length,1);
     checks.push('Original logout returns to the new public sign-in wrapper without retaining dashboard markup');
     user.permissions={deposit_players:false,withdraw_players:false,deposits:true,withdrawals:true};
     await fill('[name=username]','isolated-user');await fill('[name=password]','isolated-password');submit('.aw-login-page form');await until(()=>d.querySelector('.aw-app'),'denied-grant fixture login');
