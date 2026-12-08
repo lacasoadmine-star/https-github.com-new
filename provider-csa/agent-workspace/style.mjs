@@ -2,8 +2,10 @@ import {liveReferenceFontFaceCss} from './reference-assets.mjs';
 import {accountConfigLiveCss} from './account-config-live-helpers.mjs';
 import {accountPresentationCss} from './account-presentation-style.mjs';
 import {paymentFilterCss} from './payment-filter-helpers.mjs';
+import {mobileParityCss} from './mobile-parity-style.mjs';
+import {loginPresentationCss} from './login-presentation-style.mjs';
 // Complete Agent dashboard theme measured from the supplied ZPLAY recordings.
-// Scoped to the Agent workspace; existing login, Player and API layers are untouched.
+// Scoped to Agent presentation, including the signed-out page; original auth and API handlers are retained.
 export const workspaceCss = liveReferenceFontFaceCss + (`
 .app.agent.aw-app{--aw-rail:56px;--aw-navy:#181827;--aw-ink:#14142b;--aw-muted:#a0a3bd;--aw-accent:#0097c3;--aw-line:#efedf4;--aw-pale:#f6f5fa;--aw-drawer:min(79vw,320px);font:14px/1.4 Roboto,Arial,sans-serif!important;color:var(--aw-ink)!important;background:#fff!important;min-height:100dvh;margin:0!important;padding:0!important;overflow-x:clip}
 .aw-app *{box-sizing:border-box}.aw-app svg,.aw-app img{flex-shrink:0}.aw-app button,.aw-app input,.aw-app textarea,.aw-app select{font:inherit}.aw-app button{cursor:pointer;touch-action:manipulation}.aw-app button:disabled{cursor:default;opacity:.45}.aw-app button:focus-visible,.aw-app a:focus-visible,.aw-app summary:focus-visible{outline:2px solid var(--aw-accent);outline-offset:2px}.aw-app input:focus,.aw-app textarea:focus,.aw-app select:focus{outline:1px solid var(--aw-accent);border-color:var(--aw-accent)!important}.aw-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -225,4 +227,4 @@ body:has(.aw-app .sw-staff-sheet[open]){overflow:hidden;overscroll-behavior:none
  .aw-rail nav .aw-rail-group.selected[aria-label=Players]{background:#242331}
  .aw-filter-badge{display:grid;place-items:center;top:-3px;right:-2px;min-width:16px;height:16px;line-height:16px}
 }
-`).replaceAll(/(?<!AgentReference)Roboto/g,'AgentReferenceRoboto');
+` + mobileParityCss + loginPresentationCss).replaceAll(/(?<!AgentReference)Roboto/g,'AgentReferenceRoboto');

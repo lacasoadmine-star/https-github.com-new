@@ -3,6 +3,7 @@ import {playerSearchDataUri as AW_SEARCH_ARTWORK,noDataArtworkUri as AW_NODATA_A
 import {liveReferenceLogoDataUri as AW_ZPLAY_LOGO,liveReferenceIcons as AW_NATIVE_ICONS} from './reference-assets.mjs';
 import {AWPaymentConfigs,accountConfigLiveHelpers} from './account-config-live-helpers.mjs';
 import {AWLogo,AWIcon,AWProfileMenu,AWNetwork} from './dashboard-shell.mjs';
+import {AWLogin} from './login-presentation-helpers.mjs';
 import * as productPresentation from './product-report-helpers.mjs';
 import * as paymentPresentation from './payment-filter-helpers.mjs';
 import * as livePermissions from './permissions-live-helpers.mjs';
@@ -10,7 +11,7 @@ const {AWPermissionsLive}=livePermissions;
 import {AWAccount,AWAccountPreview,accountPresentationHelpers} from './account-presentation-helpers.mjs';
 const {AWProductReport,AWPerformanceDetail,AWCommissionDetail}=productPresentation;
 const {AWPayments}=paymentPresentation;
-export const WORKSPACE_REVISION = 'agent-zplay-dashboard-20261208-r16';
+export const WORKSPACE_REVISION = 'agent-zplay-dashboard-20261208-r18';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -240,7 +241,16 @@ export function AWAccountWallet({account}) {
     [['Currency','ETB'],['Balance',AWMoney(load.data.wallet?.balance)],['Credit',load.data.credit_facility?.outstanding==null?'—':AWMoney(-BigInt(load.data.credit_facility.outstanding))],['Credit Line',AWMoney(load.data.credit_facility?.available)]].map(([label,value])=>AWEl('span',{key:label},AWEl('small',null,label),AWEl('strong',null,value))));
 }
 
-export function AWAccounts({accounts,user,kind,open,onRefresh,loading}) {
+export function AWPlayerPaymentAllowed(user,operation) {
+  if(!['deposit','withdraw'].includes(operation))return false;
+  if(!['owner','agent','cashier'].includes(user?.role)||user.status&&user.status!=='active')return false;
+  if(user.role==='owner')return true;
+  const keys=operation==='deposit'?['deposit_players','deposits']:operation==='withdraw'?['withdraw_players','withdrawals']:[];
+  const grants=keys.map(key=>user.permissions?.[key]);
+  return !grants.includes(false)&&grants.includes(true);
+}
+
+export function AWAccounts({accounts,user,kind,open,onRefresh,loading,onDeposit,onWithdraw}) {
   const [query,setQuery]=m.useState(''),[filters,setFilters]=m.useState({}),[showFilter,setFilter]=m.useState(false),[preview,setPreview]=m.useState(null);
   const [found,setFound]=m.useState(null),[lookupError,setLookupError]=m.useState(''),[finding,setFinding]=m.useState(false),sequence=m.useRef(0);
   const players=kind==='players',all=found&&!accounts.some(row=>row.id===found.id)?[...accounts,found]:accounts,byId=new Map(all.map(row=>[String(row.id),row]));
@@ -265,6 +275,9 @@ export function AWAccounts({accounts,user,kind,open,onRefresh,loading}) {
   const searched=Boolean(query.trim()||Object.values(filters).some(Boolean));
   return AWEl(m.Fragment,null,AWEl(AWTable,{key:kind,name:players?'Players':'Agents',toolbarInPanel:false,columns,mobileColumns:players?undefined:['username','registration','country','currency','status'],rows:players&&!searched?[]:records,query,setQuery:changeQuery,onSearch:players?find:undefined,loading:loading||finding,error:lookupError,onRefresh,onOpen:open,onView:setPreview,expand:row=>AWEl(AWAccountWallet,{account:row}),
     totals:players?undefined:rows=>[['Accounts',rows.length],['Currency','ETB']],emptyMessage:players&&!searched?'Enter player username/ID or use the filter in order to find player':'No Data Found',
+    toolbarExtra:players&&(onDeposit&&AWPlayerPaymentAllowed(user,'deposit')||onWithdraw&&AWPlayerPaymentAllowed(user,'withdraw'))&&AWEl('div',{className:'aw-player-actions','aria-label':'Player payments'},
+      onDeposit&&AWPlayerPaymentAllowed(user,'deposit')&&AWEl('button',{type:'button',className:'aw-player-deposit',onClick:onDeposit},'Deposit'),
+      onWithdraw&&AWPlayerPaymentAllowed(user,'withdraw')&&AWEl('button',{type:'button',className:'aw-player-withdraw',onClick:onWithdraw},'Withdrawal')),
     tools:AWEl(m.Fragment,null,players&&AWEl('button',{type:'button',className:'aw-select-player','aria-label':'Select Player',onClick:()=>setFilter(true)},'Select'),players&&AWEl('button',{type:'button',className:'aw-text-button','aria-label':'Find Player',disabled:finding||!query.trim(),onClick:find},'Find'),AWEl(AWFilterButton,{filters,expanded:showFilter,onClick:()=>setFilter(true)}))}),
     preview&&AWEl(AWAccountPreview,{columns,row:preview,onClose:()=>setPreview(null)}),
     showFilter&&AWEl(AWFilters,{value:filters,onApply:setFilters,onClose:()=>setFilter(false),fields:[{id:'from',label:'Registration Date · From',type:'date'},{id:'to',label:'Registration Date · To',type:'date'},{id:'status',label:'Status',options:[['','All'],['active','Active'],['blocked','Blocked']]},{id:'email',label:'Email'},{id:'phone',label:'Phone Number'},{id:'parent',label:'Belongs To'},{id:'country',label:'Country'}]}));
@@ -472,7 +485,7 @@ export function AWApp({user,busy,action,logout,notice}) {
   const groups=[['system','Agent System','agent',[['agents','Agents'],['permissions','Permissions'],['network','Network Overview']]],['payments','Payments','wallet',[['requests','Payment Requests'],['history','History']]],['reports','Reports','file',[['transactions','User Transactions'],['commissions','Commission Calculations'],['performance','Performance Report'],['product','Product Report']]],['bets','Bets','file',[['real-time-bets','Real Time Bets'],['bet-history','Bet History']]]];
   let content;
   if(currentAccount)content=AWEl(AWAccount,{key:currentAccount.id,account:currentAccount,user,action:run,busy,onBack:()=>navigate(view)});
-  else if(view==='agents'||view==='players')content=AWEl(AWAccounts,{key:view,accounts:all,user,kind:view,open:openAccount,onRefresh:refresh,loading});
+  else if(view==='agents'||view==='players')content=AWEl(AWAccounts,{key:view,accounts:all,user,kind:view,open:openAccount,onRefresh:refresh,loading,onDeposit:()=>setSheet({kind:'deposit'}),onWithdraw:()=>setSheet({kind:'player-withdraw'})});
   else if(view==='network')content=AWEl(AWNetwork,{accounts:all,user,open:(kind,options)=>openAccount(options.account)});
   else if(view==='permissions')content=AWEl(AWPermissionsLive,{user});
   else if(view==='history'||view==='requests')content=AWEl(AWPayments,{key:view,operations,requests:view==='requests',user,action:run,busy,open,onRefresh:refresh,loading:operationsLoading});
@@ -505,8 +518,8 @@ export function AWApp({user,busy,action,logout,notice}) {
       receipt?AWEl(SRFields,{rows:[['Transaction ID',receipt.id||receipt.transfer_id],['Amount',AWMoney(receipt.amount)],['Recipient',receipt.recipient_name],['Currency','ETB']]}):AWEl(m.Fragment,null,
         sheet.kind==='balance'&&AWEl(q1,{user}),
         sheet.kind==='money'&&AWEl('div',{className:'aw-action-menu'},[['Deposit',()=>setSheet({kind:'deposit-target'})],['Withdraw',()=>setSheet({kind:'withdraw-target'})],...(owner?[['Pay Commission',()=>navigate('commission-plans')],['Give Credit',()=>navigate('credit-lines')]]:[])].map(([text,onClick])=>AWEl('button',{key:text,type:'button',onClick},text))),
-        sheet.kind==='deposit-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.deposit_agents===true)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-transfer'})},'To Agent'),AWEl('button',{type:'button',onClick:()=>setSheet({kind:'deposit'})},'To Player')),
-        sheet.kind==='withdraw-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.withdraw_agents)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-withdraw'})},'From Agent'),AWEl('button',{type:'button',onClick:()=>setSheet({kind:'player-withdraw'})},'From Player')),
+        sheet.kind==='deposit-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.deposit_agents===true)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-transfer'})},'To Agent'),AWPlayerPaymentAllowed(user,'deposit')&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'deposit'})},'To Player')),
+        sheet.kind==='withdraw-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.withdraw_agents)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-withdraw'})},'From Agent'),AWPlayerPaymentAllowed(user,'withdraw')&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'player-withdraw'})},'From Player')),
         ['agent-transfer','agent-withdraw'].includes(sheet.kind)&&AWEl(am,{operation:sheet.kind==='agent-withdraw'?'withdraw':'deposit',targetRole:'agent',allowCreditLine:owner,user,busy,onCancel:close,notify:message=>setError(message),onTransfer:async values=>{const result=await run(()=>ie(sheet.kind==='agent-withdraw'?'agent-withdraw':'transfer',values));if(result)setReceipt(result);}}),
         sheet.kind==='menu'&&AWEl(AWProfileMenu,{user,onProfile:()=>navigate('profile'),onOpen:kind=>setSheet({kind}),onLogout:logout}),
         sheet.kind==='notifications'&&AWEl(x1,{action:run}),sheet.kind==='language'&&AWEl('div',{className:'aw-action-menu'},AWEl('button',{type:'button',onClick:close},'English ✓')),
@@ -515,19 +528,22 @@ export function AWApp({user,busy,action,logout,notice}) {
 }
 
 export function patchAgentWorkspace(source) {
-  const marker='/*agent-zplay-dashboard-20261208-r16*/';
+  const marker='/*agent-zplay-dashboard-20261208-r18*/';
   if(source.includes(marker))return source;
   if(!source.includes('/*superwin-staff-agent-20261206-r6*/'))throw Error('AGENT_WORKSPACE_BASE_CHANGED');
   const root='Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,';
   if(source.split(root).length!==2)throw Error('AGENT_WORKSPACE_ROOT_CHANGED');
   source=source.replace(root,'Re&&["owner","agent","cashier"].includes(d?.role)&&(d?.role!=="owner"||!new URLSearchParams(location.search).has("owner-tools"))?a.jsx(SWStaffApp,');
+  const login='a.jsx(f1,{';
+  if(source.split(login).length!==2||!source.includes('function bm({onSubmit:c,busy:f,error:d})'))throw Error('AGENT_WORKSPACE_LOGIN_WRAPPER_CHANGED');
+  source=source.replace(login,'a.jsx(AWLogin,{');
   const withdrawalStart=source.indexOf('function SWStaffWithdrawal('),withdrawalEnd=source.indexOf('\nfunction ',withdrawalStart+20),withdrawal=source.slice(withdrawalStart,withdrawalEnd);
   if(withdrawalStart<0||!withdrawal.includes("title:'Transfer To Player'"))throw Error('AGENT_WORKSPACE_WITHDRAWAL_HEADING_CHANGED');
   // Preserve the reference Transfer To Player heading and original withdrawal contract.
   const start=source.indexOf('function SWStaffApp('),end=source.indexOf('\nfunction ',start+20);
   if(start<0||end<start)throw Error('AGENT_WORKSPACE_APP_CHANGED');
   source=source.slice(0,start)+'function SWStaffApp(props){return AWEl(AWApp,props);}\n'+source.slice(end);
-  const functions=[...accountConfigLiveHelpers,...Object.values(livePermissions).filter(value=>typeof value==='function'),...accountPresentationHelpers,...Object.values(productPresentation).filter(value=>typeof value==='function'),...Object.values(paymentPresentation).filter(value=>typeof value==='function'),AWEl,AWLogo,AWIcon,AWProfileMenu,AWNetwork,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWLoading,AWEmpty,AWPermissionGroups,AWPermissionEntries,AWPermissionIcon,AWPermissions,AWFilterCount,AWFilterButton,AWTable,AWFilters,AWTransactionQuery,AWTransactionFilters,AWAccountWallet,AWAccounts,AWRecordDetail,AWTransferToPlayer,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
+  const functions=[...accountConfigLiveHelpers,...Object.values(livePermissions).filter(value=>typeof value==='function'),...accountPresentationHelpers,...Object.values(productPresentation).filter(value=>typeof value==='function'),...Object.values(paymentPresentation).filter(value=>typeof value==='function'),AWEl,AWLogo,AWIcon,AWLogin,AWProfileMenu,AWNetwork,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWLoading,AWEmpty,AWPermissionGroups,AWPermissionEntries,AWPermissionIcon,AWPermissions,AWFilterCount,AWFilterButton,AWTable,AWFilters,AWTransactionQuery,AWTransactionFilters,AWAccountWallet,AWPlayerPaymentAllowed,AWAccounts,AWRecordDetail,AWTransferToPlayer,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
   return source+'\nconst AW_NATIVE_ICONS='+JSON.stringify(AW_NATIVE_ICONS)+';\nconst AW_ZPLAY_LOGO='+JSON.stringify(AW_ZPLAY_LOGO)+';\nconst AW_SEARCH_ARTWORK='+JSON.stringify(AW_SEARCH_ARTWORK)+';\nconst AW_NODATA_ARTWORK='+JSON.stringify(AW_NODATA_ARTWORK)+';\n'+[...new Set(functions)].map(fn=>fn.toString()).join('\n')+'\n'+marker;
 }
 

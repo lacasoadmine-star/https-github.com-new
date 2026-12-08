@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r9';
+export const SERVICES_REVISION='superwin-services-20261208-r10';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -10,19 +10,21 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
  if(!doc.querySelector('link[rel="canonical"]')){const canonical=el('link');canonical.rel='canonical';canonical.href='https://superwinn.net/';doc.head.append(canonical);}
  for(const [attribute,name,content]of [['property','og:site_name','Superwin'],['name','description','Superwin games, Player account, ETB wallet and support.']])if(!doc.querySelector('meta['+attribute+'="'+name+'"]')){const meta=el('meta');meta.setAttribute(attribute,name);meta.content=content;doc.head.append(meta);}
  if(![...doc.querySelectorAll('script[type="application/ld+json"]')].some(node=>/"@type"\s*:\s*"WebSite"/.test(node.textContent))){const schema=el('script');schema.type='application/ld+json';schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Superwin',url:'https://superwinn.net/'});doc.head.append(schema);}
- let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en',paymentIntentHandled=false;
+ let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en',paymentIntentHandled=false,paymentLogin=null,openingDeposit=false,disposed=false;
  const conversation=[];
  function close(){generation++;abort?.abort();abort=null;const wasOpen=Boolean(dialog);if(dialog){dialog.close?.();dialog.remove();dialog=null;}if(wasOpen)opener?.focus({preventScroll:true});opener=null;}
  function openPayment(kind){
-  close();const seq=++paymentSequence;
+  if(disposed)return;
+  close();paymentLogin=null;const seq=++paymentSequence;
   const deposit=[...doc.querySelectorAll('.bottom-nav button')].find(b=>/^deposit$/i.test(b.textContent.trim()));
-  if(deposit){deposit.click();if(kind==='deposit')return;}
-  else{win.location.assign('/?view=deposit');return;}
-  let attempts=0;const follow=()=>{if(seq!==paymentSequence)return;const withdrawal=[...doc.querySelectorAll('.payment-page button.payment-choice.withdrawal,.deposit-actions button')].find(b=>/^withdraw(?:al)?$/i.test(b.textContent.trim()));
+  if(deposit){openingDeposit=true;try{deposit.click();}finally{openingDeposit=false;}if(kind==='deposit')return;}
+  else{win.location.assign(kind==='withdraw'?'/?view=deposit&payment=withdraw':'/?view=deposit');return;}
+  let attempts=0;const follow=()=>{if(disposed||seq!==paymentSequence)return;const withdrawal=doc.querySelector('.payment-page button.payment-choice.withdrawal')||[...doc.querySelectorAll('.deposit-actions button')].find(b=>/^withdraw(?:al)?$/i.test(b.textContent.trim()));
    if(withdrawal){withdrawal.click();return;}if(++attempts<30)win.setTimeout(follow,50);
   };follow();
  }
  function open(_mode='support',source){
+  if(disposed)return;
   close();opener=source||doc.activeElement;dialog=el('dialog','sw-services-dialog sw-support-chat');dialog.setAttribute('aria-label','Superwin Support');
   const heading=el('header','sw-services-heading'),back=btn('‹',close,'sw-services-back'),avatar=el('span','sw-support-avatar','S'),title=el('span','sw-support-title');
   back.setAttribute('aria-label','Back to website');title.append(el('strong','','Superwin AI · Support'),el('small','','AI support'));const dismiss=btn('×',close,'sw-services-close');dismiss.setAttribute('aria-label','Close support');heading.append(back,avatar,title,dismiss);
@@ -48,7 +50,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
   dialog.append(heading,messages,quick,form);dialog.addEventListener('cancel',event=>{event.preventDefault();close();});dialog.addEventListener('click',event=>{if(event.target===dialog)close();});doc.body.append(dialog);dialog.showModal();paint();
  }
  function mount(){
-  scheduled=false;if(win.location.pathname.startsWith('/games/')||doc.body.dataset.superwinPlaying==='true')return;
+  scheduled=false;if(disposed||win.location.pathname.startsWith('/games/')||doc.body.dataset.superwinPlaying==='true')return;
   const header=doc.querySelector('.player-header');
   for(const id of ['sw-daily-cashback','sw-cashback-bonus','sw-support-launcher']){let legacy=doc.getElementById(id);if(!legacy){legacy=el('span');legacy.id=id;doc.body.append(legacy);}if(!legacy.hidden){legacy.hidden=true;legacy.setAttribute('aria-hidden','true');legacy.setAttribute('tabindex','-1');}}
   const banner=doc.querySelector('.app.player > .cashback');if(banner&&!banner.dataset.swCashback){banner.dataset.swCashback='true';banner.setAttribute('role','img');banner.setAttribute('aria-label','5% daily cashback');banner.style.setProperty('font-size','0','important');banner.style.setProperty('color','transparent','important');}
@@ -67,9 +69,28 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
    const responsible=el('p','sw-footer-responsible');responsible.append(el('b','','21+'),el('span','','Play responsibly. Set limits and take breaks.'));
    section.append(cta,contacts,payments,responsible,el('small','sw-footer-copyright','© '+new Date().getFullYear()+' Superwin. All rights reserved.'));footer.prepend(section);
   }
+  // The native guest action opens its own login dialog. Resume only after that
+  // dialog closes with the native signed-in header; a cancelled login clears it.
+  if(paymentLogin){
+   if(paymentLogin.seq!==paymentSequence)paymentLogin=null;
+   else if(doc.querySelector('.player-dialog:is(.dialog-login,.dialog-register) .auth-form'))paymentLogin.seen=true;
+   else if(paymentLogin.seen&&!paymentLogin.resuming){
+    if(!header?.classList.contains('signed-in-header'))paymentLogin=null;
+    else{paymentLogin.resuming=true;const seq=paymentSequence;win.requestAnimationFrame(()=>{if(!paymentLogin||paymentLogin.seq!==seq||seq!==paymentSequence)return;paymentLogin=null;if(doc.querySelector('.player-header.signed-in-header')&&!doc.querySelector('.player-dialog:is(.dialog-login,.dialog-register) .auth-form'))openPayment('withdraw');});}
+   }
+  }
   if(!paymentIntentHandled&&new URLSearchParams(win.location.search).get('payment')==='withdraw'&&doc.querySelector('.bottom-nav')){paymentIntentHandled=true;openPayment('withdraw');}
  }
- const observer=new win.MutationObserver(()=>{if(!scheduled){scheduled=true;win.requestAnimationFrame(mount);}});observer.observe(doc.body,{childList:true,subtree:true});
- doc.addEventListener('click',event=>{const button=event.target.closest?.('.csa-home-wallet button');if(button&&/^withdraw$/i.test(button.textContent.trim())){event.preventDefault();event.stopImmediatePropagation();openPayment('withdraw');}},true);
- mount();return{open,close,dispose(){observer.disconnect();close();style.remove();delete doc.documentElement.dataset.swServices;}};
+ const observer=new win.MutationObserver(()=>{if(!disposed&&!scheduled){scheduled=true;win.requestAnimationFrame(mount);}});observer.observe(doc.body,{childList:true,subtree:true});
+ const paymentClick=event=>{
+  if(disposed)return;
+  const native=event.target.closest?.('.bottom-nav button');
+  if(!openingDeposit&&native&&/^deposit$/i.test(native.textContent.trim())){paymentLogin=null;paymentSequence++;}
+  const withdrawal=event.target.closest?.('.payment-page button.payment-choice.withdrawal,.deposit-actions button');
+  if(withdrawal&&(withdrawal.matches('.payment-page button.payment-choice.withdrawal')||/^withdraw(?:al)?$/i.test(withdrawal.textContent.trim()))&&doc.querySelector('.player-header:not(.signed-in-header)'))paymentLogin={seq:++paymentSequence,seen:Boolean(doc.querySelector('.player-dialog:is(.dialog-login,.dialog-register) .auth-form'))};
+  const button=event.target.closest?.('.csa-home-wallet button');
+  if(button&&/^withdraw$/i.test(button.textContent.trim())){event.preventDefault();event.stopImmediatePropagation();openPayment('withdraw');}
+ };
+ doc.addEventListener('click',paymentClick,true);
+ mount();return{open,close,dispose(){disposed=true;observer.disconnect();doc.removeEventListener('click',paymentClick,true);paymentLogin=null;paymentSequence++;close();style.remove();delete doc.documentElement.dataset.swServices;}};
 }

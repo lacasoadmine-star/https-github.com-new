@@ -24,9 +24,20 @@ This release replaces the Superwin Agent workspace presentation using the user's
 - Main report tabs override inherited margins and button heights: 38px on desktop and 36px on mobile, with the active underline at the bottom. Mobile main and account tabs stay on one horizontally scrollable row; desktop account tabs retain their 44px height.
 - The drawer timestamp no longer inherits the older duplicate border. These corrections change only presentation and preserve the r15 data, action and authorization contracts.
 
+### Mobile readability and sign-in corrections, revision r18
+
+The release reconciles the concurrently published Agent version 97 (r17). Its added Player shortcuts are retained once with permission-aware visibility, and its broad mobile overrides are replaced by the measured rules below. The other 33 live modules and the four service/environment bindings were unchanged at reconciliation.
+
+- Compared the live original mobile CSS and supplied phone recordings with the existing cascade. Standard card values, dates, identifiers and statuses now use 16px medium-weight Roboto; secondary card labels retain their measured 14px regular appearance. Full View values, navigation, filter selections and the primary action labels use the same stronger mobile scale.
+- Mobile inputs and primary actions have 44px minimum height. The compact 38px filter/search surfaces retain 24px artwork and a larger transparent hit area. Record view actions use 24px glyphs. Ordinary card spacing is kept compact, including 40px minimum cell height.
+- Limits and Configs inputs, section headings, checkbox labels, profile actions, calendar controls and search text no longer inherit undersized legacy values. The calendar time column takes 30% of its body. Desktop table geometry remains unchanged.
+- The signed-out page now has the original split desktop composition and measured mobile spacing, with existing ZPLAY artwork. The retained original username/password form, authentication callback and logout handler continue to own credentials, errors, busy state and session handling.
+- Players exposes Deposit and Withdrawal shortcuts to the existing transfer and ticket-code forms. The actions observe actual returned permission booleans and explicit denials; they do not grant any permission or change financial payloads.
+- The existing Player presentation client preserves the withdrawal query intent when no native bottom navigation control is present. Reproduced guest flows now resume the original native Withdrawal form once after successful login, including the direct native Withdrawal choice and existing support/home shortcuts. Failed login leaves the original error handling in place; cancellation or choosing Deposit clears the continuation, including while the payment page is still mounting. Queued navigation cannot run after the services client is disposed. This frontend correction belongs to the existing Provider worker; it does not replace the Player worker or native payment runtime.
+
 ## Existing contracts
 
-The wrapper changes only the Agent HTML, compiled Agent presentation and two exact same-origin font asset routes. All other requests and original Worker modules retain the existing handlers and bytes. Authentication, financial requests, account data, Player games, database and service bindings are not migrated.
+The wrapper changes only the Agent HTML, compiled Agent presentation and two exact same-origin font asset routes. All other requests and original Worker modules retain the existing handlers and bytes. The original authentication callbacks, financial requests, account data, Player games, database and service bindings are retained. The separate Player presentation update only repairs navigation to its existing native payment screen.
 
 This presentation does not invent data or extend authorization. Unsupported reference fields show `—`. Only the existing three account-limit fields are editable by the Owner. The P2P Transfer flag is unknown when the existing API supplies no such flag. Pay Commission and Give Credit retain the existing Owner-only settlement/capacity semantics rather than substituting an ordinary transfer. Current scoped report totals are identified as available-record totals.
 
@@ -38,6 +49,15 @@ This presentation does not invent data or extend authorization. Unsupported refe
 - Focused helper checks: payment filters 10, product reports 6, permissions 6, Configs/Limits 7, and account record filters 5 passed. Together with the 11 workspace tests, 45 checks passed.
 - Follow-up r16: all 132 Agent/Owner DOM checks passed, including both exact empty date-range labels, with zero console errors and zero write requests. The 11 workspace checks and 10 payment helper checks also passed again.
 - Compiled r16 candidate SHA-256: `476f90f19c19732e3f75fc4a5293e560c5ddcd861b27613b2fd82fbaa47859b0`.
+
+### Revision r18 verification
+
+- All three frontend builds, 10 frontend regressions and 9 backend tests passed again. The backend tests used a disposable SQLite database with network attempts blocked; zero network attempts occurred.
+- All 57 workspace/helper/login/navigation tests passed without skipped checks. The new login tests verify the original credential payload, password visibility, failed/successful authentication, Logout returning to the new wrapper, permitted Player actions and explicit permission denials.
+- All 132 compiled Agent/Owner DOM checks passed without console errors or financial writes. The nine Player navigation regressions include retained native login success/failure, direct native entry, one-time Withdrawal continuation, cancellation, later unrelated login, switching to Deposit before and after payment-page mounting, and queued work after disposal.
+- Original mobile CSS and supplied phone recordings supplied the font, control and spacing measurements. The final mobile cascade received an independent source review, including smaller screens, form inheritance, status text, radio/checkbox labels and touch areas. No new external mobile screenshot rendering was performed for this release.
+- Compiled Agent r18 JavaScript SHA-256: `482f26ee8cf4cd5f866516d92a9c55e3b583ecfc4ca6f11d2009ec9b7447dfc4`.
+- Player services r10 client SHA-256: `941a9554494c0fe88aabeaef9db46f175c06d60a7e9e34cf904f620b2a7f36d5`.
 
 The DOM tests use isolated fixture records; they do not prove production payment settlement. Live browser validation follows deployment without submitting financial actions. The r16 corrections address tab geometry and date placeholder defects observed in the live r15 presentation.
 

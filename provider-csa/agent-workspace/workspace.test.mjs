@@ -114,7 +114,8 @@ test('compiled patch retains auth, outcomes and the original reference withdrawa
   const original=await readFile(path,'utf8'),next=patchAgentWorkspace(original);
   new Script(next);assert.equal(patchAgentWorkspace(next),next);
   const before=original.slice(0,original.indexOf('function SWStaffApp('));
-  assert.equal(next.slice(0,next.indexOf('function SWStaffApp(')).replace('Re&&["owner","agent","cashier"].includes(d?.role)&&(d?.role!=="owner"||!new URLSearchParams(location.search).has("owner-tools"))?a.jsx(SWStaffApp,','Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,').replace("title:'Withdraw From Player'","title:'Transfer To Player'"),before);
+  assert.equal(next.split('a.jsx(AWLogin,{').length,2,'Only the public login presentation call is replaced');
+  assert.equal(next.slice(0,next.indexOf('function SWStaffApp(')).replace('Re&&["owner","agent","cashier"].includes(d?.role)&&(d?.role!=="owner"||!new URLSearchParams(location.search).has("owner-tools"))?a.jsx(SWStaffApp,','Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,').replace('a.jsx(AWLogin,{','a.jsx(f1,{').replace("title:'Withdraw From Player'","title:'Transfer To Player'"),before);
   for(const name of ['SWStaffTransfer','SWStaffWithdrawal','SWStaffTransactionDetail']){
     const start=original.indexOf('function '+name+'('),end=original.indexOf('\nfunction ',start+20);
     const retained=original.slice(start,end);
