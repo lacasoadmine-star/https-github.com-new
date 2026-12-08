@@ -24,6 +24,10 @@ const rounds=[{id:'qa-round-1',user_id:'fixture-player',username:'QA_Player',pub
 const calls=[];
 export const server=createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost:4183');
+  if(url.pathname==='/__qa_layout'){
+    res.setHeader('content-type','text/html');
+    return res.end('<!doctype html><title>Isolated Agent layout checks</title><style>body{margin:16px;font:14px Arial;display:flex;gap:20px;align-items:start}section{flex:none}iframe{border:1px solid #bbb;height:780px}</style>'+[360,390,430].map(width=>'<section><h1>'+width+' px</h1><iframe title="Agent '+width+' px" src="/?qa-role=owner" style="width:'+width+'px"></iframe></section>').join(''));
+  }
   if(url.pathname==='/__qa_calls'){res.setHeader('content-type','application/json');return res.end(JSON.stringify(calls));}
   if(url.pathname==='/'){
     if(url.searchParams.has('qa-role'))res.setHeader('set-cookie','qa_role='+url.searchParams.get('qa-role')+'; Path=/; SameSite=Lax');
@@ -66,4 +70,5 @@ export const server=createServer(async(req,res)=>{
   }
   try {const path=join(root,decodeURIComponent(url.pathname));if(!path.startsWith(root))throw Error('invalid');const body=await readFile(path);res.setHeader('content-type',url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.js')?'application/javascript':url.pathname.endsWith('.svg')?'image/svg+xml':'application/octet-stream');res.end(body);}catch{res.statusCode=404;res.end('Not found');}
 });
-server.listen(4183,'0.0.0.0',()=>console.log('Isolated Agent UI QA listening on 4183. Production requests and writes are unavailable.'));
+const port=Number(process.env.AGENT_QA_PORT||4183);
+server.listen(port,'0.0.0.0',()=>console.log('Isolated Agent UI QA listening on '+port+'. Production requests and writes are unavailable.'));
