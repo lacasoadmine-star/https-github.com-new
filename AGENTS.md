@@ -1,3 +1,9 @@
+# Current Play failure diagnostic candidate — 8 December 2026
+
+The owner requests deeper diagnosis of dashboard/routing/server overlaps. One live trace proves one session POST after local200gates. Candidate provider-csa/releases/play-diagnosed-20261208 changes only api.mjs and adds provider-failure.mjs;31other modules/allassets unchanged115. Failed POST/v1/sessions only logs bounded fixed categories/status/known error codes; no raw text, headers, identity, contacts, tokens or credentials. Successful response/request payload/HMAC/errors/one-attempt rules stay intact. No automatic POST retries or auth/wallet weakening.7privacy/transport checks,4actual workerd checks,9isolated backend checks and3frontend builds pass. Source is being persisted before staging. Current live remains115 until exact module/binding/runtime/route readback and explicit deployment. Do not claim provider service recovered from a diagnostic release. See provider-csa/play-diagnostics-20261208 and its module-manifest.json. No external message authorized/sent.
+
+---
+
 # Latest backend verification — 8 December 2026
 
 User directed continued repair/verification on our backend and did NOT authorize the proposed external support message. Report remains unsent. One deliberate signed-in live Multihot5(58069) click was traced: original machine-session200, provider account200, wallet health200, wallet Play create200, wallet Play open200, then provider POST/v1/sessions502 in284ms. Game document502after1950ms. No callback/Wallet error in bounded20:38:16–20:38:21UTC window. This path passed our local gates. Source/runtime/routes/credentials/data remain unchanged during diagnosis; Provider115 Play restoration remains live. Do not weaken auth/session/wallet protections or fabricate game URLs to hide provider failure. Exact safe proof: provider-csa/play-restore-20261208/backend-path-verification.json. All-games success is NOT verified.
