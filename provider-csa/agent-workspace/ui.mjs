@@ -1,5 +1,5 @@
 // An additive Agent workspace. Data and mutations use the existing authenticated API.
-export const WORKSPACE_REVISION = 'agent-workspace-20261208-r9';
+export const WORKSPACE_REVISION = 'agent-workspace-20261208-r11';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -75,12 +75,12 @@ export function AWEmpty({message='No Data Found'}) {
   return AWEl('div',{className:'aw-empty'},AWEl(SWStaffIcon,{name:'file',size:48}),AWEl('strong',null,'No Data'),AWEl('small',null,message));
 }
 
-export function AWTable({name,columns,rows=[],query='',setQuery,onSearch,tools,beforeRows,totals,expand,onOpen,onView,onRefresh,loading=false,error='',emptyMessage}) {
+export function AWTable({name,columns,mobileColumns,rows=[],query='',setQuery,onSearch,tools,beforeRows,totals,expand,onOpen,onView,onRefresh,loading=false,error='',emptyMessage}) {
   const [sort,setSort]=m.useState(null),[size,setSize]=m.useState(10),[page,setPage]=m.useState(1),[expanded,setExpanded]=m.useState(null),[showTotals,setTotals]=m.useState(false),[copyNotice,setCopyNotice]=m.useState(''),[mobileSearch,setMobileSearch]=m.useState(false),searchInput=m.useRef(null);
   const [hidden,setHidden]=m.useState(()=>{
     try {const value=JSON.parse(localStorage.getItem('superwin:agent:columns:'+name)||'[]');return new Set(Array.isArray(value)?value:[]);} catch {return new Set();}
   });
-  const shown=AWRows(rows,columns,query,sort),visible=columns.filter(column=>column.required||!hidden.has(column.id));
+  const shown=AWRows(rows,columns,query,sort),visible=columns.filter(column=>column.required||!hidden.has(column.id)),rendered=columns.filter(column=>column.required||!hidden.has(column.id)||mobileColumns?.includes(column.id));
   const pages=Math.max(1,Math.ceil(shown.length/size)),current=Math.min(page,pages),start=(current-1)*size;
   m.useEffect(()=>setPage(1),[query,size]);
   function toggleColumn(id) {
@@ -93,7 +93,7 @@ export function AWTable({name,columns,rows=[],query='',setQuery,onSearch,tools,b
   async function copy(value) {
     try {await navigator.clipboard.writeText(AWText(value));setCopyNotice('Copied');} catch {setCopyNotice('Select the identifier to copy it.');}
   }
-  return AWEl('section',{className:'aw-data','aria-label':name,'aria-busy':loading},
+  return AWEl('section',{className:'aw-data'+(mobileColumns?' aw-mobile-summary':''),'aria-label':name,'aria-busy':loading},
     AWEl('div',{className:'aw-toolbar'},AWEl('h1',{className:'aw-mobile-title'},name),
       setQuery&&AWEl('label',{className:'aw-search'+(mobileSearch?' aw-search-open':'')},AWEl(SWStaffIcon,{name:'search',size:19}),AWEl('input',{ref:searchInput,type:'search',value:query,placeholder:'Username Or Id','aria-label':'Search '+name,onChange:event=>setQuery(event.target.value),onKeyDown:event=>{if(onSearch&&event.key==='Enter'){event.preventDefault();onSearch();}}})),
       AWEl('div',{className:'aw-tools'},tools,setQuery&&AWEl('button',{type:'button',className:'aw-icon-button aw-mobile-search','aria-label':'Toggle search '+name,'aria-expanded':mobileSearch,onClick:()=>{setMobileSearch(value=>!value);if(!mobileSearch)requestAnimationFrame(()=>searchInput.current?.focus({preventScroll:true}));}},AWEl(SWStaffIcon,{name:'search',size:19})),
@@ -109,14 +109,14 @@ export function AWTable({name,columns,rows=[],query='',setQuery,onSearch,tools,b
       loading?AWEl('p',{role:'status',className:'aw-loading'},'Loading records…'):shown.length?AWEl('div',{className:'aw-table-scroll',tabIndex:0,'aria-label':name+' table'},
         AWEl('table',{className:'aw-table'},AWEl('thead',null,AWEl('tr',null,
           expand&&AWEl('th',{scope:'col',className:'aw-expand-cell'},AWEl('span',{className:'aw-sr-only'},'Expand')),
-          visible.map(column=>AWEl('th',{key:column.id,scope:'col','aria-sort':sort?.id===column.id?(sort.direction==='asc'?'ascending':'descending'):'none'},AWEl('button',{type:'button',onClick:()=>{setSort(previous=>({id:column.id,direction:previous?.id===column.id&&previous.direction==='asc'?'desc':'asc'}));setPage(1);}},column.label,AWEl('span',{'aria-hidden':true},' ↕')))),
+          visible.map(column=>AWEl('th',{key:column.id,scope:'col',className:hidden.has(column.id)&&!column.required?'aw-mobile-only':'','aria-sort':sort?.id===column.id?(sort.direction==='asc'?'ascending':'descending'):'none'},AWEl('button',{type:'button',onClick:()=>{setSort(previous=>({id:column.id,direction:previous?.id===column.id&&previous.direction==='asc'?'desc':'asc'}));setPage(1);}},column.label,AWEl('span',{'aria-hidden':true},' ↕')))),
           (onOpen||onView)&&AWEl('th',{scope:'col',className:'aw-open-cell'},AWEl('span',{className:'aw-sr-only'},'Open')))),
         AWEl('tbody',null,shown.slice(start,start+size).map((row,index)=>{
           const key=String(row.id??row.public_id??row.game??row.day??index),open=expanded===key;
           return AWEl(m.Fragment,{key},AWEl('tr',null,
             expand&&AWEl('td',{className:'aw-expand-cell'},AWEl('button',{type:'button','aria-label':'Expand '+AWText(row.username||row.public_id||row.id),'aria-expanded':open,onClick:()=>setExpanded(open?null:key)},open?'⌃':'⌄')),
-            visible.map(column=>AWEl('td',{key:column.id,'data-label':column.label,'data-column':column.id,className:column.className||''},column.render?column.render(row):AWText(column.value(row)),column.copy&&column.value(row)!=null&&AWEl('button',{type:'button',className:'aw-copy','aria-label':'Copy '+column.label,onClick:()=>void copy(column.value(row))},'⧉'))),
-            (onOpen||onView)&&AWEl('td',{className:'aw-open-cell'},onOpen&&AWEl('button',{type:'button','aria-label':'Open '+AWText(row.username||row.game||row.public_id||row.id),onClick:()=>onOpen(row)},onView?'✎':AWEl(SWStaffIcon,{name:'eye',size:17})),onView&&AWEl('button',{type:'button',className:'aw-view-record','aria-label':'View '+AWText(row.username||row.public_id||row.id),onClick:()=>onView(row)},AWEl(SWStaffIcon,{name:'eye',size:17})))),
+            rendered.map(column=>AWEl('td',{key:column.id,'data-label':column.label,'data-column':column.id,className:[column.className,mobileColumns&&!mobileColumns.includes(column.id)?'aw-desktop-only':'',hidden.has(column.id)&&!column.required?'aw-mobile-only':''].filter(Boolean).join(' '),style:mobileColumns?.includes(column.id)?{'--aw-card-order':mobileColumns.indexOf(column.id)}:undefined},column.render?column.render(row):column.copy?AWEl('span',{className:'aw-id-value',title:AWText(column.value(row)),tabIndex:0},AWText(column.value(row))):AWText(column.value(row)),column.copy&&column.value(row)!=null&&AWEl('button',{type:'button',className:'aw-copy','aria-label':'Copy '+column.label,onClick:()=>void copy(column.value(row))},'⧉'))),
+            (onOpen||onView)&&AWEl('td',{className:'aw-open-cell'},onOpen&&AWEl('button',{type:'button','aria-label':'Open '+AWText(row.username||row.game||row.public_id||row.id),onClick:()=>onOpen(row)},AWEl(SWStaffIcon,{name:onView?'edit':'eye',size:22})),onView&&AWEl('button',{type:'button',className:'aw-view-record','aria-label':'View '+AWText(row.username||row.public_id||row.id),onClick:()=>onView(row)},AWEl(SWStaffIcon,{name:'eye',size:22})))),
             open&&AWEl('tr',{className:'aw-expanded'},AWEl('td',{colSpan:visible.length+(expand?1:0)+((onOpen||onView)?1:0)},expand(row))));
         })))):AWEl(AWEmpty,{message:emptyMessage}),
       !loading&&shown.length>0&&AWEl('div',{className:'aw-pagination'},AWEl('span',null,(start+1)+' - '+Math.min(start+size,shown.length)+' of '+shown.length),
@@ -191,7 +191,7 @@ export function AWAccounts({accounts,user,kind,open,onRefresh,loading}) {
     ...(!players?[AWColumn('agents','Sub Agents',row=>row.subagents??accounts.filter(child=>String(child.parent_id)===String(row.id)&&['agent','cashier'].includes(child.role)).length),AWColumn('players','Players',row=>row.players??accounts.filter(child=>String(child.parent_id)===String(row.id)&&child.role==='player').length)]:[]),
     AWColumn('registration','Registration Date',row=>AWDisplayDate(row.created_at),{sortValue:row=>row.created_at}),AWColumn('login','Last Login Date',row=>AWDisplayDate(row.last_login||row.last_login_at)),AWColumn('label','Label',row=>row.label)];
   const searched=Boolean(query.trim()||Object.values(filters).some(Boolean));
-  return AWEl(m.Fragment,null,AWEl(AWTable,{key:kind,name:players?'Players':'Agents',columns,rows:players&&!searched?[]:records,query,setQuery:changeQuery,onSearch:players?find:undefined,loading:loading||finding,error:lookupError,onRefresh,onOpen:open,onView:setPreview,expand:row=>AWEl(AWAccountWallet,{account:row}),
+  return AWEl(m.Fragment,null,AWEl(AWTable,{key:kind,name:players?'Players':'Agents',columns,mobileColumns:players?undefined:['username','registration','country','currency','status'],rows:players&&!searched?[]:records,query,setQuery:changeQuery,onSearch:players?find:undefined,loading:loading||finding,error:lookupError,onRefresh,onOpen:open,onView:setPreview,expand:row=>AWEl(AWAccountWallet,{account:row}),
     totals:players?undefined:rows=>[['Accounts',rows.length],['Currency','ETB']],emptyMessage:players&&!searched?'Enter player username/ID or use the filter in order to find player':'No Data Found',
     tools:AWEl(m.Fragment,null,players&&AWEl('button',{type:'button',className:'aw-text-button','aria-label':'Find Player',disabled:finding||!query.trim(),onClick:find},'Find'),AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters',onClick:()=>setFilter(true)},AWEl(SWStaffIcon,{name:'filter',size:19})))}),
     preview&&AWEl(AWRecordDetail,{columns,row:preview,onClose:()=>setPreview(null)}),
@@ -459,14 +459,14 @@ export function AWApp({user,busy,action,logout,notice}) {
         sheet.kind==='deposit-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.deposit_agents===true)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-transfer'})},'To Agent'),AWEl('button',{type:'button',onClick:()=>setSheet({kind:'deposit'})},'To Player')),
         sheet.kind==='withdraw-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.withdraw_agents)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-withdraw'})},'From Agent'),AWEl('button',{type:'button',onClick:()=>setSheet({kind:'player-withdraw'})},'From Player')),
         ['agent-transfer','agent-withdraw'].includes(sheet.kind)&&AWEl(am,{operation:sheet.kind==='agent-withdraw'?'withdraw':'deposit',targetRole:'agent',allowCreditLine:owner,user,busy,onCancel:close,notify:message=>setError(message),onTransfer:async values=>{const result=await run(()=>ie(sheet.kind==='agent-withdraw'?'agent-withdraw':'transfer',values));if(result)setReceipt(result);}}),
-        sheet.kind==='menu'&&AWEl('div',{className:'aw-action-menu'},AWEl('strong',null,user.username),AWEl('small',null,'ID: '+AWText(user.public_id)),AWEl('button',{type:'button',onClick:()=>navigate('profile')},'Profile'),AWEl('button',{type:'button',onClick:()=>setSheet({kind:'language'})},'Language: English'),AWEl('button',{type:'button',onClick:logout},'Logout')),
+        sheet.kind==='menu'&&AWEl('div',{className:'aw-action-menu'},AWEl('strong',null,user.username),AWEl('small',null,'ID: '+AWText(user.public_id)),AWEl('button',{type:'button',onClick:()=>navigate('profile')},'Profile'),AWEl('button',{type:'button',onClick:()=>setSheet({kind:'balance'})},'Currency · ETB'),AWEl('button',{type:'button',onClick:()=>setSheet({kind:'notifications'})},'Notifications'),AWEl('button',{type:'button',onClick:()=>setSheet({kind:'language'})},'Language: English'),AWEl('button',{type:'button',onClick:logout},'Logout')),
         sheet.kind==='notifications'&&AWEl(x1,{action:run}),sheet.kind==='language'&&AWEl('div',{className:'aw-action-menu'},AWEl('button',{type:'button',onClick:close},'English ✓')),
         sheet.kind==='password'&&AWEl(Ct,{busy,button:'Change Password',onSubmit:async values=>{if(await run(()=>ie('password',values),'Password changed. Log in again.'))logout();}},AWEl(Ne,{label:'Current Password',name:'current',type:'password',required:true}),AWEl(Ne,{label:'New Password (12–128 characters)',name:'password',type:'password',minLength:12,maxLength:128,required:true})))),
     notice&&AWEl('div',{className:'toast',role:'status'},notice));
 }
 
 export function patchAgentWorkspace(source) {
-  const marker='/*agent-workspace-20261208-r9*/';
+  const marker='/*agent-workspace-20261208-r11*/';
   if(source.includes(marker))return source;
   if(!source.includes('/*superwin-staff-agent-20261206-r6*/'))throw Error('AGENT_WORKSPACE_BASE_CHANGED');
   const root='Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,';
@@ -481,3 +481,4 @@ export function patchAgentWorkspace(source) {
   const functions=[AWEl,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWEmpty,AWTable,AWFilters,AWTransactionQuery,AWTransactionFilters,AWAccountWallet,AWAccounts,AWRecordDetail,AWTransferToPlayer,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
   return source+'\n'+functions.map(fn=>fn.toString()).join('\n')+'\n'+marker;
 }
+
