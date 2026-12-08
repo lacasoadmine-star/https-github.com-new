@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-08",
+  "source_commit": "3244f2d4f45def38dfe19e6426b90235ebcf8742",
+  "worker": {
+    "worker": "superwin-player-registration",
+    "sourceCommit": "3244f2d4f45def38dfe19e6426b90235ebcf8742",
+    "created": true,
+    "moduleCount": 1,
+    "releaseExact": true,
+    "sha256": "66a30ed07e23224df267cc039dec56cf1bbceba550a9743cd56e6cea9b08cd4a",
+    "playerBindingVerified": true,
+    "deployment": "20c8d8b5-450b-4087-ad64-8837dfa54aca",
+    "versions": [
+      {
+        "version_id": "be96ccaf-d23c-419f-9d32-c729e93d91c1",
+        "percentage": 100
+      }
+    ]
+  },
+  "route_activation": {
+    "activated": true,
+    "applied": [
+      "www.superwinn.net/api/register",
+      "nextwin.superwinn.net/api/register",
+      "play.superwinn.net/api/register",
+      "superwinn.net/api/register"
+    ],
+    "protectedRoutesPreserved": 40,
+    "totalRoutes": 44,
+    "unchangedWorkers": [
+      {
+        "worker": "superwin-player",
+        "unchanged": true
+      },
+      {
+        "worker": "superwin-seo-edge",
+        "unchanged": true
+      },
+      {
+        "worker": "superwin-agent",
+        "unchanged": true
+      },
+      {
+        "worker": "superwin-studio-provider",
+        "unchanged": true
+      },
+      {
+        "worker": "superwin-player-canonical",
+        "unchanged": true
+      }
+    ]
+  },
+  "tests": {
+    "focused": 22,
+    "actual_workers_runtime": 1,
+    "disposable_backend": 9,
+    "frontend_builds": 3,
+    "failed_before_fix": 2,
+    "production_account_creation": 0,
+    "production_money_actions": 0
+  },
+  "observed": {
+    "native_renderer_sha256": "9727ea8c364eae93ac48603619e364dbaff6635231f6fff5c81190f9ee4a71b7",
+    "retained_flow": "register then separate password login then identity refresh",
+    "pre_fix_live_statuses": [
+      201,
+      409,
+      429
+    ],
+    "creation_receipt_without_session_now_preserved": true,
+    "login_password_session_role_checks_unchanged": true,
+    "native_rate_limits_and_retry_after_unchanged": true,
+    "all_four_register_routes_active": true,
+    "all_other_40_routes_preserved": true
+  },
+  "limits": [
+    "No production account was created or password entered to exercise a full real sign-up.",
+    "Pre-existing native rate-limit cooldowns were not cleared or disabled.",
+    "An account that was already created should use the native Login option rather than repeatedly registering."
+  ],
+  "deployment_scope": "Added one small registration-only gateway with a private service binding to original Player. Existing Player, SEO, Agent, Provider, canonical Worker and Railway deployments were not replaced.",
+  "rollback": "Restore the four registration route assignments to superwin-seo-edge using route-plan.json."
+}
