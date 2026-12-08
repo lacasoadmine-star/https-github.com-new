@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r6';
+export const SERVICES_REVISION='superwin-services-20261208-r7';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -15,7 +15,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
   const deposit=[...doc.querySelectorAll('.bottom-nav button')].find(b=>/^deposit$/i.test(b.textContent.trim()));
   if(deposit){deposit.click();if(kind==='deposit')return;}
   else{win.location.assign('/?view=deposit');return;}
-  let attempts=0;const follow=()=>{if(seq!==paymentSequence)return;const withdrawal=[...doc.querySelectorAll('.deposit-actions button')].find(b=>/^withdraw(?:al)?$/i.test(b.textContent.trim()));
+  let attempts=0;const follow=()=>{if(seq!==paymentSequence)return;const withdrawal=[...doc.querySelectorAll('.payment-page button.payment-choice.withdrawal,.deposit-actions button')].find(b=>/^withdraw(?:al)?$/i.test(b.textContent.trim()));
    if(withdrawal){withdrawal.click();return;}if(++attempts<30)win.setTimeout(follow,50);
   };follow();
  }
