@@ -1,7 +1,8 @@
 export const accountPresentationCss = `
 .aw-app .aw-account-reference>.aw-account-heading{min-height:58px;padding:5px 16px;margin:0;background:#faf9fd;gap:10px}
-.aw-app .aw-account-reference>.aw-account-heading h1{margin:0;font-size:18px;line-height:1.35;font-weight:700;color:#171727;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aw-app .aw-account-reference>.aw-account-heading h1{flex:1;margin:0;font-size:18px;line-height:1.35;font-weight:700;color:#171727;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aw-app .aw-account-reference>.aw-account-heading>button{flex:none;width:28px;min-width:28px;height:44px;padding:0;color:#a6a3b4;font-size:30px;line-height:1;background:none;border:0}
+.aw-account-record-tools,.aw-account-record-search{display:none}
 .aw-app .aw-account-reference>.sr-tabs{gap:30px;padding:0 16px;background:#faf9fd;border:0;margin:0;overflow-x:auto;scrollbar-width:none}
 .aw-app .aw-account-reference>.sr-tabs::-webkit-scrollbar{display:none}
 .aw-app .aw-account-reference>.sr-tabs button{font-size:16px;min-height:52px;font-weight:400;padding:10px 2px;flex:none}
@@ -39,8 +40,13 @@ export const accountPresentationCss = `
 .aw-app .aw-account-limits .account-operation-limits input{background:#f6f5fa;border:1px solid #eeedf3;border-radius:5px;font-size:16px;min-height:44px}
 .aw-account-credit{padding-top:18px;border-top:1px solid #eeedf3;margin-top:20px}
 @media(max-width:699px){
- .aw-app .aw-account-reference>.aw-data>.aw-toolbar{display:none}
- .aw-app .aw-account-reference>.aw-data>.aw-panel{padding:16px;min-height:calc(100dvh - 164px)}
+ .aw-app .aw-account-reference>.aw-data>.aw-toolbar,.aw-app .aw-account-reference>.aw-data>.aw-panel>.aw-toolbar{display:none}
+ .aw-app .aw-account-reference>.aw-data>.aw-panel>.aw-table-body{padding:16px;min-height:calc(100dvh - 164px)}
+ .aw-app .aw-account-reference .aw-account-record-tools{display:flex;flex:none;gap:6px;margin-left:auto}
+ .aw-account-record-tools .aw-icon-button{width:38px;min-width:38px;height:38px;min-height:38px;padding:8px}
+ .aw-account-record-tools .aw-icon-button>svg{width:23px;height:23px}
+ .aw-app .aw-account-reference>.aw-account-record-search{display:flex;align-items:center;gap:10px;margin:0;padding:5px 16px 12px;background:#faf9fd;color:#a0a3bd}
+ .aw-account-record-search>input{flex:1;min-width:0;width:100%;min-height:40px;border:0!important;border-radius:5px;background:#eeeef6!important;color:#171727!important;padding:8px 12px!important;font:400 16px/1.4 Roboto,Arial,sans-serif!important}
  .aw-app .aw-account-reference .aw-table td{font-weight:500}
  .aw-app .aw-account-reference .aw-table td[data-column=date],.aw-app .aw-account-reference .aw-table td[data-column=start],.aw-app .aw-account-reference .aw-table td[data-column=end],.aw-app .aw-account-reference .aw-table td[data-column=next]{font-size:14px}
  .aw-app .aw-account-reference .aw-table td[data-column=id] .aw-id-value{max-width:100%;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

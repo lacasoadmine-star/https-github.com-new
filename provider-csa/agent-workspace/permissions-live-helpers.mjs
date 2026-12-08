@@ -80,6 +80,20 @@ export function AWLivePermissionTable({group}) {
         }))))));
 }
 
+export function AWLivePermissionMobile({group}) {
+  return AWEl('div',{className:'aw-permission-mobile'},group.rows.map(row=>
+    AWEl('section',{key:row.resource,className:'aw-permission-entry aw-permission-resource'},
+      AWEl('h2',null,row.resource),
+      group.columns.flatMap(action=>(row.cells[action]||[]).map(entry=>
+        AWEl('div',{key:entry.key,className:'aw-permission-action'},
+          AWEl('p',{className:'aw-permission-state'+(entry.value?' is-enabled':'')},
+            AWEl('span',{className:'aw-permission-action-label'},action),
+            AWEl(AWLivePermissionState,{entry})),
+          AWEl('small',{className:'aw-permission-description'},
+            row.cells[action].length>1?row.resource+' · '+entry.label:row.resource)
+        ))))));
+}
+
 export function AWPermissionsLive({user}) {
   const load=AWUseLoad('account-detail?id='+encodeURIComponent(user.id)),[resource,setResource]=m.useState('All');
   const groups=AWLivePermissionModel(load.data?.permissions||{});
@@ -88,12 +102,9 @@ export function AWPermissionsLive({user}) {
     AWEl('div',{className:'aw-permissions-filter'},AWEl('label',null,AWEl('span',{className:'aw-sr-only'},'Resources'),AWEl('select',{'aria-label':'Resources',value:resource,onChange:event=>setResource(event.target.value)},['All',...groups.map(group=>group.name)].map(name=>AWEl('option',{key:name,value:name},name))))),
     load.error&&AWEl('p',{role:'alert',className:'aw-error'},load.error),
     load.loading&&!load.data?AWEl(AWLoading,{label:'Loading permissions'}):load.data&&AWEl('div',{className:'aw-permission-list'},groups.filter(group=>resource==='All'||group.name===resource).map(group=>{
-      const mobile=AWEl('div',{className:'aw-permission-mobile'},group.entries.map(entry=>AWEl('div',{key:entry.key,className:'aw-permission-entry'},
-        AWEl('h2',{title:entry.key},entry.label),
-        AWEl('p',{className:'aw-permission-state'+(entry.value?' is-enabled':'')},AWEl(AWLivePermissionState,{entry,showStatus:true})))));
       return AWEl('details',{className:'aw-permission-group',key:group.name},
         AWEl('summary',null,AWEl('svg',{className:'aw-permission-chevron',viewBox:'0 0 20 20',width:16,height:16,fill:'none',stroke:'currentColor',strokeWidth:2.5,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},AWEl('path',{d:'m4 8 6 6 6-6'})),AWEl(AWPermissionIcon,{group:group.name}),AWEl('span',null,group.name)),
-        AWEl('div',{className:'aw-permission-content'},group.entries.length?AWEl(m.Fragment,null,AWEl(AWLivePermissionTable,{group}),mobile):AWEl('p',{className:'aw-permission-empty'},'No permissions returned for this resource.'))
+        AWEl('div',{className:'aw-permission-content'},group.entries.length?AWEl(m.Fragment,null,AWEl(AWLivePermissionTable,{group}),AWEl(AWLivePermissionMobile,{group})):AWEl('p',{className:'aw-permission-empty'},'No permissions returned for this resource.'))
       );
     })),
     load.data&&AWEl('p',{className:'aw-permission-legend'},'✓ Enabled · × Not enabled · — Not returned'));

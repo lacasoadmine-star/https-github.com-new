@@ -119,15 +119,99 @@ body:has(.aw-app .sw-staff-sheet[open]){overflow:hidden;overscroll-behavior:none
 }
 
 
-/* Live desktop geometry. One toolbar serves desktop and mobile. */
+` + accountPresentationCss + paymentFilterCss + accountConfigLiveCss + `
+/* Layout belongs to the new workspace, including both toolbar positions. */
 .aw-account-menu .aw-avatar>svg{display:none}.aw-account-menu .aw-avatar>b{font:inherit}
+.aw-rail nav .aw-rail-group.selected{background:transparent}
+.aw-rail nav .aw-rail-child.selected,.aw-rail nav .aw-rail-group.selected[aria-label=Players]{background:#242331}
+.aw-totals>button>svg{color:#0097c3;flex:none}
+.aw-totals>.aw-record-scope{margin:0;padding:0 18px 14px;background:#f7fcfd}
+.aw-toolbar-extra .sr-range{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;margin:0;padding:8px 16px;border:0;border-radius:5px;background:#f6f5fa;color:#242032;font:400 14px/20px AgentReferenceRoboto,Arial,sans-serif}
+.aw-toolbar-extra .sr-range>svg{width:20px;height:20px;color:#a0a3bd;fill:none;stroke:currentColor;stroke-width:1.5}
+.aw-tools>button[aria-label^=Refresh]{display:none}
+.aw-permissions-live .aw-permission-resource>h2{margin-bottom:10px}
+.aw-permissions-live .aw-permission-action+.aw-permission-action{margin-top:12px;padding-top:12px;border-top:1px solid #edebf2}
+.aw-permissions-live .aw-permission-action-label{font:500 16px/1.4 AgentReferenceRoboto,Arial,sans-serif;color:#171727}
+.aw-permissions-live .aw-permission-description{display:block;margin-top:4px;color:#a0a3bd;font-size:14px;line-height:1.4}
+.aw-permissions-live .aw-permission-action .aw-permission-grant{min-width:18px}
+.aw-data:is([aria-label=Agents],[aria-label=Players],[aria-label="User Transactions"],[aria-label="Product Report"],[aria-label="Performance Report"]) .aw-tools>button[aria-label^=Export]{display:none}
 @media(min-width:700px){
- .aw-main>.aw-data{display:block}.aw-data>.aw-panel{padding:0}.aw-panel>.aw-toolbar{min-height:70px;padding:16px 24px;margin:0;border-bottom:1px solid #eff0f7;border-radius:12px 12px 0 0;background:#fff}.aw-table-body{padding:16px 24px}.aw-panel>.aw-toolbar .aw-search{height:38px;min-height:38px;margin:0}.aw-panel>.aw-toolbar .aw-search input{height:36px;min-height:36px;font-size:14px}.aw-tools .aw-icon-button{width:38px;min-width:38px;height:38px;min-height:38px}.aw-tools>.aw-columns{order:0}.aw-tools>button[aria-label=Filters]{order:5}.aw-product-report .aw-tools>button[aria-label^=Export],.aw-product-report .aw-tools>button[aria-label^=Refresh]{display:none}.aw-before-rows{padding:0;margin-bottom:16px}.aw-product-report .aw-before-rows{margin-bottom:0}.aw-product-report .aw-before-rows>.sr-tabs{margin-bottom:0;min-height:38px;padding:0 16px;gap:32px}.aw-product-report .aw-before-rows>.sr-tabs button{min-height:38px;font-size:16px;padding:8px}.aw-product-report .aw-record-scope{margin-top:8px}.aw-product-report>.aw-data{display:block}.aw-product-report .aw-panel{min-height:calc(100dvh - 164px)}.aw-main>.aw-data>.aw-panel{min-height:calc(100dvh - 122px)}.aw-compact>.aw-panel{min-height:0}.aw-compact .aw-table-body{padding:0}.aw-account .aw-panel{min-height:calc(100dvh - 190px)}
- .aw-rail .aw-brand{padding-top:37.55px}.aw-zplay-logo{width:30.04px}.aw-wide .aw-brand{height:229px;padding-top:77.13px!important;padding-left:39.58px}.aw-wide .aw-zplay-logo{width:117.75px}.aw-rail nav button{gap:12px;padding-left:20px;padding-right:16px}.aw-rail nav .aw-rail-child{padding-left:52px}.aw-rail nav .aw-rail-group.selected{background:transparent}.aw-rail nav .aw-rail-child.selected{background:transparent}.aw-rail footer{padding-bottom:18px}
- .aw-header-actions{gap:16px}.aw-header-actions>button{height:36px;min-height:36px;padding:0 16px 0 0;border-right:1px solid #e0deeb}.aw-header-actions .aw-balance{min-height:36px;height:36px;padding:0 8px;gap:8px;background:#dff0f6;border:0}.aw-header-actions .aw-balance b{font-size:14px;font-weight:600}.aw-header-actions .aw-account-menu{border:0!important;padding:0!important;gap:8px}.aw-account-menu .aw-avatar{background:none;color:#181827;width:24px;height:24px}.aw-account-menu .aw-avatar>b{display:none}.aw-account-menu .aw-avatar>svg{display:block}.aw-account-menu strong{font-size:14px;font-weight:700;line-height:16px}.aw-account-menu small{font-size:12px;line-height:16px}.aw-header-actions .aw-balance>svg:last-child{width:18px;height:18px}.aw-table th button>span[aria-hidden]{opacity:0}.aw-table th:hover button>span[aria-hidden],.aw-table th[aria-sort=ascending] button>span[aria-hidden],.aw-table th[aria-sort=descending] button>span[aria-hidden]{opacity:1}
+ body:has(.aw-app){margin:0;overflow:hidden}
+ .app.agent.aw-app{height:100dvh;overflow:hidden}
+ .app.agent.aw-app .agent-main.aw-main{height:calc(100dvh - 60px);min-height:0!important;padding:0 16px 14px!important;overflow:auto}
+ .aw-breadcrumb{flex:none;height:48px;min-height:48px;margin:0;padding:16px 0;line-height:16px}
+ .aw-breadcrumb>button{display:grid;place-items:center;min-height:16px;height:16px}
+ .aw-main>.aw-data,.aw-main>.aw-product-report{display:flex;flex:1;flex-direction:column;min-height:0}
+ .aw-product-report>.aw-data{display:flex;flex:1;flex-direction:column;min-height:0}
+ .aw-data{display:flex;flex-direction:column;min-height:0}
+ .aw-data>.aw-panel{display:flex;flex:1;flex-direction:column;min-height:0!important;padding:0}
+ .aw-toolbar{height:38px;min-height:38px;margin:0 0 16px;padding:0;flex:none}
+ .aw-panel>.aw-toolbar{height:71px;min-height:71px;padding:16px 24px;margin:0;border-bottom:1px solid #eff0f7;border-radius:12px 12px 0 0;background:#fff}
+ .aw-toolbar .aw-search{height:38px;min-height:38px;margin:0}
+ .aw-toolbar .aw-search input{height:36px;min-height:36px;font-size:14px}
+ .aw-toolbar-extra{flex:0 1 360px;min-width:280px}
+ .aw-toolbar-extra .sr-range{width:100%}
+ .aw-tools{gap:16px;overflow:visible}
+ .aw-tools .aw-icon-button{width:38px;min-width:38px;height:38px;min-height:38px;border-radius:6px}
+ .aw-tools>.aw-columns{order:0}
+ .aw-tools>button[aria-label=Filters]{order:5}
+ .aw-tools>button,.aw-columns summary{padding:0;min-height:38px;color:#181827;font-size:14px}
+ .aw-columns summary>svg{color:#a0a3bd}
+ .aw-table-body{display:flex;flex:1;flex-direction:column;min-height:0;padding:16px 24px 24px}
+ .aw-table-scroll{flex:1;min-height:0;position:relative}
+ .aw-totals{flex:none}
+ .aw-pagination{flex:none;margin-top:20px}
+ .aw-table th{height:36px}
+ .aw-table td{height:40px}
+ .aw-table th button{min-height:36px;padding:6px 16px}
+ .aw-before-rows{padding:0;margin:0;flex:none}
+ .aw-main>.sr-tabs,.aw-before-rows>.sr-tabs{min-height:38px;height:38px;padding:0 16px;gap:32px;margin:0;flex:none}
+ .aw-main>.sr-tabs button,.aw-before-rows>.sr-tabs button{min-height:38px;font-size:16px;padding:8px}
+ .aw-product-report .aw-before-rows>.sr-tabs{margin:0}
+ .aw-compact>.aw-panel{flex:none;min-height:0!important;border:0}
+ .aw-compact .aw-table-body{padding:0}
+ .aw-compact .aw-table-scroll{flex:none}
+ .aw-account .aw-panel{min-height:calc(100dvh - 190px)!important}
+ .aw-account .aw-compact>.aw-panel{min-height:0!important}
+ .aw-rail .aw-brand{padding-top:37.55px}
+ .aw-zplay-logo{width:30.04px}
+ .aw-wide .aw-brand{height:229px;padding-top:77.13px!important;padding-left:39.58px}
+ .aw-wide .aw-zplay-logo{width:117.75px}
+ .aw-rail nav button{gap:12px;padding-left:20px;padding-right:16px}
+ .aw-rail nav .aw-rail-child{padding-left:52px}
+ .aw-rail footer{padding-bottom:18px}
+ .aw-header{background:#fbfbff}
+ .aw-header-actions{gap:16px}
+ .aw-header-actions>button{height:36px;min-height:36px;padding:0 16px 0 0;border-right:1px solid #e0deeb}
+ .aw-header-actions .aw-balance{min-height:36px;height:36px;padding:0 8px;gap:8px;background:#dff0f6;border:0}
+ .aw-header-actions .aw-balance b{font-size:14px;font-weight:600}
+ .aw-header-actions .aw-account-menu{border:0!important;padding:0!important;gap:8px}
+ .aw-account-menu .aw-avatar{background:none;color:#181827;width:24px;height:24px}
+ .aw-account-menu .aw-avatar>b{display:none}
+ .aw-account-menu .aw-avatar>svg{display:block}
+ .aw-account-menu strong{font-size:14px;font-weight:700;line-height:16px}
+ .aw-account-menu small{font-size:12px;line-height:16px}
+ .aw-header-actions .aw-balance>svg:last-child{width:18px;height:18px}
+ .aw-table th button>span[aria-hidden]{opacity:0}
+ .aw-table th:hover button>span[aria-hidden],.aw-table th[aria-sort=ascending] button>span[aria-hidden],.aw-table th[aria-sort=descending] button>span[aria-hidden]{opacity:1}
+ .aw-table-body>.aw-empty{flex:1;min-height:330px;justify-content:flex-start;padding-top:140px}
+ .aw-table-body>.aw-empty>strong{font-size:24px;font-weight:500}
+ .aw-table-body>.aw-empty>small{font-size:14px}
 }
 @media(max-width:699px){
- .aw-data{display:flex;flex-direction:column}.aw-data>.aw-panel{display:contents}.aw-panel>.aw-toolbar{order:-3}.aw-data>.aw-before-rows{order:-2}.aw-table-body{padding:16px}.aw-compact .aw-table-body{padding:0}.aw-account-menu>svg:last-child{display:none}.aw-header-actions .aw-balance>svg:last-child{display:none}.aw-search-empty{min-height:calc(100dvh - 180px)}
+ body:has(.aw-app){margin:0;overflow-x:hidden}
+ .aw-data{display:flex;flex-direction:column}
+ .aw-data>.aw-panel{display:contents}
+ .aw-data>.aw-toolbar,.aw-panel>.aw-toolbar{order:-3}
+ .aw-data>.aw-before-rows{order:-2}
+ .aw-table-body{padding:16px}
+ .aw-compact .aw-table-body{padding:0}
+ .aw-account-menu>svg:last-child,.aw-header-actions .aw-balance>svg:last-child{display:none}
+ .aw-search-empty{min-height:calc(100dvh - 180px)}
+ .aw-toolbar-extra{order:5;flex:1 0 100%;margin:10px 0 6px;min-width:0}
+ .aw-toolbar-extra .sr-range{width:100%;min-height:40px;padding:9px 12px;background:#f1f1f8;font-size:14px}
+ .aw-table td[data-column=registration]{font-size:16px}
+ .aw-rail nav .aw-rail-group.selected[aria-label=Players]{background:#242331}
+ .aw-filter-badge{display:grid;place-items:center;top:-3px;right:-2px;min-width:16px;height:16px;line-height:16px}
 }
-
-` + accountPresentationCss + paymentFilterCss + accountConfigLiveCss).replaceAll(/(?<!AgentReference)Roboto/g,'AgentReferenceRoboto');
+`).replaceAll(/(?<!AgentReference)Roboto/g,'AgentReferenceRoboto');

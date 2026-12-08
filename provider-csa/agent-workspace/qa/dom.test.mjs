@@ -7,7 +7,7 @@ import {patchAgentWorkspace} from '../ui.mjs';
 import {liveReferenceLogoDataUri as zplayLogoDataUri,liveReferenceIcons} from '../reference-assets.mjs';
 const {server}=await import('./serve-agent-qa.mjs');
 if(!server.listening)await new Promise(resolve=>server.once('listening',resolve));
-const origin='http://127.0.0.1:4183',source=patchAgentWorkspace(await readFile(process.env.AGENT_BASELINE_JS||'agent-current-app.js','utf8'));
+const origin='http://127.0.0.1:'+Number(process.env.AGENT_QA_PORT||4183),source=patchAgentWorkspace(await readFile(process.env.AGENT_BASELINE_JS||'agent-current-app.js','utf8'));
 const evidence={kind:'isolated DOM with compiled React and local fixture API',compiledSha256:createHash('sha256').update(source).digest('hex'),checks:[],errors:[],productionTransactions:0};
 function record(name){evidence.checks.push(name);}
 const servedHtml=await (await fetch(origin+'/')).text();
@@ -87,13 +87,15 @@ for(const role of ['agent','owner']){
    const before=requests.length;
    await fill('.aw-permissions select','Reports');assert.equal(doc.querySelectorAll('.aw-permission-group').length,1);
    await click('.aw-permission-group summary');assert.ok(doc.querySelector('.aw-permission-group').open);
-   assert.equal(doc.querySelector('.aw-permission-entry h2').textContent,'View Reports');
-   assert.equal(doc.querySelector('.aw-permission-state').textContent,'Enabled');
+   const mobileReports=doc.querySelector('.aw-permission-mobile .aw-permission-resource');
+   assert.equal(mobileReports.querySelector('h2').textContent,'Reports');
+   assert.deepEqual([...mobileReports.querySelectorAll('.aw-permission-action-label')].map(el=>el.textContent),['View']);
+   assert.equal(mobileReports.querySelector('[role="img"]').getAttribute('aria-label'),'View Reports: Enabled');
    const reportTable=doc.querySelector('.aw-permission-table');assert.deepEqual([...reportTable.querySelectorAll('thead th')].slice(1).map(el=>el.textContent),['View','Create','Modify','Delete','Export']);assert.equal(reportTable.querySelector('[data-action="View"] [role="img"]').getAttribute('aria-label'),'View Reports: Enabled');assert.equal(reportTable.querySelector('[data-action="Create"]').textContent,'—');assert.ok(reportTable.querySelector('[data-action="Create"] [aria-label="Permission not returned"]'));
    record(role+': live action table preserves enabled View Reports and unknown absent actions');
    await fill('.aw-permissions select','Agents');await click('.aw-permission-group summary');
-   const denied=[...doc.querySelectorAll('.aw-permission-entry')].find(el=>el.querySelector('h2').textContent==='Create Agents');
-   assert.ok(denied);assert.equal(denied.querySelector('.aw-permission-state').textContent,'Not enabled');
+   const denied=doc.querySelector('.aw-permission-mobile [role="img"][aria-label="Create Agents: Not enabled"]');
+   assert.ok(denied);assert.equal(denied.closest('.aw-permission-resource').querySelector('h2').textContent,'Agents');assert.equal(denied.closest('.aw-permission-action').querySelector('.aw-permission-action-label').textContent,'Create');
    assert.equal(doc.querySelector('.aw-permission-table [data-action="Create"] [role="img"]').getAttribute('aria-label'),'Create Agents: Not enabled');assert.equal(doc.querySelector('.aw-permission-table [data-action="View"]').textContent,'—');
    assert.equal(doc.querySelectorAll('.aw-permissions input,.aw-permissions button').length,0);
    assert.equal(requests.length,before);record(role+': denied permissions stay denied and presentation cannot submit grants');
@@ -103,7 +105,7 @@ for(const role of ['agent','owner']){
   }
   if(['history','transactions','commissions','performance','product','bet-history'].includes(page))await until(()=>doc.querySelector('.aw-table'),'loaded '+page);
   if(page==='performance'){
-   assert.ok(doc.querySelector('main').textContent.includes('Lifetime FTD is unavailable.'));await textButton('Player',doc.querySelector('main .sr-tabs'));assert.ok(doc.querySelector('main').textContent.includes('186.00'));
+   const ftdCells=[...doc.querySelectorAll('.aw-table td[data-column="ftd"]')];assert.ok(ftdCells.length>0);assert.ok(ftdCells.every(el=>el.textContent==='—'));await textButton('Player',doc.querySelector('main .sr-tabs'));assert.ok(doc.querySelector('main').textContent.includes('186.00'));
    await click('.aw-open-cell button');await until(()=>doc.querySelector('.aw-performance-detail'),'performance detail');assert.ok(doc.querySelector('.aw-performance-detail').textContent.includes('FTD Count'));
    await textButton('Additional',doc.querySelector('.aw-performance-detail'));assert.ok(doc.querySelector('.aw-performance-detail').textContent.includes('Deposit Amount'));assert.ok(doc.querySelector('.aw-performance-detail').textContent.includes('186.00'));
    await textButton('Details',doc.querySelector('.aw-performance-detail'));assert.ok(doc.querySelector('.aw-performance-detail').textContent.includes('Player ID'));await click('dialog[open] header button');await until(()=>!doc.querySelector('dialog[open]'),'performance detail close');record(role+': performance uses loaded payment records and working Details/Additional tabs');
@@ -125,7 +127,12 @@ for(const role of ['agent','owner']){
    await click('[aria-label="Filters"]');await until(()=>doc.querySelector('.aw-payment-filters'),'payment filters');const paymentForm=doc.querySelector('.aw-payment-filters');assert.deepEqual([...paymentForm.children].filter(el=>el.tagName==='LABEL').map(el=>el.firstChild.textContent),['Request ID','Transaction ID','Player External ID','Payment Method','Transaction State','Creation Date','Transaction Date']);
    await fill('[aria-label="Request ID"]','qa-request-2');await textButton('Apply',paymentForm);assert.equal(doc.querySelectorAll('.aw-table tbody tr').length,1);assert.ok(doc.querySelector('.aw-table tbody').textContent.includes('qa-transaction-2'));
    await click('[aria-label="Filters"]');await textButton('Reset',doc.querySelector('.aw-payment-filters'));await click('[aria-label="Payment Method"]');await until(()=>doc.querySelector('.report-picker'),'payment method picker');await textButton('EPOS',doc.querySelector('.report-picker'));
-   await click('[aria-label="Creation Date"]');await until(()=>doc.querySelector('.aw-payment-calendar'),'payment calendar');await fill('[aria-label="Creation Date From"]','2026-12-06T00:00');await fill('[aria-label="Creation Date To"]','2026-12-06T23:59');await textButton('OK',doc.querySelector('.aw-payment-calendar'));await until(()=>!doc.querySelector('.aw-payment-calendar'),'payment calendar close');await textButton('Apply',doc.querySelector('.aw-payment-filters'));assert.equal(doc.querySelectorAll('.aw-table tbody tr').length,10);
+   await click('[aria-label="Creation Date"]');await until(()=>doc.querySelector('.aw-payment-calendar'),'payment calendar');assert.equal(doc.querySelectorAll('dialog[open]').length,1);assert.ok(doc.querySelector('.aw-payment-calendar-popover[role="dialog"]'));assert.ok(!doc.querySelector('.aw-payment-calendar input, .aw-payment-calendar form'));
+   const [calendarMonth,calendarYear]=doc.querySelector('.aw-calendar-month header strong').textContent.split(' '),monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let monthDelta=(2026-Number(calendarYear))*12+11-monthNames.indexOf(calendarMonth);assert.ok(Number.isFinite(monthDelta)&&monthNames.includes(calendarMonth));
+   while(monthDelta>=12){await click('.aw-payment-calendar [aria-label="Next year"]');monthDelta-=12;}while(monthDelta<=-12){await click('.aw-payment-calendar [aria-label="Previous year"]');monthDelta+=12;}while(monthDelta>0){await click('.aw-payment-calendar [aria-label="Next month"]');monthDelta--;}while(monthDelta<0){await click('.aw-payment-calendar [aria-label="Previous month"]');monthDelta++;}
+   await click('.aw-payment-calendar [aria-label="2026-12-06"]');assert.equal(doc.querySelector('[role="listbox"][aria-label="From hour"] [aria-selected="true"]').textContent,'00');assert.equal(doc.querySelector('[role="listbox"][aria-label="From minute"] [aria-selected="true"]').textContent,'00');
+   await click('.aw-payment-calendar [aria-label="2026-12-06"]');assert.equal(doc.querySelector('[role="listbox"][aria-label="To hour"] [aria-selected="true"]').textContent,'23');assert.equal(doc.querySelector('[role="listbox"][aria-label="To minute"] [aria-selected="true"]').textContent,'59');
+   await textButton('OK',doc.querySelector('.aw-payment-calendar'));await until(()=>!doc.querySelector('.aw-payment-calendar'),'payment calendar close');assert.ok(doc.querySelector('[aria-label="Creation Date"]').textContent.includes('2026-12-06 00:00 — 2026-12-06 23:59'));await textButton('Apply',doc.querySelector('.aw-payment-filters'));assert.equal(doc.querySelectorAll('.aw-table tbody tr').length,10);
    await click('[aria-label="Filters"]');await textButton('Reset',doc.querySelector('.aw-payment-filters'));await textButton('Apply',doc.querySelector('.aw-payment-filters'));await textButton('Withdrawal',doc.querySelector('main .sr-tabs'));record(role+': History IDs/method/calendar filter real loaded fields and Withdrawal tab works');
   }
   if(page==='transactions'){

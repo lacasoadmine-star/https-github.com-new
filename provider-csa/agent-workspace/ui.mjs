@@ -10,7 +10,7 @@ const {AWPermissionsLive}=livePermissions;
 import {AWAccount,AWAccountPreview,accountPresentationHelpers} from './account-presentation-helpers.mjs';
 const {AWProductReport,AWPerformanceDetail,AWCommissionDetail}=productPresentation;
 const {AWPayments}=paymentPresentation;
-export const WORKSPACE_REVISION = 'agent-zplay-dashboard-20261208-r14';
+export const WORKSPACE_REVISION = 'agent-zplay-dashboard-20261208-r15';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -130,7 +130,22 @@ export function AWPermissions({user}) {
   );
 }
 
-export function AWTable({name,columns,mobileColumns,compact=false,searchPlaceholder='Username or Id',rows=[],query='',setQuery,onSearch,tools,beforeRows,totals,expand,onOpen,onView,onRefresh,loading=false,error='',emptyMessage}) {
+export function AWFilterCount(filters={}) {
+  const selected=new Set();
+  for(const [key,value] of Object.entries(filters)) {
+    if(key==='include_related'){if(value===false)selected.add(key);continue;}
+    if(value===undefined||value===null||value===''||value===false||(Array.isArray(value)&&!value.length))continue;
+    selected.add(key==='from'||key==='to'?'date':key.replace(/_(from|to)$/,''));
+  }
+  return selected.size;
+}
+
+export function AWFilterButton({filters={},onClick,expanded=false}) {
+  const count=AWFilterCount(filters);
+  return AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters','aria-expanded':expanded,title:count?count+' active filters':'Filters',onClick},AWEl(AWIcon,{name:'filter',size:22}),count>0&&AWEl('span',{className:'aw-filter-badge','aria-label':count+' active filters'},count));
+}
+
+export function AWTable({name,columns,mobileColumns,compact=false,toolbarInPanel=true,toolbarExtra,searchPlaceholder='Username or Id',rows=[],query='',setQuery,onSearch,tools,beforeRows,totals,totalsNote,expand,onOpen,onView,onRefresh,loading=false,error='',emptyMessage}) {
   const [sort,setSort]=m.useState(null),[size,setSize]=m.useState(10),[page,setPage]=m.useState(1),[expanded,setExpanded]=m.useState(null),[showTotals,setTotals]=m.useState(false),[copyNotice,setCopyNotice]=m.useState(''),[mobileSearch,setMobileSearch]=m.useState(false),searchInput=m.useRef(null);
   const [hidden,setHidden]=m.useState(()=>{
     try {const value=JSON.parse(localStorage.getItem('superwin:agent:columns:'+name)||'[]');return new Set(Array.isArray(value)?value:[]);} catch {return new Set();}
@@ -150,17 +165,19 @@ export function AWTable({name,columns,mobileColumns,compact=false,searchPlacehol
   }
   const toolbar=!compact&&AWEl('div',{className:'aw-toolbar'},AWEl('h1',{className:'aw-mobile-title'},name),
       setQuery&&AWEl('label',{className:'aw-search'+(mobileSearch?' aw-search-open':'')},AWEl(AWIcon,{name:'search',size:19}),AWEl('input',{ref:searchInput,type:'search',value:query,placeholder:searchPlaceholder,'aria-label':'Search '+name,onChange:event=>setQuery(event.target.value),onKeyDown:event=>{if(onSearch&&event.key==='Enter'){event.preventDefault();onSearch();}}})),
+      toolbarExtra&&AWEl('div',{className:'aw-toolbar-extra'},toolbarExtra),
       AWEl('div',{className:'aw-tools'},tools,setQuery&&AWEl('button',{type:'button',className:'aw-icon-button aw-mobile-search','aria-label':'Toggle search '+name,'aria-expanded':mobileSearch,onClick:()=>{setMobileSearch(value=>!value);if(!mobileSearch)requestAnimationFrame(()=>searchInput.current?.focus({preventScroll:true}));}},AWEl(AWIcon,{name:'search',size:19})),
-        AWEl('details',{className:'aw-columns'},AWEl('summary',null,'Columns ',AWEl('span',{'aria-hidden':true},'⌄')),
-          AWEl('div',{className:'aw-column-menu'},AWEl('button',{type:'button',onClick:()=>{setHidden(new Set());try{localStorage.setItem('superwin:agent:columns:'+name,'[]');}catch{}},children:'Select All'}),
+        AWEl('details',{className:'aw-columns'},AWEl('summary',null,'Columns ',AWEl(AWIcon,{name:'down',size:18})),
+          AWEl('div',{className:'aw-column-menu'},AWEl('button',{type:'button',onClick:()=>{const next=columns.some(column=>!column.required&&hidden.has(column.id))?new Set():new Set(columns.filter(column=>!column.required).map(column=>column.id));setHidden(next);try{localStorage.setItem('superwin:agent:columns:'+name,JSON.stringify([...next]));}catch{}},children:columns.some(column=>!column.required&&hidden.has(column.id))?'Select All':'Deselect All'}),
             columns.filter(column=>!column.required).map(column=>AWEl('label',{key:column.id},AWEl('input',{type:'checkbox',checked:!hidden.has(column.id),onChange:()=>toggleColumn(column.id)}),column.label)))),
         AWEl('button',{type:'button',className:'aw-text-button',onClick:exportRows,disabled:!shown.length,'aria-label':'Export '+name},'Export ↓'),
         onRefresh&&AWEl('button',{type:'button',className:'aw-icon-button',onClick:onRefresh,disabled:loading,'aria-label':'Refresh '+name},'↻')));
-  return AWEl('section',{className:'aw-data'+(mobileColumns?' aw-mobile-summary':'')+(compact?' aw-compact':''),'aria-label':name,'aria-busy':loading},
+  return AWEl('section',{className:'aw-data'+(mobileColumns?' aw-mobile-summary':'')+(compact?' aw-compact':'')+(toolbarInPanel?' aw-toolbar-in-panel':' aw-toolbar-outside'),'aria-label':name,'aria-busy':loading},
     beforeRows&&AWEl('div',{className:'aw-before-rows'},beforeRows),
     error&&AWEl('p',{role:'alert',className:'aw-error'},error),
-    AWEl('div',{className:'aw-panel'},toolbar,AWEl('div',{className:'aw-table-body'},
-      totals&&AWEl('section',{className:'aw-totals'},AWEl('button',{type:'button','aria-expanded':showTotals,onClick:()=>setTotals(!showTotals)},AWEl('span',{'aria-hidden':true},showTotals?'⌃':'⌄'),' Totals'),showTotals&&AWEl(SRFields,{grid:true,rows:totals(shown)})),
+    !toolbarInPanel&&toolbar,
+    AWEl('div',{className:'aw-panel'},toolbarInPanel&&toolbar,AWEl('div',{className:'aw-table-body'},
+      totals&&AWEl('section',{className:'aw-totals'},AWEl('button',{type:'button','aria-expanded':showTotals,onClick:()=>setTotals(!showTotals)},AWEl(AWIcon,{name:showTotals?'up':'down',size:22}),' Totals'),showTotals&&AWEl(SRFields,{grid:true,rows:totals(shown)}),showTotals&&totalsNote&&AWEl('p',{className:'aw-record-scope'},totalsNote)),
       loading&&!shown.length?AWEl(AWLoading,{}):shown.length?AWEl('div',{className:'aw-table-scroll',tabIndex:0,'aria-label':name+' table'},
         AWEl('table',{className:'aw-table'},AWEl('thead',null,AWEl('tr',null,
           expand&&AWEl('th',{scope:'col',className:'aw-expand-cell'},AWEl('span',{className:'aw-sr-only'},'Expand')),
@@ -246,9 +263,9 @@ export function AWAccounts({accounts,user,kind,open,onRefresh,loading}) {
     ...(!players?[AWColumn('agents','Sub Agents',row=>row.subagents??accounts.filter(child=>String(child.parent_id)===String(row.id)&&['agent','cashier'].includes(child.role)).length),AWColumn('players','Players',row=>row.players??accounts.filter(child=>String(child.parent_id)===String(row.id)&&child.role==='player').length)]:[]),
     AWColumn('registration','Registration Date',row=>AWDisplayDate(row.created_at),{sortValue:row=>row.created_at}),AWColumn('login','Last Login Date',row=>AWDisplayDate(row.last_login||row.last_login_at)),AWColumn('label','Label',row=>row.label)];
   const searched=Boolean(query.trim()||Object.values(filters).some(Boolean));
-  return AWEl(m.Fragment,null,AWEl(AWTable,{key:kind,name:players?'Players':'Agents',columns,mobileColumns:players?undefined:['username','registration','country','currency','status'],rows:players&&!searched?[]:records,query,setQuery:changeQuery,onSearch:players?find:undefined,loading:loading||finding,error:lookupError,onRefresh,onOpen:open,onView:setPreview,expand:row=>AWEl(AWAccountWallet,{account:row}),
+  return AWEl(m.Fragment,null,AWEl(AWTable,{key:kind,name:players?'Players':'Agents',toolbarInPanel:false,columns,mobileColumns:players?undefined:['username','registration','country','currency','status'],rows:players&&!searched?[]:records,query,setQuery:changeQuery,onSearch:players?find:undefined,loading:loading||finding,error:lookupError,onRefresh,onOpen:open,onView:setPreview,expand:row=>AWEl(AWAccountWallet,{account:row}),
     totals:players?undefined:rows=>[['Accounts',rows.length],['Currency','ETB']],emptyMessage:players&&!searched?'Enter player username/ID or use the filter in order to find player':'No Data Found',
-    tools:AWEl(m.Fragment,null,players&&AWEl('button',{type:'button',className:'aw-select-player','aria-label':'Select Player',onClick:()=>setFilter(true)},'Select'),players&&AWEl('button',{type:'button',className:'aw-text-button','aria-label':'Find Player',disabled:finding||!query.trim(),onClick:find},'Find'),AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters',onClick:()=>setFilter(true)},AWEl(AWIcon,{name:'filter',size:19})))}),
+    tools:AWEl(m.Fragment,null,players&&AWEl('button',{type:'button',className:'aw-select-player','aria-label':'Select Player',onClick:()=>setFilter(true)},'Select'),players&&AWEl('button',{type:'button',className:'aw-text-button','aria-label':'Find Player',disabled:finding||!query.trim(),onClick:find},'Find'),AWEl(AWFilterButton,{filters,expanded:showFilter,onClick:()=>setFilter(true)}))}),
     preview&&AWEl(AWAccountPreview,{columns,row:preview,onClose:()=>setPreview(null)}),
     showFilter&&AWEl(AWFilters,{value:filters,onApply:setFilters,onClose:()=>setFilter(false),fields:[{id:'from',label:'Registration Date · From',type:'date'},{id:'to',label:'Registration Date · To',type:'date'},{id:'status',label:'Status',options:[['','All'],['active','Active'],['blocked','Blocked']]},{id:'email',label:'Email'},{id:'phone',label:'Phone Number'},{id:'parent',label:'Belongs To'},{id:'country',label:'Country'}]}));
 }
@@ -279,7 +296,7 @@ export function AWTransferToPlayer({user,busy,action,onClose}) {
     target?AWEl(Ct,{busy,button:'Transfer',onSubmit:async values=>{const result=await action(()=>ie('transfer',{...values,recipient:String(target.public_id),key}));if(result)setReceipt(result);}},
       AWEl('button',{type:'button',className:'sw-staff-back',onClick:()=>{setTarget(null);setKey(crypto.randomUUID());}},'‹ Back'),
       AWEl('section',{className:'aw-transfer-target'},AWEl('header',null,AWEl('span',{className:'aw-avatar'},AWEl(AWIcon,{name:'agent',size:18})),AWEl('strong',null,target.username)),AWEl(SRFields,{grid:true,rows:[['Username',target.username],['Currency','ETB']]}),AWEl('span',{className:'aw-sr-only'},'Player ID '+target.public_id)),
-      AWEl(Ne,{label:'Amount (Br) *',name:'amount',type:'number',min:'0.01',step:'0.01',required:true,placeholder:'Enter Amount'}),
+      AWEl(Ne,{label:'Amount *',name:'amount',type:'number',min:'0.01',step:'0.01',required:true,placeholder:'Enter Amount'}),
       AWEl(Ne,{label:'Notes'},AWEl('textarea',{name:'notes',placeholder:'Enter Notes'})),AWEl('input',{type:'hidden',name:'funding',value:'balance'}),
       AWEl('button',{type:'button',className:'cancel-link',onClick:onClose},'Cancel')):
     AWEl(Ct,{button:'Find',busy:finding,onSubmit:find},
@@ -295,9 +312,9 @@ export function AWTransactions({user}) {
   const columns=[AWColumn('group','Transaction Group Id',row=>row.group_id,{required:true,copy:true}),AWColumn('date','Date',row=>AWDisplayDate(row.created_at),{sortValue:row=>row.created_at}),
     AWColumn('amount','Amount (Br)',row=>AWMoney(row.amount),{sortValue:row=>row.amount}),AWColumn('type','Transaction Type',row=>(options.data?.kinds||[]).find(option=>option.id===row.kind)?.label||SRTransactionLabel(row)),
     AWColumn('participants','Participants',row=>row.participant_count,{render:row=>AWEl('button',{type:'button',className:'aw-participants',onClick:()=>setSelected(row.id)},row.participant_count!=null?row.participant_count+' Participants':'Participants')})];
-  return AWEl(m.Fragment,null,AWEl(AWTable,{name:'User Transactions',columns,rows:Array.isArray(load.data)?load.data:[],query,setQuery,onRefresh:load.reload,loading:load.loading,error:load.error,onOpen:row=>setSelected(row.id),
-    beforeRows:AWEl(SRRange,{from:filters.from?.replace('T',' '),to:filters.to?.replace('T',' '),onClick:()=>setDate(true)}),
-    totals:rows=>[['Transactions',rows.length],['Movement Amount',AWMoney(AWSum(rows,'amount'))+' ETB']],tools:AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters',onClick:()=>setFilter(true)},AWEl(AWIcon,{name:'filter',size:19}))}),
+  return AWEl(m.Fragment,null,AWEl(AWTable,{name:'User Transactions',toolbarInPanel:false,searchPlaceholder:'Transaction Group Id',columns,rows:Array.isArray(load.data)?load.data:[],query,setQuery,onRefresh:load.reload,loading:load.loading,error:load.error,onOpen:row=>setSelected(row.id),
+    toolbarExtra:AWEl(SRRange,{from:filters.from?.replace('T',' '),to:filters.to?.replace('T',' '),onClick:()=>setDate(true)}),
+    totals:rows=>[['Transactions',rows.length],['Movement Amount',AWMoney(AWSum(rows,'amount'))+' ETB']],tools:AWEl(AWFilterButton,{filters,expanded:showFilter,onClick:()=>setFilter(true)})}),
     showFilter&&AWEl(AWTransactionFilters,{value:filters,options:options.data,onApply:setFilters,onClose:()=>setFilter(false)}),
     showDate&&AWEl(AWFilters,{value:filters,onApply:values=>setFilters(previous=>({...previous,...values})),onClose:()=>setDate(false),fields:[{id:'from',label:'From · Addis Ababa',type:'datetime-local'},{id:'to',label:'To · Addis Ababa',type:'datetime-local'}]}),
     selected&&AWEl(SWStaffTransactionDetail,{id:selected,onClose:()=>setSelected(null)}));
@@ -360,10 +377,10 @@ export function AWReports({type,user,accounts=[],operations={},loading=false,onR
     AWColumn('depositAmount','Deposit Amount',row=>AWMoney(row.deposit_amount),{sortValue:row=>row.deposit_amount}),AWColumn('withdrawalAmount','Withdrawal Amount',row=>AWMoney(row.withdrawal_amount),{sortValue:row=>row.withdrawal_amount})
   ];
   return AWEl(m.Fragment,null,!commission&&!product&&AWEl(SRTabs,{label:'Account type',items:[['agents','Agent'],['players','Player']],value:scope,onChange:value=>{setScope(value);setQuery('');}}),
-    !commission&&AWEl('p',{className:'aw-record-scope'},'Totals cover available records.'+(!product?' Lifetime FTD is unavailable.':'')),
-    AWEl(AWTable,{key:title+scope,name:title,searchPlaceholder:commission?'Commission Plan Name or ID':product?'Product':'Search by '+(scope==='agents'?'Agent':'Player')+' Username or ID',columns,mobileColumns:commission?['name','id','source','sourceAmount','calculated','currency']:['id','username','signups','ftd'],rows:records,query,setQuery,loading:commission?load.loading:loading,error:load.error,onRefresh:commission?load.reload:onRefresh,onOpen:setSelected,
+    AWEl(AWTable,{key:title+scope,name:title,toolbarInPanel:!commission,searchPlaceholder:commission?'Commission Plan Name or ID':product?'Product':(scope==='agents'?'Agent':'Player')+' Username or ID',columns,mobileColumns:commission?['name','id','source','sourceAmount','calculated','currency']:['id','username','signups','ftd'],rows:records,query,setQuery,loading:commission?load.loading:loading,error:load.error,onRefresh:commission?load.reload:onRefresh,onOpen:setSelected,
+      totalsNote:!commission?'Totals cover available records. Unavailable values are shown as —.':undefined,
       totals:items=>commission?[['Calculations',items.length],['Calculated Amount',AWMoney(AWSum(items,'earned_minor'))]]:product?[['Products',items.length],['Bets',AWMoney(AWSum(items,'bets'))],['Returns',AWMoney(AWSum(items,'returns'))],['GGR',AWMoney(AWSum(items,'ggr'))]]:[['Accounts',items.length],['Deposit Amount',AWMoney(AWSum(items,'deposit_amount'))],['Withdrawal Amount',AWMoney(AWSum(items,'withdrawal_amount'))]],
-      tools:AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters',onClick:()=>setFilter(true)},AWEl(AWIcon,{name:'filter',size:19}))}),
+      tools:AWEl(AWFilterButton,{filters,expanded:showFilter,onClick:()=>setFilter(true)})}),
     showFilter&&AWEl(AWFilters,{value:filters,onApply:setFilters,onClose:()=>setFilter(false),fields:[{id:'from',label:'From · Addis Ababa',type:'date'},{id:'to',label:'To · Addis Ababa',type:'date'}]}),
     selected&&AWEl(commission?AWCommissionDetail:AWPerformanceDetail,{row:{currency:user.currency||'ETB',...selected},scope,onClose:()=>setSelected(null)}));
 }
@@ -376,7 +393,7 @@ export function AWBets({rows=[],history=false,loading=false}) {
   return AWEl(m.Fragment,null,AWEl(SRTabs,{label:'Bet type',items:[['casino',history?'Casino Bets (Aggregated)':'Casino Bets'],['sport','Sport Bets']],value:tab,onChange:setTab}),
     AWEl(AWTable,{name:history?'Bet History':'Real Time Bets',searchPlaceholder:'Player Username or ID',columns,rows:history||query.trim()?records:[],query,setQuery,loading:loading&&(history||Boolean(query.trim())),onOpen:setSelected,emptyMessage:history?'No Data Found':'Enter player username/ID in order to find bets.',
       totals:history?items=>[['Currency','ETB'],['Bets',items.length],['Amount',AWMoney(AWSum(items,'bet'))],['Win Amount',AWMoney(AWSum(items,'payout'))],['GGR',AWMoney(AWSum(items,'bet')-AWSum(items,'payout'))]]:undefined,
-      tools:AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters',onClick:()=>setFilter(true)},AWEl(AWIcon,{name:'filter',size:19}))}),
+      tools:AWEl(AWFilterButton,{filters,expanded:showFilter,onClick:()=>setFilter(true)})}),
     showFilter&&AWEl(AWFilters,{value:filters,onApply:setFilters,onClose:()=>setFilter(false),fields:[{id:'from',label:'From · Addis Ababa',type:'date'},{id:'to',label:'To · Addis Ababa',type:'date'}]}),selected&&AWEl(AWRecordDetail,{columns,row:selected,onClose:()=>setSelected(null)}));
 }
 
@@ -498,7 +515,7 @@ export function AWApp({user,busy,action,logout,notice}) {
 }
 
 export function patchAgentWorkspace(source) {
-  const marker='/*agent-zplay-dashboard-20261208-r14*/';
+  const marker='/*agent-zplay-dashboard-20261208-r15*/';
   if(source.includes(marker))return source;
   if(!source.includes('/*superwin-staff-agent-20261206-r6*/'))throw Error('AGENT_WORKSPACE_BASE_CHANGED');
   const root='Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,';
@@ -510,7 +527,7 @@ export function patchAgentWorkspace(source) {
   const start=source.indexOf('function SWStaffApp('),end=source.indexOf('\nfunction ',start+20);
   if(start<0||end<start)throw Error('AGENT_WORKSPACE_APP_CHANGED');
   source=source.slice(0,start)+'function SWStaffApp(props){return AWEl(AWApp,props);}\n'+source.slice(end);
-  const functions=[...accountConfigLiveHelpers,...Object.values(livePermissions).filter(value=>typeof value==='function'),...accountPresentationHelpers,...Object.values(productPresentation).filter(value=>typeof value==='function'),...Object.values(paymentPresentation).filter(value=>typeof value==='function'),AWEl,AWLogo,AWIcon,AWProfileMenu,AWNetwork,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWLoading,AWEmpty,AWPermissionGroups,AWPermissionEntries,AWPermissionIcon,AWPermissions,AWTable,AWFilters,AWTransactionQuery,AWTransactionFilters,AWAccountWallet,AWAccounts,AWRecordDetail,AWTransferToPlayer,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
+  const functions=[...accountConfigLiveHelpers,...Object.values(livePermissions).filter(value=>typeof value==='function'),...accountPresentationHelpers,...Object.values(productPresentation).filter(value=>typeof value==='function'),...Object.values(paymentPresentation).filter(value=>typeof value==='function'),AWEl,AWLogo,AWIcon,AWProfileMenu,AWNetwork,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWLoading,AWEmpty,AWPermissionGroups,AWPermissionEntries,AWPermissionIcon,AWPermissions,AWFilterCount,AWFilterButton,AWTable,AWFilters,AWTransactionQuery,AWTransactionFilters,AWAccountWallet,AWAccounts,AWRecordDetail,AWTransferToPlayer,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
   return source+'\nconst AW_NATIVE_ICONS='+JSON.stringify(AW_NATIVE_ICONS)+';\nconst AW_ZPLAY_LOGO='+JSON.stringify(AW_ZPLAY_LOGO)+';\nconst AW_SEARCH_ARTWORK='+JSON.stringify(AW_SEARCH_ARTWORK)+';\nconst AW_NODATA_ARTWORK='+JSON.stringify(AW_NODATA_ARTWORK)+';\n'+[...new Set(functions)].map(fn=>fn.toString()).join('\n')+'\n'+marker;
 }
 

@@ -121,9 +121,59 @@ export function AWAccountSessionColumns() {
   ];
 }
 
+// These controls only narrow records already returned by account-detail.
+// Session identifiers keep the same masking as the visible table.
+export function AWAccountRecordValue(row,tab,field) {
+  if(field==='record_id')return tab==='Sessions'?AWAccountSessionId(row.id):row.id;
+  if(field==='date')return tab==='Commission Plans'?row.next_calculation_at:row.created_at;
+  if(field==='kind')return SRTransactionLabel(row);
+  if(field==='state')return AWAccountState(row);
+  if(field==='source')return row.basis;
+  if(field==='income')return row.income_type;
+  if(field==='ip')return row.ip||row.login_ip;
+  return row[field];
+}
+
+export function AWAccountRecordFilterFields(tab,rows=[],filters={}) {
+  if(!['Wallets','Commission Plans','Sessions'].includes(tab))return [];
+  const fields=[],known=value=>value!==undefined&&value!==null&&value!==''&&value!=='—';
+  function textField(id,label) {
+    if(filters[id]||rows.some(row=>known(AWAccountRecordValue(row,tab,id))))fields.push({id,label});
+  }
+  function optionField(id,label) {
+    const values=[...new Set(rows.map(row=>AWAccountRecordValue(row,tab,id)).filter(known).map(String))];
+    if(filters[id]&&!values.includes(String(filters[id])))values.push(String(filters[id]));
+    if(values.length)fields.push({id,label,options:[['','All'],...values.sort((a,b)=>a.localeCompare(b)).map(value=>[value,value])]});
+  }
+  if(tab==='Wallets') {textField('record_id','Transaction ID');optionField('kind','Transaction Type');}
+  if(tab==='Commission Plans') {optionField('state','State');optionField('source','Source');optionField('income','Income Type');}
+  if(tab==='Sessions') {textField('record_id','Session Id');textField('ip','Login IP');optionField('country','Country');}
+  if(filters.from||filters.to||rows.some(row=>Number.isFinite(Date.parse(AWAccountRecordValue(row,tab,'date')||'')))) {
+    fields.push({id:'from',label:'From · Addis Ababa',type:'date'},{id:'to',label:'To · Addis Ababa',type:'date'});
+  }
+  return fields;
+}
+
+export function AWAccountRecordRows(tab,rows=[],filters={}) {
+  return rows.filter(row=>{
+    for(const key of ['record_id','kind','state','source','income','ip','country']) {
+      const wanted=String(filters[key]??'').trim();
+      if(wanted&&String(AWAccountRecordValue(row,tab,key)??'').trim()!==wanted)return false;
+    }
+    if(filters.from||filters.to) {
+      const timestamp=Date.parse(AWAccountRecordValue(row,tab,'date')||'');
+      if(!Number.isFinite(timestamp))return false;
+      const day=new Date(timestamp+10800000).toISOString().slice(0,10);
+      if(filters.from&&day<filters.from||filters.to&&day>filters.to)return false;
+    }
+    return true;
+  });
+}
+
 
 export function AWAccount({account,user,action,busy,onBack}) {
   const load=AWUseLoad('account-detail?id='+encodeURIComponent(account.id)),[tab,setTab]=m.useState('General'),[selected,setSelected]=m.useState(null),data=load.data;
+  const [queries,setQueries]=m.useState({}),[tabFilters,setTabFilters]=m.useState({}),[searchOpen,setSearchOpen]=m.useState(false),[showFilter,setFilter]=m.useState(false),searchInput=m.useRef(null);
   const tabs=['General','Wallets','Commission Plans','Limits','Permissions And Groups','Additional Accesses','Sessions','Payments'];
   const wallets=[
     AWColumn('id','Transaction ID',row=>row.id,{required:true,copy:true}),
@@ -135,22 +185,30 @@ export function AWAccount({account,user,action,busy,onBack}) {
   ];
   const plans=AWAccountPlanColumns(),sessions=AWAccountSessionColumns();
   const planDetails=['name','income','currency','state','next','source','direction','period','online','retail'].map(id=>plans.find(column=>column.id===id));
+  const recordTab=['Wallets','Commission Plans','Sessions'].includes(tab),records=(tab==='Wallets'?data?.ledger:tab==='Commission Plans'?data?.commissions:tab==='Sessions'?data?.sessions:null)||[];
+  const query=queries[tab]||'',filters=tabFilters[tab]||{},filterFields=AWAccountRecordFilterFields(tab,records,filters),filteredRows=AWAccountRecordRows(tab,records,filters);
+  const setQuery=value=>setQueries(previous=>({...previous,[tab]:value}));
+  const filterControl=filterFields.length?AWEl(AWFilterButton,{filters,onClick:()=>setFilter(true),expanded:showFilter}):null;
+  const searchPlaceholder=tab==='Wallets'?'Search transactions':tab==='Commission Plans'?'Search commission plans':'Search sessions';
   return AWEl('section',{className:'aw-account aw-account-reference'},
     AWEl('header',{className:'aw-account-heading'},
-      AWEl('button',{type:'button','aria-label':'Back to accounts',onClick:onBack},'‹'),AWEl('h1',null,data?.user.username||account.username)),
-    AWEl(SRTabs,{label:'Account details',items:tabs.map(value=>[value,value]),value:tab,onChange:value=>{setTab(value);setSelected(null);}}),
+      AWEl('button',{type:'button','aria-label':'Back to accounts',onClick:onBack},'‹'),AWEl('h1',null,data?.user.username||account.username),
+      recordTab&&AWEl('div',{className:'aw-tools aw-account-record-tools'},filterControl,AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Toggle search account '+tab,'aria-expanded':searchOpen,'aria-pressed':Boolean(query.trim()),onClick:()=>{setSearchOpen(value=>!value);if(!searchOpen)requestAnimationFrame(()=>searchInput.current?.focus({preventScroll:true}));}},AWEl(AWIcon,{name:'search',size:22})))),
+    recordTab&&searchOpen&&AWEl('label',{className:'aw-account-record-search'},AWEl(AWIcon,{name:'search',size:20}),AWEl('input',{ref:searchInput,type:'search',value:query,placeholder:searchPlaceholder,'aria-label':'Search account '+tab,autoComplete:'off',onChange:event=>setQuery(event.target.value)})),
+    AWEl(SRTabs,{label:'Account details',items:tabs.map(value=>[value,value]),value:tab,onChange:value=>{setTab(value);setSelected(null);setFilter(false);setSearchOpen(false);}}),
     load.error&&AWEl('p',{role:'alert',className:'aw-error'},load.error),load.loading&&!data&&AWEl(AWLoading,{label:'Loading account'}),
     data&&tab==='General'&&AWEl(AWAccountGeneral,{detail:data,account,user,action,busy,onSaved:load.reload}),
-    data&&tab==='Wallets'&&AWEl(AWTable,{name:'Wallets',columns:wallets,mobileColumns:['id','date','amount','kind','username'],rows:data.ledger||[],onOpen:row=>setSelected({kind:'transaction',row}),onRefresh:load.reload}),
-    data&&tab==='Commission Plans'&&AWEl(AWTable,{name:'Commission Plans',columns:plans,mobileColumns:['name','income','currency','source','state','direction','next','online','retail'],rows:data.commissions||[],onOpen:row=>setSelected({kind:'plan',row}),onRefresh:load.reload}),
+    data&&tab==='Wallets'&&AWEl(AWTable,{key:tab,name:'Wallets',columns:wallets,mobileColumns:['id','date','amount','kind','username'],rows:filteredRows,query,setQuery,searchPlaceholder,tools:filterControl,onOpen:row=>setSelected({kind:'transaction',row}),onRefresh:load.reload}),
+    data&&tab==='Commission Plans'&&AWEl(AWTable,{key:tab,name:'Commission Plans',columns:plans,mobileColumns:['name','income','currency','source','state','direction','next','online','retail'],rows:filteredRows,query,setQuery,searchPlaceholder,tools:filterControl,onOpen:row=>setSelected({kind:'plan',row}),onRefresh:load.reload}),
     data&&tab==='Limits'&&AWEl(AWAccountLimits,{detail:data,user,action,busy,onSaved:load.reload}),
     data&&['Permissions And Groups','Additional Accesses'].includes(tab)&&AWEl('div',{className:'aw-config-panel'},AWEl(AWAccountAccess,{additional:tab==='Additional Accesses',detail:data,user,action,busy,onSaved:load.reload})),
-    data&&tab==='Sessions'&&AWEl(AWTable,{name:'Sessions',columns:sessions,mobileColumns:['id','start','end','duration','ip','country'],rows:data.sessions||[],onOpen:row=>setSelected({kind:'session',row}),onRefresh:load.reload}),
+    data&&tab==='Sessions'&&AWEl(AWTable,{key:tab,name:'Sessions',columns:sessions,mobileColumns:['id','start','end','duration','ip','country'],rows:filteredRows,query,setQuery,searchPlaceholder,tools:filterControl,onOpen:row=>setSelected({kind:'session',row}),onRefresh:load.reload}),
     data&&tab==='Payments'&&AWEl(AWPaymentInfo,{account:data.user,user,action,busy}),
+    showFilter&&recordTab&&filterFields.length>0&&AWEl(AWFilters,{fields:filterFields,value:filters,onApply:values=>setTabFilters(previous=>({...previous,[tab]:values})),onClose:()=>setFilter(false)}),
     selected?.kind==='transaction'&&AWEl(SWStaffTransactionDetail,{id:selected.row.id,onClose:()=>setSelected(null)}),
     selected?.kind==='plan'&&AWEl(AWRecordDetail,{columns:planDetails,row:selected.row,onClose:()=>setSelected(null)}),
     selected?.kind==='session'&&AWEl(AWRecordDetail,{columns:sessions,row:selected.row,onClose:()=>setSelected(null)})
   );
 }
 
-export const accountPresentationHelpers=[AWAccountMoney,AWAccountState,AWAccountProviderCount,AWAccountSessionId,AWAccountSessionDuration,AWAccountPreview,AWAccountGeneral,AWAccountPlanColumns,AWAccountSessionColumns,AWAccountLimits,AWAccount];
+export const accountPresentationHelpers=[AWAccountMoney,AWAccountState,AWAccountProviderCount,AWAccountSessionId,AWAccountSessionDuration,AWAccountPreview,AWAccountGeneral,AWAccountPlanColumns,AWAccountSessionColumns,AWAccountRecordValue,AWAccountRecordFilterFields,AWAccountRecordRows,AWAccountLimits,AWAccount];

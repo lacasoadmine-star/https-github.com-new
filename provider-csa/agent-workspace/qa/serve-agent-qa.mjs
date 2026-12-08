@@ -4,6 +4,7 @@ import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {patchAgentWorkspace} from '../ui.mjs';
 import {workspaceCss} from '../style.mjs';
+import {liveReferenceFontAssets} from '../reference-assets.mjs';
 const baseline=resolve(process.env.AGENT_BASELINE_DIR||'agent-baseline');
 const fromBaseline=name=>import(pathToFileURL(join(baseline,name)));
 const [{staffAgentCss,staffMotionCss,staffDetailCss},{agentReferenceCss,compactReferenceCss},{mobileWorkflowCss},{staffRecordsCss}]=await Promise.all([
@@ -27,9 +28,12 @@ const rounds=[{id:'qa-round-1',user_id:'fixture-player',username:'QA_Player',pub
 const calls=[];
 export const server=createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost:4183');
+  const font=Object.values(liveReferenceFontAssets).find(asset=>asset.path===url.pathname);
+  if(font){res.setHeader('content-type',font.contentType);return res.end(Buffer.from(font.base64,'base64'));}
   if(url.pathname==='/__qa_layout'){
     res.setHeader('content-type','text/html');
-    return res.end('<!doctype html><title>Isolated Agent layout checks</title><style>body{margin:16px;font:14px Arial;display:flex;gap:20px;align-items:start}section{flex:none}iframe{border:1px solid #bbb;height:780px}</style>'+[360,390,430].map(width=>'<section><h1>'+width+' px</h1><iframe title="Agent '+width+' px" src="/?qa-role=owner" style="width:'+width+'px"></iframe></section>').join(''));
+    const page=encodeURIComponent(url.searchParams.get('page')||'agents');
+    return res.end('<!doctype html><title>Isolated Agent layout checks</title><style>body{margin:16px;font:14px Arial;display:flex;gap:20px;align-items:start}section{flex:none}iframe{border:1px solid #bbb;height:780px}</style>'+[360,390,430].map(width=>'<section><h1>'+width+' px</h1><iframe title="Agent '+width+' px" src="/?qa-role=agent#page='+page+'" style="width:'+width+'px"></iframe></section>').join(''));
   }
   if(url.pathname==='/__qa_calls'){res.setHeader('content-type','application/json');return res.end(JSON.stringify(calls));}
   if(url.pathname==='/'){

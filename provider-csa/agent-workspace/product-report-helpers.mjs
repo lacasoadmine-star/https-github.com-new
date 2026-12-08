@@ -122,11 +122,10 @@ export function AWProductReport({user,accounts=[],operations={},loading=false,on
   const columns=[AWColumn('id',scope==='agents'?'Agent ID':'Player ID',row=>row.public_id,{required:true,copy:true}),AWColumn('username',scope==='agents'?'Agent Username':'Player Username',row=>row.username,{required:true}),...(scope==='agents'?[AWColumn('level','Agent Level',row=>row.level??row.agent_level,{render:row=>AWEl(AWReportLevel,{value:row.level??row.agent_level})})]:[]),AWColumn('registration','Registration Date',row=>AWDisplayDate(row.created_at))];
   const totalsLabels=['Currency','Sport Turnover','Sport GGR','Sport NGR','Casino Turnover','Casino GGR'];
   return AWEl('section',{className:'aw-product-report'},
-    AWEl(AWTable,{key:scope,name:'Product Report',searchPlaceholder:'Search by '+(scope==='agents'?'Agent':'Player')+' Username or ID',columns,mobileColumns:columns.map(column=>column.id),rows,query,setQuery,loading,onRefresh,onView:setSelected,
+    AWEl(AWTable,{key:scope,name:'Product Report',searchPlaceholder:(scope==='agents'?'Agent':'Player')+' Username or ID',columns,mobileColumns:columns.map(column=>column.id),rows,query,setQuery,loading,onRefresh,onView:setSelected,
       beforeRows:AWEl(SRTabs,{label:'Account type',items:[['agents','Agent'],['players','Player']],value:scope,onChange:value=>{setScope(value);setQuery('');setSelected(null);}}),
-      totals:items=>AWProductMetricRows(AWProductTotals(items)).filter(([label])=>totalsLabels.includes(label)),
-      tools:AWEl('button',{type:'button',className:'aw-icon-button','aria-label':'Filters','aria-expanded':showFilter,onClick:()=>setFilter(true)},AWEl(AWIcon,{name:'filter',size:19}))}),
-    AWEl('p',{className:'aw-record-scope'},'Totals cover available records. Unavailable values are shown as —.'),
+      totals:items=>AWProductMetricRows(AWProductTotals(items)).filter(([label])=>totalsLabels.includes(label)),totalsNote:'Totals cover available records. Unavailable values are shown as —.',
+      tools:AWEl(AWFilterButton,{filters,expanded:showFilter,onClick:()=>setFilter(true)})}),
     showFilter&&AWEl(AWFilters,{value:filters,onApply:setFilters,onClose:()=>setFilter(false),fields:[{id:'from',label:'From · Addis Ababa',type:'date'},{id:'to',label:'To · Addis Ababa',type:'date'}]}),
     selected&&AWEl(AWProductDetail,{row:selected,scope,onClose:()=>setSelected(null)}));
 }
