@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r8';
+export const SERVICES_REVISION='superwin-services-20261208-r9';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -7,6 +7,9 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
  const btn=(text,handler,cls='')=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',handler);return b;};
  const link=(text,url,cls='')=>{const a=el('a',cls,text);a.href=url;if(url.startsWith('https://t.me/')){a.target='_blank';a.rel='noopener noreferrer';}return a;};
  const style=el('link');style.rel='stylesheet';style.href='/csa-assets-r3/player-services.css?v='+SERVICES_REVISION;doc.head.append(style);
+ if(!doc.querySelector('link[rel="canonical"]')){const canonical=el('link');canonical.rel='canonical';canonical.href='https://superwinn.net/';doc.head.append(canonical);}
+ for(const [attribute,name,content]of [['property','og:site_name','Superwin'],['name','description','Superwin games, Player account, ETB wallet and support.']])if(!doc.querySelector('meta['+attribute+'="'+name+'"]')){const meta=el('meta');meta.setAttribute(attribute,name);meta.content=content;doc.head.append(meta);}
+ if(![...doc.querySelectorAll('script[type="application/ld+json"]')].some(node=>/"@type"\s*:\s*"WebSite"/.test(node.textContent))){const schema=el('script');schema.type='application/ld+json';schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Superwin',url:'https://superwinn.net/'});doc.head.append(schema);}
  let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en',paymentIntentHandled=false;
  const conversation=[];
  function close(){generation++;abort?.abort();abort=null;const wasOpen=Boolean(dialog);if(dialog){dialog.close?.();dialog.remove();dialog=null;}if(wasOpen)opener?.focus({preventScroll:true});opener=null;}

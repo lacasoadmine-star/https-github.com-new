@@ -19,6 +19,7 @@ test('reference taps reuse one passive cashback bar and open support without ext
  d.querySelector('.sw-quick-withdraw').click();await new Promise(resolve=>setTimeout(resolve,100));assert.equal(depositNavigation,1);assert.equal(withdrawNavigation,1);assert.equal(d.querySelector('dialog'),null);assert.equal(writes,1);
  assert.equal(d.querySelector('.csa-home-telegram').href,'https://t.me/SuperwinSupport_bot');assert.equal(d.querySelectorAll('.sw-support-footer').length,1);
  assert.deepEqual([...d.querySelectorAll('.sw-telegram-chips span')].map(n=>n.textContent),['Deposit','Password','Bonuses','Promos']);
+ assert.equal(d.querySelectorAll('link[rel="canonical"]').length,1);assert.equal(d.querySelector('meta[property="og:site_name"]').content,'Superwin');assert.equal(JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent).name,'Superwin');
  assert.ok(!servicesCss.includes('restored-catalog-grid'));assert.ok(!servicesCss.includes('.csa-catalogue{display:block'));assert.match(servicesCss,/\.csa-catalogue\{display:none!important/);assert.match(servicesCss,/height:100dvh/);assert.equal(money('90071992547409931'),'900,719,925,474,099.31 ETB');
  service.dispose();w.close();
 });
@@ -30,7 +31,7 @@ test('wrapper preserves games, financial APIs, Agent HTML, sessions and private 
  for(const portal of ['player','agent']){
   const script=portal==='player'?'/zplay-player-20261119-play-now-r1/player-app.mjs':'/assets/agent-reference-v2134.js';const html='<html><head><title>Superwin</title><script src="'+script+'"></script></head><body><div id="root"></div></body></html>';
   const result=await installPlayerServices({fetch:async()=>new Response(html,{headers:{'content-type':'text/html','content-security-policy':"script-src 'self'",'set-cookie':'original','cache-control':'private, no-store'}})},'client').fetch(new Request('https://superwinn.net/_csa/presentation?path=/',{method:'POST',body:html}),{},{});
-  assert.equal(result.headers.get('set-cookie'),'original');assert.equal(result.headers.get('content-security-policy'),"script-src 'self'");assert.equal(result.headers.get('cache-control'),'private, no-store');const body=await result.text();if(portal==='player'){assert.match(body,/player-services.mjs/);assert.ok(body.includes('?v='+SERVICES_REVISION));assert.equal(result.headers.get('x-superwin-services'),SERVICES_REVISION);}else assert.equal(body,html);
+  assert.equal(result.headers.get('set-cookie'),'original');assert.equal(result.headers.get('content-security-policy'),"script-src 'self'");assert.equal(result.headers.get('cache-control'),'private, no-store');const body=await result.text();if(portal==='player'){assert.match(body,/player-services.mjs/);assert.ok(body.includes('?v='+SERVICES_REVISION));assert.equal(result.headers.get('x-superwin-services'),SERVICES_REVISION);assert.ok(body.includes('"@type":"WebSite","name":"Superwin"'));assert.equal(body.match(/rel="canonical"/g).length,1);}else assert.equal(body,html);
  }
 });
 test('explicit Telegram withdrawal link follows the native control once without submitting money',async()=>{
