@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r14';
+export const SERVICES_REVISION='superwin-services-20261208-r15';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -11,6 +11,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
  for(const [attribute,name,content]of [['property','og:site_name','Superwin'],['name','description','Superwin games, Player account, ETB wallet and support.']])if(!doc.querySelector('meta['+attribute+'="'+name+'"]')){const meta=el('meta');meta.setAttribute(attribute,name);meta.content=content;doc.head.append(meta);}
  if(![...doc.querySelectorAll('script[type="application/ld+json"]')].some(node=>/"@type"\s*:\s*"WebSite"/.test(node.textContent))){const schema=el('script');schema.type='application/ld+json';schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Superwin',url:'https://superwinn.net/'});doc.head.append(schema);}
  let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en',authIntentHandled=false,paymentIntentHandled=false,paymentLogin=null,openingDeposit=false,disposed=false;
+ const startupQuery=new URLSearchParams(win.location.search);
  const conversation=[];
  function close(){generation++;abort?.abort();abort=null;const wasOpen=Boolean(dialog);if(dialog){dialog.close?.();dialog.remove();dialog=null;}if(wasOpen)opener?.focus({preventScroll:true});opener=null;}
  function openPayment(kind){
@@ -76,7 +77,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
    }
   }
   if(!authIntentHandled&&header){
-   const intent=new URLSearchParams(win.location.search).get('auth');
+   const intent=startupQuery.get('auth');
    if(intent==='login'||intent==='register'){
     if(header.classList.contains('signed-in-header'))authIntentHandled=true;
     else{
@@ -112,7 +113,24 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
     else{paymentLogin.resuming=true;const seq=paymentSequence;win.requestAnimationFrame(()=>{if(!paymentLogin||paymentLogin.seq!==seq||seq!==paymentSequence)return;paymentLogin=null;if(doc.querySelector('.player-header.signed-in-header')&&!doc.querySelector('.player-dialog:is(.dialog-login,.dialog-register) .auth-form'))openPayment('withdraw');});}
    }
   }
-  if(!paymentIntentHandled&&new URLSearchParams(win.location.search).get('payment')==='withdraw'&&doc.querySelector('.bottom-nav')){paymentIntentHandled=true;openPayment('withdraw');}
+  if(!paymentIntentHandled&&startupQuery.get('payment')==='withdraw'&&doc.querySelector('.bottom-nav')){paymentIntentHandled=true;openPayment('withdraw');}
+  if(header&&win.location.pathname==='/'&&win.history?.replaceState){
+   const current=new URLSearchParams(win.location.search);
+   const known=[...current.keys()].every(key=>['view','auth','payment','signed_out'].includes(key));
+   const authReady=!current.has('auth')||authIntentHandled;
+   const paymentReady=current.get('payment')!=='withdraw'||paymentIntentHandled;
+   if(current.size&&known&&authReady&&paymentReady)win.history.replaceState(win.history.state,'','/'+(win.location.hash||''));
+  }
+  for(const anchor of doc.querySelectorAll('a[href]')){
+   let target;try{target=new URL(anchor.href,win.location.href);}catch{continue;}
+   if(!['nextwin.superwinn.net','play.superwinn.net','www.superwinn.net','superwin-player.apdiy61.workers.dev'].includes(target.hostname))continue;
+   if(target.protocol!=='https:')continue;
+   target.hostname='superwinn.net';target.port='';
+   if(target.pathname==='/'){if(target.searchParams.get('view')==='games')target.searchParams.delete('view');target.searchParams.delete('signed_out');}
+   anchor.href=target.href;
+   if(/^(?:https?:\/\/)?(?:nextwin\.superwinn\.net|play\.superwinn\.net|www\.superwinn\.net|superwin-player\.apdiy61\.workers\.dev)(?:[/?#]|$)/i.test(anchor.textContent.trim()))anchor.textContent='Superwin';
+  }
+
  }
  const observer=new win.MutationObserver(()=>{if(!disposed&&!scheduled){scheduled=true;win.requestAnimationFrame(mount);}});observer.observe(doc.body,{childList:true,subtree:true});
  const paymentClick=event=>{

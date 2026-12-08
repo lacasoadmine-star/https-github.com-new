@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "miniflare": "^4.20260730.0"
+  },
+  "name": "superwin-canonical-player",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test worker.test.mjs",
+    "test:runtime": "node --test runtime.test.mjs"
+  }
+}

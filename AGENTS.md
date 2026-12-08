@@ -1,3 +1,9 @@
+# Current Player address — 8 December 2026
+
+Latest owner instruction consolidates public Player navigation on https://superwinn.net/ with brand/title Superwin. The nextwin, play and www aliases are entry redirects, while Agent stays separate on agentsystem.superwinn.net. Keep existing phone/password registration, server roles, signed companion cookies, account records, persistent sessions, ETB wallet and every provider game unchanged. Never rename underlying Worker identifiers or recreate existing namespaces merely to change the public URL. The canonical entry router and encrypted, one-use browser session transfer live in integrations/canonical-player; its route plan and release verification describe exact activation and rollback. Keep the router encryption secret outside source control. Preserve financial callback paths and original request bodies. Older deployment notes below are historical and do not override this directive.
+
+---
+
 # Current player, agent, payment and support deployment
 
 Public Player and Telegram Mini App use https://nextwin.superwinn.net/?view=games. The long superwin-player.apdiy61.workers.dev dashboard documents return HTTP 410. Machine endpoints still serve the existing provider integrations. The human support chat is @Nextwinsupportofficail. The player bot is @NEXTwinbet_both_24_7_bot.

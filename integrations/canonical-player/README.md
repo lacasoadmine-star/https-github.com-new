@@ -1,0 +1,17 @@
+# Superwin: one Player address
+
+Public Player address: https://superwinn.net/. Agent sign-in stays on https://agentsystem.superwinn.net/.
+
+The entry router sends browser navigation from nextwin, play and www aliases to the canonical Player host. Default Games and signed-out entry parameters are removed. Other page intents (Deposit, Withdrawal, profile, history and registration) survive until the original frontend consumes them; the client then replaces the displayed entry URL without reloading the dashboard. Existing Player URL labels and obsolete worker links point to the canonical site. Game document titles use Superwin; studio frames and game logic remain unchanged.
+
+Existing signed-in alias browsers use a short encrypted transfer. The canonical host issues an HttpOnly browser proof; only an authenticated active Player can attach server-confirmed session cookies. AES-GCM binds the sealed payload to its source, destination and intent. A dedicated SQLite-backed Durable Object atomically consumes each transfer once. Cookies are not placed in URLs, JavaScript, plaintext storage, logs or source control. Each tab has its own proof. A copied callback URL without that browser proof is refused. Transfer state expires within two minutes, attached credentials within one minute; alarms remove ciphertext. Existing canonical Player sessions take precedence for ordinary navigation. A concurrent different-account sign-in is never overwritten. No Agent/Owner identity can be imported into Player.
+
+An explicit old-alias POST Play is handed to the canonical same-origin native POST form, preserving its exact real-play choice. A GET cannot authorize automatic Play. APIs, financial callbacks, ledger actions and static fetches retain their original request object and response. Only game-document title presentation is rewritten. No account, password, balance, original Worker identifier or original Durable Object namespace is changed.
+
+The new Worker binds PLAYER to the original superwin-player, HANDOFFS to a new PlayerHandoff class, and an independently generated HANDOFF_ENCRYPTION_KEY secret. Keep that secret outside git and inherit it on code updates. Disable invocation logging and redact query strings for this router. No existing monitoring or protection is disabled.
+
+route-plan.json contains the exact six route changes, the new handoff prefix, the 37 protected routes and the original Worker deployment baseline. Activation requires source persistence, module/binding readback, router health, and a harmless anonymous handoff check before the six existing routes change. Rollback restores only those six script assignments; the original Player, Agent, Provider and wallet implementations stay intact. The handoff prefix can remain for in-flight transfers until they expire.
+
+Validation: 16 routing/security/crypto tests; two tests using the actual Workers runtime and SQLite Durable Objects (including 30 concurrent redemption requests); 15 native Player auth/payment navigation tests; 13 original role/cookie checks; nine backend tests using disposable SQLite and no network; all three frontend builds. These fixtures do not establish paid gameplay for every catalog title. Production evidence follows activation.
+
+Run `npm ci`, `npm test` and `npm run test:runtime` here. The focused Node tests run without any service credentials. Local runtime tests use an isolated native-service fixture and ephemeral SQLite storage; they never connect to production accounts or money.
