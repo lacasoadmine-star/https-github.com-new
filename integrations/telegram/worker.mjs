@@ -36,7 +36,7 @@ const commands=[
 const S={
  so:{
   transactions:'Diiwaanka lacagaha iyo cashback-ka ka eeg History adigoo galay akoonka Player-ka. Lacag pending ah lama xaqiijin.',
-  cashback:'5% daily cashback waxaa loogu talagalay agents-ka u qalma oo keliya, waxaana go’aamiya maamulka Agent System-ka. Bot-ku lacag ma diro, ma ansixiyo, mana diido.',
+  cashback:'5% daily cashback waxaa loogu talagalay players-ka u qalma. Shuruudaha iyo lacagta dhab ahaan lagu daray ka eeg History gudaha akoonka Player-ka. Support-ku lacag ma diro mana ansixiyo.',
   start:'Ku soo dhowow Superwin Support. Ciyaaraha, akoonka, lacag-dhigista iyo lacag-bixinta waxaad ka geli kartaa website-ka rasmiga ah. Ha noo soo dirin password, PIN, OTP ama xogta lacag-bixinta.',
   help:'Adeegga Superwin Support: /games, /deposit, /withdraw, /account, /balance, /support, /language, /faq, /status, /security, iyo /ai oo su’aal lagu daray. Akoonnada iyo lacagaha waxaa maamula website-ka rasmiga ah.',
   games:'Dhammaan ciyaaraha Superwin ka fur bogga rasmiga ah.',
@@ -55,7 +55,7 @@ const S={
  },
  en:{
   transactions:'Sign in to Player History to see your own wallet transactions and cashback credits. Pending payments are not confirmed funds.',
-  cashback:'5% daily cashback is for eligible agents only and requires an administrator decision in the Agent System. This bot cannot approve, reject or credit funds.',
+  cashback:'5% daily cashback is available to eligible players under the published terms. Open Player History for verified credits. Support cannot approve, reject or credit funds.',
   start:'Welcome to Superwin Support. Access your Player account, games, deposits and withdrawals through our official website. For general assistance, send a message or use /help. Please do not share passwords, PINs, OTPs or payment credentials.',
   help:'Superwin Support commands: /games, /account, /balance, /deposit, /withdraw, /support, /language, /faq, /status, /security and /ai followed by your question. Account access and transactions are available only on the official Player website.',
   games:'Browse the Superwin game catalogue on our official Player website. Sign in where required to access a game.',

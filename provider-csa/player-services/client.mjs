@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r2';
+export const SERVICES_REVISION='superwin-services-20261208-r4';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -20,6 +20,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
   };follow();
  }
  function open(mode='support',source){
+  if(!['support','transactions','cashback'].includes(mode))mode='support';
   close();opener=source||doc.activeElement;dialog=el('dialog','sw-services-dialog');dialog.setAttribute('aria-label','Superwin support and wallet');
   const heading=el('header','sw-services-heading');heading.append(el('strong','','Superwin'),btn('×',close,'sw-services-close'));heading.lastChild.setAttribute('aria-label','Close support');
   const tabs=el('nav','sw-services-tabs');tabs.setAttribute('aria-label','Support sections');const content=el('div','sw-services-content');
@@ -33,13 +34,12 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
     const messages=el('div','sw-services-messages');messages.setAttribute('aria-live','polite');const form=el('form','sw-services-form'),language=el('select');language.setAttribute('aria-label','Support language');for(const [v,t]of[['en','English'],['so','Af-Soomaali']]){const option=el('option','',t);option.value=v;language.append(option);}const field=el('textarea');field.setAttribute('aria-label','Your question');field.placeholder='Type your question…';field.maxLength=600;field.required=true;const send=btn('Send',()=>{});send.type='submit';
     form.append(language,field,send);form.addEventListener('submit',async event=>{
      event.preventDefault();const question=field.value.trim();if(!question||send.disabled)return;send.disabled=true;messages.append(el('p','sw-services-question',question));field.value='';
-     try{const response=await fetcher('https://superwinn.net/telegram/answer',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({question,language:language.value}),signal:abort.signal});const data=await response.json();if(!response.ok||typeof data.answer!=='string')throw Error();if(request===generation)messages.append(el('p','sw-services-answer',data.answer));}
+     try{const response=await fetcher('https://superwinn.net/telegram/answer',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({question,language:language.value}),signal:abort.signal});const data=await response.json();if(!response.ok||typeof data.answer!=='string')throw Error();if(request===generation){const reply=el('p','sw-services-answer');const pieces=data.answer.split(/(https?:\/\/[^\s)]+)/g);for(const piece of pieces)reply.append(/^https?:\/\//.test(piece)?link('Open Player website','/?view=games'):doc.createTextNode(piece));messages.append(reply);}}
      catch{if(request===generation)messages.append(el('p','sw-services-answer',language.value==='so'?'Hadda jawaab lama heli karo. Taabo Telegram support.':'Please try again shortly, or open Telegram support.'));}
      finally{if(request===generation)send.disabled=false;}
     });content.append(title,note,quick,messages,form);field.focus();return;
    }
-   content.append(el('h2','',section==='cashback'?'5% Agent Cashback':'Your transactions'));
-   if(section==='cashback'){content.append(el('p','','Cashback is for eligible agents only. An authorized administrator makes the accept or reject decision in the Agent System. Support cannot send or approve money.'));return;}
+   content.append(el('h2','',section==='cashback'?'5% Daily Cashback':'Your transactions'));
    const status=el('p','sw-services-muted','Reading your account…');status.setAttribute('role','status');content.append(status);
    try{
     const response=await fetcher('/api/csa/activity?period=day',{credentials:'same-origin',cache:'no-store',signal:abort.signal});
@@ -47,7 +47,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
     if(response.status===401){status.textContent='Sign in to see your own transactions and cashback.';content.append(btn('Login',login,'sw-services-primary'));return;}
     const data=await response.json();if(!response.ok||data.currency!=='ETB'||data.moneyUnit!=='MINOR')throw Error();status.remove();
     if(section==='cashback'){
-     content.append(el('p','',data.cashbackTerms||'Eligible verified net losses are reconciled before cashback is credited.'));
+     content.append(el('p','',typeof data.cashbackTerms==='string'?data.cashbackTerms:'5% daily cashback applies to eligible verified net losses. Terms apply.'));
      const rows=Array.isArray(data.cashback)?data.cashback:[];
      if(!rows.length)content.append(el('p','sw-services-muted','No cashback credit is recorded for this period.'));
      for(const row of rows.slice(0,62)){const item=el('article','sw-services-record');item.append(el('strong','',String(row.day||'')),el('span','',String(row.status||'')),el('b','',money(row.credited_minor)));content.append(item);}
@@ -70,8 +70,8 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
   if(telegram&&telegram.getAttribute('href')!=='https://t.me/SuperwinSupport_bot')telegram.href='https://t.me/SuperwinSupport_bot';
   for(const a of doc.querySelectorAll('footer a')){if(/t\.me\/(?:NEXTwinbet_both_24_7_bot|Nextwinsupportofficail)/i.test(a.href))a.href=/both_24_7_bot/i.test(a.href)?'https://t.me/SuperwinSupport_bot':'https://t.me/SuperWinnerSupport';}
   const wallet=doc.querySelector('.csa-home-wallet');
+  if(wallet&&!doc.getElementById('sw-cashback-bonus')){const section=el('section','sw-home-bonuses');section.id='sw-cashback-bonus';section.append(el('h2','','Bonuses'));const card=btn('',event=>open('cashback',event.currentTarget),'sw-cashback-card');card.append(el('span','sw-cashback-number','5%'),el('strong','','Daily cashback'),el('small','','View details'),el('span','sw-cashback-chevron','›'));section.append(card);wallet.after(section);}
   if(wallet&&!wallet.querySelector('.sw-wallet-subtitle')){const title=wallet.querySelector('strong');title?.append(el('small','sw-wallet-subtitle','Fast & secure payments'));}
-  if(wallet&&!doc.getElementById('sw-cashback-bonus')){const section=el('section','sw-home-bonuses');section.id='sw-cashback-bonus';section.append(el('h2','','Bonuses'));const card=btn('',event=>open('cashback',event.currentTarget),'sw-cashback-card');card.append(el('span','sw-cashback-number','5%'),el('strong','','Agent cashback'),el('small','','Eligible agents · Admin approval'),el('span','sw-cashback-chevron','›'));section.append(card);wallet.after(section);}
  }
  const observer=new win.MutationObserver(()=>{if(!scheduled){scheduled=true;win.requestAnimationFrame(mount);}});observer.observe(doc.body,{childList:true,subtree:true});
  doc.addEventListener('click',event=>{const button=event.target.closest?.('.csa-home-wallet button');if(button&&/^withdraw$/i.test(button.textContent.trim())){event.preventDefault();event.stopImmediatePropagation();openPayment('withdraw');}},true);

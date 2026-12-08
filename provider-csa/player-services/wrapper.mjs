@@ -1,5 +1,5 @@
 import {servicesCss} from './style.mjs';
-const REVISION='superwin-services-20261208-r2';
+const REVISION='superwin-services-20261208-r4';
 export function installPlayerServices(previous,client){return {...previous,async fetch(request,env,ctx){
  const url=new URL(request.url),path=url.pathname;
  if(request.method==='GET'&&['/csa-assets-r3/player-services.mjs','/csa-assets-r3/player-services.css'].includes(path))return new Response(path.endsWith('.mjs')?client+'\ninstallPlayerServices();\n':servicesCss,{headers:{'content-type':path.endsWith('.mjs')?'application/javascript; charset=utf-8':'text/css; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff','x-superwin-services':REVISION}});

@@ -2,7 +2,7 @@
 
 Player presentation adds the existing catalogue grid on Home, a working Withdraw shortcut, the canonical support bot banner, and website support backed by the same private support model as Telegram. Wallet activity is read only from the signed-in canonical API. It never submits deposits, withdrawals, approvals or password actions.
 
-Latest owner policy: cashback is for eligible agents only, with an administrator accept/reject decision. The public cashback panel states that policy and does not show a Player entitlement or submit a credit. Existing recorded history is retained. The private native cashback calculation and settlement implementation has not been recovered or changed in this checkpoint; Agent cashback payments must not be declared completed from this UI.
+Latest correction: 5% daily cashback is for eligible Players, not Agents. The Player panel reads the existing canonical cashback terms and recorded credits; no balance is invented and no credit is submitted by the browser. Staff approval controls stay off the Player dashboard. Existing recorded history is retained. The private native cashback calculation and settlement implementation has not been recovered or changed in this checkpoint; Agent cashback payments must not be declared completed from this UI.
 
 The Agent r6 presentation retains all previous financial form contracts and adds four-field payment lookup. The separately reviewed native lookup installer extends only the existing staff-authorized read query to email and normalized Ethiopian phone numbers; ambiguous matches fail closed. No new finance permission is granted.
 
