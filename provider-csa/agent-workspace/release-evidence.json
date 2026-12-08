@@ -1,0 +1,55 @@
+{
+  "schema": "superwin-agent-workspace-release-v1",
+  "revision": "agent-workspace-20261208-r5",
+  "source_commit": "e564cb4702c1f2f52b04dbd2aafe5bfba2d5d86d",
+  "public_url": "https://agentsystem.superwinn.net/",
+  "deployment": {
+    "id": "bd368c02-5f8a-416a-8d83-4988fea4e415",
+    "version": "c79a6b93-eb1e-48b2-887e-f5bd723c26c7",
+    "percentage": 100
+  },
+  "verification": {
+    "original_modules_retained": 22,
+    "new_modules_verified": 4,
+    "module_mismatches": [],
+    "settings_unchanged": true,
+    "player_unchanged": true,
+    "studio_provider_unchanged": true
+  },
+  "tests": {
+    "focused": 7,
+    "isolated_dom": 86,
+    "frontend_builds": [
+      "player",
+      "agent",
+      "admin"
+    ],
+    "legacy_backend_tests": 9,
+    "production_financial_submissions": 0
+  },
+  "live_read_only_checks": [
+    "Existing Agent session survives publication and page reload",
+    "Agents search, Columns toggle, Filters apply, Totals and expanded wallet show real data",
+    "General, Wallets, Commission Plans, Limits, Permissions And Groups, Additional Accesses, Sessions and Payments open",
+    "Account Payments Configs and EPOS schedule/contact sections open",
+    "Permissions groups expand using actual grants; Network list/tree views open",
+    "Payment Requests and Deposit/Withdrawal History open",
+    "User Transactions and retained transaction participant detail load",
+    "Commission Calculations loads existing accrued records",
+    "Performance Agent/Player tables aggregate actual loaded payments",
+    "Product Report opens without calling unavailable reports endpoint; current Agent round list is empty",
+    "Players Find and Enter call normal authorized lookup and preserve server not-found response",
+    "Real Time Bets and Bet History Casino/Sport tabs open",
+    "Deposit lookup finds a known player; amount form opens without Transfer",
+    "Withdrawal heading corrected; original Player ID, security code and cash confirmation controls preserved",
+    "Notifications All/Unread tabs and Profile General/Format Settings open",
+    "Expanded desktop rail is 256px and main starts at 256px; nested Network navigation works; collapsed rail remains 56px"
+  ],
+  "limitations": [
+    "Live browser role was Agent. Owner controls were checked with isolated fixtures, not a production Owner login.",
+    "Normal account lookup returned Account not found for the tested player while the pre-existing payment-purpose lookup found it. No wider read permissions were granted.",
+    "Report totals cover available scoped records. Lifetime FTD and provider-specific fields absent from source data remain unavailable.",
+    "No deposit, cash settlement, credit, password, account, permission or ledger write was submitted in production QA.",
+    "No claim of paid-game testing, every upstream record, exact Agent-video parity or physical-device frame-rate acceptance."
+  ]
+}
