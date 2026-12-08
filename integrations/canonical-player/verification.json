@@ -1,0 +1,321 @@
+{
+  "date": "2026-12-08",
+  "source_commit": "18cdd840bb1f80d0c4c9826cfcdd1ce7c96d746b",
+  "configuration_plan_commit": "80cf0a4d1688eeb83907ef3c2b39ed46da79eb6f",
+  "canonical": "https://superwinn.net/",
+  "brand": "Superwin",
+  "agent": "https://agentsystem.superwinn.net/",
+  "deployed": true,
+  "deployments": [
+    {
+      "worker": "superwin-player",
+      "deployment": "8a9c9b92-49f3-47fe-8fee-ac7736520eba",
+      "versions": [
+        {
+          "version_id": "47492ca9-9cd4-4926-b597-5f0e2e2100b0",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-agent",
+      "deployment": "666e1494-9825-4b62-a3f7-8e46a695d498",
+      "versions": [
+        {
+          "version_id": "1e1b8fdf-6721-44ff-9ce1-aeb972782186",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-studio-provider",
+      "deployment": "1eb2d04e-6eba-4029-a6b1-9893034e9892",
+      "versions": [
+        {
+          "version_id": "e0025d0c-4f69-46fb-8f94-14410a178d72",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-seo-edge",
+      "deployment": "faa5d421-9d08-4cf8-a280-99cb0b4dc057",
+      "versions": [
+        {
+          "version_id": "8cd832c3-fd6c-49a3-b0c8-eceace0b1977",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-search-entrance-edge",
+      "deployment": "53071e0d-1bf3-4c2f-a13d-18913a4b9015",
+      "versions": [
+        {
+          "version_id": "15148ba4-b2cd-40e3-9726-7b677bdfc49e",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-telegram-support",
+      "deployment": "c5a9f839-16e7-4d78-89fc-0dca17f56682",
+      "versions": [
+        {
+          "version_id": "71f645c9-97ea-4b62-bac7-832f22521b16",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "worker": "superwin-player-canonical",
+      "deployment": "d68a7d89-c5e6-4db7-9231-10c2a08590b2",
+      "versions": [
+        {
+          "version_id": "74ed94ef-0d3d-4645-b8e8-b91f731250e4",
+          "percentage": 100
+        }
+      ]
+    }
+  ],
+  "routes": {
+    "applied": true,
+    "preserved": true,
+    "changes": [
+      {
+        "pattern": "nextwin.superwinn.net/*",
+        "previous": "superwin-player",
+        "next": "superwin-player-canonical"
+      },
+      {
+        "pattern": "play.superwinn.net/*",
+        "previous": "superwin-player",
+        "next": "superwin-player-canonical"
+      },
+      {
+        "pattern": "www.superwinn.net/*",
+        "previous": "superwin-player",
+        "next": "superwin-player-canonical"
+      },
+      {
+        "pattern": "superwinn.net/*",
+        "previous": "superwin-player",
+        "next": "superwin-player-canonical"
+      },
+      {
+        "pattern": "play.superwinn.net/",
+        "previous": "superwin-search-entrance-edge",
+        "next": "superwin-player-canonical"
+      },
+      {
+        "pattern": "nextwin.superwinn.net/",
+        "previous": "superwin-search-entrance-edge",
+        "next": "superwin-player-canonical"
+      }
+    ],
+    "totalRoutes": 44,
+    "protectedRoutes": 37
+  },
+  "module_readback": {
+    "worker": "superwin-studio-provider",
+    "versionId": "e0025d0c-4f69-46fb-8f94-14410a178d72",
+    "number": 113,
+    "sourceCommit": "18cdd840bb1f80d0c4c9826cfcdd1ce7c96d746b",
+    "verified": true,
+    "preservedModules": 31,
+    "totalModules": 32,
+    "bindingsPreserved": true,
+    "runtimePreserved": true,
+    "activeUnchanged": true,
+    "mismatches": [],
+    "changes": [
+      {
+        "name": "player-services/client.mjs",
+        "sha256": "2b49a3589cae8c126f0463f3e0ce99c24b3f1a564ac42e13bb1095027bda7e49"
+      }
+    ],
+    "baselineVersion": "18ebcbc1-e4e8-4473-bd44-77a7d4e52e8d"
+  },
+  "access": {
+    "app_id": "4c6c97f1-4e82-4eae-8a69-31656ad462ca",
+    "added_destination": "www.superwinn.net",
+    "existing_public_policy_unchanged": true,
+    "other_settings_unchanged": true,
+    "other_applications_preserved": [
+      {
+        "id": "545ed52c-0619-40e2-b4cb-a8ac1c1e82f3",
+        "unchanged": true
+      },
+      {
+        "id": "bbca1843-9af0-4b82-8244-6d60d5500a15",
+        "unchanged": true
+      },
+      {
+        "id": "62bcc805-aefe-4f04-8127-a68db22b8e2d",
+        "unchanged": true
+      },
+      {
+        "id": "5d7c195a-0405-47cd-ae77-643615861992",
+        "unchanged": true
+      },
+      {
+        "id": "415fcc9d-5a58-468e-b9eb-a3a3fe818268",
+        "unchanged": true
+      },
+      {
+        "id": "a1fffc29-89ef-4f79-bfa1-03b6e28bd79c",
+        "unchanged": true
+      },
+      {
+        "id": "3a3f2fcd-42fc-4436-bc1c-e34b62d104f9",
+        "unchanged": true
+      },
+      {
+        "id": "5c896135-ca11-4648-9437-c03670d32c5d",
+        "unchanged": true
+      },
+      {
+        "id": "52cfc3dc-9ad6-46cf-a67f-b154a1d1f1ec",
+        "unchanged": true
+      },
+      {
+        "id": "ab777f48-d688-44a6-acb0-999d9152d509",
+        "unchanged": true
+      }
+    ],
+    "sha256": "ce3cb55cd74ae76361e0f4d440d344671b1e677332c57c7115a7183b6cd39ae6"
+  },
+  "live_public": {
+    "title": "Superwin",
+    "canonical": "https://superwinn.net/",
+    "site_name": "Superwin",
+    "wallet_status": {
+      "currency": "ETB",
+      "walletReady": true
+    },
+    "currency_status": {
+      "currency": "ETB",
+      "enabled": true,
+      "minor_units": 2,
+      "ready": true,
+      "reason": null
+    },
+    "catalog": {
+      "total": 11913,
+      "currency": "ETB",
+      "page_games": 48,
+      "studios": 62
+    },
+    "telegram": {
+      "configured": true,
+      "identityVerified": true,
+      "webhookReady": true,
+      "commandsReady": true,
+      "appMenuReady": true,
+      "aiConnected": true,
+      "revision": "superwin-telegram-20261208-r13",
+      "navigationButtons": 17
+    }
+  },
+  "browser": {
+    "guest": true,
+    "alias_games_landed_canonical_root": true,
+    "title": "Superwin",
+    "client_revision": "r15",
+    "deposit_withdraw_intent_preserved_and_query_cleared": true,
+    "native_phone_password_login": true,
+    "native_registration_reached": true,
+    "registration_password_autocomplete": "section-superwin-player new-password",
+    "registration_currency": "ETB",
+    "returned_to_games_same_root": true,
+    "account_created": false,
+    "password_entered_or_read": false,
+    "financial_action_submitted": false,
+    "existing_game_tab_untouched": true
+  },
+  "tests": {
+    "routing_security_crypto": {
+      "passed": 16
+    },
+    "workers_runtime_sqlite": {
+      "passed": 2,
+      "concurrent_redemptions": 30,
+      "single_winner": true
+    },
+    "native_auth_payment": {
+      "passed": 15
+    },
+    "original_role_cookie_guard": {
+      "passed": 13
+    },
+    "backend": {
+      "passed": 9,
+      "database": "disposable SQLite",
+      "production_requests": 0
+    },
+    "frontend_builds": {
+      "passed": 3
+    }
+  },
+  "preservation": {
+    "original_player_modules": 439,
+    "original_player_unchanged": true,
+    "original_agent_unchanged": true,
+    "backend_not_deployed": true,
+    "accounts_passwords_balances_unchanged": true,
+    "no_production_wagers": true,
+    "no_ledger_writes": true,
+    "other_existing_routes_preserved": 37
+  },
+  "limits": [
+    "Authenticated production-browser session migration was not exercised; isolated actual Workers/SQLite tests exercise it with a native-service fixture.",
+    "Paid launch/spins for every one of the 11,913 catalog titles were not tested.",
+    "Google recrawling/ranking and prior Chrome password/history suggestions remain browser/search-engine controlled.",
+    "Existing direct Player workers.dev dashboard HTTP410 policy is preserved; rendered legacy Player links point to canonical."
+  ],
+  "rollback": "Restore six route script assignments from route-plan.json. Remove only www.superwinn.net from the existing public Player Access application if reverting that alias addition. Keep the new handoff prefix until in-flight transfers expire. Original Player/Agent, backend and wallets were not replaced.",
+  "http_redirects": [
+    {
+      "from": "https://nextwin.superwinn.net/?view=games",
+      "status": 200,
+      "final": "https://superwinn.net/",
+      "redirects": 1,
+      "exit": 0
+    },
+    {
+      "from": "https://superwinn.net/?signed_out=1",
+      "status": 200,
+      "final": "https://superwinn.net/",
+      "redirects": 1,
+      "exit": 0
+    },
+    {
+      "from": "https://nextwin.superwinn.net/?signed_out=1",
+      "status": 200,
+      "final": "https://superwinn.net/",
+      "redirects": 1,
+      "exit": 0
+    },
+    {
+      "from": "https://play.superwinn.net/",
+      "status": 200,
+      "final": "https://superwinn.net/",
+      "redirects": 1,
+      "exit": 0
+    },
+    {
+      "from": "https://www.superwinn.net/",
+      "status": 200,
+      "final": "https://superwinn.net/",
+      "redirects": 1,
+      "exit": 0
+    },
+    {
+      "from": "https://www.superwinn.net/?view=games",
+      "status": 200,
+      "final": "https://superwinn.net/",
+      "redirects": 1,
+      "exit": 0
+    }
+  ]
+}
