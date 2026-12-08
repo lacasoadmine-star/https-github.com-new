@@ -1,10 +1,11 @@
 {
-  "request": "Restore entire Player/login/register/Play path active at 7 December 2026 afternoon; retain present accounts, ETB balances and all Agent routes.",
+  "request": "Restore original complete Player website, entrance links, login/register and Play path active on 7 December 2026 at 14:00 Africa/Addis_Ababa; remove subsequent Player changes while retaining present accounts, ETB balances and Agent application.",
   "targetWindow": {
     "timezone": "Africa/Addis_Ababa",
     "from": "2026-12-07T12:00:00+03:00",
     "to": "2026-12-07T14:00:00+03:00",
-    "providerVersionUnchangedThroughoutWindow": true
+    "providerVersionUnchangedThroughoutWindow": true,
+    "exactRequestedTime": "2026-12-07T14:00:00+03:00"
   },
   "targetProvider": {
     "name": "superwin-studio-provider",
@@ -132,8 +133,6 @@
   "preserve": {
     "primaryPlayerVersion": "47492ca9-9cd4-4926-b597-5f0e2e2100b0",
     "agentVersion": "1e1b8fdf-6721-44ff-9ce1-aeb972782186",
-    "sharedSearchEntranceVersion": "15148ba4-b2cd-40e3-9726-7b677bdfc49e",
-    "sharedSearchReason": "Current shared entrance normalizes HTML HEAD only and preserves Agent presentation; no Player auth/game/wallet behavior.",
     "walletSource": "d5c7c37c76096e322a31058704958ed6f08a76be",
     "privateWalletRuntime": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
     "nativeApiSource": "6aef828424a73881033daa11b4a7bbcaa0f815d3"
@@ -408,7 +407,8 @@
         "script": "superwin-player-canonical",
         "request_limit_fail_open": false
       }
-    ]
+    ],
+    "sharedSearchEntranceVersion": "15148ba4-b2cd-40e3-9726-7b677bdfc49e"
   },
   "deleteRoutes": [
     {
@@ -737,5 +737,30 @@
   "dataDeletion": false,
   "namespaceMigration": false,
   "removeWalletAuthorization": false,
-  "pendingAudit": "Superseded by the owner's explicit historical restoration request; do not deploy candidate4057170692dfe03b86173e4118cf05d77ec1611f in this restoration."
+  "pendingAudit": "Superseded by the owner's explicit historical restoration request; do not deploy candidate4057170692dfe03b86173e4118cf05d77ec1611f in this restoration.",
+  "targetEntrance": {
+    "name": "superwin-search-entrance-edge",
+    "id": "8e447da8-67f6-4636-9ea3-bdb5e373d322",
+    "number": 3,
+    "created_on": "2026-12-07T01:39:32.826335Z",
+    "main_module": "worker.mjs",
+    "bindings": [
+      {
+        "environment": "production",
+        "name": "AGENT",
+        "service": "superwin-agent",
+        "type": "service"
+      },
+      {
+        "environment": "production",
+        "name": "PLAYER",
+        "service": "superwin-player",
+        "type": "service"
+      }
+    ],
+    "moduleNames": [
+      "worker.mjs"
+    ]
+  },
+  "entranceRestorationReason": "Owner reconfirmed all original Player links exactly as then, including original shared HEAD/brand entrance version3. The historical wrapper preserves native Player and Agent response bodies and forwards non-entrance requests. Agent application version102, roles and records remain current."
 }
