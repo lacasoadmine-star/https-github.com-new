@@ -18,6 +18,12 @@ This release replaces the Superwin Agent workspace presentation using the user's
 - Mobile Permissions groups resources and their actions while preserving every server boolean, including distinct aliases. It does not copy another account's authorization levels.
 - Desktop Agents and User Transactions keep the toolbar outside the white card; tabbed reports and Payments keep it inside. Report scope notes appear with expanded Totals.
 
+### Live presentation corrections, revision r16
+
+- Empty Creation and Transaction date ranges retain the exact `From — To` placeholder. Date formatting only replaces the separator in actual date values, including the calendar's accessible range label.
+- Main report tabs override inherited margins and button heights: 38px on desktop and 36px on mobile, with the active underline at the bottom. Mobile main and account tabs stay on one horizontally scrollable row; desktop account tabs retain their 44px height.
+- The drawer timestamp no longer inherits the older duplicate border. These corrections change only presentation and preserve the r15 data, action and authorization contracts.
+
 ## Existing contracts
 
 The wrapper changes only the Agent HTML, compiled Agent presentation and two exact same-origin font asset routes. All other requests and original Worker modules retain the existing handlers and bytes. Authentication, financial requests, account data, Player games, database and service bindings are not migrated.
@@ -30,9 +36,10 @@ This presentation does not invent data or extend authorization. Unsupported refe
 - Candidate: 132 compiled React DOM checks across Agent and Owner passed, with zero console errors and zero write requests.
 - Candidate: 11 workspace tests passed, including exact font hashes and GET/HEAD responses, strict existing CSP/cookie preservation, and unchanged API/authentication/financial/game forwarding.
 - Focused helper checks: payment filters 10, product reports 6, permissions 6, Configs/Limits 7, and account record filters 5 passed. Together with the 11 workspace tests, 45 checks passed.
-- Compiled candidate SHA-256: `1c7742e87bd7e22fe6ce1a8d655e11328bf919db26162373b1a3699db4188949`.
+- Follow-up r16: all 132 Agent/Owner DOM checks passed, including both exact empty date-range labels, with zero console errors and zero write requests. The 11 workspace checks and 10 payment helper checks also passed again.
+- Compiled r16 candidate SHA-256: `476f90f19c19732e3f75fc4a5293e560c5ddcd861b27613b2fd82fbaa47859b0`.
 
-The DOM tests use isolated fixture records; they do not prove production payment settlement. The final r15 run passed 132 Agent/Owner checks with zero React/DOM errors and zero write requests. Live browser validation follows deployment without submitting financial actions.
+The DOM tests use isolated fixture records; they do not prove production payment settlement. Live browser validation follows deployment without submitting financial actions. The r16 corrections address tab geometry and date placeholder defects observed in the live r15 presentation.
 
 ## Running isolated checks
 

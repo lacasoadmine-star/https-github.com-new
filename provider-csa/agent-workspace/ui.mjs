@@ -10,7 +10,7 @@ const {AWPermissionsLive}=livePermissions;
 import {AWAccount,AWAccountPreview,accountPresentationHelpers} from './account-presentation-helpers.mjs';
 const {AWProductReport,AWPerformanceDetail,AWCommissionDetail}=productPresentation;
 const {AWPayments}=paymentPresentation;
-export const WORKSPACE_REVISION = 'agent-zplay-dashboard-20261208-r15';
+export const WORKSPACE_REVISION = 'agent-zplay-dashboard-20261208-r16';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -515,7 +515,7 @@ export function AWApp({user,busy,action,logout,notice}) {
 }
 
 export function patchAgentWorkspace(source) {
-  const marker='/*agent-zplay-dashboard-20261208-r15*/';
+  const marker='/*agent-zplay-dashboard-20261208-r16*/';
   if(source.includes(marker))return source;
   if(!source.includes('/*superwin-staff-agent-20261206-r6*/'))throw Error('AGENT_WORKSPACE_BASE_CHANGED');
   const root='Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,';

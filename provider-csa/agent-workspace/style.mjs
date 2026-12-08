@@ -129,6 +129,11 @@ body:has(.aw-app .sw-staff-sheet[open]){overflow:hidden;overscroll-behavior:none
 .aw-toolbar-extra .sr-range{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px;margin:0;padding:8px 16px;border:0;border-radius:5px;background:#f6f5fa;color:#242032;font:400 14px/20px AgentReferenceRoboto,Arial,sans-serif}
 .aw-toolbar-extra .sr-range>svg{width:20px;height:20px;color:#a0a3bd;fill:none;stroke:currentColor;stroke-width:1.5}
 .aw-tools>button[aria-label^=Refresh]{display:none}
+.app.agent.aw-app .aw-rail .am-drawer-time{border:0;margin:0;padding:0}
+.app.agent.aw-app :is(.aw-main,.aw-before-rows,.aw-account-reference)>.sr-tabs{display:flex;flex-wrap:nowrap;flex:none;overflow-x:auto;scrollbar-width:none;margin:0;padding:0 16px;gap:24px;border:0;border-bottom:1px solid var(--aw-line);border-radius:0;background:transparent}
+.app.agent.aw-app :is(.aw-main,.aw-before-rows,.aw-account-reference)>.sr-tabs button{position:relative;flex:none;white-space:nowrap;border:0;border-radius:0;background:transparent;line-height:20px;font-weight:400}
+.app.agent.aw-app :is(.aw-main,.aw-before-rows,.aw-account-reference)>.sr-tabs button.active{color:var(--aw-accent);font-weight:600}
+.app.agent.aw-app :is(.aw-main,.aw-before-rows,.aw-account-reference)>.sr-tabs button.active::after{display:block;inset:auto 0 0;height:3px;background:var(--aw-accent)}
 .aw-permissions-live .aw-permission-resource>h2{margin-bottom:10px}
 .aw-permissions-live .aw-permission-action+.aw-permission-action{margin-top:12px;padding-top:12px;border-top:1px solid #edebf2}
 .aw-permissions-live .aw-permission-action-label{font:500 16px/1.4 AgentReferenceRoboto,Arial,sans-serif;color:#171727}
@@ -168,6 +173,10 @@ body:has(.aw-app .sw-staff-sheet[open]){overflow:hidden;overscroll-behavior:none
  .aw-main>.sr-tabs,.aw-before-rows>.sr-tabs{min-height:38px;height:38px;padding:0 16px;gap:32px;margin:0;flex:none}
  .aw-main>.sr-tabs button,.aw-before-rows>.sr-tabs button{min-height:38px;font-size:16px;padding:8px}
  .aw-product-report .aw-before-rows>.sr-tabs{margin:0}
+ .app.agent.aw-app :is(.aw-main,.aw-before-rows)>.sr-tabs{height:38px;min-height:38px;gap:32px}
+ .app.agent.aw-app :is(.aw-main,.aw-before-rows)>.sr-tabs button{height:38px;min-height:38px;padding:8px;font-size:16px}
+ .app.agent.aw-app .aw-account-reference>.sr-tabs{height:44px;min-height:44px;padding:0;margin-bottom:18px}
+ .app.agent.aw-app .aw-account-reference>.sr-tabs button{height:44px;min-height:44px;padding:12px 5px;font-size:14px}
  .aw-compact>.aw-panel{flex:none;min-height:0!important;border:0}
  .aw-compact .aw-table-body{padding:0}
  .aw-compact .aw-table-scroll{flex:none}
@@ -200,6 +209,8 @@ body:has(.aw-app .sw-staff-sheet[open]){overflow:hidden;overscroll-behavior:none
 }
 @media(max-width:699px){
  body:has(.aw-app){margin:0;overflow-x:hidden}
+ .app.agent.aw-app :is(.aw-main,.aw-before-rows,.aw-account-reference)>.sr-tabs{height:36px;min-height:36px;gap:24px}
+ .app.agent.aw-app :is(.aw-main,.aw-before-rows,.aw-account-reference)>.sr-tabs button{height:36px;min-height:36px;padding:8px 5px;font-size:16px}
  .aw-data{display:flex;flex-direction:column}
  .aw-data>.aw-panel{display:contents}
  .aw-data>.aw-toolbar,.aw-panel>.aw-toolbar{order:-3}
