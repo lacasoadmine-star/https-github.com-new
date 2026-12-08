@@ -4,6 +4,7 @@ import {websiteAnswer} from './web-support.mjs';
 const ROOT='https://superwinn.net/';
 const GAMES=ROOT+'?view=games';
 const PAY=ROOT+'?view=deposit';
+const WITHDRAW=PAY+'&payment=withdraw';
 const PROFILE=ROOT+'?view=profile';
 const HISTORY=ROOT+'?view=history';
 const PAYMENT_GUIDE=PAY;
@@ -74,8 +75,8 @@ const S={
  }
 };
 const keyboard=()=>({inline_keyboard:[
+ [{text:'Deposit',url:PAY},{text:'Withdrawal',url:WITHDRAW}],
  [{text:'Browse Games',url:GAMES},{text:'Player Account',url:PROFILE}],
- [{text:'Deposit',url:PAY},{text:'Withdraw',url:PAY}],
  [{text:'Transactions & Cashback',url:HISTORY},{text:'Help',callback_data:'help'}],
  [{text:'Language',callback_data:'language'}]
 ]});
@@ -154,7 +155,7 @@ async function handle(update,env){
   '/menu':['help',keyboard()],
   '/games':['games', {inline_keyboard:[[{text:'Open Games',url:GAMES}]]}],
   '/deposit':['deposit',{inline_keyboard:[[{text:'Deposit',url:PAY}]]}],
-  '/withdraw':['withdraw',{inline_keyboard:[[{text:'Open Player Payments',url:PAY}]]}],
+  '/withdraw':['withdraw',{inline_keyboard:[[{text:'Withdrawal',url:WITHDRAW}]]}],
   '/transactions':['transactions',{inline_keyboard:[[{text:'Transactions',url:HISTORY}]]}],
   '/cashback':['cashback',{inline_keyboard:[[{text:'Cashback & History',url:HISTORY}]]}],
   '/account':['account',{inline_keyboard:[[{text:'Player account',url:PROFILE}]]}],

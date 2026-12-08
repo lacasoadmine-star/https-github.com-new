@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r7';
+export const SERVICES_REVISION='superwin-services-20261208-r8';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -7,7 +7,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
  const btn=(text,handler,cls='')=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',handler);return b;};
  const link=(text,url,cls='')=>{const a=el('a',cls,text);a.href=url;if(url.startsWith('https://t.me/')){a.target='_blank';a.rel='noopener noreferrer';}return a;};
  const style=el('link');style.rel='stylesheet';style.href='/csa-assets-r3/player-services.css?v='+SERVICES_REVISION;doc.head.append(style);
- let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en';
+ let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en',paymentIntentHandled=false;
  const conversation=[];
  function close(){generation++;abort?.abort();abort=null;const wasOpen=Boolean(dialog);if(dialog){dialog.close?.();dialog.remove();dialog=null;}if(wasOpen)opener?.focus({preventScroll:true});opener=null;}
  function openPayment(kind){
@@ -51,7 +51,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
   const banner=doc.querySelector('.app.player > .cashback');if(banner&&!banner.dataset.swCashback){banner.dataset.swCashback='true';banner.setAttribute('role','img');banner.setAttribute('aria-label','5% daily cashback');banner.style.setProperty('font-size','0','important');banner.style.setProperty('color','transparent','important');}
   if(header&&!doc.getElementById('sw-support-launcher-r5')){const button=btn('💬',event=>open('support',event.currentTarget),'sw-support-launcher');button.id='sw-support-launcher-r5';button.setAttribute('aria-label','Chat with Superwin support');doc.body.append(button);}
   const telegram=doc.querySelector('.csa-home-telegram');
-  if(telegram&&!telegram.dataset.swServices){telegram.dataset.swServices='true';telegram.replaceChildren(el('span','sw-telegram-icon','➤'),el('strong','','Superwin Telegram bot'),el('b','sw-recommended','RECOMMENDED'));const chips=el('span','sw-telegram-chips');for(const text of ['Deposit','Withdraw','Support','Promos'])chips.append(el('span','',text));telegram.append(chips,el('span','sw-telegram-arrow','›'));}
+  if(telegram&&!telegram.dataset.swServices){telegram.dataset.swServices='true';telegram.replaceChildren(el('span','sw-telegram-icon','➤'),el('strong','','Superwin Telegram bot'),el('b','sw-recommended','RECOMMENDED'));const chips=el('span','sw-telegram-chips');for(const text of ['Deposit','Password','Bonuses','Promos'])chips.append(el('span','',text));telegram.append(chips,el('span','sw-telegram-arrow','›'));}
   if(telegram&&telegram.getAttribute('href')!=='https://t.me/SuperwinSupport_bot')telegram.href='https://t.me/SuperwinSupport_bot';
   for(const a of doc.querySelectorAll('footer a')){if(/t\.me\/(?:NEXTwinbet_both_24_7_bot|Nextwinsupportofficail)/i.test(a.href))a.href=/both_24_7_bot/i.test(a.href)?'https://t.me/SuperwinSupport_bot':'https://t.me/SuperWinnerSupport';}
   const footer=doc.querySelector('footer.player-support');
@@ -64,6 +64,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
    const responsible=el('p','sw-footer-responsible');responsible.append(el('b','','21+'),el('span','','Play responsibly. Set limits and take breaks.'));
    section.append(cta,contacts,payments,responsible,el('small','sw-footer-copyright','© '+new Date().getFullYear()+' Superwin. All rights reserved.'));footer.prepend(section);
   }
+  if(!paymentIntentHandled&&new URLSearchParams(win.location.search).get('payment')==='withdraw'&&doc.querySelector('.bottom-nav')){paymentIntentHandled=true;openPayment('withdraw');}
  }
  const observer=new win.MutationObserver(()=>{if(!scheduled){scheduled=true;win.requestAnimationFrame(mount);}});observer.observe(doc.body,{childList:true,subtree:true});
  doc.addEventListener('click',event=>{const button=event.target.closest?.('.csa-home-wallet button');if(button&&/^withdraw$/i.test(button.textContent.trim())){event.preventDefault();event.stopImmediatePropagation();openPayment('withdraw');}},true);

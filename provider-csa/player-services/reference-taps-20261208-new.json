@@ -1,0 +1,99 @@
+{
+  "review": {
+    "sampling_fps": 2,
+    "all_contact_sheets_reviewed": 37,
+    "files": [
+      {
+        "name": "1000004805.mp4",
+        "seconds": 105.715489,
+        "reviewed_frames": 211
+      },
+      {
+        "name": "1000004806.mp4",
+        "seconds": 32.216378,
+        "reviewed_frames": 64
+      },
+      {
+        "name": "1000004807.mp4",
+        "seconds": 77.85,
+        "reviewed_frames": 156
+      }
+    ]
+  },
+  "separate_surfaces": {
+    "player": "Original Superwin Player website, game catalogue, session and ETB wallet. Reference website and Telegram Mini App have visibly different Home states; do not merge them into one screen.",
+    "agent": "Authenticated Agent/Admin/Owner portal with its existing authorization. Reference mobile navigation, read-only record views and payment sheets stay here.",
+    "telegram": "Dedicated Superwin support bot and private AI binding. The reference BetConnect bot is not our bot; do not copy its brand, contact data, promotions or payment authorization."
+  },
+  "observed": [
+    {
+      "file": "1000004807.mp4",
+      "time": "0-17",
+      "taps": "Username/password sign-in, account menu, two distinct reference accounts. No password value is retained."
+    },
+    {
+      "file": "1000004807.mp4",
+      "time": "17-26.5",
+      "taps": "Balance bottom sheet; Deposit/Withdraw/Pay Commission/Give Credit menu; Deposit -> To Agent/To Player -> Transfer To Player -> Find By Player ID -> selected account -> Amount and Notes -> reference server success."
+    },
+    {
+      "file": "1000004807.mp4",
+      "time": "27-33",
+      "taps": "Balance updates after the reference transfer. Withdraw opens Transfer To Player with Player ID and Security Code. Pay Commission has By Cash/Cashless, From Balance/From Credit, Agent, Amount to Send (Br), Notes."
+    },
+    {
+      "file": "1000004807.mp4",
+      "time": "33-43",
+      "taps": "Navigation drawer, Permissions groups, Payment Requests Withdrawal tab, Full View details, Reports menu."
+    },
+    {
+      "file": "1000004807.mp4",
+      "time": "43-55",
+      "taps": "User Transactions, date range, Totals, Participants, View Transaction, Filters, transaction-type checklist, participant type, Apply and scrolling. Lists show labelled two-column mobile records and eye controls."
+    },
+    {
+      "file": "1000004807.mp4",
+      "time": "55-77.85",
+      "taps": "Commission Calculations and Full View; Performance Report Agent tab and Details/Additional; Players search empty state; Real Time Bets Casino/Sport tabs; account, payment menu and Balance bottom sheets."
+    },
+    {
+      "file": "1000004805.mp4",
+      "time": "0-33",
+      "taps": "Reference Telegram history, profile/Open App, bottom keyboard, Deposit/Withdrawal amount prompts, active-chat/referral/history views. No account is linked or new request recorded in our bot by this observation."
+    },
+    {
+      "file": "1000004805.mp4",
+      "time": "33-58",
+      "taps": "Reference Mini App migration screen then a distinct signed-out Home; horizontal categories, Deposit/Withdraw, Top Winners and support footer. Do not copy the migration delay or historical rewards."
+    },
+    {
+      "file": "1000004805.mp4",
+      "time": "58-89",
+      "taps": "Reference external website, Popular and Games grids, two-column landscape game cards, More, footer, Home bonuses/jackpots and horizontally scrolled shortcuts."
+    },
+    {
+      "file": "1000004805.mp4",
+      "time": "89-105.715489",
+      "taps": "Password/Bonuses/Promos labels in the Telegram banner; My Bets leads to the reference Sports Bet History. Return through Mini App to Telegram profile and chat. No reference game spin is shown."
+    },
+    {
+      "file": "1000004806.mp4",
+      "time": "0-32.216378",
+      "taps": "Chrome address suggestions, Google zplay result, then Superwin search shows other companies. Autocomplete history and result ranking are separate from application metadata."
+    }
+  ],
+  "concrete_corrections": [
+    "Player asset injection used hardcoded r5 while the client was r7: use one shared revision to avoid stale scripts and layouts.",
+    "Use the observed Deposit/Password/Bonuses/Promos banner labels with the actual Superwin bot destination.",
+    "Telegram Withdrawal must carry an explicit native withdrawal intent rather than opening Deposit alone.",
+    "Agent mobile layout uses a dark full-width header, off-canvas menu, labelled records, separate eye preview/edit actions and bottom sheets, including Filters.",
+    "Preserve the original reference Transfer To Player withdrawal heading and security-code contract.",
+    "Coalesce concurrent Agent workspace refreshes and reduce workspace background refresh to one visible, non-busy batch per 60 seconds. Preserve manual refresh and canonical server responses."
+  ],
+  "limits": [
+    "Screenshots and video frames are private reference material, not production artwork or accounting evidence.",
+    "No financial confirmation, cashback settlement, promotion prizes, referral rewards, password service or extra payment provider is fabricated.",
+    "The reference transaction-type multi-select and additional native commission modes are observed; unsupported contracts are not invented.",
+    "Google independently chooses names/ranking; canonical Superwin metadata cannot force an exclusive result."
+  ]
+}

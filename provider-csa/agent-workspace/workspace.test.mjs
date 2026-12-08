@@ -67,7 +67,7 @@ test('HTML transformation changes only Agent presentation and preserves CSP/cook
   const next=await response.text();assert.ok(next.includes('data-agent-workspace'));assert.ok(next.includes('?workspace='+WORKSPACE_REVISION));assert.ok(next.includes('<div id="root"></div>'));
 });
 
-test('compiled patch retains auth, outcomes and financial forms except the corrected withdrawal heading',async context=>{
+test('compiled patch retains auth, outcomes and the original reference withdrawal form',async context=>{
   const path=process.env.AGENT_BASELINE_JS;
   if(!path)return context.skip('Set AGENT_BASELINE_JS to the exported active frontend.');
   const original=await readFile(path,'utf8'),next=patchAgentWorkspace(original);
@@ -77,7 +77,7 @@ test('compiled patch retains auth, outcomes and financial forms except the corre
   for(const name of ['SWStaffTransfer','SWStaffWithdrawal','SWStaffTransactionDetail']){
     const start=original.indexOf('function '+name+'('),end=original.indexOf('\nfunction ',start+20);
     const retained=original.slice(start,end);
-    assert.ok(next.includes(name==='SWStaffWithdrawal'?retained.replace("title:'Transfer To Player'","title:'Withdraw From Player'"):retained),'Retained '+name+' payload and guards');
+    assert.ok(next.includes(retained),'Retained '+name+' payload and guards');
   }
   assert.throws(()=>patchAgentWorkspace('unexpected source'),/BASE_CHANGED/);
 });

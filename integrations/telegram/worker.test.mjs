@@ -22,3 +22,7 @@ test('Telegram requires its webhook secret and has no API for cash or password a
  assert.equal((await worker.fetch(new Request('https://superwinn.net/telegram/webhook',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}),env,{})).status,403);
  for(const path of ['/telegram/send-money','/telegram/approve','/telegram/password'])assert.equal((await worker.fetch(new Request('https://superwinn.net'+path,{method:'POST'}),env,{})).status,404);
 });
+test('Telegram withdrawal opens the explicit native withdrawal intent without a money API',async()=>{
+ const previous=globalThis.fetch,calls=[],jobs=[];globalThis.fetch=async(url,init)=>{assert.ok(String(url).startsWith('https://api.telegram.org/botfixture-token/sendMessage'));calls.push(JSON.parse(init.body));return Response.json({ok:true,result:{message_id:1}});};
+ try{const response=await worker.fetch(new Request('https://superwinn.net/telegram/webhook',{method:'POST',headers:{'content-type':'application/json','x-telegram-bot-api-secret-token':env.TELEGRAM_WEBHOOK_SECRET},body:JSON.stringify({update_id:910001,message:{message_id:1,chat:{id:900001,type:'private'},from:{language_code:'en'},text:'/withdraw'}})}),env,{waitUntil:job=>jobs.push(job)});assert.equal(response.status,200);await Promise.all(jobs);assert.equal(calls.length,1);assert.equal(calls[0].reply_markup.inline_keyboard[0][0].url,'https://superwinn.net/?view=deposit&payment=withdraw');assert.match(calls[0].text,/cannot authorize or complete payouts/);}finally{globalThis.fetch=previous;}
+});
