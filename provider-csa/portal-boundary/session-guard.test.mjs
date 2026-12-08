@@ -77,3 +77,34 @@ test('all game, callback and payment requests retain the same object and bytes',
     }
   }
 });
+
+test('Player confirmation retains the newly issued signed companion cookie instead of the stale browser cookie',async()=>{
+ const issued=['sw_session='+token+'; Path=/; HttpOnly; Secure','__Host-zplay_presence=fresh-signed-fixture; Path=/; Secure; HttpOnly; Max-Age=300'];let probes=0;
+ const previous={fetch:async request=>{
+  if(new URL(request.url).pathname==='/api/login'){const headers=new Headers();for(const cookie of issued)headers.append('set-cookie',cookie);return Response.json({ok:true},{headers});}
+  probes++;assert.equal(request.headers.get('cookie'),'sw_session='+token+'; __Host-zplay_presence=fresh-signed-fixture');
+  return Response.json(user('player'));
+ }};
+ const request=new Request(base+'/api/login',{method:'POST',headers:{origin:base,cookie:'sw_session=stale; __Host-zplay_presence=stale'},body:'{}'});
+ const response=await installPortalBoundary(previous,{portal:'player'}).fetch(request);
+ assert.equal(response.status,200);assert.equal(probes,1);assert.equal(response.headers.getSetCookie().length,2);
+ assert(response.headers.getSetCookie().some(cookie=>cookie.startsWith('__Host-zplay_presence=fresh-signed-fixture;')));
+});
+
+test('a valid signed Player presence lease passes the retained production session gate during login confirmation',async()=>{
+ const {pathToFileURL}=await import('node:url');
+ const {issue,sessionGate}=await import(process.env.SUPERWIN_PRESENCE_SOURCE?pathToFileURL(process.env.SUPERWIN_PRESENCE_SOURCE):new URL('./fixtures/player-session-v236.mjs',import.meta.url));
+ const env={PLAYER_PRESENCE_KEY:'isolated-presence-fixture-key-at-least-32-characters'};
+ const previous={fetch:async request=>{
+  if(new URL(request.url).pathname==='/api/login'){
+   const headers=new Headers();headers.append('set-cookie','sw_session='+token+'; Path=/; Secure; HttpOnly');
+   headers.append('set-cookie','__Host-zplay_presence='+await issue(token,env.PLAYER_PRESENCE_KEY)+'; Path=/; Secure; HttpOnly');
+   return Response.json({ok:true},{headers});
+  }
+  return await sessionGate(request,env,{fetch:async()=>Response.json(user('player'))})||Response.json(user('player'));
+ }};
+ const reply=await installPortalBoundary(previous,{portal:'player'}).fetch(new Request(base+'/api/login',{method:'POST',headers:{origin:base},body:'{}'}),env,{});
+ assert.equal(reply.status,200);assert.equal(reply.headers.getSetCookie().length,2);
+ const missingLease=await sessionGate(new Request(base+'/api/me',{headers:{cookie:'sw_session='+token}}),env,previous,{});
+ assert.equal(missingLease.status,401);
+});

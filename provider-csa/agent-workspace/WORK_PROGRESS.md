@@ -31,3 +31,5 @@ Only agent-workspace/ui.mjs and style.mjs are deployment candidates. Preserve th
 ## 8 December 2026 — Agent r20 and ETB/Telegram integration
 
 Agent now uses the generated Superwin wordmark with explicit dimensions and bounded rail/login layout. Existing sign-in handlers, owner permissions and financial actions are retained. The complete Provider deployment candidate and its launch-contract tests are in ../releases/etb-20261208; Telegram navigation/preferences are in integrations/telegram. All validation results and production limitations are recorded in that release note. Production readback evidence will be appended after activation.
+
+The live Player login regression was traced to the role boundary verifying only sw_session while omitting the newly issued signed companion cookie. Confirmation now forwards the complete fresh cookie set; server-confirmed Player role, same-origin checks, host-only sessions and original login values are retained. A regression runs against the retained production presence gate. No Player Worker module, account, password, wallet or game is changed by this correction.

@@ -53,11 +53,15 @@ export function installPortalBoundary(previous, {portal} = {}) {
     if (path === '/api/login' && request.method === 'POST') {
       // Always confirm the new cookie against the original server. A success
       // envelope or a client-supplied role is never an authorization signal.
-      const session = cookies(response).find(value=>/^sw_session=[a-f0-9]{64}(?:;|$)/i.test(value));
+      const issued = cookies(response);
+      const session = issued.find(value=>/^sw_session=[a-f0-9]{64}(?:;|$)/i.test(value));
       if (!session) return privateResponse(response,{portal,reject:true});
       const headers = new Headers(request.headers);
       for (const name of ['content-type','content-length','content-encoding','x-guard-content-length']) headers.delete(name);
-      headers.set('cookie',session.split(';')[0]);
+      // Player authentication also issues a signed companion cookie. Validate
+      // the complete newly issued cookie set, exactly as the browser will send
+      // it. Forwarding sw_session alone incorrectly rejects a valid login.
+      headers.set('cookie',issued.map(value=>value.split(';')[0]).join('; '));
       headers.set('accept','application/json');
       let identity;
       try {
