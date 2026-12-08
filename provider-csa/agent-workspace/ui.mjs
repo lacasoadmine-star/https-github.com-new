@@ -13,7 +13,7 @@ const {AWPermissionsLive}=livePermissions;
 import {AWAccount,AWAccountPreview,accountPresentationHelpers} from './account-presentation-helpers.mjs';
 const {AWProductReport,AWPerformanceDetail,AWCommissionDetail}=productPresentation;
 const {AWPayments}=paymentPresentation;
-export const WORKSPACE_REVISION = 'superwin-agent-20261208-r19';
+export const WORKSPACE_REVISION = 'superwin-agent-20261208-r20';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());

@@ -73,7 +73,7 @@ test('original guest login/logout and restored Player actions work with isolated
   try{
     new Script(candidate).runInContext(dom.getInternalVMContext());
     await until(()=>d.querySelector('.aw-login-page form')&&d.title==='Superwin Agent System','guest sign-in');
-    assert.equal(d.title,'Superwin Agent System');assert.ok(d.querySelector('.aw-login-header svg[aria-label=Superwin]'));assert.ok(d.querySelector('.aw-login-aside .aw-superwin-logo'));
+    assert.equal(d.title,'Superwin Agent System');assert.ok(d.querySelector('.aw-login-header img[alt=Superwin]'));assert.ok(d.querySelector('.aw-login-aside .aw-superwin-logo'));
     assert.equal(d.querySelectorAll('form').length,1);assert.equal(d.querySelectorAll('[name=username]').length,1);assert.equal(d.querySelectorAll('[name=password]').length,1);
     assert.equal(d.querySelector('[name=username]').autocomplete,'section-superwin-agent username');assert.equal(d.querySelector('[name=password]').autocomplete,'section-superwin-agent current-password');
     assert.equal(d.querySelector('[name=password]').type,'password');d.querySelector('[aria-label="Show password"]').click();await pause();assert.equal(d.querySelector('[name=password]').type,'text');d.querySelector('[aria-label="Hide password"]').click();await pause();

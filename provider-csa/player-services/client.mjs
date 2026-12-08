@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r11';
+export const SERVICES_REVISION='superwin-services-20261208-r12';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -10,7 +10,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
  if(!doc.querySelector('link[rel="canonical"]')){const canonical=el('link');canonical.rel='canonical';canonical.href='https://superwinn.net/';doc.head.append(canonical);}
  for(const [attribute,name,content]of [['property','og:site_name','Superwin'],['name','description','Superwin games, Player account, ETB wallet and support.']])if(!doc.querySelector('meta['+attribute+'="'+name+'"]')){const meta=el('meta');meta.setAttribute(attribute,name);meta.content=content;doc.head.append(meta);}
  if(![...doc.querySelectorAll('script[type="application/ld+json"]')].some(node=>/"@type"\s*:\s*"WebSite"/.test(node.textContent))){const schema=el('script');schema.type='application/ld+json';schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Superwin',url:'https://superwinn.net/'});doc.head.append(schema);}
- let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en',paymentIntentHandled=false,paymentLogin=null,openingDeposit=false,disposed=false;
+ let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en',authIntentHandled=false,paymentIntentHandled=false,paymentLogin=null,openingDeposit=false,disposed=false;
  const conversation=[];
  function close(){generation++;abort?.abort();abort=null;const wasOpen=Boolean(dialog);if(dialog){dialog.close?.();dialog.remove();dialog=null;}if(wasOpen)opener?.focus({preventScroll:true});opener=null;}
  function openPayment(kind){
@@ -60,7 +60,26 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
    for(const field of form.querySelectorAll('input')){
     const phone=field.type==='tel'||['phone','phone_number','mobile','username'].includes(field.name);
     if(phone){field.autocomplete='section-superwin-player username';field.inputMode='tel';field.id='superwin-player-phone';if(!field.pattern)field.pattern='[+]?[0-9]{7,20}';}
-    else if(field.name==='password'){field.autocomplete='section-superwin-player '+(registering?'new-password':'current-password');field.id='superwin-player-password';}
+    else if(['password','confirm_password'].includes(field.name)){
+     const confirm=field.name==='confirm_password';
+     field.autocomplete='section-superwin-player '+(registering||confirm?'new-password':'current-password');
+     field.id=confirm?'superwin-player-confirm-password':'superwin-player-password';
+     if(!field.dataset.swVisibility){
+      field.dataset.swVisibility='true';
+      const toggle=btn('Show password',event=>{event.preventDefault();event.stopPropagation();const show=field.type==='password';field.type=show?'text':'password';toggle.textContent=show?'Hide password':'Show password';toggle.setAttribute('aria-pressed',String(show));},'sw-auth-password-toggle');
+      toggle.setAttribute('aria-controls',field.id);toggle.setAttribute('aria-pressed','false');field.after(toggle);
+     }
+    }
+   }
+  }
+  if(!authIntentHandled&&header){
+   const intent=new URLSearchParams(win.location.search).get('auth');
+   if(intent==='login'||intent==='register'){
+    if(header.classList.contains('signed-in-header'))authIntentHandled=true;
+    else{
+     const button=[...header.querySelectorAll('button')].find(node=>intent==='login'?/^(?:log\s?in|sign in)$/i.test(node.textContent.trim()):/^(?:register|sign up)$/i.test(node.textContent.trim()));
+     if(button){authIntentHandled=true;button.click();}
+    }
    }
   }
   for(const id of ['sw-daily-cashback','sw-cashback-bonus','sw-support-launcher']){let legacy=doc.getElementById(id);if(!legacy){legacy=el('span');legacy.id=id;doc.body.append(legacy);}if(!legacy.hidden){legacy.hidden=true;legacy.setAttribute('aria-hidden','true');legacy.setAttribute('tabindex','-1');}}

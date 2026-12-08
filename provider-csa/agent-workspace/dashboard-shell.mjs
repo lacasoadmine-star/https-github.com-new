@@ -1,12 +1,8 @@
 // ZPLAY presentation reconstructed from the supplied mobile recordings.
 // Functions are serialized by patchAgentWorkspace; authenticated API remains unchanged.
 export function AWLogo() {
-  return AWEl('span',{className:'aw-superwin-logo','aria-label':'Superwin Agent System'},
-    AWEl('svg',{className:'aw-superwin-mark',viewBox:'0 0 48 48',role:'img','aria-label':'Superwin'},
-      AWEl('path',{fill:'currentColor',d:'M21 2A22 22 0 1 0 46 26h-6A16 16 0 1 1 21 8V2Z'}),
-      AWEl('path',{fill:'currentColor',d:'m27 0 1 11-8 6 13-1 9 10 4-13-12-1Z'}),
-      AWEl('circle',{cx:24,cy:26,r:10,fill:'currentColor'}),AWEl('circle',{cx:24,cy:26,r:5,fill:'white'})),
-    AWEl('b',null,'Superwin'));
+ return AWEl('span',{className:'aw-superwin-logo','aria-label':'Superwin Agent System'},
+  AWEl('img',{className:'aw-superwin-wordmark',src:'/assets/superwin-wordmark-20261208.webp',width:640,height:204,alt:'Superwin',decoding:'async',fetchPriority:'high'}));
 }
 
 export function AWIcon({name,size=22,className}) {

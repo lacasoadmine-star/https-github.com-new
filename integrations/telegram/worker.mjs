@@ -1,25 +1,33 @@
 // SuperwinSupport_bot: an isolated Telegram ingress; Player, Agent, and wallet
 // are untouched. The existing support AI stays behind an authenticated binding.
 import {websiteAnswer} from './web-support.mjs';
+import {readLanguage,saveLanguage} from './preferences.mjs';
+const REVISION='superwin-telegram-20261208-r13';
 const ROOT='https://superwinn.net/';
 const GAMES=ROOT+'?view=games';
 const PAY=ROOT+'?view=deposit';
 const WITHDRAW=PAY+'&payment=withdraw';
 const PROFILE=ROOT+'?view=profile';
 const HISTORY=ROOT+'?view=history';
+const LOGIN=GAMES+'&auth=login',REGISTER=GAMES+'&auth=register';
+const AGENT='https://agentsystem.superwinn.net/';
 const PAYMENT_GUIDE=PAY;
 const BOT='https://t.me/SuperwinSupport_bot';
 const appMenu={type:'web_app',text:'Superwin',web_app:{url:ROOT}};
 const isAppMenu=value=>value?.type==='web_app'&&value?.text===appMenu.text&&value?.web_app?.url===ROOT;
-const recent=new Map();
+const recent=new Map(),inflight=new Map();
 const traffic=new Map();
 let readinessCache=null,readinessAt=0;
 async function botReadiness(env){
  if(readinessCache&&Date.now()-readinessAt<60000)return readinessCache;
- try{const [identity,webhook,menu]=await Promise.all([telegram(env,'getMe',{}),telegram(env,'getWebhookInfo',{}),telegram(env,'getChatMenuButton',{})]);readinessCache={identityVerified:identity?.username?.toLowerCase()==='superwinsupport_bot',webhookReady:webhook?.url==='https://superwinn.net/telegram/webhook',appMenuReady:isAppMenu(menu)};}catch{readinessCache={identityVerified:false,webhookReady:false,appMenuReady:false};}
+ try{const [identity,webhook,menu,installed]=await Promise.all([telegram(env,'getMe',{}),telegram(env,'getWebhookInfo',{}),telegram(env,'getChatMenuButton',{}),telegram(env,'getMyCommands',{})]);readinessCache={identityVerified:identity?.username?.toLowerCase()==='superwinsupport_bot',webhookReady:webhook?.url==='https://superwinn.net/telegram/webhook',appMenuReady:isAppMenu(menu),commandsReady:Array.isArray(installed)&&installed.length===commands.length&&commands.every((entry,i)=>installed[i]?.command===entry.command)};}catch{readinessCache={identityVerified:false,webhookReady:false,appMenuReady:false};}
  readinessAt=Date.now();return readinessCache;
 }
 const commands=[
+ {command:'menu',description:'Open all support buttons'},
+ {command:'login',description:'Sign in to your Player account'},
+ {command:'register',description:'Create a Player account'},
+ {command:'agent',description:'Open the separate Agent sign-in'},
  {command:'start',description:'Start Superwin support'},
  {command:'help',description:'Commands and support options'},
  {command:'games',description:'Open all Superwin games'},
@@ -38,6 +46,9 @@ const commands=[
 ];
 const S={
  so:{
+  login:'Geli lambarka taleefanka iyo password-ka Player-ka. Agent-ku wuxuu leeyahay bog gaar ah oo username lagu galo.',
+  register:'Ka diiwaangeli akoon Player bogga rasmiga ah adigoo adeegsanaya lambarka taleefankaaga. Password-kaaga ha kula wadaagin bot-ka.',
+  agent:'Agent System wuxuu leeyahay login gaar ah oo username iyo password lagu galo. Xogta Player-ka halkan laguma geliyo.',
   transactions:'Diiwaanka lacagaha iyo cashback-ka ka eeg History adigoo galay akoonka Player-ka. Lacag pending ah lama xaqiijin.',
   cashback:'5% daily cashback waxaa loogu talagalay players-ka u qalma. Shuruudaha iyo lacagta dhab ahaan lagu daray ka eeg History gudaha akoonka Player-ka. Support-ku lacag ma diro mana ansixiyo.',
   start:'Ku soo dhowow Superwin Support. Ciyaaraha, akoonka, lacag-dhigista iyo lacag-bixinta waxaad ka geli kartaa website-ka rasmiga ah. Ha noo soo dirin password, PIN, OTP ama xogta lacag-bixinta.',
@@ -57,6 +68,9 @@ const S={
   security:'Ha dirin password, PIN, OTP, token ama rasiid leh xog xasaasi ah. Hadhaaga ETB iyo codsiyada lacagta ka eeg akoonka Player-ka.'
  },
  en:{
+  login:'Sign in with your Player phone number and password. Agents use the separate Agent System sign-in.',
+  register:'Create your Player account on the official website with your phone number. Never send your password to this bot.',
+  agent:'Use your Agent username and password on the separate Agent System website. Player credentials belong on the Player website.',
   transactions:'Sign in to Player History to see your own wallet transactions and cashback credits. Pending payments are not confirmed funds.',
   cashback:'5% daily cashback is available to eligible players under the published terms. Open Player History for verified credits. Support cannot approve, reject or credit funds.',
   start:'Welcome to Superwin Support. Access your Player account, games, deposits and withdrawals through our official website. For general assistance, send a message or use /help. Please do not share passwords, PINs, OTPs or payment credentials.',
@@ -76,16 +90,30 @@ const S={
   security:'Never share passwords, PINs, OTP codes, bot tokens or payment credentials in chat. Access your wallet and payment history only through the official Player website.'
  }
 };
-const keyboard=()=>({inline_keyboard:[
- [{text:'Deposit',url:PAY},{text:'Withdrawal',url:WITHDRAW}],
- [{text:'Browse Games',url:GAMES},{text:'Player Account',url:PROFILE}],
- [{text:'Transactions & Cashback',url:HISTORY},{text:'Help',callback_data:'help'}],
- [{text:'Language',callback_data:'language'}]
-]});
-const langKeyboard=()=>({inline_keyboard:[
+const labels={en:['Deposit','Withdrawal','Browse Games','Player Account','Sign In','Register','Transactions','Balance','AI Assistant','Help','FAQ','Status','Security','Language','Support','Agent System','Cashback','Menu'],so:['Deposit','Withdrawal','Ciyaaraha','Akoonka Player','Geli akoonka','Diiwaangeli','Diiwaanka lacagaha','Hadhaaga','AI Caawiye','Caawimo','Su’aalaha','Xaaladda','Amniga','Luqadda','Taageerada','Agent System','Cashback','Menu']};
+const keyboard=(lang='en')=>{const t=labels[lang]||labels.en;return {inline_keyboard:[
+ [{text:t[0],url:PAY},{text:t[1],url:WITHDRAW}],
+ [{text:t[2],url:GAMES},{text:t[3],url:PROFILE}],
+ [{text:t[4],url:LOGIN},{text:t[5],url:REGISTER}],
+ [{text:t[6],url:HISTORY},{text:t[7],callback_data:'balance'}],
+ [{text:t[8],callback_data:'ai'},{text:t[9],callback_data:'help'}],
+ [{text:t[10],callback_data:'faq'},{text:t[11],callback_data:'status'}],
+ [{text:t[12],callback_data:'security'},{text:t[13],callback_data:'language'}],
+ [{text:t[14],callback_data:'support'},{text:t[15],url:AGENT}],
+ [{text:t[16],callback_data:'cashback'}]
+]};};
+const back=(lang='en')=>({text:(labels[lang]||labels.en)[17],callback_data:'menu'});
+const langKeyboard=(lang='en')=>({inline_keyboard:[
  [{text:'English',callback_data:'lang_en'},{text:'Af-Soomaali',callback_data:'lang_so'}],
- [{text:'Open Games',url:GAMES}]
+ [back(lang)]
 ]});
+function topicKeyboard(key,lang){
+ if(['start','help','menu','support','faq','ai','status','security'].includes(key))return keyboard(lang);
+ if(key==='language')return langKeyboard(lang);
+ const urls={login:LOGIN,register:REGISTER,agent:AGENT,games:GAMES,deposit:PAY,withdraw:WITHDRAW,transactions:HISTORY,cashback:HISTORY,account:PROFILE,balance:PROFILE};
+ const text={login:'Sign In',register:'Register',agent:'Agent System',games:'Open Games',deposit:'Deposit',withdraw:'Withdrawal',transactions:'Transactions',cashback:'Cashback & History',account:'Player Account',balance:'View balance'};
+ return {inline_keyboard:[[{text:text[key]||'Superwin',url:urls[key]||ROOT}],[back(lang)]]};
+}
 const safeText=s=>String(s||'').slice(0,4000);
 const reply=(chat,text,markup=keyboard())=>({chat_id:chat,text:safeText(text),disable_web_page_preview:true,reply_markup:markup});
 function language(message,text=''){
@@ -118,26 +146,30 @@ async function askAI(env,question,lang){
  if(!r.ok||typeof data?.answer!=='string')return null;
  return data.answer.slice(0,2500);
 }
-function accepted(updateId){
- if(!Number.isSafeInteger(updateId))return false;
- const now=Date.now();
- for(const [key,at] of recent)if(now-at>300000)recent.delete(key);
- if(recent.has(updateId))return false;
- recent.set(updateId,now);
- if(recent.size>1000)recent.delete(recent.keys().next().value);
- return true;
+async function deliverOnce(update,env){
+ const id=update.update_id;
+ if(!Number.isSafeInteger(id))return;
+ const now=Date.now();for(const [key,at]of recent)if(now-at>300000)recent.delete(key);
+ if(recent.has(id))return;
+ if(inflight.has(id))return inflight.get(id);
+ if(inflight.size>=256)throw Error('BOT_BUSY');
+ const promise=handle(update,env);inflight.set(id,promise);
+ try{await promise;recent.set(id,Date.now());if(recent.size>5000)recent.delete(recent.keys().next().value);}
+ finally{if(inflight.get(id)===promise)inflight.delete(id);}
 }
 async function handle(update,env){
  const cb=update.callback_query;
  if(cb?.id&&cb?.message?.chat?.id){
-  const lang=cb.data==='lang_so'?'so':cb.data==='lang_en'?'en':language({from:cb.from});
   await telegram(env,'answerCallbackQuery',{callback_query_id:cb.id});
-  if(cb.data==='lang_so'||cb.data==='lang_en')
-   await telegram(env,'sendMessage',reply(cb.message.chat.id,S[lang].language));
-  else if(cb.data==='help')
-   await telegram(env,'sendMessage',reply(cb.message.chat.id,S[lang].help));
-  else if(cb.data==='language')
-   await telegram(env,'sendMessage',reply(cb.message.chat.id,S[lang].language,langKeyboard()));
+  const chat=cb.message.chat.id;
+  const lang=cb.data==='lang_so'?'so':cb.data==='lang_en'?'en':await readLanguage(env,chat,language({from:cb.from}));
+  if(cb.data==='lang_so'||cb.data==='lang_en'){
+   await saveLanguage(env,chat,lang);
+   await telegram(env,'sendMessage',reply(chat,S[lang].language,keyboard(lang)));
+  }else if(['menu','help','language','ai','faq','status','security','support','balance','cashback'].includes(cb.data)){
+   const key=cb.data==='menu'?'help':cb.data;
+   await telegram(env,'sendMessage',reply(chat,S[lang][key],topicKeyboard(key,lang)));
+  }
   return;
  }
  const msg=update.message;
@@ -150,55 +182,37 @@ async function handle(update,env){
  const isGroup=msg.chat.type!=='private';
  if(isGroup&&!command&&!text.toLowerCase().includes('@superwinsupport_bot'))return;
  if(isGroup&&command&&raw.includes('@')&&!raw.toLowerCase().endsWith('@superwinsupport_bot'))return;
- const chat=msg.chat.id,lang=language(msg,text),s=S[lang];
- const quick={
-  '/start':['start',keyboard()],
-  '/help':['help',keyboard()],
-  '/menu':['help',keyboard()],
-  '/games':['games', {inline_keyboard:[[{text:'Open Games',url:GAMES}]]}],
-  '/deposit':['deposit',{inline_keyboard:[[{text:'Deposit',url:PAY}]]}],
-  '/withdraw':['withdraw',{inline_keyboard:[[{text:'Withdrawal',url:WITHDRAW}]]}],
-  '/transactions':['transactions',{inline_keyboard:[[{text:'Transactions',url:HISTORY}]]}],
-  '/cashback':['cashback',{inline_keyboard:[[{text:'Cashback & History',url:HISTORY}]]}],
-  '/account':['account',{inline_keyboard:[[{text:'Player account',url:PROFILE}]]}],
-  '/balance':['balance',{inline_keyboard:[[{text:'View balance',url:PROFILE}]]}],
-  '/support':['support',keyboard()],
-  '/faq':['faq',keyboard()],
-  '/status':['status',keyboard()],
-  '/security':['security',keyboard()],
-  '/language':['language',langKeyboard()],
-  '/ai':text.length<=raw.length?['ai',keyboard()]:null
- };
- if(Object.hasOwn(quick,command)&&quick[command]){
-  const [key,kb]=quick[command];
-  await telegram(env,'sendMessage',reply(chat,s[key],kb));
+ const chat=msg.chat.id,lang=await readLanguage(env,chat,language(msg,text)),s=S[lang];
+ const key=command.slice(1)==='menu'?'help':command.slice(1);
+ if(Object.hasOwn(s,key)&&!(key==='ai'&&text.length>raw.length)){
+  await telegram(env,'sendMessage',reply(chat,s[key],topicKeyboard(key,lang)));
   return;
  }
  const q=command==='/ai'?text.slice(raw.length).trim():text.replace(/@superwinsupport_bot/ig,'').trim();
  if(!q)return;
- if(q.length>750){await telegram(env,'sendMessage',reply(chat,s.ai));return;}
+ if(q.length>750){await telegram(env,'sendMessage',reply(chat,s.ai,keyboard(lang)));return;}
  const id=String(chat),now=Date.now(),last=traffic.get(id)||0;
- if(now-last<2000){await telegram(env,'sendMessage',reply(chat,s.slow));return;}
+ if(now-last<2000){await telegram(env,'sendMessage',reply(chat,s.slow,keyboard(lang)));return;}
  traffic.set(id,now);if(traffic.size>5000)traffic.clear();
  let answer=null;
  try{answer=await askAI(env,q,lang)}catch{}
- await telegram(env,'sendMessage',reply(chat,answer||s.error));
+ await telegram(env,'sendMessage',reply(chat,answer||s.error,keyboard(lang)));
 }
 function same(a,b){
  if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;
  let n=0;for(let i=0;i<a.length;i++)n|=a.charCodeAt(i)^b.charCodeAt(i);
  return n===0;
 }
-export {commands};
+export {commands,keyboard};
 async function ensureWebhookAndCommands(env){
  if(!env.TELEGRAM_BOT_TOKEN||!env.TELEGRAM_WEBHOOK_SECRET)return;
  const identity=await telegram(env,'getMe',{});if(identity?.username?.toLowerCase()!=='superwinsupport_bot')throw Error('BOT_IDENTITY_MISMATCH');
  const target='https://superwinn.net/telegram/webhook';
  const info=await telegram(env,'getWebhookInfo',{});
- if(info?.url!==target){
+ if(info?.url!==target||info?.max_connections!==64){
   await telegram(env,'setWebhook',{
    url:target,secret_token:env.TELEGRAM_WEBHOOK_SECRET,
-   allowed_updates:['message','callback_query'],max_connections:20,
+   allowed_updates:['message','callback_query'],max_connections:64,
    drop_pending_updates:false
   });
  }
@@ -221,7 +235,7 @@ export default {
   if((url.pathname==='/health'||url.pathname==='/telegram/health')&&request.method==='GET')
    return Response.json({...await botReadiness(env),service:'superwin-telegram-support',
     configured:Boolean(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_WEBHOOK_SECRET),
-    aiConnected:Boolean(env.SUPPORT&&env.TELEGRAM_BRIDGE_SECRET)},
+    aiConnected:Boolean(env.SUPPORT&&env.TELEGRAM_BRIDGE_SECRET),revision:REVISION,languagePreferences:Boolean(env.BOT_PREFERENCES),navigationButtons:keyboard().inline_keyboard.flat().length},
     {headers:{'cache-control':'no-store'}});
   if(url.pathname!=='/telegram/webhook'||request.method!=='POST')
    return new Response('Not found',{status:404});
@@ -234,8 +248,7 @@ export default {
   const body=await request.text();
   if(new TextEncoder().encode(body).length>16000)return new Response('Too large',{status:413});
   let update;try{update=JSON.parse(body)}catch{return new Response('Bad JSON',{status:400})}
-  if(!accepted(update.update_id))return new Response('OK');
-  ctx.waitUntil(handle(update,env).catch(()=>{}));
+  try{await deliverOnce(update,env);}catch{return new Response('Please retry',{status:503,headers:{'retry-after':'3','cache-control':'no-store'}});}
   return new Response('OK',{headers:{'cache-control':'no-store'}});
  }
 };

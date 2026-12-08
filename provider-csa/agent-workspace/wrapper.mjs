@@ -1,4 +1,5 @@
 import {liveReferenceFontAssets} from './reference-assets.mjs';
+import {wordmark} from './wordmark.mjs';
 import {patchAgentWorkspace,WORKSPACE_REVISION} from './ui.mjs';
 import {workspaceCss} from './style.mjs';
 
@@ -8,7 +9,7 @@ export function installAgentWorkspace(previous) {
   return {...previous,async fetch(request,env,ctx) {
     const path=new URL(request.url).pathname;
     if(env.PORTAL==='agent'&&['GET','HEAD'].includes(request.method)) {
-      const font=Object.values(liveReferenceFontAssets).find(asset=>asset.path===path);
+      const font=[...Object.values(liveReferenceFontAssets),wordmark].find(asset=>asset.path===path);
       if(font) {
         const bytes=Uint8Array.from(atob(font.base64),character=>character.charCodeAt(0));
         return new Response(request.method==='HEAD'?null:bytes,{headers:{'content-type':font.contentType,'content-length':String(bytes.byteLength),'cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}});

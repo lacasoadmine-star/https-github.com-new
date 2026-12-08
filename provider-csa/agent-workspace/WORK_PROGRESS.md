@@ -27,3 +27,7 @@ Checks: 8 workspace tests, 106 isolated compiled-React UI checks for Agent and O
 The reference live browser is desktop; mobile video measurements are not a claim that every live mobile screen passed. Not every report, permission control, calendar widget or backend feature is identical. Product Report still uses loaded game aggregates and lacks reference Agent/Player drilldowns. Reference private account values must never be copied into Superwin. Real money transfer, cashback settlement, reversals, Telegram administrator approvals and all-game paid play are not validated by these UI checks.
 
 Only agent-workspace/ui.mjs and style.mjs are deployment candidates. Preserve the exact other 24 Agent modules and all four bindings. Read current deployment/hash manifest immediately before publish; do not overwrite concurrent edits. Player and Provider Workers are not deployment targets.
+
+## 8 December 2026 — Agent r20 and ETB/Telegram integration
+
+Agent now uses the generated Superwin wordmark with explicit dimensions and bounded rail/login layout. Existing sign-in handlers, owner permissions and financial actions are retained. The complete Provider deployment candidate and its launch-contract tests are in ../releases/etb-20261208; Telegram navigation/preferences are in integrations/telegram. All validation results and production limitations are recorded in that release note. Production readback evidence will be appended after activation.
