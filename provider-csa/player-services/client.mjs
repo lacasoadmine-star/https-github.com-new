@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r5';
+export const SERVICES_REVISION='superwin-services-20261208-r6';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -9,7 +9,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
  const style=el('link');style.rel='stylesheet';style.href='/csa-assets-r3/player-services.css?v='+SERVICES_REVISION;doc.head.append(style);
  let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en';
  const conversation=[];
- function close(){generation++;abort?.abort();abort=null;if(dialog){dialog.close?.();dialog.remove();dialog=null;}opener?.focus();}
+ function close(){generation++;abort?.abort();abort=null;const wasOpen=Boolean(dialog);if(dialog){dialog.close?.();dialog.remove();dialog=null;}if(wasOpen)opener?.focus({preventScroll:true});opener=null;}
  function openPayment(kind){
   close();const seq=++paymentSequence;
   const deposit=[...doc.querySelectorAll('.bottom-nav button')].find(b=>/^deposit$/i.test(b.textContent.trim()));
@@ -48,7 +48,7 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
   scheduled=false;if(win.location.pathname.startsWith('/games/')||doc.body.dataset.superwinPlaying==='true')return;
   const header=doc.querySelector('.player-header');
   for(const id of ['sw-daily-cashback','sw-cashback-bonus','sw-support-launcher']){let legacy=doc.getElementById(id);if(!legacy){legacy=el('span');legacy.id=id;doc.body.append(legacy);}if(!legacy.hidden){legacy.hidden=true;legacy.setAttribute('aria-hidden','true');legacy.setAttribute('tabindex','-1');}}
-  const banner=doc.querySelector('.app.player > .cashback');if(banner&&!banner.dataset.swCashback){banner.dataset.swCashback='true';banner.setAttribute('role','note');banner.setAttribute('aria-label','5% daily cashback');}
+  const banner=doc.querySelector('.app.player > .cashback');if(banner&&!banner.dataset.swCashback){banner.dataset.swCashback='true';banner.setAttribute('role','img');banner.setAttribute('aria-label','5% daily cashback');banner.style.setProperty('font-size','0','important');banner.style.setProperty('color','transparent','important');}
   if(header&&!doc.getElementById('sw-support-launcher-r5')){const button=btn('💬',event=>open('support',event.currentTarget),'sw-support-launcher');button.id='sw-support-launcher-r5';button.setAttribute('aria-label','Chat with Superwin support');doc.body.append(button);}
   const telegram=doc.querySelector('.csa-home-telegram');
   if(telegram&&!telegram.dataset.swServices){telegram.dataset.swServices='true';telegram.replaceChildren(el('span','sw-telegram-icon','➤'),el('strong','','Superwin Telegram bot'),el('b','sw-recommended','RECOMMENDED'));const chips=el('span','sw-telegram-chips');for(const text of ['Deposit','Withdraw','Support','Promos'])chips.append(el('span','',text));telegram.append(chips,el('span','sw-telegram-arrow','›'));}
