@@ -1,0 +1,82 @@
+{
+  "purpose": "Allow the existing www public Player alias to reach the canonical Player redirect. Preserve native Player authentication and all staff/preview policies.",
+  "app_id": "4c6c97f1-4e82-4eae-8a69-31656ad462ca",
+  "expected_app_sha256": "07619a763d5fd7afe099ea3096da04cc96d9a33401beb01ce4073d52956a32a9",
+  "add_destination": {
+    "type": "public",
+    "uri": "www.superwinn.net"
+  },
+  "preserve_destinations": [
+    {
+      "type": "public",
+      "uri": "play.superwinn.net"
+    },
+    {
+      "type": "public",
+      "uri": "superwinn.net"
+    },
+    {
+      "type": "public",
+      "uri": "nextwin.superwinn.net"
+    }
+  ],
+  "preserve_policies": [
+    {
+      "id": "3dcb6095-0171-469a-b20b-3857881ce980",
+      "name": "Make this Worker public",
+      "decision": "bypass",
+      "include": [
+        {
+          "everyone": {}
+        }
+      ],
+      "exclude": [],
+      "require": [],
+      "precedence": 1
+    }
+  ],
+  "protected_apps": [
+    {
+      "id": "545ed52c-0619-40e2-b4cb-a8ac1c1e82f3",
+      "hash": "8053b5e2a5df9f69b8c6ed7a004cbd3df7decd647c6d0470596cbf489fe710ae"
+    },
+    {
+      "id": "bbca1843-9af0-4b82-8244-6d60d5500a15",
+      "hash": "e50d861cc1397132b0ed7df6bc0dc58402c214526e493d9dd962dc5f1f814e52"
+    },
+    {
+      "id": "62bcc805-aefe-4f04-8127-a68db22b8e2d",
+      "hash": "d41ab2578c827a3a1a85fd66966460403b5183616cad04071b431640f5808120"
+    },
+    {
+      "id": "5d7c195a-0405-47cd-ae77-643615861992",
+      "hash": "8d307f0401d7818e538d75c1a57f351cf1c2697311c852640825621700064ce9"
+    },
+    {
+      "id": "415fcc9d-5a58-468e-b9eb-a3a3fe818268",
+      "hash": "e79fb052523dcd7d0c669f8c9b5e3188590fe9c6eb4bb5634ba6d75090096d01"
+    },
+    {
+      "id": "a1fffc29-89ef-4f79-bfa1-03b6e28bd79c",
+      "hash": "c34066007384d523f89fc4f073fbaefee23600da1f140526bf00741ccca2b2d4"
+    },
+    {
+      "id": "3a3f2fcd-42fc-4436-bc1c-e34b62d104f9",
+      "hash": "d808defe090af73342ffd6d38dc50b75896da2fc4efd4097a39dda2b24d86f17"
+    },
+    {
+      "id": "5c896135-ca11-4648-9437-c03670d32c5d",
+      "hash": "ec9bbba7d93f1e6cd5e7dc9acae7b722214ae93a2210cc6c7b9491157ffc72ce"
+    },
+    {
+      "id": "52cfc3dc-9ad6-46cf-a67f-b154a1d1f1ec",
+      "hash": "9e5bc3ccc6de16c99604a7e63c3b2048756b5e94de81d894939c03986735d712"
+    },
+    {
+      "id": "ab777f48-d688-44a6-acb0-999d9152d509",
+      "hash": "7c98d9649e34ad0cd9b5db17eadb1e10cc13f97ab5b237688e1c65e6e165e5b2"
+    }
+  ],
+  "rollback": "Remove only the added www.superwinn.net destination from this application, preserving all other fields and policies.",
+  "expected_result": "Unauthenticated www browser navigation reaches https://superwinn.net/; APIs and money operations retain native Player authentication. Agent domains and all-worker protection are untouched."
+}
