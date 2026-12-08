@@ -1,0 +1,32 @@
+{
+  "references": [
+    {"file": "1000004784.mp4", "duration_seconds": 24.605444, "sampled_fps": 4, "reviewed_frames": 98},
+    {"file": "1000004786.mp4", "duration_seconds": 42.723433, "sampled_fps": 4, "reviewed_frames": 171}
+  ],
+  "observed_taps": [
+    {"file": "1000004784.mp4", "seconds": [0, 2], "observed": "Home cashback strip remains a passive top banner; no cashback dialog is shown."},
+    {"file": "1000004784.mp4", "seconds": [2.25, 3], "observed": "Left menu opens and closes."},
+    {"file": "1000004784.mp4", "seconds": [3.25, 7], "observed": "Home scroll passes Wallet, bonuses, jackpot groups, JetX strip, support and payment footer."},
+    {"file": "1000004784.mp4", "seconds": [7.25, 8.75], "observed": "Sports displays skeletons; Games then opens its separate lobby."},
+    {"file": "1000004784.mp4", "seconds": [9, 17.75], "observed": "Games has All Games/My Games, hero slides, Monthly/Daily winners, horizontal categories, search, provider rail and two-column cards."},
+    {"file": "1000004784.mp4", "seconds": [17.75, 22.75], "observed": "Support bubble opens a full-height mobile conversation with a cyan/purple header. Somali is selected. Bottom shortcuts scroll horizontally. Closing returns to the same game-list position."},
+    {"file": "1000004784.mp4", "seconds": [23.5, 24.605444], "observed": "Left menu opens; Games returns to its hero area."},
+    {"file": "1000004786.mp4", "seconds": [0, 8.75], "observed": "Chrome address search and Google results show the reference brand and domain. The result includes a personalized visit-history label; ranking is not an application-controlled state."},
+    {"file": "1000004786.mp4", "seconds": [8.75, 19.5], "observed": "Reference Home loads, top shortcuts scroll horizontally, and the Telegram banner opens a Telegram destination."},
+    {"file": "1000004786.mp4", "seconds": [23.75, 33.75], "observed": "Support opens, language is selected, and Telegram Support / Deposit / Withdraw / Forgot password shortcuts scroll horizontally."},
+    {"file": "1000004786.mp4", "seconds": [33.75, 39.25], "observed": "Deposit navigation opens a transaction-type picker, then Deposit Details with an ETB amount, account field, optional contact field and payment-method cards. No completed payment or final confirmation is shown."},
+    {"file": "1000004786.mp4", "seconds": [39.25, 42.723433], "observed": "Back navigation returns toward Home while the reference page loads."}
+  ],
+  "corrections": [
+    "Reuse the existing 42px sticky cashback banner; do not add a second row or cashback popup.",
+    "Keep Home separate from the full Games catalogue.",
+    "Use a full-screen mobile support conversation with bottom shortcuts; remove added wallet tabs from support.",
+    "Keep Superwin branding, existing game routes, authentication, finance handlers and ledger unchanged.",
+    "Do not invent jackpot balances, prizes, receiving accounts, payment-method integrations, final confirmation text or private reference contact information."
+  ],
+  "limits": [
+    "The connected chat currently supports English and Somali; additional reference languages and attachments are not claimed implemented.",
+    "The reference Deposit Details view is observed; a completed deposit, withdrawal or cashback credit is not observed in these clips.",
+    "Reference artwork and prize data are not replaced by screenshots or fabricated live values."
+  ]
+}
