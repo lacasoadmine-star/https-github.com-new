@@ -10,6 +10,12 @@ const PAYMENT_GUIDE=PAY;
 const BOT='https://t.me/SuperwinSupport_bot';
 const recent=new Map();
 const traffic=new Map();
+let readinessCache=null,readinessAt=0;
+async function botReadiness(env){
+ if(readinessCache&&Date.now()-readinessAt<60000)return readinessCache;
+ try{const [identity,webhook]=await Promise.all([telegram(env,'getMe',{}),telegram(env,'getWebhookInfo',{})]);readinessCache={identityVerified:identity?.username?.toLowerCase()==='superwinsupport_bot',webhookReady:webhook?.url==='https://superwinn.net/telegram/webhook'};}catch{readinessCache={identityVerified:false,webhookReady:false};}
+ readinessAt=Date.now();return readinessCache;
+}
 const commands=[
  {command:'start',description:'Start Superwin support'},
  {command:'help',description:'Commands and support options'},
@@ -183,6 +189,7 @@ function same(a,b){
 export {commands};
 async function ensureWebhookAndCommands(env){
  if(!env.TELEGRAM_BOT_TOKEN||!env.TELEGRAM_WEBHOOK_SECRET)return;
+ const identity=await telegram(env,'getMe',{});if(identity?.username?.toLowerCase()!=='superwinsupport_bot')throw Error('BOT_IDENTITY_MISMATCH');
  const target='https://superwinn.net/telegram/webhook';
  const info=await telegram(env,'getWebhookInfo',{});
  if(info?.url!==target){
@@ -206,7 +213,7 @@ export default {
   const url=new URL(request.url);
   if(url.pathname==='/telegram/answer')return websiteAnswer(request,env,askAI);
   if((url.pathname==='/health'||url.pathname==='/telegram/health')&&request.method==='GET')
-   return Response.json({service:'superwin-telegram-support',
+   return Response.json({...await botReadiness(env),service:'superwin-telegram-support',
     configured:Boolean(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_WEBHOOK_SECRET),
     aiConnected:Boolean(env.SUPPORT&&env.TELEGRAM_BRIDGE_SECRET)},
     {headers:{'cache-control':'no-store'}});
