@@ -1,4 +1,4 @@
-export const SERVICES_REVISION='superwin-services-20261208-r12';
+export const SERVICES_REVISION='superwin-services-20261208-r13';
 export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
 export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
  if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
@@ -64,8 +64,10 @@ export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}
      const confirm=field.name==='confirm_password';
      field.autocomplete='section-superwin-player '+(registering||confirm?'new-password':'current-password');
      field.id=confirm?'superwin-player-confirm-password':'superwin-player-password';
-     if(!field.dataset.swVisibility){
-      field.dataset.swVisibility='true';
+     const group=field.closest('.field')||field.parentElement;
+     const native=group.querySelector('.portal-r9-password-eye'),own=group.querySelector('.sw-auth-password-toggle');
+     if(native){own?.remove();native.setAttribute('aria-controls',field.id);}
+     else if(!own){
       const toggle=btn('Show password',event=>{event.preventDefault();event.stopPropagation();const show=field.type==='password';field.type=show?'text':'password';toggle.textContent=show?'Hide password':'Show password';toggle.setAttribute('aria-pressed',String(show));},'sw-auth-password-toggle');
       toggle.setAttribute('aria-controls',field.id);toggle.setAttribute('aria-pressed','false');field.after(toggle);
      }

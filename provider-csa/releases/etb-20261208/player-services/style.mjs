@@ -1,6 +1,7 @@
 export const servicesCss=`
 .player-dialog:is(.dialog-login,.dialog-register) .auth-form input:not([type=checkbox]),.player-dialog:is(.dialog-login,.dialog-register) .auth-form select{font-size:16px!important;min-height:48px}
 .player-dialog:is(.dialog-login,.dialog-register) .auth-form .sw-auth-password-toggle{display:block;justify-self:end;min-height:44px;padding:8px 0;margin:0 0 0 auto;border:0;background:transparent;color:#70dfaa;font:600 14px/20px Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+.player-dialog:is(.dialog-login,.dialog-register) .portal-r9-password-eye{min-width:44px;min-height:44px}
 .sw-auth-password-toggle:focus-visible{outline:2px solid #70dfaa;outline-offset:3px}
 
 #sw-daily-cashback,#sw-cashback-bonus,#sw-support-launcher{display:none!important}
