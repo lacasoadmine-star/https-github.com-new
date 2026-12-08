@@ -1,3 +1,4 @@
+import {installPortalBoundary} from '../../provider-csa/portal-boundary/session-guard.mjs';
 // SEO-only edge: rewrites HEAD metadata for the root URL and serves static
 // search-crawler files. Every other Player route stays on its existing Worker.
 // Safe gateway: service-bind to "superwin-player", no wallet, session or games edits.
@@ -15,8 +16,9 @@ function staticResponse(body,type,request){
  return new Response(request.method==='HEAD'?null:body,{status:200,headers:{'content-type':type,'cache-control':'public, max-age=3600','x-content-type-options':'nosniff','access-control-allow-origin':'*'}});
 }
 export default {
- async fetch(request,env){
+ async fetch(request,env,ctx){
   const url=new URL(request.url);
+  if(['/api/login','/api/me','/api/logout'].includes(url.pathname))return installPortalBoundary(env.PLAYER,{portal:'player'}).fetch(request,env,ctx);
   if(!['GET','HEAD'].includes(request.method)){
    return env.PLAYER.fetch(new Request(CANONICAL+url.search,request));
   }
