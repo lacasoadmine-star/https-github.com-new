@@ -18,7 +18,7 @@ CSA_LOCAL_FINANCE_FIXTURES=1 node --test \
   provider-csa/backend-load-20261209/movement-wire.test.mjs
 ```
 
-Five checks pass against explicitly opted-in, newly created loopback fixtures. The database name is unique to the process and is dropped afterward. No production account, wallet, wager, credit or withdrawal is used. CI 48248799583 passed for the initial admission fix, including original session/auth, actual Worker, PostgreSQL/HTTP/withdrawal regressions, backend tests and all three frontend builds. The follow-up session/return changes require the same checks again.
+Five checks pass against explicitly opted-in, newly created loopback fixtures. The database name is unique to the process and is dropped afterward. No production account, wallet, wager, credit or withdrawal is used. CI 48248799583, 48254892896 and final source run 48255789603 passed, including original session/auth, actual Worker, PostgreSQL/HTTP/withdrawal regressions, backend tests and all three frontend builds. Final live releases and limits are recorded in [HANDOFF.md](HANDOFF.md) and [verification.json](verification.json).
 
 ## Reported game error and session compatibility
 

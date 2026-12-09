@@ -1,3 +1,17 @@
+# Current LIVE backend stability and provider-return recovery — 9 December 2026
+
+The owner's latest direction is backend/load correction only. Preserve https://superwinn.net/ as the one Player dashboard, original phone/password Login/Register, existing canonical ETB wallets and all game rules. Do not add Local/Win/Loss operational text or another dashboard. The current authoritative handoff is provider-csa/backend-load-20261209/HANDOFF.md and verification.json. Earlier notes below are historical.
+
+Wallet deployment 84f4968e-7e5c-491c-b454-afb39812bb1d is SUCCESS, pinned to 01c193dab1e4d6b249e865183fa3174c51910ba2; CI 48255789603 passed. Original private financial SHA-256 52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed, its loader, build/start/deploy settings and money rules remain exact. Signed movements have a separate six-connection pool with one active callback per verified provider Player ID. Balance reads retain sixteen connections. Both native raw-token and hashed-token login formats receive the same sixty-minute active Play lease, bounded by original authorization. Never revive ended, expired or revoked grants or replay an uncertain provider/money POST.
+
+Provider 135 is 8faaf5c3-e022-4789-9d43-51a8b1b0237d, deployment ba5f624d-4414-46fb-9691-16a825d7cda0, at 100%, source 75a9dd07b7b2ecf9a58ad7c5aa4c5ec5631101f7. Deploy releases/backend-stability-20261209 with main stability-entry.mjs. All 33 old modules/dashboard assets, 16 bindings, 28 routes, SQLite exports and runtime settings are exact. Only the top-level provider-return fallback navigates to the original lobby; child-frame postMessage stays intact. A live 390px mobile browser return reaches the canonical original dashboard, HTTP200, with one root. Player 510, canonical 3 and native backend remain unchanged.
+
+The existing PostgreSQL volume is now 10,000 MB and web-assets 5,000 MB, READY, with the same IDs, mounts, region and data. PostgreSQL restarted during resize and recovered SUCCESS; do not claim zero downtime. Web assets resized online without a deployment change. Legacy whole-environment patch/IaC applies still hit a configuration-size limit. Preserve the platform-generated PostgreSQL 18 vulnerability-update notice. NEVER accept unrelated staged deletion c6a932e7-c076-43ca-9ebe-8b01d0d14f11 or overwrite old inline service commands to bypass that limit.
+
+Public catalogue count remains 8,662 and ETB health is ready. No production verification account, wallet, credit, wager or cash withdrawal was made. Final read-only native withdrawal audit: six pending, zero inconsistent. Some old ended/expired/inactive-login callback scopes still reject PLAY_SESSION_EXPIRED; keep refusals visible. Aggregate logs cannot identify every screenshot event. Authenticated rendering of every title and mixed load from 20,000 paid Players remain unverified. Do not infer those from fixtures, catalogue membership or the earlier balance-read component burst.
+
+---
+
 # Current LIVE promotions, catalogue, ETB and withdrawal release — 9 December 2026
 
 Latest owner instructions authorize autonomous fixes, commits and deployment while preserving https://superwinn.net/ as the one public Player dashboard, original +251/password Login/Register, existing accounts, sessions and canonical ETB wallets. Current evidence: provider-csa/catalog-withdrawal-burst-20261209/HANDOFF.md and verification.json. Earlier notes below are historical.
