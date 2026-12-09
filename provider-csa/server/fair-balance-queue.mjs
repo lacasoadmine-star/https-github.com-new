@@ -1,5 +1,6 @@
 // Admit read-only work before the original transaction's pool deadline starts.
-// Each Player gets a turn; movement callbacks never enter this queue.
+// Each Player gets a turn. Read and movement admission use separate instances;
+// neither instance retries work or changes transaction/receipt behavior.
 import {performance} from 'node:perf_hooks';
 export class BalanceQueueError extends Error{constructor(code){super(code);this.code=code;}}
 export function createFairBalanceQueue({concurrency=16,maxPending=20000,maxWaitMs=5500,maxPendingPerPlayer=2}={}){

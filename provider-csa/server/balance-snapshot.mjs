@@ -11,10 +11,10 @@ const lockSql='SELECT id,balance FROM sw_rebuild.wallets WHERE id=ANY($1::text[]
 function installDriverAdapter(){
  if(pg.Client.prototype[patched])return;
  const query=pg.Client.prototype.query,connect=pg.Pool.prototype.connect;
- let observed=false;
+ let observed=false,movementObserved=false;
  const note=()=>{if(!observed){observed=true;try{console.info(JSON.stringify({event:'csa_balance_snapshot_observed',originalCallbackRetained:true,financialLockChanged:false}));}catch{}}};
  pg.Client.prototype.query=function(statement,...args){
-  if(scope.getStore()){
+  if(scope.getStore()?.readOnly===true){
    if(statement===lockSql){statement=lockSql.slice(0,-' FOR UPDATE'.length);note();}
    else if(statement&&typeof statement==='object'&&statement.text===lockSql){statement={...statement,text:lockSql.slice(0,-' FOR UPDATE'.length)};note();}
   }
@@ -22,15 +22,19 @@ function installDriverAdapter(){
  };
  pg.Pool.prototype.connect=function(...args){
   const current=scope.getStore();
-  if(current&&this!==current.pool&&this.options.connectionString===current.connectionString)return connect.apply(current.pool,args);
+  if(current&&this!==current.pool&&this.options.connectionString===current.connectionString){
+   if(current.readOnly===false&&!movementObserved){movementObserved=true;try{console.info(JSON.stringify({event:'csa_movement_pool_isolation_observed',originalCallbackRetained:true,financialLockChanged:false}));}catch{}}
+   return connect.apply(current.pool,args);
+  }
   return connect.apply(this,args);
  };
  Object.defineProperty(pg.Client.prototype,patched,{value:true});
 }
-export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue}={}){
+export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
+ if(Boolean(movementPool)!==Boolean(movementQueue)||movementPool&&(typeof movementPool.connect!=='function'||typeof movementQueue.run!=='function'))throw Error('MOVEMENT_ISOLATION_CONFIGURATION');
  installDriverAdapter();
- const coalesced=new Map();
+ const coalesced=new Map();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
   let message,balanceKey,forwarded=request;
@@ -45,9 +49,24 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
     if(message.type==='balance')balanceKey=message.player_id+'\0'+createHash('sha256').update(raw).digest('hex');
    }
   }catch{if(request.bodyUsed&&forwarded===request)return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});}
-  if(message?.type!=='balance')return previous.fetch(forwarded,...context);
+  if(message?.type!=='balance'){
+   if(movementQueue&&['debit','credit'].includes(message?.type)){
+    try{
+     // Admission is per verified Player. Every movement still executes its
+     // original handler/transaction, original locks and original receipt.
+     // No monetary request is coalesced or retried here.
+     const response=await movementQueue.run(message.player_id,()=>scope.run({pool:movementPool,connectionString:env.DATABASE_URL,readOnly:false},()=>previous.fetch(forwarded,...context)));
+     if(diagnose)void diagnose(response,message).catch(()=>{});
+     return response;
+    }catch(error){if(!(error instanceof BalanceQueueError))throw error;
+     const at=now();if(at>=nextMovementRejectionLog){nextMovementRejectionLog=at+60000;try{console.warn(JSON.stringify({event:'csa_movement_admission_rejected',code:error.code,financialWorkStarted:false}));}catch{}}
+     return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
+    }
+   }
+   return previous.fetch(forwarded,...context);
+  }
   const work=async()=>{
-   const response=await scope.run({pool,connectionString:env.DATABASE_URL},()=>previous.fetch(forwarded,...context));
+   const response=await scope.run({pool,connectionString:env.DATABASE_URL,readOnly:true},()=>previous.fetch(forwarded,...context));
    if(diagnose)void diagnose(response,message).catch(()=>{});
    return response;
   };

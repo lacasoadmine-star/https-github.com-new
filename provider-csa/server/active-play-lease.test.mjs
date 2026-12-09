@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import pg from 'pg';
+import {createHash} from 'node:crypto';
 import {ACTIVE_PLAY_LEASE_SQL} from './active-play-lease.mjs';
 const connectionString=process.env.CSA_QA_DATABASE_URL||'postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa';
 if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(connectionString))throw Error('LOCAL_DISPOSABLE_CSA_DATABASE_REQUIRED');
@@ -39,6 +40,19 @@ await test('active Play lease: actual isolated PostgreSQL trigger and rolling-se
    assert(Number((await row('same')).remaining)>50*60000);
    assert.equal((await pool.query('SELECT count(*)::int n FROM qa_csa_lease.play_sessions')).rows[0].n,1);
    assert.equal((await pool.query('SELECT count(*)::int n FROM qa_native_lease.wallets')).rows[0].n,2);
+  });
+  await t.test('the original raw-token login format receives the same bounded lease as the hashed-token format',async()=>{
+   const raw='c'.repeat(64),authHash=createHash('sha256').update(raw).digest('hex');
+   await reset();await pool.query('DELETE FROM qa_native_lease.sessions');
+   const until=Date.now()+24*3600000;await pool.query('INSERT INTO qa_native_lease.sessions VALUES($1,$2,$3)',[raw,'player',until]);
+   await add('raw-existing','active',90000,{hash:authHash});await add('raw-ended','ended',90000,{hash:authHash});await add('raw-expired','active',-1000,{hash:authHash});
+   await pool.query(sql);assert(Number((await row('raw-existing')).remaining)>3590000);
+   assert.equal((await row('raw-ended')).state,'ended');assert(Number((await row('raw-ended')).remaining)<100000);assert(Number((await row('raw-expired')).remaining)<0);
+   await add('raw-new','pending',90000,{hash:authHash});await pool.query("UPDATE qa_csa_lease.play_sessions SET state='active',expires=$1 WHERE id='raw-new'",[Date.now()+60000]);
+   assert(Number((await row('raw-new')).remaining)>3590000);
+   await pool.query('UPDATE qa_native_lease.sessions SET expires=$1',[Date.now()+20*60000]);await pool.query("UPDATE qa_csa_lease.play_sessions SET expires=$1 WHERE id='raw-new'",[Date.now()+60000]);
+   assert(Number((await row('raw-new')).remaining)<21*60000);
+   await pool.query('DELETE FROM qa_native_lease.sessions');await add('raw-revoked','active',90000,{hash:authHash});assert(Number((await row('raw-revoked')).remaining)<100000);
   });
   await t.test('explicit end is retained and reinstallation never reopens it or revives an expired grant',async()=>{
    await reset();await pool.query(sql);await add('same');await pool.query("UPDATE qa_csa_lease.play_sessions SET state='ended',expires=0 WHERE id='same'");

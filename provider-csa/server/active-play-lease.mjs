@@ -13,7 +13,8 @@ BEGIN
  IF TG_OP='UPDATE' AND (OLD.state NOT IN ('pending','active') OR OLD.expires<=at_ms) THEN RETURN NEW; END IF;
  SELECT max(s.expires) INTO canonical_expires FROM sw_rebuild.sessions s
  JOIN sw_rebuild.users u ON u.id=s.user_id
- WHERE s.token=NEW.auth_hash AND s.user_id=NEW.user_id AND s.expires>at_ms
+ WHERE (s.token=NEW.auth_hash OR encode(sha256(convert_to(s.token,'UTF8')),'hex')=NEW.auth_hash)
+ AND s.user_id=NEW.user_id AND s.expires>at_ms
  AND u.role='player' AND u.status='active';
  IF canonical_expires IS NOT NULL THEN
   NEW.expires := greatest(NEW.expires,least(canonical_expires,at_ms+3600000));
@@ -26,7 +27,8 @@ ON sw_csa.play_sessions FOR EACH ROW EXECUTE FUNCTION sw_csa.minimum_active_play
 UPDATE sw_csa.play_sessions p
 SET expires=greatest(p.expires,least(s.expires,floor(extract(epoch from clock_timestamp())*1000)+3600000))
 FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id
-WHERE p.state='active' AND p.currency='ETB' AND p.auth_hash=s.token AND p.user_id=s.user_id
+WHERE p.state='active' AND p.currency='ETB'
+AND (p.auth_hash=s.token OR p.auth_hash=encode(sha256(convert_to(s.token,'UTF8')),'hex')) AND p.user_id=s.user_id
 AND p.expires>floor(extract(epoch from clock_timestamp())*1000)
 AND s.expires>floor(extract(epoch from clock_timestamp())*1000)
 AND u.role='player' AND u.status='active';

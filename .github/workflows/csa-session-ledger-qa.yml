@@ -10,6 +10,8 @@ on:
       - 'provider-csa/session-ledger-20261209/**'
       - 'provider-csa/releases/catalog-withdrawal-20261209/**'
       - 'provider-csa/catalog-withdrawal-burst-20261209/**'
+      - 'provider-csa/backend-load-20261209/**'
+      - 'provider-csa/releases/backend-stability-20261209/**'
       - 'apps/**'
       - 'backend/**'
       - 'tests/test_platform.py'
@@ -58,6 +60,10 @@ jobs:
         run: node --test --test-concurrency=1 official-http.test.mjs postgres.test.mjs active-play-lease.test.mjs balance-snapshot.test.mjs balance-diagnostics.test.mjs fair-balance-queue.test.mjs withdraw-after-play.test.mjs play-schema-audit.test.mjs
       - name: Enabled catalogue, withdrawal scope and new Workers release
         run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test provider-csa/catalog-withdrawal-burst-20261209/catalogue.test.mjs provider-csa/catalog-withdrawal-burst-20261209/catalogue-read.test.mjs provider-csa/catalog-withdrawal-burst-20261209/winners-cache.test.mjs provider-csa/catalog-withdrawal-burst-20261209/preservation.test.mjs provider-csa/catalog-withdrawal-burst-20261209/security.test.mjs provider-csa/catalog-withdrawal-burst-20261209/withdrawal-bridge.test.mjs provider-csa/catalog-withdrawal-burst-20261209/runtime.test.mjs provider-csa/catalog-withdrawal-burst-20261209/rate-runtime.test.mjs
+      - name: Stalled-player financial admission isolation
+        run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/backend-load-20261209/movement-isolation.test.mjs provider-csa/backend-load-20261209/movement-wire.test.mjs
+      - name: Original dashboard and provider-return recovery
+        run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test provider-csa/backend-load-20261209/worker-return.test.mjs
       - run: pip install -r requirements.txt
       - run: python -m pytest -q tests/test_platform.py
       - run: npm run build

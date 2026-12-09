@@ -1,0 +1,185 @@
+{
+  "as_of_utc": "2026-12-09T07:58:26Z",
+  "public_player_url": "https://superwinn.net/",
+  "source": {
+    "wallet": "01c193dab1e4d6b249e865183fa3174c51910ba2",
+    "provider": "75a9dd07b7b2ecf9a58ad7c5aa4c5ec5631101f7",
+    "branch": "fix/backend-load-capacity-20261209",
+    "pull_request": "https://github.com/lacasoadmine-star/https-github.com-new/pull/60"
+  },
+  "live": {
+    "wallet": {
+      "deployment": "84f4968e-7e5c-491c-b454-afb39812bb1d",
+      "status": "SUCCESS",
+      "private_financial_sha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+      "private_source_verified_at_startup": true,
+      "start_command_build_deploy_config_and_variable_names_retained": true,
+      "original_contention_qa_passed": 9
+    },
+    "provider": {
+      "number": 135,
+      "version": "8faaf5c3-e022-4789-9d43-51a8b1b0237d",
+      "deployment": "ba5f624d-4414-46fb-9691-16a825d7cda0",
+      "percent": 100,
+      "module_count": 34,
+      "original_modules_retained_exactly": 33,
+      "all16_bindings_and28_routes_exact": true,
+      "sqlite_exports_runtime_and_settings_except_annotations_exact": true
+    },
+    "player": {
+      "version": "321de30c-580d-4ffa-8314-ff84df9c406b",
+      "unchanged": true
+    },
+    "canonical": {
+      "script": "superwin-player-canonical",
+      "version": "2c6919db-1c34-4bcd-8e18-8ad04a1c69f6",
+      "unchanged": true
+    },
+    "native_backend": {
+      "deployment": "7ff29a61-bc3f-493d-abe7-46292c1d2c80",
+      "unchanged": true
+    }
+  },
+  "storage": {
+    "postgres": {
+      "volume": "f4baf4a4-ab14-4a1f-9e83-9f01dfd6c8c9",
+      "instance": "75534028-2608-4821-b8f4-e45d9fc3c573",
+      "old_mb": 500,
+      "new_mb": 10000,
+      "used_mb_at_readback": 488.194048,
+      "state": "READY",
+      "restarted": true,
+      "deployment": "ba730935-e0ec-433f-ac42-47c695799266",
+      "status": "SUCCESS"
+    },
+    "web_assets": {
+      "volume": "66baa68f-8cd5-4009-9b9a-b4098ae62a26",
+      "instance": "6fbc223e-0d1b-4ab0-aa67-0544381869ea",
+      "old_mb": 500,
+      "new_mb": 5000,
+      "used_mb_at_readback": 477.30688,
+      "state": "READY",
+      "online_resize": true,
+      "deployment_unchanged": true
+    },
+    "ids_mounts_regions_data_retained": true,
+    "legacy_patch_and_iac_attempts_refused_by_config_size": true,
+    "direct_authenticated_dashboard_resize_succeeded": true,
+    "postgres_platform_auto_update_notice_added_at": "2026-12-09T07:19:20.039Z",
+    "postgres_image_unchanged": "ghcr.io/railwayapp-templates/postgres-ssl:18",
+    "pending_unrelated_delete_not_applied": "c6a932e7-c076-43ca-9ebe-8b01d0d14f11"
+  },
+  "fixes": {
+    "money_admission": {
+      "verified_provider_player_id_scoped": true,
+      "connections": 6,
+      "active_per_key": 1,
+      "pending_per_key": 32,
+      "max_pending": 20000,
+      "queue_wait_ms": 1000,
+      "no_retry_or_money_coalescing": true,
+      "original_transaction_locks_and_receipts": true,
+      "natural_live_request_used_isolated_pool": true
+    },
+    "play_lease": {
+      "ms": 3600000,
+      "original_raw_and_hashed_native_token_formats": true,
+      "canonical_user_active_account_and_native_expiry_required": true,
+      "ended_expired_or_revoked_grants_not_revived": true
+    },
+    "provider_return": {
+      "only_top_level_return_navigates_to_existing_lobby": true,
+      "child_frame_postmessage_retained": true,
+      "no_end_launch_or_money_request": true,
+      "new_asset_revision": "return-recovery-20261209-r1"
+    },
+    "diagnostics": {
+      "bounded_read_only": true,
+      "distinguish_balance_and_money_scope": true,
+      "game_match_boolean_without_exporting_game_or_player_identity": true,
+      "successful_sample_does_not_mask_failures_for_one_minute": true
+    }
+  },
+  "validation": {
+    "ci_runs": [
+      {
+        "id": 48248799583,
+        "conclusion": "success",
+        "source": "387a57aff6711339be63803ac97138009a2dec66"
+      },
+      {
+        "id": 48254892896,
+        "conclusion": "success",
+        "source": "75a9dd07b7b2ecf9a58ad7c5aa4c5ec5631101f7"
+      },
+      {
+        "id": 48255789603,
+        "conclusion": "success",
+        "source": "01c193dab1e4d6b249e865183fa3174c51910ba2"
+      }
+    ],
+    "ci_includes": "native login/session and Worker tests; actual PostgreSQL/HTTP/idempotency/withdrawal checks; isolated stalled-player tests; backend pytest; three frontend builds",
+    "reproduced_stall": {
+      "scope": "disposable loopback Express/PostgreSQL fixtures",
+      "baseline_other_player_status": "ERROR",
+      "baseline_ms": 1015,
+      "isolated_other_player_status": "OK",
+      "isolated_ms": 14,
+      "ledger_net": "0"
+    },
+    "live_mobile_browser": {
+      "viewport": [
+        390,
+        844
+      ],
+      "start": "/api/csa/play-exit",
+      "final_url": "https://superwinn.net/",
+      "status": 200,
+      "title": "Superwin | Player Games",
+      "one_root": true,
+      "plain_return_page": false
+    },
+    "public_health": {
+      "wallet_status": 200,
+      "currency": "ETB",
+      "wallet_ready": true,
+      "backend_health": 200,
+      "play_session_guard_required": true,
+      "enabled_catalogue_total": 8662
+    },
+    "native_withdrawal_read_only_audit": {
+      "pending": 6,
+      "inconsistent": 0,
+      "financial_writes": 0
+    }
+  },
+  "observed_refusals": {
+    "before_fix_window": "07:10–07:18 UTC",
+    "before_play_session_expired_count": 115,
+    "after_diagnostic_deploy_sample_entries": 28,
+    "after_play_session_expired_count": 25,
+    "after_scope_sample": {
+      "at": "2026-12-09T07:56:30.563053507Z",
+      "state": "ended",
+      "lease_expired": true,
+      "native_session_active": false
+    },
+    "limitations": "Aggregates cannot identify the screenshot's Player or attribute every refusal. Expired/ended/revoked sessions must still reject."
+  },
+  "production_verification": {
+    "accounts_created": 0,
+    "wallets_created": 0,
+    "synthetic_credits": 0,
+    "wagers": 0,
+    "cash_withdrawals": 0,
+    "financial_history_deleted": 0,
+    "provider_outcomes_or_local_game_math_changed": false,
+    "external_messages_sent": 0
+  },
+  "remaining_unverified": [
+    "20,000 simultaneous paid Players under mixed production load",
+    "Authenticated launch/rendering of every enabled title",
+    "Every individual provider refusal; historical ended/expired callback refusals still occur and are retained"
+  ],
+  "operational_limits": "PostgreSQL restarted during storage growth, so zero downtime is not claimed. The legacy full-environment configuration-size limit remains; do not accept unrelated staged changes or shrink volumes. The platform-generated database update notice was preserved."
+}
