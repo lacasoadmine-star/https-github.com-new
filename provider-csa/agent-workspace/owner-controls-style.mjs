@@ -16,3 +16,11 @@ export const ownerControlCss=`
 .aw-login-aside .aw-superwin-wordmark{width:240px;height:auto;max-width:100%}
 @media(max-width:699px){.aw-app .aw-rail .aw-brand{height:112px;padding:24px 28px}.aw-app .aw-rail .aw-superwin-logo{width:160px}.aw-login-header{align-items:center;min-height:96px}}
 `;
+
+export const coreOwnerCss=`
+.aw-owner-gateway{padding:24px;background:#fff;min-width:0;overflow-wrap:anywhere}.aw-owner-gateway>h1{font-size:24px;margin:0 0 16px}.aw-owner-gateway .sr-tabs{padding-left:0;padding-right:0}.aw-owner-gateway .simple-form{max-width:760px}
+.aw-owner-account-maintenance,.aw-owner-audit{margin:24px 0;padding:20px;border:1px solid #efedf4;border-radius:8px;background:#fff;overflow-wrap:anywhere}
+.aw-owner-editor-actions{display:flex;gap:12px;flex-wrap:wrap}.aw-owner-editor{display:grid;gap:18px;margin-top:20px}.aw-owner-editor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.aw-owner-editor .field{display:grid;gap:8px;min-width:0}.aw-owner-editor input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #e8e5ee;border-radius:5px;font:inherit}.aw-owner-editor .aw-owner-confirm{display:flex;align-items:center;gap:10px}.aw-owner-confirm input{width:20px;min-height:20px;margin:0}.aw-owner-audit button{margin:8px}
+.aw-login-header .aw-superwin-logo{display:none}.aw-login-aside .aw-superwin-logo{max-width:180px}.aw-login-aside .aw-superwin-wordmark{width:100%;height:auto}.aw-login-page .aw-superwin-wordmark{max-width:100%;object-fit:contain}
+@media(max-width:699px){.aw-owner-gateway{padding:20px 16px}.aw-owner-editor-fields{grid-template-columns:1fr}.aw-owner-account-maintenance,.aw-owner-audit{padding:16px;margin:16px 0}.aw-login-header .aw-superwin-logo{display:block;width:120px}.aw-login-header .aw-superwin-wordmark{width:120px;height:auto}}
+`;

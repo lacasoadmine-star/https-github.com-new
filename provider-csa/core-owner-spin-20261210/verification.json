@@ -1,0 +1,23 @@
+{
+  "status": "candidate_verified_not_yet_published",
+  "baseCommit": "72483f93a6539fba6aa70b2001d74b38f565cd0e",
+  "checks": {
+    "coreTests": 25,
+    "financialRegressions": 65,
+    "rollingInstallRegressions": 7,
+    "backendTests": 9,
+    "frontendBuilds": 3,
+    "chromiumViewChecks": 44,
+    "privateOriginalNativeHttpFixture": "evidence/native-core-e2e.json",
+    "privateRepeatBoot": "evidence/native-repeat-startup.json"
+  },
+  "productionFinancialMutations": 0,
+  "providerOutcomePolicy": "Official provider outcomes retained; no forced win/loss quota or refusal of a legitimate win.",
+  "withdrawalPolicy": "Existing canonical withdrawal rules retained; no retroactive playthrough requirement.",
+  "unverified": [
+    "Every enabled paid title rendering",
+    "20000 simultaneous mixed paid players",
+    "Authenticated production Owner UI actions"
+  ],
+  "paymentConfigSource": "environment"
+}

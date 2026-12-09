@@ -1,3 +1,9 @@
+# Active core and Owner follow-up — 10 December 2026
+
+Continue /workspace/superwin-core-repair, branch fix/core-owner-spin-20261210, from72483f9. Current changes are NOT live or committed yet. Authoritative work-in-progress state: provider-csa/core-owner-spin-20261210/HANDOFF.md. The published video release below remains the live baseline until the core handoff records actual new deployment IDs. Preserve all existing funds, Player/Provider packages, private runtime hashes/preloads and the unrelated staged Railway deletion. No production QA account, credit, wager, cash withdrawal, token impersonation, hidden outcome changes or forced4% provider wins. The latest user authorizes Owner UI controls and clean reference-style Login, superseding earlier presentation-only restrictions for the staff portal. Agent103 baseline39modules is exported privately; build only43 verified modules with33 retained exact, not old repository wrappers.
+
+---
+
 # Current published video and database stability repair — 10 December 2026, Addis Ababa
 
 Authoritative current notes: provider-csa/video-stability-20261209/HANDOFF.md, FOLLOWUP.md, verification.json and evidence/live-*.json. Older sections below are historical. User authorizes autonomous fixes, commit and safe publication; no further approval is needed for that scope. Preserve the existing https://superwinn.net/ dashboard, original phone/password Login/Register, existing canonical ETB wallets, ledger, withdrawals, provider outcomes and published local rules. Do not add another dashboard or Local/Win/Loss operational UI. No production test account/new wallet/synthetic credit/wager/cash withdrawal or financial-history deletion.
