@@ -20,6 +20,13 @@ import {playShell,playFailure} from './play-shell.mjs';
 import {patchPortalEntry,portalStartupCss} from './portal-entry.mjs';
 const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
+export function reportLaunchStageFailure(stage,error,log=record=>console.warn(record)){
+ try{
+  const stages=['catalogue','native_identity','native_identity_body','play_create','play_open','provider_contact','provider_session'];
+  const names=['Error','TypeError','SyntaxError','TimeoutError','AbortError','ProviderError'];
+  log({event:'csa_launch_stage_failure',stage:stages.includes(stage)?stage:'unclassified',kind:names.includes(error?.name)?error.name:'unclassified',providerError:error instanceof ProviderError});
+ }catch{}
+}
 export function retiredDashboardScript(path){
  return ['/native-library/existing-new/20261110-official-covers-r1/covers.mjs','/zplaybet-v232/gallery.js','/csa-assets-r1/lobby.mjs'].includes(path)||/^\/_zplay\/requested82-pair\/[a-f0-9]+\/app\.[a-f0-9]+\.mjs$/.test(path);
 }
@@ -39,24 +46,26 @@ export function installCsa(previous){
  }
  async function realSession(request,env,ctx,b,{direct=false}={}){return coalesceLaunch(env,request,b,direct,()=>createRealSession(request,env,ctx,b,{direct}));}
  async function createRealSession(request,env,ctx,b,{direct=false}={}){
+  let stage='catalogue';try{
   const url=new URL(request.url);
   const identityHeaders=new Headers(request.headers);
   for(const name of ['content-length','content-type','content-encoding'])identityHeaders.delete(name);
   const catalogue=await catalog(env),g=findOfficialGame(catalogue,b.game_id);
   if(!g)return json({error:'GAME_NOT_FOUND'},404);
-  const [probe,readiness]=await Promise.all([
+  stage='native_identity';const [probe,readiness]=await Promise.all([
    previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:identityHeaders}),env,ctx),
    walletReadiness(env,url.origin)
   ]);
   if(probe.status===401)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
   if(!probe.ok)return json({error:'PLAYER_SESSION_UNAVAILABLE'},503);
-  const session=await probe.json().catch(()=>null);
+  stage='native_identity_body';const session=await probe.json().catch(()=>null);
   if(session?.authenticated===false)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
   if(session?.authenticated!==true)return json({error:'PLAYER_SESSION_UNAVAILABLE'},503);
   if(!readiness.ready)return json({error:readiness.reason},readiness.reason==='PROVIDER_CREDIT_REQUIRED'?402:503);
   if(b.profile!==undefined)return json({error:'INVALID_PROFILE'},400);
   // Complete the one-use play grant inside the same explicit, authenticated request.
   if(direct){
+   stage='play_create';
    const created=await playAction(request,env,{action:'create',game_id:g.game_id});
    const grant=await created.json().catch(()=>null);
    if(!created.ok)return json({error:grant?.error||'PLAY_SESSION_UNAVAILABLE'},created.status);
@@ -64,12 +73,13 @@ export function installCsa(previous){
   }
   if(typeof b.play_id!=='string'||!/^[0-9a-f-]{36}$/.test(b.play_id))return json({error:'PLAY_SESSION_EXPIRED'},410);
   const payload={game_id:g.game_id,currency:'ETB',lang:'en',device:b.device==='mobile'?'mobile':'desktop',return_url:url.origin+'/api/csa/play-exit?id='+encodeURIComponent(b.play_id||'')+'&game_id='+encodeURIComponent(g.game_id)};
-  const profileResponse=await playAction(request,env,{action:'open',id:b.play_id});
+  stage='play_open';const profileResponse=await playAction(request,env,{action:'open',id:b.play_id});
   const profile=await profileResponse.json();if(!profileResponse.ok||!profile.player_id)return json({error:profile.error||'PLAYER_PROFILE_INCOMPLETE',...(profile.error==='PLAYER_CONTACT_REQUIRED'&&Array.isArray(profile.missing)?{missing:profile.missing.filter(k=>['email','phone'].includes(k))}:{})},profileResponse.ok?422:profileResponse.status);
   if(profile.game_id!==g.game_id)return json({error:'PLAY_SESSION_EXPIRED'},410);
-  const contact=await providerContact({...profile,player_id:profile.account_player_id},env);
+  stage='provider_contact';const contact=await providerContact({...profile,player_id:profile.account_player_id},env);
   Object.assign(payload,{player_id:profile.player_id,...(contact.email?{email:contact.email}:{}),phone:profile.phone,...(profile.country?{country:profile.country}:{})});
-  {const data=await providerRequest(env,'POST','/v1/sessions',payload);if(data.currency!==undefined&&data.currency!=='ETB')throw new ProviderError('PROVIDER_CURRENCY_MISMATCH',502);if(data.demo===true||data.player_id!==undefined&&data.player_id!==payload.player_id)throw new ProviderError('PROVIDER_SESSION_INVALID',502);return json({launch_url:launchUrl(data),play_id:b.play_id,demo:false,currency:'ETB',game_name:g.name.trim(),phone_only:!profile.email});}
+  stage='provider_session';{const data=await providerRequest(env,'POST','/v1/sessions',payload);if(data.currency!==undefined&&data.currency!=='ETB')throw new ProviderError('PROVIDER_CURRENCY_MISMATCH',502);if(data.demo===true||data.player_id!==undefined&&data.player_id!==payload.player_id)throw new ProviderError('PROVIDER_SESSION_INVALID',502);return json({launch_url:launchUrl(data),play_id:b.play_id,demo:false,currency:'ETB',game_name:g.name.trim(),phone_only:!profile.email});}
+  }catch(error){reportLaunchStageFailure(stage,error);throw error;}
  }
 
  return {...retained,async fetch(request,env,ctx){
