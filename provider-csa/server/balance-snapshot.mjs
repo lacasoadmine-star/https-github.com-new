@@ -6,15 +6,23 @@ import {AsyncLocalStorage} from 'node:async_hooks';
 import {readBody,verifySignature,validateMessage} from './contract.mjs';
 import {createHash} from 'node:crypto';
 import {BalanceQueueError} from './fair-balance-queue.mjs';
+import {WALLET_LOCK_SQL,acquireWalletRows} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
-const lockSql='SELECT id,balance FROM sw_rebuild.wallets WHERE id=ANY($1::text[]) ORDER BY id FOR UPDATE';
+const lockSql=WALLET_LOCK_SQL;
 function installDriverAdapter(){
  if(pg.Client.prototype[patched])return;
  const query=pg.Client.prototype.query,connect=pg.Pool.prototype.connect;
  let observed=false,movementObserved=false;
  const note=()=>{if(!observed){observed=true;try{console.info(JSON.stringify({event:'csa_balance_snapshot_observed',originalCallbackRetained:true,financialLockChanged:false}));}catch{}}};
  pg.Client.prototype.query=function(statement,...args){
-  if(scope.getStore()?.readOnly===true){
+  const current=scope.getStore();
+  if(current?.readOnly===false&&current.walletLockAdmission&&(statement===lockSql||statement?.text===lockSql)){
+   const callback=typeof args.at(-1)==='function'?args.pop():null;
+   const operation=acquireWalletRows(this,query,statement,args,{onContention:current.onWalletContention});
+   if(callback){void operation.then(result=>callback(null,result),error=>callback(error));return;}
+   return operation;
+  }
+  if(current?.readOnly===true){
    if(statement===lockSql){statement=lockSql.slice(0,-' FOR UPDATE'.length);note();}
    else if(statement&&typeof statement==='object'&&statement.text===lockSql){statement={...statement,text:lockSql.slice(0,-' FOR UPDATE'.length)};note();}
   }
@@ -30,9 +38,10 @@ function installDriverAdapter(){
  };
  Object.defineProperty(pg.Client.prototype,patched,{value:true});
 }
-export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue}={}){
+export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
  if(Boolean(movementPool)!==Boolean(movementQueue)||movementPool&&(typeof movementPool.connect!=='function'||typeof movementQueue.run!=='function'))throw Error('MOVEMENT_ISOLATION_CONFIGURATION');
+ if(typeof walletLockAdmission!=='boolean'||walletLockAdmission&&!movementPool)throw Error('WALLET_LOCK_ADMISSION_CONFIGURATION');
  installDriverAdapter();
  const coalesced=new Map();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
@@ -55,7 +64,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
      // Admission is per verified Player. Every movement still executes its
      // original handler/transaction, original locks and original receipt.
      // No monetary request is coalesced or retried here.
-     const response=await movementQueue.run(message.player_id,()=>scope.run({pool:movementPool,connectionString:env.DATABASE_URL,readOnly:false},()=>previous.fetch(forwarded,...context)));
+     const response=await movementQueue.run(message.player_id,()=>scope.run({pool:movementPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention},()=>previous.fetch(forwarded,...context)));
      if(diagnose)void diagnose(response,message).catch(()=>{});
      return response;
     }catch(error){if(!(error instanceof BalanceQueueError))throw error;

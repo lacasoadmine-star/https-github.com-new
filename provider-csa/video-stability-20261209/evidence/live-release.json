@@ -1,0 +1,147 @@
+{
+  "recordedAtUtc": "2026-12-09T22:12:42.734557+00:00",
+  "sourceCommit": "2eb57cb89e65b047d6e645e9dd2888dc7003e1f5",
+  "provider": {
+    "version": 136,
+    "versionId": "b14f859e-d65c-477e-91f5-91333e05eb41",
+    "deploymentId": "02d94219-83ec-4751-b2c5-0b964281dfda",
+    "percentage": 100,
+    "sourceCommit": "b74b3e5c47952471fa4d0255662a84cff19913db",
+    "activatedAtUtc": "2026-12-09T21:28:03.60629Z",
+    "bindings": [
+      "AGENT_ORIGIN",
+      "CF_INTEL_ACCOUNT_ID",
+      "CF_INTEL_TOKEN",
+      "CSA_KEY_ID",
+      "CSA_REFRESH_SECRET",
+      "CSA_SECRET",
+      "CSA_WALLET_ORIGIN",
+      "PLAYER_CONTACTS",
+      "PLAYER_ORIGIN",
+      "PORTAL",
+      "REQUEST_GUARD",
+      "REQUEST_GUARD_SECRET",
+      "SECURITY_ENFORCE",
+      "SSG_OFFICIAL_REFERENCES",
+      "WITHDRAWAL_CODES",
+      "WITHDRAWAL_CODE_SECRET"
+    ],
+    "bindingCount": 16,
+    "zoneRoutes": 28,
+    "retainedModulesByteIdentical": 31,
+    "allOldAssetsByteIdentical": true,
+    "player510Unchanged": true,
+    "canonical3Unchanged": true
+  },
+  "railway": {
+    "wallet": {
+      "id": "b1f3eac3-ba2a-484b-a153-035580d81c43",
+      "status": "SUCCESS",
+      "atUtc": "2026-12-09T22:04:05.677Z"
+    },
+    "native": {
+      "id": "39cf06f2-0f88-46c7-b204-41b479f209eb",
+      "status": "SUCCESS",
+      "atUtc": "2026-12-09T22:06:11.073Z"
+    },
+    "databaseDeployment": "ba730935-e0ec-433f-ac42-47c695799266",
+    "databaseRestartPerformed": false,
+    "unrelatedStagedDeletionApplied": false,
+    "sourcePreservation": {
+      "sourceParts": 19,
+      "sourcePartsUnchanged": true,
+      "startCommandMatchesSaved": true,
+      "onlyOneFinalImport": true,
+      "originalPreloadsRetained": true,
+      "overlapSeconds": 10,
+      "drainingSeconds": 30,
+      "walletOverlapSeconds": 5,
+      "walletDrainingSeconds": 10
+    },
+    "pendingWork": [
+      {
+        "id": "patch:c6a932e7-c076-43ca-9ebe-8b01d0d14f11",
+        "status": "staged"
+      }
+    ]
+  },
+  "startup": {
+    "privateWallet": {
+      "timestamp": "2026-12-09T22:03:50.329408560Z",
+      "message": "",
+      "level": "info",
+      "event": "superwin_private_spin_release",
+      "verified": true,
+      "sha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+      "oneUsePlayRetained": true,
+      "providerRtpChanged": false
+    },
+    "financialQa": {
+      "timestamp": "2026-12-09T22:03:50.244269577Z",
+      "message": "",
+      "level": "info",
+      "event": "superwin_spin_contention_qa",
+      "verified": true,
+      "cases": 9,
+      "checks": [
+        "old balance waits for shared house lock; repaired balance completes while it remains locked",
+        "balance read creates no transfer or transaction",
+        "own in-flight wallet settlement is still respected",
+        "ten simultaneous wager retries debit once",
+        "confirmed payout and balance use original canonical ledger",
+        "exit still denies new balance/wagers while late payouts and accepted retries settle",
+        "fresh Play cannot reactivate old game links",
+        "original login-bound lease expiration retained",
+        "wallet ledger conserves funds and provider receipts reject mutation"
+      ],
+      "before": {
+        "waited": true,
+        "elapsedMs": 368,
+        "lockHeldMs": 352,
+        "balance": 100000
+      },
+      "after": {
+        "waited": false,
+        "elapsedMs": 11,
+        "lockHeldMs": 10,
+        "balance": 100000
+      },
+      "productionFinancialWrites": 0,
+      "isolatedSchemas": true,
+      "fixturesRemoved": true
+    },
+    "activeLease": {
+      "timestamp": "2026-12-09T22:03:56.616163490Z",
+      "message": "",
+      "level": "info",
+      "event": "csa_active_play_lease_current",
+      "leaseMs": 3600000,
+      "canonicalSessionRequired": true,
+      "sessionTableDdl": false,
+      "financialWrites": 0
+    },
+    "withdrawalReadOnlyAudit": {
+      "timestamp": "2026-12-09T22:03:56.683068408Z",
+      "message": "",
+      "level": "info",
+      "event": "superwin_native_withdrawal_ledger_audit",
+      "pending": 8,
+      "inconsistent": 0,
+      "readOnly": true,
+      "financialWrites": 0
+    },
+    "nativeReady": {
+      "timestamp": "2026-12-09T22:06:07.407105021Z",
+      "message": "",
+      "level": "info",
+      "event": "ready",
+      "version": "2.12.0",
+      "database": "PostgreSQL",
+      "verification_configured": true
+    }
+  },
+  "productionFinancialWrites": 0,
+  "productionAccountsCreated": 0,
+  "allPaidGamesVerified": false,
+  "mixed20000PaidPlayersVerified": false
+}

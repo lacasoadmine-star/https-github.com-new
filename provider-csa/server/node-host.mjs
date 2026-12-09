@@ -30,6 +30,6 @@ await Promise.all([warmBalancePool(balancePool),warmBalancePool(movementPool)]);
 const queue=createFairBalanceQueue({concurrency:16});
 const movementQueue=createFairBalanceQueue({concurrency:6,maxWaitMs:1000,maxPendingPerPlayer:32});
 console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:6,movementActivePerPlayer:1,movementPendingPerPlayer:32,movementQueueWaitMs:1000,originalFinancialHandlerRetained:true,financialWrites:0}));
-const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){return await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);}},{pool:balancePool,diagnose,queue,movementPool,movementQueue}));
+const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){return await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 process.on('SIGTERM',()=>{server.close(()=>{void winnersPool.end();void fundingPool.end();void balancePool.end();void movementPool.end();void closeWalletPool();});server.closeIdleConnections();});

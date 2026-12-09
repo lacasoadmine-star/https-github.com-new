@@ -1,0 +1,22 @@
+{
+  "scope": "Read-only health probes during rolling app deployments; not every Player round",
+  "startUtc": "2026-12-09T21:53:45.737705+00:00",
+  "endUtc": "2026-12-09T22:10:40.237050+00:00",
+  "samples": 852,
+  "failures": [],
+  "services": {
+    "wallet": {
+      "samples": 284,
+      "maxMs": 1311
+    },
+    "native": {
+      "samples": 284,
+      "maxMs": 1428
+    },
+    "website": {
+      "samples": 284,
+      "maxMs": 2425
+    }
+  },
+  "productionFinancialWrites": 0
+}

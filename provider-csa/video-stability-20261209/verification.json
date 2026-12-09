@@ -1,0 +1,199 @@
+{
+  "state": "published; bounded live verification passed; all-title paid rendering and mixed 20000 paid-Player load remain unverified",
+  "baseline": {
+    "providerVersion": 135,
+    "walletDeployment": "84f4968e-7e5c-491c-b454-afb39812bb1d",
+    "nativeDeployment": "7ff29a61-bc3f-493d-abe7-46292c1d2c80",
+    "databaseDeployment": "ba730935-e0ec-433f-ac42-47c695799266"
+  },
+  "localVerification": {
+    "backendTests": 9,
+    "financialRegressionTests": 65,
+    "authAndPlayTests": 52,
+    "catalogueSharedNetworkAndWithdrawalTests": 64,
+    "frontendBuilds": [
+      "Player",
+      "Agent",
+      "Admin"
+    ],
+    "newWalletAdmissionAndNavigationTests": 5,
+    "newHistoryQueryTests": 3,
+    "newLeaseInstallerTests": 1,
+    "newNativePortalInstallerTests": 2,
+    "browser": "evidence/browser-prg.json",
+    "repeatSchemaAndActivityTests": 3,
+    "winnerTests": 6,
+    "fixtureWinnerRows": 310000,
+    "nativeSecondBootWriteLockedTables": 40,
+    "nativeSecondBootBlockedSql": 0,
+    "winnerFixtureClaimsSpeedup": false
+  },
+  "liveIndexes": [
+    {
+      "schema": "sw_csa",
+      "table": "transactions",
+      "name": "csa_transactions_account_created",
+      "definition": "CREATE INDEX csa_transactions_account_created ON sw_csa.transactions USING btree (account_id, created_at)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_csa",
+      "table": "transactions",
+      "name": "csa_transactions_reversed_rounds",
+      "definition": "CREATE INDEX csa_transactions_reversed_rounds ON sw_csa.transactions USING btree (account_id, rollback, result_status, player_id, round_id)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_csa",
+      "table": "transactions",
+      "name": "csa_transactions_round_lookup",
+      "definition": "CREATE INDEX csa_transactions_round_lookup ON sw_csa.transactions USING btree (account_id, player_id, round_id)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_csa",
+      "table": "transactions",
+      "name": "csa_transactions_winner_filter",
+      "definition": "CREATE INDEX csa_transactions_winner_filter ON sw_csa.transactions USING btree (account_id, currency, movement_type, result_status, rollback, created_at)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_rebuild",
+      "table": "ledger",
+      "name": "ledger_transfer_lookup_idx",
+      "definition": "CREATE INDEX ledger_transfer_lookup_idx ON sw_rebuild.ledger USING btree (transfer_id)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_rebuild",
+      "table": "transfers",
+      "name": "transfers_history_order_idx",
+      "definition": "CREATE INDEX transfers_history_order_idx ON sw_rebuild.transfers USING btree (created_at, id)",
+      "valid": true,
+      "concurrentCreation": true
+    }
+  ],
+  "productionFinancialWrites": 0,
+  "productionAccountsCreated": 0,
+  "databaseRestartPerformed": false,
+  "allPaidGamesVerified": false,
+  "mixed20000PaidPlayersVerified": false,
+  "recordedAtUtc": "2026-12-09T22:14:29.085224+00:00",
+  "canonicalUrl": "https://superwinn.net/",
+  "pullRequest": "https://github.com/lacasoadmine-star/https-github.com-new/pull/61",
+  "liveSourceCommit": "2eb57cb89e65b047d6e645e9dd2888dc7003e1f5",
+  "ci": {
+    "sourceCommit": "2eb57cb89e65b047d6e645e9dd2888dc7003e1f5",
+    "runId": 48415326180,
+    "conclusion": "success",
+    "workerRunId": 48408058385
+  },
+  "live": {
+    "provider": {
+      "version": 136,
+      "versionId": "b14f859e-d65c-477e-91f5-91333e05eb41",
+      "deploymentId": "02d94219-83ec-4751-b2c5-0b964281dfda",
+      "percentage": 100,
+      "sourceCommit": "b74b3e5c47952471fa4d0255662a84cff19913db",
+      "activatedAtUtc": "2026-12-09T21:28:03.60629Z",
+      "bindings": [
+        "AGENT_ORIGIN",
+        "CF_INTEL_ACCOUNT_ID",
+        "CF_INTEL_TOKEN",
+        "CSA_KEY_ID",
+        "CSA_REFRESH_SECRET",
+        "CSA_SECRET",
+        "CSA_WALLET_ORIGIN",
+        "PLAYER_CONTACTS",
+        "PLAYER_ORIGIN",
+        "PORTAL",
+        "REQUEST_GUARD",
+        "REQUEST_GUARD_SECRET",
+        "SECURITY_ENFORCE",
+        "SSG_OFFICIAL_REFERENCES",
+        "WITHDRAWAL_CODES",
+        "WITHDRAWAL_CODE_SECRET"
+      ],
+      "bindingCount": 16,
+      "zoneRoutes": 28,
+      "retainedModulesByteIdentical": 31,
+      "allOldAssetsByteIdentical": true,
+      "player510Unchanged": true,
+      "canonical3Unchanged": true
+    },
+    "railway": {
+      "wallet": {
+        "id": "b1f3eac3-ba2a-484b-a153-035580d81c43",
+        "status": "SUCCESS",
+        "atUtc": "2026-12-09T22:04:05.677Z"
+      },
+      "native": {
+        "id": "39cf06f2-0f88-46c7-b204-41b479f209eb",
+        "status": "SUCCESS",
+        "atUtc": "2026-12-09T22:06:11.073Z"
+      },
+      "databaseDeployment": "ba730935-e0ec-433f-ac42-47c695799266",
+      "databaseRestartPerformed": false,
+      "unrelatedStagedDeletionApplied": false,
+      "sourcePreservation": {
+        "sourceParts": 19,
+        "sourcePartsUnchanged": true,
+        "startCommandMatchesSaved": true,
+        "onlyOneFinalImport": true,
+        "originalPreloadsRetained": true,
+        "overlapSeconds": 10,
+        "drainingSeconds": 30,
+        "walletOverlapSeconds": 5,
+        "walletDrainingSeconds": 10
+      },
+      "pendingWork": [
+        {
+          "id": "patch:c6a932e7-c076-43ca-9ebe-8b01d0d14f11",
+          "status": "staged"
+        }
+      ]
+    }
+  },
+  "liveVerification": {
+    "browser": "evidence/live-browser.json",
+    "health": "evidence/live-health.json",
+    "winners": "evidence/live-winners.json",
+    "database": "evidence/live-database.json",
+    "release": "evidence/live-release.json",
+    "healthSamples": 852,
+    "healthFailures": 0,
+    "dayWinnerRows": 10,
+    "monthWinnerRows": 10,
+    "winnerCurrency": "ETB",
+    "withdrawalPending": 8,
+    "withdrawalInconsistent": 0,
+    "authenticatedPaidLaunchesTested": 0
+  },
+  "catalogue": {
+    "accountEnabledGames": 8667,
+    "uniqueAccountEnabledGames": 8667,
+    "studios": 62,
+    "providerAndLiveKvIdDigestSha256": "26af76c83244d9b0a3b2e6e6ddb5e1c7e506522eb1c9c17c28532bf0fab7c3ee",
+    "liveKvSnapshotAtUtc": "2026-12-09T18:17:14.472Z",
+    "allPaidTitlesRendered": false
+  },
+  "firstNativeRollout": {
+    "atUtc": "2026-12-09T21:26:13Z",
+    "publicHealthPassed": true,
+    "monetaryInterruptionObserved": true,
+    "cause": "Original repeated canonical bootstrap DDL took strong relation locks",
+    "followup": "Repeat-schema guards; tested second full private startup with 40 write-locked tables; published after green CI",
+    "zeroDowntimeForEntireTaskClaimed": false
+  },
+  "limits": [
+    "Every account-enabled paid title was not launched or rendered for verification",
+    "Full mixed 20000 simultaneous paid-Player capacity was not tested",
+    "Live guest UI and health checks do not certify every financial round",
+    "Existing historical deadlock/statistics/image warnings remain visible"
+  ]
+}
