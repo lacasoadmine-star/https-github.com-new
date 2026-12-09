@@ -188,7 +188,7 @@ export function AWPaymentActiveFilters(filters={}) {
 }
 
 // Replace existing AWPayments with this function, renaming it to AWPayments.
-export function AWPayments({operations,requests,user,action,busy,open,onRefresh,loading=false}) {
+export function AWPayments({operations,requests,user,action,busy,open,onRefresh,loading=false,error}) {
   const [tab,setTab]=m.useState(requests?'withdrawal':'deposit'),[query,setQuery]=m.useState(''),[filters,setFilters]=m.useState({}),[showFilter,setFilter]=m.useState(false),[selected,setSelected]=m.useState(null),[detailTab,setDetailTab]=m.useState('Details');
   const source=(tab==='deposit'?operations.deposits:operations.withdrawals)||[];
   const records=source.filter(row=>(!requests||String(row.status).toLowerCase()==='pending')&&AWPaymentMatches(row,filters,requests));
@@ -198,11 +198,11 @@ export function AWPayments({operations,requests,user,action,busy,open,onRefresh,
   // These IDs order the mobile cards while retaining the complete desktop list.
   const mobileColumns=requests?['Request ID','Creation Date','Payment Method','Player Username','Currency','Amount','P2P Method Name']:['Payment Method','Transaction Date','Transaction State','Player External ID','Amount','Currency'];
   return AWEl(m.Fragment,null,AWEl(SRTabs,{label:'Payment type',items:requests?[['withdrawal','Withdrawal']]:[['deposit','Deposit'],['withdrawal','Withdrawal']],value:tab,onChange:value=>{setTab(value);setQuery('');}}),
-    AWEl(AWTable,{name:requests?'Payment Requests':'History',searchPlaceholder:'Agent Username or ID',columns,mobileColumns,rows:records,query,setQuery,onRefresh,loading,onOpen:row=>{setSelected(row);setDetailTab('Details');},tools:AWEl(AWFilterButton,{filters:AWPaymentActiveFilters(filters),onClick:()=>setFilter(true),expanded:showFilter})}),
+    AWEl(AWTable,{name:requests?'Payment Requests':'History',searchPlaceholder:'Agent Username or ID',columns,mobileColumns,rows:records,query,setQuery,onRefresh,loading,error,onOpen:row=>{setSelected(row);setDetailTab('Details');},tools:AWEl(AWFilterButton,{filters:AWPaymentActiveFilters(filters),onClick:()=>setFilter(true),expanded:showFilter})}),
     showFilter&&AWEl(AWPaymentFilters,{value:filters,source,requests,onApply:setFilters,onClose:()=>setFilter(false)}),
     selected&&AWEl(SWStaffSheet,{title:'Full View',busy,onClose:()=>setSelected(null)},!requests&&AWEl(SRTabs,{label:'Payment details',items:[['Details','Details'],['EPOS Info','EPOS Info']],value:detailTab,onChange:setDetailTab}),
       AWEl(SRFields,{rows:detailTab==='EPOS Info'?[['City',selected.city||selected.epos_city],['Address',selected.address||selected.epos_address]]:SRPaymentFields(selected,requests)}),
-      requests&&AWEl('div',{className:'aw-page-actions'},AWEl('button',{type:'button',disabled:busy,onClick:()=>open('player-info',{id:selected.user_id})},'See Player Info'),AWEl('button',{type:'button',disabled:busy,onClick:async()=>{const result=await action(()=>ie('withdrawal-cancel',{id:selected.id}),'Request cancelled; held credit returned to the player.');if(result)setSelected(null);}},'Cancel request'))));
+      requests&&AWEl('div',{className:'aw-page-actions'},selected.method==='agent'&&AWPlayerPaymentAllowed(user,'withdraw')&&AWEl('button',{type:'button',disabled:busy,onClick:()=>{setSelected(null);open('player-withdraw');}},'Process cash withdrawal'),AWEl('button',{type:'button',disabled:busy,onClick:()=>open('player-info',{id:selected.user_id})},'See Player Info'),AWEl('button',{type:'button',disabled:busy,onClick:async()=>{const result=await action(()=>ie('withdrawal-cancel',{id:selected.id}),'Request cancelled; held credit returned to the player.');if(result)setSelected(null);}},'Cancel request'))));
 }
 
 export const paymentFilterCss=`

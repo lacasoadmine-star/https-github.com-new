@@ -4,8 +4,9 @@ import {liveReferenceLogoDataUri as AW_ZPLAY_LOGO,liveReferenceIcons as AW_NATIV
 import {AWPaymentConfigs,accountConfigLiveHelpers} from './account-config-live-helpers.mjs';
 import {AWLogo,AWIcon,AWProfileMenu,AWNetwork} from './dashboard-shell.mjs';
 import {AWLogin} from './login-presentation-helpers.mjs';
+import {SWCanFund,SWFundingMessage,SWFundingAmount,SWOwnerFunding} from '../owner-funding/ui-patch.mjs';
 import * as ownerControls from './owner-controls.mjs';
-const {AWOwnerControls,AWOwnerPermissions,AWOwnerAccounts}=ownerControls;
+const {AWOwnerControls,AWOwnerPermissions,AWOwnerAccounts,AWOwnerAccountMaintenance,AWOwnerAudit,AWOwnerGateway}=ownerControls;
 import * as productPresentation from './product-report-helpers.mjs';
 import * as paymentPresentation from './payment-filter-helpers.mjs';
 import * as livePermissions from './permissions-live-helpers.mjs';
@@ -13,7 +14,7 @@ const {AWPermissionsLive}=livePermissions;
 import {AWAccount,AWAccountPreview,accountPresentationHelpers} from './account-presentation-helpers.mjs';
 const {AWProductReport,AWPerformanceDetail,AWCommissionDetail}=productPresentation;
 const {AWPayments}=paymentPresentation;
-export const WORKSPACE_REVISION = 'superwin-agent-20261208-r20';
+export const WORKSPACE_REVISION = 'superwin-core-owner-20261210-r1';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -193,7 +194,7 @@ export function AWTable({name,columns,mobileColumns,compact=false,toolbarInPanel
             rendered.map(column=>AWEl('td',{key:column.id,'data-label':column.label,'data-column':column.id,className:[column.className,mobileColumns&&!mobileColumns.includes(column.id)?'aw-desktop-only':'',!compact&&hidden.has(column.id)&&!column.required?'aw-mobile-only':''].filter(Boolean).join(' '),style:mobileColumns?.includes(column.id)?{'--aw-card-order':mobileColumns.indexOf(column.id)}:undefined},column.render?column.render(row):column.copy?AWEl('span',{className:'aw-id-value',title:AWText(column.value(row)),tabIndex:0},AWText(column.value(row))):AWText(column.value(row)),column.copy&&column.value(row)!=null&&AWEl('button',{type:'button',className:'aw-copy','aria-label':'Copy '+column.label,onClick:()=>void copy(column.value(row))},'⧉'))),
             (onOpen||onView)&&AWEl('td',{className:'aw-open-cell'},onOpen&&AWEl('button',{type:'button','aria-label':'Open '+AWText(row.username||row.game||row.public_id||row.id),onClick:()=>onOpen(row)},AWEl(AWIcon,{name:onView?'edit':'eye',size:22})),onView&&AWEl('button',{type:'button',className:'aw-view-record','aria-label':'View '+AWText(row.username||row.public_id||row.id),onClick:()=>onView(row)},AWEl(AWIcon,{name:'eye',size:22})))),
             open&&AWEl('tr',{className:'aw-expanded'},AWEl('td',{colSpan:visible.length+(expand?1:0)+((onOpen||onView)?1:0)},expand(row))));
-        })))):AWEl(AWEmpty,{message:emptyMessage}),
+        })))):error?null:AWEl(AWEmpty,{message:emptyMessage}),
       !compact&&shown.length>10&&AWEl('div',{className:'aw-pagination'},AWEl('span',null,(start+1)+' - '+Math.min(start+size,shown.length)+' of '+shown.length),
         AWEl('button',{type:'button',disabled:current===1,'aria-label':'Previous Page',onClick:()=>setPage(current-1)},'‹'),
         AWEl('label',null,'Page ',AWEl('input',{type:'number',min:1,max:pages,value:current,'aria-label':'Page number',onChange:event=>setPage(Math.max(1,Math.min(pages,Number(event.target.value)||1)))}),' / '+pages),
@@ -252,7 +253,7 @@ export function AWPlayerPaymentAllowed(user,operation) {
   return !grants.includes(false)&&grants.includes(true);
 }
 
-export function AWAccounts({accounts,user,kind,open,onRefresh,loading,onDeposit,onWithdraw}) {
+export function AWAccounts({accounts,user,kind,open,onRefresh,loading,error,onDeposit,onWithdraw}) {
   const [query,setQuery]=m.useState(''),[filters,setFilters]=m.useState({}),[showFilter,setFilter]=m.useState(false),[preview,setPreview]=m.useState(null);
   const [found,setFound]=m.useState(null),[lookupError,setLookupError]=m.useState(''),[finding,setFinding]=m.useState(false),sequence=m.useRef(0);
   const players=kind==='players',all=found&&!accounts.some(row=>row.id===found.id)?[...accounts,found]:accounts,byId=new Map(all.map(row=>[String(row.id),row]));
@@ -275,7 +276,7 @@ export function AWAccounts({accounts,user,kind,open,onRefresh,loading,onDeposit,
     ...(!players?[AWColumn('agents','Sub Agents',row=>row.subagents??accounts.filter(child=>String(child.parent_id)===String(row.id)&&['agent','cashier'].includes(child.role)).length),AWColumn('players','Players',row=>row.players??accounts.filter(child=>String(child.parent_id)===String(row.id)&&child.role==='player').length)]:[]),
     AWColumn('registration','Registration Date',row=>AWDisplayDate(row.created_at),{sortValue:row=>row.created_at}),AWColumn('login','Last Login Date',row=>AWDisplayDate(row.last_login||row.last_login_at)),AWColumn('label','Label',row=>row.label)];
   const searched=Boolean(query.trim()||Object.values(filters).some(Boolean));
-  return AWEl(m.Fragment,null,AWEl(AWTable,{key:kind,name:players?'Players':'Agents',toolbarInPanel:false,columns,mobileColumns:players?undefined:['username','registration','country','currency','status'],rows:players&&!searched?[]:records,query,setQuery:changeQuery,onSearch:players?find:undefined,loading:loading||finding,error:lookupError,onRefresh,onOpen:open,onView:setPreview,expand:row=>AWEl(AWAccountWallet,{account:row}),
+  return AWEl(m.Fragment,null,AWEl(AWTable,{key:kind,name:players?'Players':'Agents',toolbarInPanel:false,columns,mobileColumns:players?undefined:['username','registration','country','currency','status'],rows:players&&!searched?[]:records,query,setQuery:changeQuery,onSearch:players?find:undefined,loading:loading||finding,error:lookupError||error,onRefresh,onOpen:open,onView:setPreview,expand:row=>AWEl(AWAccountWallet,{account:row}),
     totals:players?undefined:rows=>[['Accounts',rows.length],['Currency','ETB']],emptyMessage:players&&!searched?'Enter player username/ID or use the filter in order to find player':'No Data Found',
     toolbarExtra:players&&(onDeposit&&AWPlayerPaymentAllowed(user,'deposit')||onWithdraw&&AWPlayerPaymentAllowed(user,'withdraw'))&&AWEl('div',{className:'aw-player-actions','aria-label':'Player payments'},
       onDeposit&&AWPlayerPaymentAllowed(user,'deposit')&&AWEl('button',{type:'button',className:'aw-player-deposit',onClick:onDeposit},'Deposit'),
@@ -400,13 +401,13 @@ export function AWReports({type,user,accounts=[],operations={},loading=false,onR
     selected&&AWEl(commission?AWCommissionDetail:AWPerformanceDetail,{row:{currency:user.currency||'ETB',...selected},scope,onClose:()=>setSelected(null)}));
 }
 
-export function AWBets({rows=[],history=false,loading=false}) {
+export function AWBets({rows=[],history=false,loading=false,error}) {
   const [tab,setTab]=m.useState('casino'),[query,setQuery]=m.useState(''),[filters,setFilters]=m.useState({}),[showFilter,setFilter]=m.useState(false),[selected,setSelected]=m.useState(null);
   const records=rows.filter(row=>(['sport','sports'].includes(row.product)?'sport':'casino')===tab&&SRMatches(row,'',filters.from,filters.to));
   const columns=[AWColumn('id','Bet ID',row=>row.id,{required:true,copy:true}),AWColumn('username','Player Username',row=>row.username,{required:true}),AWColumn('playerId','Player ID',row=>row.public_id),AWColumn('game','Game',row=>row.game),AWColumn('date','Bet Time',row=>AWDisplayDate(row.created_at)),
-    AWColumn('bet','Amount',row=>AWMoney(row.bet),{sortValue:row=>row.bet}),AWColumn('payout','Win Amount',row=>AWMoney(row.payout),{sortValue:row=>row.payout}),AWColumn('currency','Currency',()=> 'ETB'),AWColumn('state','State',row=>row.status||row.state)];
+    AWColumn('bet','Amount',row=>AWMoney(row.bet),{sortValue:row=>row.bet}),AWColumn('payout','Win Amount',row=>AWMoney(row.payout),{sortValue:row=>row.payout}),AWColumn('currency','Currency',()=> 'ETB'),AWColumn('state','State',row=>row.status||row.state),AWColumn('round','Round ID',row=>row.round_id,{copy:true}),AWColumn('provider','Provider',row=>row.provider)];
   return AWEl(m.Fragment,null,AWEl(SRTabs,{label:'Bet type',items:[['casino',history?'Casino Bets (Aggregated)':'Casino Bets'],['sport','Sport Bets']],value:tab,onChange:setTab}),
-    AWEl(AWTable,{name:history?'Bet History':'Real Time Bets',searchPlaceholder:'Player Username or ID',columns,rows:history||query.trim()?records:[],query,setQuery,loading:loading&&(history||Boolean(query.trim())),onOpen:setSelected,emptyMessage:history?'No Data Found':'Enter player username/ID in order to find bets.',
+    AWEl(AWTable,{name:history?'Bet History':'Real Time Bets',searchPlaceholder:'Player Username or ID',columns,rows:history||query.trim()?records:[],query,setQuery,loading:loading&&(history||Boolean(query.trim())),error,onOpen:setSelected,emptyMessage:history?'No Data Found':'Enter player username/ID in order to find bets.',totalsNote:'Latest available records. Official provider rounds marked observed can still receive settlement or rollback.',
       totals:history?items=>[['Currency','ETB'],['Bets',items.length],['Amount',AWMoney(AWSum(items,'bet'))],['Win Amount',AWMoney(AWSum(items,'payout'))],['GGR',AWMoney(AWSum(items,'bet')-AWSum(items,'payout'))]]:undefined,
       tools:AWEl(AWFilterButton,{filters,expanded:showFilter,onClick:()=>setFilter(true)})}),
     showFilter&&AWEl(AWFilters,{value:filters,onApply:setFilters,onClose:()=>setFilter(false),fields:[{id:'from',label:'From · Addis Ababa',type:'date'},{id:'to',label:'To · Addis Ababa',type:'date'}]}),selected&&AWEl(AWRecordDetail,{columns,row:selected,onClose:()=>setSelected(null)}));
@@ -447,7 +448,7 @@ export function AWProfile({user}) {
 }
 
 export function AWRoute(hash) {
-  const params=new URLSearchParams(String(hash||'').replace(/^#/,'')),known=['agents','players','permissions','network','requests','history','transactions','commissions','performance','product','real-time-bets','bet-history','profile','credit-lines','commission-plans','owner-center','owner-permissions','owner-accounts','owner-payments','owner-shops','owner-sessions','owner-telegram'];
+  const params=new URLSearchParams(String(hash||'').replace(/^#/,'')),known=['agents','players','permissions','network','requests','history','transactions','commissions','performance','product','real-time-bets','bet-history','profile','credit-lines','commission-plans','owner-center','owner-audit','owner-gateway','owner-funding','owner-permissions','owner-accounts','owner-payments','owner-shops','owner-sessions','owner-telegram'];
   return {view:known.includes(params.get('page'))?params.get('page'):'agents',account:/^\d{1,20}$/.test(params.get('account')||'')?params.get('account'):''};
 }
 
@@ -474,7 +475,7 @@ export function AWApp({user,busy,action,logout,notice}) {
   m.useEffect(()=>{if(needsOperations)void refreshOperations();},[user.id,needsOperations]);
   m.useEffect(()=>{const timer=setInterval(()=>{if(!document.hidden&&!busy)void refresh();},60000);return()=>clearInterval(timer);},[user.id,busy,needsOperations]);
   m.useEffect(()=>{const onBack=()=>{setRoute(AWRoute(location.hash));setSheet(null);setDetail(null);};window.addEventListener('popstate',onBack);window.addEventListener('hashchange',onBack);return()=>{window.removeEventListener('popstate',onBack);window.removeEventListener('hashchange',onBack);};},[]);
-  const titles={agents:'Agents',players:'Players',permissions:'Permissions',network:'Network Overview',requests:'Payment Requests',history:'History',transactions:'User Transactions',commissions:'Commission Calculations',performance:'Performance Report',product:'Product Report','real-time-bets':'Real Time Bets','bet-history':'Bet History',profile:'Profile','credit-lines':'Give Credit','commission-plans':'Commission Plans','owner-center':'System Management','owner-permissions':'Permissions Management','owner-accounts':'Accounts','owner-payments':'Payment Settings','owner-shops':'Bet Shops','owner-sessions':'Sessions','owner-telegram':'Telegram Bot'};
+  const titles={agents:'Agents',players:'Players',permissions:'Permissions',network:'Network Overview',requests:'Payment Requests',history:'History',transactions:'User Transactions',commissions:'Commission Calculations',performance:'Performance Report',product:'Product Report','real-time-bets':'Real Time Bets','bet-history':'Bet History',profile:'Profile','credit-lines':'Give Credit','commission-plans':'Commission Plans','owner-center':'System Management','owner-audit':'Provider Rounds','owner-gateway':'Telebirr / CBE','owner-funding':'Admin Credit','owner-permissions':'Permissions Management','owner-accounts':'Accounts','owner-payments':'Payment Settings','owner-shops':'Bet Shops','owner-sessions':'Sessions','owner-telegram':'Telegram Bot'};
   m.useEffect(()=>{document.title='Superwin Agent System';},[view]);
   const currentAccount=detail||(route.account?all.find(row=>String(row.public_id)===route.account):null);
   function navigate(next,account=null) {
@@ -487,6 +488,9 @@ export function AWApp({user,busy,action,logout,notice}) {
   const groups=[['system','Agent System','agent',[['agents','Agents'],['permissions','Permissions'],['network','Network Overview']]],['payments','Payments','wallet',[['requests','Payment Requests'],['history','History']]],['reports','Reports','file',[['transactions','User Transactions'],['commissions','Commission Calculations'],['performance','Performance Report'],['product','Product Report']]],['bets','Bets','file',[['real-time-bets','Real Time Bets'],['bet-history','Bet History']]]];
   let content;
   if(view.startsWith('owner-')&&!owner)content=AWEl('p',{className:'aw-owner-locked',role:'status'},'Owner access required.');
+  else if(view==='owner-gateway')content=AWEl(AWOwnerGateway,{user,action:run,busy,navigate});
+  else if(view==='owner-audit')content=AWEl(AWOwnerAudit,{user,navigate});
+  else if(view==='owner-funding')content=SWCanFund(user)?AWEl(SWOwnerFunding,{user,refresh,onTransfer:role=>setSheet({kind:role==='agent'?'agent-transfer':'deposit'})}):AWEl('p',{role:'alert'},'This account cannot allocate administrative credit.');
   else if(view==='owner-center')content=AWEl(AWOwnerControls,{user,accounts:all,open,navigate});
   else if(view==='owner-permissions'||view==='owner-payments')content=AWEl(AWOwnerPermissions,{key:view,user,accounts:all,action:run,busy,payment:view==='owner-payments'});
   else if(view==='owner-accounts'&&!currentAccount)content=AWEl(AWOwnerAccounts,{user,accounts:all,action:run,busy,openAccount,onRefresh:refreshAccounts});
@@ -494,17 +498,17 @@ export function AWApp({user,busy,action,logout,notice}) {
   else if(view==='owner-sessions')content=AWEl(ry,{action:run,busy});
   else if(view==='owner-telegram')content=AWEl(my,{action:run,onSaved:refresh});
   else if(currentAccount)content=AWEl(AWAccount,{key:currentAccount.id,account:currentAccount,user,action:run,busy,onBack:()=>navigate(view)});
-  else if(view==='agents'||view==='players')content=AWEl(AWAccounts,{key:view,accounts:all,user,kind:view,open:openAccount,onRefresh:refresh,loading,onDeposit:()=>setSheet({kind:'deposit'}),onWithdraw:()=>setSheet({kind:'player-withdraw'})});
+  else if(view==='agents'||view==='players')content=AWEl(AWAccounts,{key:view,accounts:all,user,kind:view,open:openAccount,onRefresh:refresh,loading,error:resourceErrors.accounts,onDeposit:()=>setSheet({kind:'deposit'}),onWithdraw:()=>setSheet({kind:'player-withdraw'})});
   else if(view==='network')content=AWEl(AWNetwork,{accounts:all,user,open:(kind,options)=>openAccount(options.account)});
   else if(view==='permissions')content=AWEl(AWPermissionsLive,{user});
-  else if(view==='history'||view==='requests')content=AWEl(AWPayments,{key:view,operations,requests:view==='requests',user,action:run,busy,open,onRefresh:refresh,loading:operationsLoading});
+  else if(view==='history'||view==='requests')content=AWEl(AWPayments,{key:view,operations,requests:view==='requests',user,action:run,busy,open,onRefresh:refresh,loading:operationsLoading,error:resourceErrors.operations});
   else if(view==='transactions')content=AWEl(AWTransactions,{user});
   else if(view==='product')content=AWEl(AWProductReport,{user,accounts:all,operations,loading:loading||operationsLoading,onRefresh:refresh});
   else if(['commissions','performance'].includes(view))content=AWEl(AWReports,{key:view,type:view,user,accounts:all,operations,loading:loading||operationsLoading,onRefresh:refresh});
   else if(view==='profile')content=AWEl(m.Fragment,null,AWEl('div',{className:'aw-page-actions'},AWEl('button',{type:'button',onClick:()=>setSheet({kind:'password'})},'Change Password')),AWEl(AWProfile,{user}));
   else if(view==='credit-lines'&&owner)content=AWEl(N1,{user,action:run,busy});
   else if(view==='commission-plans'&&owner)content=AWEl(Jh,{user,action:run,busy});
-  else content=AWEl(AWBets,{key:view,rows:operations.rounds||[],history:view==='bet-history',loading:operationsLoading});
+  else content=AWEl(AWBets,{key:view,rows:operations.rounds||[],history:view==='bet-history',loading:operationsLoading,error:resourceErrors.operations});
   const close=()=>{setSheet(null);setReceipt(null);};
   const title={balance:'Balance',money:'',menu:'',notifications:'Notifications',language:'Language','deposit-target':'Deposit','withdraw-target':'Withdraw','agent-transfer':'Transfer To Agent','agent-withdraw':'Withdraw From Agent',password:'Change Password'}[sheet?.kind];
   return AWEl('div',{className:'app agent sw-staff-agent aw-app zp-dashboard'+(wide?' aw-wide':''),'data-agent-role':user.role},
@@ -514,7 +518,7 @@ export function AWApp({user,busy,action,logout,notice}) {
         index===3&&AWEl('button',{type:'button',className:'aw-rail-group'+(view==='players'?' selected':''),'aria-label':'Players',title:'Players',onClick:()=>navigate('players')},AWEl(AWPermissionIcon,{group:'Players'}),wide&&AWEl('span',null,'Players')),
         AWEl('button',{type:'button',className:'aw-rail-group'+(children.some(([id])=>id===view)?' selected':''),'aria-label':label,'aria-expanded':wide&&expanded[key],title:label,onClick:()=>{setWide(true);setExpanded(previous=>({...previous,[key]:!wide||!previous[key]}));}},AWEl(AWPermissionIcon,{group:key==='system'?'Agents':label}),wide&&AWEl('span',null,label),wide&&AWEl('small',{className:expanded[key]?'is-open':''},AWEl(AWIcon,{name:'chevron',size:18}))),
         wide&&expanded[key]&&children.map(([id,text])=>AWEl('button',{key:id,type:'button',className:'aw-rail-child'+(view===id?' selected':''),onClick:()=>navigate(id)},text)))),
-        wide&&AWEl('section',{className:'aw-owner-nav','aria-label':'Management controls'},[['owner-center','System Management'],['owner-permissions','Manage Permissions'],['owner-accounts','Manage Accounts'],['commission-plans','Pay Commission'],['credit-lines','Give Credit'],['owner-payments','Payment Settings'],['owner-shops','Bet Shops'],['owner-sessions','Sessions'],['owner-telegram','Telegram Bot']].map(([id,label])=>AWEl('button',{key:id,type:'button',disabled:!owner,'aria-disabled':!owner,'data-management':id,onClick:()=>owner&&navigate(id)},AWEl(AWIcon,{name:'settings',size:20}),label,!owner&&AWEl('small',null,'Owner only'))))),
+        wide&&owner&&AWEl('section',{className:'aw-owner-nav','aria-label':'Management controls'},[['owner-center','System Management'],['owner-audit','Provider Rounds'],['owner-gateway','Telebirr / CBE'],...(SWCanFund(user)?[['owner-funding','Admin Credit']]:[]),['owner-permissions','Manage Permissions'],['owner-accounts','Manage Accounts'],['commission-plans','Pay Commission'],['credit-lines','Give Credit'],['owner-payments','Payment Settings'],['owner-shops','Bet Shops'],['owner-sessions','Sessions'],['owner-telegram','Telegram Bot']].map(([id,label])=>AWEl('button',{key:id,type:'button',disabled:!owner,'aria-disabled':!owner,'data-management':id,onClick:()=>owner&&navigate(id)},AWEl(AWIcon,{name:'settings',size:20}),label,!owner&&AWEl('small',null,'Owner only'))))),
       AWEl('footer',null,wide&&AWEl(AMMenuClock,null),AWEl('button',{type:'button','aria-label':wide?'Collapse navigation':'Expand navigation',onClick:()=>setWide(!wide)},AWEl(AWIcon,{name:wide?'collapse':'expand',size:20})))),
     AWEl('header',{className:'aw-header'},AWEl('button',{type:'button',className:'aw-mobile-menu','aria-label':wide?'Close navigation':'Open navigation','aria-expanded':wide,onClick:()=>setWide(value=>!value)},AWEl(AWIcon,{name:'menu',size:22})),AWEl('div',{className:'aw-header-actions'},
       AWEl('button',{type:'button',className:'aw-balance','aria-label':'Balance',onClick:()=>setSheet({kind:'balance'})},AWEl(AWIcon,{name:'wallet',size:22}),AWEl('b',null,'ETB'),AWEl(AWIcon,{name:'down-small',size:18})),
@@ -526,7 +530,7 @@ export function AWApp({user,busy,action,logout,notice}) {
     sheet&&!['deposit','player-withdraw'].includes(sheet.kind)&&AWEl(SWStaffSheet,{title:receipt?'Transfer Successful!':title,busy,onClose:close},
       receipt?AWEl(SRFields,{rows:[['Transaction ID',receipt.id||receipt.transfer_id],['Amount',AWMoney(receipt.amount)],['Recipient',receipt.recipient_name],['Currency','ETB']]}):AWEl(m.Fragment,null,
         sheet.kind==='balance'&&AWEl(q1,{user}),
-        sheet.kind==='money'&&AWEl('div',{className:'aw-action-menu'},[['Deposit',()=>setSheet({kind:'deposit-target'})],['Withdraw',()=>setSheet({kind:'withdraw-target'})],...['Pay Commission','Give Credit'].map((label,index)=>[label,()=>owner&&navigate(index?'credit-lines':'commission-plans')])].map(([text,onClick])=>AWEl('button',{key:text,type:'button',onClick,disabled:!owner&&['Pay Commission','Give Credit'].includes(text)},text))),
+        sheet.kind==='money'&&AWEl('div',{className:'aw-action-menu'},[['Deposit',()=>setSheet({kind:'deposit-target'})],['Withdraw',()=>setSheet({kind:'withdraw-target'})],...(owner?['Pay Commission','Give Credit']:[]).map((label,index)=>[label,()=>owner&&navigate(index?'credit-lines':'commission-plans')])].map(([text,onClick])=>AWEl('button',{key:text,type:'button',onClick,disabled:!owner&&['Pay Commission','Give Credit'].includes(text)},text))),
         sheet.kind==='deposit-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.deposit_agents===true)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-transfer'})},'To Agent'),AWPlayerPaymentAllowed(user,'deposit')&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'deposit'})},'To Player')),
         sheet.kind==='withdraw-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.withdraw_agents)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-withdraw'})},'From Agent'),AWPlayerPaymentAllowed(user,'withdraw')&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'player-withdraw'})},'From Player')),
         ['agent-transfer','agent-withdraw'].includes(sheet.kind)&&AWEl(am,{operation:sheet.kind==='agent-withdraw'?'withdraw':'deposit',targetRole:'agent',allowCreditLine:owner,user,busy,onCancel:close,notify:message=>setError(message),onTransfer:async values=>{const result=await run(()=>ie(sheet.kind==='agent-withdraw'?'agent-withdraw':'transfer',values));if(result)setReceipt(result);}}),
@@ -537,7 +541,7 @@ export function AWApp({user,busy,action,logout,notice}) {
 }
 
 export function patchAgentWorkspace(source) {
-  const marker='/*superwin-agent-20261208-r19*/';
+  const marker='/*superwin-core-owner-20261210-r1*/';
   if(source.includes(marker))return source;
   if(!source.includes('/*superwin-staff-agent-20261206-r6*/'))throw Error('AGENT_WORKSPACE_BASE_CHANGED');
   const root='Re&&["agent","cashier"].includes(d?.role)?a.jsx(SWStaffApp,';
@@ -556,8 +560,8 @@ export function patchAgentWorkspace(source) {
   // Preserve the reference Transfer To Player heading and original withdrawal contract.
   const start=source.indexOf('function SWStaffApp('),end=source.indexOf('\nfunction ',start+20);
   if(start<0||end<start)throw Error('AGENT_WORKSPACE_APP_CHANGED');
-  source=source.slice(0,start)+'function SWStaffApp(props){return AWEl(AWApp,props);}\n'+source.slice(end);
-  const functions=[...Object.values(ownerControls).filter(value=>typeof value==='function'),...accountConfigLiveHelpers,...Object.values(livePermissions).filter(value=>typeof value==='function'),...accountPresentationHelpers,...Object.values(productPresentation).filter(value=>typeof value==='function'),...Object.values(paymentPresentation).filter(value=>typeof value==='function'),AWEl,AWLogo,AWIcon,AWLogin,AWProfileMenu,AWNetwork,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWLoading,AWEmpty,AWPermissionGroups,AWPermissionEntries,AWPermissionIcon,AWPermissions,AWFilterCount,AWFilterButton,AWTable,AWFilters,AWTransactionQuery,AWTransactionFilters,AWAccountWallet,AWPlayerPaymentAllowed,AWAccounts,AWRecordDetail,AWTransferToPlayer,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
+  source=source.slice(0,start)+'function SWStaffApp(props){return AWEl(AWApp,{...props,key:String(props.user?.id)+":"+String(props.user?.role)+":"+String(props.user?.status)});}\n'+source.slice(end);
+  const functions=[SWCanFund,SWFundingMessage,SWFundingAmount,SWOwnerFunding,...Object.values(ownerControls).filter(value=>typeof value==='function'),...accountConfigLiveHelpers,...Object.values(livePermissions).filter(value=>typeof value==='function'),...accountPresentationHelpers,...Object.values(productPresentation).filter(value=>typeof value==='function'),...Object.values(paymentPresentation).filter(value=>typeof value==='function'),AWEl,AWLogo,AWIcon,AWLogin,AWProfileMenu,AWNetwork,AWText,AWCompare,AWRows,AWCSV,AWPreferences,AWMoney,AWDisplayDate,AWColumn,AWSum,AWUseLoad,AWLoading,AWEmpty,AWPermissionGroups,AWPermissionEntries,AWPermissionIcon,AWPermissions,AWFilterCount,AWFilterButton,AWTable,AWFilters,AWTransactionQuery,AWTransactionFilters,AWAccountWallet,AWPlayerPaymentAllowed,AWAccounts,AWRecordDetail,AWTransferToPlayer,AWPayments,AWTransactions,AWReportRows,AWReports,AWBets,AWPaymentInfo,AWAccountAccess,AWAccount,AWProfile,AWRoute,AWApp];
   return source+'\nconst AW_NATIVE_ICONS='+JSON.stringify(AW_NATIVE_ICONS)+';\nconst AW_ZPLAY_LOGO='+JSON.stringify(AW_ZPLAY_LOGO)+';\nconst AW_SEARCH_ARTWORK='+JSON.stringify(AW_SEARCH_ARTWORK)+';\nconst AW_NODATA_ARTWORK='+JSON.stringify(AW_NODATA_ARTWORK)+';\n'+[...new Set(functions)].map(fn=>fn.toString()).join('\n')+'\n'+marker;
 }
 

@@ -1,0 +1,74 @@
+{
+  "deployment": "f1dd485b-4032-415d-96c5-8917f4cf049c",
+  "sourceCommit": "d4b3b3cc223800268a114a53532c68f049596108",
+  "ciRun": 48433747248,
+  "events": [
+    {
+      "at": "2026-12-09T23:50:38.415552056Z",
+      "level": "info",
+      "event": "superwin_private_spin_release",
+      "verified": true,
+      "sha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+      "oneUsePlayRetained": true,
+      "providerRtpChanged": false
+    },
+    {
+      "at": "2026-12-09T23:50:38.808474188Z",
+      "level": "info",
+      "event": "wallet_repeat_schema_guard",
+      "migrationSha256": "ff5342963d4894fa5d55c7a040e159cc4474da5a2b86e081a50d7f5d64cdf9c4",
+      "originalMigrationDmlRetained": true,
+      "financialHandlerChanged": false
+    },
+    {
+      "at": "2026-12-09T23:50:45.961968160Z",
+      "level": "info",
+      "event": "wallet_repeat_schema_guard",
+      "migrationSha256": "8d8a20937485012f0fc635e751ba07653b31d91c57494a8873198c1a711a8a5c",
+      "originalMigrationDmlRetained": true,
+      "financialHandlerChanged": false
+    },
+    {
+      "at": "2026-12-09T23:50:45.969617516Z",
+      "level": "info",
+      "event": "wallet_repeat_schema_guard",
+      "migrationSha256": "af5489ec9df3bc7b75cc22dbb2acf851ee5cb1bbf8f38e2de982661e80c94d77",
+      "originalMigrationDmlRetained": true,
+      "financialHandlerChanged": false
+    },
+    {
+      "at": "2026-12-09T23:50:45.974463320Z",
+      "level": "info",
+      "event": "wallet_repeat_schema_guard",
+      "migrationSha256": "e65bb90f2a333494f903a7a785bafb7fa97ff63cb88da0e9e72b00345556804b",
+      "originalMigrationDmlRetained": true,
+      "financialHandlerChanged": false
+    },
+    {
+      "at": "2026-12-09T23:50:45.976529391Z",
+      "level": "info",
+      "event": "wallet_repeat_schema_guard",
+      "migrationSha256": "68a27196bcb44d1cae164aca2bbe6c9f9de1cb0ed570428d777d325a288c3837",
+      "originalMigrationDmlRetained": true,
+      "financialHandlerChanged": false
+    },
+    {
+      "at": "2026-12-09T23:50:46.000830790Z",
+      "level": "info",
+      "event": "csa_active_play_lease_current",
+      "leaseMs": 3600000,
+      "canonicalSessionRequired": true,
+      "sessionTableDdl": false,
+      "financialWrites": 0
+    },
+    {
+      "at": "2026-12-09T23:50:46.064521489Z",
+      "level": "info",
+      "event": "superwin_native_withdrawal_ledger_audit",
+      "pending": 7,
+      "inconsistent": 0,
+      "readOnly": true,
+      "financialWrites": 0
+    }
+  ]
+}

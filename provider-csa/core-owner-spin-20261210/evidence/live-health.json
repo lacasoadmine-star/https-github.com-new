@@ -1,0 +1,32 @@
+{
+  "scope": "Read-only health probes during rolling app deployments; not every Player round",
+  "startUtc": "2026-12-09T23:32:58.129053+00:00",
+  "endUtc": "2026-12-09T23:52:51.745533+00:00",
+  "samples": 1332,
+  "failures": [],
+  "services": {
+    "wallet": {
+      "samples": 333,
+      "maxMs": 2281
+    },
+    "native": {
+      "samples": 333,
+      "maxMs": 1269
+    },
+    "website": {
+      "samples": 333,
+      "maxMs": 2073
+    },
+    "staff": {
+      "samples": 333,
+      "maxMs": 625
+    }
+  },
+  "productionFinancialWrites": 0,
+  "finalWalletRollout": {
+    "startUtc": "2026-12-09T23:50:18.712Z",
+    "samples": 172,
+    "failures": []
+  },
+  "limitation": "Successful health probes did not detect the initial22 callback lock failures. Final callback sample is recorded separately."
+}

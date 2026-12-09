@@ -15,6 +15,8 @@ on:
       - 'provider-csa/releases/video-stability-20261209/**'
       - 'provider-csa/video-stability-20261209/**'
       - 'provider-csa/native-runtime/**'
+      - 'provider-csa/agent-workspace/**'
+      - 'provider-csa/core-owner-spin-20261210/**'
       - 'apps/**'
       - 'backend/**'
       - 'tests/test_platform.py'
@@ -51,7 +53,7 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm ci --prefix provider-csa/server --ignore-scripts --no-audit --no-fund
-      - run: npm install --prefix "$RUNNER_TEMP/csa-tools" --no-package-lock --ignore-scripts --no-audit --no-fund miniflare@5.20261207.0
+      - run: npm install --prefix "$RUNNER_TEMP/csa-tools" --no-package-lock --ignore-scripts --no-audit --no-fund miniflare@5.20261207.0 jsdom@26.1.0
       - name: Session, Login/Register and frozen release boundaries
         run: node --test integrations/player-session/presence.test.mjs integrations/canonical-player/worker.test.mjs integrations/canonical-player/player-navigation.test.mjs provider-csa/portal-boundary/session-guard.test.mjs provider-csa/portal-boundary/registration-continuation.test.mjs provider-csa/session-ledger-20261209/preservation.test.mjs
         env:
@@ -71,12 +73,18 @@ jobs:
         run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test provider-csa/video-stability-20261209/play-runtime.test.mjs provider-csa/video-stability-20261209/play-receipt.test.mjs provider-csa/video-stability-20261209/preservation.test.mjs
       - name: Real wallet lock admission and bounded native history
         run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/video-stability-20261209/wallet-contention.test.mjs provider-csa/video-stability-20261209/history-query.test.mjs provider-csa/video-stability-20261209/lease-install.test.mjs provider-csa/video-stability-20261209/portal-install.test.mjs provider-csa/video-stability-20261209/repeat-schema.test.mjs provider-csa/video-stability-20261209/winners-plan.test.mjs
+      - name: Owner account isolation, official round reports and shared-network login
+        run: AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/core-owner-spin-20261210/owner-accounts.test.mjs provider-csa/core-owner-spin-20261210/official-rounds.test.mjs provider-csa/core-owner-spin-20261210/agent-ui.test.mjs provider-csa/core-owner-spin-20261210/agent-boundary.test.mjs provider-csa/core-owner-spin-20261210/owner-payment-key.test.mjs provider-csa/core-owner-spin-20261210/auth-rate.test.mjs
+      - name: Wallet repeat bootstrap under active financial relation locks
+        run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/core-owner-spin-20261210/wallet-repeat.test.mjs
       - name: Chromium mobile Play, Reload and Back over loopback TLS
         run: |
           pip install playwright==1.58.0
           playwright install --with-deps chromium
           openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout "$RUNNER_TEMP/csa-browser.key" -out "$RUNNER_TEMP/csa-browser.crt" -days 2 -subj /CN=superwinn.net -addext 'subjectAltName=DNS:superwinn.net,DNS:api.casinosoftwareaggregator.com'
           MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" CSA_BROWSER_KEY="$RUNNER_TEMP/csa-browser.key" CSA_BROWSER_CERT="$RUNNER_TEMP/csa-browser.crt" python provider-csa/video-stability-20261209/browser-qa.py
+      - name: Chromium Owner, Agent and Login mobile/desktop layouts
+        run: python provider-csa/core-owner-spin-20261210/browser-qa.py
       - name: Canonical settled-payout rules and large monthly read planning
         run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test --test-concurrency=1 provider-csa/server/winners.test.mjs provider-csa/video-stability-20261209/winners-query.test.mjs
       - run: pip install -r requirements.txt

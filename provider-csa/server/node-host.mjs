@@ -1,3 +1,4 @@
+import './wallet-repeat-install.mjs';
 import app,{closeWalletPool} from './wallet.mjs';
 import {createWalletExpressServer} from './express-server.mjs';
 import pg from 'pg';
@@ -12,6 +13,7 @@ import {createBalanceDiagnostics} from './balance-diagnostics.mjs';
 import {createFairBalanceQueue} from './fair-balance-queue.mjs';
 import {warmBalancePool} from './warm-balance-pool.mjs';
 import {auditWithdrawalLedger} from './withdrawal-ledger-audit.mjs';
+import {createOwnerAccounts} from './owner-accounts.mjs';
 const createPool=()=>new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
 await installActivePlayLease(createPool);
 void auditPlaySchema(createPool);
@@ -21,6 +23,7 @@ const winnersPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,c
 const winners=createWinnersReader({pool:winnersPool});
 const fundingPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:3,connectionTimeoutMillis:2000,idleTimeoutMillis:1000});
 const ownerFunding=createOwnerFunding({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const ownerAccounts=createOwnerAccounts({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:6,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 balancePool.on('error',()=>console.error(JSON.stringify({event:'csa_balance_connection_error'})));
@@ -30,6 +33,6 @@ await Promise.all([warmBalancePool(balancePool),warmBalancePool(movementPool)]);
 const queue=createFairBalanceQueue({concurrency:16});
 const movementQueue=createFairBalanceQueue({concurrency:6,maxWaitMs:1000,maxPendingPerPlayer:32});
 console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:6,movementActivePerPlayer:1,movementPendingPerPlayer:32,movementQueueWaitMs:1000,originalFinancialHandlerRetained:true,financialWrites:0}));
-const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){return await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true}));
+const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){return await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 process.on('SIGTERM',()=>{server.close(()=>{void winnersPool.end();void fundingPool.end();void balancePool.end();void movementPool.end();void closeWalletPool();});server.closeIdleConnections();});
