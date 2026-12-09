@@ -1,0 +1,28 @@
+{
+  "scope": "Actual Express/PostgreSQL on unique opted-in loopback fixtures",
+  "evidence": [
+    {
+      "admission": false,
+      "otherPlayerMs": 1521,
+      "otherPlayerStatus": "OK",
+      "blockedPlayerStatus": "ERROR",
+      "originalHandlerCallsBeforeExplicitReplay": 2,
+      "ledgerNet": "0",
+      "failureCodes": [
+        "55P03"
+      ]
+    },
+    {
+      "admission": true,
+      "otherPlayerMs": 23,
+      "otherPlayerStatus": "OK",
+      "blockedPlayerStatus": "OK",
+      "originalHandlerCallsBeforeExplicitReplay": 2,
+      "ledgerNet": "0",
+      "failureCodes": [
+        "TRANSACTION_ID_CONFLICT"
+      ]
+    }
+  ],
+  "productionFinancialWrites": 0
+}

@@ -1,0 +1,53 @@
+{
+  "state": "candidate; not yet deployed",
+  "baseline": {
+    "providerVersion": 135,
+    "walletDeployment": "84f4968e-7e5c-491c-b454-afb39812bb1d",
+    "nativeDeployment": "7ff29a61-bc3f-493d-abe7-46292c1d2c80",
+    "databaseDeployment": "ba730935-e0ec-433f-ac42-47c695799266"
+  },
+  "localVerification": {
+    "backendTests": 9,
+    "financialRegressionTests": 65,
+    "authAndPlayTests": 52,
+    "catalogueSharedNetworkAndWithdrawalTests": 64,
+    "frontendBuilds": [
+      "Player",
+      "Agent",
+      "Admin"
+    ],
+    "newWalletAdmissionAndNavigationTests": 5,
+    "newHistoryQueryTests": 3,
+    "newLeaseInstallerTests": 1,
+    "newNativePortalInstallerTests": 2,
+    "browser": "evidence/browser-prg.json"
+  },
+  "liveIndexes": [
+    {
+      "schema": "sw_rebuild",
+      "table": "ledger",
+      "name": "ledger_transfer_lookup_idx",
+      "columns": [
+        "transfer_id"
+      ],
+      "valid": true,
+      "concurrent": true
+    },
+    {
+      "schema": "sw_rebuild",
+      "table": "transfers",
+      "name": "transfers_history_order_idx",
+      "columns": [
+        "created_at",
+        "id"
+      ],
+      "valid": true,
+      "concurrent": true
+    }
+  ],
+  "productionFinancialWrites": 0,
+  "productionAccountsCreated": 0,
+  "databaseRestartPerformed": false,
+  "allPaidGamesVerified": false,
+  "mixed20000PaidPlayersVerified": false
+}

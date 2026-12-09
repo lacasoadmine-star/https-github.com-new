@@ -1,0 +1,45 @@
+{
+  "fixtureOnly": true,
+  "browser": "installed Chromium",
+  "viewport": 390,
+  "documents": [
+    {
+      "method": "GET",
+      "path": "https://superwinn.net:36397/"
+    },
+    {
+      "method": "POST",
+      "path": "https://superwinn.net:36397/games/csa_fixture"
+    },
+    {
+      "method": "GET",
+      "path": "https://superwinn.net:36397/games/csa_fixture"
+    },
+    {
+      "method": "GET",
+      "path": "https://superwinn.net:36397/games/csa_fixture"
+    },
+    {
+      "method": "GET",
+      "path": "https://superwinn.net:36397/"
+    },
+    {
+      "method": "GET",
+      "path": "https://superwinn.net:36397/games/csa_fixture"
+    },
+    {
+      "method": "GET",
+      "path": "https://superwinn.net:36397/"
+    }
+  ],
+  "counts": {
+    "providerPosts": 1,
+    "creates": 1,
+    "opens": 1,
+    "moneyWrites": 0
+  },
+  "formResubmission": false,
+  "pageErrors": [],
+  "productionAccountsCreated": 0,
+  "productionWagers": 0
+}

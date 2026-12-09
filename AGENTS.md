@@ -1,3 +1,17 @@
+# Current video/lock repair candidate — 9 December 2026
+
+The user explicitly authorizes autonomous review, commit and safe live deployment. Worktree /workspace/superwin-video-repair, branch fix/live-play-video-20261209, starts from 1be8a39. Authoritative candidate notes: provider-csa/video-stability-20261209/HANDOFF.md and verification.json. Prior live remains Provider135 / wallet84f4968e until those notes record actual new deployment IDs. Keep one canonical dashboard, original phone/password login, existing canonical ETB wallets/ledger, provider outcomes and published local rules. No operational Local/Win/Loss UI, production test account, synthetic credit, wager, withdrawal or financial deletion.
+
+Video-confirmed POST document resubmission is repaired with one explicit provider POST followed by a private login/game/origin-bound encrypted receipt and authenticated GET shell. Reload never creates/opens a provider session; ended/revoked grants stay refused. All original assets and 31 Worker modules stay exact. Use only releases/video-stability-20261209 with main stability-entry.mjs and original bindings/routes/SQLite exports. Two newly named navigation assets avoid immutable old-code replacement and duplicate history entries.
+
+Live active/unexpired signed debit 55P03 traces match the original sorted two-wallet lock. Savepoint admission releases any partial wallet lock set before bounded waiting; monetary work never repeats. Existing per-Player queues, idempotency and double-entry transactions remain. Two CONCURRENT indexes, sw_rebuild.ledger(transfer_id) and transfers(created_at,id), are already valid on the existing database. A sampled later database audit has no long-running or blocked query. Never delete financial history or restart PostgreSQL to reduce cumulative temp-file statistics.
+
+Native report repair preserves visibility/filter/group/order semantics and bounds only transaction-history SELECT to two seconds in a read-only transaction. IMPORTANT: retain original verify-release.mjs and all three inline native preloads byte-for-byte. They guard their exact intermediate hashes. Add final-release.mjs AFTER those three imports and before --input-type=module; its input SHA is48cae53778ed42cc3a55f65fa672c5adde8ccaed2bfb97b465203beab08e6670. Do not insert the new source repairs before the older guards. Original private input SHA259d9152e82589700460b42fcb9522717b54fa3bfaaca341dc88af90dc2ba9f7 and wallet52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed remain pinned. Exact-current session triggers skip boot DDL, keeping active games unblocked. No whole-environment apply or unrelated staged deletion c6a932e7-c076-43ca-9ebe-8b01d0d14f11.
+
+Backend9, original financial65, auth/Play52 and catalogue/shared-network/withdrawal64 checks and all three frontend builds pass locally; new critical tests and mobile Chromium validate the repair. This is not certification of all8,662 paid titles or20,000 simultaneous paid Players. Preserve truthful errors and record actual verification limits.
+
+---
+
 # Current LIVE backend stability and provider-return recovery — 9 December 2026
 
 The owner's latest direction is backend/load correction only. Preserve https://superwinn.net/ as the one Player dashboard, original phone/password Login/Register, existing canonical ETB wallets and all game rules. Do not add Local/Win/Loss operational text or another dashboard. The current authoritative handoff is provider-csa/backend-load-20261209/HANDOFF.md and verification.json. Earlier notes below are historical.

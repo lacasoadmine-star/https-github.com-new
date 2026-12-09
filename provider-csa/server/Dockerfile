@@ -10,5 +10,6 @@ COPY play-schema-audit.mjs ./
 COPY withdrawal-ledger-audit.mjs ./
 COPY active-play-lease.mjs ./
 COPY balance-snapshot.mjs balance-diagnostics.mjs fair-balance-queue.mjs warm-balance-pool.mjs contract.mjs ./
+COPY wallet-lock-admission.mjs ./
 USER node
 CMD ["node","node-host.mjs"]

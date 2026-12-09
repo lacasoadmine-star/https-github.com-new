@@ -1,4 +1,7 @@
 FROM node:22-alpine
 COPY verify-release.mjs /opt/nextwin/verify-release.mjs
 COPY support-runtime.mjs /opt/nextwin/support-runtime.mjs
+COPY history-query.mjs /opt/nextwin/history-query.mjs
+COPY portal-session-install.mjs /opt/nextwin/portal-session-install.mjs
+COPY final-release.mjs /opt/nextwin/final-release.mjs
 ENV NODE_OPTIONS="--import=/opt/nextwin/verify-release.mjs"

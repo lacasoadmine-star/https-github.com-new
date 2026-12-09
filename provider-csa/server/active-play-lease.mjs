@@ -34,10 +34,26 @@ AND s.expires>floor(extract(epoch from clock_timestamp())*1000)
 AND u.role='player' AND u.status='active';
 COMMIT;`;
 
+// Routine rolling releases need no session-table DDL when this exact lease
+// function and trigger are already present. Existing games keep their locks.
+export async function activePlayLeaseIsCurrent(client){
+ const result=await client.query(`SELECT p.prosrc AS body,p.proconfig AS config,t.tgtype::int AS type,t.tgenabled AS enabled,t.tgnargs::int AS args,t.tgqual::text AS condition,
+ ARRAY(SELECT a.attname::text FROM unnest(t.tgattr::smallint[]) WITH ORDINALITY x(attnum,ord) JOIN pg_attribute a ON a.attrelid=t.tgrelid AND a.attnum=x.attnum ORDER BY x.ord) AS columns
+ FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace n ON n.oid=c.relnamespace
+ JOIN pg_proc p ON p.oid=t.tgfoid JOIN pg_namespace pn ON pn.oid=p.pronamespace JOIN pg_language l ON l.oid=p.prolang
+ WHERE n.nspname='sw_csa' AND c.relname='play_sessions' AND t.tgname='csa_active_play_lease_v1' AND NOT t.tgisinternal
+ AND pn.nspname='sw_csa' AND p.proname='minimum_active_play_lease_v1' AND p.pronargs=0 AND p.prorettype='trigger'::regtype AND NOT p.prosecdef AND l.lanname='plpgsql'`);
+ const r=result.rows[0],body=ACTIVE_PLAY_LEASE_SQL.split('AS $$')[1].split('$$;')[0].trim();
+ return result.rows.length===1&&r.body.trim()===body&&JSON.stringify(r.config)==='["search_path=pg_catalog"]'&&r.type===23&&r.enabled==='O'&&r.args===0&&r.condition===null&&JSON.stringify(r.columns)==='["expires","state"]';
+}
 export async function installActivePlayLease(createPool,log=record=>console.info(JSON.stringify(record))){
  const pool=createPool();let client;
  try{
   client=await pool.connect();
+  if(await activePlayLeaseIsCurrent(client)){
+   log({event:'csa_active_play_lease_current',leaseMs:3600000,canonicalSessionRequired:true,sessionTableDdl:false,financialWrites:0});
+   return;
+  }
   await client.query(ACTIVE_PLAY_LEASE_SQL);
   log({event:'csa_active_play_lease_installed',leaseMs:3600000,canonicalSessionRequired:true,financialWrites:0});
  }catch(error){if(client)await client.query('ROLLBACK').catch(()=>{});throw error;}
