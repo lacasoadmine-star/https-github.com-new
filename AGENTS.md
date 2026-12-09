@@ -1,3 +1,13 @@
+# Live136 and startup-DDL follow-up — 9 December 2026
+
+Source b74b3e5 is live on wallet6aa798d5 / native0cba3c5d. Provider136 b14f859e-d65c-477e-91f5-91333e05eb41 is100%, deployment02d94219-83ec-4751-b2c5-0b964281dfda. CI48408058385 passed. Original Player510/canonical3, private source hashes, source parts19 and three original preloads remain unchanged. No production account, credit, wager or cash withdrawal. Live320/390/1280 guest browser checks passed with one dashboard and native Login; paid rendering/full20000Player capacity remain unverified.
+
+Work is NOT complete: follow provider-csa/video-stability-20261209/FOLLOWUP.md. Original native canonical bootstrap DDL caused auth/callback lock timeouts and deadlocks during its21:26UTC rollout despite healthy public probes. Repeat schema guards are verified against a SECOND full private native boot with40 canonical tables held for writes, zero blocked SQL. An invalid PostgreSQL18 daily-activity date alias is fixed. Deploy these only after CI success. A fixed read-only winner EXPLAIN diagnostic logs plan metadata without identities, SQL literals or financial writes; use its live evidence to finish remaining leaderboard timeouts. Keep all genuine refusals visible.
+
+Do not claim zero monetary interruption for the first native rollout; health probes do not prove it. Never restart PostgreSQL or touch staged deletionc6a932e7-c076-43ca-9ebe-8b01d0d14f11. All patches remain after original native hash guards, final inputSHA48cae53778ed42cc3a55f65fa672c5adde8ccaed2bfb97b465203beab08e6670. Source pins prevent unreviewed branch pushes from deploying.
+
+---
+
 # Current video/lock repair candidate — 9 December 2026
 
 The user explicitly authorizes autonomous review, commit and safe live deployment. Worktree /workspace/superwin-video-repair, branch fix/live-play-video-20261209, starts from 1be8a39. Authoritative candidate notes: provider-csa/video-stability-20261209/HANDOFF.md and verification.json. Prior live remains Provider135 / wallet84f4968e until those notes record actual new deployment IDs. Keep one canonical dashboard, original phone/password login, existing canonical ETB wallets/ledger, provider outcomes and published local rules. No operational Local/Win/Loss UI, production test account, synthetic credit, wager, withdrawal or financial deletion.

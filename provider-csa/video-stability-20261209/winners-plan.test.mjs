@@ -1,0 +1,6 @@
+import test from'node:test';import assert from'node:assert/strict';import{auditWinnerPlan,WINNERS_PLAN_SQL}from'../native-runtime/winners-plan.mjs';import{WINNERS_SQL}from'../server/winners.mjs';
+test('fixed winner diagnostic explains the same read-only query and never logs literal filters, identity or SQL',async()=>{
+ assert.equal(WINNERS_PLAN_SQL,WINNERS_SQL);const queries=[],logs=[];
+ const db={transaction:fn=>fn({async query(sql,args){queries.push(sql);if(sql.startsWith('SELECT DISTINCT'))return{rows:[{account_id:'PRIVATE_ID'}]};if(sql.startsWith('SELECT current_setting'))return{rows:[{jit:'on',jit_above_cost:'100000',work_mem:'4MB'}]};if(sql.startsWith('EXPLAIN'))return{rows:[{'QUERY PLAN':[{Plan:{'Node Type':'Aggregate','Plan Rows':10,'Total Cost':1200,Filter:'PRIVATE_FILTER',Plans:[{'Node Type':'Index Scan','Relation Name':'transactions','Index Name':'fixture_index','Index Cond':'PRIVATE_CONDITION'}]},JIT:{Functions:2}}]}]};return{rows:[]};}})};
+ await auditWinnerPlan(db,r=>logs.push(r));assert(queries.includes('SET TRANSACTION READ ONLY'));assert(queries.every(q=>/^(?:SET|SELECT|EXPLAIN)/.test(q)));assert.equal(logs[0].event,'csa_winners_read_plan');assert.equal(logs[0].financialWrites,0);assert.doesNotMatch(JSON.stringify(logs),/PRIVATE|Index Cond|Filter|SELECT /);
+});

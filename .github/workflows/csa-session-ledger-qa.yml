@@ -70,7 +70,7 @@ jobs:
       - name: Play document reload/back, original assets and private login-bound receipts
         run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test provider-csa/video-stability-20261209/play-runtime.test.mjs provider-csa/video-stability-20261209/play-receipt.test.mjs provider-csa/video-stability-20261209/preservation.test.mjs
       - name: Real wallet lock admission and bounded native history
-        run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/video-stability-20261209/wallet-contention.test.mjs provider-csa/video-stability-20261209/history-query.test.mjs provider-csa/video-stability-20261209/lease-install.test.mjs provider-csa/video-stability-20261209/portal-install.test.mjs
+        run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/video-stability-20261209/wallet-contention.test.mjs provider-csa/video-stability-20261209/history-query.test.mjs provider-csa/video-stability-20261209/lease-install.test.mjs provider-csa/video-stability-20261209/portal-install.test.mjs provider-csa/video-stability-20261209/repeat-schema.test.mjs provider-csa/video-stability-20261209/winners-plan.test.mjs
       - name: Chromium mobile Play, Reload and Back over loopback TLS
         run: |
           pip install playwright==1.58.0
