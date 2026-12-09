@@ -1,0 +1,165 @@
+{
+  "recordedAtUtc": "2026-12-09T22:12:42.734557+00:00",
+  "audit": {
+    "connections": {
+      "current": 21,
+      "max": 500,
+      "reserved": 3,
+      "active": 1,
+      "idle": 19,
+      "idle_in_transaction": 1
+    },
+    "longRunningQueries": [],
+    "longIdleTransactions": [],
+    "blockedQueries": [],
+    "waitingLocks": [],
+    "invalidIndexes": [],
+    "databaseBytes": 1215157951,
+    "deadlocksSinceStatisticsReset": 10,
+    "tempBytesCumulativeSinceStatisticsReset": 85622037914,
+    "warnings": [
+      {
+        "id": "pg-stat-statements-missing",
+        "title": "pg_stat_statements is not installed"
+      },
+      {
+        "id": "deadlocks",
+        "title": "10 deadlocks since the statistics were reset"
+      }
+    ],
+    "criticalFindings": 0
+  },
+  "resourceMetrics": {
+    "postgres": [
+      {
+        "measurement": "DISK_USAGE_GB",
+        "current": 2.182029312,
+        "average": 1.9853027965901635,
+        "min": 0,
+        "max": 2.182029312,
+        "sampleCount": 61
+      },
+      {
+        "measurement": "CPU_USAGE",
+        "current": 0.32761881666666665,
+        "average": 0.5052785377049182,
+        "min": 0,
+        "max": 1.2127352,
+        "sampleCount": 61
+      },
+      {
+        "measurement": "MEMORY_USAGE_GB",
+        "current": 1.85306112,
+        "average": 1.6617279286557374,
+        "min": 0,
+        "max": 1.876580352,
+        "sampleCount": 61
+      }
+    ],
+    "web": [
+      {
+        "measurement": "DISK_USAGE_GB",
+        "current": 0.746790912,
+        "average": 0.7345484380327879,
+        "min": 0,
+        "max": 0.746790912,
+        "sampleCount": 61
+      },
+      {
+        "measurement": "CPU_USAGE",
+        "current": 0.00078535,
+        "average": 0.0006469674863387976,
+        "min": 0,
+        "max": 0.0016075666666666667,
+        "sampleCount": 61
+      },
+      {
+        "measurement": "MEMORY_USAGE_GB",
+        "current": 0.106549248,
+        "average": 0.10481690859016396,
+        "min": 0,
+        "max": 0.10702848,
+        "sampleCount": 61
+      }
+    ]
+  },
+  "volumeCapacityMb": {
+    "postgres": 10000,
+    "web": 5000
+  },
+  "indexes": [
+    {
+      "schema": "sw_csa",
+      "table": "transactions",
+      "name": "csa_transactions_account_created",
+      "definition": "CREATE INDEX csa_transactions_account_created ON sw_csa.transactions USING btree (account_id, created_at)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_csa",
+      "table": "transactions",
+      "name": "csa_transactions_reversed_rounds",
+      "definition": "CREATE INDEX csa_transactions_reversed_rounds ON sw_csa.transactions USING btree (account_id, rollback, result_status, player_id, round_id)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_csa",
+      "table": "transactions",
+      "name": "csa_transactions_round_lookup",
+      "definition": "CREATE INDEX csa_transactions_round_lookup ON sw_csa.transactions USING btree (account_id, player_id, round_id)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_csa",
+      "table": "transactions",
+      "name": "csa_transactions_winner_filter",
+      "definition": "CREATE INDEX csa_transactions_winner_filter ON sw_csa.transactions USING btree (account_id, currency, movement_type, result_status, rollback, created_at)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_rebuild",
+      "table": "ledger",
+      "name": "ledger_transfer_lookup_idx",
+      "definition": "CREATE INDEX ledger_transfer_lookup_idx ON sw_rebuild.ledger USING btree (transfer_id)",
+      "valid": true,
+      "concurrentCreation": true
+    },
+    {
+      "schema": "sw_rebuild",
+      "table": "transfers",
+      "name": "transfers_history_order_idx",
+      "definition": "CREATE INDEX transfers_history_order_idx ON sw_rebuild.transfers USING btree (created_at, id)",
+      "valid": true,
+      "concurrentCreation": true
+    }
+  ],
+  "walletLogWindow": {
+    "first": "2026-12-09T22:04:00.185928291Z",
+    "last": "2026-12-09T22:09:47.414213335Z",
+    "rows": 153,
+    "codesAndEvents": {
+      "PLAY_SESSION_EXPIRED": 143,
+      "replica 1: healthcheck succeeded": 1,
+      "csa_movement_pool_isolation_observed": 1,
+      "csa_wallet_partial_lock_released": 6,
+      "csa_rejected_balance_scope": 2
+    },
+    "observedLockTimeouts": 0,
+    "observedDeadlocks": 0,
+    "expiredSessionRefusalsAreRetained": true,
+    "allPaidRoundsVerified": false
+  },
+  "postgresLogWindow": {
+    "startUtc": "2026-12-09T22:05:00Z",
+    "endUtc": "2026-12-09T22:10:00Z",
+    "rows": 9,
+    "observedLockTimeouts": 0,
+    "observedDeadlocks": 0,
+    "isolatedStartupQaExpectedFailureAndImmutabilityChecks": 2
+  },
+  "productionFinancialWrites": 0
+}
