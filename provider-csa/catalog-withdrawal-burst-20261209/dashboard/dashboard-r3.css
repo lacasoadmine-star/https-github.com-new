@@ -1,0 +1,235 @@
+/* The old home promotions/grids are presentation only; the new collection takes their place. */
+html.csa-dashboard-r3 #root#root#root#root .player-main:has(#portal-r9-gallery)>:is(#sw-v116-games,.categories,.sw-player-hero,.deposit-actions,.rebrand-race,.home-slot-heading,.game-grid,.native-lobby){display:none!important}
+html.csa-dashboard-r3 #root#root#root#root .player-main:has(#portal-r9-gallery){padding:0!important}
+html.csa-dashboard-r3 #root#root#root#root #portal-r9-gallery{padding:0!important}
+/* Scoped to the existing catalogue; account/wallet/navigation are retained. */
+.csa-dashboard-r3 #portal-r9-gallery>:not(#zplay-live-catalog),.csa-dashboard-r3 #zplay-live-shortcut{display:none!important}
+.csa-dashboard-r3 #zplay-live-catalog [data-r82-new-group],.csa-dashboard-r3 #zplay-live-catalog [data-r82-pair-id],.csa-dashboard-r3 #zplay-requested82-pair-sheet{display:none!important}
+#zplay-live-catalog.csa-r3{--bg:#0c1a2a;--surface:#03111e;--green:#29c65b;display:block!important;max-width:1220px;margin:0 auto;padding:0 0 96px!important;background:var(--bg);color:#f2f6f8;font-family:Arial,Helvetica,sans-serif;isolation:isolate}
+#zplay-live-catalog.csa-r3 *{box-sizing:border-box}
+#zplay-live-catalog.csa-r3 [hidden]{display:none!important}
+#zplay-live-catalog.csa-r3 :is(button,input,select){font:inherit}
+#zplay-live-catalog.csa-r3 button{cursor:pointer}
+#zplay-live-catalog.csa-r3 :is(button,input,select):focus-visible{outline:2px solid #80f0a1;outline-offset:3px}
+#zplay-live-catalog .csa-view-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border-bottom:1px solid #1b2c3d}
+#zplay-live-catalog .csa-view-tabs button{min-height:54px;border:0;border-bottom:3px solid transparent;background:transparent;color:#f4f7fa;font-weight:700;font-size:13px;letter-spacing:.02em}
+#zplay-live-catalog .csa-view-tabs button[aria-selected=true]{background:#1d3044;color:var(--green);border-bottom-color:var(--green)}
+#zplay-live-catalog .csa-hero{touch-action:pan-y;position:relative;background:#03101b;overflow:hidden}
+#zplay-live-catalog .csa-hero-slide{position:relative;display:block;width:100%;height:clamp(220px,44vw,440px);padding:0;border:0;background:#081322;color:white;text-align:left;overflow:hidden}
+#zplay-live-catalog .csa-hero-slide>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#zplay-live-catalog .csa-hero-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#030e1cf2,transparent 80%)}
+#zplay-live-catalog .csa-hero-copy{position:absolute;left:6%;right:12%;bottom:28px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-shadow:0 2px 12px #0008}
+#zplay-live-catalog .csa-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:#a9f7c0}
+#zplay-live-catalog .csa-hero-copy strong{font-size:clamp(25px,4vw,52px);line-height:1.05;max-width:20ch}
+#zplay-live-catalog .csa-hero-action{margin-top:4px;font-size:12px;color:#e9f4ee;font-weight:600}
+#zplay-live-catalog .csa-hero-dots{position:absolute;right:5%;bottom:21px;z-index:2;display:flex;gap:4px}
+#zplay-live-catalog .csa-hero-dots button{width:44px;height:44px;padding:0;border:0;background:transparent;position:relative;touch-action:manipulation}
+#zplay-live-catalog .csa-hero-dots button::before{content:'';position:absolute;width:6px;height:6px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#ffffff60}
+#zplay-live-catalog .csa-hero-dots button[aria-pressed=true]::before{background:var(--green);box-shadow:0 0 0 3px #2bc75d30}
+#zplay-live-catalog .csa-category-rail{display:flex;gap:15px;overflow:auto;padding:24px 16px 18px;scrollbar-width:none;overscroll-behavior-x:contain}
+#zplay-live-catalog .csa-category{flex:0 0 76px;display:flex;flex-direction:column;align-items:center;gap:9px;padding:0;background:none;border:0;color:#dbe4ec;font-size:11px;white-space:nowrap}
+#zplay-live-catalog .csa-category-icon{position:relative;display:flex;align-items:center;justify-content:center;width:66px;height:66px;border:2px solid #25b653;border-radius:50%;background:radial-gradient(ellipse at 30% 20%,#234b36,#071724 70%);color:#87e8a3;transition:background .15s}
+#zplay-live-catalog .csa-category-icon>img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:50%}
+#zplay-live-catalog .csa-category-icon::after{content:'';position:absolute;inset:3px;border-radius:50%;background:linear-gradient(transparent,#06121b66)}
+#zplay-live-catalog .csa-category-icon svg{position:absolute;right:-4px;top:1px;z-index:1;width:25px;height:25px;padding:4px;border-radius:50%;background:#25bc54;color:#061b13;box-shadow:0 0 0 3px #0c1a2a}
+#zplay-live-catalog .csa-category[aria-pressed=true] .csa-category-icon{background:#235e3a;box-shadow:0 0 0 4px #29c65b20;color:white}
+#zplay-live-catalog .csa-featured{padding:16px 0 24px}
+#zplay-live-catalog .csa-section-label{display:inline-block!important;margin:0 16px 15px!important;border-radius:5px;padding:12px 17px;background:var(--surface);font-size:12px!important;letter-spacing:.03em;color:#f4f8fb!important}
+#zplay-live-catalog .csa-feature-rail{display:flex;gap:12px;overflow:auto;padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+#zplay-live-catalog .csa-feature-card{position:relative;flex:0 0 44%;border:0;border-radius:12px;overflow:hidden;min-width:0;padding:0;background:#172d3c;color:white;text-align:left;aspect-ratio:1.5}
+#zplay-live-catalog .csa-feature-card img{display:block;width:100%;height:100%;object-fit:cover}
+#zplay-live-catalog .csa-feature-card span{position:absolute;left:0;right:0;bottom:0;padding:17px 9px 8px;font-size:11px;font-weight:700;line-height:1.25;background:linear-gradient(transparent,#020a14d9)}
+#zplay-live-catalog .csa-filter-tabs{display:flex;gap:24px;overflow:auto;padding:0 16px;background:var(--surface);border-top:1px solid #162536;border-bottom:1px solid #152334;scrollbar-width:none}
+#zplay-live-catalog .csa-filter-tabs button{position:relative;min-height:54px;padding:0;border:0;background:none;color:#e5ecf2;font-weight:600;font-size:14px;white-space:nowrap}
+#zplay-live-catalog .csa-filter-tabs button[aria-pressed=true]{color:var(--green)}
+#zplay-live-catalog .csa-filter-tabs button[aria-pressed=true]::after{content:'';position:absolute;bottom:0;height:2px;left:0;right:0;background:var(--green)}
+#zplay-live-catalog .csa-search-bar{display:flex;gap:12px;padding:13px 16px;background:#0a1725}
+#zplay-live-catalog .restored-catalog-search{display:flex;flex:1;min-width:0;align-items:center;gap:12px;margin:0;padding:0 12px;border:1px solid #26394a;border-radius:5px;background:var(--surface)}
+#zplay-live-catalog .restored-catalog-search svg{flex:0 0 18px;width:18px;height:18px;color:#f0f5f8}
+#zplay-live-catalog .restored-catalog-search input{display:block;width:100%;height:46px;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;color:white;font-size:15px}
+#zplay-live-catalog .restored-catalog-search input::placeholder{color:#92a0af;opacity:1}
+#zplay-live-catalog .restored-catalog-search input{min-width:0}
+#zplay-live-catalog .restored-catalog-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+#zplay-live-catalog .csa-search-clear{flex:0 0 40px;width:40px;min-height:44px;padding:0;border:0;border-radius:4px;background:transparent;color:#f0f5f8;font-size:24px;touch-action:manipulation}
+#zplay-live-catalog .csa-search-clear:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+#zplay-live-catalog .csa-filter-toggle{display:flex;align-items:center;justify-content:center;flex:0 0 46px;width:46px;height:46px;background:var(--surface);border:0;border-radius:50%;color:white}
+#zplay-live-catalog .csa-filter-toggle svg{width:25px;height:25px}
+#zplay-live-catalog .csa-filter-toggle[aria-expanded=true],#zplay-live-catalog .csa-has-filter{color:var(--green);box-shadow:inset 0 0 0 1px #2dc960}
+#zplay-live-catalog .csa-filter-panel{padding:8px 16px 16px;display:flex;gap:12px;align-items:flex-end;background:#0a1725}
+#zplay-live-catalog .csa-filter-panel label{display:flex;flex:1;flex-direction:column;gap:6px;font-size:12px;color:#a9bac7}
+#zplay-live-catalog .csa-filter-panel select{width:100%;min-height:42px;padding:8px;border:1px solid #344b5c;border-radius:5px;background:#13283b;color:white}
+#zplay-live-catalog .csa-reset{min-height:42px;padding:8px 12px;background:#1a3342;color:#d9efe0;border:1px solid #344c5a;border-radius:5px;font-size:12px}
+#zplay-live-catalog .csa-studio-rail{display:flex;gap:23px;overflow:auto;padding:0 16px;background:var(--surface);scrollbar-width:none}
+#zplay-live-catalog .csa-studio-rail button{flex:0 0 auto;min-height:55px;padding:0;background:none;border:0;color:#d7dfe7;font-size:12px;white-space:nowrap}
+#zplay-live-catalog .csa-studio-rail button[aria-pressed=true]{color:var(--green)}
+#zplay-live-catalog .csa-results-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:23px 16px 14px}
+#zplay-live-catalog .csa-results-row h2{margin:0;font-size:15px;line-height:1.3;font-weight:600}
+#zplay-live-catalog .restored-catalog-count{margin:0;color:#8a9ba9;font-size:11px}
+#zplay-live-catalog .restored-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px}
+#zplay-live-catalog .restored-game-card{position:relative;display:block;min-width:0;border:0;border-radius:12px;background:#13263b;box-shadow:none;overflow:hidden}
+#zplay-live-catalog .restored-game-art{aspect-ratio:1.42;background:#13283a}
+#zplay-live-catalog .restored-game-cover{object-fit:cover}
+#zplay-live-catalog .restored-game-cover-link{display:block;width:100%;padding:0;border:0;background:none;line-height:0}
+/* Accessible card names remain in the original renderer. Taps open its sheet. */
+#zplay-live-catalog .restored-game-details{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#zplay-live-catalog .csa-game-badge{position:absolute;top:9px;left:9px;background:var(--green);color:#052310;border-radius:5px;padding:5px 8px;font-size:10px;font-weight:700;pointer-events:none}
+#zplay-live-catalog .csa-game-saved{position:absolute;top:7px;right:8px;color:#ffd56b;background:#09101bbd;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;font-size:14px;pointer-events:none}
+#zplay-live-catalog .csa-load-more{display:block;margin:24px auto 0;padding:12px 28px;min-height:44px;border:1px solid #2d6546;border-radius:7px;background:#123326;color:#c4f6d3;font-size:13px;font-weight:600}
+#zplay-live-catalog .restored-catalog-empty{padding:46px 20px;text-align:center;color:#bac8d2;font-size:14px;line-height:1.6}
+#zplay-live-catalog .restored-catalog-empty strong{color:#e4edf4;font-size:16px}
+#zplay-live-catalog .restored-catalog-empty p{margin:8px 0 0;color:#899daa}
+#zplay-game-detail-sheet[data-catalog-release] .restored-sheet-art{aspect-ratio:1.42}
+#zplay-game-detail-sheet[data-catalog-release] .restored-sheet-art .restored-game-cover{width:100%;height:100%;object-fit:cover}
+#zplay-game-detail-sheet[data-catalog-release] .restored-sheet-category{font-size:14px;text-transform:capitalize}
+@media(min-width:700px){#zplay-live-catalog .csa-view-tabs button{min-height:60px;font-size:15px}#zplay-live-catalog .csa-category-rail{gap:27px;padding-top:28px}#zplay-live-catalog .csa-category{flex-basis:82px;font-size:12px}#zplay-live-catalog .csa-category-icon{width:76px;height:76px}#zplay-live-catalog .csa-feature-rail{gap:18px;padding:0 28px}#zplay-live-catalog .csa-feature-card{flex-basis:23%;aspect-ratio:1.6}#zplay-live-catalog .csa-section-label{margin-left:28px!important}#zplay-live-catalog .csa-filter-tabs,#zplay-live-catalog .csa-studio-rail{padding-left:28px;padding-right:28px}#zplay-live-catalog .csa-search-bar{padding-left:28px;padding-right:28px}#zplay-live-catalog .csa-results-row{padding-left:28px;padding-right:28px}#zplay-live-catalog .restored-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0 28px}#zplay-live-catalog .csa-hero-copy{bottom:45px}#zplay-live-catalog .csa-eyebrow{font-size:13px}#zplay-live-catalog .csa-hero-action{font-size:15px}#zplay-live-catalog .csa-hero-dots{bottom:38px}}
+@media(min-width:1050px){#zplay-live-catalog .restored-catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#zplay-live-catalog .csa-feature-card{flex-basis:22%}#zplay-live-catalog .csa-filter-tabs{gap:32px}#zplay-live-catalog .csa-filter-tabs button{font-size:16px}#zplay-live-catalog .csa-studio-rail button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#zplay-live-catalog.csa-r3 *{scroll-behavior:auto;transition:none}}
+/* Keep tap feedback immediate while the next public catalogue page arrives. */
+#zplay-live-catalog.csa-r3 :is(button,a,input,select){touch-action:manipulation;-webkit-tap-highlight-color:#29c65b24}
+#zplay-live-catalog.csa-r3 button:active{filter:brightness(1.12)}
+#zplay-live-catalog .csa-hero{touch-action:pan-y}
+#zplay-live-catalog .csa-hero-placeholder{height:clamp(220px,44vw,440px);background:linear-gradient(130deg,#112c39,#09202b 65%,#133a30)}
+#zplay-live-catalog .csa-card-skeleton{aspect-ratio:1.42;border-radius:12px;background:linear-gradient(135deg,#173447,#122637);min-width:0}
+#zplay-live-catalog .csa-network-notice{margin:0;padding:0 16px 15px;color:#c7d9e2;font-size:12px;line-height:1.5}
+#zplay-live-catalog .csa-catalogue-actions{display:flex;align-items:center;justify-content:center;gap:12px}
+#zplay-live-catalog .csa-catalogue-actions .csa-load-more{margin-left:0;margin-right:0}
+#zplay-live-catalog .restored-game-card{content-visibility:auto;contain-intrinsic-size:auto 160px;aspect-ratio:1.42}
+#zplay-live-catalog .restored-game-cover,#zplay-live-catalog .csa-feature-card img,#zplay-live-catalog .csa-hero-slide img{color:transparent}
+#zplay-live-catalog .csa-load-more:disabled{cursor:progress;opacity:.7}
+
+/* Keep the reference artwork and controls free of added commentary. */
+#zplay-live-catalog .csa-results-row{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#zplay-live-catalog .csa-catalogue{padding-top:0}#zplay-live-catalog .restored-catalog-grid{padding-top:22px}#zplay-live-catalog .csa-hero-slide::after{display:none}#zplay-live-catalog .csa-featured{padding-top:12px}#zplay-live-catalog .csa-network-notice{display:none!important}#zplay-live-catalog [data-catalog-retry]{border-radius:50%;padding:8px;min-width:44px;font-size:20px}#zplay-live-catalog[data-connection=waiting] .csa-card-skeleton{background:#102636}
+#zplay-game-detail-sheet[data-catalog-release] .restored-sheet-category{display:none}#zplay-game-detail-sheet[data-catalog-release] .restored-sheet-preferences{grid-template-columns:1fr 1fr}#zplay-game-detail-sheet[data-catalog-release] .restored-sheet-favorite>span:not(.restored-sheet-star){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#zplay-game-detail-sheet[data-catalog-release] .restored-sheet-star{font-size:24px}
+
+/* Keep native navigation below the existing detail sheet during a Play tap. */
+html.csa-dashboard-r3 body:has(#zplay-game-detail-sheet[open]) .bottom-nav{visibility:hidden!important;pointer-events:none!important}
+html.csa-dashboard-r3:has(#zplay-game-detail-sheet[open]){overflow:hidden}
+html.csa-dashboard-r3 body:has(#zplay-game-detail-sheet[open]){overflow:clip!important}
+#zplay-game-detail-sheet::backdrop{background:#000b;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.csa-dashboard-r3 #zplay-game-detail-sheet[open]{animation:nextwin-sheet-enter .17s cubic-bezier(.2,.75,.25,1)!important;opacity:1}
+@keyframes nextwin-sheet-enter{from{transform:translateY(28px)}to{transform:translateY(0)}}
+#zplay-game-detail-sheet[data-catalog-release]{overscroll-behavior:contain;touch-action:pan-y}
+#zplay-game-detail-sheet[data-card-layout=portrait] .restored-sheet-art{width:min(56vw,320px,calc((100dvh - 300px)*.714286));min-height:0;aspect-ratio:5/7;margin-inline:auto}
+#zplay-game-detail-sheet[data-card-layout=portrait] .restored-sheet-art .restored-game-cover{object-fit:contain}
+#zplay-game-detail-sheet .restored-sheet-like{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;padding:10px 12px;border:1px solid #213448;border-radius:8px;background:#1b2c3e;color:#edf3f8;font:inherit;cursor:pointer}
+#zplay-game-detail-sheet .restored-sheet-like svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#zplay-game-detail-sheet .restored-sheet-like[aria-pressed=true] svg{fill:currentColor}
+#zplay-game-detail-sheet .restored-sheet-favorite[aria-pressed=true]{border-color:#213448;background:#1b2c3e;color:#edf3f8}
+html.csa-dashboard-r3 body:has(#zplay-game-detail-sheet[open]) :is(#root,.app.player,.player-main){filter:none!important}
+#zplay-game-detail-sheet :is(button,a){touch-action:manipulation;-webkit-tap-highlight-color:#29c65b24}
+#zplay-game-detail-sheet :is(button,a):active{filter:brightness(1.13)}
+#zplay-game-detail-sheet :is(button,a):focus-visible{outline:2px solid #80f0a1;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html.csa-dashboard-r3 #zplay-game-detail-sheet[open]{animation:none!important}}
+
+/* Popular uses the same original gallery host with the casino presentation. */
+html.csa-dashboard-r3 body[data-csa-collection=casino] #root#root#root#root .bottom-nav button:nth-child(4){color:#fff!important;border-top-color:transparent!important}
+html.csa-dashboard-r3 body[data-csa-collection=casino] #root#root#root#root .bottom-nav button:nth-child(5){color:#29c65b!important;box-shadow:inset 0 2px #29c65b}
+
+/* Phone recordings: portrait casino cards, landscape GAMES and saved cards. */
+#zplay-live-catalog[data-card-layout=portrait] :is(.restored-game-card,.csa-card-skeleton){aspect-ratio:5/7;contain-intrinsic-size:auto 250px}
+#zplay-live-catalog[data-card-layout=portrait] .restored-game-art{height:100%;aspect-ratio:5/7}
+#zplay-live-catalog[data-card-layout=portrait] .restored-game-cover-link{height:100%}
+#zplay-live-catalog[data-saved-view=true] .csa-catalogue{padding-top:18px}
+#zplay-live-catalog[data-saved-view=true] .restored-catalog-empty{display:none!important}
+#zplay-live-catalog[data-saved-view=true] .restored-catalog-grid{padding-top:0}
+body:has(#zplay-live-catalog[data-card-layout=portrait]) #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-art{width:min(62%,30dvh);min-height:0;aspect-ratio:5/7;margin:0 auto;background:transparent}
+body:has(#zplay-live-catalog[data-card-layout=portrait]) #zplay-game-detail-sheet[data-catalog-release] .restored-sheet-art .restored-game-cover{max-height:none;object-fit:contain}
+@media(max-width:699px){#zplay-live-catalog .csa-hero-slide{height:auto;aspect-ratio:1.5}#zplay-live-catalog[data-collection-mode=fast] .csa-discover{padding-bottom:56px}}
+@keyframes csa-recorded-sheet-in{from{translate:0 32px}to{translate:0 0}}
+@media(prefers-reduced-motion:no-preference){html.csa-dashboard-r3 #zplay-game-detail-sheet[open]{animation:csa-recorded-sheet-in .2s ease-out!important}}
+
+/* Settled results: masked Player IDs and actual payouts, matching the recording. */
+#zplay-live-catalog .csa-winners{margin-top:24px;background:var(--surface);padding-bottom:20px}
+#zplay-live-catalog .csa-winner-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg)}
+#zplay-live-catalog .csa-winner-tabs button{min-height:48px;border:0;border-radius:18px 18px 0 0;background:transparent;color:#edf3f7;font-size:13px}
+#zplay-live-catalog .csa-winner-tabs button[aria-selected=true]{background:var(--surface);color:var(--green)}
+#zplay-live-catalog .csa-winner-label{margin:14px 20px 12px;color:#8596a3;font-size:12px}
+#zplay-live-catalog .csa-winner-rail{display:flex;gap:10px;overflow:auto;min-height:94px;padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+#zplay-live-catalog .csa-winner-entry{flex:0 0 81%;max-width:430px;min-width:0}
+#zplay-live-catalog .csa-winner-card{position:relative;display:flex;align-items:center;gap:12px;width:100%;height:94px;padding:9px 12px 9px 9px;border:0;border-radius:18px;background:#172b3c;color:#edf4f8;text-align:left}
+#zplay-live-catalog .csa-winner-card>img{width:31%;height:76px;object-fit:cover;border-radius:12px}
+#zplay-live-catalog .csa-winner-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:6px}
+#zplay-live-catalog .csa-winner-player{font-size:12px}#zplay-live-catalog .csa-winner-amount{font-size:17px;color:var(--green);white-space:nowrap}
+#zplay-live-catalog .csa-winner-time{font-size:11px;color:#8596a3;white-space:nowrap}
+#zplay-live-catalog .csa-winner-arrow{position:absolute;right:12px;top:8px;color:#b8c8d4;font-size:21px}
+#zplay-live-catalog[data-collection-mode=fast] .csa-winners{margin-top:56px}#zplay-live-catalog[data-collection-mode=fast] .csa-discover{padding-bottom:0}
+@media(min-width:700px){#zplay-live-catalog .csa-winner-entry{flex-basis:44%}#zplay-live-catalog .csa-winner-card{height:110px}#zplay-live-catalog .csa-winner-card>img{height:92px}#zplay-live-catalog .csa-winner-amount{font-size:21px}}
+
+#zplay-live-catalog .csa-winner-arrow svg{width:20px;height:20px}
+
+/* Guest entry uses this same gallery host; account handlers stay native. */
+#zplay-live-catalog :is(.csa-home-nav,.csa-home-telegram,.csa-home-wallet,.csa-home-heading){display:none}
+body[data-portal-view=home] #zplay-live-catalog :is(.csa-catalogue){display:none!important}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-nav{display:flex;gap:12px;overflow-x:auto;padding:14px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-nav button{flex:0 0 65px;display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:transparent;color:#ecf3f8;font-size:11px;padding:0;min-height:60px;touch-action:manipulation}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-nav svg{width:38px;height:38px;padding:9px;border-radius:50%;background:#1b3145;fill:none;stroke:#c7e7df}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-telegram{display:block;margin:0 12px 16px;border-radius:10px;padding:14px 16px;background:linear-gradient(110deg,#167997,#21506e);color:#fff;font-weight:700;font-size:14px;text-decoration:none;min-height:46px}
+body[data-portal-view=home] #zplay-live-catalog .csa-hero{margin:0 12px;border-radius:12px;isolation:isolate}
+body[data-portal-view=home] #zplay-live-catalog .csa-hero-slide{height:auto;aspect-ratio:1.5}
+body[data-portal-view=home] #zplay-live-catalog .csa-hero-placeholder{height:auto;aspect-ratio:1.5}
+body[data-portal-view=home] #zplay-live-catalog .csa-hero-slide:not([hidden]){animation:csa-entry-banner .18s ease-out}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-wallet{display:flex;align-items:center;gap:8px;margin:22px 12px;padding:10px 12px;border-radius:10px;background:#29c65b;color:#052b16;min-height:64px}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-wallet strong{flex:1;font-size:14px}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-wallet button{min-height:44px;padding:8px 13px;border:1px solid #164431;border-radius:8px;background:#082b24;color:#fff;font-size:12px}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-wallet button:last-child{background:#fff;color:#12362c;border-color:#fff}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-heading{display:flex;justify-content:space-between;align-items:center;padding:0 16px 10px;font-size:14px}
+body[data-portal-view=home] #zplay-live-catalog .csa-home-heading button{min-height:44px;padding:8px 0;border:0;background:transparent;color:#6de48b;font-size:12px}
+body[data-portal-view=home] #zplay-live-catalog .csa-featured{padding:0}
+body[data-portal-view=home] #zplay-live-catalog .csa-feature-card{flex-basis:67%;aspect-ratio:1.35}
+body[data-portal-view=home] #zplay-live-catalog .csa-feature-rail{scroll-snap-type:x proximity;scroll-padding-inline:16px}
+body[data-portal-view=home] #zplay-live-catalog .csa-feature-card{scroll-snap-align:start}
+@keyframes csa-entry-banner{from{opacity:.7;translate:6px 0}to{opacity:1;translate:0 0}}
+@media(min-width:700px){body[data-portal-view=home] #zplay-live-catalog .csa-home-nav{gap:20px}body[data-portal-view=home] #zplay-live-catalog :is(.csa-hero-slide,.csa-hero-placeholder){max-height:440px;aspect-ratio:2.5}body[data-portal-view=home] #zplay-live-catalog .csa-feature-card{flex-basis:31%}}
+@media(prefers-reduced-motion:reduce){body[data-portal-view=home] #zplay-live-catalog .csa-hero-slide:not([hidden]){animation:none}}
+/* The recorded banner has its own real Play target; art keeps the detail sheet. */
+#zplay-live-catalog .csa-hero-art{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+#zplay-live-catalog .csa-hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#zplay-live-catalog .csa-hero-slide::after,#zplay-live-catalog .csa-hero-copy{pointer-events:none}
+#zplay-live-catalog .csa-hero-play{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:24px;background:var(--green);color:#062015;text-decoration:none;text-shadow:none;font-weight:700;font-size:13px;touch-action:manipulation}
+#zplay-live-catalog .csa-hero-play:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#zplay-live-catalog .csa-hero-copy{right:25%;bottom:22px}
+#zplay-live-catalog .csa-hero-copy strong{font-size:clamp(22px,4vw,44px)}
+@media(prefers-reduced-motion:no-preference){#zplay-live-catalog .csa-hero-slide:not([hidden]){animation:csa-video-banner-in .18s ease-out}}
+@keyframes csa-video-banner-in{from{opacity:.7;transform:translateX(5px)}to{opacity:1;transform:translateX(0)}}
+
+.csa-r3 .csa-local-game{display:none!important}
+
+.csa-dashboard-r3 .restored-sheet-actions.has-free-play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+.csa-dashboard-r3 .restored-sheet-actions.has-free-play>.restored-sheet-play{min-width:0;min-height:44px;width:100%;box-sizing:border-box;text-align:center}
+.csa-dashboard-r3 .restored-sheet-actions.has-free-play [data-sheet-launch=account]{background:#1f344c!important;color:#fff!important;border:1px solid #51718c}
+.csa-dashboard-r3 .restored-sheet-actions.has-free-play [data-play-error]{grid-column:1/-1}
+
+/* Live sections share the retained catalogue and native account routes. */
+html.csa-dashboard-r3 body:has(#zplay-live-catalog .csa-live-clock) .app.player>.sw-local-time{display:none!important}
+#zplay-live-catalog .csa-daily-activity{display:flex;align-items:center;justify-content:center;gap:9px 16px;flex-wrap:wrap;padding:12px 16px;background:#101e30;font-size:14px;line-height:1.5}
+#zplay-live-catalog .csa-live-label{display:inline-flex;align-items:center;gap:6px;color:#72e6ab;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+#zplay-live-catalog .csa-live-label::before{content:'';width:7px;height:7px;border-radius:50%;background:#4ade80}
+#zplay-live-catalog .csa-live-clock{font-variant-numeric:tabular-nums;color:#d5e0eb;white-space:nowrap}
+#zplay-live-catalog .csa-activity-link{color:#a4f1cf;text-underline-offset:3px;padding:4px 0}
+#zplay-live-catalog .csa-promotions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;margin:20px 16px;padding:20px;border:1px solid #245348;border-radius:16px;background:linear-gradient(115deg,#123d38,#10293b);min-width:0}
+#zplay-live-catalog .csa-cashback-badge{align-self:center;display:grid;place-items:center;width:72px;height:72px;border-radius:18px;background:#29c65b;color:#052c1a;font-size:32px;font-weight:800}
+#zplay-live-catalog .csa-promotion-kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8ce5bc}
+#zplay-live-catalog .csa-promotion-copy h2{margin:3px 0 5px;font-size:24px;line-height:1.25;color:#fff}
+#zplay-live-catalog .csa-promotion-copy p{margin:0;font-size:15px;line-height:1.5;color:#d1e2e5}
+#zplay-live-catalog .csa-promotion-actions{grid-column:1/-1}
+#zplay-live-catalog .csa-promotion-actions button{min-height:46px;border:0;border-radius:8px;background:#2ac75b;padding:10px 20px;color:#052815;font-size:17px;font-weight:700}
+#zplay-live-catalog .csa-cashback-terms{grid-column:1/-1;font-size:15px;line-height:1.6;color:#ccdce5}
+#zplay-live-catalog .csa-cashback-terms summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;color:#b9f2d6}
+#zplay-live-catalog .csa-cashback-terms p{margin:4px 0 12px}
+#zplay-live-catalog .csa-cashback-terms a{color:#a4f1cf;text-underline-offset:3px}
+#zplay-live-catalog.csa-r3 .csa-winners{margin-top:20px}
+#zplay-live-catalog .csa-winner-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:18px 20px 12px}
+#zplay-live-catalog .csa-winner-label{font-size:20px!important;color:#edf4f8;margin:0!important;line-height:1.35}
+#zplay-live-catalog .csa-winner-description{font-size:14px;color:#9bb0c1}
+#zplay-live-catalog .csa-winner-footer{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 20px 0}
+#zplay-live-catalog .csa-winner-status{font-size:14px;line-height:1.5;color:#a7bac9;margin:0}
+#zplay-live-catalog .csa-winner-refresh{min-height:44px;border:1px solid #315449;border-radius:8px;background:#173a32;color:#b8f0d3;padding:8px 14px;font-size:16px}
+#zplay-live-catalog .csa-winner-card{height:auto;min-height:110px}
+#zplay-live-catalog .csa-winner-copy{overflow:hidden}
+#zplay-live-catalog .csa-winner-amount{font-size:clamp(18px,4.8vw,25px);overflow-wrap:anywhere;white-space:normal}
+#zplay-live-catalog .csa-winner-time{font-size:13px!important;white-space:normal}
+#zplay-live-catalog .csa-hero-slide::after{display:block;background:linear-gradient(0deg,#03101bdb,transparent 75%)}
+#zplay-live-catalog .csa-hero-art{z-index:0}
+#zplay-live-catalog .csa-hero-slide::after{pointer-events:none}
+@media(min-width:700px){#zplay-live-catalog .csa-promotions{grid-template-columns:auto minmax(0,1fr) auto;margin:24px 28px;padding:24px}#zplay-live-catalog .csa-promotion-actions{grid-column:auto;align-self:center}#zplay-live-catalog .csa-live-clock{font-size:16px}#zplay-live-catalog .csa-activity-link{margin-left:auto}}
+@media(max-width:360px){#zplay-live-catalog .csa-promotions{padding:16px;gap:12px}#zplay-live-catalog .csa-cashback-badge{width:56px;height:56px;font-size:28px}#zplay-live-catalog .csa-promotion-copy h2{font-size:21px}}

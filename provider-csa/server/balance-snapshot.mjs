@@ -4,6 +4,8 @@
 import pg from 'pg';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {readBody,verifySignature,validateMessage} from './contract.mjs';
+import {createHash} from 'node:crypto';
+import {BalanceQueueError} from './fair-balance-queue.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
 const lockSql='SELECT id,balance FROM sw_rebuild.wallets WHERE id=ANY($1::text[]) ORDER BY id FOR UPDATE';
 function installDriverAdapter(){
@@ -25,19 +27,42 @@ function installDriverAdapter(){
  };
  Object.defineProperty(pg.Client.prototype,patched,{value:true});
 }
-export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose}={}){
+export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
  installDriverAdapter();
+ const coalesced=new Map();
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
-  let message;
+  let message,balanceKey,forwarded=request;
   try{
-   const raw=await readBody(request.clone());
-   if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now}))message=validateMessage(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw)));
-  }catch{/* Original callback handler remains the authority for every refusal. */}
-  if(message?.type!=='balance')return previous.fetch(request,...context);
-  const response=await scope.run({pool,connectionString:env.DATABASE_URL},()=>previous.fetch(request,...context));
-  if(diagnose)void diagnose(response,message).catch(()=>{});
-  return response;
+   // Node's Request.clone() tees the stream through a MessageChannel. Under a
+   // large burst that copy starves socket/PG events. Read once and forward the
+   // exact signed bytes; never parse and re-encode the provider's payload.
+   const raw=await readBody(request);
+   forwarded=new Request(request,{body:new Uint8Array(raw)});
+   if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now})){
+    message=validateMessage(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw)));
+    if(message.type==='balance')balanceKey=message.player_id+'\0'+createHash('sha256').update(raw).digest('hex');
+   }
+  }catch{if(request.bodyUsed&&forwarded===request)return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});}
+  if(message?.type!=='balance')return previous.fetch(forwarded,...context);
+  const work=async()=>{
+   const response=await scope.run({pool,connectionString:env.DATABASE_URL},()=>previous.fetch(forwarded,...context));
+   if(diagnose)void diagnose(response,message).catch(()=>{});
+   return response;
+  };
+  if(!queue)return work();
+  let pending=coalesced.get(balanceKey);
+  if(!pending){
+   pending=queue.run(message.player_id,async()=>{
+    const response=await work();
+    return{body:new Uint8Array(await response.arrayBuffer()),status:response.status,statusText:response.statusText,headers:response.headers};
+   });coalesced.set(balanceKey,pending);
+   void pending.finally(()=>{if(coalesced.get(balanceKey)===pending)coalesced.delete(balanceKey);}).catch(()=>{});
+  }
+  try{const result=await pending;return new Response(result.body,{status:result.status,statusText:result.statusText,headers:result.headers});}
+  catch(error){if(!(error instanceof BalanceQueueError))throw error;
+   return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
+  }
  }};
 }

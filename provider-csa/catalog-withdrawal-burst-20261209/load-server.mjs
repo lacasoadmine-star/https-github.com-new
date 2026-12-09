@@ -1,0 +1,22 @@
+// Child process for the disposable load runner. Never accepts a remote DB.
+import pg from '../server/node_modules/pg/lib/index.js';
+import {createCsaWalletHandler} from '../server/handler.mjs';
+import {createCsaPostgresStore} from '../server/postgres.mjs';
+import {createWalletExpressServer} from '../server/express-server.mjs';
+import {withBalanceSnapshots} from '../server/balance-snapshot.mjs';
+import {createFairBalanceQueue} from '../server/fair-balance-queue.mjs';
+import {warmBalancePool} from '../server/warm-balance-pool.mjs';
+const database=process.env.CSA_LOCAL_LOAD_DB;
+if(!/^csa_followup_[a-z0-9_]{1,40}_qa$/.test(database||''))throw Error('LOCAL_DISPOSABLE_DATABASE_NAME_REQUIRED');
+const connectionString='postgres://postgres@127.0.0.1:55432/'+database,baseline=process.env.CSA_LOCAL_LOAD_BASELINE==='1';
+const pool=new pg.Pool({connectionString,max:6,connectionTimeoutMillis:2000,idleTimeoutMillis:10000}),readPool=new pg.Pool({connectionString,max:baseline?8:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
+const failures={};
+const handler=createCsaWalletHandler({store:createCsaPostgresStore({pool,accountId:'load-fixture'}),keyId:'load-fixture',secret:'local-load-fixture-only',origin:'https://fixture.invalid',onError:event=>{failures[event.code||'unclassified']=(failures[event.code||'unclassified']||0)+1;}});
+const app={fetch:async request=>await handler.handle(request)||new Response(null,{status:404})};
+const adapt=baseline?(await import('./baseline-balance.mjs')).withBalanceSnapshots:withBalanceSnapshots;
+const queue=baseline?null:createFairBalanceQueue({concurrency:16});
+if(!baseline)await warmBalancePool(readPool);
+const server=createWalletExpressServer(adapt(app,{pool:readPool,env:{DATABASE_URL:connectionString,CSA_KEY_ID:'load-fixture',CSA_SECRET:'local-load-fixture-only'},...(queue?{queue}:{})}));
+await new Promise(resolve=>server.listen({port:0,host:'127.0.0.1',backlog:8192},resolve));
+process.send({port:server.address().port});
+process.on('message',async message=>{if(message==='stats')process.send({diagnostics:{queue:queue?.stats(),failures}});if(message==='stop'){await new Promise(resolve=>server.close(resolve));await pool.end();await readPool.end();process.disconnect();}});
