@@ -1,3 +1,4 @@
+import './wallet-repeat-install.mjs';
 import app,{closeWalletPool} from './wallet.mjs';
 import {createWalletExpressServer} from './express-server.mjs';
 import pg from 'pg';

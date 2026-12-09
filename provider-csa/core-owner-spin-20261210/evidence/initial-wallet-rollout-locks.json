@@ -1,0 +1,11 @@
+{
+  "scope": "First core wallet rollout; health probes alone did not measure financial continuity",
+  "walletDeployment": "af43430d-79b6-4a4f-9424-c20de3c44bd9",
+  "firstUtc": "2026-12-09T23:33:21.339335765Z",
+  "lastUtc": "2026-12-09T23:33:27.366292234Z",
+  "callbackLockTimeouts": 22,
+  "movementAdmissionTimeouts": 1,
+  "cause": "Original private wallet bootstrap repeated ALTER TABLE and trigger DDL on existing financial relations; PostgreSQL logs identify blocked reads of sw_csa.transactions.",
+  "followup": "Guard the five exact original migration batches through catalog checks before the unchanged private wallet is evaluated. Keep all original financial DML and handlers.",
+  "productionTestMoneyWrites": 0
+}

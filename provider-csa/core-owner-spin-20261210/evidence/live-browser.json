@@ -1,0 +1,109 @@
+{
+  "checks": [
+    {
+      "host": "https://agentsystem.superwinn.net/",
+      "width": 320,
+      "status": 200,
+      "title": "Superwin | Agent System",
+      "roots": 1,
+      "loginForms": 1,
+      "passwordInputs": 1,
+      "managementControls": 0,
+      "welcomeBack": true,
+      "undefinedText": false,
+      "horizontalOverflow": false,
+      "openDialogs": 0
+    },
+    {
+      "host": "https://agentsystem.superwinn.net/",
+      "width": 390,
+      "status": 200,
+      "title": "Superwin | Agent System",
+      "roots": 1,
+      "loginForms": 1,
+      "passwordInputs": 1,
+      "managementControls": 0,
+      "welcomeBack": true,
+      "undefinedText": false,
+      "horizontalOverflow": false,
+      "openDialogs": 0
+    },
+    {
+      "host": "https://agentsystem.superwinn.net/",
+      "width": 1280,
+      "status": 200,
+      "title": "Superwin | Agent System",
+      "roots": 1,
+      "loginForms": 1,
+      "passwordInputs": 1,
+      "managementControls": 0,
+      "welcomeBack": true,
+      "undefinedText": false,
+      "horizontalOverflow": false,
+      "openDialogs": 0
+    },
+    {
+      "host": "https://superwinn.net/",
+      "width": 320,
+      "status": 200,
+      "title": "Superwin | Player Games",
+      "roots": 1,
+      "loginForms": 0,
+      "passwordInputs": 0,
+      "managementControls": 0,
+      "welcomeBack": false,
+      "undefinedText": false,
+      "horizontalOverflow": false,
+      "openDialogs": 0
+    },
+    {
+      "host": "https://superwinn.net/",
+      "width": 390,
+      "status": 200,
+      "title": "Superwin | Player Games",
+      "roots": 1,
+      "loginForms": 0,
+      "passwordInputs": 0,
+      "managementControls": 0,
+      "welcomeBack": false,
+      "undefinedText": false,
+      "horizontalOverflow": false,
+      "openDialogs": 0
+    },
+    {
+      "host": "https://superwinn.net/",
+      "width": 1280,
+      "status": 200,
+      "title": "Superwin | Player Games",
+      "roots": 1,
+      "loginForms": 0,
+      "passwordInputs": 0,
+      "managementControls": 0,
+      "welcomeBack": false,
+      "undefinedText": false,
+      "horizontalOverflow": false,
+      "openDialogs": 0
+    }
+  ],
+  "protectedReads": [
+    {
+      "path": "/api/owner-funding",
+      "status": 401,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/api/dashboard/overview?period=day",
+      "status": 401,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "path": "/api/bt-management",
+      "status": 401,
+      "cacheControl": "private, no-store"
+    }
+  ],
+  "pageErrors": [],
+  "dnsFailures": [],
+  "guestOnly": true,
+  "productionFinancialWrites": 0
+}
