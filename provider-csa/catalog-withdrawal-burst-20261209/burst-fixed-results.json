@@ -1,0 +1,49 @@
+{
+  "scope": "actual Express + PostgreSQL canonical wallet balance component; isolated fixtures; load client and server in separate processes",
+  "profile": "20,000-request arrival burst",
+  "virtualPlayers": 20000,
+  "requests": 20000,
+  "maximumHttpConnections": 4000,
+  "poolConnections": 6,
+  "balanceSnapshotConnections": 16,
+  "readSnapshotsEnabled": true,
+  "fairReadQueueEnabled": true,
+  "elapsedMs": 21718,
+  "responses": {
+    "OK": 20000,
+    "ERROR": 0,
+    "transport": 0,
+    "mismatch": 0
+  },
+  "transportErrors": {},
+  "diagnostics": {
+    "queue": {
+      "active": 0,
+      "pending": 0,
+      "players": 0,
+      "timedOut": 0,
+      "rejected": 0,
+      "peakPending": 3984,
+      "maxWaitObservedMs": 4413,
+      "maxWorkObservedMs": 2048,
+      "maxQueuePlusWorkMs": 4424
+    },
+    "failures": {}
+  },
+  "httpSocketLatencyMs": {
+    "p50": 3406,
+    "p95": 5660,
+    "p99": 6376,
+    "max": 6516
+  },
+  "latencyIncludingLoadClientQueueMs": {
+    "p50": 12855,
+    "p95": 19440,
+    "p99": 19915
+  },
+  "walletsUnchanged": true,
+  "ledgerMutations": 0,
+  "productionRequests": 0,
+  "fullPlatform20000ConcurrentGamesVerified": false,
+  "componentProfilePassed": true
+}
