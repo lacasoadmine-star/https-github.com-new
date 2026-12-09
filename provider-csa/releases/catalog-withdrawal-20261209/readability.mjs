@@ -2,16 +2,19 @@
 export const readabilityCss=`
 html.csa-dashboard-r3{font-size:17px;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y pinch-zoom}
 .csa-dashboard-r3 body{font-size:17px;line-height:1.5}
-html.csa-dashboard-r3 :is(input,select,textarea){font-size:17px!important;line-height:1.4!important;min-height:46px}
+html.csa-dashboard-r3 :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:17px!important;line-height:1.4!important;min-height:46px}
 /* Override the retained portal's ID-scoped 12px auth rule in its own scope. */
-html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-form :is(input,select,textarea,button,label,.phone-input){font-size:17px!important;line-height:1.45!important}
-html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-form :is(input,select,textarea,button,.phone-input){min-height:46px!important}
+html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-form :is(input:not([type=checkbox]):not([type=radio]),select,textarea,button,label,.phone-input){font-size:17px!important;line-height:1.45!important}
+html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-form :is(input:not([type=checkbox]):not([type=radio]),select,textarea,button,.phone-input){min-height:46px!important}
 html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-form .field{height:auto!important;min-height:72px;gap:8px}
 html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-form .phone-input{height:auto!important}
 html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-form .phone-input input{min-width:0;flex:1}
 html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-switch{font-size:16px!important;line-height:1.5!important}
-html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-switch button{font-size:17px!important;line-height:1.45!important;min-height:44px}
+html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-switch button{font-size:17px!important;line-height:1.45!important;min-height:44px!important}
 html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .dialog-title{font-size:16px!important;line-height:1.5!important}
+html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-form .field>span{font-size:17px!important;line-height:1.45!important}
+html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .auth-form input[type=checkbox]{min-height:16px!important}
+html.csa-dashboard-r3 body[data-portal-r9] #root .player-dialog:is(.dialog-login,.dialog-register) .dialog-title>span{font-size:16px!important;line-height:1.5!important}
 html.csa-dashboard-r3 :is(button,a[role=button]){line-height:1.35}
 #zplay-live-catalog.csa-r3 :is(.csa-view-tabs button,.csa-filter-tabs button,.csa-winner-tabs button,.csa-studio-rail button,.csa-category,.csa-reset,.csa-load-more,.csa-hero-play,.csa-home-wallet button,.csa-home-heading button){font-size:16px!important;line-height:1.4!important;min-height:44px}
 #zplay-live-catalog.csa-r3 :is(.csa-eyebrow,.csa-section-label,.csa-feature-card span,.restored-catalog-count,.csa-game-badge,.csa-filter-panel label,.csa-network-notice,.csa-winner-label,.csa-winner-player,.csa-winner-time,.csa-home-nav button){font-size:14px!important;line-height:1.4!important}
