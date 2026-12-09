@@ -1,5 +1,7 @@
 # Superwin: one Player address
 
+9 December update: the current route plan is `../../provider-csa/session-ledger-20261209/canonical-route-plan.json`. Five alias routes use this router; the apex game/API routes retain the original Player. The old public Worker navigation uses `player-navigation.mjs` through one added service binding, while its API, callback and heartbeat traffic remains exact. API identity reads may carry browser HTML Accept headers and must never be mistaken for document navigation. Presence transfer fallback cookies now last sixty minutes. Current activation, tests, the corrected Player509 regression and remaining external acceptance limits are recorded in that release's HANDOFF.md; the older six-route activation below is historical.
+
 Public Player address: https://superwinn.net/. Agent sign-in stays on https://agentsystem.superwinn.net/.
 
 The entry router sends browser navigation from nextwin, play and www aliases to the canonical Player host. Default Games and signed-out entry parameters are removed. Other page intents (Deposit, Withdrawal, profile, history and registration) survive until the original frontend consumes them; the client then replaces the displayed entry URL without reloading the dashboard. Existing Player URL labels and obsolete worker links point to the canonical site. Game document titles use Superwin; studio frames and game logic remain unchanged.
