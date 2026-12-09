@@ -4,6 +4,9 @@ export const LEGACY_PLAYER_HOST='superwin-player.apdiy61.workers.dev';
 export function canonicalNavigation(previous){
  return {...previous,async fetch(request,env,ctx){
   const url=new URL(request.url);
+  // Identity probes inherit the original browser Accept header. An API read
+  // remains an API read even when that header contains text/html.
+  if(url.pathname.startsWith('/api/')||url.pathname==='/_player/presence')return previous.fetch(request,env,ctx);
   const ordinary=['GET','HEAD'].includes(request.method)&&(
    url.pathname==='/'||/^\/games\//.test(url.pathname)||['/en','/en/','/robots.txt','/sitemap.xml','/site.webmanifest'].includes(url.pathname)||
    request.headers.get('sec-fetch-dest')==='document'||/text\/html/i.test(request.headers.get('accept')||'')

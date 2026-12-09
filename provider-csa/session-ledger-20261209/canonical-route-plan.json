@@ -58,14 +58,6 @@
       "request_limit_fail_open": false,
       "previous": "superwin-search-entrance-edge",
       "next": "superwin-player-canonical"
-    },
-    {
-      "id": "9ef803fc4cd7450d95e638f443f7d334",
-      "pattern": "superwinn.net/*",
-      "script": "superwin-player",
-      "request_limit_fail_open": false,
-      "previous": "superwin-player",
-      "next": "superwin-player-canonical"
     }
   ],
   "create": [
@@ -200,6 +192,12 @@
       "pattern": "nextwin.superwinn.net/favicon.png",
       "script": "superwin-search-entrance-edge",
       "request_limit_fail_open": false
+    },
+    {
+      "id": "9ef803fc4cd7450d95e638f443f7d334",
+      "pattern": "superwinn.net/*",
+      "script": "superwin-player",
+      "request_limit_fail_open": false
     }
   ],
   "publicWorkerBridge": {
@@ -215,5 +213,6 @@
     "preserveExistingBindings": 19,
     "keepExistingWorkerPublicForLiveAPI": true
   },
-  "rollback": "Restore only six prior route assignments and Player508; retain transfer prefix for pending transfers until expiry."
+  "rollback": "Restore only five prior alias route assignments and Player508; retain transfer prefix for pending transfers until expiry.",
+  "canonicalApexPassThrough": "Keep superwinn.net/* on original superwin-player. Live verification exposed internal identity reads inheriting browser HTML Accept headers and being mistaken for navigation. Explicit API/presence exclusions repair that regression; the canonical game POST keeps its direct original route."
 }

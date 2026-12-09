@@ -21,3 +21,10 @@ test('canonical service calls pass through without a Worker-to-router loop',asyn
  const result=await canonicalNavigation({fetch(r){seen=r;return new Response('single native dashboard');}}).fetch(request,{PLAYER_CANONICAL_ROUTER:{fetch(){throw Error('loop');}}},{});
  assert.equal(seen,request);assert.equal(await result.text(),'single native dashboard');
 });
+test('browser HTML Accept on an internal identity read cannot redirect or break the original login probe',async()=>{
+ for(const path of ['/api/machine-session','/api/me','/api/slots/session','/_player/presence']){
+  const request=new Request('https://'+LEGACY_PLAYER_HOST+path,{headers:{accept:'text/html,application/xhtml+xml','sec-fetch-dest':'document'}});let seen;
+  const result=await canonicalNavigation({fetch(r){seen=r;return Response.json({authenticated:false});}}).fetch(request,{PLAYER_CANONICAL_ROUTER:{fetch(){throw Error('identity redirected');}}},{});
+  assert.equal(seen,request);assert.equal(result.status,200);assert.deepEqual(await result.json(),{authenticated:false});
+ }
+});

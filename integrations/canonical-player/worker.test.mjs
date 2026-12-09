@@ -54,3 +54,9 @@ test('old public Worker sessions use the same protected transfer and retain a si
  assert(r.headers.getSetCookie().some(c=>c.startsWith('__Host-zplay_presence=')&&c.includes('Max-Age=3600')));
  assert.equal((await f.run(f.get(s.finish,s.nonce))).status,410);
 });
+test('API identity reads remain exact on all old aliases even when a browser navigation supplied HTML headers',async()=>{
+ for(const host of ['nextwin.superwinn.net','play.superwinn.net','www.superwinn.net','superwin-player.apdiy61.workers.dev']){
+  const f=fixture(),request=f.get('https://'+host+'/api/machine-session',cookie,{accept:'text/html,application/xhtml+xml','sec-fetch-dest':'document'});
+  const response=await f.run(request);assert.equal(response.status,202);assert.equal(f.requests[0],request);assert.equal(response.headers.has('location'),false);assert.equal(f.objects.size,0);
+ }
+});

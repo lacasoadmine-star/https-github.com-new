@@ -87,6 +87,7 @@ function startPlay(source,path) {
   return new Response('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Superwin</title><form id="continue" method="post" action="'+CANONICAL+PREFIX+'start"><input type="hidden" name="from" value="'+escape(source)+'"><input type="hidden" name="path" value="'+escape(path)+'"><noscript><button>Continue to Superwin</button></noscript></form><script nonce="'+nonce+'">document.getElementById("continue").requestSubmit();</script></html>',{headers});
 }
 function normalNavigation(request,url) {
+  if(url.pathname.startsWith('/api/')||url.pathname==='/_player/presence')return false;
   if(!['GET','HEAD'].includes(request.method))return false;
   if(/prefetch|prerender/i.test((request.headers.get('purpose')||'')+' '+(request.headers.get('sec-purpose')||'')))return false;
   return url.pathname==='/' || /^\/games\//.test(url.pathname) || ['/en','/en/','/robots.txt','/sitemap.xml','/site.webmanifest'].includes(url.pathname) || request.headers.get('sec-fetch-dest')==='document' || /text\/html/i.test(request.headers.get('accept')||'');

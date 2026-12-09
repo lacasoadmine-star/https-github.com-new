@@ -12,3 +12,10 @@ test('the original compiled financial runtime remains exact and a root Railway c
  assert.equal(existsSync(new URL('../../railway.json',import.meta.url)),false);
  assert.equal(existsSync(new URL('../railway-session-transport/railway.json',import.meta.url)),true);
 });
+test('the canonical game POST retains its direct original Player route while only alias navigation is consolidated',()=>{
+ const plan=JSON.parse(readFileSync(new URL('./canonical-route-plan.json',import.meta.url),'utf8'));
+ assert.equal(plan.updates.length,5);assert(!plan.updates.some(r=>r.pattern==='superwinn.net/*'));
+ assert(plan.preserve.some(r=>r.pattern==='superwinn.net/*'&&r.script==='superwin-player'));
+ assert(plan.preserve.some(r=>r.pattern==='superwinn.net/api/*'&&r.script==='superwin-player'));
+ assert.equal(plan.publicWorkerBridge.keepExistingWorkerPublicForLiveAPI,true);
+});
