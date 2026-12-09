@@ -1,5 +1,5 @@
 export const CANONICAL = 'https://superwinn.net';
-export const ALIASES = new Set(['nextwin.superwinn.net','play.superwinn.net','www.superwinn.net']);
+export const ALIASES = new Set(['nextwin.superwinn.net','play.superwinn.net','www.superwinn.net','superwin-player.apdiy61.workers.dev']);
 const PREFIX = '/_player/session-transfer/';
 const nonceName = challenge => '__Host-superwin_transfer_'+challenge;
 const AUTH_COOKIES = new Set(['sw_session','__Host-zplay_presence']);
@@ -37,7 +37,7 @@ function cookieMap(header) {
 }
 function pairs(request) {return [...cookieMap(request.headers.get('cookie'))].filter(([name])=>AUTH_COOKIES.has(name)).map(([name,value])=>name+'='+value).join('; ');}
 function setCookies(response, incoming) {
-  const values=new Map([...cookieMap(incoming)].filter(([name])=>AUTH_COOKIES.has(name)).map(([name,value])=>[name,name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+(name==='sw_session'?34560000:300)]));
+  const values=new Map([...cookieMap(incoming)].filter(([name])=>AUTH_COOKIES.has(name)).map(([name,value])=>[name,name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+(name==='sw_session'?34560000:3600)]));
   for(const cookie of response.headers.getSetCookie?.()||[]){
     const name=cookie.slice(0,cookie.indexOf('='));if(!AUTH_COOKIES.has(name))continue;
     const normalized=cookie.split(';').filter((part,i)=>i===0||!/^\s*(?:domain|path|secure|httponly|samesite)(?:\s*=|\s*$)/i.test(part)).join(';')+'; Path=/; Secure; HttpOnly; SameSite=Lax';
