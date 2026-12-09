@@ -1,0 +1,33 @@
+{
+  "scope": "Actual Express/PostgreSQL canonical component; synthetic loopback fixtures only",
+  "evidence": [
+    {
+      "isolated": false,
+      "stalledPlayerActiveConnections": 6,
+      "otherPlayerStatus": "ERROR",
+      "otherPlayerMs": 1015,
+      "financialForUpdateExact": true,
+      "retryDoesNotDoubleDebit": false,
+      "canonicalBalancesReconciled": true,
+      "ledgerNet": "0",
+      "failureCodes": [
+        "CALLBACK_POOL_BUSY"
+      ]
+    },
+    {
+      "isolated": true,
+      "stalledPlayerActiveConnections": 1,
+      "otherPlayerStatus": "OK",
+      "otherPlayerMs": 14,
+      "financialForUpdateExact": true,
+      "retryDoesNotDoubleDebit": true,
+      "canonicalBalancesReconciled": true,
+      "ledgerNet": "0",
+      "failureCodes": [
+        "TRANSACTION_ID_CONFLICT"
+      ]
+    }
+  ],
+  "productionFinancialWrites": 0,
+  "productionOddsChanged": false
+}
