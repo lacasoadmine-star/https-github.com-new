@@ -77,6 +77,8 @@ jobs:
           playwright install --with-deps chromium
           openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout "$RUNNER_TEMP/csa-browser.key" -out "$RUNNER_TEMP/csa-browser.crt" -days 2 -subj /CN=superwinn.net -addext 'subjectAltName=DNS:superwinn.net,DNS:api.casinosoftwareaggregator.com'
           MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" CSA_BROWSER_KEY="$RUNNER_TEMP/csa-browser.key" CSA_BROWSER_CERT="$RUNNER_TEMP/csa-browser.crt" python provider-csa/video-stability-20261209/browser-qa.py
+      - name: Canonical settled-payout rules and large monthly read planning
+        run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test --test-concurrency=1 provider-csa/server/winners.test.mjs provider-csa/video-stability-20261209/winners-query.test.mjs
       - run: pip install -r requirements.txt
       - run: python -m pytest -q tests/test_platform.py
       - run: npm run build

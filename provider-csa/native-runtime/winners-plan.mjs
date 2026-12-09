@@ -3,8 +3,9 @@ export const WINNERS_PLAN_SQL="SELECT u.public_id::text AS public_id,c.game_id,c
 export async function auditWinnerPlan(db,log=event=>console.info(JSON.stringify(event))){
  try{await db.transaction(async c=>{
   await c.query('SET TRANSACTION READ ONLY');await c.query("SET LOCAL statement_timeout='2000ms'");
+  await c.query('SET LOCAL join_collapse_limit=1');
   const accounts=await c.query('SELECT DISTINCT account_id FROM sw_csa.players LIMIT 2');if(accounts.rows.length!==1)return;
-  const settings=(await c.query("SELECT current_setting('jit') AS jit,current_setting('jit_above_cost') AS jit_above_cost,current_setting('work_mem') AS work_mem")).rows[0];
+  const settings=(await c.query("SELECT current_setting('jit') AS jit,current_setting('jit_above_cost') AS jit_above_cost,current_setting('work_mem') AS work_mem,current_setting('join_collapse_limit') AS join_collapse_limit")).rows[0];
   const now=new Date(),local=new Date(now.getTime()+10800000),start=new Date(Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),1)-10800000);
   const plan=(await c.query('EXPLAIN (FORMAT JSON) '+WINNERS_PLAN_SQL,[accounts.rows[0].account_id,start,now])).rows[0]['QUERY PLAN'][0];
   const nodes=[];const walk=p=>{if(!p||nodes.length>=64)return;const safe=s=>typeof s==='string'&&/^[a-zA-Z0-9_ -]{1,128}$/.test(s)?s:undefined;nodes.push({type:safe(p['Node Type']),relation:safe(p['Relation Name']),index:safe(p['Index Name']),rows:p['Plan Rows'],cost:p['Total Cost']});for(const child of p.Plans||[])walk(child);};walk(plan.Plan);

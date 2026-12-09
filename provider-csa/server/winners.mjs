@@ -23,6 +23,9 @@ export async function readWinners(pool,{accountId,period,now=Date.now()}){
  const client=await pool.connect();
  try{
   await client.query('BEGIN READ ONLY');await client.query("SET LOCAL statement_timeout='2000ms'");
+  // Keep the canonical Player join ahead of transfer validation; independent
+  // amount/recipient estimates otherwise create a repeated full-user loop.
+  await client.query('SET LOCAL join_collapse_limit=1');
   const result=await client.query(WINNERS_SQL,[accountId,periodStart(period,now),new Date(now)]);
   await client.query('COMMIT');
   const winners=result.rows.flatMap(row=>{
