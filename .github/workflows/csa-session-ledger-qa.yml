@@ -53,7 +53,7 @@ jobs:
         run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test integrations/player-session/runtime.test.mjs integrations/canonical-player/runtime.test.mjs provider-csa/releases/session-ledger-20261209/api.test.mjs provider-csa/session-ledger-20261209/security.test.mjs provider-csa/session-ledger-20261209/runtime.test.mjs provider-csa/session-ledger-20261209/rate-runtime.test.mjs
       - name: Actual PostgreSQL and HTTP financial regressions
         working-directory: provider-csa/server
-        run: node --test --test-concurrency=1 official-http.test.mjs postgres.test.mjs active-play-lease.test.mjs balance-snapshot.test.mjs play-schema-audit.test.mjs
+        run: node --test --test-concurrency=1 official-http.test.mjs postgres.test.mjs active-play-lease.test.mjs balance-snapshot.test.mjs balance-diagnostics.test.mjs play-schema-audit.test.mjs
       - run: pip install -r requirements.txt
       - run: python -m pytest -q tests/test_platform.py
       - run: npm run build

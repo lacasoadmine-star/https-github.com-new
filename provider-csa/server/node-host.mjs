@@ -8,6 +8,7 @@ import {createOwnerFunding} from './owner-funding.mjs';
 import {auditPlaySchema} from './play-schema-audit.mjs';
 import {installActivePlayLease} from './active-play-lease.mjs';
 import {withBalanceSnapshots} from './balance-snapshot.mjs';
+import {createBalanceDiagnostics} from './balance-diagnostics.mjs';
 const createPool=()=>new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
 await installActivePlayLease(createPool);
 void auditPlaySchema(createPool);
@@ -18,6 +19,7 @@ const fundingPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:3,c
 const ownerFunding=createOwnerFunding({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 balancePool.on('error',()=>console.error(JSON.stringify({event:'csa_balance_connection_error'})));
-const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){return await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);}},{pool:balancePool}));
+const diagnose=createBalanceDiagnostics({pool:balancePool,accountId:process.env.CSA_KEY_ID});
+const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){return await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);}},{pool:balancePool,diagnose}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 process.on('SIGTERM',()=>{server.close(()=>{void winnersPool.end();void fundingPool.end();void balancePool.end();void closeWalletPool();});server.closeIdleConnections();});

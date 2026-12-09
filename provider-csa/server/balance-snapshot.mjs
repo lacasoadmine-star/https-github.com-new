@@ -25,16 +25,19 @@ function installDriverAdapter(){
  };
  Object.defineProperty(pg.Client.prototype,patched,{value:true});
 }
-export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now}={}){
+export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
  installDriverAdapter();
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
-  let balance=false;
+  let message;
   try{
    const raw=await readBody(request.clone());
-   if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now}))balance=validateMessage(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw))).type==='balance';
+   if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now}))message=validateMessage(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw)));
   }catch{/* Original callback handler remains the authority for every refusal. */}
-  return balance?scope.run({pool,connectionString:env.DATABASE_URL},()=>previous.fetch(request,...context)):previous.fetch(request,...context);
+  if(message?.type!=='balance')return previous.fetch(request,...context);
+  const response=await scope.run({pool,connectionString:env.DATABASE_URL},()=>previous.fetch(request,...context));
+  if(diagnose)void diagnose(response,message).catch(()=>{});
+  return response;
  }};
 }
