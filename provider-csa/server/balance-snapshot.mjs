@@ -34,7 +34,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
  if(Boolean(movementPool)!==Boolean(movementQueue)||movementPool&&(typeof movementPool.connect!=='function'||typeof movementQueue.run!=='function'))throw Error('MOVEMENT_ISOLATION_CONFIGURATION');
  installDriverAdapter();
- const coalesced=new Map();
+ const coalesced=new Map();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
   let message,balanceKey,forwarded=request;
@@ -55,8 +55,11 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
      // Admission is per verified Player. Every movement still executes its
      // original handler/transaction, original locks and original receipt.
      // No monetary request is coalesced or retried here.
-     return await movementQueue.run(message.player_id,()=>scope.run({pool:movementPool,connectionString:env.DATABASE_URL,readOnly:false},()=>previous.fetch(forwarded,...context)));
+     const response=await movementQueue.run(message.player_id,()=>scope.run({pool:movementPool,connectionString:env.DATABASE_URL,readOnly:false},()=>previous.fetch(forwarded,...context)));
+     if(diagnose)void diagnose(response,message).catch(()=>{});
+     return response;
     }catch(error){if(!(error instanceof BalanceQueueError))throw error;
+     const at=now();if(at>=nextMovementRejectionLog){nextMovementRejectionLog=at+60000;try{console.warn(JSON.stringify({event:'csa_movement_admission_rejected',code:error.code,financialWorkStarted:false}));}catch{}}
      return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
     }
    }
