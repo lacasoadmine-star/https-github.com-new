@@ -1,5 +1,5 @@
 {
-  "status": "candidate_verified_not_yet_published",
+  "status": "core_published_loader_compatible_wallet_guard_awaiting_ci",
   "baseCommit": "72483f93a6539fba6aa70b2001d74b38f565cd0e",
   "checks": {
     "coreTests": 25,
@@ -9,7 +9,11 @@
     "frontendBuilds": 3,
     "chromiumViewChecks": 44,
     "privateOriginalNativeHttpFixture": "evidence/native-core-e2e.json",
-    "privateRepeatBoot": "evidence/native-repeat-startup.json"
+    "privateRepeatBoot": "evidence/native-repeat-startup.json",
+    "walletRepeatTests": 2,
+    "actualPrivateWalletWriteLockedTables": 64,
+    "actualPrivateWalletRepeatBootMs": 1248,
+    "actualOriginalWalletStartCommandAndLoader": true
   },
   "productionFinancialMutations": 0,
   "providerOutcomePolicy": "Official provider outcomes retained; no forced win/loss quota or refusal of a legitimate win.",
@@ -19,5 +23,11 @@
     "20000 simultaneous mixed paid players",
     "Authenticated production Owner UI actions"
   ],
-  "paymentConfigSource": "environment"
+  "paymentConfigSource": "environment",
+  "coreSourceCommit": "9c0c852be95f076cf584245ce48c2d19175c04f9",
+  "walletBootGuardCommit": "634fa5c05d281a5ba5fbd63ba2ba2ae437a98606",
+  "coreCiRun": 48431163261,
+  "coreCiResult": "success",
+  "firstWalletRolloutFinancialInterruption": "22 callback55P03 lock timeouts and one admission timeout23:33:21\u201327UTC. See evidence/initial-wallet-rollout-locks.json. Health probes remained200.",
+  "guardFirstAttempt": "7dc88a73 failed before traffic activation; original public71/private52 loader contract now covered by full original-command fixtures."
 }
