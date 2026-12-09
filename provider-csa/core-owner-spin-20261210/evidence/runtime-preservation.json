@@ -1,0 +1,39 @@
+{
+  "services": [
+    {
+      "service": "superwin-csa-wallet-runtime",
+      "source": {
+        "repo": "lacasoadmine-star/https-github.com-new",
+        "branch": "fix/core-owner-spin-20261210",
+        "commitSha": "d4b3b3cc223800268a114a53532c68f049596108",
+        "rootDirectory": "/provider-csa/server"
+      },
+      "originalStartCommandSha256": "69d15da0d4546db25cdf9d4dd78834d84566dfd5388d983cc9f2436d8d3b30a6",
+      "deployAndBuildSettingsUnchanged": true,
+      "staged": null
+    },
+    {
+      "service": "zplay-rebuild-api",
+      "source": {
+        "repo": "lacasoadmine-star/https-github.com-new",
+        "branch": "fix/core-owner-spin-20261210",
+        "commitSha": "9c0c852be95f076cf584245ce48c2d19175c04f9",
+        "rootDirectory": "/provider-csa/native-runtime"
+      },
+      "originalStartCommandSha256": "9c7ebe74a390a92a5e7e7e0d1738932c6a39d15ee20485c0fe94c348b0f24070",
+      "deployAndBuildSettingsUnchanged": true,
+      "staged": null
+    }
+  ],
+  "nativeSourcePartsAndPinsUnchanged": 19,
+  "walletSourceAndQaPartsUnchanged": true,
+  "serviceSecretsAndNonRailwayVariablesUnchanged": true,
+  "databaseDeploymentUnchanged": "ba730935-e0ec-433f-ac42-47c695799266",
+  "agentBindingsUnchanged": 4,
+  "agentRetainedModules": 33,
+  "zoneRoutesUnchanged": 28,
+  "providerPlayerCanonicalDeploymentsUnchanged": true,
+  "postgresDiskGb": 2.400968704,
+  "configuredPostgresVolumeGb": 10,
+  "unrelatedStagedDeletionApplied": false
+}

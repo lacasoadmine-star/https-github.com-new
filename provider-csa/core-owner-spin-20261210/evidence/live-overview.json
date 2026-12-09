@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "ms": 1261,
+  "currency": "ETB",
+  "asOf": "2026-12-09T23:51:08.640Z",
+  "officialBackend": {
+    "sourceType": "OFFICIAL_PROVIDER",
+    "mode": "OBSERVED_LEDGER_MOVEMENTS",
+    "acceptedMovementCount": "135865",
+    "refusedMovementCount": "0",
+    "debitMovementCount": "119467",
+    "creditMovementCount": "16146",
+    "reversalMovementCount": "252",
+    "roundIdsSeenCount": "119475",
+    "movementsWithoutRoundIdCount": "0",
+    "grossBetsMinor": "41003694",
+    "grossPayoutsMinor": "38748184",
+    "betRefundsMinor": "146954",
+    "payoutReversalsMinor": "0",
+    "netBetsMinor": "40856740",
+    "netPayoutsMinor": "38748184",
+    "netGgrMovementMinor": "2108556",
+    "settledRounds": null,
+    "wins": null,
+    "losses": null,
+    "finalOutcomeCountsAvailable": false,
+    "outcomeCountReason": "PROVIDER_ROUND_CLOSURE_REQUIRED"
+  },
+  "readOnly": true,
+  "productionFinancialWrites": 0,
+  "scope": "Observed monetary movements; not final provider wins/losses."
+}

@@ -1,0 +1,54 @@
+{
+  "readOnly": true,
+  "connections": {
+    "current": 16,
+    "max": 500,
+    "reserved": 3,
+    "available": 481,
+    "usagePercent": 3.2,
+    "active": 1,
+    "idle": 15,
+    "idleInTransaction": 0,
+    "oldestSeconds": 1002,
+    "byAge": [
+      {
+        "range": "< 1 min",
+        "count": 13
+      },
+      {
+        "range": "1-5 min",
+        "count": 1
+      },
+      {
+        "range": "5-60 min",
+        "count": 2
+      }
+    ],
+    "byApplication": [
+      {
+        "application": "unknown",
+        "count": 15
+      },
+      {
+        "application": "railway-audit",
+        "count": 1
+      }
+    ]
+  },
+  "blockedQueries": [],
+  "database": {
+    "deadlocks": 10,
+    "tempFiles": 8106,
+    "tempBytes": 104645393818
+  },
+  "sizes": {
+    "databaseBytes": 1433982655,
+    "tablesBytes": 672178176,
+    "indexesBytes": 746496000,
+    "systemBytes": 15056896,
+    "otherBytes": 251583,
+    "walBytes": 285212672
+  },
+  "databaseDeploymentUnchanged": "ba730935-e0ec-433f-ac42-47c695799266",
+  "scope": "Final current connection/lock/storage counters; cumulative deadlocks include earlier events."
+}
