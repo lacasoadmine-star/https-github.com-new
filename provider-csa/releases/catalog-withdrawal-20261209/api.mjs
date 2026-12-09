@@ -17,7 +17,8 @@ export async function providerRequest(env,method,path,payload,{fetcher=fetch,now
  let r;
  try{r=await fetcher(HOST+path,{method,redirect:'error',headers:{accept:'application/json','content-type':'application/json','user-agent':'Superwin-CSA-Integration/1','X-Key-Id':env.CSA_KEY_ID,'X-Timestamp':timestamp,'X-Signature':signature},body:body||undefined,signal:AbortSignal.timeout(15000)});}
  catch(error){if(observe)reportSessionFailure({kind:['TimeoutError','AbortError'].includes(error?.name)?'timeout':'network_failure'});throw new ProviderError('PROVIDER_CONNECTION_UNAVAILABLE',502);}
- return readProviderResponse(r,{observe});
+ const limit=method==='GET'&&path.split('?')[0]==='/v1/games'?16*1024*1024:1024*1024;
+ return readProviderResponse(r,{observe,limit});
 }
 
 export function launchUrl(data){
@@ -36,8 +37,8 @@ function reportSessionFailure({response,kind,body='',size=0,code}={}){
   console.warn({event:'csa_provider_session_failure',upstreamStatus:response?.status||0,mimeCategory,bodyBytes:size,bodyClassification,kind,providerCode:sessionCodes.has(code)?code:'unclassified',attempts:1});
  }catch{}
 }
-async function readProviderResponse(response,{observe=false}={}){
- const limit=1024*1024,reader=response.body?.getReader(),parts=[];let size=0;
+async function readProviderResponse(response,{observe=false,limit=1024*1024}={}){
+ const reader=response.body?.getReader(),parts=[];let size=0;
  try{
   if(reader)while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel().catch(()=>{});throw Error('BODY_LIMIT');}parts.push(value);}
  }catch(error){if(observe)reportSessionFailure({response,kind:error?.message==='BODY_LIMIT'?'body_limit':'body_read_failed',size});throw new ProviderError('PROVIDER_INVALID_RESPONSE',502);}
