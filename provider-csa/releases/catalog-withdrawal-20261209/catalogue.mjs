@@ -2,10 +2,29 @@ import{ProviderError}from'./api.mjs';
 // Coalesce public catalogue reads per binding/isolate. Never cache sessions or balances.
 const snapshots=new WeakMap();
 export function invalidateCatalogue(binding){if(binding&&typeof binding==='object')snapshots.delete(binding);}
-export async function readCatalogue(env){
+function catalogueReadFailure(error){
+ const message=typeof error?.message==='string'?error.message:'';
+ if(error?.name==='AbortError'||/cancelled|canceled|client disconnected/i.test(message))return{cause:'cancelled',retry:false};
+ if(error?.name==='TimeoutError'||/network connection lost|network error|^internal error\b/i.test(message))return{cause:'transient_transport',retry:true};
+ const status=/\bKV GET failed:\s*(\d{3})\b/i.exec(message)?.[1];
+ if(status==='429')return{cause:'kv_rate_limit',retry:true};
+ if(['500','502','503','504'].includes(status))return{cause:'kv_service_error',retry:true};
+ return{cause:status?'kv_read_refused':'unclassified',retry:false};
+}
+export async function readCatalogue(env,{pause=ms=>new Promise(resolve=>setTimeout(resolve,ms)),log=record=>console.warn(record)}={}){
  const binding=env.SSG_OFFICIAL_REFERENCES;if(!binding||typeof binding.get!=='function')throw new ProviderError('CATALOGUE_UNAVAILABLE',503);
  const now=Date.now(),cached=snapshots.get(binding);if(cached&&now<cached.until)return cached.promise;
- const promise=(async()=>{const value=await binding.get('csa/catalog-v1',{type:'json'});if(!value?.games?.length)throw new ProviderError('CATALOGUE_UNAVAILABLE',503);return value;})();
+ const promise=(async()=>{
+  let value;
+  for(let attempt=1;attempt<=2;attempt++){
+   try{value=await binding.get('csa/catalog-v1',{type:'json'});break;}
+   catch(error){const failure=catalogueReadFailure(error),retry=failure.retry&&attempt===1;
+    try{log({event:'csa_catalogue_read_failure',cause:failure.cause,attempt,retry});}catch{}
+    if(!retry)throw error;await pause(25);
+   }
+  }
+  if(!value?.games?.length)throw new ProviderError('CATALOGUE_UNAVAILABLE',503);return value;
+ })();
  snapshots.set(binding,{promise,until:now+60000});try{return await promise;}catch(error){if(snapshots.get(binding)?.promise===promise)snapshots.delete(binding);throw error;}
 }
 // Only immutable public catalogue snapshots enter this cache; no users, sessions or balances.

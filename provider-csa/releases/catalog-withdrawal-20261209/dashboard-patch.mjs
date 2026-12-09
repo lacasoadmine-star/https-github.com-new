@@ -2,7 +2,7 @@
 // dialog, account/session handling and financial routes remain unchanged.
 const IMPORT="import {games, CATALOG_RELEASE} from './catalog-data.mjs';";
 const SOURCE_MARKER='// CSA_EXISTING_DASHBOARD_R3';
-const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=player-play-links-20261209-r1';
+const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=live-dashboard-20261209-r2';
 import {createLikeButton,preparePlayLink} from '/csa-assets-r3/preferences.mjs?v=unified-back-20261206-r8';
 ${SOURCE_MARKER}
 const CATALOG_RELEASE='csa-original-studios-fast-v1';

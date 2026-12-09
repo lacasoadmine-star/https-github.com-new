@@ -14,7 +14,7 @@ test('actual Workers presentation keeps one dashboard and adds readable text wit
   assert.equal(response.status,200);const html=await response.text();assert(html.includes('font-size:17px'));assert(html.includes('csa-dashboard-r3'));assert(!html.includes('user-scalable=no'));assert(!html.includes('maximum-scale=1'));assert.equal((html.match(/id="root"/g)||[]).length,1);
  }finally{await f.runtime.dispose();}
 });
-async function fixture({slowIdentity=false,redirectAt='',legacyMetadata=false,currencyReturn='ETB',providerGatewayFailure=false}={}){
+async function fixture({slowIdentity=false,redirectAt='',legacyMetadata=false,currencyReturn='ETB',providerGatewayFailure=false,winnersFailure=false}={}){
  const calls=[];const runtime=createRuntime({workers:[{name:'play-runtime-isolated',modules,modulesRoot:moduleRoot,compatibilityDate:process.env.SUPERWIN_WORKERS_DATE||'2026-12-01',compatibilityFlags:process.env.SUPERWIN_LEGACY_RUNTIME?[]:['global_fetch_strictly_public','fetch_redirect_error'],kvNamespaces:['SSG_OFFICIAL_REFERENCES'],bindings:{PORTAL:'player',PLAYER_ORIGIN:origin,CSA_WALLET_ORIGIN:'https://superwin-csa-wallet-runtime-staging.up.railway.app',CSA_KEY_ID:'isolated-key',CSA_SECRET:'isolated-provider-signature-secret',REQUEST_GUARD_SECRET:'isolated-internal-read-proof-secret-at-least-32-bytes'},outboundService:async request=>{
   const url=new URL(request.url);calls.push({host:url.hostname,path:url.pathname});
   if(url.hostname==='superwin-player.apdiy61.workers.dev'){
@@ -24,6 +24,11 @@ async function fixture({slowIdentity=false,redirectAt='',legacyMetadata=false,cu
    return Response.json({authenticated:true});
   }
   if(url.hostname==='superwin-csa-wallet-runtime-staging.up.railway.app'){
+   if(url.pathname==='/api/csa/winners'){
+    assert.equal(request.method,'GET');assert.equal(request.headers.get('cookie'),null);assert.match(request.headers.get('x-sw-winners-proof')||'',/^[a-f0-9]{64}$/);
+    await new Promise(resolve=>setTimeout(resolve,30));
+    return winnersFailure?new Response(null,{status:503}):Response.json({currency:'ETB',period:url.searchParams.get('period'),updated_at:'2026-12-09T05:00:00Z',winners:['fixture','disabled'].map(game_id=>({game_id,player:'10****003',amount_minor:12345,played_at:'2026-12-09T01:00:00Z'}))});
+   }
    if(request.headers.has('X-Superwin-Transport-Signature')){
     const bridge=withSessionTransport({fetch:()=>{throw Error('TRANSPORT_FELL_THROUGH');}},{env:{CSA_KEY_ID:'isolated-key',CSA_SECRET:'isolated-provider-signature-secret'},log:()=>{},fetcher:async(target,init)=>{
      assert.equal(target,'https://api.casinosoftwareaggregator.com/v1/sessions');calls.push({host:'api.casinosoftwareaggregator.com',path:'/v1/sessions'});assert.equal(init.headers.cookie,undefined);const body=JSON.parse(init.body);assert.equal(body.currency,'ETB');assert.equal(body.player_id,'isolated-player');
@@ -56,6 +61,18 @@ test('restored production Workers flow opens the original verified ETB response 
    assert(!f.calls.some(x=>/debit|credit|demo/.test(x.path||'')));
   }finally{await f.runtime.dispose();}
  }
+});
+
+test('actual Workers coalesces public winner reads and filters every result against the enabled catalogue',async()=>{
+ const f=await fixture();try{
+  const responses=await Promise.all(Array.from({length:100},()=>f.runtime.dispatchFetch(origin+'/api/csa/winners?period=day')));
+  for(const response of responses){assert.equal(response.status,200);const data=await response.json();assert.equal(data.currency,'ETB');assert.equal(data.period,'day');assert.equal(data.updated_at,'2026-12-09T05:00:00Z');assert.equal(data.winners.length,1);assert.equal(data.winners[0].game.id,'csa_fixture');}
+  assert.equal(f.calls.filter(c=>c.path==='/api/csa/winners').length,1);assert(!f.calls.some(c=>c.path==='/api/machine-session'||c.path==='/v1/sessions'));
+  const month=await f.runtime.dispatchFetch(origin+'/api/csa/winners?period=month');assert.equal(month.status,200);assert.equal(f.calls.filter(c=>c.path==='/api/csa/winners').length,2);
+ }finally{await f.runtime.dispose();}
+});
+test('public winner upstream failure stays a visible503 and never invents a payout',async()=>{
+ const f=await fixture({winnersFailure:true});try{const response=await f.runtime.dispatchFetch(origin+'/api/csa/winners?period=day');assert.equal(response.status,503);assert.deepEqual(await response.json(),{error:'WINNERS_UNAVAILABLE'});}finally{await f.runtime.dispose();}
 });
 test('restored original session contract still rejects an explicit foreign currency without retrying a provider creation',async()=>{
  for(const currencyReturn of ['USD','EUR']){
