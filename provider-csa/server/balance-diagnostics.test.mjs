@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import pg from 'pg';
 import {createBalanceDiagnostics} from './balance-diagnostics.mjs';
+import {createHash} from 'node:crypto';
 const connectionString=process.env.CSA_QA_DATABASE_URL||'postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa';
 if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(connectionString))throw Error('LOCAL_DISPOSABLE_CSA_DATABASE_REQUIRED');
 test('actual PostgreSQL rejection diagnosis distinguishes ended/expired/revoked scopes without exporting or changing player data',async()=>{
@@ -20,6 +21,7 @@ test('actual PostgreSQL rejection diagnosis distinguishes ended/expired/revoked 
   assert.deepEqual(logs.at(-1),{event:'csa_rejected_balance_scope',state:'active',leaseExpired:true,nativeSessionActive:true,financialWrites:0});
   await diagnose(error(),message);assert.equal(queries,1);
   at+=60001;await pool.query("UPDATE qa_csa_diag.play_sessions SET state='ended'");await diagnose(error(),message);assert.equal(logs.at(-1).state,'ended');
+  at+=60001;await pool.query('UPDATE qa_csa_diag.play_sessions SET auth_hash=$1',[createHash('sha256').update(token).digest('hex')]);await diagnose(error(),message);assert.equal(logs.at(-1).nativeSessionActive,true);
   at+=60001;await pool.query('DELETE FROM qa_native_diag.sessions');await diagnose(error(),message);assert.equal(logs.at(-1).nativeSessionActive,false);
   at+=60001;await diagnose(error(),{...message,player_id:'OTHER-PRIVATE-PLAYER'});assert.equal(logs.at(-1).state,'unmapped');
   at+=60001;const before=queries;await diagnose(Response.json({status:'OK',balance:50000}),message);assert.equal(queries,before);

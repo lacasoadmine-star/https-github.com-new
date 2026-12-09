@@ -1,6 +1,6 @@
 # Backend admission under load — 9 December 2026
 
-This change preserves the one public Player dashboard at https://superwinn.net/. It changes only server admission for signed CasinoSoftwareAggregator monetary callbacks. No dashboard, game mathematics, provider outcome, session, wallet identifier, financial SQL, withdrawal rule or money amount changes.
+This change preserves the one public Player dashboard at https://superwinn.net/. It corrects server admission for signed CasinoSoftwareAggregator monetary callbacks, the existing login-bound Play lease and the top-level provider-return fallback. No dashboard, game mathematics, provider outcome, wallet identifier, financial SQL, withdrawal rule or money amount changes.
 
 ## Reproduced fault and correction
 
@@ -18,10 +18,18 @@ CSA_LOCAL_FINANCE_FIXTURES=1 node --test \
   provider-csa/backend-load-20261209/movement-wire.test.mjs
 ```
 
-Five checks pass against explicitly opted-in, newly created loopback fixtures. The database name is unique to the process and is dropped afterward. No production account, wallet, wager, credit or withdrawal is used. The CI workflow also requires original session/auth, actual Worker, PostgreSQL/HTTP/withdrawal regressions, backend tests and all three frontend builds.
+Five checks pass against explicitly opted-in, newly created loopback fixtures. The database name is unique to the process and is dropped afterward. No production account, wallet, wager, credit or withdrawal is used. CI 48248799583 passed for the initial admission fix, including original session/auth, actual Worker, PostgreSQL/HTTP/withdrawal regressions, backend tests and all three frontend builds. The follow-up session/return changes require the same checks again.
+
+## Reported game error and session compatibility
+
+The owner's 10:16 GMT+3 screenshot shows a real provider game followed by "Insufficient funds / Internal Server Error" and a plain return page. During 07:10–07:18 UTC the fixed wallet logs recorded 115 `PLAY_SESSION_EXPIRED` refusals; the sampled balance diagnosis was an ended, expired Play grant with a still-active native login. HTTP requests were returning promptly. These aggregate logs cannot uniquely attribute one refusal to the screenshot's Player, and they do not establish insufficient funds.
+
+The original private login check accepts a stored native token directly or its SHA-256 digest. The prior sixty-minute lease trigger checked only the direct format, so a still-authorized raw-token login could retain the private handler's one-minute Play lease. The trigger and its read-only diagnosis now use the same two formats, same Player, active account and native expiry bound. Actual PostgreSQL checks cover both formats, activation, existing live grants, revocation, wrong Player, explicit end and expiration. Ended or expired grants are never revived.
+
+The retained Provider 134 package is copied byte-for-byte into `releases/backend-stability-20261209`. A narrow new entry wraps only the provider-return HTML/script: a top-level return goes to the original `/?view=games`; a child-frame return keeps the original scoped postMessage. It sends no end, launch or money request. All 33 original modules, all dashboard assets, explicit-exit guards and exports remain exact. The recovery script gets a new URL revision to avoid the old cached fallback.
 
 ## Production storage finding
 
-The read-only audit found the existing 500 MB PostgreSQL volume about 97.6% used and the existing 500 MB web-assets volume about 95.5% used. A scoped online grow request was refused by Railway because this legacy environment's combined configuration is too large. No resize has been claimed from that acknowledgement. The unrelated staged service deletion must remain unapplied. Storage work must preserve these existing volume IDs, data, services, mounts, region and credentials.
+The read-only audit found the existing 500 MB PostgreSQL volume about 97.6% used and the existing 500 MB web-assets volume about 95.5% used. Legacy environment-patch and IaC grow requests were refused because the environment's combined configuration is too large. The authenticated Railway dashboard's direct resize operation succeeded instead. Readback confirms the original PostgreSQL volume is now 10,000 MB and the original web-assets volume 5,000 MB, retaining their IDs, services, mounts and region. PostgreSQL restarted during its resize and is SUCCESS at deployment `ba730935-e0ec-433f-ac42-47c695799266`; this must not be described as zero downtime. The web-assets resize used explicit `onlineResize: true` and its deployment remains unchanged. The unrelated staged service deletion remains unapplied. No legacy start command, credential or financial record was changed to bypass the configuration limit.
 
-The original private financial runtime SHA-256 remains `52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed`. Its private bootstrap must remain intact; the public older compiled snapshot must never replace it. The Player/Provider/Agent Workers and served dashboard assets require no deployment for this correction.
+The original private financial runtime SHA-256 remains `52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed`. Its private bootstrap must remain intact; the public older compiled snapshot must never replace it. Only the existing wallet backend and the narrow Provider return wrapper require deployment. The Player and Agent Workers and served dashboard assets remain unchanged.

@@ -1,0 +1,75 @@
+export const SERVICES_REVISION='superwin-services-20261208-r9';
+export function money(value){if(typeof value!=='string'||! /^-?\d{1,50}$/.test(value))return '—';const n=BigInt(value),a=n<0n?-n:n;return(n<0n?'-':'')+(a/100n).toLocaleString('en-US')+'.'+String(a%100n).padStart(2,'0')+' ETB';}
+export function installPlayerServices({doc=document,win=window,fetcher=fetch}={}){
+ if(doc.documentElement.dataset.swServices===SERVICES_REVISION)return;
+ doc.documentElement.dataset.swServices=SERVICES_REVISION;
+ const el=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+ const btn=(text,handler,cls='')=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',handler);return b;};
+ const link=(text,url,cls='')=>{const a=el('a',cls,text);a.href=url;if(url.startsWith('https://t.me/')){a.target='_blank';a.rel='noopener noreferrer';}return a;};
+ const style=el('link');style.rel='stylesheet';style.href='/csa-assets-r3/player-services.css?v='+SERVICES_REVISION;doc.head.append(style);
+ if(!doc.querySelector('link[rel="canonical"]')){const canonical=el('link');canonical.rel='canonical';canonical.href='https://superwinn.net/';doc.head.append(canonical);}
+ for(const [attribute,name,content]of [['property','og:site_name','Superwin'],['name','description','Superwin games, Player account, ETB wallet and support.']])if(!doc.querySelector('meta['+attribute+'="'+name+'"]')){const meta=el('meta');meta.setAttribute(attribute,name);meta.content=content;doc.head.append(meta);}
+ if(![...doc.querySelectorAll('script[type="application/ld+json"]')].some(node=>/"@type"\s*:\s*"WebSite"/.test(node.textContent))){const schema=el('script');schema.type='application/ld+json';schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Superwin',url:'https://superwinn.net/'});doc.head.append(schema);}
+ let dialog=null,abort=null,generation=0,opener=null,scheduled=false,paymentSequence=0,language='en',paymentIntentHandled=false;
+ const conversation=[];
+ function close(){generation++;abort?.abort();abort=null;const wasOpen=Boolean(dialog);if(dialog){dialog.close?.();dialog.remove();dialog=null;}if(wasOpen)opener?.focus({preventScroll:true});opener=null;}
+ function openPayment(kind){
+  close();const seq=++paymentSequence;
+  const deposit=[...doc.querySelectorAll('.bottom-nav button')].find(b=>/^deposit$/i.test(b.textContent.trim()));
+  if(deposit){deposit.click();if(kind==='deposit')return;}
+  else{win.location.assign('/?view=deposit');return;}
+  let attempts=0;const follow=()=>{if(seq!==paymentSequence)return;const withdrawal=[...doc.querySelectorAll('.payment-page button.payment-choice.withdrawal,.deposit-actions button')].find(b=>/^withdraw(?:al)?$/i.test(b.textContent.trim()));
+   if(withdrawal){withdrawal.click();return;}if(++attempts<30)win.setTimeout(follow,50);
+  };follow();
+ }
+ function open(_mode='support',source){
+  close();opener=source||doc.activeElement;dialog=el('dialog','sw-services-dialog sw-support-chat');dialog.setAttribute('aria-label','Superwin Support');
+  const heading=el('header','sw-services-heading'),back=btn('‹',close,'sw-services-back'),avatar=el('span','sw-support-avatar','S'),title=el('span','sw-support-title');
+  back.setAttribute('aria-label','Back to website');title.append(el('strong','','Superwin AI · Support'),el('small','','AI support'));const dismiss=btn('×',close,'sw-services-close');dismiss.setAttribute('aria-label','Close support');heading.append(back,avatar,title,dismiss);
+  const messages=el('div','sw-services-messages');messages.setAttribute('aria-live','polite');messages.setAttribute('role','log');messages.setAttribute('aria-label','Support conversation');
+  const choices=el('div','sw-support-languages');choices.setAttribute('aria-label','Choose language');
+  for(const [value,label]of [['en','English'],['so','Soomaali']])choices.append(btn(label,()=>{language=value;conversation.push({kind:'question',text:value==='so'?'Af Soomaali aan ku hadalno.':'Let’s speak English.'},{kind:'answer',text:value==='so'?'Ku soo dhowow Superwin Support. Sideen kuu caawin karaa?':'Welcome to Superwin Support. How can I help?'});paint();}));
+  const quick=el('nav','sw-services-quick');quick.setAttribute('aria-label','Support shortcuts');quick.append(link('Telegram Support','https://t.me/SuperwinSupport_bot'),btn('Deposit',()=>openPayment('deposit'),'sw-quick-deposit'),btn('Withdraw',()=>openPayment('withdraw'),'sw-quick-withdraw'),btn('Forgot password',()=>{conversation.push({kind:'answer',text:language==='so'?'Soo celinta akoonka kala xiriir taageerada rasmiga ah. Ha dirin password, PIN ama OTP.':'For account recovery, contact official support. Never share your password, PIN or OTP.',support:true});paint();},'sw-quick-password'));
+  const form=el('form','sw-services-form'),languageButton=btn('◎',()=>{choices.hidden=!choices.hidden;},'sw-language-button');languageButton.setAttribute('aria-label','Choose language');
+  const field=el('textarea');field.setAttribute('aria-label','Your question');field.placeholder='Type your message…';field.maxLength=600;field.rows=1;field.required=true;const send=btn('➤',()=>{},'sw-support-send');send.type='submit';send.setAttribute('aria-label','Send');
+  form.append(languageButton,field,send);
+  function paint(){
+   messages.replaceChildren();const welcome=el('p','sw-services-answer',"Hi! I’m the Superwin support assistant. I can help with deposits, withdrawals, games and bonuses. Which language would you like to use?");messages.append(welcome,choices);
+   for(const item of conversation){const bubble=el('p',item.kind==='question'?'sw-services-question':'sw-services-answer');for(const piece of item.text.split(/(https?:\/\/[^\s)]+)/g))bubble.append(/^https?:\/\//.test(piece)?link('Open Player website','/?view=games'):doc.createTextNode(piece));if(item.support)bubble.append(link('Contact support','https://t.me/SuperWinnerSupport'));messages.append(bubble);}
+   messages.scrollTop=messages.scrollHeight;
+  }
+  const request=generation;abort=new AbortController();const signal=abort.signal;
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();const question=field.value.trim();if(!question||send.disabled)return;send.disabled=true;conversation.push({kind:'question',text:question});field.value='';paint();
+   try{const response=await fetcher('https://superwinn.net/telegram/answer',{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},body:JSON.stringify({question,language}),signal});const data=await response.json();if(!response.ok||typeof data.answer!=='string')throw Error();if(request===generation){conversation.push({kind:'answer',text:data.answer});paint();}}
+   catch{if(request===generation){conversation.push({kind:'answer',text:language==='so'?'Taabo Telegram Support si aad ula xiriirto taageerada.':'Open Telegram Support to contact the support team.'});paint();}}
+   finally{if(request===generation)send.disabled=false;}
+  });
+  dialog.append(heading,messages,quick,form);dialog.addEventListener('cancel',event=>{event.preventDefault();close();});dialog.addEventListener('click',event=>{if(event.target===dialog)close();});doc.body.append(dialog);dialog.showModal();paint();
+ }
+ function mount(){
+  scheduled=false;if(win.location.pathname.startsWith('/games/')||doc.body.dataset.superwinPlaying==='true')return;
+  const header=doc.querySelector('.player-header');
+  for(const id of ['sw-daily-cashback','sw-cashback-bonus','sw-support-launcher']){let legacy=doc.getElementById(id);if(!legacy){legacy=el('span');legacy.id=id;doc.body.append(legacy);}if(!legacy.hidden){legacy.hidden=true;legacy.setAttribute('aria-hidden','true');legacy.setAttribute('tabindex','-1');}}
+  const banner=doc.querySelector('.app.player > .cashback');if(banner&&!banner.dataset.swCashback){banner.dataset.swCashback='true';banner.setAttribute('role','img');banner.setAttribute('aria-label','5% daily cashback');banner.style.setProperty('font-size','0','important');banner.style.setProperty('color','transparent','important');}
+  if(header&&!doc.getElementById('sw-support-launcher-r5')){const button=btn('💬',event=>open('support',event.currentTarget),'sw-support-launcher');button.id='sw-support-launcher-r5';button.setAttribute('aria-label','Chat with Superwin support');doc.body.append(button);}
+  const telegram=doc.querySelector('.csa-home-telegram');
+  if(telegram&&!telegram.dataset.swServices){telegram.dataset.swServices='true';telegram.replaceChildren(el('span','sw-telegram-icon','➤'),el('strong','','Superwin Telegram bot'),el('b','sw-recommended','RECOMMENDED'));const chips=el('span','sw-telegram-chips');for(const text of ['Deposit','Password','Bonuses','Promos'])chips.append(el('span','',text));telegram.append(chips,el('span','sw-telegram-arrow','›'));}
+  if(telegram&&telegram.getAttribute('href')!=='https://t.me/SuperwinSupport_bot')telegram.href='https://t.me/SuperwinSupport_bot';
+  for(const a of doc.querySelectorAll('footer a')){if(/t\.me\/(?:NEXTwinbet_both_24_7_bot|Nextwinsupportofficail)/i.test(a.href))a.href=/both_24_7_bot/i.test(a.href)?'https://t.me/SuperwinSupport_bot':'https://t.me/SuperWinnerSupport';}
+  const footer=doc.querySelector('footer.player-support');
+  if(header&&footer&&!footer.querySelector('.sw-support-footer')){
+   const section=el('section','sw-support-footer');section.setAttribute('aria-label','Support and payments');
+   const cta=btn('',event=>open('support',event.currentTarget),'sw-support-cta'),copy=el('span');copy.append(el('small','','NEED HELP?'),el('strong','','Chat with Support'));cta.append(el('span','sw-footer-support-icon','◉'),copy,el('b','','Chat now ›'));
+   const contacts=el('div','sw-footer-contacts');for(const [label,sub,url]of [['Support','Contact support','https://t.me/SuperWinnerSupport'],['Bot','Support in chat','https://t.me/SuperwinSupport_bot']]){const a=link('',url),text=el('span');text.append(el('strong','',label),el('small','',sub));a.append(el('span','sw-footer-telegram','➤'),text);contacts.append(a);}
+   const payments=el('section','sw-footer-payments');payments.setAttribute('aria-label','Fast and secure payments');payments.append(el('strong','','Fast & secure payments'));const controls=el('div','sw-footer-payment-actions');
+   for(const [kind,label]of [['deposit','Deposit'],['withdraw','Withdraw']]){const group=el('div','sw-footer-payment-action');group.append(btn(label,()=>openPayment(kind),'sw-footer-'+kind),btn('How to',event=>{conversation.push({kind:'answer',text:kind==='deposit'?'Open Deposit in your Player account and follow the current payment instructions shown there.':'Open Withdraw in your Player account to see the available withdrawal options.'});open('support',event.currentTarget);},'sw-payment-help'));controls.append(group);}payments.append(controls);
+   const responsible=el('p','sw-footer-responsible');responsible.append(el('b','','21+'),el('span','','Play responsibly. Set limits and take breaks.'));
+   section.append(cta,contacts,payments,responsible,el('small','sw-footer-copyright','© '+new Date().getFullYear()+' Superwin. All rights reserved.'));footer.prepend(section);
+  }
+  if(!paymentIntentHandled&&new URLSearchParams(win.location.search).get('payment')==='withdraw'&&doc.querySelector('.bottom-nav')){paymentIntentHandled=true;openPayment('withdraw');}
+ }
+ const observer=new win.MutationObserver(()=>{if(!scheduled){scheduled=true;win.requestAnimationFrame(mount);}});observer.observe(doc.body,{childList:true,subtree:true});
+ doc.addEventListener('click',event=>{const button=event.target.closest?.('.csa-home-wallet button');if(button&&/^withdraw$/i.test(button.textContent.trim())){event.preventDefault();event.stopImmediatePropagation();openPayment('withdraw');}},true);
+ mount();return{open,close,dispose(){observer.disconnect();close();style.remove();delete doc.documentElement.dataset.swServices;}};
+}
