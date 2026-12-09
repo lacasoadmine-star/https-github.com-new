@@ -52,10 +52,13 @@ try{
     assert.equal(rows.length,1);assert.equal(rows[0].query,SQL.wallets);
    }
    const id=randomUUID(),start=performance.now(),b=await send('b',id),ms=Math.round(performance.now()-start);
-   assert.deepEqual(b,{status:'OK',balance:99900});
-   if(admission)assert(ms<500,'unrelated Player must not wait for the blocked wallet');else assert(ms>1000,'baseline must reproduce a shared-house wait');
+   if(admission){assert.deepEqual(b,{status:'OK',balance:99900});assert(ms<500,'unrelated Player must not wait for the blocked wallet');}
+   else{assert(['OK','ERROR'].includes(b.status));assert(ms>1000,'baseline must reproduce a shared-house wait or the second lock timeout');}
    await blocker.query('ROLLBACK');const result=await a;assert.equal(result.status,admission?'OK':'ERROR');
-   assert.equal(invoked,2,'no signed monetary request was automatically retried');assert.deepEqual(await send('b',id),b);
+   assert.equal(invoked,2,'no signed monetary request was automatically retried');
+   // The broken baseline can time out both callbacks at the same lock deadline.
+   // Only this explicit fixture replay happens after the blocker is released.
+   const recovered={status:'OK',balance:99900};assert.deepEqual(await send('b',id),recovered);assert.deepEqual(await send('b',id),recovered);
    assert.equal((await admin.query('SELECT sum(delta)::text net FROM sw_rebuild.ledger')).rows[0].net,'0');
    assert.equal((await admin.query('SELECT count(*)::int n FROM sw_csa.transactions')).rows[0].n,admission?2:1);
    if(admission){
