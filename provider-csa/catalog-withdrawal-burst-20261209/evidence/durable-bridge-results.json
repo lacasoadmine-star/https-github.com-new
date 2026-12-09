@@ -1,0 +1,31 @@
+{
+  "schema": "withdrawal-durable-sqlite-qa-v1",
+  "passed": 22,
+  "cases": [
+    "200–1000000ETB boundaries apply before reserve; a500ETB wallet can withdraw500ETB with one five-letter ticket",
+    "assigned original Owner, Agent and Cashier sessions can look up and settle the same five-letter ticket once",
+    "blocked staff, unknown roles and Player sessions never reach original cash settlement",
+    "Durable SQLite bridge keeps original reserve POST exact, returns five letters and stores no raw codes",
+    "twenty concurrent Confirm retries invoke original financial route once",
+    "changed amount with accepted request key rejects and never repeats debit",
+    "eviction/restart retains letter mapping and original reserved balance",
+    "Agent letter lookup and settlement use original authentication, hierarchy and numeric code only server-side",
+    "five concurrent Agent confirmations settle original reserved funds once",
+    "lost reserve response recovers read-only by exact original request identity, without repost",
+    "ambiguous reserve without provable history identity stays blocked rather than double debit",
+    "lost cash settlement response recovers by canonical lookup after restart, never reposts cash payment",
+    "legacy numeric tickets continue through original routes without a second wallet",
+    "code expiry requires authenticated Player refresh and never reserves again",
+    "new ticket history replaces upstream numeric secret with five letters, keeps unrelated history",
+    "wrong Agent, invalid role and untrusted origins cannot access withdrawal mapping",
+    "wrong-code rate limits persist in SQLite across object restart",
+    "accepted canonical ticket mismatch cannot expose a letter token",
+    "same-origin browser GET history works without Origin and rejects cross-site reads",
+    "canonical paid vocabulary is preserved and an already paid ticket never dispatches again",
+    "code index is reserved before original financial dispatch and duplicate code allocation refuses before debit",
+    "canonical JSON503 after a reservation is uncertain and recovered read-only without repost"
+  ],
+  "storage": "real node:sqlite; Cloudflare RPC API adapter fixture",
+  "originalApi": "isolated canonical protocol fixture; not production financial acceptance",
+  "productionWithdrawals": 0
+}

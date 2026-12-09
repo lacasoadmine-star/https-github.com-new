@@ -1,0 +1,315 @@
+{
+  "schema": "superwin-followup-19273ad-live-dashboard-v1",
+  "date": "2026-12-09",
+  "officialPlayerUrl": "https://superwinn.net/",
+  "source": {
+    "previousCommit": "19273adb9f89020b110d3b40eb134118a57499df",
+    "mainWalletFix": "c6d286f761652c5840c0e204b328adeaf1d76ae6",
+    "liveWallet": "fb121d3a48364dd9095814e5cacb2fdcb12565cc",
+    "nativeAuthTypography": "ee87171441dfd0c0a362afe175a99239be63c53e",
+    "liveProvider": "d9760d2b697f7d0907cea70a40a482b6fcdbd236",
+    "branch": "fix/catalog-withdrawal-burst-20261209",
+    "pullRequest": 59
+  },
+  "cloudflare": {
+    "active": [
+      {
+        "name": "superwin-player",
+        "deployment": "4890c07d-7088-4fb6-afb4-21ce0af41c06",
+        "versions": [
+          {
+            "version_id": "321de30c-580d-4ffa-8314-ff84df9c406b",
+            "percentage": 100
+          }
+        ]
+      },
+      {
+        "name": "superwin-player-canonical",
+        "deployment": "25245795-6b61-4576-9cc3-817005f68eb4",
+        "versions": [
+          {
+            "version_id": "2c6919db-1c34-4bcd-8e18-8ad04a1c69f6",
+            "percentage": 100
+          }
+        ]
+      },
+      {
+        "name": "superwin-studio-provider",
+        "deployment": "9f7fe388-25e3-4c61-9659-57702ba686d7",
+        "versions": [
+          {
+            "version_id": "2ec71683-1c38-4c56-b277-180e7922b826",
+            "percentage": 100
+          }
+        ]
+      }
+    ],
+    "all28RoutesUnchanged": true,
+    "all16BindingsNamespacesAndRuntimeExportsUnchanged": true,
+    "provider134Readback": {
+      "version": "2ec71683-1c38-4c56-b277-180e7922b826",
+      "number": 134,
+      "all33ModulesExact": true,
+      "unrelated27ModulesExactFrom133": true,
+      "all16BindingsExact": true,
+      "runtimeAndExportsExact": true,
+      "all28RoutesExact": true
+    },
+    "changedFrom133": [
+      "assets.mjs",
+      "catalogue.mjs",
+      "dashboard-patch.mjs",
+      "player-activity-ui.mjs",
+      "wallet-backend.mjs",
+      "worker.mjs"
+    ],
+    "unrelatedFrom133": 27,
+    "unchangedFrom130": 22,
+    "newModulesSince130": [
+      "catalogue-snapshot.mjs",
+      "readability.mjs"
+    ],
+    "publicAssets": 20,
+    "unrelatedPublicAssetsByteExact": 17,
+    "unused132": "Never activated; missing export metadata was caught by pre-activation readback.133 and134 explicitly preserve original SQLite Durable Object exports."
+  },
+  "railway": {
+    "deployment": "f84e3ec4-dece-458c-bb58-9379372d0685",
+    "status": "SUCCESS",
+    "commit": "fb121d3a48364dd9095814e5cacb2fdcb12565cc",
+    "nativeBackendUnchanged": true,
+    "privateFinancialSourceSha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+    "originalLoaderBuildHealthcheckDrainingOverlapNetworkingPreserved": true,
+    "stagedDeletePatchUntouched": "c6a932e7-c076-43ca-9ebe-8b01d0d14f11",
+    "startup": [
+      {
+        "timestamp": "2026-12-09T05:15:10.309736308Z",
+        "event": "superwin_spin_contention_qa",
+        "verified": true,
+        "productionFinancialWrites": 0,
+        "isolatedSchemas": true,
+        "fixturesRemoved": true
+      },
+      {
+        "timestamp": "2026-12-09T05:15:10.743330468Z",
+        "event": "superwin_private_spin_release",
+        "verified": true,
+        "sha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+        "oneUsePlayRetained": true,
+        "providerRtpChanged": false
+      },
+      {
+        "timestamp": "2026-12-09T05:15:12.906709304Z",
+        "event": "csa_active_play_lease_installed",
+        "leaseMs": 3600000,
+        "canonicalSessionRequired": true,
+        "financialWrites": 0
+      },
+      {
+        "timestamp": "2026-12-09T05:15:13.244175694Z",
+        "event": "superwin_native_withdrawal_ledger_audit",
+        "pending": 6,
+        "inconsistent": 0,
+        "readOnly": true,
+        "financialWrites": 0
+      }
+    ],
+    "health": {
+      "status": 200,
+      "walletReady": true,
+      "currency": "ETB"
+    }
+  },
+  "catalogue": {
+    "accountEnabled": 8662,
+    "previousEnabled": 8662,
+    "newlyEnabledExistingId": "55295",
+    "oldCatalogue": 11913,
+    "hiddenUnlisted": 3251,
+    "genuinelyNewIdsOutsideOldCatalogue": 0,
+    "exactPublicIdComparison": true,
+    "wrongLaunchPaths": 0,
+    "removedGamePostStatus": 404,
+    "snapshotAt": "2026-12-09T06:17:14.242Z",
+    "gamesApiResponseBoundBytes": 16777216,
+    "sessionAndAccountBoundBytes": 1048576,
+    "backupKey": "csa/catalog-before-19273ad-20261209",
+    "cron": "17 */6 * * *",
+    "firstCronExecutionObserved": true,
+    "browserPublicCacheVersion": 4,
+    "browserPublicCacheTtlMs": 60000,
+    "oldTwentyFourHourCacheRemoved": true,
+    "cacheContainsPersonalData": false,
+    "immutableReadRetries": {
+      "maximumAttempts": 2,
+      "pauseMs": 25,
+      "onlyAllowlistedTransientFailures": true,
+      "permissionCancellationUnknownFailuresNotRetried": true,
+      "safeCauseDiagnostics": true,
+      "providerSessionPostRetried": false
+    },
+    "firstSignedAccountEnabled": 8663,
+    "firstHiddenUnlisted": 3250,
+    "newlyDisabledAfterAutomaticRefresh": "53866",
+    "firstCronGames": 8662,
+    "firstCronUniqueGames": 8662,
+    "initialSnapshotAt": "2026-12-09T04:49:16.957083+00:00",
+    "initialSignedSnapshotSha256": "76252fc3417b581d3ab5f250cac6650d56945eb1b5aca64083acd27334730621",
+    "newlyDisabledGamePostStatus": 404,
+    "finalPublicIdComparisonAfterCron": true
+  },
+  "dashboard": {
+    "oneOriginalRoot": true,
+    "oneOriginalCatalogue": true,
+    "promotions": "Existing5% daily cashback terms and catalogue-derived official game banners; no invented prize pool or expired third-party offer",
+    "cashbackMoneyAutomaticallyCreatedByUi": false,
+    "publicWinnerSource": "Canonical settled ETB credit transfers joined to CSA journal, excluding rollback rounds, with masked Player IDs and enabled game cards",
+    "winnerPeriods": [
+      "day",
+      "month"
+    ],
+    "winnerServerCacheTtlMs": 15000,
+    "winnerCacheScope": "environment and GMT+3 period bucket; public masked payouts only",
+    "twentyThousandWinnerReadCoalescingPassed": true,
+    "actualWorkerHundredReadCoalescingPassed": true,
+    "winnerErrorsVisible": true,
+    "clock": "Africa/Addis_Ababa, GMT+3; local timer, no server polling",
+    "activityLink": "/?view=history&period=day",
+    "activityAuth": "Original native Login gate; existing account activity API and canonical wallet remain authoritative",
+    "allGamesMyGamesAndCategoriesPreserved": true,
+    "otherSeventeenAssetsIncludingOriginalPlayByteExact": true,
+    "nativeLoginRegisterFieldsFontPx": 17,
+    "bodyFontPx": {
+      "mobile": 17,
+      "desktop": 18
+    },
+    "catalogueTabFontPx": {
+      "mobile": 16,
+      "desktop": 18
+    }
+  },
+  "sessions": {
+    "presenceAndStillAuthorizedActiveGameLeaseMs": 3600000,
+    "originalLoginRequired": true,
+    "endedExpiredRevokedAndCrossPlayerGrantsRejected": true,
+    "existingAccountsWalletsAndDurableNamespacesPreserved": true
+  },
+  "isolationAndLoad": {
+    "perPlayerFairQueue": true,
+    "activeBalanceReadPerPlayer": 1,
+    "pendingBalanceReadsPerPlayer": 2,
+    "balancePoolConnections": 16,
+    "maximumGlobalPending": 20000,
+    "readQueueWaitLimitMs": 5500,
+    "financialMovementsUseOriginalHandlerAndLocks": true,
+    "rawProviderSignatureBytesPreserved": true,
+    "individualAndPasswordLoginControlsRetained": true,
+    "sharedNetworkAggregateBudgetPerMinute": 2400000,
+    "identityProbeBudgetPerMinute": 24000,
+    "burstArtifact": "burst-fixed-results.json",
+    "baselineArtifact": "burst-baseline-results.json",
+    "burstRequests": 20000,
+    "maxHttpConnections": 4000,
+    "ok": 20000,
+    "error": 0,
+    "transport": 0,
+    "mismatch": 0,
+    "elapsedMs": 21718,
+    "socketP99Ms": 6376,
+    "socketMaxMs": 6516,
+    "maxQueuePlusWorkMs": 4424,
+    "productionLoadRequests": 0,
+    "full20000SimultaneousPaidGamesVerified": false,
+    "personalWalletBalanceOrSessionInPublicCache": false
+  },
+  "withdrawal": {
+    "originalCanonicalReserveDispatchAndCashPaymentConfirmationRetained": true,
+    "perPlayerAttemptsPerMinute": 5,
+    "agentAggregatePerMinute": 6000,
+    "profitAboveDepositCovered": true,
+    "concurrentWagerAndReservationCovered": true,
+    "heldFundsCannotBeBet": true,
+    "duplicateReserveSettleCancelCovered": true,
+    "latePayoutAndCurrentBalanceRefundCovered": true,
+    "otherPlayerBalanceUnchanged": true,
+    "nativeAuditAt": "2026-12-09T05:15:13.244175694Z",
+    "pendingAtAudit": 6,
+    "inconsistentAtAudit": 0,
+    "auditReadOnly": true,
+    "productionCashWithdrawals": 0
+  },
+  "validation": {
+    "sourceCiRun": 48241431365,
+    "sourceCiCommit": "d9760d2b697f7d0907cea70a40a482b6fcdbd236",
+    "conclusion": "success",
+    "actualPostgresHttpSessionQueueWithdrawalChecks": 64,
+    "isolatedBackendTests": 9,
+    "frontendBuilds": 3,
+    "originalAndNewWorkersSecurityFinancePreservationChecksPassed": true,
+    "finalNewReadCacheAndPreservationTestsPassed": 8,
+    "actualWorkerTestsPassed": 7,
+    "guestBrowserWidths": [
+      320,
+      390,
+      1280
+    ],
+    "liveBrowserReport": "evidence/live-dashboard.json",
+    "pageErrors": 0,
+    "undefinedOrDnsFailuresInTestedFlows": 0,
+    "horizontalOverflow": false,
+    "guestPlayPostsPerClick": 1,
+    "realLoginRegisterSubmitted": false
+  },
+  "observability": {
+    "earlier131Window": {
+      "from": "2026-12-09T05:15:40Z",
+      "to": "2026-12-09T05:31:53.805Z",
+      "genericCatalogueStageErrors": 2,
+      "launch503Samples": 4,
+      "causeNotEstablishedFromOldFixedLog": true
+    },
+    "post134": {
+      "timeframe": {
+        "from": 1796796600000,
+        "to": 1796796700420
+      },
+      "result": [
+        {
+          "name": "catalogue-read",
+          "calculations": [
+            {
+              "alias": "records",
+              "aggregates": []
+            }
+          ]
+        },
+        {
+          "name": "launch-stage",
+          "calculations": [
+            {
+              "alias": "records",
+              "aggregates": []
+            }
+          ]
+        }
+      ]
+    },
+    "samplingDoesNotProveAllPaidGameplayRecovered": true
+  },
+  "productionVerificationActions": {
+    "accountsCreated": 0,
+    "extraWalletsCreated": 0,
+    "syntheticCredits": 0,
+    "wagers": 0,
+    "financialWrites": 0,
+    "cashWithdrawals": 0,
+    "rateCountersReset": 0,
+    "externalMessages": 0
+  },
+  "remaining": [
+    "Authenticated existing-Player rendering and successful provider session acceptance for every enabled title",
+    "Mixed launch/debit/credit/rollback/withdrawal load for20,000 simultaneous production Players and infrastructure capacity evidence",
+    "Observe the first scheduled catalogue refresh; signed catalogue parsing and Cron configuration are verified",
+    "If the pre-provider errors recur, use the new fixed KV cause diagnostics; never conceal refusal or retry an uncertain provider-session POST"
+  ]
+}
