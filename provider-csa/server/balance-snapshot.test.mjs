@@ -1,0 +1,54 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import pg from 'pg';import {readFile} from 'node:fs/promises';import {createHmac} from 'node:crypto';
+import {createCsaPostgresStore} from './postgres.mjs';import {createCsaWalletHandler} from './handler.mjs';
+import {providerPlayerId} from './contract.mjs';import {withBalanceSnapshots} from './balance-snapshot.mjs';
+import {createWalletExpressServer} from './express-server.mjs';
+const connectionString=process.env.CSA_QA_DATABASE_URL||'postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa';
+if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(connectionString))throw Error('LOCAL_DISPOSABLE_CSA_DATABASE_REQUIRED');
+const pool=new pg.Pool({connectionString,max:2}),readPool=new pg.Pool({connectionString,max:8});
+const key='snapshot-fixture',secret='snapshot-fixture-only',id=providerPlayerId(key,'player'),env={DATABASE_URL:connectionString,CSA_KEY_ID:key,CSA_SECRET:secret};
+const store=createCsaPostgresStore({pool,accountId:key}),handler=createCsaWalletHandler({store,keyId:key,secret,origin:'https://fixture.invalid'});
+let originalCalls=0;const app=withBalanceSnapshots({fetch:async request=>{originalCalls++;return await handler.handle(request)||new Response('retained');}},{pool:readPool,env});
+const body=(type='balance',extra={})=>({type,player_id:id,currency:'ETB',...(type==='balance'?{}:{transaction_id:'once',amount:100}),...extra});
+function signed(payload,headers={}){const raw=typeof payload==='string'?payload:JSON.stringify(payload),ts=String(Math.floor(Date.now()/1000));return new Request('https://fixture.invalid/api/csa/wallet',{method:'POST',headers:{'content-type':'application/json','X-CSA-Key-Id':key,'X-CSA-Timestamp':ts,'X-CSA-Signature':createHmac('sha256',secret).update(ts+'.'+raw).digest('hex'),...headers},body:raw});}
+async function reset(){
+ await pool.query(`DROP SCHEMA IF EXISTS sw_csa CASCADE;DROP SCHEMA IF EXISTS sw_rebuild CASCADE;CREATE SCHEMA sw_rebuild;
+ CREATE TABLE sw_rebuild.users(id text PRIMARY KEY,role text,status text,email text,phone text,country text);
+ CREATE TABLE sw_rebuild.wallets(id text PRIMARY KEY,balance bigint CHECK(balance>=0));
+ CREATE TABLE sw_rebuild.sessions(token text PRIMARY KEY,user_id text,expires bigint);
+ CREATE TABLE sw_rebuild.transfers(id text PRIMARY KEY,sender text,recipient text,amount bigint,kind text,actor text);
+ CREATE TABLE sw_rebuild.ledger(transfer_id text,wallet_id text,delta bigint,PRIMARY KEY(transfer_id,wallet_id));
+ INSERT INTO sw_rebuild.users VALUES('player','player','active',NULL,NULL,NULL),('house','system','active',NULL,NULL,NULL);
+ INSERT INTO sw_rebuild.wallets VALUES('player',10000),('house',100000000);`);
+ await pool.query(await readFile(new URL('./migration.sql',import.meta.url),'utf8'));
+ await pool.query("INSERT INTO sw_csa.players(account_id,player_id,currency,user_id,email,phone) VALUES($1,$2,'ETB','player','fixture@example.test','+251911000000')",[key,id]);
+}
+await test('signed balance snapshots preserve original authorization and financial transactions',async t=>{
+ try{
+  await t.test('actual PostgreSQL balance reads complete while another transaction holds the house lock',async()=>{
+   await reset();const locker=await pool.connect();await locker.query('BEGIN');await locker.query("SELECT id FROM sw_rebuild.wallets WHERE id='house' FOR UPDATE");
+   let timer;try{const r=await Promise.race([app.fetch(signed(body())),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('BALANCE_BLOCKED_ON_HOUSE')),1000);})]);assert.deepEqual(await r.json(),{status:'OK',balance:10000});}finally{clearTimeout(timer);await locker.query('ROLLBACK');locker.release();}
+  });
+  await t.test('a simultaneous debit still waits for the house lock and commits both ledger legs once',async()=>{
+   await reset();const locker=await pool.connect();await locker.query('BEGIN');await locker.query("SELECT id FROM sw_rebuild.wallets WHERE id='house' FOR UPDATE");let done=false;
+   const debit=app.fetch(signed(body('debit'))).then(r=>{done=true;return r;});
+   try{await new Promise(resolve=>setTimeout(resolve,50));assert.equal(done,false);assert.deepEqual(await(await app.fetch(signed(body()))).json(),{status:'OK',balance:10000});}finally{await locker.query('ROLLBACK');locker.release();}
+   assert.deepEqual(await(await debit).json(),{status:'OK',balance:9900});assert.deepEqual(await(await app.fetch(signed(body('debit')))).json(),{status:'OK',balance:9900});
+   assert.deepEqual((await pool.query('SELECT count(*)::int legs,sum(delta)::text net FROM sw_rebuild.ledger')).rows[0],{legs:2,net:'0'});
+  });
+  await t.test('blocked accounts, unmapped identities, forged signatures and foreign currencies keep the original refusal',async()=>{
+   await reset();for(const q of [signed(body(),{'X-CSA-Signature':'0'.repeat(64)}),signed(body('balance',{player_id:'missing'})),signed(body('balance',{currency:'USD'}))])assert.deepEqual(await(await app.fetch(q)).json(),{status:'ERROR'});
+   await pool.query("UPDATE sw_rebuild.users SET status='blocked' WHERE id='player'");assert.deepEqual(await(await app.fetch(signed(body()))).json(),{status:'ERROR'});
+   assert.equal((await pool.query('SELECT count(*)::int n FROM sw_rebuild.ledger')).rows[0].n,0);
+  });
+  await t.test('raw signed bytes survive actual Express HTTP and return the same original wallet balance',async()=>{
+   await reset();const server=createWalletExpressServer(app);await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+   try{const q=signed(' {"type":"balance", "player_id":"'+id+'", "currency":"ETB"}\n');const r=await fetch('http://127.0.0.1:'+server.address().port+'/api/csa/wallet',{method:'POST',headers:q.headers,body:await q.text()});assert.equal(r.status,200);assert.deepEqual(await r.json(),{status:'OK',balance:10000});}finally{await new Promise(resolve=>server.close(resolve));}
+  });
+  await t.test('unrelated routes retain the original Request, context and response',async()=>{
+   const request=new Request('https://fixture.invalid/api/me'),context={fixture:true},response=new Response('original');
+   const wrapped=withBalanceSnapshots({fetch(q,c){assert.equal(q,request);assert.equal(c,context);return response;}},{pool:readPool,env});assert.equal(await wrapped.fetch(request,context),response);
+  });
+  assert(originalCalls>0);
+ }finally{await pool.end();await readPool.end();}
+});

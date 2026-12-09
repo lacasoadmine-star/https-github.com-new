@@ -1,0 +1,266 @@
+{
+  "verifiedAt": "2026-12-09T04:28:39Z",
+  "canonical": "https://superwinn.net/",
+  "sourceBranch": "fix/csa-session-ledger-20261209",
+  "pullRequest": 58,
+  "overallAcceptanceComplete": false,
+  "active": {
+    "player": {
+      "number": 510,
+      "version": "321de30c-580d-4ffa-8314-ff84df9c406b",
+      "deployment": "4890c07d-7088-4fb6-afb4-21ce0af41c06",
+      "percentage": 100,
+      "modules": 440,
+      "existingBindingsPreserved": 19,
+      "addedBindings": 1
+    },
+    "canonical": {
+      "number": 3,
+      "version": "2c6919db-1c34-4bcd-8e18-8ad04a1c69f6",
+      "deployment": "25245795-6b61-4576-9cc3-817005f68eb4",
+      "percentage": 100,
+      "existingBindingsPreserved": 3
+    },
+    "provider": {
+      "number": 130,
+      "version": "75c46657-8a1a-426b-979b-6ab147793500",
+      "deployment": "1a14e955-63a9-4475-b290-95f8b63c8d84",
+      "percentage": 100,
+      "source": "e1527e7596f391afd253e4516de91c854cd959ad",
+      "modules": 31,
+      "unrelatedModulesPreserved": 27,
+      "existingBindingsPreserved": 16
+    },
+    "wallet": {
+      "deployment": "926248ef-c678-4d39-93f9-34fc9e6f6c5f",
+      "source": "fae920e72f97f6aaae8cc0648b3b38739a31ab86",
+      "status": "SUCCESS",
+      "privateFinancialSourceSha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+      "originalBuildStartNetworkRetained": true,
+      "health": {
+        "service": "superwin-csa-wallet",
+        "walletReady": true,
+        "currency": "ETB",
+        "playSessionsRequired": true,
+        "localEngineReady": true,
+        "agentOperationsReady": true,
+        "btManagementReady": true
+      }
+    }
+  },
+  "routes": {
+    "total": 28,
+    "updatedAliases": 5,
+    "originalRoutesPreserved": 22,
+    "addedTransferPrefix": 1,
+    "canonicalApexAndApiRemainOriginalPlayer": true
+  },
+  "sessions": {
+    "presenceLeaseMs": 3600000,
+    "cookieMaxAgeSeconds": 3600,
+    "activePlayLeaseMs": 3600000,
+    "boundedBySameActiveCanonicalLogin": true,
+    "expiredOrEndedGrantsRevived": false,
+    "observedActiveRemainingMs": 3599952
+  },
+  "walletDiagnostics": {
+    "scope": "read-only; one inspection/minute; signed balance callback only; no identities or balances exported",
+    "samples": [
+      {
+        "at": "2026-12-09T04:21:34.547925048Z",
+        "state": "ended",
+        "leaseExpired": true,
+        "nativeSessionActive": true
+      },
+      {
+        "at": "2026-12-09T04:25:34.831525989Z",
+        "state": "ended",
+        "leaseExpired": true,
+        "nativeSessionActive": true
+      }
+    ],
+    "financialWrites": 0
+  },
+  "catalogue": {
+    "dashboardIds": 11913,
+    "providerListedIds": 8662,
+    "matchedIds": 8662,
+    "unlistedIds": 3251,
+    "wrongUniversalRoutes": 0,
+    "providerStudios": 62,
+    "providerCurrencies": 32,
+    "authenticatedPaidGameRendersVerified": 0,
+    "missingIdsArtifact": "catalogue-audit.json",
+    "allGamesVerified": false
+  },
+  "capacity": {
+    "paced": {
+      "scope": "actual Express + PostgreSQL canonical wallet balance component; isolated synthetic fixtures",
+      "profile": "500 balance reads/second; one read per Player per 40 seconds",
+      "virtualPlayers": 20000,
+      "requests": 20000,
+      "maximumHttpConnections": 1000,
+      "poolConnections": 6,
+      "balanceSnapshotConnections": 8,
+      "readSnapshotsEnabled": true,
+      "elapsedMs": 39994,
+      "responses": {
+        "OK": 20000,
+        "ERROR": 0,
+        "transport": 0,
+        "mismatch": 0
+      },
+      "latencyMs": {
+        "p50": 35,
+        "p95": 127,
+        "p99": 860
+      },
+      "walletsUnchanged": true,
+      "ledgerMutations": 0,
+      "productionRequests": 0,
+      "fullPlatform20000ConcurrentGamesVerified": false,
+      "componentProfilePassed": true
+    },
+    "bothBurstProfilesPassed": false,
+    "fullPlatform20000ConcurrentGamesVerified": false,
+    "productionLoadRequests": 0
+  },
+  "validation": {
+    "ci": {
+      "run": 48228344022,
+      "source": "e1527e7596f391afd253e4516de91c854cd959ad",
+      "conclusion": "success",
+      "url": "https://github.com/lacasoadmine-star/https-github.com-new/actions/runs/48228344022"
+    },
+    "postgresHttpSessionLedgerChecks": 53,
+    "isolatedBackendChecks": 9,
+    "frontendBuilds": 3,
+    "guestPlay": [
+      {
+        "width": 390,
+        "homeStatus": 200,
+        "target": "/games/csa_58059",
+        "returnedToOriginalPhonePasswordLogin": true,
+        "sameOrigin": true,
+        "gameRequests": [
+          {
+            "path": "/games/csa_58059",
+            "method": "POST"
+          }
+        ],
+        "pageErrors": [],
+        "scrollWidth": 390,
+        "passwordInputs": 1,
+        "emailInputs": 0,
+        "iframeCount": 0
+      },
+      {
+        "width": 1280,
+        "homeStatus": 200,
+        "target": "/games/csa_58059",
+        "returnedToOriginalPhonePasswordLogin": true,
+        "sameOrigin": true,
+        "gameRequests": [
+          {
+            "path": "/games/csa_58059",
+            "method": "POST"
+          }
+        ],
+        "pageErrors": [],
+        "scrollWidth": 1280,
+        "passwordInputs": 1,
+        "emailInputs": 0,
+        "iframeCount": 0
+      }
+    ],
+    "canonicalGuestBrowsers": [
+      {
+        "from": "www.superwinn.net",
+        "to": "https://superwinn.net/",
+        "status": 200,
+        "pageErrors": [],
+        "title": "Superwin | Player Games",
+        "width": 390,
+        "scrollWidth": 390,
+        "rootCount": 1,
+        "iframeCount": 0,
+        "visibleDialogs": 0
+      },
+      {
+        "from": "play.superwinn.net",
+        "to": "https://superwinn.net/",
+        "status": 200,
+        "pageErrors": [],
+        "title": "Superwin | Player Games",
+        "width": 390,
+        "scrollWidth": 390,
+        "rootCount": 1,
+        "iframeCount": 0,
+        "visibleDialogs": 0
+      },
+      {
+        "from": "nextwin.superwinn.net",
+        "to": "https://superwinn.net/",
+        "status": 200,
+        "pageErrors": [],
+        "title": "Superwin | Player Games",
+        "width": 390,
+        "scrollWidth": 390,
+        "rootCount": 1,
+        "iframeCount": 0,
+        "visibleDialogs": 0
+      },
+      {
+        "from": "superwin-player.apdiy61.workers.dev",
+        "to": "https://superwinn.net/",
+        "status": 200,
+        "pageErrors": [],
+        "title": "Superwin | Player Games",
+        "width": 390,
+        "scrollWidth": 390,
+        "rootCount": 1,
+        "iframeCount": 0,
+        "visibleDialogs": 0
+      }
+    ],
+    "authenticatedProductionTransferVerified": false
+  },
+  "observability": {
+    "post130Window": {
+      "from": "2026-12-09T04:25:45Z",
+      "to": "2026-12-09T04:28:30Z",
+      "sampledLaunchFailureAggregates": [],
+      "doesNotEstablishPaidGameplayRecovery": true
+    },
+    "priorGeneric503Sample": {
+      "from": "2026-12-09T04:21:00Z",
+      "to": "2026-12-09T04:23:30Z",
+      "count": 4,
+      "classification": "pre-provider; no corresponding provider-session failure aggregate"
+    }
+  },
+  "rolloutIncident": {
+    "candidate": "Player509",
+    "from": "2026-12-09T04:12:02.177878Z",
+    "rollbackAt": "2026-12-09T04:16:30.773387Z",
+    "observedFailure": "Play503 when internal API reads inherited browser HTML headers and were redirected",
+    "correctedBy": "Player510 explicit API/presence exclusions",
+    "zeroInterruptionForPlayDemonstrated": false,
+    "financialOrIdentityReset": false
+  },
+  "productionVerificationActions": {
+    "accountsCreated": 0,
+    "extraWalletsCreated": 0,
+    "syntheticCredits": 0,
+    "wagers": 0,
+    "financialWrites": 0,
+    "externalMessages": 0,
+    "rateCountersReset": 0
+  },
+  "remaining": [
+    "Provider entitlement/catalogue resolution for 3251 retained IDs",
+    "Authenticated existing-Player game rendering for every title",
+    "Investigate any new fixed-phase launch failure",
+    "Qualify mixed launch/round/callback traffic for 20000 simultaneous Players"
+  ]
+}

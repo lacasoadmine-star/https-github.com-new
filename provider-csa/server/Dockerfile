@@ -6,5 +6,8 @@ COPY release/csa-wallet-standalone-r1.tsx ./wallet.mjs
 COPY release/express-server.mjs ./express-server.mjs
 RUN node --input-type=module -e 'import fs from "node:fs";const p="wallet.mjs",s=fs.readFileSync(p,"utf8"),a="from\"pg@8.23.1\"";if(s.split(a).length!==2)throw Error("CSA_PG_PIN_MISMATCH");fs.writeFileSync(p,s.replace(a,"from\"pg\""));'
 COPY node-http.mjs node-host.mjs schema-diagnostic.mjs operator-inspect.mjs operator-owner-credit.mjs operator-lacaso-credit.mjs winners.mjs owner-funding.mjs ./
+COPY play-schema-audit.mjs ./
+COPY active-play-lease.mjs ./
+COPY balance-snapshot.mjs balance-diagnostics.mjs contract.mjs ./
 USER node
 CMD ["node","node-host.mjs"]

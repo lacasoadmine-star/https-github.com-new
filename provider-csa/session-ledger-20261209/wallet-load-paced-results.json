@@ -1,0 +1,27 @@
+{
+  "scope": "actual Express + PostgreSQL canonical wallet balance component; isolated synthetic fixtures",
+  "profile": "500 balance reads/second; one read per Player per 40 seconds",
+  "virtualPlayers": 20000,
+  "requests": 20000,
+  "maximumHttpConnections": 1000,
+  "poolConnections": 6,
+  "balanceSnapshotConnections": 8,
+  "readSnapshotsEnabled": true,
+  "elapsedMs": 39994,
+  "responses": {
+    "OK": 20000,
+    "ERROR": 0,
+    "transport": 0,
+    "mismatch": 0
+  },
+  "latencyMs": {
+    "p50": 35,
+    "p95": 127,
+    "p99": 860
+  },
+  "walletsUnchanged": true,
+  "ledgerMutations": 0,
+  "productionRequests": 0,
+  "fullPlatform20000ConcurrentGamesVerified": false,
+  "componentProfilePassed": true
+}

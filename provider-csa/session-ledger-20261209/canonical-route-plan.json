@@ -1,0 +1,218 @@
+{
+  "canonical": "https://superwinn.net/",
+  "date": "2026-12-09",
+  "baselineDeployment": {
+    "id": "d68a7d89-c5e6-4db7-9231-10c2a08590b2",
+    "source": "api",
+    "strategy": "percentage",
+    "author_email": "apdiy61@gmail.com",
+    "annotations": {
+      "workers/message": "Superwin canonical Player entry with encrypted ...",
+      "workers/triggered_by": "upload"
+    },
+    "versions": [
+      {
+        "version_id": "74ed94ef-0d3d-4645-b8e8-b91f731250e4",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-12-08T08:10:23.207982Z"
+  },
+  "updates": [
+    {
+      "id": "be7c8de0abd54c9ab08146d30abea15e",
+      "pattern": "play.superwinn.net/",
+      "script": "superwin-search-entrance-edge",
+      "request_limit_fail_open": false,
+      "previous": "superwin-search-entrance-edge",
+      "next": "superwin-player-canonical"
+    },
+    {
+      "id": "9ef76a1f59b344b48c5f67c059e462c6",
+      "pattern": "www.superwinn.net/*",
+      "script": "superwin-player",
+      "request_limit_fail_open": false,
+      "previous": "superwin-player",
+      "next": "superwin-player-canonical"
+    },
+    {
+      "id": "aeab2408442b43feb21be5dbe1f89b08",
+      "pattern": "nextwin.superwinn.net/*",
+      "script": "superwin-player",
+      "request_limit_fail_open": false,
+      "previous": "superwin-player",
+      "next": "superwin-player-canonical"
+    },
+    {
+      "id": "666258013a6145ddaccea5d3a5410099",
+      "pattern": "play.superwinn.net/*",
+      "script": "superwin-player",
+      "request_limit_fail_open": false,
+      "previous": "superwin-player",
+      "next": "superwin-player-canonical"
+    },
+    {
+      "id": "07a47d06fa284f2381c987a11712e86a",
+      "pattern": "nextwin.superwinn.net/",
+      "script": "superwin-search-entrance-edge",
+      "request_limit_fail_open": false,
+      "previous": "superwin-search-entrance-edge",
+      "next": "superwin-player-canonical"
+    }
+  ],
+  "create": [
+    {
+      "pattern": "superwinn.net/_player/session-transfer/*",
+      "script": "superwin-player-canonical"
+    }
+  ],
+  "preserve": [
+    {
+      "id": "4df98e9d593b494f9acccc8aeb475f14",
+      "pattern": "*.superwinn.net/*",
+      "script": "superwinn-api",
+      "request_limit_fail_open": true
+    },
+    {
+      "id": "94621d39db4d4b6f984df75af42e60f7",
+      "pattern": "agent.superwinn.net/*",
+      "script": "superwin-agent",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "4c81bc3edbd04b81a891445c68255504",
+      "pattern": "agentsystem.superwinn.net/*",
+      "script": "superwin-agent",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "c0a7b2cd794a4029946b445661d7a62f",
+      "pattern": "superwinn.net/api/*",
+      "script": "superwin-player",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "500ae22f8d30455d8dc2b66fd5751099",
+      "pattern": "superwinn.net/sitemap.xml",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "cdb749d164c14a5fbeccd198a1364b33",
+      "pattern": "superwinn.net/favicon.png",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "866cf57cd5a046a8ba0677beb59f273e",
+      "pattern": "superwinn.net/",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "8887b20659a643a9a8a8c61cccedfc2b",
+      "pattern": "superwinn.net/telegram/*",
+      "script": "superwin-telegram-support",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "92eaaae7a2a64b3b96791a2087639bd4",
+      "pattern": "superwinn.net/robots.txt",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "aae61376a36f4d4284e9b8b4fb4eb20f",
+      "pattern": "superwinn.net/seo-title.js",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "4cf4b25eecf84cf7ac23dccee5d87411",
+      "pattern": "agentsystem.superwinn.net/assets/agent-reference-v2134.js*",
+      "script": "superwin-agent-static-cache",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "cb5ff051175041a78096bb877e583f0c",
+      "pattern": "superwinn.net/site.webmanifest",
+      "script": "superwin-seo-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "a23705b128ab44d58dce6baed0ef3bee",
+      "pattern": "superwinn.net/_qa/catalog-lobby-20261207*",
+      "script": "superwin-public-catalog-cache",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "8c6307a213b24a1d990d232d6f834660",
+      "pattern": "superwinn.net/_qa/catalog-lobby-20261207",
+      "script": "superwin-public-catalog-cache",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "1779987627a148d4ab17cac2fdcd37fc",
+      "pattern": "agentsystem.superwinn.net/assets/agent-reference-v2134.js",
+      "script": "superwin-agent-static-cache",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "789da451274041fa9c6c9b064460f632",
+      "pattern": "agent.superwinn.net/_superwin-brand.js*",
+      "script": "superwin-search-entrance-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "5a901ebb80454d22a464233a9db64bc7",
+      "pattern": "agentsystem.superwinn.net/",
+      "script": "superwin-search-entrance-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "ddbdea2949344ba58631ea9e9f14fd88",
+      "pattern": "play.superwinn.net/favicon.png",
+      "script": "superwin-search-entrance-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "1fe29095c8f64461b1e156b0acd8c410",
+      "pattern": "agentsystem.superwinn.net/favicon.png",
+      "script": "superwin-search-entrance-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "d71896b0816b4e23a8052905cfe2762a",
+      "pattern": "agentsystem.superwinn.net/_superwin-brand.js*",
+      "script": "superwin-search-entrance-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "99ce495028b04d10b3e38ccd31f89a5a",
+      "pattern": "nextwin.superwinn.net/favicon.png",
+      "script": "superwin-search-entrance-edge",
+      "request_limit_fail_open": false
+    },
+    {
+      "id": "9ef803fc4cd7450d95e638f443f7d334",
+      "pattern": "superwinn.net/*",
+      "script": "superwin-player",
+      "request_limit_fail_open": false
+    }
+  ],
+  "publicWorkerBridge": {
+    "worker": "superwin-player",
+    "module": "csar1/entry.mjs",
+    "newModule": "canonical-navigation.mjs",
+    "newBinding": {
+      "name": "PLAYER_CANONICAL_ROUTER",
+      "type": "service",
+      "service": "superwin-player-canonical",
+      "environment": "production"
+    },
+    "preserveExistingBindings": 19,
+    "keepExistingWorkerPublicForLiveAPI": true
+  },
+  "rollback": "Restore only five prior alias route assignments and Player508; retain transfer prefix for pending transfers until expiry.",
+  "canonicalApexPassThrough": "Keep superwinn.net/* on original superwin-player. Live verification exposed internal identity reads inheriting browser HTML Accept headers and being mistaken for navigation. Explicit API/presence exclusions repair that regression; the canonical game POST keeps its direct original route."
+}

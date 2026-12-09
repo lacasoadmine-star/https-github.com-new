@@ -1,0 +1,59 @@
+name: CSA session and ETB ledger preservation
+on:
+  pull_request:
+    paths:
+      - 'integrations/player-session/**'
+      - 'integrations/canonical-player/**'
+      - 'provider-csa/server/**'
+      - 'provider-csa/portal-boundary/**'
+      - 'provider-csa/releases/session-ledger-20261209/**'
+      - 'provider-csa/session-ledger-20261209/**'
+      - 'apps/**'
+      - 'backend/**'
+      - 'tests/test_platform.py'
+      - 'package*.json'
+      - 'requirements.txt'
+      - '.github/workflows/csa-session-ledger-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preserve-session-wallet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: csa-local-test-only
+          POSTGRES_DB: csa_qa
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d csa_qa"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm ci --prefix provider-csa/server --ignore-scripts --no-audit --no-fund
+      - run: npm install --prefix "$RUNNER_TEMP/csa-tools" --no-package-lock --ignore-scripts --no-audit --no-fund miniflare@5.20261207.0
+      - name: Session, Login/Register and frozen release boundaries
+        run: node --test integrations/player-session/presence.test.mjs integrations/canonical-player/worker.test.mjs integrations/canonical-player/player-navigation.test.mjs provider-csa/portal-boundary/session-guard.test.mjs provider-csa/portal-boundary/registration-continuation.test.mjs provider-csa/session-ledger-20261209/preservation.test.mjs
+        env:
+          SUPERWIN_PRESENCE_SOURCE: ${{ github.workspace }}/integrations/player-session/presence.mjs
+      - name: Actual Workers launch, response privacy and shared-network controls
+        run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test integrations/player-session/runtime.test.mjs integrations/canonical-player/runtime.test.mjs provider-csa/releases/session-ledger-20261209/api.test.mjs provider-csa/releases/session-ledger-20261209/launch-diagnostics.test.mjs provider-csa/session-ledger-20261209/security.test.mjs provider-csa/session-ledger-20261209/runtime.test.mjs provider-csa/session-ledger-20261209/rate-runtime.test.mjs
+      - name: Actual PostgreSQL and HTTP financial regressions
+        working-directory: provider-csa/server
+        run: node --test --test-concurrency=1 official-http.test.mjs postgres.test.mjs active-play-lease.test.mjs balance-snapshot.test.mjs balance-diagnostics.test.mjs play-schema-audit.test.mjs
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests/test_platform.py
+      - run: npm run build
