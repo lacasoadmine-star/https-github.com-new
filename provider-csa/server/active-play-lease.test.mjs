@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import pg from 'pg';
+import {ACTIVE_PLAY_LEASE_SQL} from './active-play-lease.mjs';
+const connectionString=process.env.CSA_QA_DATABASE_URL||'postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa';
+if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(connectionString))throw Error('LOCAL_DISPOSABLE_CSA_DATABASE_REQUIRED');
+const pool=new pg.Pool({connectionString,max:2}),sql=ACTIVE_PLAY_LEASE_SQL.replaceAll('sw_csa','qa_csa_lease').replaceAll('sw_rebuild','qa_native_lease'),hash='a'.repeat(64);
+async function reset(){
+ await pool.query(`DROP SCHEMA IF EXISTS qa_csa_lease CASCADE;DROP SCHEMA IF EXISTS qa_native_lease CASCADE;
+ CREATE SCHEMA qa_csa_lease;CREATE SCHEMA qa_native_lease;
+ CREATE TABLE qa_native_lease.users(id text PRIMARY KEY,role text,status text);
+ CREATE TABLE qa_native_lease.sessions(token text PRIMARY KEY,user_id text,expires bigint);
+ CREATE TABLE qa_native_lease.wallets(id text PRIMARY KEY,balance bigint);
+ CREATE TABLE qa_csa_lease.play_sessions(id text PRIMARY KEY,user_id text,auth_hash text,currency text,state text,expires bigint,provider_player_id text,game_id text);
+ INSERT INTO qa_native_lease.users VALUES('player','player','active'),('other','player','active');
+ INSERT INTO qa_native_lease.wallets VALUES('player',1234500),('other',10000);`);
+ await pool.query('INSERT INTO qa_native_lease.sessions VALUES($1,$2,$3)',[hash,'player',Date.now()+24*3600000]);
+}
+async function add(id,state='active',remaining=90000,extra={}){
+ await pool.query("INSERT INTO qa_csa_lease.play_sessions VALUES($1,$2,$3,'ETB',$4,$5,'nw_s_fixture','58069')",[id,extra.user||'player',extra.hash||hash,state,Date.now()+remaining]);
+}
+const row=async id=>(await pool.query('SELECT *,expires-floor(extract(epoch from clock_timestamp())*1000) remaining FROM qa_csa_lease.play_sessions WHERE id=$1',[id])).rows[0];
+await test('active Play lease: actual isolated PostgreSQL trigger and rolling-session preservation',async t=>{
+ try{
+  await t.test('existing live active records become sixty-minute leases; pending, ended and expired rows remain exact',async()=>{
+   await reset();await add('live');await add('pending','pending');await add('ended','ended');await add('expired','active',-1000);
+   const before=(await pool.query('SELECT * FROM qa_csa_lease.play_sessions ORDER BY id')).rows;
+   await pool.query(sql);
+   const live=await row('live');assert(Number(live.remaining)>3590000);assert(Number(live.remaining)<=3600000);
+   for(const id of ['pending','ended','expired']){const actual=await row(id);delete actual.remaining;assert.deepEqual(actual,before.find(r=>r.id===id));}
+   const original=before.find(r=>r.id==='live');delete original.expires;const preserved={...live};delete preserved.expires;delete preserved.remaining;assert.deepEqual(preserved,original);
+   assert.deepEqual((await pool.query('SELECT * FROM qa_native_lease.wallets ORDER BY id')).rows,[{id:'other',balance:'10000'},{id:'player',balance:'1234500'}]);
+  });
+  await t.test('activation and a late heartbeat extend the same existing grant without creating any wallet or identity',async()=>{
+   await reset();await pool.query(sql);await add('same','pending');
+   await pool.query("UPDATE qa_csa_lease.play_sessions SET state='active',expires=$1 WHERE id='same'",[Date.now()+90000]);
+   assert(Number((await row('same')).remaining)>50*60000);
+   await pool.query("UPDATE qa_csa_lease.play_sessions SET expires=$1 WHERE id='same'",[Date.now()+90000]);
+   assert(Number((await row('same')).remaining)>50*60000);
+   assert.equal((await pool.query('SELECT count(*)::int n FROM qa_csa_lease.play_sessions')).rows[0].n,1);
+   assert.equal((await pool.query('SELECT count(*)::int n FROM qa_native_lease.wallets')).rows[0].n,2);
+  });
+  await t.test('explicit end is retained and reinstallation never reopens it or revives an expired grant',async()=>{
+   await reset();await pool.query(sql);await add('same');await pool.query("UPDATE qa_csa_lease.play_sessions SET state='ended',expires=0 WHERE id='same'");
+   await add('expired','active',-1000);const before=(await pool.query('SELECT * FROM qa_csa_lease.play_sessions ORDER BY id')).rows;
+   await pool.query(sql);assert.deepEqual((await pool.query('SELECT * FROM qa_csa_lease.play_sessions ORDER BY id')).rows,before);
+  });
+  await t.test('foreign session, wrong Player, blocked account and revoked native login cannot receive an extended lease',async()=>{
+   for(const scenario of ['hash','wrong-player','blocked','revoked']){
+    await reset();await pool.query(sql);
+    if(scenario==='blocked')await pool.query("UPDATE qa_native_lease.users SET status='blocked' WHERE id='player'");
+    if(scenario==='revoked')await pool.query('DELETE FROM qa_native_lease.sessions');
+    await add(scenario,'active',90000,scenario==='hash'?{hash:'b'.repeat(64)}:scenario==='wrong-player'?{user:'other'}:{});
+    assert(Number((await row(scenario)).remaining)<100000);
+   }
+  });
+  await t.test('a Play lease cannot be extended beyond the existing canonical login expiry',async()=>{
+   await reset();await pool.query(sql);const until=Date.now()+20*60000;
+   await pool.query('UPDATE qa_native_lease.sessions SET expires=$1',[until]);await add('bounded');assert.equal((await row('bounded')).expires,String(until));
+  });
+ }finally{await pool.query('DROP SCHEMA IF EXISTS qa_csa_lease CASCADE;DROP SCHEMA IF EXISTS qa_native_lease CASCADE');await pool.end();}
+});
