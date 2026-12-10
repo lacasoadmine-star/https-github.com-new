@@ -27,3 +27,27 @@ test('search, studio, category and personal collections retain the same selectio
     const u=new URL('https://example.test/?'+q);assert.deepEqual(lobbyPage(snapshot,u),baseline(snapshot,u));
   }
 });
+
+test('complete directory and CSV retain all 11,913 IDs and restrict Play to the current account list',async()=>{
+  const {directoryResponse}=await import(pathToFileURL(join(process.env.CSA_PLAY_FIXTURE_MODULE_DIR,'directory.mjs')));
+  const archived={...snapshot,games:snapshot.games.map((g,i)=>i===0?{...g,name:'=Retired "game" <b>'}:g)};
+  const enabled={...snapshot,games:snapshot.games.slice(1,21)};
+  let reads=0;
+  const env={SSG_OFFICIAL_REFERENCES:{async get(k){reads++;return k==='csa/catalog-v1'?enabled:archived;}}};
+  const url='https://example.test/csa-assets-r3/catalogue-directory.html';
+  const get=async query=>directoryResponse(new Request(url+query),env);
+  const html=await(await get('')).text();
+  assert.match(html,/11,913 games · 20 available · 11,893 unavailable/);
+  assert.match(html,/Page 1 of 249/);assert.match(html,/href="[^"]+page=2"/);
+  const retired=await(await get('?status=unavailable&q='+archived.games[0].game_id)).text();
+  assert.match(retired,/&lt;b&gt;/);assert.doesNotMatch(retired,/<a data-play/);
+  const available=await(await get('?status=available&page=10')).text();
+  assert.equal((available.match(/<a data-play/g)||[]).length,20);assert.match(available,/Page 1 of 1/);
+  const file=await get('?format=csv');assert.match(file.headers.get('content-disposition'),/attachment/);
+  const csv=await file.text();assert.match(csv,/"'=Retired ""game"" <b>"/);
+  assert.equal((csv.match(/,"Unavailable",""/g)||[]).length,11893);
+  assert.equal((csv.match(/,"Available","\/games\/csa_/g)||[]).length,20);
+  assert.equal(reads,2);
+  const bad={SSG_OFFICIAL_REFERENCES:{get:async k=>k==='csa/catalog-v1'?enabled:{games:[]}}};
+  assert.equal((await directoryResponse(new Request(url),bad)).status,503);
+});

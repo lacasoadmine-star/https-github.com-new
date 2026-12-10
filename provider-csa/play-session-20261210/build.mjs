@@ -17,8 +17,15 @@ for (const [name,expectedHash] of Object.entries(manifest.modules)) {
   await writeFile(join(destination,name),bytes,{flag:'wx'});
 }
 execFileSync('patch',['--batch','--fuzz=0','-p0','-i',fileURLToPath(new URL('runtime.patch',import.meta.url))],{cwd:destination});
+await writeFile(join(destination,'directory.mjs'),await readFile(new URL('directory.mjs',import.meta.url)),{flag:'wx'});
 const updated={...assets};
-for(const [name,file] of [['play-session-v3.mjs','session-monitor.mjs'],['play-heartbeat-v3.mjs','../game-session/heartbeat.mjs']]){
+const dashboard=assets['dashboard-r3.mjs'];
+const anchor='statusRow.append(heading,status);';
+if(dashboard.body.split(anchor).length!==2)throw Error('Dashboard results row changed');
+const link="const directoryLink=el('a','','Full catalogue');directoryLink.href='/csa-assets-r3/catalogue-directory.html';statusRow.append(heading,status,directoryLink);";
+updated['dashboard-catalogue.mjs']={...dashboard,body:dashboard.body.replace(anchor,link)};
+updated['catalogue-directory.css']={type:'text/css; charset=utf-8',body:await readFile(new URL('directory.css',import.meta.url),'utf8')};
+for(const [name,file] of [['catalogue-directory.mjs','directory-client.mjs'],['play-session-v3.mjs','session-monitor.mjs'],['play-heartbeat-v3.mjs','../game-session/heartbeat.mjs']]){
   if(Object.hasOwn(updated,name))throw Error('Asset already exists: '+name);
   updated[name]={type:assets['play-session-navigation-v2.mjs'].type,body:await readFile(new URL(file,import.meta.url),'utf8')};
 }
