@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-10",
+  "userDirection": "Restore the existing Agent, Owner, deposit, withdrawal and Play behavior; withdraw the payment-scope update.",
+  "wallet": {
+    "deployment": "d7ae6f56-8802-48ed-b005-0978de8a5e7e",
+    "status": "SUCCESS",
+    "source": "d4b3b3cc223800268a114a53532c68f049596108",
+    "privateHash": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+    "addedImportHash": "8922972e31fa2b54057ed676a19b91450bcbdbd0a2162ef80f43aa6c08bb0685"
+  },
+  "native": {
+    "deployment": "6f13160d-d4ec-4961-bfae-2eaa928a6123",
+    "status": "SUCCESS",
+    "source": "9c0c852be95f076cf584245ce48c2d19175c04f9",
+    "originalStartCommandExact": true,
+    "qa": [
+      {
+        "at": "2026-12-10T01:26:09.036095401Z",
+        "passed": true,
+        "cashPayoutCommits": 1,
+        "eposAddressSnapshotEnforced": true,
+        "walletsConserved": true,
+        "ledgerNet": 0,
+        "originalIsolatedStartupQa": true
+      }
+    ]
+  },
+  "edge": [
+    {
+      "script": "superwin-studio-provider",
+      "deployment": "c96b4618-ac72-4274-ad81-61c99e518969",
+      "createdAt": "2026-12-10T01:20:58.923685Z",
+      "versions": [
+        {
+          "version_id": "b14f859e-d65c-477e-91f5-91333e05eb41",
+          "percentage": 100
+        }
+      ]
+    },
+    {
+      "script": "superwin-agent",
+      "deployment": "badcc71e-142e-483b-a671-22444b7f5b3c",
+      "createdAt": "2026-12-10T01:21:08.967004Z",
+      "versions": [
+        {
+          "version_id": "43e3d64a-1f22-430a-84ad-208cb8ca06a1",
+          "percentage": 100
+        }
+      ]
+    }
+  ],
+  "policySuspension": [
+    {
+      "at": "2026-12-10T01:24:21.482145742Z",
+      "before": {
+        "version": "agent-channel-90-v1",
+        "active": true
+      },
+      "after": {
+        "version": "agent-channel-90-v1",
+        "active": false
+      },
+      "financialWrites": 0
+    }
+  ],
+  "liveBrowser": {
+    "checks": [
+      {
+        "site": "https://superwinn.net/",
+        "width": 320,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "welcomeBack": false,
+        "addedPaymentTerms": false,
+        "ownerControls": 0,
+        "openDialogs": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://superwinn.net/",
+        "width": 390,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "welcomeBack": false,
+        "addedPaymentTerms": false,
+        "ownerControls": 0,
+        "openDialogs": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://superwinn.net/",
+        "width": 1280,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "welcomeBack": false,
+        "addedPaymentTerms": false,
+        "ownerControls": 0,
+        "openDialogs": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://agentsystem.superwinn.net/",
+        "width": 320,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "welcomeBack": true,
+        "addedPaymentTerms": false,
+        "ownerControls": 0,
+        "openDialogs": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://agentsystem.superwinn.net/",
+        "width": 390,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "welcomeBack": true,
+        "addedPaymentTerms": false,
+        "ownerControls": 0,
+        "openDialogs": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://agentsystem.superwinn.net/",
+        "width": 1280,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "welcomeBack": true,
+        "addedPaymentTerms": false,
+        "ownerControls": 0,
+        "openDialogs": 0,
+        "pageErrors": 0
+      }
+    ],
+    "financialWrites": 0
+  },
+  "localChecks": {
+    "moneyRegressions": {
+      "passed": 65,
+      "failed": 0
+    },
+    "ownerAgentIsolation": {
+      "passed": 25,
+      "failed": 0
+    },
+    "suspensionFixture": {
+      "activeToInactive": true,
+      "replaySafe": true,
+      "moneySentinelUnchanged": true,
+      "versionDriftRefused": true
+    },
+    "backend": {
+      "passed": 9,
+      "failed": 0
+    },
+    "frontendBuilds": {
+      "apps": [
+        "player",
+        "agent",
+        "admin"
+      ],
+      "passed": 3
+    }
+  },
+  "limits": {
+    "everyPaidTitleRenderingVerified": false,
+    "mixed20000ConcurrentPaidPlayersVerified": false,
+    "upstreamProvider502Resolved": false,
+    "productionUserMoneyTestPerformed": false
+  },
+  "temporaryServices": {
+    "created": 3,
+    "started": 0,
+    "deleted": 3,
+    "detachedVolumes": 0
+  }
+}

@@ -25,7 +25,6 @@ const server=createServer(async(req,res)=>{
   const api=url.pathname.slice(5);let data;
   if(api==='config')data={portal:'agent',currency:'ETB',games:[],site:'Superwin',telegram:{connected:false}};
   else if(api==='me'){if(role==='guest'){res.statusCode=401;data={error:'Please log in'};}else data=user;}
-  else if(api==='owner/directory')data={accounts:[agent,player].filter(a=>url.searchParams.get('role')==='player'?a.role==='player':url.searchParams.get('role')==='staff'?a.role==='agent':true),counts:{agents:1,players:1,new_players:1},next:null};
   else if(api==='users')data=[user,agent,player];
   else if(api==='sync')data={revision:'fixture'};
   else if(api==='operations')data={deposits:[],withdrawals:[],rounds:[{id:'fixture-provider-round',user_id:player.id,username:player.username,public_id:player.public_id,game:'58069',game_id:'58069',round_id:'fixture-round',provider:'CasinoSoftwareAggregator',status:'observed',bet:'100',payout:'250',created_at:new Date().toISOString()}],transfers:[]};

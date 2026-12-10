@@ -6,7 +6,7 @@ import {AWLogo,AWIcon,AWProfileMenu,AWNetwork} from './dashboard-shell.mjs';
 import {AWLogin} from './login-presentation-helpers.mjs';
 import {SWCanFund,SWFundingMessage,SWFundingAmount,SWOwnerFunding} from '../owner-funding/ui-patch.mjs';
 import * as ownerControls from './owner-controls.mjs';
-const {AWOwnerControls,AWOwnerPermissions,AWOwnerAccounts,AWOwnerAccountMaintenance,AWOwnerAudit,AWOwnerGateway,AWOwnerDirectory,AWOwnerPlayerPayments,AWOwnerAgentTransfer}=ownerControls;
+const {AWOwnerControls,AWOwnerPermissions,AWOwnerAccounts,AWOwnerAccountMaintenance,AWOwnerAudit,AWOwnerGateway}=ownerControls;
 import * as productPresentation from './product-report-helpers.mjs';
 import * as paymentPresentation from './payment-filter-helpers.mjs';
 import * as livePermissions from './permissions-live-helpers.mjs';
@@ -14,7 +14,7 @@ const {AWPermissionsLive}=livePermissions;
 import {AWAccount,AWAccountPreview,accountPresentationHelpers} from './account-presentation-helpers.mjs';
 const {AWProductReport,AWPerformanceDetail,AWCommissionDetail}=productPresentation;
 const {AWPayments}=paymentPresentation;
-export const WORKSPACE_REVISION = 'superwin-owner-payments-20261210-r2';
+export const WORKSPACE_REVISION = 'superwin-core-owner-20261210-r1';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -493,7 +493,7 @@ export function AWApp({user,busy,action,logout,notice}) {
   else if(view==='owner-funding')content=SWCanFund(user)?AWEl(SWOwnerFunding,{user,refresh,onTransfer:role=>setSheet({kind:role==='agent'?'agent-transfer':'deposit'})}):AWEl('p',{role:'alert'},'This account cannot allocate administrative credit.');
   else if(view==='owner-center')content=AWEl(AWOwnerControls,{user,accounts:all,open,navigate});
   else if(view==='owner-permissions'||view==='owner-payments')content=AWEl(AWOwnerPermissions,{key:view,user,accounts:all,action:run,busy,payment:view==='owner-payments'});
-  else if(owner&&['agents','players','owner-accounts'].includes(view)&&!currentAccount)content=AWEl(AWOwnerDirectory,{key:view,user,kind:view,action:run,busy,openAccount,navigate,open});
+  else if(view==='owner-accounts'&&!currentAccount)content=AWEl(AWOwnerAccounts,{user,accounts:all,action:run,busy,openAccount,onRefresh:refreshAccounts});
   else if(view==='owner-shops')content=AWEl(L1,{user,action:run});
   else if(view==='owner-sessions')content=AWEl(ry,{action:run,busy});
   else if(view==='owner-telegram')content=AWEl(my,{action:run,onSaved:refresh});
@@ -533,8 +533,7 @@ export function AWApp({user,busy,action,logout,notice}) {
         sheet.kind==='money'&&AWEl('div',{className:'aw-action-menu'},[['Deposit',()=>setSheet({kind:'deposit-target'})],['Withdraw',()=>setSheet({kind:'withdraw-target'})],...(owner?['Pay Commission','Give Credit']:[]).map((label,index)=>[label,()=>owner&&navigate(index?'credit-lines':'commission-plans')])].map(([text,onClick])=>AWEl('button',{key:text,type:'button',onClick,disabled:!owner&&['Pay Commission','Give Credit'].includes(text)},text))),
         sheet.kind==='deposit-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.deposit_agents===true)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-transfer'})},'To Agent'),AWPlayerPaymentAllowed(user,'deposit')&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'deposit'})},'To Player')),
         sheet.kind==='withdraw-target'&&AWEl('div',{className:'aw-action-menu'},(owner||user.permissions?.withdraw_agents)&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'agent-withdraw'})},'From Agent'),AWPlayerPaymentAllowed(user,'withdraw')&&AWEl('button',{type:'button',onClick:()=>setSheet({kind:'player-withdraw'})},'From Player')),
-        ['agent-transfer','agent-withdraw'].includes(sheet.kind)&&owner&&AWEl(AWOwnerAgentTransfer,{user,operation:sheet.kind==='agent-withdraw'?'withdraw':'deposit',busy,action:run,onReceipt:setReceipt}),
-        ['agent-transfer','agent-withdraw'].includes(sheet.kind)&&!owner&&AWEl(am,{operation:sheet.kind==='agent-withdraw'?'withdraw':'deposit',targetRole:'agent',allowCreditLine:owner,user,busy,onCancel:close,notify:message=>setError(message),onTransfer:async values=>{const result=await run(()=>ie(sheet.kind==='agent-withdraw'?'agent-withdraw':'transfer',values));if(result)setReceipt(result);}}),
+        ['agent-transfer','agent-withdraw'].includes(sheet.kind)&&AWEl(am,{operation:sheet.kind==='agent-withdraw'?'withdraw':'deposit',targetRole:'agent',allowCreditLine:owner,user,busy,onCancel:close,notify:message=>setError(message),onTransfer:async values=>{const result=await run(()=>ie(sheet.kind==='agent-withdraw'?'agent-withdraw':'transfer',values));if(result)setReceipt(result);}}),
         sheet.kind==='menu'&&AWEl(AWProfileMenu,{user,onProfile:()=>navigate('profile'),onOpen:kind=>setSheet({kind}),onLogout:logout}),
         sheet.kind==='notifications'&&AWEl(x1,{action:run}),sheet.kind==='language'&&AWEl('div',{className:'aw-action-menu'},AWEl('button',{type:'button',onClick:close},'English ✓')),
         sheet.kind==='password'&&AWEl(Ct,{busy,button:'Change Password',onSubmit:async values=>{if(await run(()=>ie('password',values),'Password changed. Log in again.'))logout();}},AWEl(Ne,{label:'Current Password',name:'current',type:'password',required:true}),AWEl(Ne,{label:'New Password (12–128 characters)',name:'password',type:'password',minLength:12,maxLength:128,required:true})))),
