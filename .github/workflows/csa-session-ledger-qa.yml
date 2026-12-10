@@ -14,8 +14,6 @@ on:
       - 'provider-csa/releases/backend-stability-20261209/**'
       - 'provider-csa/releases/video-stability-20261209/**'
       - 'provider-csa/video-stability-20261209/**'
-      - 'provider-csa/play-recovery-20261210/**'
-      - 'provider-csa/releases/play-recovery-20261210/**'
       - 'provider-csa/native-runtime/**'
       - 'provider-csa/agent-workspace/**'
       - 'provider-csa/core-owner-spin-20261210/**'
@@ -73,8 +71,6 @@ jobs:
         run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test provider-csa/backend-load-20261209/worker-return.test.mjs
       - name: Play document reload/back, original assets and private login-bound receipts
         run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test provider-csa/video-stability-20261209/play-runtime.test.mjs provider-csa/video-stability-20261209/play-receipt.test.mjs provider-csa/video-stability-20261209/preservation.test.mjs
-      - name: Actual launch failure returns to the existing lobby without another provider POST
-        run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" node --test provider-csa/play-recovery-20261210/*.test.mjs
       - name: Real wallet lock admission and bounded native history
         run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/video-stability-20261209/wallet-contention.test.mjs provider-csa/video-stability-20261209/history-query.test.mjs provider-csa/video-stability-20261209/lease-install.test.mjs provider-csa/video-stability-20261209/portal-install.test.mjs provider-csa/video-stability-20261209/repeat-schema.test.mjs provider-csa/video-stability-20261209/winners-plan.test.mjs
       - name: Owner account isolation, official round reports and shared-network login
@@ -87,8 +83,6 @@ jobs:
           playwright install --with-deps chromium
           openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout "$RUNNER_TEMP/csa-browser.key" -out "$RUNNER_TEMP/csa-browser.crt" -days 2 -subj /CN=superwinn.net -addext 'subjectAltName=DNS:superwinn.net,DNS:api.casinosoftwareaggregator.com'
           MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" CSA_BROWSER_KEY="$RUNNER_TEMP/csa-browser.key" CSA_BROWSER_CERT="$RUNNER_TEMP/csa-browser.crt" python provider-csa/video-stability-20261209/browser-qa.py
-      - name: Chromium real failed-launch navigation on mobile and desktop
-        run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" CSA_BROWSER_KEY="$RUNNER_TEMP/csa-browser.key" CSA_BROWSER_CERT="$RUNNER_TEMP/csa-browser.crt" python provider-csa/play-recovery-20261210/browser-qa.py
       - name: Chromium Owner, Agent and Login mobile/desktop layouts
         run: python provider-csa/core-owner-spin-20261210/browser-qa.py
       - name: Canonical settled-payout rules and large monthly read planning

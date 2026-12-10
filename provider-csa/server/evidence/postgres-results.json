@@ -1,6 +1,6 @@
 {
   "schema": "csa-wallet-postgres-qa-v1",
-  "postgres": "PostgreSQL 18.7 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "postgres": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
   "passed": 22,
   "cases": [
     "profile authenticates the existing hashed session and creates only an account-scoped player mapping",
