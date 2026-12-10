@@ -39,10 +39,11 @@ function installDriverAdapter(){
  };
  Object.defineProperty(pg.Client.prototype,patched,{value:true});
 }
-export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention,observeTiming}={}){
+export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention,observeTiming,resolveAffinity,retiredPool,retiredQueue,onRetired}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
  if(Boolean(movementPool)!==Boolean(movementQueue)||movementPool&&(typeof movementPool.connect!=='function'||typeof movementQueue.run!=='function'))throw Error('MOVEMENT_ISOLATION_CONFIGURATION');
  if(typeof walletLockAdmission!=='boolean'||walletLockAdmission&&!movementPool)throw Error('WALLET_LOCK_ADMISSION_CONFIGURATION');
+ if(Boolean(retiredPool)!==Boolean(retiredQueue)||retiredPool&&(!resolveAffinity||typeof retiredPool.connect!=='function'||typeof retiredQueue.run!=='function'))throw Error('RETIRED_PLAY_ADMISSION_CONFIGURATION');
  installDriverAdapter();
  const coalesced=new Map();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
@@ -62,13 +63,23 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
   }catch{if(request.bodyUsed&&forwarded===request)return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});}
   if(!message)return previous.fetch(forwarded,...context);
   try {
+   const affinity=await resolveAffinity?.(message.player_id);
+   const lane=affinity?.key||message.player_id;
+   if(affinity?.ended){
+    try{onRetired?.(message.type);}catch{}
+    // A definitively ended provider grant cannot read this wallet again.
+    // The refusal remains the original provider wire response.
+    if(message.type==='balance')return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
+   }
    if(message.type!=='balance'){
     if(movementQueue&&['debit','credit'].includes(message.type)){
      try{
       // Admission is per verified Player. Every movement still executes its
       // original handler/transaction, original locks and original receipt.
       // No monetary request is coalesced or retried here.
-      const response=await movementQueue.run(message.player_id,()=>scope.run({pool:movementPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention},()=>previous.fetch(forwarded,...context)));
+      const useRetired=affinity?.ended&&retiredQueue;
+      const admission=useRetired?retiredQueue:movementQueue,selectedPool=useRetired?retiredPool:movementPool;
+      const response=await admission.run(lane,()=>scope.run({pool:selectedPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention},()=>previous.fetch(forwarded,...context)));
       if(diagnose)void diagnose(response,message).catch(()=>{});
       return response;
      }catch(error){if(!(error instanceof BalanceQueueError))throw error;
@@ -86,7 +97,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    if(!queue)return await work();
    let pending=coalesced.get(balanceKey);
    if(!pending){
-    pending=queue.run(message.player_id,async()=>{
+    pending=queue.run(lane,async()=>{
      // Only waiting requests can share a read. A request arriving after a
      // committed movement must not join a snapshot that has already started.
      coalesced.delete(balanceKey);

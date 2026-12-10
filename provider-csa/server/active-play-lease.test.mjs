@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import pg from 'pg';
 import {createHash} from 'node:crypto';
 import {ACTIVE_PLAY_LEASE_SQL} from './active-play-lease.mjs';
+import {createCallbackAffinity,withActivePlayRenewal} from './play-session-scope.mjs';
 const connectionString=process.env.CSA_QA_DATABASE_URL||'postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa';
 if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(connectionString))throw Error('LOCAL_DISPOSABLE_CSA_DATABASE_REQUIRED');
 const pool=new pg.Pool({connectionString,max:2}),sql=ACTIVE_PLAY_LEASE_SQL.replaceAll('sw_csa','qa_csa_lease').replaceAll('sw_rebuild','qa_native_lease'),hash='a'.repeat(64);
@@ -71,6 +72,67 @@ await test('active Play lease: actual isolated PostgreSQL trigger and rolling-se
   await t.test('a Play lease cannot be extended beyond the existing canonical login expiry',async()=>{
    await reset();await pool.query(sql);const until=Date.now()+20*60000;
    await pool.query('UPDATE qa_native_lease.sessions SET expires=$1',[until]);await add('bounded');assert.equal((await row('bounded')).expires,String(until));
+  });
+  await t.test('live heartbeat renews only its original authorized ETB grant; callback affinity resolves the canonical player',async()=>{
+   await reset();
+   await pool.query(`ALTER TABLE qa_csa_lease.play_sessions ALTER COLUMN id TYPE uuid USING id::uuid;
+    ALTER TABLE qa_csa_lease.play_sessions ADD COLUMN account_id text NOT NULL,
+    ADD UNIQUE(provider_player_id)`);
+   const at=Date.now(),near=at+30000,nativeExpiry=at+45*60000;
+   const signedIn='c'.repeat(64),gameHash=createHash('sha256').update(signedIn).digest('hex');
+   await pool.query('INSERT INTO qa_native_lease.sessions VALUES($1,$2,$3)',[signedIn,'player',nativeExpiry]);
+   const fixtures=[
+    ['live','player','active',near,'fixture'],
+    ['ended','player','ended',near,'fixture'],
+    ['expired','player','active',at-1,'fixture'],
+    ['pending','player','pending',near,'fixture'],
+    ['other','other','active',near,'fixture'],
+    ['foreign','player','active',near,'other-account'],
+    ['locked','player','active',near,'fixture'],
+   ];
+   const id=(index)=>'1f000000-0000-4000-a000-'+String(index+1).padStart(12,'0');
+   for(const [index,[provider,user,state,expires,account]] of fixtures.entries()){
+    await pool.query("INSERT INTO qa_csa_lease.play_sessions VALUES($1,$2,$3,'ETB',$4,$5,$6,'58069',$7)",
+      [id(index),user,gameHash,state,expires,provider,account]);
+   }
+   const scopedPool={query:config=>pool.query({...config,text:config.text.replaceAll('sw_csa','qa_csa_lease').replaceAll('sw_rebuild','qa_native_lease')})};
+   const resolve=createCallbackAffinity({pool:scopedPool,accountId:'fixture',now:()=>at});
+   assert.deepEqual(await Promise.all(['live','ended','other','foreign','missing'].map(resolve)),[
+    {key:'player:player',ended:false},{key:'player:player',ended:true},{key:'player:other',ended:false},null,null,
+   ]);
+   let accepted=true;
+   const wrapped=withActivePlayRenewal(async request=>{
+    await request.json();
+    return Response.json(accepted?{active:true,expires:near}:{error:'ACTIVE_PLAYER_SESSION_REQUIRED'},
+      {status:accepted?200:403,headers:{'cache-control':'private, no-store'}});
+   },{pool:scopedPool,accountId:'fixture',now:()=>at,log:()=>{}});
+   function call(index,token=signedIn,action='heartbeat'){
+    return wrapped(new Request('https://fixture.invalid/api/csa/play-session',{method:'POST',
+      headers:{'content-type':'application/json',cookie:'sw_session='+token},
+      body:JSON.stringify({action,id:id(index)})}));
+   }
+   const renewed=await call(0);
+   assert.equal(renewed.headers.get('cache-control'),'private, no-store');
+   assert.deepEqual(await renewed.json(),{active:true,expires:nativeExpiry});
+   assert.equal((await row(id(0))).expires,String(nativeExpiry));
+   for(const index of [1,2,3,4,5]){
+    assert.deepEqual(await (await call(index)).json(),{active:true,expires:near});
+    assert.equal((await row(id(index))).expires,String(fixtures[index][3]));
+   }
+   assert.deepEqual(await (await call(6,'b'.repeat(64))).json(),{active:true,expires:near});
+   assert.deepEqual(await (await call(6,signedIn,'end')).json(),{active:true,expires:near});
+   accepted=false;
+   assert.equal((await call(6)).status,403);
+   accepted=true;
+   const locker=await pool.connect();
+   try{
+    await locker.query('BEGIN');
+    await locker.query('SELECT id FROM qa_csa_lease.play_sessions WHERE id=$1 FOR UPDATE',[id(6)]);
+    assert.deepEqual(await (await call(6)).json(),{active:true,expires:near});
+   }finally{await locker.query('ROLLBACK');locker.release();}
+   assert.equal((await row(id(6))).expires,String(near));
+   assert.deepEqual((await pool.query('SELECT * FROM qa_native_lease.wallets ORDER BY id')).rows,
+    [{id:'other',balance:'10000'},{id:'player',balance:'1234500'}]);
   });
  }finally{await pool.query('DROP SCHEMA IF EXISTS qa_csa_lease CASCADE;DROP SCHEMA IF EXISTS qa_native_lease CASCADE');await pool.end();}
 });

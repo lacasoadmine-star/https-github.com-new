@@ -52,6 +52,40 @@ test('a balance request arriving after a credit cannot read an older running sna
  assert.equal((await (await first).json()).balance,100);
  assert.equal((await (await second).json()).balance,150);
 });
+test('ended grants leave healthy callbacks isolated without replacing original settlement or sharing another player’s balance',async()=>{
+ const retiredQueue=createFairBalanceQueue({concurrency:1}),movementQueue=createFairBalanceQueue({concurrency:2});
+ const held=deferred(),retiredStarted=deferred(),firstStarted=deferred(),releaseFirst=deferred();
+ const observed=[],resolutions=[],started=[];
+ const app=withBalanceSnapshots({async fetch(request){
+  const body=await request.json();
+  started.push(body.player_id);
+  if(body.player_id==='old'&&body.type==='credit'){retiredStarted.resolve();await held.promise;}
+  if(body.player_id==='active-one'&&body.type==='debit'){firstStarted.resolve();await releaseFirst.promise;}
+  return Response.json({status:'OK',balance:body.player_id==='other'?2750:12345});
+ }},{pool,env,queue:createFairBalanceQueue({concurrency:2}),movementPool:pool,movementQueue,retiredPool:pool,retiredQueue,
+  resolveAffinity:async id=>{resolutions.push(id);return {key:id==='other'?'player:other':'player:same',ended:id==='old'};},
+  onRetired:type=>observed.push(type)});
+ const request=(player,type='balance',signature)=>signed(JSON.stringify({
+  type,player_id:player,currency:'ETB',...(type==='balance'?{}:{amount:5000,transaction_id:player,rollback:player==='old'}),
+ }),signature);
+ await app.fetch(request('forged','balance','0'.repeat(64)));
+ assert.deepEqual(resolutions,[]);
+ assert.deepEqual(await(await app.fetch(request('old'))).json(),{status:'ERROR'});
+ assert.deepEqual(started,['forged']);
+ const retired=app.fetch(request('old','credit'));
+ const first=app.fetch(request('active-one','debit'));
+ const results=[];
+ try{
+  await Promise.all([retiredStarted.promise,firstStarted.promise]);
+  results.push(app.fetch(request('active-two','debit')));
+  assert.deepEqual(await(await app.fetch(request('other','debit'))).json(),{status:'OK',balance:2750});
+  assert.deepEqual(await(await app.fetch(request('other'))).json(),{status:'OK',balance:2750});
+  assert(!started.includes('active-two'));
+  assert.deepEqual(observed,['balance','credit']);
+ }finally{releaseFirst.resolve();held.resolve();}
+ assert.deepEqual(await Promise.all([retired,first,...results].map(async reply=>await(await reply).json())),
+  Array(3).fill({status:'OK',balance:12345}));
+});
 test('callback measurements report only aggregated verified operation categories',async()=>{
  const notes=[],timing=createWalletCallbackTiming({log:event=>notes.push(event)});
  const app=withBalanceSnapshots({async fetch(){return Response.json({status:'OK',balance:120});}},
