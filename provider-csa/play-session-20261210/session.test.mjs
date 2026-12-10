@@ -52,6 +52,10 @@ test('a transient or malformed lease response never reports an expired session o
     const start=await f.play();
     assert.match(start.headers.get('server-timing'),/^etb-launch;dur=\d+, studio-session;dur=\d+$/);
     const cookie=auth+'; '+start.headers.getSetCookie().map(h=>h.split(';')[0]).join('; ');
+    reply=Response.json({active:true,expires:Date.now()+3600000});
+    const verified=await f.runtime.dispatchFetch(origin+gamePath,{headers:{cookie,accept:'text/html'},redirect:'manual'});
+    assert.equal(verified.status,200);
+    assert.match(await verified.text(),/data-session-checked="true"/);
     for(const [upstream,data,want] of [[503,{},503],[200,{},503],[200,{active:false},410]]){
       reply=Response.json(data,{status:upstream});
       const r=await f.runtime.dispatchFetch(origin+gamePath,{headers:{cookie,accept:'text/html'},redirect:'manual'});

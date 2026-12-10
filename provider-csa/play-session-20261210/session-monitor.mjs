@@ -1,5 +1,5 @@
 import {installGameBack} from '/csa-assets-r3/play-navigation-v2.mjs?v=play-document-20261209-r1';
-import {createGameHeartbeat} from '/csa-assets-r3/play-heartbeat-v3.mjs?v=session-20261210';
+import {createGameHeartbeat} from '/csa-assets-r3/play-heartbeat-v3.mjs?v=session-20261210-checked';
 try{sessionStorage.removeItem('nextwin:pending-play:v1');}catch{}
 const id = document.body.dataset.playId;
 const exit = document.getElementById('exit');
@@ -99,6 +99,6 @@ window.addEventListener('message', event => {
   frame.remove();
   show('Select Resume game to reconnect.', true);
 });
-heartbeatClock.start();
+heartbeatClock.start({verified:document.body.dataset.sessionChecked==='true'});
 
 installGameBack({id,frame,exit,requestEnd:()=>requestSession('end',true),onClose(){closed=true;closing=true;heartbeatClock.stop();frame.inert=true;frame.remove();}});

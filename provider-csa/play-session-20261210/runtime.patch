@@ -96,7 +96,8 @@
 +     if(!check.ok)return playFailure(lease?.error||(check.status===410?'PLAY_SESSION_EXPIRED':'PLAY_CHECK_UNAVAILABLE'),check.status);
 +     if(lease?.active===false)return playFailure('PLAY_SESSION_EXPIRED',410);
 +     if(lease?.active!==true)return playFailure('PLAY_CHECK_UNAVAILABLE',503);
-      const response=playShell({url:receipt.launch_url,id:receipt.play_id,title:receipt.game_name});
+-     const response=playShell({url:receipt.launch_url,id:receipt.play_id,title:receipt.game_name});
++     const response=playShell({url:receipt.launch_url,id:receipt.play_id,title:receipt.game_name,serverChecked:true});
 -     const cookie=await sealPlayReceipt(request,env,receipt,{expires:lease.expires});if(cookie)response.headers.append('set-cookie',cookie);
 +     const cookie=await renewReceipt(request,env,receipt,lease.expires);if(cookie)response.headers.append('set-cookie',cookie);
       return response;
@@ -181,11 +182,12 @@
 --- play-shell.mjs
 +++ play-shell.mjs
 @@ -2,7 +2,7 @@
- export function playShell({url,id,title}){
+-export function playShell({url,id,title}){
++export function playShell({url,id,title,serverChecked=false}){
   if(!/^[0-9a-f-]{36}$/.test(id))throw Error('INVALID_PLAY_ID');
   const studioOrigin = new URL(url).origin;
 - return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="' + escape(studioOrigin) + '"><title>' + escape(title) + ' · Superwinnbet</title><link rel="stylesheet" href="/csa-assets-r3/play-session.css?v=unified-back-20261206-r8"><script type=\"module\" src=\"/player-v236/presence.63ed199a80b6c700.mjs\"></script><script type="module" src="/csa-assets-r3/play-session-navigation-v2.mjs?v=play-document-20261209-r1"></script><script type="module" src="/csa-assets-r3/play-recover.mjs?v=unified-back-20261206-r8"></script></head><body data-play-id="'+escape(id)+'"><header><a id="exit" href="/?view=games" aria-label="Exit game">← Games</a><span>'+escape(title)+'</span></header><main><iframe title="'+escape(title)+'" src="'+escape(url)+'" allow="autoplay; fullscreen" referrerpolicy="no-referrer" allowfullscreen></iframe></main><p id="connection" role="status" hidden>Reconnecting to the game…</p><button id="retry-play" type="button" hidden>Resume game</button></body></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https:; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
-+ return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="' + escape(studioOrigin) + '"><title>' + escape(title) + ' · Superwinnbet</title><link rel="stylesheet" href="/csa-assets-r3/play-session.css?v=unified-back-20261206-r8"><script type=\"module\" src=\"/player-v236/presence.63ed199a80b6c700.mjs\"></script><script type="module" src="/csa-assets-r3/play-session-v3.mjs?v=session-20261210-timing-1"></script><script type="module" src="/csa-assets-r3/play-recover.mjs?v=unified-back-20261206-r8"></script></head><body data-play-id="'+escape(id)+'"><header><a id="exit" href="/?view=games" aria-label="Exit game">← Games</a><span>'+escape(title)+'</span></header><main><iframe title="'+escape(title)+'" src="'+escape(url)+'" allow="autoplay; fullscreen" referrerpolicy="no-referrer" allowfullscreen></iframe></main><p id="connection" role="status" hidden>Reconnecting to the game…</p><button id="retry-play" type="button" hidden>Resume game</button></body></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https:; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
++ return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="' + escape(studioOrigin) + '"><title>' + escape(title) + ' · Superwinnbet</title><link rel="stylesheet" href="/csa-assets-r3/play-session.css?v=unified-back-20261206-r8"><script type=\"module\" src=\"/player-v236/presence.63ed199a80b6c700.mjs\"></script><script type="module" src="/csa-assets-r3/play-session-v3.mjs?v=session-20261210-checked"></script><script type="module" src="/csa-assets-r3/play-recover.mjs?v=unified-back-20261206-r8"></script></head><body data-play-id="'+escape(id)+'"'+(serverChecked?' data-session-checked="true"':'')+'><header><a id="exit" href="/?view=games" aria-label="Exit game">← Games</a><span>'+escape(title)+'</span></header><main><iframe title="'+escape(title)+'" src="'+escape(url)+'" allow="autoplay; fullscreen" referrerpolicy="no-referrer" allowfullscreen></iframe></main><p id="connection" role="status" hidden>Reconnecting to the game…</p><button id="retry-play" type="button" hidden>Resume game</button></body></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https:; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
  }
  export function playFailure(code,status=503){
   try{
@@ -346,3 +348,19 @@
   }
   async reservePlayerProbe(){if(!this.guard)this.guard=new RequestGuardCoordinator(this.ctx,this.env);return this.guard.reservePlayerProbe();}
   async alarm(){await this.ctx.storage.deleteAll();this.guard=null;}
+--- round-history.mjs
++++ round-history.mjs
+@@ -1,10 +1,10 @@
+ import {WorkerEntrypoint} from 'cloudflare:workers';
+ import {providerRequest} from './api.mjs';
+ export class RoundHistory extends WorkerEntrypoint{
+- async read({accountId,playerId,offset=0}){
+-  if(accountId!==this.env.CSA_KEY_ID||typeof playerId!=='string'||!/^[A-Za-z0-9_.@-]{1,64}$/.test(playerId)||!Number.isSafeInteger(offset)||offset<0||offset>100000)throw Error('INVALID_ROUND_SCOPE');
++ async read({accountId,playerId,offset=0,includeStart=false}){
++  if(typeof includeStart!=='boolean'||accountId!==this.env.CSA_KEY_ID||typeof playerId!=='string'||!/^[A-Za-z0-9_.@-]{1,64}$/.test(playerId)||!Number.isSafeInteger(offset)||offset<0||offset>100000)throw Error('INVALID_ROUND_SCOPE');
+   const data=await providerRequest(this.env,'GET','/v1/players/'+encodeURIComponent(playerId)+'/rounds?currency=ETB&limit=10&offset='+offset);
+   if(data.player_id!==playerId||!Array.isArray(data.rounds)||data.rounds.length>10||!Number.isSafeInteger(data.total)||data.total<0)throw Error('ROUND_HISTORY_INVALID');
+-  return{total:data.total,rounds:data.rounds.map(r=>({round_id:r.round_id,game_id:r.game_id,currency:r.currency,bet:r.bet,win:r.win,rolled_back:r.rolled_back,ended_at:r.settled_at||r.ended_at,confirmed:['SETTLED','COMPLETED'].includes(String(r.status||r.state||'').toUpperCase())&&(r.payout_settled===true||['SETTLED','COMPLETED'].includes(String(r.payout_status||'').toUpperCase()))&&(r.disputed===false||r.dispute_status==='NONE')}))};
++  return{total:data.total,rounds:data.rounds.map(r=>({round_id:r.round_id,game_id:r.game_id,currency:r.currency,bet:r.bet,win:r.win,rolled_back:r.rolled_back,...(includeStart?{started_at:r.started_at}:{}),ended_at:r.settled_at||r.ended_at,confirmed:['SETTLED','COMPLETED'].includes(String(r.status||r.state||'').toUpperCase())&&(r.payout_settled===true||['SETTLED','COMPLETED'].includes(String(r.payout_status||'').toUpperCase()))&&(r.disputed===false||r.dispute_status==='NONE')}))};
+  }
+ }
