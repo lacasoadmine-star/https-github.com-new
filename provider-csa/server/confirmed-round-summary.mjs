@@ -68,6 +68,7 @@ export function summarizeConfirmedRounds(pages, {playerId, asOf = Date.now()} = 
   const cutoff = asOf - weekMs;
   return {
     windows:windows.map(size => ({size, complete:rows.length >= size || rows.length === total, ...outcomes(rows.slice(0,size))})),
+    benchmark:{size:1500, winRate:0.04, lossRate:0.96, wins:60, losses:1440},
     lastSevenDays:{
       complete:rows.length === total && rows.every(row => Number.isFinite(row.ended)),
       ...outcomes(rows.filter(row => row.ended >= cutoff))

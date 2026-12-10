@@ -22,8 +22,15 @@ test('reports actual net wins and losses in 20, 40, 1000 and 1500 round windows'
     [20,2,18,3],[40,4,36,5],[1000,95,905,96],[1500,95,1405,96]
   ]);
   assert.equal(report.windows[2].winRate,0.095);
+  assert.deepEqual(report.benchmark,{size:1500,winRate:0.04,lossRate:0.96,wins:60,losses:1440});
   assert.equal(report.windows[2].longestLossStreak,59);
   assert.equal(report.lastSevenDays.wins,95);
+});
+
+test('the 1500-round example reports 60 and 1440 only when those are the observed results', () => {
+  const rounds = Array.from({length:1500},(_,i)=>row(i,{win:i%25===0 ? 6000 : 0}));
+  const {windows:[,,,last]} = summarizeConfirmedRounds(pages(rounds),{playerId,asOf});
+  assert.deepEqual([last.wins,last.losses,last.winRate],[60,1440,0.04]);
 });
 
 test('seven-day reporting excludes old rounds and does not count provisional or voided outcomes as losses', () => {

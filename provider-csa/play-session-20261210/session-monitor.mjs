@@ -6,6 +6,8 @@ const exit = document.getElementById('exit');
 const status = document.getElementById('connection');
 const resume = document.getElementById('retry-play');
 const frame = document.querySelector('iframe');
+// A document load marks the browser handoff. The studio controls game readiness.
+frame?.addEventListener?.('load', () => performance.mark?.('studio-document-loaded'), {once:true});
 
 let pageActive = true;
 let closing = false;

@@ -50,6 +50,7 @@ test('a transient or malformed lease response never reports an expired session o
   const f=await playFixture({heartbeatReply:()=>reply});
   try{
     const start=await f.play();
+    assert.match(start.headers.get('server-timing'),/^etb-launch;dur=\d+, studio-session;dur=\d+$/);
     const cookie=auth+'; '+start.headers.getSetCookie().map(h=>h.split(';')[0]).join('; ');
     for(const [upstream,data,want] of [[503,{},503],[200,{},503],[200,{active:false},410]]){
       reply=Response.json(data,{status:upstream});
