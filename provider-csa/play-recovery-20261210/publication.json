@@ -1,0 +1,136 @@
+{
+  "publishedAt": "2026-12-10T01:55:03.132058Z",
+  "playerUrl": "https://superwinn.net/",
+  "worker": "superwin-studio-provider",
+  "version": 138,
+  "versionId": "ce67159d-2ea7-4f5e-b633-bf7d054fb269",
+  "deployment": "e7351dd0-6a63-46fc-b8c2-f9c57dda2604",
+  "percentage": 100,
+  "sourceCommit": "9e49dcf58b14b9a0483fe53eb41d6e154ae1a37b",
+  "ci": {
+    "run": 48451843197,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "immutableReadback": {
+    "version": "ce67159d-2ea7-4f5e-b633-bf7d054fb269",
+    "modules": 37,
+    "moduleMismatch": [],
+    "runtimeExact": true,
+    "bindingsExact": true
+  },
+  "topology": {
+    "routes": 28,
+    "routesExact": true,
+    "otherWorkersExact": true
+  },
+  "live": {
+    "checks": [
+      {
+        "site": "https://superwinn.net/",
+        "width": 320,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "whiteFailure": false,
+        "addedDepositTerms": false,
+        "openDialogs": 0,
+        "notices": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://superwinn.net/",
+        "width": 390,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "whiteFailure": false,
+        "addedDepositTerms": false,
+        "openDialogs": 0,
+        "notices": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://superwinn.net/",
+        "width": 1280,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "whiteFailure": false,
+        "addedDepositTerms": false,
+        "openDialogs": 0,
+        "notices": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://agentsystem.superwinn.net/",
+        "width": 320,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "whiteFailure": false,
+        "addedDepositTerms": false,
+        "openDialogs": 0,
+        "notices": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://agentsystem.superwinn.net/",
+        "width": 390,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "whiteFailure": false,
+        "addedDepositTerms": false,
+        "openDialogs": 0,
+        "notices": 0,
+        "pageErrors": 0
+      },
+      {
+        "site": "https://agentsystem.superwinn.net/",
+        "width": 1280,
+        "status": 200,
+        "roots": 1,
+        "overflow": false,
+        "undefinedText": false,
+        "whiteFailure": false,
+        "addedDepositTerms": false,
+        "openDialogs": 0,
+        "notices": 0,
+        "pageErrors": 0
+      }
+    ],
+    "probes": {
+      "assetStatus": 200,
+      "assetIsExpected": true,
+      "walletHealthStatus": 200
+    },
+    "productionFinancialWrites": 0
+  },
+  "additionalCompletedChecks": {
+    "sameOriginScriptAllowedByCsp": true,
+    "guestPlayStatus": 303,
+    "originalLoginContinuation": true,
+    "guestNoticeCookieSet": false
+  },
+  "preserved": {
+    "railwayDeployments": true,
+    "originalWalletAndLedger": true,
+    "ownerAgentAccess": true,
+    "withdrawnPaymentPolicyRemainsDisabled": true,
+    "providerResults": true,
+    "automaticLaunchPostRetries": false
+  },
+  "limits": {
+    "providerGateway502Repaired": false,
+    "everyPaidTitleRenderingVerified": false,
+    "mixed20000PaidPlayersVerified": false,
+    "productionFinancialTestPerformed": false
+  },
+  "latestUserDirection": "Use the existing single official API; no additional testing requested. Stop new checks and finish persistence."
+}

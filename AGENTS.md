@@ -1,4 +1,14 @@
-# Current LIVE payment/access restoration — 10 December 2026
+# Current LIVE Play document recovery — 10 December 2026
+
+Provider138 ce67159d-2ea7-4f5e-b633-bf7d054fb269 is active100% through e7351dd0-6a63-46fc-b8c2-f9c57dda2604 at01:55:03UTC, source9e49dcf58b14b9a0483fe53eb41d6e154ae1a37b after CI48451843197 SUCCESS. Authoritative record: provider-csa/play-recovery-20261210/HANDOFF.md, source-verification.json and publication.json. Keep all35 Provider136 modules exact; deploy them plus two flat new modules, main recovery-entry.mjs. All37 hashes,16 bindings, SQLite exports/runtime,28 routes and the other3 Worker deployments were read back exact. No Railway or financial runtime deployment was needed. Preserve every payment/access restoration below and its policy suspension; no new gates or Owner/Agent changes.
+
+Only an actual failed top-level owned HTML Game unavailable document returns303 to the original Games lobby with a signed60-second, login/origin-bound in-flow notice. Original provider errors remain logged, no POST is retried, no fake/demo launch is substituted. JSON/API errors, successful games, original Login and expired/ended grant handling stay authoritative. Original cookies remain; only the dedicated notice cookie is cleared. Explicit frames/XHR/prefetch are excluded, avoiding nested lobbies.9 focused actualWorkers/Node and3 Chromium viewport checks pass;6 live guest layouts, own script200/CSP and original guest Login303 pass. Backend9/all3 builds and full source CI pass. These are not paid-title verification.
+
+Fresh official signed read-only checks confirm account active/defaultETB/positivecredit, ETB enabled with2minorunits,62studios,914KA Gaming titles including45916 and70SmartSoft titles. Organic KA45916 still receives non-JSON16-byteHTTP502 from the single official POST/v1/sessions; this external gateway has not been repaired. No documented alternate real-money endpoint is available. Do not claim every paid title or20000 simultaneous paid Players. Money audit proves original transaction idempotency and ETB handling, not final win probability; no duplicate-credit defect was established. Keep official valid wins, no forced4%/96% or retroactive payout caps. Latest user says use the existing single API and stop additional testing; finish persistence, do not start further checks or unrelated changes.
+
+---
+
+# Prior LIVE payment/access restoration — 10 December 2026
 
 The latest user direction withdraws the new payment-scope release and prioritizes the previously working Owner/Agent access, deposits, withdrawals and original Play. Authoritative record: `provider-csa/incident-restore-20261210/HANDOFF.md` and `verification.json`. The three payment-scope commits are reverted in the current source. Do not re-enable their Player terms gate, two-Agent gate, new address restrictions or90% withdrawal eligibility policy. Preserve the existing core Owner tools, all Agent workspaces, native Player Login/Register, canonical ETB wallets and ledger, original provider outcomes and one Player dashboard at https://superwinn.net/.
 
