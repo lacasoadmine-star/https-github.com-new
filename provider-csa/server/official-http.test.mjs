@@ -56,6 +56,20 @@ try{await test('official callbacks: actual Express HTTP and PostgreSQL transacti
  await check('twenty concurrent duplicate callbacks move money exactly once',async()=>{
   const r=await Promise.all(Array.from({length:20},()=>send('debit',body('debit','same',200))));assert(r.every(x=>x.status===200));assert.equal(await funds(),9800);assert.deepEqual(await counts(),{receipts:1,ledger:1,transfers:1});
  });
+ await check('a 50 ETB bet and its provider payout each post once across retries',async()=>{
+  const bet=body('debit','fifty-etb-bet',5000);
+  const repeats=await Promise.all([send('debit',bet),send('debit',bet)]);
+  for(const response of repeats)assert.equal((await response.json()).balance,5000);
+  const changed=await send('debit',{...bet,amount:5100});
+  assert.equal(changed.status,409);
+  const win=body('credit','fifty-etb-result',1700);
+  const payouts=await Promise.all([send('credit',win),send('credit',win)]);
+  for(const response of payouts)assert.equal((await response.json()).balance,6700);
+  const replay=await send('debit',bet);
+  assert.equal((await replay.json()).balance,6700);
+  assert.equal(await funds(),6700);
+  assert.deepEqual(await counts(),{receipts:2,ledger:2,transfers:2});
+ });
  await check('distinct concurrent debits never overspend or create a negative balance',async()=>{
   const r=await Promise.all(Array.from({length:20},(_,i)=>send('debit',body('debit','bet-'+i,1000))));assert.equal(r.filter(x=>x.status===200).length,10);assert.equal(r.filter(x=>x.status===409).length,10);assert.equal(await funds(),0);assert.deepEqual(await counts(),{receipts:20,ledger:20,transfers:10});
  });
