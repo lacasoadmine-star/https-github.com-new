@@ -41,11 +41,14 @@ main=change(main,"category:String(game.category||'slots').slice(0,50),accountPat
 main=change(main,"group:'all',status:'available',symbols","group:'all',status:ready?'available':'unavailable',symbols");
 main=change(main,"if(game.studio==='smartsoft')menuGames.set(game.title.toLowerCase(),game.accountPath)","if(game.studio==='smartsoft'&&game.status==='available')menuGames.set(game.title.toLowerCase(),game.playPath)");
 main=change(main,"play.href=g.accountPath;","play.href=g.playPath;");
+main=change(main,`const firstPageAt=Date.now(),firstPage=location.pathname==='/'?fetch('/api/csa/lobby?offset=0&filter=all',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(20000)}).then(async response=>{if(!response.ok)throw Error('CATALOGUE_UNAVAILABLE');return pageData(await response.json());}):null;`,
+  `const firstPage=firstPageResponse?.then(async response=>{if(!response.ok)throw Error('CATALOGUE_UNAVAILABLE');return pageData(await response.json());});`);
+main="import {firstPageAt,firstPageResponse} from '/csa-assets-r3/catalogue-first-page.mjs?v=1';\n"+main;
 updated['dashboard-catalogue.mjs']={...dashboard,body:main};
 updated['catalogue-directory.css']={type:'text/css; charset=utf-8',body:await readFile(new URL('directory.css',import.meta.url),'utf8')};
 // Older catalogue documents can finish loading their stylesheet during rollout.
 updated['catalogue-demo.css']=updated['catalogue-directory.css'];
-for(const [name,file] of [['catalogue-play.mjs','catalogue-controls.mjs'],['catalogue-directory.mjs','directory-client.mjs'],['play-session-v3.mjs','session-monitor.mjs'],['play-heartbeat-v3.mjs','../game-session/heartbeat.mjs']]){
+for(const [name,file] of [['catalogue-play.mjs','catalogue-controls.mjs'],['catalogue-first-page.mjs','catalogue-first-page.mjs'],['catalogue-directory.mjs','directory-client.mjs'],['play-session-v3.mjs','session-monitor.mjs'],['play-heartbeat-v3.mjs','../game-session/heartbeat.mjs']]){
   if(Object.hasOwn(updated,name))throw Error('Asset already exists: '+name);
   updated[name]={type:assets['play-session-navigation-v2.mjs'].type,body:await readFile(new URL(file,import.meta.url),'utf8')};
 }
