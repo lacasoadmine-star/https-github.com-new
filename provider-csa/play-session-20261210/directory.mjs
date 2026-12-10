@@ -1,4 +1,4 @@
-import {readCatalogue, officialGamePath} from './catalogue.mjs';
+import {readCatalogue, officialGamePath, findOfficialGame} from './catalogue.mjs';
 
 const archiveKey='csa/catalog-before-19273ad-20261209';
 const archives=new WeakMap();
@@ -14,8 +14,9 @@ function archivedGames(binding){
     pending=binding.get(archiveKey,{type:'json'}).then(snapshot=>{
       if(snapshot?.games?.length!==11913)throw Error('Incomplete historical catalogue');
       const games=snapshot.games.map(g=>({id:g.game_id,title:g.name.trim(),studio:g.studio_name||g.studio}));
-      if(new Set(games.map(g=>g.id)).size!==games.length||games.some(g=>!/^[a-z0-9_-]{1,64}$/.test(g.id)||!g.title))throw Error('Invalid historical catalogue');
-      return games;
+      const byId=new Map(games.map(g=>[g.id,g]));
+      if(byId.size!==games.length||games.some(g=>!/^[a-z0-9_-]{1,64}$/.test(g.id)||!g.title))throw Error('Invalid historical catalogue');
+      return {games,byId};
     }).catch(error=>{archives.delete(binding);throw error;});
     archives.set(binding,pending);
   }
@@ -31,9 +32,13 @@ export function directoryRows(snapshot,archive){
   });
 }
 
+export function gameEntryRedirect(origin,id){
+  return new Response(null,{status:303,headers:{location:origin+path+'?id='+encodeURIComponent(id),'cache-control':'private, no-store','referrer-policy':'same-origin'}});
+}
+
 function csv(rows){
-  const data=rows.map(g=>[g.id,g.title,g.studio,g.play?'Available':'Unavailable',g.play].map(csvCell).join(','));
-  return ['Game ID,Game,Studio,Status,Play path',...data,''].join('\r\n');
+  const data=rows.map(g=>[g.id,g.title,g.studio,g.play?'Available':'Unavailable','https://superwinn.net'+officialGamePath(g.id),g.play].map(csvCell).join(','));
+  return ['Game ID,Game,Studio,Status,Game URL,Play path',...data,''].join('\r\n');
 }
 function directoryHtml(rows,url,updated){
   const q=(url.searchParams.get('q')||'').slice(0,100);
@@ -47,7 +52,7 @@ function directoryHtml(rows,url,updated){
   const page=Math.max(1,Math.min(pages,Number.isSafeInteger(raw)?raw:1));
   const href=n=>escapeHtml(path+'?'+new URLSearchParams({q,status,page:String(n)}));
   const records=filtered.slice((page-1)*pageSize,page*pageSize).map(g=>
-    '<li><div><strong>'+escapeHtml(g.title)+'</strong><small>'+escapeHtml(g.studio)+' · '+escapeHtml(g.id)+'</small></div>'+
+    '<li><div><strong><a href="'+escapeHtml(officialGamePath(g.id))+'">'+escapeHtml(g.title)+'</a></strong><small>'+escapeHtml(g.studio)+' · '+escapeHtml(g.id)+'</small></div>'+
     (g.play?'<a data-play href="'+escapeHtml(g.play)+'">Play</a>':'<span>Unavailable</span>')+'</li>').join('');
   const opts=[['all','All'],['available','Available'],['unavailable','Unavailable']].map(([v,label])=>
     '<option value="'+v+'"'+(status===v?' selected':'')+'>'+label+'</option>').join('');
@@ -55,14 +60,31 @@ function directoryHtml(rows,url,updated){
     (filtered.length?'':'<p>No matching games.</p>')+'<nav>'+(page>1?'<a href="'+href(page-1)+'">Previous</a>':'')+'<span>Page '+page+' of '+pages+'</span>'+(page<pages?'<a href="'+href(page+1)+'">Next</a>':'')+'</nav></main></body></html>';
 }
 
+function detailHtml(row){
+  const action=row.play?'<a data-play href="'+escapeHtml(row.play)+'">Play</a>':'<p>Currently unavailable from the game provider.</p>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(row.title)+'</title><link rel="stylesheet" href="/csa-assets-r3/catalogue-directory.css?v=20261210"><script type="module" src="/csa-assets-r3/catalogue-directory.mjs?v=20261210"></script></head><body><main><a href="/?view=games">← Games</a><h1>'+escapeHtml(row.title)+'</h1><p>'+escapeHtml(row.studio)+' · '+escapeHtml(row.id)+'</p>'+action+'</main></body></html>';
+}
+
 export async function directoryResponse(request,env){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{allow:'GET, HEAD'}});
   try{
-    const [snapshot,archive]=await Promise.all([readCatalogue(env),archivedGames(env.SSG_OFFICIAL_REFERENCES)]);
-    let rows=directories.get(snapshot);
-    if(!rows){rows=directoryRows(snapshot,archive);directories.set(snapshot,rows);}
     const url=new URL(request.url),download=url.searchParams.get('format')==='csv';
+    const id=url.searchParams.get('id');
+    if(id!==null&&!/^[a-z0-9_-]{1,64}$/.test(id))return new Response('Unknown game.',{status:404});
+    const snapshot=await readCatalogue(env);
     const headers={'content-type':download?'text/csv; charset=utf-8':'text/html; charset=utf-8','cache-control':'public, max-age=30','x-content-type-options':'nosniff','referrer-policy':'same-origin','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'"};
+    if(id!==null){
+      const game=findOfficialGame(snapshot,id);
+      const row=game?{id,title:game.name.trim(),studio:game.studio_name||game.studio,play:officialGamePath(id)}:
+        (await archivedGames(env.SSG_OFFICIAL_REFERENCES)).byId.get(id);
+      if(!row)return new Response('Unknown game.',{status:404,headers:{'cache-control':'no-store'}});
+      headers['content-type']='text/html; charset=utf-8';
+      return new Response(request.method==='HEAD'?null:detailHtml(row),{headers});
+    }
+    const archive=await archivedGames(env.SSG_OFFICIAL_REFERENCES);
+    let directory=directories.get(archive);
+    if(directory?.snapshot!==snapshot){directory={snapshot,rows:directoryRows(snapshot,archive.games)};directories.set(archive,directory);}
+    const rows=directory.rows;
     if(download)headers['content-disposition']='attachment; filename="nextwin-game-catalogue.csv"';
     return new Response(request.method==='HEAD'?null:download?csv(rows):directoryHtml(rows,url,snapshot.updated_at),{headers});
   }catch{return new Response('Game catalogue temporarily unavailable.',{status:503,headers:{'cache-control':'no-store'}});}

@@ -4,7 +4,7 @@
  import {supportLogos} from './support-logos.mjs';
  import {patchDepositUi} from './deposit-ui-patch.mjs';
  const mobileCss='.player-support{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}.player-support .nextwin-support-contact{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 10px;color:inherit;text-decoration:none}.nextwin-support-contact img{flex:0 0 32px;width:32px;height:32px;border-radius:50%;object-fit:cover}.player-support .nextwin-support-contact:focus-visible{outline:2px solid #2aabee;outline-offset:3px}html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}button,a,input,textarea,select{touch-action:manipulation}input,textarea,select{font-size:16px!important}.payment-page{min-width:0}.nextwin-sms-deposit form{display:grid;gap:16px}.nextwin-sms-deposit label{display:grid;gap:8px}.nextwin-sms-deposit input,.nextwin-sms-deposit textarea{box-sizing:border-box;width:100%;min-height:44px}.deposit-receiving-account{font-size:24px;display:block;overflow-wrap:anywhere}';
-+import {directoryResponse} from './directory.mjs';
++import {directoryResponse,gameEntryRedirect} from './directory.mjs';
  import {providerRequest,ProviderError,launchUrl} from './api.mjs';
  import {coalesceLaunch} from './launch-coalescing.mjs';
  import {playContext,walletReadiness} from './play-context.mjs';
@@ -49,7 +49,12 @@
     }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
    }
    if(path==='/_csa/patch-app'&&request.method==='POST'){
-@@ -145,7 +151,9 @@
+@@ -141,11 +147,13 @@
+      if(choice!=='mode=real')return playFailure('REAL_PLAY_REQUIRED',400);
+     }else if(!playId||!/^[0-9a-f-]{36}$/.test(playId)){
+      const receipt=await readPlayReceipt(request,env,id);
+-     if(!receipt)return Response.redirect(url.origin+'/?view=games',303);
++     if(!receipt)return gameEntryRedirect(url.origin,id);
       // The original authenticated heartbeat rejects expired/ended/revoked or
       // foreign grants. Reload never creates/opens/replays a provider session.
       const check=await playAction(request,env,{action:'heartbeat',id:receipt.play_id}),lease=await check.json();
@@ -60,6 +65,14 @@
       const response=playShell({url:receipt.launch_url,id:receipt.play_id,title:receipt.game_name});
       const cookie=await sealPlayReceipt(request,env,receipt,{expires:lease.expires});if(cookie)response.headers.append('set-cookie',cookie);
       return response;
+@@ -163,6 +171,7 @@
+     }
+     if(result.status===410)return playFailure('PLAY_SESSION_EXPIRED',410);
+     launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
++    if(result.status===404&&launchProblem==='GAME_NOT_FOUND')return gameEntryRedirect(url.origin,id);
+     if(result.status===401&&['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(launchProblem)){
+       const destination=new URL('/',url.origin);
+       destination.searchParams.set('view','games');
 --- play-shell.mjs
 +++ play-shell.mjs
 @@ -2,7 +2,7 @@

@@ -45,8 +45,11 @@ test('complete directory and CSV retain all 11,913 IDs and restrict Play to the 
   assert.equal((available.match(/<a data-play/g)||[]).length,20);assert.match(available,/Page 1 of 1/);
   const file=await get('?format=csv');assert.match(file.headers.get('content-disposition'),/attachment/);
   const csv=await file.text();assert.match(csv,/"'=Retired ""game"" <b>"/);
-  assert.equal((csv.match(/,"Unavailable",""/g)||[]).length,11893);
-  assert.equal((csv.match(/,"Available","\/games\/csa_/g)||[]).length,20);
+  assert.equal((csv.match(/,"Unavailable","https:\/\/superwinn\.net\/games\/csa_[a-z0-9_-]+",""/g)||[]).length,11893);
+  assert.equal((csv.match(/,"Available","https:\/\/superwinn\.net\/games\/csa_[a-z0-9_-]+","\/games\/csa_/g)||[]).length,20);
+  const active=await get('?id='+enabled.games[0].game_id),inactive=await get('?id='+archived.games[0].game_id);
+  assert.match(await active.text(),/<a data-play/);assert.equal(inactive.status,200);assert.doesNotMatch(await inactive.text(),/<a data-play/);
+  assert.equal((await get('?id=unknown-id')).status,404);
   assert.equal(reads,2);
   const bad={SSG_OFFICIAL_REFERENCES:{get:async k=>k==='csa/catalog-v1'?enabled:{games:[]}}};
   assert.equal((await directoryResponse(new Request(url),bad)).status,503);

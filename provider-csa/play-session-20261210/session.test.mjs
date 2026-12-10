@@ -61,3 +61,12 @@ test('a transient or malformed lease response never reports an expired session o
     assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,1);
   }finally{await f.runtime.dispose();}
 });
+
+test('old game bookmarks retain the original game ID without minting a session on GET',async()=>{
+  const f=await playFixture();try{
+    const r=await f.runtime.dispatchFetch(origin+gamePath,{redirect:'manual',headers:{accept:'text/html'}});
+    const target=new URL(r.headers.get('location'));assert.equal(r.status,303);assert.equal(target.searchParams.get('id'),'fixture');
+    const entry=await f.runtime.dispatchFetch(target.href);assert.equal(entry.status,200);assert.match(await entry.text(),/data-play href="\/games\/csa_fixture"/);
+    assert.equal(f.calls.filter(c=>c.action==='create'||c.path==='/v1/sessions').length,0);
+  }finally{await f.runtime.dispose();}
+});
