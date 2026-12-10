@@ -1,0 +1,27 @@
+name: Play routing from restored v146
+on:
+  push:
+    branches: ['fix/play-routing-v146-20261210']
+    paths:
+      - 'provider-csa/play-routing-20261210/worker/**'
+      - 'provider-csa/play-routing-20261210/client/**'
+      - 'provider-csa/play-routing-20261210/client-audit/**'
+      - 'provider-csa/play-routing-20261210/verify.mjs'
+      - 'provider-csa/play-routing-20261210/manifest.json'
+      - '.github/workflows/play-routing-v146-20261210.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  routing-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify retained modules and asset cache references
+        run: node provider-csa/play-routing-20261210/verify.mjs
+      - name: Test request identity, callback preservation and browser lifecycle
+        run: node --experimental-vm-modules --test provider-csa/play-routing-20261210/worker/*.test.mjs provider-csa/play-routing-20261210/client/*.test.mjs
