@@ -1,0 +1,25 @@
+# Additive Owner and Agent management — 11 December 2026
+
+The user authorizes publication of additional management in the existing Lacaso Owner dashboard. Visual references are only the two supplied videos (132.76s and24.36s) and two screenshots. No other video or reference site was used. Preserve the current Player/game services, identities, money, histories, login and original payment handlers.
+
+## Implementation
+
+- Global Owner directory with searchable, cursor-paginated Agent/Player records, original account creation, Full View, profile/address/password edits and exact-target status controls.
+- Master/Super/Sub Agent titles retain the canonical Agent role. Existing Permissions and Parent controls determine actual powers and hierarchy; selecting a title does not silently grant permissions.
+- Owner overview reports actual registrations, valid login sessions, recorded five-minute game activity, returning/regular30-day activity, pending requests and the existing settled-payout query. Valid sessions are not claimed to be live browser presence.
+- Owner history combines all Agents' EPOS transfers with bank deposit requests and withdrawals. Read tables show the latest500 records with explicit limits. Full original User Transactions stays available.
+- Payment Reviews uses the unchanged original verified-receipt approval/rejection and cash-code settlement service. Owner delegates review/withdrawal grants; Agents remain scoped by the original hierarchy/assignment. No unverified receipt approval, changed payout policy or new money engine.
+- Existing Owner credit, commission, Telebirr/CBE receiving accounts/API key, Telegram settings, account permissions, restrictions and password controls are retained and linked.
+- Targeted status/title changes authenticate the native session independently, require account confirmation and reason, lock only the chosen account, preserve idempotent audit receipts and do not write wallets/ledger or recursively alter descendants.
+
+## Deployment baseline
+
+Agent active104 `43e3d64a-1f22-430a-84ad-208cb8ca06a1` is the baseline. The general script download was uploaded105, not active104. Its37matching modules are retained; six mismatches were reconstructed from the recorded9c0c852 source and all43 hashes checked against the104 manifest. Build from reference/agent-active-104 with build-agent.mjs; do not confuse latest upload and deployment.
+
+Wallet live9718258f sourcec2f462be is the backend baseline. Add only owner-management.mjs, its import/dispatch and Docker COPY. Preserve private52/public71/loader9390, original start command, QA9, repeat-bootstrap guard, callback/play-session branches and all environment values. Never restart PostgreSQL or apply unrelated staged deletionc6a932e7. Native and Player/Provider Worker services are outside this change.
+
+## Validation and limits
+
+Real disposable PostgreSQL tests cover Owner authorization, global pagination beyond500 accounts, safe field projections, summaries, payment history,12concurrent duplicate requests, exact-target account edits, original funding/ledger contracts and repeat bootstrap under financial relation locks. Actual compiled React tests exercise profile/password/access submissions and unverified-receipt refusal. Chromium covers68views at320/390/430/1280 for Owner,Agent,guest. This is fixture evidence, not authenticated production monetary testing. No production credit, payment, account creation, wager or Telegram message was issued.
+
+Production publication and readback results are recorded separately in publication.json. A signed-in Owner session is necessary to finish live authenticated visual verification. Do not claim every account/financial action or pixel-exact video parity solely from isolated fixtures.

@@ -13,7 +13,7 @@ COPY balance-snapshot.mjs balance-diagnostics.mjs fair-balance-queue.mjs warm-ba
 COPY --chmod=0644 wallet-callback-timing.mjs ./
 COPY --chmod=0644 play-session-scope.mjs ./
 COPY wallet-lock-admission.mjs ./
-COPY owner-accounts.mjs ./
+COPY owner-accounts.mjs owner-management.mjs ./
 COPY wallet-repeat-schema.mjs wallet-repeat-install.mjs ./
 USER node
 CMD ["node","node-host.mjs"]
