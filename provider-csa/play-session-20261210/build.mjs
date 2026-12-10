@@ -19,6 +19,9 @@ for (const [name,expectedHash] of Object.entries(manifest.modules)) {
 execFileSync('patch',['--batch','--fuzz=0','-p0','-i',fileURLToPath(new URL('runtime.patch',import.meta.url))],{cwd:destination});
 await writeFile(join(destination,'directory.mjs'),await readFile(new URL('directory.mjs',import.meta.url)),{flag:'wx'});
 await writeFile(join(destination,'scoped-receipt.mjs'),await readFile(new URL('scoped-receipt.mjs',import.meta.url)),{flag:'wx'});
+for (const name of ['provider-launch-check.mjs','launch-retry.mjs']) {
+  await writeFile(join(destination,name),await readFile(new URL(name,import.meta.url)),{flag:'wx'});
+}
 const updated={...assets};
 const dashboard=assets['dashboard-r3.mjs'];
 function change(source,from,to){
@@ -44,7 +47,19 @@ main=change(main,"play.href=g.accountPath;","play.href=g.playPath;");
 main=change(main,`const firstPageAt=Date.now(),firstPage=location.pathname==='/'?fetch('/api/csa/lobby?offset=0&filter=all',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(20000)}).then(async response=>{if(!response.ok)throw Error('CATALOGUE_UNAVAILABLE');return pageData(await response.json());}):null;`,
   `const firstPage=firstPageResponse?.then(async response=>{if(!response.ok)throw Error('CATALOGUE_UNAVAILABLE');return pageData(await response.json());});`);
 main="import {firstPageAt,firstPageResponse} from '/csa-assets-r3/catalogue-first-page.mjs?v=1';\n"+main;
+main=change(main,'dashboard-live.mjs?v=live-20261209-r1','dashboard-live.mjs?v=live-20261210-quiet');
 updated['dashboard-catalogue.mjs']={...dashboard,body:main};
+const winners=assets['dashboard-live.mjs'];
+updated['dashboard-live.mjs']={...winners,body:change(winners.body,
+  "status.textContent=stored?'Updates are delayed. Showing the last recorded payouts.':'Winner updates are temporarily unavailable.';retry.hidden=false;",
+  "status.textContent=stored?.message||'';retry.hidden=true;")};
+updated['play-retry.css']={type:'text/css; charset=utf-8',body:await readFile(new URL('launch-retry.css',import.meta.url),'utf8')};
+const shellStyle=assets['play-session.css'];
+const overlayStart=shellStyle.body.indexOf('#connection{');
+if (overlayStart<0) throw Error('Original game overlay CSS not found');
+updated['play-session.css']={...shellStyle,body:shellStyle.body.slice(0,overlayStart)+
+  '#connection{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}'+
+  '#retry-play:not([hidden]){margin-inline-start:auto;flex-shrink:0;min-height:36px;padding:0 10px}'};
 updated['catalogue-directory.css']={type:'text/css; charset=utf-8',body:await readFile(new URL('directory.css',import.meta.url),'utf8')};
 // Older catalogue documents can finish loading their stylesheet during rollout.
 updated['catalogue-demo.css']=updated['catalogue-directory.css'];

@@ -5,7 +5,7 @@ const {Miniflare,convertV4MiniflareOptions}=await import(process.env.MINIFLARE_M
 const root=process.env.CSA_PLAY_FIXTURE_MODULE_DIR||fileURLToPath(new URL('../releases/video-stability-20261209/',import.meta.url)),walk=p=>readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(p,e.name)):[join(p,e.name)]),main=join(root,'stability-entry.mjs');
 const modules=[main,...walk(root).filter(p=>p!==main&&p.endsWith('.mjs'))].map(path=>({type:'ESModule',path,contents:readFileSync(path,'utf8')}));
 export const origin='https://superwinn.net',auth='sw_session='+'a'.repeat(64),gamePath='/games/csa_fixture';
-export async function playFixture({failure=false,guest=false,fixtureOrigin=origin,heartbeatReply=null,demoGame=false,sessionResult={},withArchive=false}={}){
+export async function playFixture({failure=false,guest=false,fixtureOrigin=origin,heartbeatReply=null,healthReply=null,accountReply=null,demoGame=false,sessionResult={},withArchive=false}={}){
  const origin=fixtureOrigin,providerUrl='https://api.casinosoftwareaggregator.com'+(new URL(origin).port?':'+new URL(origin).port:'')+'/play/isolated-native-token';
  const calls=[],grants=new Map();let sequence=0;
  const options={workers:[{name:'video-play-fixture',modules,modulesRoot:root,compatibilityDate:'2026-12-01',compatibilityFlags:['global_fetch_strictly_public','fetch_redirect_error'],kvNamespaces:['SSG_OFFICIAL_REFERENCES'],bindings:{PORTAL:'player',PLAYER_ORIGIN:origin,CSA_WALLET_ORIGIN:'https://superwin-csa-wallet-runtime-staging.up.railway.app',CSA_KEY_ID:'isolated-key',CSA_SECRET:'isolated-provider-signature-secret',REQUEST_GUARD_SECRET:'isolated-internal-read-proof-secret-at-least-32-bytes'},outboundService:async request=>{
@@ -17,7 +17,7 @@ export async function playFixture({failure=false,guest=false,fixtureOrigin=origi
     const body=JSON.parse(init.body);assert.equal(body.currency,'ETB');assert.equal(body.player_id,'isolated-player');
     return failure?new Response('502 Bad Gateway PRIVATE_FIXTURE_TEXT',{status:502}):Response.json({currency:'ETB',player_id:body.player_id,demo:false,launch_url:providerUrl,...sessionResult});
    }}).fetch(request);
-   if(url.pathname==='/health')return Response.json({service:'superwin-csa-wallet',currency:'ETB',walletReady:true});
+   if(url.pathname==='/health')return healthReply?healthReply():Response.json({service:'superwin-csa-wallet',currency:'ETB',walletReady:true});
    assert.equal(url.pathname,'/api/csa/play-session');const body=await request.json(),login=request.headers.get('cookie')?.match(/sw_session=([a-f0-9]{64})/)?.[1];calls.push({action:body.action});
    if(!login)return Response.json({error:'PLAYER_LOGIN_REQUIRED'},{status:401});
    if(body.action==='create'){const id=String(++sequence).padStart(8,'0')+'-1111-4111-8111-111111111111';grants.set(id,{login,state:'pending'});return Response.json({id});}
@@ -29,7 +29,7 @@ export async function playFixture({failure=false,guest=false,fixtureOrigin=origi
    return Response.json({error:'PLAY_SESSION_EXPIRED'},{status:410});
   }
   assert.equal(url.hostname,'api.casinosoftwareaggregator.com');
-  if(url.pathname==='/v1/account')return Response.json({status:'active',credit:202,wallet_url:origin+'/api/csa/wallet'});
+  if(url.pathname==='/v1/account')return accountReply?accountReply():Response.json({status:'active',credit:202,wallet_url:origin+'/api/csa/wallet'});
   assert.equal(url.pathname,'/v1/sessions');assert.equal(request.headers.get('cookie'),null);assert.match(request.headers.get('x-signature'),/^[a-f0-9]{64}$/);
   const body=await request.json();assert.equal(body.currency,'ETB');assert.equal(body.player_id,'isolated-player');
   return failure?new Response('502 Bad Gateway PRIVATE_FIXTURE_TEXT',{status:502}):Response.json({currency:'ETB',player_id:body.player_id,demo:false,launch_url:providerUrl,...sessionResult});

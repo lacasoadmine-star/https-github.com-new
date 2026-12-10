@@ -1,0 +1,6 @@
+html { color-scheme: dark; background: #061322; color: #fff; }
+body { margin: 0; font: 1rem system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; border-bottom: 1px solid #25374a; }
+header a { color: inherit; padding: .5rem 0; text-decoration: none; }
+main { display: grid; place-items: center; min-block-size: min(60vh, 35rem); }
+.play-retry { display: inline-block; padding: .75rem 1.5rem; border: 0; border-radius: .5rem; background: #25c772; color: #082118; font: inherit; font-weight: 600; text-decoration: none; }

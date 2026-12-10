@@ -77,7 +77,8 @@ async function heartbeat() {
       resume.hidden = true;
     }
   } catch {
-    if (!closed && !closing && !inactive && !providerReturned) show('Reconnecting to the game…');
+    // The heartbeat scheduler retries the same grant. A temporary network
+    // error must neither cover the game nor be mistaken for a final denial.
   }
 }
 

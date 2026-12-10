@@ -19,5 +19,5 @@ test('tampered/cross-player cookies, direct GET, HEAD and prefetch cannot replay
  }finally{await f.runtime.dispose();}
 });
 test('provider refusal remains visible with one attempt; guests keep original Login flow',async()=>{
- for(const guest of[false,true]){const f=await playFixture({failure:true,guest});try{const r=await f.play();assert.equal(r.status,guest?303:502);if(guest)assert.match(r.headers.get('location'),/return_to/);else{assert.match(await r.text(),/Game unavailable/);assert.equal(r.headers.get('set-cookie'),null);}assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,guest?0:1);}finally{await f.runtime.dispose();}}
+ for(const guest of[false,true]){const f=await playFixture({failure:true,guest});try{const r=await f.play();assert.equal(r.status,guest?303:502);if(guest)assert.match(r.headers.get('location'),/return_to/);else{assert.match(await r.text(),/Game unavailable|<form method="post" action="\/games\/csa_fixture"/);assert.equal(r.headers.get('set-cookie'),null);}assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,guest?0:1);}finally{await f.runtime.dispose();}}
 });

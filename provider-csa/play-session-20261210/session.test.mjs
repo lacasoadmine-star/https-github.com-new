@@ -47,7 +47,7 @@ test('guest Play reaches existing login for the exact game without studio accoun
 
 test('a transient or malformed lease response never reports an expired session or repeats the provider launch',async()=>{
   let reply;
-  const f=await playFixture({heartbeatReply:()=>reply});
+  const f=await playFixture({heartbeatReply:()=>reply.clone()});
   try{
     const start=await f.play();
     assert.match(start.headers.get('server-timing'),/^etb-launch;dur=\d+, studio-session;dur=\d+$/);
@@ -60,9 +60,77 @@ test('a transient or malformed lease response never reports an expired session o
       reply=Response.json(data,{status:upstream});
       const r=await f.runtime.dispatchFetch(origin+gamePath,{headers:{cookie,accept:'text/html'},redirect:'manual'});
       assert.equal(r.status,want);
-      assert.equal((await r.text()).includes('Game connection paused'),want===410);
+      const html=await r.text();
+      assert.doesNotMatch(html,/Game unavailable|Game connection paused|<iframe/);
+      if(want===410){
+        assert.match(html,/<form method="post" action="\/games\/csa_fixture"/);
+        assert.match(r.headers.get('set-cookie'),/^__Host-sw_play_grant_v2_.*Max-Age=0/);
+      }else{
+        assert.match(html,/<a href="\/games\/csa_fixture" class="play-retry">Retry/);
+        assert.equal(r.headers.get('set-cookie'),null);
+      }
     }
     assert.equal(f.calls.filter(c=>c.action==='create').length,1);
+    assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,1);
+  }finally{await f.runtime.dispose();}
+});
+
+test('a failed supplemental wallet health probe cannot block an authorised same-game reopen',async()=>{
+  let reads=0;
+  const f=await playFixture({
+    healthReply:()=>Response.json({walletReady:false},{status:503}),
+    accountReply:()=>++reads===1?new Response('gateway',{status:502}):Response.json({status:'active',credit:202,wallet_url:origin+'/api/csa/wallet'})
+  });
+  try{
+    const a=await f.play();assert.equal(a.status,303);assert.equal(new URL(a.headers.get('location')).pathname,gamePath);
+    const current=[...f.grants.keys()][0];
+    f.grants.get(current).state='ended';
+    const b=await f.play();assert.equal(b.status,303);assert.equal(new URL(b.headers.get('location')).pathname,gamePath);
+    assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,2);
+    assert.equal(f.calls.filter(c=>c.path==='/health').length,0);
+    assert.equal(f.calls.filter(c=>c.action==='open').length,2);
+  }finally{await f.runtime.dispose();}
+});
+
+test('a changed provider callback address cannot start a game or create a wallet grant',async()=>{
+  const f=await playFixture({accountReply:()=>Response.json({status:'active',credit:202,wallet_url:origin+'/wrong-wallet'})});
+  try{
+    const r=await f.play();assert.equal(r.status,503);assert.equal(r.headers.get('set-cookie'),null);
+    assert.match(await r.text(),/<form method="post" action="\/games\/csa_fixture"/);
+    assert(!f.calls.some(c=>c.action==='create'||c.path==='/v1/sessions'));
+  }finally{await f.runtime.dispose();}
+});
+
+test('a slow provider precheck for one signed-in browser does not hold another launch',async()=>{
+  let begun,unblock;
+  const started=new Promise(resolve=>{begun=resolve;});
+  const slow=new Promise(resolve=>{unblock=resolve;});
+  let reads=0;
+  const account=()=>Response.json({status:'active',credit:202,wallet_url:origin+'/api/csa/wallet'});
+  const f=await playFixture({accountReply:()=>++reads===1?(begun(),slow):account()});
+  const first=f.play();
+  let timer;
+  try{
+    await started;
+    const second=f.runtime.dispatchFetch(origin+gamePath,{method:'POST',redirect:'manual',
+      headers:{origin,cookie:'sw_session='+'b'.repeat(64),'content-type':'application/x-www-form-urlencoded'},body:'mode=real'});
+    const response=await Promise.race([second,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Launch shared another player precheck')),2500);})]);
+    assert.equal(response.status,303);
+    unblock(account());
+    assert.equal((await first).status,303);
+    assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,2);
+  }finally{clearTimeout(timer);unblock(account());await first.catch(()=>{});await f.runtime.dispose();}
+});
+
+test('a brief heartbeat failure retries the same grant in place without creating another game',async()=>{
+  let read=0;
+  const f=await playFixture({heartbeatReply:()=>++read===1?Response.json({error:'TEMPORARY'},{status:503}):Response.json({active:true,expires:Date.now()+3600000})});
+  try{
+    const launched=await f.play();
+    const cookie=auth+'; '+launched.headers.getSetCookie().map(h=>h.split(';')[0]).join('; ');
+    const response=await f.runtime.dispatchFetch(origin+gamePath,{headers:{cookie,accept:'text/html'}});
+    assert.equal(response.status,200);assert.match(await response.text(),/<iframe/);
+    assert.equal(f.calls.filter(c=>c.action==='heartbeat').length,2);
     assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,1);
   }finally{await f.runtime.dispose();}
 });
