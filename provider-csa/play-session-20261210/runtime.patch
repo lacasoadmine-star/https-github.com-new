@@ -1,15 +1,14 @@
 --- worker.mjs
 +++ worker.mjs
-@@ -4,6 +4,8 @@
+@@ -4,6 +4,7 @@
  import {supportLogos} from './support-logos.mjs';
  import {patchDepositUi} from './deposit-ui-patch.mjs';
  const mobileCss='.player-support{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}.player-support .nextwin-support-contact{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 10px;color:inherit;text-decoration:none}.nextwin-support-contact img{flex:0 0 32px;width:32px;height:32px;border-radius:50%;object-fit:cover}.player-support .nextwin-support-contact:focus-visible{outline:2px solid #2aabee;outline-offset:3px}html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}button,a,input,textarea,select{touch-action:manipulation}input,textarea,select{font-size:16px!important}.payment-page{min-width:0}.nextwin-sms-deposit form{display:grid;gap:16px}.nextwin-sms-deposit label{display:grid;gap:8px}.nextwin-sms-deposit input,.nextwin-sms-deposit textarea{box-sizing:border-box;width:100%;min-height:44px}.deposit-receiving-account{font-size:24px;display:block;overflow-wrap:anywhere}';
-+import {studioDemo} from './studio-demo.mjs';
 +import {directoryResponse,gameEntryRedirect} from './directory.mjs';
  import {providerRequest,ProviderError,launchUrl} from './api.mjs';
  import {coalesceLaunch} from './launch-coalescing.mjs';
  import {playContext,walletReadiness} from './play-context.mjs';
-@@ -19,7 +21,7 @@
+@@ -19,7 +20,7 @@
  import {patchPlayerMailbox} from './mailbox/ui-patch.mjs';
  import {officialWalletPath} from './server/route-contract.mjs';
  import {playShell,playFailure} from './play-shell.mjs';
@@ -18,7 +17,7 @@
  import {patchPortalEntry,portalStartupCss} from './portal-entry.mjs';
  const PREFIXES=['/csa-assets-r2/','/csa-assets-r3/'],WALLET='/api/csa/wallet';
  const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
-@@ -53,15 +55,19 @@
+@@ -53,15 +54,19 @@
    for(const name of ['content-length','content-type','content-encoding'])identityHeaders.delete(name);
    const catalogue=await catalog(env),g=findOfficialGame(catalogue,b.game_id);
    if(!g)return json({error:'GAME_NOT_FOUND'},404);
@@ -42,7 +41,7 @@
    if(!readiness.ready)return json({error:readiness.reason},readiness.reason==='PROVIDER_CREDIT_REQUIRED'?402:503);
    if(b.profile!==undefined)return json({error:'INVALID_PROFILE'},400);
    // Complete the one-use play grant inside the same explicit, authenticated request.
-@@ -88,6 +94,7 @@
+@@ -88,6 +93,7 @@
    const url=new URL(request.url),path=url.pathname,read=['GET','HEAD'].includes(request.method);
    if(url.hostname==='gate'||path==='/api/csa/security-check')return handleRequestGate(request,env);
    if(env.SECURITY_ENFORCE==='true'&&(path.startsWith('/api/')||/^\/games\//.test(path))){const checked=await handleRequestGate(request,env);if(checked.status!==204)return checked;}
@@ -50,7 +49,7 @@
    if(path==='/api/csa/activity'){
     if(request.method!=='GET')return json({error:'METHOD_NOT_ALLOWED'},405);
     const headers=new Headers({'accept':'application/json'});if(request.headers.has('cookie'))headers.set('cookie',request.headers.get('cookie'));
-@@ -106,7 +113,7 @@
+@@ -106,7 +112,7 @@
      if(apps.includes(target)){headers.set('content-type','application/javascript; charset=utf-8');const patched=patchWithdrawalUi(stripPublicPortalLinks(source)),body=target===apps[0]?patchPlayerActivity(patchDepositUi(patchPlayerMailbox(patchVideoAccountUi(patched)))):patched;return new Response(patchPortalEntry(body,{player:target===apps[0]}),{headers});}
      if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
      const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
@@ -59,11 +58,12 @@
     }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
    }
    if(path==='/_csa/patch-app'&&request.method==='POST'){
-@@ -138,16 +145,19 @@
+@@ -138,16 +144,20 @@
      if(directPlay){
       if(request.headers.get('origin')!==url.origin||!/^application\/x-www-form-urlencoded(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return playFailure('INVALID_PLAY_ORIGIN',403);
       const choice=await request.text();
-+     if(choice==='mode=demo')return studioDemo(env,id,mobile?'mobile':'desktop',url.origin);
++     // Old demo forms must return to an explicit ETB choice before creating a wallet session.
++     if(choice==='mode=demo')return gameEntryRedirect(url.origin,id);
       if(choice!=='mode=real')return playFailure('REAL_PLAY_REQUIRED',400);
      }else if(!playId||!/^[0-9a-f-]{36}$/.test(playId)){
 -     const receipt=await readPlayReceipt(request,env,id);
@@ -130,12 +130,16 @@
      }
      if(path==='/api/csa/wallet-status'&&request.method==='GET'){
       try{const r=await walletBackend(env,'/health'),b=await r.json();const ready=r.ok&&b.service==='superwin-csa-wallet'&&b.walletReady===true&&b.currency==='ETB';return json({currency:'ETB',walletReady:ready},ready?200:503);}catch{return json({currency:'ETB',walletReady:false},503);}
-@@ -259,7 +275,7 @@
-      return json({total:games.length,offset,limit:48,games:games.slice(offset,offset+48),studios:c.studios,updated_at:c.updated_at,currency:'ETB'});
+@@ -256,10 +272,10 @@
+      const c=await catalog(env),studio=url.searchParams.get('studio')||'',category=url.searchParams.get('category')||'',q=(url.searchParams.get('q')||'').slice(0,100).toLowerCase();
+      const raw=Number(url.searchParams.get('offset')||0),offset=Number.isSafeInteger(raw)&&raw>=0?raw:0;
+      const games=c.games.filter(g=>(!studio||g.studio===studio)&&(!category||g.category===category)&&(!q||(g.name+' '+g.studio_name).toLowerCase().includes(q)));
+-     return json({total:games.length,offset,limit:48,games:games.slice(offset,offset+48),studios:c.studios,updated_at:c.updated_at,currency:'ETB'});
++     return json({total:games.length,offset,limit:48,games:games.slice(offset,offset+48).map(game=>({...game,demo:false})),studios:c.studios,updated_at:c.updated_at,currency:'ETB'});
      }
      if(request.method==='GET'&&path==='/api/csa/dashboard-catalog'){
 -     const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,g.images.square||g.images.landscape||g.images.portrait),landscape:gameArtwork(g,g.images.landscape||g.images.square||g.images.portrait),portrait:gameArtwork(g,g.images.portrait||g.images.square),studioLogo:g.studio_logo,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
-+     const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,g.images.square||g.images.landscape||g.images.portrait),landscape:gameArtwork(g,g.images.landscape||g.images.square||g.images.portrait),portrait:gameArtwork(g,g.images.portrait||g.images.square),studioLogo:g.studio_logo,demo:g.demo===true,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
++     const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,g.images.square||g.images.landscape||g.images.portrait),landscape:gameArtwork(g,g.images.landscape||g.images.square||g.images.portrait),portrait:gameArtwork(g,g.images.portrait||g.images.square),studioLogo:g.studio_logo,demo:false,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
      }
      if(request.method==='GET'&&path==='/api/csa/play-context'){
       const id=url.searchParams.get('game_id'),c=await catalog(env),g=findOfficialGame(c,id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
@@ -172,6 +176,15 @@
  }
 --- catalogue.mjs
 +++ catalogue.mjs
+@@ -43,7 +43,7 @@
+  return value;
+ }
+ export function gameDto(g){
+- const images=g.images||{};return{id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name||g.studio,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,images.landscape||images.square||images.portrait||''),portrait:gameArtwork(g,images.portrait||images.square||images.landscape||''),symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,demo:g.demo===true};
++ const images=g.images||{};return{id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name||g.studio,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,images.landscape||images.square||images.portrait||''),portrait:gameArtwork(g,images.portrait||images.square||images.landscape||''),symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,demo:false};
+ }
+ const indices=new WeakMap();
+ function indexFor(c){
 @@ -62,6 +62,8 @@
   const offered=url.searchParams.get('ids')||'';if(offered.length>16384)throw new ProviderError('TOO_MANY_FAVORITES',400);
   const ids=new Set(offered.split(',').filter(id=>/^csa_[A-Za-z0-9_-]{1,64}$/.test(id)).slice(0,500));
@@ -189,26 +202,27 @@
  const IMPORT="import {games, CATALOG_RELEASE} from './catalog-data.mjs';";
  const SOURCE_MARKER='// CSA_EXISTING_DASHBOARD_R3';
 -const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=live-dashboard-20261209-r2';
-+const DATA_IMPORT=`import {createDashboard,demoForm} from '/csa-assets-r3/catalogue-controls.mjs?v=20261210-r2';
++const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/catalogue-play.mjs?v=etb-20261210';
  import {createLikeButton,preparePlayLink} from '/csa-assets-r3/preferences.mjs?v=unified-back-20261206-r8';
  ${SOURCE_MARKER}
  const CATALOG_RELEASE='csa-original-studios-fast-v1';
-@@ -32,6 +32,7 @@
+@@ -31,7 +31,9 @@
+  result=replaceOnce(result,'if(restoreFocus&&game){','if(sheetScroll){const position=sheetScroll;sheetScroll=null;const restore=()=>window.scrollTo({left:position.x,top:position.y,behavior:\'instant\'});restore();requestAnimationFrame(()=>{if(!disposed&&!sheet?.open&&sheetScroll===null)restore();});}\n if(restoreFocus&&game){');
   result=replaceOnce(result,'dialog.dataset.catalogGameId=game.id;dialog.dataset.status=game.status;','dialog.dataset.catalogGameId=game.id;dialog.dataset.status=game.status;\n dialog.dataset.cardLayout=document.getElementById(rootId)?.dataset.cardLayout||\'landscape\';');
   result=replaceOnce(result,'preferences.append(category,favoriteButton(game));','preferences.append(createLikeButton(game),favoriteButton(game));');
-  result=replaceOnce(result,"if(account){account.dataset.sheetLaunch='account';", "if(account){account.textContent='Play Now';preparePlayLink(account);account.dataset.sheetLaunch='account';");
-+ result=replaceOnce(result,'actions.append(account);','actions.append(account);if(game.demo===true)actions.append(demoForm(game));');
+- result=replaceOnce(result,"if(account){account.dataset.sheetLaunch='account';", "if(account){account.textContent='Play Now';preparePlayLink(account);account.dataset.sheetLaunch='account';");
++ result=replaceOnce(result,"linkFor(game,game.accountPath,'Play Now','restored-sheet-play')","linkFor(game,game.accountPath,'Play · ETB','restored-sheet-play')");
++ result=replaceOnce(result,"linkFor(game,game.accountPath,'Play Now','restored-game-account')","linkFor(game,game.accountPath,'Play · ETB','restored-game-account')");
++ result=replaceOnce(result,"const link=element('a',className,label);link.href=path;","const link=element('a',className,label);link.href=path;preparePlayLink(link);");
   result=replaceOnce(result,'document.head.append(style);','document.head.append(style);');
   result=replaceBetween(result,'function selectedGames(){','function reconcile(){',`function selectedGames(){return dashboard?.selectedGames()||[];}
  function render(){dashboard?.render();}
 --- readability.mjs
 +++ readability.mjs
-@@ -1,5 +1,8 @@
+@@ -1,5 +1,6 @@
  // Presentation on the one existing Player dashboard. No extra app or overlay.
  export const readabilityCss=`
 +#zplay-live-catalog.csa-r3 .csa-full-catalogue{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:fit-content;max-width:100%;padding:0 12px;scroll-margin-block:80px;color:inherit}
-+.restored-sheet-actions .csa-demo-form{display:flex;margin:0;justify-content:center}
-+.restored-sheet-actions .csa-demo-form button{min-height:44px;font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer}
  html.csa-dashboard-r3{font-size:17px;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y pinch-zoom}
  .csa-dashboard-r3 body{font-size:17px;line-height:1.5}
  html.csa-dashboard-r3 :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:17px!important;line-height:1.4!important;min-height:46px}

@@ -66,42 +66,40 @@ test('old game bookmarks retain the original game ID without minting a session o
   const f=await playFixture();try{
     const r=await f.runtime.dispatchFetch(origin+gamePath,{redirect:'manual',headers:{accept:'text/html'}});
     const target=new URL(r.headers.get('location'));assert.equal(r.status,303);assert.equal(target.searchParams.get('id'),'fixture');
-    const entry=await f.runtime.dispatchFetch(target.href);assert.equal(entry.status,200);assert.match(await entry.text(),/data-play href="\/games\/csa_fixture"/);
+    const entry=await f.runtime.dispatchFetch(target.href);assert.equal(entry.status,200);assert.match(await entry.text(),/<form class="play" action="\/games\/csa_fixture" method="post">/);
     assert.equal(f.calls.filter(c=>c.action==='create'||c.path==='/v1/sessions').length,0);
   }finally{await f.runtime.dispose();}
 });
 
-test('only an explicit same-origin demo uses the signed studio demo endpoint and never the wallet',async()=>{
-  const f=await playFixture({guest:true,demoGame:true});
-  const submit=originHeader=>f.runtime.dispatchFetch(origin+gamePath,{method:'POST',redirect:'manual',
-    headers:{origin:originHeader,cookie:auth,'user-agent':'Android Mobile','content-type':'application/x-www-form-urlencoded'},body:'mode=demo'});
-  try {
-    assert.equal((await submit('https://example.test')).status,403);
-    assert.equal(f.calls.length,0);
-    const response=await submit(origin);
-    assert.equal(response.status,200);assert.equal(response.headers.get('set-cookie'),null);
-    const body=await response.text();assert.match(body,/<iframe/);assert.match(body,/Demo · Original fixture/);
-    assert.doesNotMatch(body,/play-session-v3|data-play-id/);
-    assert.deepEqual(f.calls.map(c=>c.path),['/v1/demo']);assert.equal(f.grants.size,0);
-  } finally {await f.runtime.dispose();}
-});
-test('a game without demo support is refused ahead of any provider request',async()=>{
-  const f=await playFixture();
+test('a cached FUN form goes to the same title for explicit ETB Play without opening a session',async()=>{
+  const f=await playFixture({demoGame:true});
   try{
-    const r=await f.runtime.dispatchFetch(origin+gamePath,{method:'POST',
-      headers:{origin,'content-type':'application/x-www-form-urlencoded'},body:'mode=demo'});
-    assert.equal(r.status,404);assert.doesNotMatch(await r.text(),/<iframe/);assert.equal(f.calls.length,0);
-  }finally{await f.runtime.dispose();}
-});
-test('an unexpected real session in a demo response never renders a game or opens a paid session',async()=>{
-  const f=await playFixture({demoGame:true,demoReply:()=>Response.json({demo:false,launch_url:'https://api.casinosoftwareaggregator.com/play/test'})});
-  try{
-    const r=await f.runtime.dispatchFetch(origin+gamePath,{method:'POST',
-      headers:{origin,'content-type':'application/x-www-form-urlencoded','user-agent':'Android Mobile'},body:'mode=demo'});
-    assert.equal(r.status,502);assert.doesNotMatch(await r.text(),/<iframe/);assert.deepEqual(f.calls.map(c=>c.path),['/v1/demo']);
+    const submit=(source,cookie)=>f.runtime.dispatchFetch(origin+gamePath,{method:'POST',redirect:'manual',
+      headers:{origin:source,cookie,'content-type':'application/x-www-form-urlencoded'},body:'mode=demo'});
+    assert.equal((await submit('https://example.test',auth)).status,403);
+    for(const cookie of ['',auth]){
+      const response=await submit(origin,cookie);
+      assert.equal(response.status,303);assert.equal(response.headers.get('set-cookie'),null);
+      const url=new URL(response.headers.get('location'));
+      assert.equal(url.searchParams.get('id'),'fixture');
+      const html=await(await f.runtime.dispatchFetch(url.href)).text();
+      assert.equal((html.match(/name="mode" value="real"/g)||[]).length,1);assert.doesNotMatch(html,/Play demo|<iframe/i);
+    }
+    assert.equal(f.calls.length,0);assert.equal(f.grants.size,0);
   }finally{await f.runtime.dispose();}
 });
 
+test('ETB launch rejects a provider FUN reply or a different player before rendering a studio',async()=>{
+  for(const sessionResult of [{demo:true},{currency:'FUN'},{player_id:'another-player'}]){
+    const f=await playFixture({demoGame:true,sessionResult});
+    try{
+      const response=await f.play();
+      assert.equal(response.status,502);assert.equal(response.headers.get('set-cookie'),null);
+      assert.doesNotMatch(await response.text(),/<iframe/);
+      assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,1);
+    }finally{await f.runtime.dispose();}
+  }
+});
 test('top-level official studio exits go straight to Games while an iframe can signal only its owning game',async()=>{
  const f=await playFixture();try{
   const href=origin+'/api/csa/play-exit?id=11111111-1111-4111-8111-111111111111&game_id=fixture';
@@ -113,12 +111,13 @@ test('top-level official studio exits go straight to Games while an iframe can s
  }finally{await f.runtime.dispose();}
 });
 
-test('bulk catalogue and paged lobby publish the same game, demo eligibility and Play path',async()=>{
+test('all public catalogues publish the same real-only eligibility for a studio offering demo',async()=>{
  const f=await playFixture({demoGame:true});try{
   const read=async path=>(await f.runtime.dispatchFetch(origin+path)).json();
-  const [batch,page]=await Promise.all([read('/api/csa/dashboard-catalog'),read('/api/csa/lobby')]);
+  const [batch,page,details]=await Promise.all([read('/api/csa/dashboard-catalog'),read('/api/csa/lobby'),read('/api/csa/games')]);
+  assert.equal(details.games[0].demo,false);
   for(const [game] of [batch.games,page.games]) {
-   assert.equal(game.providerGameId,'fixture');assert.equal(game.accountPath,gamePath);assert.equal(game.demo,true);
+   assert.equal(game.providerGameId,'fixture');assert.equal(game.accountPath,gamePath);assert.equal(game.demo,false);
   }
  }finally{await f.runtime.dispose();}
 });

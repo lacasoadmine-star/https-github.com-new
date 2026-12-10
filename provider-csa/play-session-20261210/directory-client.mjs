@@ -1,2 +1,11 @@
-import {preparePlayLink} from '/csa-assets-r3/preferences.mjs?v=unified-back-20261206-r8';
-for(const link of document.querySelectorAll('a[data-play]'))preparePlayLink(link);
+// The hidden mode field remains successful when the submit button is disabled.
+document.addEventListener('submit',event=>{
+  const form=event.target;
+  if(!form.matches('form.play'))return;
+  const button=form.querySelector('button');
+  if(button.disabled){event.preventDefault();return;}
+  button.disabled=true;
+});
+window.addEventListener('pageshow',()=>{
+  for(const button of document.querySelectorAll('form.play button:disabled'))button.disabled=false;
+});
