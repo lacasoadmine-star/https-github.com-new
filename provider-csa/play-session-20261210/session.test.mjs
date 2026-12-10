@@ -45,6 +45,38 @@ test('guest Play reaches existing login for the exact game without studio accoun
   }finally{await f.runtime.dispose();}
 });
 
+test('a cold account readiness shard shares one upstream read between distinct signed-in launches',async()=>{
+  let reads=0;
+  const f=await playFixture({coordinated:true,accountReply:async()=>{
+    reads++;
+    await new Promise(resolve=>setTimeout(resolve,60));
+    return Response.json({status:'active',credit:202,wallet_url:origin+'/api/csa/wallet'});
+  }});
+  try{
+    const replies=await Promise.all(Array.from({length:32},(_,i)=>{
+      const login=(i+1).toString(16).padStart(63,'0')+'a';
+      return f.runtime.dispatchFetch(origin+gamePath,{method:'POST',redirect:'manual',headers:{
+        origin,cookie:'sw_session='+login,'content-type':'application/x-www-form-urlencoded',
+      },body:'mode=real'});
+    }));
+    assert(replies.every(r=>r.status===303&&r.headers.get('location')===origin+gamePath));
+    assert.equal(reads,1);
+    assert.equal(f.grants.size,32);
+    assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,32);
+  }finally{await f.runtime.dispose();}
+});
+
+test('shared readiness rejects a provider account with a changed wallet address before opening any grant',async()=>{
+  const f=await playFixture({coordinated:true,accountReply:()=>Response.json({
+    status:'active',credit:202,wallet_url:'https://invalid.example/api/csa/wallet',
+  })});
+  try{
+    assert.equal((await f.play()).status,503);
+    assert.equal(f.grants.size,0);
+    assert.equal(f.calls.filter(c=>c.path==='/v1/sessions').length,0);
+  }finally{await f.runtime.dispose();}
+});
+
 test('a transient or malformed lease response never reports an expired session or repeats the provider launch',async()=>{
   let reply;
   const f=await playFixture({heartbeatReply:()=>reply.clone()});

@@ -56,8 +56,8 @@
 +  stage='native_identity';
 +  // An authenticated launch can overlap these reads. A guest should reach login
 +  // as soon as the native session check finishes, even when the studio is slow.
-+  const hasLoginCookie=/(?:^|;\s*)sw_session=[a-f0-9]{64}(?:;|$)/.test(identityHeaders.get('cookie')||'');
-+  const pendingReadiness=hasLoginCookie?providerLaunchReadiness(env,url.origin).catch(()=>null):null;
++  const login=identityHeaders.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];
++  const pendingReadiness=login?providerLaunchReadiness(env,url.origin,{slot:parseInt(login.at(-1),16)}).catch(()=>null):null;
 +  const probe=await previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:identityHeaders}),env,ctx);
    if(probe.status===401)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
    if(!probe.ok)return json({error:'PLAYER_SESSION_UNAVAILABLE'},503);

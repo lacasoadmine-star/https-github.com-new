@@ -22,6 +22,16 @@ await writeFile(join(destination,'scoped-receipt.mjs'),await readFile(new URL('s
 for (const name of ['provider-launch-check.mjs','launch-retry.mjs']) {
   await writeFile(join(destination,name),await readFile(new URL(name,import.meta.url)),{flag:'wx'});
 }
+const durableEntry=join(destination,'security/durable-entry.mjs');
+const persistedDurable=await readFile(durableEntry,'utf8');
+const method=' async reservePlayerProbe()';
+if(persistedDurable.split(method).length!==2)throw Error('Original request coordinator method changed');
+await writeFile(durableEntry,"import {createProviderReadinessCoordinator} from '../provider-launch-check.mjs';\n"+
+  persistedDurable.replace(method,` async providerPlayReadiness(){
+  this.providerReadiness??=createProviderReadinessCoordinator(this.env);
+  return this.providerReadiness();
+ }
+${method}`));
 const updated={...assets};
 const dashboard=assets['dashboard-r3.mjs'];
 function change(source,from,to){
