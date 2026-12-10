@@ -7,6 +7,7 @@ import{createCsaPostgresStore}from'./postgres.mjs';
 import{createCsaWalletHandler}from'./handler.mjs';
 import{providerPlayerId}from'./contract.mjs';
 import{createWalletExpressServer}from'./release/express-server.mjs';
+import{reviewRoundCashback}from'./round-cashback-review.mjs';
 // Hard refusal to touch a production database. Run this file sequentially with postgres.test.mjs.
 const connectionString=process.env.CSA_QA_DATABASE_URL||'postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa';
 if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(connectionString))throw Error('LOCAL_DISPOSABLE_CSA_DATABASE_REQUIRED');
@@ -55,6 +56,34 @@ try{await test('official callbacks: actual Express HTTP and PostgreSQL transacti
  });
  await check('twenty concurrent duplicate callbacks move money exactly once',async()=>{
   const r=await Promise.all(Array.from({length:20},()=>send('debit',body('debit','same',200))));assert(r.every(x=>x.status===200));assert.equal(await funds(),9800);assert.deepEqual(await counts(),{receipts:1,ledger:1,transfers:1});
+ });
+ await check('20 percent cashback review uses the player round, accepted payouts and reversals without transferring money',async()=>{
+  const gameId='cashback-fixture',roundId='cashback-round';
+  const bet=body('debit','cashback-bet',5000,{roundId,gameId});
+  const providerRound={round_id:roundId,game_id:gameId,currency:'ETB',bet:5000,win:0,legs:1,
+   rolled_back:false,ended_at:'2026-12-10 07:30:31'};
+  const review=(round=providerRound,scope={})=>reviewRoundCashback(pool,{accountId,playerId,round,...scope});
+  assert.equal((await send('debit',bet)).status,200);
+  assert.equal((await send('debit',bet)).status,200);
+  const initial=await review();
+  assert.equal(initial.status,'AWAITING_FINAL_SETTLEMENT');
+  assert.equal(initial.cashbackMinor,'1000');
+  assert.deepEqual(await review(),initial);
+  assert.equal((await review({...providerRound,ended_at:null})).status,'AWAITING_ROUND_END');
+  for (const scope of [{accountId:'other-account'},{playerId:'another-player'}]) {
+   assert.equal((await review(providerRound,scope)).status,'NEEDS_RECONCILIATION');
+  }
+  assert.equal((await review({...providerRound,game_id:'another-game'})).status,'NEEDS_RECONCILIATION');
+  assert.equal((await send('credit',body('credit','late-payout',2000,{roundId,gameId}))).status,200);
+  assert.equal((await review()).status,'NEEDS_RECONCILIATION');
+  const updated=await review({...providerRound,legs:2,win:2000});
+  assert.equal(updated.reference,initial.reference);
+  assert.equal(updated.cashbackMinor,'600');
+  assert.equal((await send('rollback',body('rollback','rollback-bet',5000,{roundId,gameId,originalTransactionId:'cashback-bet'}))).status,200);
+  assert.equal((await review({...providerRound,legs:3,win:2000})).status,'NEEDS_RECONCILIATION');
+  assert.equal((await review({...providerRound,rolled_back:true})).cashbackMinor,'0');
+  assert.equal(await funds(),12000);
+  assert.deepEqual(await counts(),{receipts:3,ledger:3,transfers:3});
  });
  await check('distinct concurrent debits never overspend or create a negative balance',async()=>{
   const r=await Promise.all(Array.from({length:20},(_,i)=>send('debit',body('debit','bet-'+i,1000))));assert.equal(r.filter(x=>x.status===200).length,10);assert.equal(r.filter(x=>x.status===409).length,10);assert.equal(await funds(),0);assert.deepEqual(await counts(),{receipts:20,ledger:20,transfers:10});
