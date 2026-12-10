@@ -1,0 +1,13 @@
+import{readFile,writeFile,mkdir,copyFile}from'node:fs/promises';import{resolve,dirname,join}from'node:path';import{fileURLToPath}from'node:url';import{createHash}from'node:crypto';
+const here=dirname(fileURLToPath(import.meta.url)),repo=resolve(here,'../..'),hash=b=>createHash('sha256').update(b).digest('hex');
+for(const [kind,name,main,changed]of[
+ ['AGENT','superwin-agent','core-owner/agent-entry.mjs',{'agent-workspace/ui.mjs':'provider-csa/agent-workspace/ui.mjs','agent-workspace/owner-controls.mjs':'provider-csa/agent-workspace/owner-controls.mjs','agent-workspace/owner-controls-style.mjs':'provider-csa/agent-workspace/owner-controls-style.mjs','agent-workspace/payment-filter-helpers.mjs':'provider-csa/agent-workspace/payment-filter-helpers.mjs','agent-workspace/account-presentation-helpers.mjs':'provider-csa/agent-workspace/account-presentation-helpers.mjs','core-owner/agent-boundary.mjs':'provider-csa/core-owner-spin-20261210/agent-boundary.mjs'}],
+ ['PROVIDER','superwin-studio-provider','payment-scope/provider-entry.mjs',{'payment-scope/provider-entry.mjs':'provider-csa/payment-scope-20261210/provider-entry.mjs','payment-scope/provider-boundary.mjs':'provider-csa/payment-scope-20261210/provider-boundary.mjs','payment-scope/player-client.mjs':'provider-csa/payment-scope-20261210/player-client.mjs'}]
+]){
+ const baseline=process.env['SUPERWIN_PAYMENT_'+kind+'_BASELINE'],output=process.env['SUPERWIN_PAYMENT_'+kind+'_OUTPUT'];if(!baseline||!output||resolve(baseline)===resolve(output))throw Error('SEPARATE_PAYMENT_WORKER_PATHS_REQUIRED');
+ const before=JSON.parse(await readFile(join(here,name+'-before.json'),'utf8')).modules;
+ for(const row of before){const b=await readFile(join(baseline,row.name));if(hash(b)!==row.sha256)throw Error('CURRENT_WORKER_BASELINE_DRIFT:'+name+':'+row.name);await mkdir(dirname(join(output,row.name)),{recursive:true});await writeFile(join(output,row.name),b);}
+ for(const [target,source]of Object.entries(changed)){await mkdir(dirname(join(output,target)),{recursive:true});await copyFile(join(repo,source),join(output,target));}
+ const modules=[];for(const name of [...new Set([...before.map(r=>r.name),...Object.keys(changed)])]){const b=await readFile(join(output,name)),sha256=hash(b);modules.push({name,bytes:b.length,sha256,retained:before.some(r=>r.name===name&&r.sha256===sha256)});}
+ const manifest={mainModule:main,modules,retainedModules:modules.filter(r=>r.retained).length};await writeFile(join(here,kind.toLowerCase()+'-release-manifest.json'),JSON.stringify(manifest,null,2)+'\n');console.log(JSON.stringify({name,modules:modules.length,retained:manifest.retainedModules,main}));
+}

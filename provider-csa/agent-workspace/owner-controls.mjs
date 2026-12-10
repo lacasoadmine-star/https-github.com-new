@@ -4,6 +4,11 @@ export function AWOwnerControls({user,accounts,open,navigate}) {
   const owner=user.role==='owner';
   if(!owner)return null;
   const tools=[
+    ['agents','All Agents','Create and manage all Agent accounts and payment addresses.'],
+    ['players','All Players','Find every Player, wallet and deposit Agent.'],
+    ['requests','Payment Requests','Review deposits, withdrawals and pending requests.'],
+    ['transactions','User Transactions','Search transaction IDs and all participants.'],
+    ['history','Payment History','View deposit and withdrawal history.'],
     ['owner-audit','Provider Rounds','Review real ETB movements and open transaction records.'],
     ['owner-gateway','Telebirr / CBE','Manage receiving accounts, verification and deposit reviews.'],
     ...(SWCanFund(user)?[['owner-funding','Admin Credit','Manage your existing funded administrative balance.']]:[]),
@@ -21,10 +26,6 @@ export function AWOwnerControls({user,accounts,open,navigate}) {
     AWEl('p',{className:'aw-owner-description'},owner?'Manage Superwin accounts, permissions and settings.':'Management controls are available to the Owner.'),
     AWEl('div',{className:'aw-owner-grid'},tools.map(([id,label,description])=>
       AWEl('button',{key:id,type:'button',disabled:!owner,'aria-disabled':!owner,'data-management':id,onClick:()=>owner&&navigate(id)},AWEl(AWIcon,{name:id==='owner-permissions'?'agent':'settings',size:24}),AWEl('strong',null,label),AWEl('span',null,description),!owner&&AWEl('small',null,'Owner only')))),
-    owner&&AWEl('div',{className:'aw-owner-links'},
-      AWEl('a',{href:'/?owner-tools=1'},'Open all existing Owner tools'),
-      AWEl('a',{href:'/operations'},'System overview'),
-      AWEl('a',{href:'/management'},'Agent operations')),
     AWEl('div',{className:'aw-owner-payment-actions'},
       AWEl('button',{type:'button',className:'teal',disabled:!AWPlayerPaymentAllowed(user,'deposit'),onClick:()=>open('deposit')},'Deposit to Player'),
       AWEl('button',{type:'button',className:'teal',disabled:!AWPlayerPaymentAllowed(user,'withdraw'),onClick:()=>open('player-withdraw')},'Withdraw from Player')));
@@ -142,4 +143,57 @@ export function AWOwnerAccounts({user,accounts,busy,action,openAccount,onRefresh
     AWEl('div',{className:'aw-owner-account-list'},accounts.map(row=>AWEl('article',{key:row.id},
       AWEl('button',{type:'button',onClick:()=>openAccount(row)},AWEl('strong',null,row.username),AWEl('span',null,row.public_id+' · '+row.role)),
       row.role!=='owner'&&AWEl('button',{type:'button',disabled:busy,onClick:async()=>{if(await action(()=>ie('user-status',{id:row.id,status:row.status==='active'?'blocked':'active'}),'Status updated.'))onRefresh();}},row.status==='active'?'Block account':'Activate account')))));
+}
+
+export function AWOwnerDirectory({user,kind='all',busy,action,openAccount,navigate,open}){
+ const [query,setQuery]=m.useState(''),[search,setSearch]=m.useState(''),[after,setAfter]=m.useState('0'),[back,setBack]=m.useState([]),[creating,setCreating]=m.useState(false),[notice,setNotice]=m.useState('');
+ const role=kind==='players'?'player':kind==='agents'?'staff':'all',load=AWUseLoad(user.role==='owner'?'owner/directory?role='+role+'&q='+encodeURIComponent(search)+'&after='+after:null),data=load.data;
+ const locked=m.useRef(false),[saving,setSaving]=m.useState(false);
+ if(user.role!=='owner')return null;
+ async function create(values){
+  if(locked.current)return;locked.current=true;setSaving(true);setNotice('');
+  try{
+   const target=await ie('users',values);setCreating(false);load.reload();openAccount(target);
+  }catch(e){setNotice(e.message||'Account creation could not be confirmed. Search its username before trying again.');}
+  finally{locked.current=false;setSaving(false);}
+ }
+ return AWEl('section',{className:'aw-owner-directory','aria-label':'Owner account directory'},AWEl('h1',null,kind==='players'?'All Players':kind==='agents'?'All Agents':'All Accounts'),
+  data?.counts&&AWEl(SRFields,{rows:[['Agents / Cashiers',data.counts.agents],['Players',data.counts.players],['New Players · 24 hours',data.counts.new_players],['Currency','ETB']]}),
+  AWEl('div',{className:'aw-owner-editor-actions'},AWEl('button',{type:'button',className:'teal',onClick:()=>setCreating(v=>!v)},creating?'Close form':kind==='players'?'Create Player':'Create Agent'),
+   AWEl('button',{type:'button',onClick:()=>open('agent-transfer')},'Transfer to Agent'),AWEl('button',{type:'button',onClick:()=>open('agent-withdraw')},'Withdraw from Agent'),AWEl('button',{type:'button',onClick:()=>navigate('commission-plans')},'Pay Commission'),AWEl('button',{type:'button',onClick:()=>navigate('credit-lines')},'Give Credit'),AWEl('button',{type:'button',onClick:()=>navigate('owner-permissions')},'Manage Permissions')),
+  notice&&AWEl('p',{role:'alert'},notice),
+  creating&&AWEl(Ct,{button:'Save account',busy:busy||saving,onSubmit:create},
+   AWEl(Ne,{label:'Username / Player phone',name:'username',required:true,maxLength:40}),AWEl(Ne,{label:'Full name',name:'name',required:true,maxLength:80}),AWEl(Ne,{label:'Password',name:'password',type:'password',autoComplete:'new-password',minLength:12,maxLength:128,required:true}),
+   AWEl(Ne,{label:'Role'},AWEl('select',{name:'role',defaultValue:kind==='players'?'player':'agent'},[['agent','Agent'],['cashier','Cashier'],['player','Player']].map(([value,label])=>AWEl('option',{key:value,value},label)))),
+   AWEl(Ne,{label:'Phone / Telebirr support number',name:'phone',maxLength:30}),AWEl(Ne,{label:'Address',name:'address',maxLength:400}),AWEl(Ne,{label:'Country',name:'country',maxLength:50}),
+   AWEl('p',null,'The account opens with its existing role defaults. Review Permissions and Payment Settings in its account details.')),
+  AWEl('form',{className:'aw-owner-directory-search',onSubmit:e=>{e.preventDefault();setSearch(query.trim());setAfter('0');setBack([]);}},AWEl('label',null,'Username, name or Player / Agent ID',AWEl('input',{value:query,maxLength:80,onChange:e=>setQuery(e.target.value)})),AWEl('button',{type:'submit'},'Search all accounts')),
+  AWEl(AWTable,{name:'Owner account directory',columns:[AWColumn('username','Username',r=>r.username,{required:true,render:r=>AWEl('button',{type:'button',className:'aw-user-link',onClick:()=>openAccount(r)},r.username)}),AWColumn('id','ID',r=>r.public_id,{copy:true}),AWColumn('name','Name',r=>r.name),AWColumn('role','Role',r=>r.role),AWColumn('status','Status',r=>r.status),AWColumn('phone','Phone / support',r=>r.phone),AWColumn('address','Address',r=>r.payment?.address||r.address),AWColumn('balance','Balance ETB',r=>AWMoney(r.balance)),AWColumn('date','Registration date',r=>AWDisplayDate(r.created_at))],rows:data?.accounts||[],loading:load.loading,error:load.error,onRefresh:load.reload,onOpen:openAccount}),
+  AWEl('div',{className:'aw-owner-editor-actions'},AWEl('button',{type:'button',disabled:!back.length||load.loading,onClick:()=>{setAfter(back.at(-1));setBack(v=>v.slice(0,-1));}},'Previous page'),AWEl('button',{type:'button',disabled:!data?.next||load.loading,onClick:()=>{setBack(v=>[...v,after]);setAfter(data.next);}},'Next page')));
+}
+
+export function AWOwnerPlayerPayments({account,user}){
+ const [data,setData]=m.useState(null),[error,setError]=m.useState(''),[mode,setMode]=m.useState(''),[busy,setBusy]=m.useState(false),pending=m.useRef(null),locked=m.useRef(false),[after,setAfter]=m.useState(''),[agentQuery,setAgentQuery]=m.useState(''),[candidates,setCandidates]=m.useState([]);
+ const load=async(cursor='')=>{try{const r=await ie('owner/payment-scope'+(cursor?'?after='+encodeURIComponent(cursor):''),{action:'inspect',user_id:account.id});setData(old=>cursor?{...r,history:{...r.history,agents:[...old.history.agents,...r.history.agents]}}:r);setError('');setAfter(r.history.next||'');}catch(e){setError(e.message||'Deposit addresses could not be read.');}};
+ m.useEffect(()=>{if(user.role==='owner'&&account.role==='player')void load();},[user.id,account.id]);
+ if(user.role!=='owner'||account.role!=='player')return null;
+ async function save(e){e.preventDefault();if(locked.current)return;const f=new FormData(e.currentTarget),agent_ids=[f.get('agent_one'),f.get('agent_two')].filter(Boolean);const body=pending.current||{action:mode,user_id:account.id,request_id:crypto.randomUUID(),confirm_username:f.get('confirm_username'),confirmed:f.get('confirmed')==='on',reason:f.get('reason'),...(mode==='agents'?{agent_ids}:{})};pending.current=body;locked.current=true;setBusy(true);try{await ie('owner/payment-scope',body);pending.current=null;setMode('');await load();}catch(v){setError(v.message||'Payment change unconfirmed. Retry the same request.');if(v.status>=400&&v.status<500&&![408,429].includes(v.status))pending.current=null;}finally{locked.current=false;setBusy(false);}}
+ return AWEl('section',{className:'aw-owner-player-payments'},AWEl('h3',null,'Deposit Agents & Withdrawal Address'),error&&AWEl('p',{role:'alert'},error),
+  data&&AWEl(m.Fragment,null,AWEl(SRFields,{rows:[['Player address',data.phone],['Accepted new deposit terms',data.accepted?'Yes':'No'],['Available withdrawal',AWMoney(data.withdrawable_minor)+' ETB'],['New deposit turnover',AWMoney(data.turnover_minor)+' / '+AWMoney(data.required_minor)+' ETB']]}),
+   AWEl('h4',null,'Permitted payment Agents'),AWEl('p',null,data.agents.map(a=>a.username+' · '+a.public_id).join(', ')||'No payment Agent selected'),
+   AWEl(AWTable,{name:'All historical deposit Agents',columns:[AWColumn('name','Name',r=>r.name,{required:true}),AWColumn('username','Username',r=>r.username),AWColumn('id','Agent ID',r=>r.public_id),AWColumn('address','Address',r=>r.payment_address||r.address),AWColumn('phone','Phone',r=>r.phone),AWColumn('date','Last deposit',r=>AWDisplayDate(r.last_deposit_at))],rows:data.history.agents,onRefresh:()=>load()}),after&&AWEl('button',{type:'button',onClick:()=>load(after)},'More deposit Agents'),
+   AWEl('div',{className:'aw-owner-editor-actions'},AWEl('button',{type:'button',disabled:busy||!data.accepted,onClick:()=>{pending.current=null;setMode('agents');}},'Edit permitted payment Agents'),AWEl('button',{type:'button',disabled:busy||data.released,onClick:()=>{pending.current=null;setMode('waive');}},'Release new deposit turnover'))),
+  mode&&AWEl('form',{className:'aw-owner-editor',onSubmit:save},AWEl('h4',null,mode==='agents'?'Select up to two payment Agents':'Release the new deposit turnover requirement'),
+   mode==='agents'&&AWEl(m.Fragment,null,AWEl('label',null,'Find an Agent by username, name or ID',AWEl('input',{value:agentQuery,maxLength:80,onChange:e=>setAgentQuery(e.target.value)})),AWEl('button',{type:'button',onClick:async()=>{try{const r=await ie('owner/directory?role=staff&q='+encodeURIComponent(agentQuery));setCandidates(r.accounts);setError('');}catch(e){setError(e.message);}}},'Find Agents'),[0,1].map((index)=>AWEl('label',{key:index},index?'Second payment Agent (optional)':'First payment Agent',AWEl('select',{name:index?'agent_two':'agent_one',defaultValue:data.agents[index]?.id||''},AWEl('option',{value:''},'No Agent'),[...new Map([...data.agents,...data.history.agents,...candidates].map(a=>[a.id,a])).values()].map(a=>AWEl('option',{key:a.id,value:a.id},(a.name||a.username)+' · '+a.username+' · '+a.public_id+' · '+(a.payment_address||a.payment?.address||a.address||''))))))),
+   AWEl('label',null,'Reason',AWEl('input',{name:'reason',required:true,minLength:5,maxLength:300})),AWEl('label',null,'Confirm Player username',AWEl('input',{name:'confirm_username',required:true,placeholder:account.username})),AWEl('label',null,AWEl('input',{name:'confirmed',type:'checkbox',required:true}),'I confirm this payment eligibility change. Existing wallet money is unchanged.'),AWEl('button',{type:'submit',disabled:busy},busy?'Saving…':'Save payment eligibility'),AWEl('button',{type:'button',disabled:busy,onClick:()=>setMode('')},'Cancel')));
+}
+
+export function AWOwnerAgentTransfer({user,operation,busy,action,onReceipt}){
+ const [query,setQuery]=m.useState(''),[search,setSearch]=m.useState(''),[notice,setNotice]=m.useState(''),load=AWUseLoad(user.role==='owner'?'owner/directory?role=staff&q='+encodeURIComponent(search):null),locked=m.useRef(false),pending=m.useRef(null);
+ if(user.role!=='owner')return null;
+ async function send(values){if(locked.current)return;if(pending.current&&(pending.current.recipient!==values.recipient||pending.current.amount!==values.amount||pending.current.notes!==(values.notes||''))){setNotice('The previous transfer is unconfirmed. Retry the same Agent, amount and notes before changing it.');return;}const body=pending.current||{recipient:values.recipient,amount:values.amount,notes:values.notes||'',funding:'balance',key:crypto.randomUUID()};pending.current=body;locked.current=true;try{const receipt=await action(()=>ie(operation==='withdraw'?'agent-withdraw':'transfer',body),'Agent transfer saved.');if(receipt){pending.current=null;onReceipt(receipt);}else setNotice('The transfer could not be confirmed. Retry the same request.');}finally{locked.current=false;}}
+ return AWEl('section',{className:'aw-owner-agent-transfer'},AWEl('h3',null,operation==='withdraw'?'Withdraw from Agent':'Transfer to Agent'),
+  AWEl('label',{className:'field'},'Find Agent by username, name or ID',AWEl('input',{value:query,maxLength:80,onChange:e=>setQuery(e.target.value)})),AWEl('button',{type:'button',onClick:()=>setSearch(query.trim())},'Find Agent'),load.error&&AWEl('p',{role:'alert'},load.error),notice&&AWEl('p',{role:'status'},notice),
+  AWEl(Ct,{button:operation==='withdraw'?'Confirm withdrawal':'Confirm transfer',busy,onSubmit:send},AWEl(Ne,{label:'Agent'},AWEl('select',{name:'recipient',required:true},AWEl('option',{value:''},'Select Agent'),(load.data?.accounts||[]).map(a=>AWEl('option',{key:a.id,value:a.username},a.username+' · '+a.public_id+' · '+(a.payment?.address||a.address||''))))),
+   AWEl(Ne,{label:'Amount (ETB)',name:'amount',inputMode:'decimal',pattern:'[0-9]+(\\.[0-9]{1,2})?',required:true}),AWEl(Ne,{label:'Notes',name:'notes',maxLength:500}),AWEl('label',null,AWEl('input',{type:'checkbox',required:true}),'I confirm this Agent and ETB amount.'),AWEl('p',null,'Uses your existing funded balance. Credit lines and commission payments are available in System Management.')));
 }

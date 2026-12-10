@@ -20,6 +20,7 @@ async function mount(role,{operationsFail=false,accountsFail=false}={}){
   const path=url.pathname.slice(5);
   if(path==='config')return response({portal:'agent',currency:'ETB',games:[],site:'Superwin',telegram:{connected:false}});
   if(path==='me')return response(role==='guest'?{error:'Please log in'}:user,role==='guest'?401:200);
+  if(path==='owner/directory')return accountsFail?response({error:'Account read temporarily unavailable'},503):response({accounts:[agent,player].filter(a=>url.searchParams.get('role')==='player'?a.role==='player':url.searchParams.get('role')==='staff'?a.role==='agent':true),counts:{agents:1,players:1,new_players:1},next:null});
   if(path==='users')return accountsFail?response({error:'Account read temporarily unavailable'},503):response([user,agent,player]);
   if(path==='operations')return operationsFail?response({error:'Report read temporarily unavailable'},503):response({deposits:[],withdrawals:[],rounds:[{id:'csa:fixture-round',user_id:player.id,username:player.username,public_id:player.public_id,game:'58069',game_id:'58069',round_id:'fixture-round',bet:'100',payout:'250',status:'observed',provider:'CasinoSoftwareAggregator',created_at:new Date().toISOString()}],transfers:[]});
   if(path==='agent-payment-history')return response({deposits:[],withdrawals:[]});

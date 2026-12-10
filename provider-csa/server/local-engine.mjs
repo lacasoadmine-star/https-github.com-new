@@ -180,7 +180,9 @@ export function createLocalEngine({pool,readPool=pool,env=process.env,now=Date.n
     if(row.status!=='PENDING')localFail('WITHDRAWAL_ALREADY_CLOSED',409);
     if(new Date(row.expires_at).getTime()<=now())localFail('WITHDRAWAL_EXPIRED',409);
    }else{if(row.status==='CANCELLED')return {...receiptRow(),replayed:true};if(row.status!=='PENDING')localFail('WITHDRAWAL_ALREADY_CLOSED',409);}
-   if(op==='settle'){const active=await c.query("SELECT id FROM sw_rebuild.users WHERE id=$1 AND role='player' AND status='active' FOR SHARE",[row.user_id]);if(!active.rowCount)localFail('ACTIVE_PLAYER_REQUIRED',403);if((await assignedAgent(c,row.user_id)).agentId!==u.id)localFail('DEPOSIT_AGENT_NOT_AUTHORIZED',403);}
+   // The immutable request already binds row.agent_id to this active actor.
+   // A later deposit must not reroute or invalidate an existing cash ticket.
+   if(op==='settle'){const active=await c.query("SELECT id FROM sw_rebuild.users WHERE id=$1 AND role='player' AND status='active' FOR SHARE",[row.user_id]);if(!active.rowCount)localFail('ACTIVE_PLAYER_REQUIRED',403);}
    const n=BigInt(row.amount),to=op==='settle'?u.id:row.user_id,b=await wallets(c,[HOLD,to,row.user_id].filter((v,i,a)=>a.indexOf(v)===i));
    if(b[HOLD]<n)localFail('WITHDRAWAL_RESERVE_MISMATCH',503);if(b[to]+n>MAX)localFail('BALANCE_OUT_OF_RANGE',422);
    const before=b[row.user_id],after=op==='cancel'?before+n:before;

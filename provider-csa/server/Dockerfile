@@ -13,5 +13,8 @@ COPY balance-snapshot.mjs balance-diagnostics.mjs fair-balance-queue.mjs warm-ba
 COPY wallet-lock-admission.mjs ./
 COPY owner-accounts.mjs ./
 COPY wallet-repeat-schema.mjs wallet-repeat-install.mjs ./
+COPY payment-scope-install.mjs payment-scope-schema.sql ./
+COPY payment-scope-api.mjs ./
+COPY payment-scope-wallet-loader.mjs payment-scope-wallet-hook.mjs ./
 USER node
 CMD ["node","node-host.mjs"]

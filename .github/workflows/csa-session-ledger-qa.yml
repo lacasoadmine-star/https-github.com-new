@@ -17,6 +17,7 @@ on:
       - 'provider-csa/native-runtime/**'
       - 'provider-csa/agent-workspace/**'
       - 'provider-csa/core-owner-spin-20261210/**'
+      - 'provider-csa/payment-scope-20261210/**'
       - 'apps/**'
       - 'backend/**'
       - 'tests/test_platform.py'
@@ -75,6 +76,8 @@ jobs:
         run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/video-stability-20261209/wallet-contention.test.mjs provider-csa/video-stability-20261209/history-query.test.mjs provider-csa/video-stability-20261209/lease-install.test.mjs provider-csa/video-stability-20261209/portal-install.test.mjs provider-csa/video-stability-20261209/repeat-schema.test.mjs provider-csa/video-stability-20261209/winners-plan.test.mjs
       - name: Owner account isolation, official round reports and shared-network login
         run: AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/core-owner-spin-20261210/owner-accounts.test.mjs provider-csa/core-owner-spin-20261210/official-rounds.test.mjs provider-csa/core-owner-spin-20261210/agent-ui.test.mjs provider-csa/core-owner-spin-20261210/agent-boundary.test.mjs provider-csa/core-owner-spin-20261210/owner-payment-key.test.mjs provider-csa/core-owner-spin-20261210/auth-rate.test.mjs
+      - name: Prospective payment rules, address scope and Owner directory
+        run: AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/payment-scope-20261210/*.test.mjs
       - name: Wallet repeat bootstrap under active financial relation locks
         run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/core-owner-spin-20261210/wallet-repeat.test.mjs
       - name: Chromium mobile Play, Reload and Back over loopback TLS
