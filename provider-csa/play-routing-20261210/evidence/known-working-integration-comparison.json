@@ -1,0 +1,192 @@
+{
+  "schema": "superwin-historical-integration-evidence-v1",
+  "scope": "Read-only historical comparison; no production changes, credentials, raw Player identities, tokens, customer balances or financial operations.",
+  "user_goal": "Find evidence for the actual working integration instead of inferring success from a version number.",
+  "strongest_title_evidence": {
+    "observed_by": "Parent agent in authorized live Top Winners UI",
+    "game": "Multihot5",
+    "provider_game_id": "58069",
+    "displayed_win_times_eat": [
+      "2026-12-05T22:52:13+03:00",
+      "2026-12-06T00:27:26+03:00",
+      "2026-12-09T05:23:55+03:00"
+    ],
+    "latest_observed_win_utc": "2026-12-09T02:23:55Z",
+    "limits": "Top Winners is a filtered feed, so this is the latest observed listed win, not proof of the last success across all transactions. A payout may follow an earlier launch."
+  },
+  "deployments_at_latest_observed_win": {
+    "provider": {
+      "id": "9df77977-cd93-4be8-a67b-73b6572ad9d7",
+      "created_on": "2026-12-09T00:46:44.189654Z",
+      "versions": [
+        {
+          "version_id": "0bc61b11-11a7-4c61-a672-66e3d9eabf8a",
+          "percentage": 100
+        }
+      ],
+      "message": "Owner-authorized original Player presence integration restored using existing original client in successful game shell. Exact reviewed128: all31 module hashes and16 bindings/settings verified;30 unchanged. Original identity/API/lease/logout/wallet and current UI preserved. Ten real-code offline checks plus independent review passed."
+    },
+    "provider_version_number": 128,
+    "provider_source_commit": "Not present in version annotation; immutable version was read directly.",
+    "wallet": {
+      "id": "63358bb7-39f8-4028-90d2-6454ef712dec",
+      "source_commit": "d5c7c37c76096e322a31058704958ed6f08a76be",
+      "created_at": "2026-12-08T21:46:39.909Z",
+      "removed_at": "2026-12-09T03:41:01.435Z"
+    },
+    "native": {
+      "id": "7ff29a61-bc3f-493d-abe7-46292c1d2c80",
+      "source_commit": "6aef828424a73881033daa11b4a7bbcaa0f815d3",
+      "created_at": "2026-12-08T00:11:21.462Z",
+      "removed_at": "2026-12-09T21:27:25.908Z"
+    }
+  },
+  "private_runtime_comparison": {
+    "sha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+    "historical_verified_log_at": "2026-12-08T21:46:57.984740604Z",
+    "current_verified_log_at": "2026-12-10T02:00:58.067781386Z",
+    "historical_and_current_verified": true,
+    "historical_and_current_one_use_play_retained": true,
+    "historical_and_current_provider_rtp_changed": false,
+    "current_wallet_deployment": "ec4c2deb-f066-4e09-bd6a-a3dfa4a27f41",
+    "current_wallet_source": "d4b3b3cc223800268a114a53532c68f049596108",
+    "limit": "The private source contents and exact live identity lengths were not retrieved. Matching pinned runtime hashes do not prove every mutable configuration/data value is identical."
+  },
+  "provider_contract_comparison": {
+    "historical_version": "0bc61b11-11a7-4c61-a672-66e3d9eabf8a",
+    "current_version": "b14f859e-d65c-477e-91f5-91333e05eb41",
+    "fields_same": [
+      "game_id",
+      "currency=ETB",
+      "lang=en",
+      "device=mobile|desktop",
+      "same-origin play-exit return_url",
+      "player_id from open grant response",
+      "email resolved using account_player_id",
+      "phone from open response",
+      "country from open response when present"
+    ],
+    "signing_same": "JSON.stringify body; X-Key-Id, X-Timestamp, X-Signature; POST /v1/sessions on existing provider API host",
+    "behavioral_difference": "v128 allowed one bounded retry of an eligible session HTTP502; v136 uses one attempt.",
+    "applicability_to_current_failure": "The observed current failure follows accepted provider session creation and an OK balance callback. Repeating session creation is not supported as a correction for that later launcher error.",
+    "source_module_hashes": [
+      {
+        "version_id": "0bc61b11-11a7-4c61-a672-66e3d9eabf8a",
+        "modules": [
+          {
+            "name": "api.mjs",
+            "sha256": "117c82da6001235c3913d706d63a01b75efe756d0153db1c77c69693851b1cec"
+          },
+          {
+            "name": "wallet-backend.mjs",
+            "sha256": "5dda53e20e8091b46dec250349294a7dad39d519b3f17ac9795fba081329b499"
+          },
+          {
+            "name": "worker.mjs",
+            "sha256": "8b5530aab64dcc7795c33f9a24e7ff861a8d97d1401814e8119fc2915c3ddfef"
+          }
+        ]
+      },
+      {
+        "version_id": "b14f859e-d65c-477e-91f5-91333e05eb41",
+        "modules": [
+          {
+            "name": "api.mjs",
+            "sha256": "4dfcf171e94674817b342921b8f33881dbc5593fb20cb8a422f1a645ef4a21a8"
+          },
+          {
+            "name": "wallet-backend.mjs",
+            "sha256": "ca41b247062b4f2d72a25cc700f6e2433116fdad67b8cf4b1b04e7bf13aed1c8"
+          },
+          {
+            "name": "worker.mjs",
+            "sha256": "5196b31759fa3ad60716d20d83e26008e3f9f6976aedbcdf1ad816cfd1f60f74"
+          }
+        ]
+      }
+    ]
+  },
+  "identity_and_referrer_comparison": [
+    {
+      "id": "0bc61b11-11a7-4c61-a672-66e3d9eabf8a",
+      "modules": [
+        {
+          "name": "mailbox/provider.mjs",
+          "sha256": "6825ad0769424b0ee56bd774f32aa9dfe5cc715ec0c18bc0e4a3719db2155190",
+          "referrer_policy_fragments": []
+        },
+        {
+          "name": "play-context.mjs",
+          "sha256": "10131bf776994ab691c9b8b5dff84d91d76c440dc49904d53f805a3b4e7041b0",
+          "referrer_policy_fragments": []
+        },
+        {
+          "name": "play-shell.mjs",
+          "sha256": "10701f2e431c6eada14cbc745ca765a481856faa3cd36ad3c9a2bae1521aae33",
+          "referrer_policy_fragments": [
+            "itle)+'\" src=\"'+escape(url)+'\" allow=\"autoplay; fullscreen\" referrerpolicy=\"no-referrer\" allowfullscreen></iframe></main><p id=\"connection\" role=\"status\" hidden>Reconnecting to the game…</",
+            "t/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':\"default-src 'none'; script-src 'sel",
+            "ype':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'same-origin','content-security-policy':\"default-src 'none'; script-src 'self'; connect-src 'self'; base-uri 'n",
+            "ype':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'same-origin','content-security-policy':\"default-src 'none'; base-uri 'none'; frame-ancestors 'self'\"}});"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b14f859e-d65c-477e-91f5-91333e05eb41",
+      "modules": [
+        {
+          "name": "mailbox/provider.mjs",
+          "sha256": "6825ad0769424b0ee56bd774f32aa9dfe5cc715ec0c18bc0e4a3719db2155190",
+          "referrer_policy_fragments": []
+        },
+        {
+          "name": "play-context.mjs",
+          "sha256": "10131bf776994ab691c9b8b5dff84d91d76c440dc49904d53f805a3b4e7041b0",
+          "referrer_policy_fragments": []
+        },
+        {
+          "name": "play-shell.mjs",
+          "sha256": "714f7405a9a0e38839ef30c0958917be9aee4cfbbd5d8df4db1dd0cde3f133f3",
+          "referrer_policy_fragments": [
+            "itle)+'\" src=\"'+escape(url)+'\" allow=\"autoplay; fullscreen\" referrerpolicy=\"no-referrer\" allowfullscreen></iframe></main><p id=\"connection\" role=\"status\" hidden>Reconnecting to the game…</",
+            "t/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':\"default-src 'none'; script-src 'sel",
+            "ype':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'same-origin','content-security-policy':\"default-src 'none'; script-src 'self'; connect-src 'self'; base-uri 'n",
+            "ype':'text/html; charset=utf-8','cache-control':'no-store','referrer-policy':'same-origin','content-security-policy':\"default-src 'none'; base-uri 'none'; frame-ancestors 'self'\"}});"
+          ]
+        }
+      ]
+    }
+  ],
+  "historical_aggregate_evidence": {
+    "source_path": "provider-csa/core-owner-spin-20261210/evidence/live-overview.json",
+    "source_ref": "358b6805a41e522355a9f3f33eee310f8146e791",
+    "as_of": "2026-12-09T23:51:08.640Z",
+    "accepted_provider_movements": 135865,
+    "distinct_round_ids": 119475,
+    "final_round_outcome_counts_available": false,
+    "scope": "All observed provider games; not evidence that these all belong to Multihot5."
+  },
+  "existing_read_only_report": {
+    "source_path": "provider-csa/native-runtime/official-operation-rounds.mjs",
+    "source_ref": "9c0c852be95f076cf584245ce48c2d19175c04f9",
+    "scope": "Existing authenticated native Owner/Agent visibility expression; no new access or direct SQL endpoint.",
+    "source_limit": "Latest2000 accepted ETB movement rows within31days, returning up to200 observed rounds alongside native rounds.",
+    "useful_fields": [
+      "game_id",
+      "created_at",
+      "updated_at",
+      "status",
+      "final_outcome_known",
+      "movement_count"
+    ],
+    "caveat": "status=observed; final_outcome_known=false, not closed-round confirmation."
+  },
+  "conclusions": [
+    "Real title-specific historical win evidence exists in the authorized UI.",
+    "Grant-based player identity and the same private runtime were already in use during the latest observed Multihot5 win.",
+    "No demonstrated ID-length, currency, field-mapping, or wallet-core regression justifies a backend patch or guessed identity shortening.",
+    "Use the accepted current launch request ID and exact provider-side launcher failure to obtain the next discriminating evidence; do not attribute unrelated expired-session aggregates to the fresh grant."
+  ],
+  "production_mutations": 0
+}

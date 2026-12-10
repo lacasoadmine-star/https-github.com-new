@@ -10,7 +10,7 @@ const runtime=path.join(root,'worker');
 const digest=value=>createHash('sha256').update(value).digest('hex');
 const manifest=JSON.parse(await fs.readFile(path.join(root,'manifest.json'),'utf8'));
 const baseline=JSON.parse(await fs.readFile(path.join(root,'baseline-manifest.json'),'utf8'));
-const allowed=new Set(['assets.mjs','dashboard-patch.mjs','play-shell.mjs','worker.mjs']);
+const allowed=new Set(['assets.mjs','dashboard-patch.mjs','play-shell.mjs','readability.mjs','worker.mjs']);
 async function walk(dir){
  const out=[];
  for(const entry of await fs.readdir(dir,{withFileTypes:true})){

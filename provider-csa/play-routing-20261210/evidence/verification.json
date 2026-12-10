@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "publicationPerformed": false,
+  "sourcePackage": "play-route-fix/publish/provider-csa/play-routing-20261210",
+  "sourcePackageUnchanged": true,
+  "runtimeChangesAgainstV148": [
+    "readability.mjs"
+  ],
+  "changedExistingPackageFiles": [
+    "README.md",
+    "manifest.json",
+    "verify.mjs",
+    "worker/readability.mjs"
+  ],
+  "tests": {
+    "command": "node --experimental-vm-modules --test worker/*.test.mjs client/*.test.mjs",
+    "passed": 36,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "verifier": {
+    "command": "node verify.mjs",
+    "passed": true,
+    "modules": 39,
+    "retainedOriginalModules": 32,
+    "changedOriginalModules": [
+      "assets.mjs",
+      "dashboard-patch.mjs",
+      "play-shell.mjs",
+      "readability.mjs",
+      "worker.mjs"
+    ],
+    "newModules": 2,
+    "checkedAssetVersions": 10
+  },
+  "bindings": {
+    "configurationChanged": false,
+    "existingBindingsToRetainAtPublication": 16
+  },
+  "mobile": {
+    "change": "scroll-margin-block:80px -> scroll-margin-block:120px 80px",
+    "directLiveGeometry": "evidence/mobile/live-320-geometry.json",
+    "fixtureMeasurements": "evidence/mobile/reduced-320-measurements.json",
+    "scope": "Measured reduced fixture of the captured v148 source layout; no claim of a fresh live fix after rollback."
+  },
+  "providerRendering": "Separate upstream iframe-rendering failure remains unresolved by this CSS change.",
+  "readabilitySha256": "d02d626bcc63ec29eaabe77ff7e3c4064cc422097628d07e11c92089c72d7c2d"
+}

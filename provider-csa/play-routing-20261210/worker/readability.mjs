@@ -1,6 +1,6 @@
 // Presentation on the one existing Player dashboard. No extra app or overlay.
 export const readabilityCss=`
-#zplay-live-catalog.csa-r3 .csa-full-catalogue{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:fit-content;max-width:100%;padding:0 12px;scroll-margin-block:80px;color:inherit}
+#zplay-live-catalog.csa-r3 .csa-full-catalogue{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:fit-content;max-width:100%;padding:0 12px;scroll-margin-block:120px 80px;color:inherit}
 html.csa-dashboard-r3{font-size:17px;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y pinch-zoom}
 .csa-dashboard-r3 body{font-size:17px;line-height:1.5}
 html.csa-dashboard-r3 :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:17px!important;line-height:1.4!important;min-height:46px}
