@@ -38,6 +38,17 @@ try{await test('official callbacks: actual Express HTTP and PostgreSQL transacti
   assert.deepEqual(rows.map(r=>r.entry_type),['DEBIT','CREDIT']);assert.deepEqual(Object.keys(rows[0].metadata).sort(),['direction','protocol','providerRollback']);
   assert.equal((await pool.query('SELECT sum(delta) AS total FROM sw_rebuild.ledger')).rows[0].total,'0');
  });
+ await check('295.75 ETB supports a 2.00 ETB spin, one debit on retry, and one cancellation',async()=>{
+  await pool.query('UPDATE sw_rebuild.wallets SET balance=$1 WHERE id=$2',[29575,uid]);
+  const bet=body('debit','two-birr',200);
+  for(let attempt=0;attempt<2;attempt++){
+   const r=await send('debit',bet);assert.equal(r.status,200);
+   assert.equal((await r.json()).balance,29375);
+  }
+  const undo=body('rollback','cancel-two-birr',200,{originalTransactionId:bet.transactionId});
+  for(let attempt=0;attempt<2;attempt++)assert.equal((await(await send('rollback',undo)).json()).balance,29575);
+  assert.equal(await funds(),29575);assert.deepEqual(await counts(),{receipts:2,ledger:2,transfers:2});
+ });
  await check('insufficient balance is stable across replay, even after a later provider payout',async()=>{
   const p=body('debit','too-big',10001);assert.equal((await send('debit',p)).status,409);await send('credit',body('credit','bonus',500));
   const retry=await send('debit',p);assert.equal(retry.status,409);assert.equal((await retry.json()).balance,10500);assert.deepEqual(await counts(),{receipts:2,ledger:2,transfers:1});

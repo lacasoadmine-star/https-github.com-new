@@ -14,6 +14,7 @@ on:
       - 'provider-csa/releases/backend-stability-20261209/**'
       - 'provider-csa/releases/video-stability-20261209/**'
       - 'provider-csa/video-stability-20261209/**'
+      - 'provider-csa/play-session-20261210/**'
       - 'provider-csa/native-runtime/**'
       - 'provider-csa/agent-workspace/**'
       - 'provider-csa/core-owner-spin-20261210/**'
@@ -54,6 +55,12 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm ci --prefix provider-csa/server --ignore-scripts --no-audit --no-fund
       - run: npm install --prefix "$RUNNER_TEMP/csa-tools" --no-package-lock --ignore-scripts --no-audit --no-fund miniflare@5.20261207.0 jsdom@26.1.0
+      - name: Current Play session and catalogue regression tests
+        run: |
+          export CSA_PLAY_FIXTURE_MODULE_DIR="$RUNNER_TEMP/play-worker"
+          export MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js"
+          node provider-csa/play-session-20261210/build.mjs "$CSA_PLAY_FIXTURE_MODULE_DIR"
+          node --test --test-concurrency=1 provider-csa/play-session-20261210/*.test.mjs provider-csa/game-session/heartbeat.test.mjs provider-csa/video-stability-20261209/play-runtime.test.mjs
       - name: Session, Login/Register and frozen release boundaries
         run: node --test integrations/player-session/presence.test.mjs integrations/canonical-player/worker.test.mjs integrations/canonical-player/player-navigation.test.mjs provider-csa/portal-boundary/session-guard.test.mjs provider-csa/portal-boundary/registration-continuation.test.mjs provider-csa/session-ledger-20261209/preservation.test.mjs
         env:

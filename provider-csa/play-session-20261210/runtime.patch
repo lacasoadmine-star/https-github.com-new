@@ -1,0 +1,60 @@
+--- worker.mjs
++++ worker.mjs
+@@ -53,15 +53,19 @@
+   for(const name of ['content-length','content-type','content-encoding'])identityHeaders.delete(name);
+   const catalogue=await catalog(env),g=findOfficialGame(catalogue,b.game_id);
+   if(!g)return json({error:'GAME_NOT_FOUND'},404);
+-  stage='native_identity';const [probe,readiness]=await Promise.all([
+-   previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:identityHeaders}),env,ctx),
+-   walletReadiness(env,url.origin)
+-  ]);
++  stage='native_identity';
++  // An authenticated launch can overlap these reads. A guest should reach login
++  // as soon as the native session check finishes, even when the studio is slow.
++  const hasLoginCookie=/(?:^|;\s*)sw_session=[a-f0-9]{64}(?:;|$)/.test(identityHeaders.get('cookie')||'');
++  const pendingReadiness=hasLoginCookie?walletReadiness(env,url.origin).catch(()=>null):null;
++  const probe=await previous.fetch(new Request(new URL('/api/machine-session',url.origin),{headers:identityHeaders}),env,ctx);
+   if(probe.status===401)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
+   if(!probe.ok)return json({error:'PLAYER_SESSION_UNAVAILABLE'},503);
+   stage='native_identity_body';const session=await probe.json().catch(()=>null);
+   if(session?.authenticated===false)return json({error:'PLAYER_LOGIN_REQUIRED'},401);
+   if(session?.authenticated!==true)return json({error:'PLAYER_SESSION_UNAVAILABLE'},503);
++  const readiness=await (pendingReadiness||walletReadiness(env,url.origin));
++  if(!readiness)return json({error:'WALLET_CONNECTION_PENDING'},503);
+   if(!readiness.ready)return json({error:readiness.reason},readiness.reason==='PROVIDER_CREDIT_REQUIRED'?402:503);
+   if(b.profile!==undefined)return json({error:'INVALID_PROFILE'},400);
+   // Complete the one-use play grant inside the same explicit, authenticated request.
+@@ -145,7 +149,9 @@
+      // The original authenticated heartbeat rejects expired/ended/revoked or
+      // foreign grants. Reload never creates/opens/replays a provider session.
+      const check=await playAction(request,env,{action:'heartbeat',id:receipt.play_id}),lease=await check.json();
+-     if(!check.ok||lease.active!==true)return playFailure(lease.error||'PLAY_SESSION_EXPIRED',check.ok?410:check.status);
++     if(!check.ok)return playFailure(lease?.error||(check.status===410?'PLAY_SESSION_EXPIRED':'PLAY_CHECK_UNAVAILABLE'),check.status);
++     if(lease?.active===false)return playFailure('PLAY_SESSION_EXPIRED',410);
++     if(lease?.active!==true)return playFailure('PLAY_CHECK_UNAVAILABLE',503);
+      const response=playShell({url:receipt.launch_url,id:receipt.play_id,title:receipt.game_name});
+      const cookie=await sealPlayReceipt(request,env,receipt,{expires:lease.expires});if(cookie)response.headers.append('set-cookie',cookie);
+      return response;
+--- catalogue.mjs
++++ catalogue.mjs
+@@ -62,6 +62,8 @@
+  const offered=url.searchParams.get('ids')||'';if(offered.length>16384)throw new ProviderError('TOO_MANY_FAVORITES',400);
+  const ids=new Set(offered.split(',').filter(id=>/^csa_[A-Za-z0-9_-]{1,64}$/.test(id)).slice(0,500));
+  const n=Number(url.searchParams.get('offset')||0),offset=Number.isSafeInteger(n)&&n>=0?n:0;
+- const featured=new Set(index.featured.map(g=>g.id));const selected=index.rows.filter(r=>(!type||(type==='blackjack'?/black\s*jack/i.test(r.dto.title):type==='card'?/baccarat|black\s*jack|poker|teen patti|andar bahar|dragon tiger/i.test(r.dto.title):type==='christmas'?/christmas|xmas|santa|reindeer/i.test(r.dto.title):r.dto.title.toLowerCase().includes(type)))&&(filter!=='featured'||featured.has(r.dto.id))&&(!q||r.search.includes(q))&&(!studio||studio==='all'||r.dto.studio===studio)&&(!category||category==='all'||r.dto.category===category)&&(filter!=='new'||r.g.new===true)&&(filter!=='favorites'||ids.has(r.dto.id)));
++ const plain=filter==='all'&&!q&&!type&&(!studio||studio==='all')&&(!category||category==='all');
++ const featured=filter==='featured'?new Set(index.featured.map(g=>g.id)):null;
++ const selected=plain?index.rows:index.rows.filter(r=>(!type||(type==='blackjack'?/black\s*jack/i.test(r.dto.title):type==='card'?/baccarat|black\s*jack|poker|teen patti|andar bahar|dragon tiger/i.test(r.dto.title):type==='christmas'?/christmas|xmas|santa|reindeer/i.test(r.dto.title):r.dto.title.toLowerCase().includes(type)))&&(filter!=='featured'||featured.has(r.dto.id))&&(!q||r.search.includes(q))&&(!studio||studio==='all'||r.dto.studio===studio)&&(!category||category==='all'||r.dto.category===category)&&(filter!=='new'||r.g.new===true)&&(filter!=='favorites'||ids.has(r.dto.id)));
+  return {games:selected.slice(offset,offset+48).map(r=>r.dto),total:selected.length,overallTotal:c.games.length,offset,limit:48,studios:index.studios,categories:index.categories,featured:index.featured,hero:index.hero,updated_at:c.updated_at||null};
+ }
+--- play-shell.mjs
++++ play-shell.mjs
+@@ -2,7 +2,7 @@
+ export function playShell({url,id,title}){
+  if(!/^[0-9a-f-]{36}$/.test(id))throw Error('INVALID_PLAY_ID');
+  const studioOrigin = new URL(url).origin;
+- return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="' + escape(studioOrigin) + '"><title>' + escape(title) + ' · Superwinnbet</title><link rel="stylesheet" href="/csa-assets-r3/play-session.css?v=unified-back-20261206-r8"><script type=\"module\" src=\"/player-v236/presence.63ed199a80b6c700.mjs\"></script><script type="module" src="/csa-assets-r3/play-session-navigation-v2.mjs?v=play-document-20261209-r1"></script><script type="module" src="/csa-assets-r3/play-recover.mjs?v=unified-back-20261206-r8"></script></head><body data-play-id="'+escape(id)+'"><header><a id="exit" href="/?view=games" aria-label="Exit game">← Games</a><span>'+escape(title)+'</span></header><main><iframe title="'+escape(title)+'" src="'+escape(url)+'" allow="autoplay; fullscreen" referrerpolicy="no-referrer" allowfullscreen></iframe></main><p id="connection" role="status" hidden>Reconnecting to the game…</p><button id="retry-play" type="button" hidden>Resume game</button></body></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https:; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
++ return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="' + escape(studioOrigin) + '"><title>' + escape(title) + ' · Superwinnbet</title><link rel="stylesheet" href="/csa-assets-r3/play-session.css?v=unified-back-20261206-r8"><script type=\"module\" src=\"/player-v236/presence.63ed199a80b6c700.mjs\"></script><script type="module" src="/csa-assets-r3/play-session-v3.mjs?v=session-20261210"></script><script type="module" src="/csa-assets-r3/play-recover.mjs?v=unified-back-20261206-r8"></script></head><body data-play-id="'+escape(id)+'"><header><a id="exit" href="/?view=games" aria-label="Exit game">← Games</a><span>'+escape(title)+'</span></header><main><iframe title="'+escape(title)+'" src="'+escape(url)+'" allow="autoplay; fullscreen" referrerpolicy="no-referrer" allowfullscreen></iframe></main><p id="connection" role="status" hidden>Reconnecting to the game…</p><button id="retry-play" type="button" hidden>Resume game</button></body></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https:; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
+ }
+ export function playFailure(code,status=503){
+  try{
