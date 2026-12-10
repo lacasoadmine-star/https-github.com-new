@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import pg from 'pg';
 import {createHash} from 'node:crypto';
 import {ACTIVE_PLAY_LEASE_SQL} from './active-play-lease.mjs';
-import {createCallbackAffinity,withActivePlayRenewal} from './play-session-scope.mjs';
+import {createCallbackAffinity,createPlaySessionAdmission,withActivePlayRenewal} from './play-session-scope.mjs';
+import {createFairBalanceQueue} from './fair-balance-queue.mjs';
 const connectionString=process.env.CSA_QA_DATABASE_URL||'postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa';
 if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(connectionString))throw Error('LOCAL_DISPOSABLE_CSA_DATABASE_REQUIRED');
 const pool=new pg.Pool({connectionString,max:2}),sql=ACTIVE_PLAY_LEASE_SQL.replaceAll('sw_csa','qa_csa_lease').replaceAll('sw_rebuild','qa_native_lease'),hash='a'.repeat(64);
@@ -133,6 +134,50 @@ await test('active Play lease: actual isolated PostgreSQL trigger and rolling-se
    assert.equal((await row(id(6))).expires,String(near));
    assert.deepEqual((await pool.query('SELECT * FROM qa_native_lease.wallets ORDER BY id')).rows,
     [{id:'other',balance:'10000'},{id:'player',balance:'1234500'}]);
+  });
+  await t.test('a saturated launch pool leaves existing Play and the original authorization independent',async()=>{
+   const launchPool=new pg.Pool({connectionString,max:1,application_name:'fixture_play_launch'});
+   const activePool=new pg.Pool({connectionString,max:1,application_name:'fixture_play_active'});
+   const launchQueue=createFairBalanceQueue({concurrency:1,maxPendingPerPlayer:1,maxWaitMs:1000});
+   const activeQueue=createFairBalanceQueue({concurrency:1});
+   const refused=[],calls=[];
+   const admit=createPlaySessionAdmission({launch:{pool:launchPool,queue:launchQueue},active:{pool:activePool,queue:activeQueue},
+    connectionString,rejected:action=>refused.push(action)});
+   let releaseLaunch,launchStarted;
+   const held=new Promise(resolve=>{releaseLaunch=resolve;}),started=new Promise(resolve=>{launchStarted=resolve;});
+   const handler=withActivePlayRenewal(async request=>{
+    const body=await request.json(),client=await pool.connect();
+    try{
+     const original=(await client.query("SELECT current_setting('application_name') AS name")).rows[0].name;
+     calls.push({action:body.action,application:original});
+     if(!request.headers.get('cookie'))return Response.json({error:'PLAYER_LOGIN_REQUIRED'},{status:401});
+     if(body.action==='create'){launchStarted();await held;}
+     return Response.json({ok:true});
+    }finally{client.release();}
+   },{pool,accountId:'fixture',admit});
+   function request(action,cookie){
+    return new Request('https://fixture.invalid/api/csa/play-session',{method:'POST',headers:{
+     'content-type':'application/json',...(cookie?{cookie:'sw_session='+cookie}:{}),
+    },body:JSON.stringify({action})});
+   }
+   const first=handler(request('create',hash));
+   let queued;
+   try{
+    await started;
+    queued=handler(request('open',hash));
+    while(launchQueue.stats().pending!==1)await new Promise(resolve=>setImmediate(resolve));
+    assert.equal((await handler(request('open',hash))).status,503);
+    assert.equal((await handler(request('heartbeat','b'.repeat(64)))).status,200);
+    assert.equal((await handler(request('open'))).status,401);
+    assert.deepEqual(refused,['open']);
+    assert.deepEqual(calls,[
+     {action:'create',application:'fixture_play_launch'},
+     {action:'heartbeat',application:'fixture_play_active'},
+     {action:'open',application:''},
+    ]);
+   }finally{releaseLaunch();await Promise.allSettled([first,queued]);await Promise.all([launchPool.end(),activePool.end()]);}
+   assert.equal((await queued).status,200);
+   assert.deepEqual(calls.at(-1),{action:'open',application:'fixture_play_launch'});
   });
  }finally{await pool.query('DROP SCHEMA IF EXISTS qa_csa_lease CASCADE;DROP SCHEMA IF EXISTS qa_native_lease CASCADE');await pool.end();}
 });

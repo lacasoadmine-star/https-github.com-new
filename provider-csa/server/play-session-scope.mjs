@@ -1,7 +1,10 @@
 import {createHash} from 'node:crypto';
 import {readBody} from './contract.mjs';
+import {BalanceQueueError} from './fair-balance-queue.mjs';
+import {withWalletConnectionPool} from './balance-snapshot.mjs';
 
 const playId = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+const playActions = new Set(['create','open','heartbeat','end']);
 const playingOwner = `
   SELECT user_id, state
   FROM sw_csa.play_sessions
@@ -51,7 +54,26 @@ const renew = `
  RETURNING p.expires::text
 `;
 
-export function withActivePlayRenewal(original,{pool,accountId,now=Date.now,log=event=>console.info(JSON.stringify(event))}) {
+// Opening new games cannot occupy the database connections reserved for
+// players already in a game. The existing handler still validates the cookie,
+// grant, origin and every transition. Admission runs each operation once.
+export function createPlaySessionAdmission({launch,active,connectionString,observe,rejected}) {
+  return async (action,token,operation)=>{
+    const lane=action==='create'||action==='open'?launch:active;
+    const started=performance.now();
+    try{
+      return await lane.queue.run(token,()=>withWalletConnectionPool(lane.pool,connectionString,operation));
+    }catch(error){
+      if(!(error instanceof BalanceQueueError))throw error;
+      rejected?.(action);
+      return Response.json({error:'PLAY_SESSION_UNAVAILABLE'},{status:503,headers:{'cache-control':'private, no-store'}});
+    }finally{
+      observe?.(action,performance.now()-started);
+    }
+  };
+}
+
+export function withActivePlayRenewal(original,{pool,accountId,admit,now=Date.now,log=event=>console.info(JSON.stringify(event))}) {
   let logged=false;
   return async request=>{
     const token=request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];
@@ -64,7 +86,8 @@ export function withActivePlayRenewal(original,{pool,accountId,now=Date.now,log=
     }catch{
       if(request.bodyUsed&&forwarded===request)return Response.json({error:'INVALID_PLAY_REQUEST'},{status:400});
     }
-    const response=await original(forwarded);
+    const operation=()=>original(forwarded);
+    const response=admit&&playActions.has(body?.action)?await admit(body.action,token,operation):await operation();
     if(!response.ok||body?.action!=='heartbeat'||typeof body.id!=='string'||!playId.test(body.id))return response;
     try{
       const reply=await response.clone().json(),at=now(),expires=Number(reply.expires);

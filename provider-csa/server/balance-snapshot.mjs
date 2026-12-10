@@ -39,6 +39,10 @@ function installDriverAdapter(){
  };
  Object.defineProperty(pg.Client.prototype,patched,{value:true});
 }
+export function withWalletConnectionPool(pool,connectionString,operation){
+ installDriverAdapter();
+ return scope.run({pool,connectionString},operation);
+}
 export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention,observeTiming,resolveAffinity,retiredPool,retiredQueue,onRetired}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
  if(Boolean(movementPool)!==Boolean(movementQueue)||movementPool&&(typeof movementPool.connect!=='function'||typeof movementQueue.run!=='function'))throw Error('MOVEMENT_ISOLATION_CONFIGURATION');

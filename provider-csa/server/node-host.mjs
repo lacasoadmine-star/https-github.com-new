@@ -16,7 +16,7 @@ import {auditWithdrawalLedger} from './withdrawal-ledger-audit.mjs';
 import {createOwnerAccounts} from './owner-accounts.mjs';
 import {CALLBACK_PATH} from './contract.mjs';
 import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
-import {createCallbackAffinity,withActivePlayRenewal} from './play-session-scope.mjs';
+import {createCallbackAffinity,createPlaySessionAdmission,withActivePlayRenewal} from './play-session-scope.mjs';
 const createPool=()=>new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
 await installActivePlayLease(createPool);
 void auditPlaySchema(createPool);
@@ -32,20 +32,38 @@ const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:6,
 const retiredPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:400,idleTimeoutMillis:10000});
 const sessionScopePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
  options:'-c statement_timeout=250ms -c lock_timeout=150ms'});
+const playLaunchPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:12,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
+const playActivePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 balancePool.on('error',()=>console.error(JSON.stringify({event:'csa_balance_connection_error'})));
 movementPool.on('error',()=>console.error(JSON.stringify({event:'csa_movement_connection_error'})));
-for(const p of [retiredPool,sessionScopePool])p.on('error',()=>console.error(JSON.stringify({event:'csa_session_scope_connection_error'})));
+const playPools=[playLaunchPool,playActivePool];
+for(const p of [retiredPool,sessionScopePool,...playPools])p.on('error',()=>console.error(JSON.stringify({event:'csa_session_scope_connection_error'})));
 const diagnose=createBalanceDiagnostics({pool:balancePool,accountId:process.env.CSA_KEY_ID});
-await Promise.all([warmBalancePool(balancePool),warmBalancePool(movementPool)]);
+await Promise.all([balancePool,movementPool,...playPools].map(warmBalancePool));
 const queue=createFairBalanceQueue({concurrency:16});
 const movementQueue=createFairBalanceQueue({concurrency:6,maxWaitMs:1000,maxPendingPerPlayer:32});
 const retiredQueue=createFairBalanceQueue({concurrency:2,maxPending:64,maxWaitMs:1000,maxPendingPerPlayer:32});
 const resolveAffinity=createCallbackAffinity({pool:sessionScopePool,accountId:process.env.CSA_KEY_ID});
-const heartbeat=withActivePlayRenewal(request=>app.fetch(request),{pool:sessionScopePool,accountId:process.env.CSA_KEY_ID});
+const playActions=['create','open','heartbeat','end'];
+const playTiming=createWalletCallbackTiming({kinds:playActions,event:'csa_play_action_timing'});
+const playRejected={create:0,open:0,heartbeat:0,end:0};
+const launchQueue=createFairBalanceQueue({concurrency:12,maxPending:12000,maxWaitMs:4500,maxPendingPerPlayer:4});
+const activeQueue=createFairBalanceQueue({concurrency:8,maxPending:6000,maxWaitMs:1800,maxPendingPerPlayer:4});
+const admit=createPlaySessionAdmission({
+ launch:{pool:playLaunchPool,queue:launchQueue},active:{pool:playActivePool,queue:activeQueue},
+ connectionString:process.env.DATABASE_URL,observe:playTiming.observe,
+ rejected:action=>{playRejected[action]++;},
+});
+const playSession=withActivePlayRenewal(request=>app.fetch(request),{pool:sessionScopePool,accountId:process.env.CSA_KEY_ID,admit});
 const retiredCounts={balance:0,debit:0,credit:0};
 const callbackTiming=createWalletCallbackTiming();
 const timingTimer=setInterval(()=>{
  callbackTiming.flush();
+ playTiming.flush();
+ if(playActions.some(action=>playRejected[action])){
+  console.warn(JSON.stringify({event:'csa_play_admission_rejected',...playRejected}));
+  for(const action of playActions)playRejected[action]=0;
+ }
  if(retiredCounts.balance||retiredCounts.debit||retiredCounts.credit){
   console.info(JSON.stringify({event:'csa_retired_callbacks_isolated',...retiredCounts}));
   retiredCounts.balance=retiredCounts.debit=retiredCounts.credit=0;
@@ -53,11 +71,16 @@ const timingTimer=setInterval(()=>{
 },60_000);
 timingTimer.unref();
 console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:6,movementActivePerPlayer:1,movementPendingPerPlayer:32,movementQueueWaitMs:1000,originalFinancialHandlerRetained:true,financialWrites:0}));
+console.info(JSON.stringify({event:'csa_play_admission_installed',launchConnections:12,activeConnections:8,originalPlayHandlerRetained:true}));
 const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){
  const path=new URL(request.url).pathname;
  if(path===CALLBACK_PATH)return app.fetch(request);
- if(path==='/api/csa/play-session')return heartbeat(request);
+ if(path==='/api/csa/play-session')return playSession(request);
  return await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
 }},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;}}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
-process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{callbackTiming.flush();void winnersPool.end();void fundingPool.end();void balancePool.end();void movementPool.end();void retiredPool.end();void sessionScopePool.end();void closeWalletPool();});server.closeIdleConnections();});
+process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
+ callbackTiming.flush();playTiming.flush();
+ for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,sessionScopePool,...playPools])void pool.end();
+ void closeWalletPool();
+});server.closeIdleConnections();});
