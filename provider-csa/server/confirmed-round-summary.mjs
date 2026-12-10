@@ -1,24 +1,40 @@
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+
 // Read-only statistics for one player's existing provider RoundHistory response.
 const windows = [20, 40, 1000, 1500];
 const weekMs = 7 * 24 * 60 * 60 * 1000;
 
 function outcomes(rows) {
-  const figures = {rounds:rows.length, confirmed:0, wins:0, losses:0, breakEven:0, payoutRounds:0, pending:0, voided:0};
+  const figures = {rounds:rows.length, confirmed:0, wins:0, losses:0, breakEven:0, payoutRounds:0, pending:0, voided:0,
+    currentLossStreak:0, longestLossStreak:0};
+  let streak = 0;
+  let latest = true;
   for (const row of rows) {
-    if (row.rolled_back) {
-      figures.voided++;
-      continue;
+    if (row.rolled_back) figures.voided++;
+    else if (row.confirmed !== true) figures.pending++;
+    else {
+      figures.confirmed++;
+      if (row.win > 0) figures.payoutRounds++;
+      const outcome = row.win > row.bet ? 'wins' : row.win < row.bet ? 'losses' : 'breakEven';
+      figures[outcome]++;
+      if (outcome === 'losses') {
+        streak++;
+        figures.longestLossStreak = Math.max(figures.longestLossStreak, streak);
+        if (latest) figures.currentLossStreak++;
+        continue;
+      }
     }
-    if (row.confirmed !== true) {
-      figures.pending++;
-      continue;
-    }
-    figures.confirmed++;
-    if (row.win > 0) figures.payoutRounds++;
-    const outcome = row.win > row.bet ? 'wins' : row.win < row.bet ? 'losses' : 'breakEven';
-    figures[outcome]++;
+    streak = 0;
+    latest = false;
   }
   return {...figures, winRate:figures.confirmed ? figures.wins / figures.confirmed : null};
+}
+
+// Accept a private, normalized RoundHistory export on standard input.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const {playerId, asOf, pages} = JSON.parse(readFileSync(0,'utf8'));
+  console.log(JSON.stringify(summarizeConfirmedRounds(pages,{playerId,asOf}),null,2));
 }
 
 // Supply one newest-first snapshot fetched for the same player and cutoff.
