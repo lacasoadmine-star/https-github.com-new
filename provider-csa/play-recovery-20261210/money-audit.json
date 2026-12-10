@@ -1,0 +1,46 @@
+{
+  "auditedAt": "2026-12-10T01:45:04.795Z",
+  "scope": "Read-only bounded audit of official provider money processing; no production accounts, wagers or financial mutations",
+  "originalPrivateWalletSha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+  "sourceHashMatchedRecoveredPrivateRuntime": true,
+  "liveAggregateRead": {
+    "method": "GET",
+    "path": "/api/dashboard/overview?period=day",
+    "httpStatus": 200,
+    "independentOperatorAuthorization": true,
+    "readOnlyTransaction": true,
+    "window": {
+      "from": "2026-12-09T21:00:00.000Z",
+      "to": "2026-12-10T01:45:04.795Z"
+    },
+    "acceptedMovementCount": 183051,
+    "debitMovementCount": 159886,
+    "creditMovementCount": 22784,
+    "reversalMovementCount": 381,
+    "roundIdsSeenCount": 159894,
+    "movementsWithoutRoundIdCount": 0,
+    "settledRounds": null,
+    "wins": null,
+    "losses": null,
+    "finalOutcomeCountsAvailable": false,
+    "outcomeCountReason": "PROVIDER_ROUND_CLOSURE_REQUIRED"
+  },
+  "findings": {
+    "idempotency": "Account-scoped transaction locks and a unique account/transaction journal prevent replaying the same movement. Semantic fingerprint conflicts are rejected; an accepted replay returns the current balance without another transfer.",
+    "amounts": "ETB integer minor units are preserved without an extra conversion. Negative, fractional and unsafe integer movements fail validation; canonical wallet updates and two ledger legs commit atomically, with existing reserve and balance bounds.",
+    "isolation": "Provider identity maps to the existing canonical Player wallet. Fresh positive bets require the original matched active Play/login scope. Replays, rollback references and late settlement retain their existing contracts.",
+    "rounds": "Round IDs are grouped with Player and game identity in reports. Different official movement IDs can legitimately belong to one round; imposing one credit per Round ID would reject valid partial or bonus payouts.",
+    "providerContract": "Official signed credits may exist without a prior debit, including free spins and jackpots; unknown informational reasons remain valid. Provider results must not be replaced with local loss quotas or retroactive payout caps.",
+    "reporting": "Top Winners deliberately lists gross positive settled payouts, not win frequency or net profit. Observed debit/credit counts are not final win/loss counts.",
+    "doubleCreditDefectProven": false,
+    "extraAmountConversionDefectProven": false,
+    "forcedWinLossQuotaApplied": false,
+    "codeOrFinancialChangesWarrantedByThisAudit": false
+  },
+  "limits": [
+    "Aggregate movement counts do not prove every paid title renders or a particular win probability.",
+    "No private per-Player values, real transaction IDs, contacts, secrets or current financial totals are included.",
+    "The current bounded runtime log sample contains expired Play scope refusals; it does not establish a duplicate-credit incident."
+  ],
+  "productionFinancialWrites": 0
+}
