@@ -83,6 +83,9 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
   let pending=coalesced.get(balanceKey);
   if(!pending){
    pending=queue.run(message.player_id,async()=>{
+    // Later arrivals need a snapshot taken after their own request began.
+    // A committed credit or rollback can arrive through any wallet instance.
+    coalesced.delete(balanceKey);
     const response=await work();
     return{body:new Uint8Array(await response.arrayBuffer()),status:response.status,statusText:response.statusText,headers:response.headers};
    });coalesced.set(balanceKey,pending);

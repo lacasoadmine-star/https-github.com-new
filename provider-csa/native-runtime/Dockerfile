@@ -9,4 +9,5 @@ COPY winners-plan.mjs /opt/nextwin/winners-plan.mjs
 COPY official-operation-rounds.mjs /opt/nextwin/official-operation-rounds.mjs
 COPY owner-payment-key.mjs /opt/nextwin/owner-payment-key.mjs
 COPY auth-rate-subject.mjs /opt/nextwin/auth-rate-subject.mjs
+COPY payment-scope-runtime.mjs /opt/nextwin/payment-scope-runtime.mjs
 ENV NODE_OPTIONS="--import=/opt/nextwin/verify-release.mjs"

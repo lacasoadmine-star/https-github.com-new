@@ -24,6 +24,24 @@ test('concurrent authenticated identical balance reads coalesce only in flight; 
  await new Promise(r=>setTimeout(r,20));assert.equal(calls,2);hold.resolve();const results=await Promise.all(requests.map(async p=>(await(await p).json()).balance));assert.deepEqual(results,[...Array(20).fill(123),789]);
  assert.equal((await(await app.fetch(signed('{"type":"balance","player_id":"a","currency":"ETB"}'))).json()).balance,123);assert.equal(calls,3);
 });
+test('a balance read after a settled movement cannot reuse an older running snapshot',async()=>{
+ const started=deferred(),finish=deferred();
+ let amount=100, reads=0;
+ const app=withBalanceSnapshots({async fetch(){
+  const observed=amount;
+  if(++reads===1){started.resolve();await finish.promise;}
+  return Response.json({status:'OK',balance:observed});
+ }},{pool,env,queue:createFairBalanceQueue({concurrency:2})});
+ const payload='{"type":"balance","player_id":"a","currency":"ETB"}';
+ const first=app.fetch(signed(payload));
+ await started.promise;
+ amount=150;
+ const second=app.fetch(signed(payload));
+ await new Promise(resolve=>setImmediate(resolve));
+ finish.resolve();
+ assert.equal((await (await first).json()).balance,100);
+ assert.equal((await (await second).json()).balance,150);
+});
 test('movement, malformed and forged callbacks keep exact signed bytes and never enter the balance queue',async()=>{
  const seen=[],app=withBalanceSnapshots({async fetch(q){seen.push(await q.text());return Response.json({status:'ERROR'});}},{pool,env,queue:{run(){assert.fail('non-balance queued');}}});
  const raw=' {"type":"debit", "transaction_id":"same", "amount":1,"player_id":"a","currency":"ETB"}\n';

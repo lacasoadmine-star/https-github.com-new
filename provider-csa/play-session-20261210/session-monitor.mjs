@@ -6,6 +6,7 @@ const exit = document.getElementById('exit');
 const status = document.getElementById('connection');
 const resume = document.getElementById('retry-play');
 const frame = document.querySelector('iframe');
+const reconnect = document.getElementById('reconnect-studio');
 
 let pageActive = true;
 let closing = false;
@@ -64,6 +65,7 @@ async function heartbeat() {
       inactive = true;
       heartbeatClock.stop();
       frame.remove();
+      if(reconnect)reconnect.hidden=true;
       show(response.status === 401 ? 'Sign in to resume your game.' : 'Select Resume game to reconnect.', true);
       return;
     }
@@ -74,10 +76,25 @@ async function heartbeat() {
       status.hidden = true;
       resume.hidden = true;
     }
+    return true;
   } catch {
     if (!closed && !closing && !inactive && !providerReturned) show('Reconnecting to the game…');
   }
 }
+
+// The studio owns the cross-origin frame. Reload its original launch URL only
+// on a Player gesture and after the existing wallet grant confirms ownership.
+reconnect?.addEventListener('click', async () => {
+  if(reconnect.disabled || closed || closing || inactive || providerReturned)return;
+  reconnect.disabled=true;
+  try {
+    if(await heartbeat() && !closed && !closing && !inactive && !providerReturned) {
+      frame.src=frame.src;
+    }
+  } finally {
+    reconnect.disabled=false;
+  }
+});
 
 const heartbeatClock = createGameHeartbeat({check:heartbeat,isVisible:()=>pageActive&&!document.hidden,now:()=>performance.now(),setTimer:setTimeout,clearTimer:clearTimeout});
 exit.addEventListener('click', leave);
@@ -93,6 +110,7 @@ window.addEventListener('message', event => {
   if (closed || closing || inactive || providerReturned || event.origin !== location.origin || event.source !== frame.contentWindow ||
       !['nextwin.returned', 'nextwin.exit'].includes(event.data?.type) || event.data.id !== id) return;
   providerReturned = true;
+  if(reconnect)reconnect.hidden=true;
   heartbeatClock.stop();
   frame.remove();
   show('Select Resume game to reconnect.', true);

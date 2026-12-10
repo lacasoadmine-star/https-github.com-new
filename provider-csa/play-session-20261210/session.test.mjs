@@ -11,10 +11,11 @@ function browser(responses){
   const events={},timers=new Map(),calls=[];
   const element={hidden:true,addEventListener(){},removeAttribute(){},setAttribute(){}};
   const frame={contentWindow:{},removed:false,remove(){this.removed=true;}};
+  const reconnect={...element,addEventListener(k,fn){events['reconnect-'+k]=fn;}};
   const status={...element},resume={...element},clock={now:0};
   const window={addEventListener:(key,fn)=>events[key]=fn};
   const document={hidden:false,body:{dataset:{playId:'test-grant'}},querySelector:()=>frame,
-    getElementById:id=>({connection:status,'retry-play':resume,exit:element})[id],
+    getElementById:id=>({connection:status,'retry-play':resume,'reconnect-studio':reconnect,exit:element})[id],
     addEventListener:(key,fn)=>events[key]=fn};
   let seq=0;
   runInNewContext(script,{createGameHeartbeat,installGameBack(){},window,document,location:{origin},performance:{now:()=>clock.now},
@@ -123,4 +124,15 @@ test('the dashboard uses all archived IDs while only the provider account can su
   assert.equal(batch.games[1].status,'unavailable');assert.equal(batch.games[1].playPath,null);
   assert.equal(batch.games[1].accountPath,'/games/'+batch.games[1].id);
  }finally{await f.runtime.dispose();}
+});
+
+test('Reconnect keeps the same page and verified studio grant even on repeated taps',async()=>{
+ const ui=browser([Response.json({active:true}),Response.json({active:true}),Response.json({}, {status:503})]);
+ await setImmediate(); let reloads=0;
+ Object.defineProperty(ui.frame,'src',{get(){return 'https://studio.example/play/existing';},set(url){assert.equal(url,'https://studio.example/play/existing');reloads++;}});
+ await Promise.all([ui.events['reconnect-click'](),ui.events['reconnect-click']()]);
+ assert.equal(reloads,1);
+ await ui.events['reconnect-click']();
+ assert.equal(reloads,1);assert.equal(ui.frame.removed,false);
+ assert.deepEqual(ui.calls.map(r=>[r.action,r.id]),Array(3).fill(['heartbeat','test-grant']));
 });

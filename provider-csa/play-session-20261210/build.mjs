@@ -19,6 +19,11 @@ for (const [name,expectedHash] of Object.entries(manifest.modules)) {
 execFileSync('patch',['--batch','--fuzz=0','-p0','-i',fileURLToPath(new URL('runtime.patch',import.meta.url))],{cwd:destination});
 await writeFile(join(destination,'directory.mjs'),await readFile(new URL('directory.mjs',import.meta.url)),{flag:'wx'});
 await writeFile(join(destination,'scoped-receipt.mjs'),await readFile(new URL('scoped-receipt.mjs',import.meta.url)),{flag:'wx'});
+const policyRoot=new URL('../payment-scope-20261210/',import.meta.url);
+await mkdir(join(destination,'payment-scope'),{recursive:true});
+for(const file of ['provider-entry.mjs','provider-boundary.mjs','player-client.mjs']){
+  await writeFile(join(destination,'payment-scope',file),await readFile(new URL(file,policyRoot)),{flag:'wx'});
+}
 const updated={...assets};
 const dashboard=assets['dashboard-r3.mjs'];
 function change(source,from,to){
@@ -51,4 +56,14 @@ for(const [name,file] of [['catalogue-play.mjs','catalogue-controls.mjs'],['cata
 }
 // A cached dashboard may still import the old named control. Never create a FUN button.
 updated['catalogue-controls.mjs']={...updated['catalogue-play.mjs'],body:updated['catalogue-play.mjs'].body+'\nexport function demoForm(){return document.createDocumentFragment();}\n'};
+const shellPath=join(destination,'play-shell.mjs');
+let shell=await readFile(shellPath,'utf8');
+shell=change(shell,"</span></header><main>",'</span><button type="button" id="reconnect-studio">Reconnect</button></header><main>');
+shell=change(shell,'play-session-v3.mjs?v=session-20261210','play-session-v4.mjs?v=studio-reconnect');
+shell=change(shell,'play-session.css?v=unified-back-20261206-r8','play-session-recovery.css?v=studio-reconnect');
+await writeFile(shellPath,shell);
+updated['play-session-v4.mjs']=updated['play-session-v3.mjs'];
+const playStyle=assets['play-session.css'];
+updated['play-session-recovery.css']={...playStyle,body:playStyle.body+
+  'header>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#reconnect-studio{position:static;flex:0 0 auto;margin:0;padding:4px 8px;min-height:32px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:5px;font:inherit;cursor:pointer}#reconnect-studio[hidden]{display:none}'};
 await writeFile(join(destination,'assets.mjs'),'export const assets='+JSON.stringify(updated)+';\n');
