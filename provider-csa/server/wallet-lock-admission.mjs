@@ -7,17 +7,19 @@ export const WALLET_LOCK_SQL='SELECT id,balance FROM sw_rebuild.wallets WHERE id
 const savepoint='sw_csa_wallet_admission_v1';
 let nextLog=0;
 const observed=()=>{const at=Date.now();if(at<nextLog)return;nextLog=at+60000;try{console.info(JSON.stringify({event:'csa_wallet_partial_lock_released',originalTransactionRetained:true,completeWalletRowLocksRequired:true,financialWorkStarted:false}));}catch{}};
-export async function acquireWalletRows(client,nativeQuery,statement,args,{waitMs=1500,onContention=observed,now=()=>performance.now(),sleep=ms=>pause(ms)}={}){
+export async function acquireWalletRows(client,nativeQuery,statement,args,{waitMs=1500,deadlineAt=Infinity,onContention=observed,now=()=>performance.now(),sleep=ms=>pause(ms)}={}){
  const values=Array.isArray(args[0])?args[0]:typeof statement==='object'?statement.values:undefined;
  const ids=values?.[0];
  if(!Array.isArray(ids)||ids.length<1||ids.length>2||ids.some(id=>typeof id!=='string'||!id))return nativeQuery.call(client,statement,...args);
- const required=new Set(ids).size,deadline=now()+waitMs;
+ const required=new Set(ids).size,deadline=Math.min(now()+waitMs,deadlineAt);
+ const timedOut=()=>Object.assign(Error('WALLET_LOCK_WAIT_TIMEOUT'),{code:'55P03'});
+ if(now()>=deadline)throw timedOut();
  const locked=typeof statement==='string'?WALLET_LOCK_SQL+' SKIP LOCKED':{...statement,text:WALLET_LOCK_SQL+' SKIP LOCKED'};
  if(typeof locked==='object')delete locked.name;
  const query=(text,params)=>nativeQuery.call(client,text,params);
  await query('SAVEPOINT '+savepoint);
- let existsChecked=false,noted=false;
- for(;;){
+ let existsChecked=false,noted=false,retryDelay=8;
+ while(now()<deadline){
   let result;
   try{result=await nativeQuery.call(client,locked,...args);}
   catch(error){await query('ROLLBACK TO SAVEPOINT '+savepoint);await query('RELEASE SAVEPOINT '+savepoint);throw error;}
@@ -32,7 +34,10 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{waitM
   }
   if(!noted){noted=true;try{onContention();}catch{}}
   const remaining=deadline-now();
-  if(remaining<=0){await query('RELEASE SAVEPOINT '+savepoint);throw Object.assign(Error('WALLET_LOCK_WAIT_TIMEOUT'),{code:'55P03'});}
-  await sleep(Math.min(20,remaining));
+  if(remaining<=0)break;
+  await sleep(Math.min(retryDelay,remaining));
+  retryDelay=Math.min(24,retryDelay+4);
  }
+ await query('RELEASE SAVEPOINT '+savepoint);
+ throw timedOut();
 }

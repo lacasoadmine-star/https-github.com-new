@@ -41,7 +41,8 @@ for(const p of [retiredPool,sessionScopePool,...playPools])p.on('error',()=>cons
 const diagnose=createBalanceDiagnostics({pool:balancePool,accountId:process.env.CSA_KEY_ID});
 await Promise.all([balancePool,movementPool,...playPools].map(warmBalancePool));
 const queue=createFairBalanceQueue({concurrency:16});
-const movementQueue=createFairBalanceQueue({concurrency:6,maxWaitMs:1000,maxPendingPerPlayer:32});
+const movementQueueWaitMs=2250;
+const movementQueue=createFairBalanceQueue({concurrency:6,maxWaitMs:movementQueueWaitMs,maxPendingPerPlayer:32});
 const retiredQueue=createFairBalanceQueue({concurrency:2,maxPending:64,maxWaitMs:1000,maxPendingPerPlayer:32});
 const resolveAffinity=createCallbackAffinity({pool:sessionScopePool,accountId:process.env.CSA_KEY_ID});
 const playActions=['create','open','heartbeat','end'];
@@ -70,7 +71,7 @@ const timingTimer=setInterval(()=>{
  }
 },60_000);
 timingTimer.unref();
-console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:6,movementActivePerPlayer:1,movementPendingPerPlayer:32,movementQueueWaitMs:1000,originalFinancialHandlerRetained:true,financialWrites:0}));
+console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:6,movementActivePerPlayer:1,movementPendingPerPlayer:32,movementQueueWaitMs,originalFinancialHandlerRetained:true,financialWrites:0}));
 console.info(JSON.stringify({event:'csa_play_admission_installed',launchConnections:12,activeConnections:8,originalPlayHandlerRetained:true}));
 const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){
  const path=new URL(request.url).pathname;

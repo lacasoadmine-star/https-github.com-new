@@ -81,5 +81,46 @@ try{
    await b.query('BEGIN');await b.query("SELECT id FROM sw_rebuild.wallets WHERE id='external-clearing' FOR UPDATE NOWAIT");await b.query('ROLLBACK');await a.query('ROLLBACK');
   }finally{await a.query('ROLLBACK').catch(()=>{});await b.query('ROLLBACK').catch(()=>{});a.release();b.release();}
  });
+ await test('consecutive 4 ETB spins survive a transient wallet lock and another Player continues independently',async()=>{
+  await reset();
+  const original=new pg.Pool({connectionString:url,max:6}),balance=new pg.Pool({connectionString:url,max:2}),movement=new pg.Pool({connectionString:url,max:6});
+  const env={DATABASE_URL:url,CSA_KEY_ID:'fixture',CSA_SECRET:'consecutive-spin-local-signature'};
+  const store=createCsaPostgresStore({pool:original,accountId:env.CSA_KEY_ID,houseWalletId:'external-clearing'});
+  const errors=[],handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,origin:'https://fixture.invalid',onError:r=>errors.push(r.code)});
+  let ready;
+  const waiting=new Promise(resolve=>{ready=resolve;});
+  const app=withBalanceSnapshots({fetch:async request=>await handler.handle(request)},{pool:balance,env,movementPool:movement,
+   movementQueue:createFairBalanceQueue({concurrency:6,maxWaitMs:2200,maxPendingPerPlayer:32}),walletLockAdmission:true,
+   onWalletContention:ready});
+  const server=createWalletExpressServer(app);
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const endpoint='http://127.0.0.1:'+server.address().port+'/api/csa/wallet';
+  async function send(player,id,extra={}){
+   const body=JSON.stringify({type:'debit',player_id:'provider-'+player,currency:'ETB',transaction_id:id,amount:400,game_id:player==='a'?'fixture-multihot5':'fixture-other-studio',round_id:id,...extra});
+   const ts=String(Math.floor(Date.now()/1000));
+   const reply=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json','x-csa-key-id':env.CSA_KEY_ID,'x-csa-timestamp':ts,'x-csa-signature':createHmac('sha256',env.CSA_SECRET).update(ts+'.'+body).digest('hex')},body});
+   assert.equal(reply.status,200);
+   return reply.json();
+  }
+  const blocker=await admin.connect(),a1=randomUUID(),a2=randomUUID(),work=[];
+  let inFlight;
+  try{
+   await blocker.query('BEGIN');await blocker.query("SELECT id FROM sw_rebuild.wallets WHERE id='player-a' FOR UPDATE");
+   work.push(send('a',a1));
+   await Promise.race([waiting,new Promise((_,reject)=>setTimeout(()=>reject(Error('ADMISSION_WAIT_NOT_OBSERVED')),800))]);
+   work.push(send('a',a2));
+   inFlight=(async()=>{await new Promise(resolve=>setTimeout(resolve,1850));await blocker.query('COMMIT');})();
+   const start=performance.now();
+   for(let i=1;i<=20;i++)assert.deepEqual(await send('b',randomUUID()),{status:'OK',balance:100000-400*i});
+   assert(performance.now()-start<1500,'the other game must finish while the first wallet remains locked');
+   assert.deepEqual(await Promise.all(work),[{status:'OK',balance:99600},{status:'OK',balance:99200}]);
+   assert.deepEqual(await send('a',a1),{status:'OK',balance:99200});
+   assert.deepEqual(await send('a',a2),{status:'OK',balance:99200});
+   assert.deepEqual(await send('a',randomUUID(),{amount:100000}),{status:'INSUFFICIENT_FUNDS',balance:99200});
+   const accounting=(await admin.query('SELECT (SELECT count(*)::int FROM sw_rebuild.transfers) AS transfers,count(*)::int AS legs,sum(delta)::int AS net FROM sw_rebuild.ledger')).rows[0];
+   assert.deepEqual(accounting,{transfers:22,legs:44,net:0});
+   assert.deepEqual(errors,[]);
+  }finally{await inFlight?.catch(()=>{});await blocker.query('ROLLBACK').catch(()=>{});blocker.release();await Promise.allSettled(work);await new Promise(resolve=>server.close(resolve));await Promise.all([original.end(),balance.end(),movement.end()]);}
+ });
  await mkdir(new URL('./evidence/',import.meta.url),{recursive:true});await writeFile(new URL('./evidence/wallet-contention.json',import.meta.url),JSON.stringify({scope:'Actual Express/PostgreSQL on unique opted-in loopback fixtures',evidence,productionFinancialWrites:0},null,2)+'\n');
 }finally{await admin.end();await root.query('DROP DATABASE '+database);await root.end();}
