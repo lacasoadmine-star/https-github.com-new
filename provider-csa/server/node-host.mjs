@@ -14,6 +14,8 @@ import {createFairBalanceQueue} from './fair-balance-queue.mjs';
 import {warmBalancePool} from './warm-balance-pool.mjs';
 import {auditWithdrawalLedger} from './withdrawal-ledger-audit.mjs';
 import {createOwnerAccounts} from './owner-accounts.mjs';
+import {CALLBACK_PATH} from './contract.mjs';
+import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
 const createPool=()=>new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
 await installActivePlayLease(createPool);
 void auditPlaySchema(createPool);
@@ -32,7 +34,13 @@ const diagnose=createBalanceDiagnostics({pool:balancePool,accountId:process.env.
 await Promise.all([warmBalancePool(balancePool),warmBalancePool(movementPool)]);
 const queue=createFairBalanceQueue({concurrency:16});
 const movementQueue=createFairBalanceQueue({concurrency:6,maxWaitMs:1000,maxPendingPerPlayer:32});
+const callbackTiming=createWalletCallbackTiming();
+const timingTimer=setInterval(callbackTiming.flush,60_000);
+timingTimer.unref();
 console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:6,movementActivePerPlayer:1,movementPendingPerPlayer:32,movementQueueWaitMs:1000,originalFinancialHandlerRetained:true,financialWrites:0}));
-const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){return await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true}));
+const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){
+ if(new URL(request.url).pathname===CALLBACK_PATH)return app.fetch(request);
+ return await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
+}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
-process.on('SIGTERM',()=>{server.close(()=>{void winnersPool.end();void fundingPool.end();void balancePool.end();void movementPool.end();void closeWalletPool();});server.closeIdleConnections();});
+process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{callbackTiming.flush();void winnersPool.end();void fundingPool.end();void balancePool.end();void movementPool.end();void closeWalletPool();});server.closeIdleConnections();});

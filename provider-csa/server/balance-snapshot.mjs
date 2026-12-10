@@ -5,6 +5,7 @@ import pg from 'pg';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {readBody,verifySignature,validateMessage} from './contract.mjs';
 import {createHash} from 'node:crypto';
+import {performance} from 'node:perf_hooks';
 import {BalanceQueueError} from './fair-balance-queue.mjs';
 import {WALLET_LOCK_SQL,acquireWalletRows} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
@@ -38,7 +39,7 @@ function installDriverAdapter(){
  };
  Object.defineProperty(pg.Client.prototype,patched,{value:true});
 }
-export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention}={}){
+export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention,observeTiming}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
  if(Boolean(movementPool)!==Boolean(movementQueue)||movementPool&&(typeof movementPool.connect!=='function'||typeof movementQueue.run!=='function'))throw Error('MOVEMENT_ISOLATION_CONFIGURATION');
  if(typeof walletLockAdmission!=='boolean'||walletLockAdmission&&!movementPool)throw Error('WALLET_LOCK_ADMISSION_CONFIGURATION');
@@ -46,6 +47,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
  const coalesced=new Map();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
+  const started=performance.now();
   let message,balanceKey,forwarded=request;
   try{
    // Node's Request.clone() tees the stream through a MessageChannel. Under a
@@ -58,39 +60,47 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
     if(message.type==='balance')balanceKey=message.player_id+'\0'+createHash('sha256').update(raw).digest('hex');
    }
   }catch{if(request.bodyUsed&&forwarded===request)return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});}
-  if(message?.type!=='balance'){
-   if(movementQueue&&['debit','credit'].includes(message?.type)){
-    try{
-     // Admission is per verified Player. Every movement still executes its
-     // original handler/transaction, original locks and original receipt.
-     // No monetary request is coalesced or retried here.
-     const response=await movementQueue.run(message.player_id,()=>scope.run({pool:movementPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention},()=>previous.fetch(forwarded,...context)));
-     if(diagnose)void diagnose(response,message).catch(()=>{});
-     return response;
-    }catch(error){if(!(error instanceof BalanceQueueError))throw error;
-     const at=now();if(at>=nextMovementRejectionLog){nextMovementRejectionLog=at+60000;try{console.warn(JSON.stringify({event:'csa_movement_admission_rejected',code:error.code,financialWorkStarted:false}));}catch{}}
-     return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
+  if(!message)return previous.fetch(forwarded,...context);
+  try {
+   if(message.type!=='balance'){
+    if(movementQueue&&['debit','credit'].includes(message.type)){
+     try{
+      // Admission is per verified Player. Every movement still executes its
+      // original handler/transaction, original locks and original receipt.
+      // No monetary request is coalesced or retried here.
+      const response=await movementQueue.run(message.player_id,()=>scope.run({pool:movementPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention},()=>previous.fetch(forwarded,...context)));
+      if(diagnose)void diagnose(response,message).catch(()=>{});
+      return response;
+     }catch(error){if(!(error instanceof BalanceQueueError))throw error;
+      const at=now();if(at>=nextMovementRejectionLog){nextMovementRejectionLog=at+60000;try{console.warn(JSON.stringify({event:'csa_movement_admission_rejected',code:error.code,financialWorkStarted:false}));}catch{}}
+      return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
+     }
     }
+    return await previous.fetch(forwarded,...context);
    }
-   return previous.fetch(forwarded,...context);
-  }
-  const work=async()=>{
-   const response=await scope.run({pool,connectionString:env.DATABASE_URL,readOnly:true},()=>previous.fetch(forwarded,...context));
-   if(diagnose)void diagnose(response,message).catch(()=>{});
-   return response;
-  };
-  if(!queue)return work();
-  let pending=coalesced.get(balanceKey);
-  if(!pending){
-   pending=queue.run(message.player_id,async()=>{
-    const response=await work();
-    return{body:new Uint8Array(await response.arrayBuffer()),status:response.status,statusText:response.statusText,headers:response.headers};
-   });coalesced.set(balanceKey,pending);
-   void pending.finally(()=>{if(coalesced.get(balanceKey)===pending)coalesced.delete(balanceKey);}).catch(()=>{});
-  }
-  try{const result=await pending;return new Response(result.body,{status:result.status,statusText:result.statusText,headers:result.headers});}
-  catch(error){if(!(error instanceof BalanceQueueError))throw error;
-   return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
+   const work=async()=>{
+    const response=await scope.run({pool,connectionString:env.DATABASE_URL,readOnly:true},()=>previous.fetch(forwarded,...context));
+    if(diagnose)void diagnose(response,message).catch(()=>{});
+    return response;
+   };
+   if(!queue)return await work();
+   let pending=coalesced.get(balanceKey);
+   if(!pending){
+    pending=queue.run(message.player_id,async()=>{
+     // Only waiting requests can share a read. A request arriving after a
+     // committed movement must not join a snapshot that has already started.
+     coalesced.delete(balanceKey);
+     const response=await work();
+     return{body:new Uint8Array(await response.arrayBuffer()),status:response.status,statusText:response.statusText,headers:response.headers};
+    });coalesced.set(balanceKey,pending);
+    void pending.finally(()=>{if(coalesced.get(balanceKey)===pending)coalesced.delete(balanceKey);}).catch(()=>{});
+   }
+   try{const result=await pending;return new Response(result.body,{status:result.status,statusText:result.statusText,headers:result.headers});}
+   catch(error){if(!(error instanceof BalanceQueueError))throw error;
+    return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
+   }
+  } finally {
+   try {observeTiming?.(message.rollback?'rollback':message.type,performance.now()-started);} catch {}
   }
  }};
 }

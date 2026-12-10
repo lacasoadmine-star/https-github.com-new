@@ -1,0 +1,36 @@
+// Internal timings for signed callbacks. No identifiers, request bodies, or balances.
+const limitsMs = [10, 25, 50, 100, 250, 500, 1000, 2000, 4000, 8000, Infinity];
+const kinds = ['balance', 'debit', 'credit', 'rollback'];
+
+export function createWalletCallbackTiming({log = event => console.info(JSON.stringify(event))} = {}) {
+  const samples = Object.fromEntries(kinds.map(kind => [kind, {
+    buckets: Array(limitsMs.length).fill(0), count: 0, maxMs: 0
+  }]));
+  function flush() {
+    for (const kind of kinds) {
+      const sample = samples[kind];
+      if (!sample.count) continue;
+      function percentile(ratio) {
+        const rank = Math.ceil(sample.count * ratio);
+        let seen = 0;
+        for (let i = 0; i < sample.buckets.length; i++) {
+          seen += sample.buckets[i];
+          if (seen >= rank) return Math.min(limitsMs[i], sample.maxMs);
+        }
+      }
+      log({event: 'csa_signed_callback_timing', kind, count: sample.count,
+        p50UpperMs: percentile(0.5), p95UpperMs: percentile(0.95), maxMs: sample.maxMs});
+      sample.buckets.fill(0);
+      sample.count = 0;
+      sample.maxMs = 0;
+    }
+  }
+  function observe(kind, duration) {
+    const sample = samples[kind];
+    const ms = Math.ceil(duration);
+    sample.buckets[limitsMs.findIndex(limit => ms <= limit)]++;
+    sample.count++;
+    sample.maxMs = Math.max(sample.maxMs, ms);
+  }
+  return {observe, flush};
+}
