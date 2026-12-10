@@ -10,6 +10,7 @@ COPY play-schema-audit.mjs ./
 COPY withdrawal-ledger-audit.mjs ./
 COPY active-play-lease.mjs ./
 COPY balance-snapshot.mjs balance-diagnostics.mjs fair-balance-queue.mjs warm-balance-pool.mjs contract.mjs ./
+COPY --chmod=0644 wallet-callback-timing.mjs ./
 COPY wallet-lock-admission.mjs ./
 COPY owner-accounts.mjs ./
 COPY wallet-repeat-schema.mjs wallet-repeat-install.mjs ./
