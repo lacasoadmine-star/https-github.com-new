@@ -1,4 +1,4 @@
-import {readCatalogue, officialGamePath, findOfficialGame} from './catalogue.mjs';
+import {readCatalogue, officialGamePath, findOfficialGame, lobbyPage} from './catalogue.mjs';
 
 const archiveKey='csa/catalog-before-19273ad-20261209';
 const archives=new WeakMap();
@@ -16,7 +16,7 @@ function archivedGames(binding){
       const games=snapshot.games.map(g=>({id:g.game_id,title:g.name.trim(),studio:g.studio_name||g.studio,studioCode:g.studio,category:g.category,mobile:g.mobile,images:g.images}));
       const ids=new Set(games.map(g=>g.id));
       if(ids.size!==games.length||games.some(g=>!/^[a-z0-9_-]{1,64}$/.test(g.id)||!g.title))throw Error('Invalid historical catalogue');
-      return games;
+      return {games,snapshot};
     }).catch(error=>{archives.delete(binding);throw error;});
     archives.set(binding,pending);
   }
@@ -49,24 +49,37 @@ export function directoryRows(snapshot,archive){
   }
   const rows=archive.map(row=>{
     const game=enabled.get(row.id);
-    enabled.delete(row.id);
     return makeRow(row.id,game?.name.trim()||row.title,game?.studio_name||game?.studio||row.studio,game||currentListing(row));
   });
-  for (const game of enabled.values()) {
-    rows.push(makeRow(game.game_id, game.name.trim(), game.studio_name||game.studio, game));
-  }
   return rows;
 }
 
-async function fullDirectory(snapshot,binding){
+export async function fullDirectory(snapshot,binding){
   const archive=await archivedGames(binding);
   let result=directories.get(archive);
   if(result?.snapshot!==snapshot){
-    const rows=directoryRows(snapshot,archive);
-    result={snapshot,rows,byId:new Map(rows.map(row=>[row.id,row]))};
+    const rows=directoryRows(snapshot,archive.games);
+    result={snapshot,archive:archive.snapshot,rows,byId:new Map(rows.map(row=>[row.id,row]))};
     directories.set(archive,result);
   }
   return result;
+}
+
+// Keep the archived ID and URL for bookmarks, favourites and search. Only playPath
+// identifies today's authorized wallet launch, and can point to a disclosed current listing.
+export function catalogueEntry(dto,directory){
+  const row=directory.byId.get(dto.providerGameId);
+  const playPath=row?.play||null;
+  return {...dto,playPath,status:playPath?'available':'unavailable',currentGameId:row?.listing||null,demo:false};
+}
+
+export async function originalLobby(snapshot,binding,url){
+  const directory=await fullDirectory(snapshot,binding);
+  const page=lobbyPage(directory.archive,url);
+  const entry=dto=>catalogueEntry(dto,directory);
+  const playable=game=>Boolean(game.playPath);
+  return {...page,updated_at:snapshot.updated_at,games:page.games.map(entry),
+    hero:page.hero.map(entry).filter(playable),featured:page.featured.map(entry).filter(playable)};
 }
 
 function displayedId(row){

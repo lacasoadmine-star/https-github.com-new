@@ -63,12 +63,12 @@ test('complete directory and CSV retain all 11,913 IDs and restrict Play to the 
   assert.equal((await directoryResponse(new Request(url),bad)).status,503);
 });
 
-test('newly enabled studio IDs appear even if they were never in the archive',async()=>{
+test('the original directory keeps its membership when the studio adds new IDs',async()=>{
   const {directoryRows}=await import(pathToFileURL(join(process.env.CSA_PLAY_FIXTURE_MODULE_DIR,'directory.mjs')));
   const active={games:[{game_id:'new',name:'New title',studio:'studio',demo:true},{game_id:'old',name:'Updated',studio:'studio',demo:false}]};
   const rows=directoryRows(active,[{id:'old',title:'Old name',studio:'studio'},{id:'gone',title:'Removed',studio:'studio'}]);
   assert.deepEqual(rows.map(g=>[g.id,g.title,g.play]),[
-    ['old','Updated','/games/csa_old'],['gone','Removed',''],['new','New title','/games/csa_new']
+    ['old','Updated','/games/csa_old'],['gone','Removed','']
   ]);
 });
 

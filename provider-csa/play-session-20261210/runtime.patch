@@ -1,13 +1,18 @@
 --- worker.mjs
 +++ worker.mjs
-@@ -4,6 +4,7 @@
+@@ -4,10 +4,11 @@
  import {supportLogos} from './support-logos.mjs';
  import {patchDepositUi} from './deposit-ui-patch.mjs';
  const mobileCss='.player-support{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}.player-support .nextwin-support-contact{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 10px;color:inherit;text-decoration:none}.nextwin-support-contact img{flex:0 0 32px;width:32px;height:32px;border-radius:50%;object-fit:cover}.player-support .nextwin-support-contact:focus-visible{outline:2px solid #2aabee;outline-offset:3px}html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}button,a,input,textarea,select{touch-action:manipulation}input,textarea,select{font-size:16px!important}.payment-page{min-width:0}.nextwin-sms-deposit form{display:grid;gap:16px}.nextwin-sms-deposit label{display:grid;gap:8px}.nextwin-sms-deposit input,.nextwin-sms-deposit textarea{box-sizing:border-box;width:100%;min-height:44px}.deposit-receiving-account{font-size:24px;display:block;overflow-wrap:anywhere}';
-+import {directoryResponse,gameEntryRedirect} from './directory.mjs';
++import {directoryResponse,gameEntryRedirect,fullDirectory,catalogueEntry,originalLobby} from './directory.mjs';
  import {providerRequest,ProviderError,launchUrl} from './api.mjs';
  import {coalesceLaunch} from './launch-coalescing.mjs';
  import {playContext,walletReadiness} from './play-context.mjs';
+-import {readCatalogue as catalog,lobbyPage,invalidateCatalogue,gameDto,findOfficialGame,officialGamePath,gameArtwork} from './catalogue.mjs';
++import {readCatalogue as catalog,invalidateCatalogue,gameDto,findOfficialGame,officialGamePath,gameArtwork} from './catalogue.mjs';
+ import {handleRequestGate} from './security/gate.mjs';
+ import {walletBackend,readCachedWinnerFeed} from './wallet-backend.mjs';
+ import {assets} from './assets.mjs';
 @@ -19,7 +20,7 @@
  import {patchPlayerMailbox} from './mailbox/ui-patch.mjs';
  import {officialWalletPath} from './server/route-contract.mjs';
@@ -130,6 +135,15 @@
      }
      if(path==='/api/csa/wallet-status'&&request.method==='GET'){
       try{const r=await walletBackend(env,'/health'),b=await r.json();const ready=r.ok&&b.service==='superwin-csa-wallet'&&b.walletReady===true&&b.currency==='ETB';return json({currency:'ETB',walletReady:ready},ready?200:503);}catch{return json({currency:'ETB',walletReady:false},503);}
+@@ -242,7 +258,7 @@
+      }catch{return json({status:'ERROR'});}
+     }
+     if(request.method==='GET'&&path==='/api/csa/lobby'){
+-     const c=await catalog(env);return json(lobbyPage(c,url));
++     const c=await catalog(env);return json(await originalLobby(c,env.SSG_OFFICIAL_REFERENCES,url));
+     }
+     if(request.method==='GET'&&path==='/api/csa/winners'){
+      const period=url.searchParams.get('period')||'month';if(!['day','month'].includes(period)||[...url.searchParams.keys()].some(k=>k!=='period')||url.searchParams.getAll('period').length>1)return json({error:'INVALID_WINNERS_PERIOD'},400);
 @@ -256,10 +272,10 @@
       const c=await catalog(env),studio=url.searchParams.get('studio')||'',category=url.searchParams.get('category')||'',q=(url.searchParams.get('q')||'').slice(0,100).toLowerCase();
       const raw=Number(url.searchParams.get('offset')||0),offset=Number.isSafeInteger(raw)&&raw>=0?raw:0;
@@ -139,7 +153,7 @@
      }
      if(request.method==='GET'&&path==='/api/csa/dashboard-catalog'){
 -     const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,g.images.square||g.images.landscape||g.images.portrait),landscape:gameArtwork(g,g.images.landscape||g.images.square||g.images.portrait),portrait:gameArtwork(g,g.images.portrait||g.images.square),studioLogo:g.studio_logo,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
-+     const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,g.images.square||g.images.landscape||g.images.portrait),landscape:gameArtwork(g,g.images.landscape||g.images.square||g.images.portrait),portrait:gameArtwork(g,g.images.portrait||g.images.square),studioLogo:g.studio_logo,demo:false,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
++     const c=await catalog(env),directory=await fullDirectory(c,env.SSG_OFFICIAL_REFERENCES);return json({games:directory.archive.games.map(g=>catalogueEntry({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,g.images.square||g.images.landscape||g.images.portrait),landscape:gameArtwork(g,g.images.landscape||g.images.square||g.images.portrait),portrait:gameArtwork(g,g.images.portrait||g.images.square),studioLogo:g.studio_logo,demo:false,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id},directory)),studios:directory.archive.studios,total:directory.rows.length});
      }
      if(request.method==='GET'&&path==='/api/csa/play-context'){
       const id=url.searchParams.get('game_id'),c=await catalog(env),g=findOfficialGame(c,id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
@@ -176,7 +190,7 @@
  }
 --- catalogue.mjs
 +++ catalogue.mjs
-@@ -43,7 +43,7 @@
+@@ -43,12 +43,12 @@
   return value;
  }
  export function gameDto(g){
@@ -185,6 +199,12 @@
  }
  const indices=new WeakMap();
  function indexFor(c){
+  if(indices.has(c))return indices.get(c);const studios=new Map(),categories=new Map(),ids=new Map();
+- const rows=c.games.map(g=>{const dto=gameDto(g);ids.set(dto.id,dto);let row=studios.get(g.studio);if(!row){row={studio:g.studio,name:g.studio_name||g.studio,games:0};studios.set(g.studio,row);}row.games++;categories.set(g.category,(categories.get(g.category)||0)+1);return{g,dto,search:(g.name+' '+(g.studio_name||g.studio)).normalize('NFKC').toLocaleLowerCase()};});
++ const rows=c.games.map(g=>{const dto=gameDto(g);ids.set(dto.id,dto);let row=studios.get(g.studio);if(!row){row={studio:g.studio,name:g.studio_name||g.studio,games:0};studios.set(g.studio,row);}row.games++;categories.set(g.category,(categories.get(g.category)||0)+1);return{g,dto,search:(g.game_id+' '+g.name+' '+(g.studio_name||g.studio)).normalize('NFKC').toLocaleLowerCase()};});
+  const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const representative=cat=>{const same=rows.filter(r=>r.dto.category===cat),wanted=cat==='crash'?['jetx','aviator']:cat==='slots'?['multihot5','foxyhot20']:[];return wanted.map(name=>same.find(r=>clean(r.dto.title)===name)).find(Boolean)?.dto||same[0]?.dto;};
+  const categoryRows=[...categories].map(([id,count])=>({id,count})),smartPicks=['jetx','multihot5','foxyhot20','burningice40'].map(name=>rows.find(r=>r.dto.studio==='smartsoft'&&clean(r.dto.title)===name)?.dto).filter(Boolean),hero=[...smartPicks,...['crash','slots','live'].map(representative).filter(Boolean)].filter((g,i,all)=>all.findIndex(x=>x.id===g.id)===i).slice(0,3),flagged=[...smartPicks,...rows.filter(r=>r.g.featured===true).map(r=>r.dto)].filter((g,i,all)=>all.findIndex(x=>x.id===g.id)===i).slice(0,12);
 @@ -62,6 +62,8 @@
   const offered=url.searchParams.get('ids')||'';if(offered.length>16384)throw new ProviderError('TOO_MANY_FAVORITES',400);
   const ids=new Set(offered.split(',').filter(id=>/^csa_[A-Za-z0-9_-]{1,64}$/.test(id)).slice(0,500));
@@ -202,18 +222,19 @@
  const IMPORT="import {games, CATALOG_RELEASE} from './catalog-data.mjs';";
  const SOURCE_MARKER='// CSA_EXISTING_DASHBOARD_R3';
 -const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=live-dashboard-20261209-r2';
-+const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/catalogue-play.mjs?v=etb-20261210';
++const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/catalogue-play.mjs?v=original-20261210';
  import {createLikeButton,preparePlayLink} from '/csa-assets-r3/preferences.mjs?v=unified-back-20261206-r8';
  ${SOURCE_MARKER}
  const CATALOG_RELEASE='csa-original-studios-fast-v1';
-@@ -31,7 +31,9 @@
+@@ -31,7 +31,10 @@
   result=replaceOnce(result,'if(restoreFocus&&game){','if(sheetScroll){const position=sheetScroll;sheetScroll=null;const restore=()=>window.scrollTo({left:position.x,top:position.y,behavior:\'instant\'});restore();requestAnimationFrame(()=>{if(!disposed&&!sheet?.open&&sheetScroll===null)restore();});}\n if(restoreFocus&&game){');
   result=replaceOnce(result,'dialog.dataset.catalogGameId=game.id;dialog.dataset.status=game.status;','dialog.dataset.catalogGameId=game.id;dialog.dataset.status=game.status;\n dialog.dataset.cardLayout=document.getElementById(rootId)?.dataset.cardLayout||\'landscape\';');
   result=replaceOnce(result,'preferences.append(category,favoriteButton(game));','preferences.append(createLikeButton(game),favoriteButton(game));');
 - result=replaceOnce(result,"if(account){account.dataset.sheetLaunch='account';", "if(account){account.textContent='Play Now';preparePlayLink(account);account.dataset.sheetLaunch='account';");
-+ result=replaceOnce(result,"linkFor(game,game.accountPath,'Play Now','restored-sheet-play')","linkFor(game,game.accountPath,'Play · ETB','restored-sheet-play')");
-+ result=replaceOnce(result,"linkFor(game,game.accountPath,'Play Now','restored-game-account')","linkFor(game,game.accountPath,'Play · ETB','restored-game-account')");
++ result=replaceOnce(result,"linkFor(game,game.accountPath,'Play Now','restored-sheet-play')","linkFor(game,game.playPath||game.accountPath,'Play · ETB','restored-sheet-play')");
++ result=replaceOnce(result,"linkFor(game,game.accountPath,'Play Now','restored-game-account')","linkFor(game,game.playPath||game.accountPath,'Play · ETB','restored-game-account')");
 + result=replaceOnce(result,"const link=element('a',className,label);link.href=path;","const link=element('a',className,label);link.href=path;preparePlayLink(link);");
++ result=replaceOnce(result,"const actions=element('div','restored-sheet-actions');","if(game.currentGameId){content.append(element('p','restored-sheet-category','Current ID '+game.currentGameId));}\n const actions=element('div','restored-sheet-actions');");
   result=replaceOnce(result,'document.head.append(style);','document.head.append(style);');
   result=replaceBetween(result,'function selectedGames(){','function reconcile(){',`function selectedGames(){return dashboard?.selectedGames()||[];}
  function render(){dashboard?.render();}

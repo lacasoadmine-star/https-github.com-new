@@ -21,10 +21,27 @@ await writeFile(join(destination,'directory.mjs'),await readFile(new URL('direct
 await writeFile(join(destination,'scoped-receipt.mjs'),await readFile(new URL('scoped-receipt.mjs',import.meta.url)),{flag:'wx'});
 const updated={...assets};
 const dashboard=assets['dashboard-r3.mjs'];
+function change(source,from,to){
+  if(source.split(from).length!==2)throw Error('Dashboard source changed: '+from);
+  return source.replace(from,to);
+}
 const anchor='statusRow.append(heading,status);';
 if(dashboard.body.split(anchor).length!==2)throw Error('Dashboard results row changed');
 const link="const directoryLink=el('a','','Full catalogue');directoryLink.href='/csa-assets-r3/catalogue-directory.html';statusRow.append(heading,status,directoryLink);";
-updated['dashboard-catalogue.mjs']={...dashboard,body:dashboard.body.replace(anchor,link).replaceAll("'Play Now", "'Play · ETB")};
+let main=change(dashboard.body,anchor,link).replaceAll("'Play Now", "'Play · ETB");
+main=change(main,"'superwin:csa:enabled-pages:v4',CACHE_VERSION=4","'superwin:csa:original-etb:v5',CACHE_VERSION=5");
+main=change(main," const cover=imageUrl(game.landscape||game.cover);",` const currentId=game.currentGameId||null;
+ if(currentId!==null&&!validId('csa_'+currentId))return null;
+ const canonical=currentId?'/games/csa_'+currentId:game.accountPath;
+ const target=game.playPath===undefined?game.accountPath:game.playPath;
+ if(target!==null&&target!==canonical)return null;
+ const ready=game.status==='available'&&target!==null;
+ const cover=imageUrl(game.landscape||game.cover);`);
+main=change(main,"category:String(game.category||'slots').slice(0,50),accountPath:'/games/'+game.id","category:String(game.category||'slots').slice(0,50),currentGameId:currentId,playPath:target,accountPath:game.accountPath");
+main=change(main,"group:'all',status:'available',symbols","group:'all',status:ready?'available':'unavailable',symbols");
+main=change(main,"if(game.studio==='smartsoft')menuGames.set(game.title.toLowerCase(),game.accountPath)","if(game.studio==='smartsoft'&&game.status==='available')menuGames.set(game.title.toLowerCase(),game.playPath)");
+main=change(main,"play.href=g.accountPath;","play.href=g.playPath;");
+updated['dashboard-catalogue.mjs']={...dashboard,body:main};
 updated['catalogue-directory.css']={type:'text/css; charset=utf-8',body:await readFile(new URL('directory.css',import.meta.url),'utf8')};
 // Older catalogue documents can finish loading their stylesheet during rollout.
 updated['catalogue-demo.css']=updated['catalogue-directory.css'];

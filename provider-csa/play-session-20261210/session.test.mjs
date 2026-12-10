@@ -111,13 +111,16 @@ test('top-level official studio exits go straight to Games while an iframe can s
  }finally{await f.runtime.dispose();}
 });
 
-test('all public catalogues publish the same real-only eligibility for a studio offering demo',async()=>{
- const f=await playFixture({demoGame:true});try{
+test('the dashboard uses all archived IDs while only the provider account can supply a paid launch',async()=>{
+ const f=await playFixture({demoGame:true,withArchive:true});try{
   const read=async path=>(await f.runtime.dispatchFetch(origin+path)).json();
-  const [batch,page,details]=await Promise.all([read('/api/csa/dashboard-catalog'),read('/api/csa/lobby'),read('/api/csa/games')]);
-  assert.equal(details.games[0].demo,false);
-  for(const [game] of [batch.games,page.games]) {
-   assert.equal(game.providerGameId,'fixture');assert.equal(game.accountPath,gamePath);assert.equal(game.demo,false);
+  const [batch,page,account]=await Promise.all([read('/api/csa/dashboard-catalog'),read('/api/csa/lobby?q=fixture'),read('/api/csa/games')]);
+  assert.equal(batch.total,11913);assert.equal(batch.games.length,11913);assert.equal(page.overallTotal,11913);
+  assert.equal(account.total,1);assert.equal(account.games[0].demo,false);
+  for(const game of [batch.games[0],page.games[0]]){
+    assert.equal(game.providerGameId,'fixture');assert.equal(game.playPath,gamePath);assert.equal(game.demo,false);
   }
+  assert.equal(batch.games[1].status,'unavailable');assert.equal(batch.games[1].playPath,null);
+  assert.equal(batch.games[1].accountPath,'/games/'+batch.games[1].id);
  }finally{await f.runtime.dispose();}
 });
