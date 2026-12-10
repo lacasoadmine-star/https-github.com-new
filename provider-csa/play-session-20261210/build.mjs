@@ -19,6 +19,7 @@ for (const [name,expectedHash] of Object.entries(manifest.modules)) {
 execFileSync('patch',['--batch','--fuzz=0','-p0','-i',fileURLToPath(new URL('runtime.patch',import.meta.url))],{cwd:destination});
 await writeFile(join(destination,'directory.mjs'),await readFile(new URL('directory.mjs',import.meta.url)),{flag:'wx'});
 await writeFile(join(destination,'studio-demo.mjs'),await readFile(new URL('studio-demo.mjs',import.meta.url)),{flag:'wx'});
+await writeFile(join(destination,'scoped-receipt.mjs'),await readFile(new URL('scoped-receipt.mjs',import.meta.url)),{flag:'wx'});
 const updated={...assets};
 const dashboard=assets['dashboard-r3.mjs'];
 const anchor='statusRow.append(heading,status);';

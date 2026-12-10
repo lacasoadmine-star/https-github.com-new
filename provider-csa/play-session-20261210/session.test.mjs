@@ -50,7 +50,7 @@ test('a transient or malformed lease response never reports an expired session o
   const f=await playFixture({heartbeatReply:()=>reply});
   try{
     const start=await f.play();
-    const cookie=auth+'; '+start.headers.get('set-cookie').split(';')[0];
+    const cookie=auth+'; '+start.headers.getSetCookie().map(h=>h.split(';')[0]).join('; ');
     for(const [upstream,data,want] of [[503,{},503],[200,{},503],[200,{active:false},410]]){
       reply=Response.json(data,{status:upstream});
       const r=await f.runtime.dispatchFetch(origin+gamePath,{headers:{cookie,accept:'text/html'},redirect:'manual'});
@@ -100,4 +100,25 @@ test('an unexpected real session in a demo response never renders a game or open
       headers:{origin,'content-type':'application/x-www-form-urlencoded','user-agent':'Android Mobile'},body:'mode=demo'});
     assert.equal(r.status,502);assert.doesNotMatch(await r.text(),/<iframe/);assert.deepEqual(f.calls.map(c=>c.path),['/v1/demo']);
   }finally{await f.runtime.dispose();}
+});
+
+test('top-level official studio exits go straight to Games while an iframe can signal only its owning game',async()=>{
+ const f=await playFixture();try{
+  const href=origin+'/api/csa/play-exit?id=11111111-1111-4111-8111-111111111111&game_id=fixture';
+  const visit=dest=>f.runtime.dispatchFetch(href,{redirect:'manual',headers:{'sec-fetch-dest':dest,accept:'text/html'}});
+  const top=await visit('document');assert.equal(top.status,303);assert.equal(top.headers.get('location'),origin+'/?view=games');
+  const frame=await visit('iframe');assert.equal(frame.status,200);const html=await frame.text();
+  assert.match(html,/data-play-id="11111111-1111-4111-8111-111111111111"/);assert.doesNotMatch(html,/The game returned to the lobby/);
+  assert.equal(f.calls.length,0);
+ }finally{await f.runtime.dispose();}
+});
+
+test('bulk catalogue and paged lobby publish the same game, demo eligibility and Play path',async()=>{
+ const f=await playFixture({demoGame:true});try{
+  const read=async path=>(await f.runtime.dispatchFetch(origin+path)).json();
+  const [batch,page]=await Promise.all([read('/api/csa/dashboard-catalog'),read('/api/csa/lobby')]);
+  for(const [game] of [batch.games,page.games]) {
+   assert.equal(game.providerGameId,'fixture');assert.equal(game.accountPath,gamePath);assert.equal(game.demo,true);
+  }
+ }finally{await f.runtime.dispose();}
 });

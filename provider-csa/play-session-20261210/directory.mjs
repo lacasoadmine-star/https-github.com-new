@@ -25,11 +25,18 @@ function archivedGames(binding){
 
 export function directoryRows(snapshot,archive){
   const enabled=new Map(snapshot.games.map(g=>[g.game_id,g]));
-  return archive.map(row=>{
+  function makeRow(id, title, studio, game) {
+    return {id,title,studio,demo:game?.demo===true,play:game?officialGamePath(id):'',search:(id+' '+title+' '+studio).normalize('NFKC').toLowerCase()};
+  }
+  const rows=archive.map(row=>{
     const game=enabled.get(row.id);
-    const title=game?.name.trim()||row.title,studio=game?.studio_name||game?.studio||row.studio;
-    return {id:row.id,title,studio,demo:game?.demo===true,play:game?officialGamePath(row.id):'',search:(row.id+' '+title+' '+studio).normalize('NFKC').toLowerCase()};
+    enabled.delete(row.id);
+    return makeRow(row.id, game?.name.trim()||row.title, game?.studio_name||game?.studio||row.studio, game);
   });
+  for (const game of enabled.values()) {
+    rows.push(makeRow(game.game_id, game.name.trim(), game.studio_name||game.studio, game));
+  }
+  return rows;
 }
 
 export function gameEntryRedirect(origin,id){

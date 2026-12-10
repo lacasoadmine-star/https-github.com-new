@@ -54,3 +54,12 @@ test('complete directory and CSV retain all 11,913 IDs and restrict Play to the 
   const bad={SSG_OFFICIAL_REFERENCES:{get:async k=>k==='csa/catalog-v1'?enabled:{games:[]}}};
   assert.equal((await directoryResponse(new Request(url),bad)).status,503);
 });
+
+test('newly enabled studio IDs appear even if they were never in the archive',async()=>{
+  const {directoryRows}=await import(pathToFileURL(join(process.env.CSA_PLAY_FIXTURE_MODULE_DIR,'directory.mjs')));
+  const active={games:[{game_id:'new',name:'New title',studio:'studio',demo:true},{game_id:'old',name:'Updated',studio:'studio',demo:false}]};
+  const rows=directoryRows(active,[{id:'old',title:'Old name',studio:'studio'},{id:'gone',title:'Removed',studio:'studio'}]);
+  assert.deepEqual(rows.map(g=>[g.id,g.title,g.play,g.demo]),[
+    ['old','Updated','/games/csa_old',false],['gone','Removed','',false],['new','New title','/games/csa_new',true]
+  ]);
+});

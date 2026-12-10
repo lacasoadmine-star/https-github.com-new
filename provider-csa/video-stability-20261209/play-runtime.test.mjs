@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import{playFixture,origin,auth,gamePath}from'./play-fixture.mjs';
-const cookies=r=>auth+'; '+r.headers.get('set-cookie').split(';')[0];
+const cookies=r=>auth+'; '+r.headers.getSetCookie().map(value=>value.split(';')[0]).join('; ');
 test('actual Worker POST redirects to the private GET document; reload/back never repeats create/open/provider POST',async()=>{
  const f=await playFixture();try{
   const launched=await f.play();assert.equal(launched.status,303);assert.equal(launched.headers.get('location'),origin+gamePath);assert.match(launched.headers.get('cache-control'),/private, no-store/);assert.match(launched.headers.get('set-cookie'),/HttpOnly/);
@@ -13,7 +13,7 @@ test('actual Worker POST redirects to the private GET document; reload/back neve
 test('tampered/cross-player cookies, direct GET, HEAD and prefetch cannot replay a launch',async()=>{
  const f=await playFixture();try{
   const launched=await f.play(),cookie=cookies(launched);const before=f.calls.length;
-  for(const header of[auth,cookie.replace('a'.repeat(64),'b'.repeat(64)),cookie.replace('resume_v1=','resume_v1=BAD')]){const r=await f.runtime.dispatchFetch(origin+gamePath,{redirect:'manual',headers:{cookie:header,accept:'text/html'}});assert.equal(r.status,303);}
+  for(const header of[auth,cookie.replace('a'.repeat(64),'b'.repeat(64)),cookie.replace(/(__Host-sw_play_(?:resume_v1|grant_v2_[a-f0-9-]+)=)/g,'$1BAD')]){const r=await f.runtime.dispatchFetch(origin+gamePath,{redirect:'manual',headers:{cookie:header,accept:'text/html'}});assert.equal(r.status,303);}
   for(const init of[{method:'HEAD'},{headers:{purpose:'prefetch',accept:'text/html',cookie}}]){const r=await f.runtime.dispatchFetch(origin+gamePath,init);assert.equal(r.status,200);}
   assert.equal(f.calls.length,before);
  }finally{await f.runtime.dispose();}
