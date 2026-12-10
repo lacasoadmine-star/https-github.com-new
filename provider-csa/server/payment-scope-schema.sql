@@ -64,7 +64,7 @@ BEGIN
 END $$;
 
 CREATE OR REPLACE FUNCTION sw_payment_scope.record_csa(a text,tx text,uid text,game text,round_key text,direction text,n bigint,is_rollback boolean,result text,transfer_key text,original_tx text) RETURNS void LANGUAGE plpgsql SET search_path=pg_catalog AS $$
-DECLARE s sw_payment_scope.state%ROWTYPE; old_bets numeric; all_bets numeric; eligible bigint:=0; spent bigint:=0; restored bigint:=0; current_activity bigint:=0; original_at timestamptz;
+DECLARE s sw_payment_scope.state%ROWTYPE; old_bets numeric; all_bets numeric; eligible bigint:=0; spent bigint:=0; restored bigint:=0; current_activity bigint:=0; original_batch uuid;
 BEGIN
  IF result<>'OK' OR n<=0 OR NOT coalesce((SELECT active FROM sw_payment_scope.settings WHERE id=1),false) THEN RETURN;END IF;
  SELECT * INTO s FROM sw_payment_scope.state WHERE user_id=uid FOR UPDATE;
@@ -75,13 +75,13 @@ BEGIN
   UPDATE sw_payment_scope.state SET turnover_minor=turnover_minor+n,released=(turnover_minor+n>=required_minor) WHERE user_id=uid;
  ELSIF direction='credit' AND is_rollback THEN
   IF original_tx IS NOT NULL THEN
-   SELECT t.created_at,coalesce(e.protected_spent,0) INTO original_at,spent FROM sw_csa.transactions t LEFT JOIN sw_payment_scope.effects e ON e.transfer_id=t.transfer_id AND e.batch_id=s.batch_id WHERE t.account_id=a AND t.transaction_id=original_tx AND t.user_id=uid;
-   current_activity:=CASE WHEN original_at>=s.started_at THEN n ELSE 0 END;
-   IF original_at<s.started_at THEN spent:=n;END IF;
+   SELECT r.batch_id,coalesce(e.protected_spent,0) INTO original_batch,spent FROM sw_csa.transactions t LEFT JOIN sw_payment_scope.receipts r ON r.account_id=t.account_id AND r.transaction_id=t.transaction_id AND r.user_id=uid LEFT JOIN sw_payment_scope.effects e ON e.transfer_id=t.transfer_id AND e.batch_id=s.batch_id WHERE t.account_id=a AND t.transaction_id=original_tx AND t.user_id=uid;
+   current_activity:=CASE WHEN original_batch=s.batch_id THEN n ELSE 0 END;
+   IF original_batch IS DISTINCT FROM s.batch_id THEN spent:=n;END IF;
   ELSE
    SELECT coalesce(sum(e.protected_spent),0)::bigint INTO spent FROM sw_csa.transactions t JOIN sw_payment_scope.effects e ON e.transfer_id=t.transfer_id AND e.batch_id=s.batch_id WHERE t.account_id=a AND t.user_id=uid AND t.game_id IS NOT DISTINCT FROM game AND t.round_id IS NOT DISTINCT FROM round_key AND t.movement_type='debit' AND NOT t.rollback;
    SELECT coalesce(sum(legacy_refund_minor),0)::bigint INTO restored FROM sw_payment_scope.receipts WHERE user_id=uid AND batch_id=s.batch_id AND game_id IS NOT DISTINCT FROM game AND round_id IS NOT DISTINCT FROM round_key;
-   SELECT coalesce(sum(amount_minor)FILTER(WHERE created_at>=s.started_at),0),coalesce(sum(amount_minor)FILTER(WHERE created_at<s.started_at),0) INTO all_bets,old_bets FROM sw_csa.transactions WHERE account_id=a AND user_id=uid AND game_id IS NOT DISTINCT FROM game AND round_id IS NOT DISTINCT FROM round_key AND movement_type='debit' AND NOT rollback AND result_status='OK';
+   SELECT coalesce(sum(t.amount_minor)FILTER(WHERE r.batch_id=s.batch_id),0),coalesce(sum(t.amount_minor)FILTER(WHERE r.batch_id IS DISTINCT FROM s.batch_id),0) INTO all_bets,old_bets FROM sw_csa.transactions t LEFT JOIN sw_payment_scope.receipts r ON r.account_id=t.account_id AND r.transaction_id=t.transaction_id AND r.user_id=uid WHERE t.account_id=a AND t.user_id=uid AND t.game_id IS NOT DISTINCT FROM game AND t.round_id IS NOT DISTINCT FROM round_key AND t.movement_type='debit' AND NOT t.rollback AND t.result_status='OK';
    current_activity:=least(n,coalesce(all_bets,0)::bigint);
    IF coalesce(all_bets,0)=0 AND coalesce(old_bets,0)>0 THEN spent:=n;restored:=0;END IF;
   END IF;
@@ -90,7 +90,7 @@ BEGIN
   UPDATE sw_payment_scope.state SET turnover_minor=greatest(0,turnover_minor-current_activity),released=(greatest(0,turnover_minor-current_activity)>=required_minor),protected_legacy_minor=protected_legacy_minor+eligible WHERE user_id=uid;
  ELSIF direction='credit' AND NOT is_rollback THEN
   IF round_key IS NOT NULL THEN
-   SELECT coalesce(sum(amount_minor)FILTER(WHERE created_at<s.started_at),0),coalesce(sum(amount_minor),0) INTO old_bets,all_bets FROM sw_csa.transactions WHERE account_id=a AND user_id=uid AND game_id IS NOT DISTINCT FROM game AND round_id=round_key AND movement_type='debit' AND NOT rollback AND result_status='OK';
+   SELECT coalesce(sum(t.amount_minor)FILTER(WHERE r.batch_id IS DISTINCT FROM s.batch_id),0),coalesce(sum(t.amount_minor),0) INTO old_bets,all_bets FROM sw_csa.transactions t LEFT JOIN sw_payment_scope.receipts r ON r.account_id=t.account_id AND r.transaction_id=t.transaction_id AND r.user_id=uid WHERE t.account_id=a AND t.user_id=uid AND t.game_id IS NOT DISTINCT FROM game AND t.round_id=round_key AND t.movement_type='debit' AND NOT t.rollback AND t.result_status='OK';
   END IF;
   eligible:=CASE WHEN coalesce(all_bets,0)=0 THEN n ELSE floor(n::numeric*old_bets/all_bets)::bigint END;
   UPDATE sw_payment_scope.receipts SET legacy_credit_minor=eligible WHERE account_id=a AND transaction_id=tx;
@@ -98,7 +98,7 @@ BEGIN
  ELSIF direction='debit' AND is_rollback THEN
   IF original_tx IS NOT NULL THEN SELECT legacy_credit_minor INTO eligible FROM sw_payment_scope.receipts WHERE account_id=a AND transaction_id=original_tx AND user_id=uid AND batch_id=s.batch_id;END IF;
   IF eligible IS NULL OR original_tx IS NULL THEN
-   IF round_key IS NOT NULL THEN SELECT coalesce(sum(amount_minor)FILTER(WHERE created_at<s.started_at),0),coalesce(sum(amount_minor),0) INTO old_bets,all_bets FROM sw_csa.transactions WHERE account_id=a AND user_id=uid AND game_id IS NOT DISTINCT FROM game AND round_id=round_key AND movement_type='debit' AND NOT rollback AND result_status='OK';END IF;
+   IF round_key IS NOT NULL THEN SELECT coalesce(sum(t.amount_minor)FILTER(WHERE r.batch_id IS DISTINCT FROM s.batch_id),0),coalesce(sum(t.amount_minor),0) INTO old_bets,all_bets FROM sw_csa.transactions t LEFT JOIN sw_payment_scope.receipts r ON r.account_id=t.account_id AND r.transaction_id=t.transaction_id AND r.user_id=uid WHERE t.account_id=a AND t.user_id=uid AND t.game_id IS NOT DISTINCT FROM game AND t.round_id=round_key AND t.movement_type='debit' AND NOT t.rollback AND t.result_status='OK';END IF;
    eligible:=CASE WHEN coalesce(all_bets,0)=0 THEN n ELSE floor(n::numeric*old_bets/all_bets)::bigint END;
   END IF;
   SELECT coalesce(protected_spent,0) INTO spent FROM sw_payment_scope.effects WHERE transfer_id=transfer_key AND user_id=uid AND batch_id=s.batch_id;

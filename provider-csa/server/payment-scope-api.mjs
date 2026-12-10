@@ -76,7 +76,7 @@ export function createPaymentScope({pool,env=process.env,now=Date.now,onError=()
      if(!old){
       await c.query('INSERT INTO sw_payment_scope.terms(user_id,phone,version)VALUES($1,$2,$3)',[actor.id,phone,PAYMENT_VERSION]);
       await c.query(`INSERT INTO sw_payment_scope.agents(user_id,agent_id)
-       SELECT $1,d.sender FROM (SELECT t.sender,max(t.created_at) latest FROM sw_rebuild.transfers t JOIN sw_rebuild.users a ON a.id=t.sender WHERE t.recipient=$1 AND t.kind='agent_transfer' AND t.actor=t.sender AND t.amount>0 AND a.role IN('agent','cashier') GROUP BY t.sender ORDER BY max(t.created_at) DESC,t.sender LIMIT 2)d ON CONFLICT DO NOTHING`,[actor.id]);
+       SELECT $1,d.sender FROM (SELECT t.sender,max(t.created_at) latest FROM sw_rebuild.transfers t JOIN sw_rebuild.users a ON a.id=t.sender WHERE t.recipient=$1 AND t.kind='agent_transfer' AND t.actor=t.sender AND t.amount>0 AND a.role IN('agent','cashier') AND a.status='active' GROUP BY t.sender ORDER BY max(t.created_at) DESC,t.sender LIMIT 2)d ON CONFLICT DO NOTHING`,[actor.id]);
       await c.query('INSERT INTO sw_payment_scope.audit VALUES($1,$2,$2,$3,$4,$5::jsonb,now())',[randomUUID(),actor.id,'terms_accepted',hash(raw),JSON.stringify({version:PAYMENT_VERSION,phone,existing_money_changed:false})]);
      }
     }
