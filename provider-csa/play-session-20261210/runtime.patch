@@ -234,7 +234,7 @@
 + result=replaceOnce(result,"linkFor(game,game.accountPath,'Play Now','restored-sheet-play')","linkFor(game,game.playPath||game.accountPath,'Play · ETB','restored-sheet-play')");
 + result=replaceOnce(result,"linkFor(game,game.accountPath,'Play Now','restored-game-account')","linkFor(game,game.playPath||game.accountPath,'Play · ETB','restored-game-account')");
 + result=replaceOnce(result,"const link=element('a',className,label);link.href=path;","const link=element('a',className,label);link.href=path;preparePlayLink(link);");
-+ result=replaceOnce(result,"const actions=element('div','restored-sheet-actions');","if(game.currentGameId){content.append(element('p','restored-sheet-category','Current ID '+game.currentGameId));}\n const actions=element('div','restored-sheet-actions');");
++ result=replaceOnce(result,"const actions=element('div','restored-sheet-actions');","if(game.currentGameId){content.append(element('p','csa-current-listing','Current ID '+game.currentGameId));}\n const actions=element('div','restored-sheet-actions');");
   result=replaceOnce(result,'document.head.append(style);','document.head.append(style);');
   result=replaceBetween(result,'function selectedGames(){','function reconcile(){',`function selectedGames(){return dashboard?.selectedGames()||[];}
  function render(){dashboard?.render();}
