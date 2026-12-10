@@ -70,3 +70,34 @@ test('old game bookmarks retain the original game ID without minting a session o
     assert.equal(f.calls.filter(c=>c.action==='create'||c.path==='/v1/sessions').length,0);
   }finally{await f.runtime.dispose();}
 });
+
+test('only an explicit same-origin demo uses the signed studio demo endpoint and never the wallet',async()=>{
+  const f=await playFixture({guest:true,demoGame:true});
+  const submit=originHeader=>f.runtime.dispatchFetch(origin+gamePath,{method:'POST',redirect:'manual',
+    headers:{origin:originHeader,cookie:auth,'user-agent':'Android Mobile','content-type':'application/x-www-form-urlencoded'},body:'mode=demo'});
+  try {
+    assert.equal((await submit('https://example.test')).status,403);
+    assert.equal(f.calls.length,0);
+    const response=await submit(origin);
+    assert.equal(response.status,200);assert.equal(response.headers.get('set-cookie'),null);
+    const body=await response.text();assert.match(body,/<iframe/);assert.match(body,/Demo · Original fixture/);
+    assert.doesNotMatch(body,/play-session-v3|data-play-id/);
+    assert.deepEqual(f.calls.map(c=>c.path),['/v1/demo']);assert.equal(f.grants.size,0);
+  } finally {await f.runtime.dispose();}
+});
+test('a game without demo support is refused ahead of any provider request',async()=>{
+  const f=await playFixture();
+  try{
+    const r=await f.runtime.dispatchFetch(origin+gamePath,{method:'POST',
+      headers:{origin,'content-type':'application/x-www-form-urlencoded'},body:'mode=demo'});
+    assert.equal(r.status,404);assert.doesNotMatch(await r.text(),/<iframe/);assert.equal(f.calls.length,0);
+  }finally{await f.runtime.dispose();}
+});
+test('an unexpected real session in a demo response never renders a game or opens a paid session',async()=>{
+  const f=await playFixture({demoGame:true,demoReply:()=>Response.json({demo:false,launch_url:'https://api.casinosoftwareaggregator.com/play/test'})});
+  try{
+    const r=await f.runtime.dispatchFetch(origin+gamePath,{method:'POST',
+      headers:{origin,'content-type':'application/x-www-form-urlencoded','user-agent':'Android Mobile'},body:'mode=demo'});
+    assert.equal(r.status,502);assert.doesNotMatch(await r.text(),/<iframe/);assert.deepEqual(f.calls.map(c=>c.path),['/v1/demo']);
+  }finally{await f.runtime.dispose();}
+});

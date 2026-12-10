@@ -28,7 +28,7 @@ export function directoryRows(snapshot,archive){
   return archive.map(row=>{
     const game=enabled.get(row.id);
     const title=game?.name.trim()||row.title,studio=game?.studio_name||game?.studio||row.studio;
-    return {id:row.id,title,studio,play:game?officialGamePath(row.id):'',search:(row.id+' '+title+' '+studio).normalize('NFKC').toLowerCase()};
+    return {id:row.id,title,studio,demo:game?.demo===true,play:game?officialGamePath(row.id):'',search:(row.id+' '+title+' '+studio).normalize('NFKC').toLowerCase()};
   });
 }
 
@@ -39,6 +39,9 @@ export function gameEntryRedirect(origin,id){
 function csv(rows){
   const data=rows.map(g=>[g.id,g.title,g.studio,g.play?'Available':'Unavailable','https://superwinn.net'+officialGamePath(g.id),g.play].map(csvCell).join(','));
   return ['Game ID,Game,Studio,Status,Game URL,Play path',...data,''].join('\r\n');
+}
+function demoControl(row){
+  return row.play && row.demo ? '<form class="csa-demo-form" method="post" action="'+escapeHtml(row.play)+'"><button type="submit" name="mode" value="demo">Play demo</button></form>' : '';
 }
 function directoryHtml(rows,url,updated){
   const q=(url.searchParams.get('q')||'').slice(0,100);
@@ -53,16 +56,16 @@ function directoryHtml(rows,url,updated){
   const href=n=>escapeHtml(path+'?'+new URLSearchParams({q,status,page:String(n)}));
   const records=filtered.slice((page-1)*pageSize,page*pageSize).map(g=>
     '<li><div><strong><a href="'+escapeHtml(officialGamePath(g.id))+'">'+escapeHtml(g.title)+'</a></strong><small>'+escapeHtml(g.studio)+' · '+escapeHtml(g.id)+'</small></div>'+
-    (g.play?'<a data-play href="'+escapeHtml(g.play)+'">Play</a>':'<span>Unavailable</span>')+'</li>').join('');
+    (g.play?'<a data-play href="'+escapeHtml(g.play)+'">Play</a>':'<span>Unavailable</span>')+demoControl(g)+'</li>').join('');
   const opts=[['all','All'],['available','Available'],['unavailable','Unavailable']].map(([v,label])=>
     '<option value="'+v+'"'+(status===v?' selected':'')+'>'+label+'</option>').join('');
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game catalogue</title><link rel="stylesheet" href="/csa-assets-r3/catalogue-directory.css?v=20261210"><script type="module" src="/csa-assets-r3/catalogue-directory.mjs?v=20261210"></script></head><body><main><a href="/?view=games">← Games</a><h1>Game catalogue</h1><p>'+rows.length.toLocaleString('en-US')+' games · '+available.toLocaleString('en-US')+' available · '+(rows.length-available).toLocaleString('en-US')+' unavailable</p><p><small>Provider list updated '+escapeHtml(updated)+'</small></p><form><label>Game, studio or ID<input name="q" value="'+escapeHtml(q)+'" maxlength="100" type="search"></label><label>Status<select name="status">'+opts+'</select></label><button>Search</button></form><a href="'+path+'?format=csv">Download all games (CSV)</a><ul>'+records+'</ul>'+
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game catalogue</title><link rel="stylesheet" href="/csa-assets-r3/catalogue-demo.css?v=20261210-r2"><script type="module" src="/csa-assets-r3/catalogue-directory.mjs?v=20261210"></script></head><body><main><a href="/?view=games">← Games</a><h1>Game catalogue</h1><p>'+rows.length.toLocaleString('en-US')+' games · '+available.toLocaleString('en-US')+' available · '+(rows.length-available).toLocaleString('en-US')+' unavailable</p><p><small>Provider list updated '+escapeHtml(updated)+'</small></p><form><label>Game, studio or ID<input name="q" value="'+escapeHtml(q)+'" maxlength="100" type="search"></label><label>Status<select name="status">'+opts+'</select></label><button>Search</button></form><a href="'+path+'?format=csv">Download all games (CSV)</a><ul>'+records+'</ul>'+
     (filtered.length?'':'<p>No matching games.</p>')+'<nav>'+(page>1?'<a href="'+href(page-1)+'">Previous</a>':'')+'<span>Page '+page+' of '+pages+'</span>'+(page<pages?'<a href="'+href(page+1)+'">Next</a>':'')+'</nav></main></body></html>';
 }
 
 function detailHtml(row){
   const action=row.play?'<a data-play href="'+escapeHtml(row.play)+'">Play</a>':'<p>Currently unavailable from the game provider.</p>';
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(row.title)+'</title><link rel="stylesheet" href="/csa-assets-r3/catalogue-directory.css?v=20261210"><script type="module" src="/csa-assets-r3/catalogue-directory.mjs?v=20261210"></script></head><body><main><a href="/?view=games">← Games</a><h1>'+escapeHtml(row.title)+'</h1><p>'+escapeHtml(row.studio)+' · '+escapeHtml(row.id)+'</p>'+action+'</main></body></html>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(row.title)+'</title><link rel="stylesheet" href="/csa-assets-r3/catalogue-demo.css?v=20261210-r2"><script type="module" src="/csa-assets-r3/catalogue-directory.mjs?v=20261210"></script></head><body><main><a href="/?view=games">← Games</a><h1>'+escapeHtml(row.title)+'</h1><p>'+escapeHtml(row.studio)+' · '+escapeHtml(row.id)+'</p>'+action+demoControl(row)+'</main></body></html>';
 }
 
 export async function directoryResponse(request,env){
@@ -75,7 +78,7 @@ export async function directoryResponse(request,env){
     const headers={'content-type':download?'text/csv; charset=utf-8':'text/html; charset=utf-8','cache-control':'public, max-age=30','x-content-type-options':'nosniff','referrer-policy':'same-origin','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'self'"};
     if(id!==null){
       const game=findOfficialGame(snapshot,id);
-      const row=game?{id,title:game.name.trim(),studio:game.studio_name||game.studio,play:officialGamePath(id)}:
+      const row=game?{id,title:game.name.trim(),studio:game.studio_name||game.studio,demo:game.demo===true,play:officialGamePath(id)}:
         (await archivedGames(env.SSG_OFFICIAL_REFERENCES)).byId.get(id);
       if(!row)return new Response('Unknown game.',{status:404,headers:{'cache-control':'no-store'}});
       headers['content-type']='text/html; charset=utf-8';

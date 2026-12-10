@@ -18,6 +18,7 @@ for (const [name,expectedHash] of Object.entries(manifest.modules)) {
 }
 execFileSync('patch',['--batch','--fuzz=0','-p0','-i',fileURLToPath(new URL('runtime.patch',import.meta.url))],{cwd:destination});
 await writeFile(join(destination,'directory.mjs'),await readFile(new URL('directory.mjs',import.meta.url)),{flag:'wx'});
+await writeFile(join(destination,'studio-demo.mjs'),await readFile(new URL('studio-demo.mjs',import.meta.url)),{flag:'wx'});
 const updated={...assets};
 const dashboard=assets['dashboard-r3.mjs'];
 const anchor='statusRow.append(heading,status);';
@@ -25,7 +26,8 @@ if(dashboard.body.split(anchor).length!==2)throw Error('Dashboard results row ch
 const link="const directoryLink=el('a','','Full catalogue');directoryLink.href='/csa-assets-r3/catalogue-directory.html';statusRow.append(heading,status,directoryLink);";
 updated['dashboard-catalogue.mjs']={...dashboard,body:dashboard.body.replace(anchor,link)};
 updated['catalogue-directory.css']={type:'text/css; charset=utf-8',body:await readFile(new URL('directory.css',import.meta.url),'utf8')};
-for(const [name,file] of [['catalogue-directory.mjs','directory-client.mjs'],['play-session-v3.mjs','session-monitor.mjs'],['play-heartbeat-v3.mjs','../game-session/heartbeat.mjs']]){
+updated['catalogue-demo.css']={type:'text/css; charset=utf-8',body:updated['catalogue-directory.css'].body+'\nform.csa-demo-form{display:inline-flex;margin:0;align-self:center}li{flex-wrap:wrap}li>div{min-width:min(9rem,100%)}.csa-demo-form button{min-height:44px}'};
+for(const [name,file] of [['catalogue-controls.mjs','catalogue-controls.mjs'],['catalogue-directory.mjs','directory-client.mjs'],['play-session-v3.mjs','session-monitor.mjs'],['play-heartbeat-v3.mjs','../game-session/heartbeat.mjs']]){
   if(Object.hasOwn(updated,name))throw Error('Asset already exists: '+name);
   updated[name]={type:assets['play-session-navigation-v2.mjs'].type,body:await readFile(new URL(file,import.meta.url),'utf8')};
 }
