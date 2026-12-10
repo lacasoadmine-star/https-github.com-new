@@ -1,0 +1,74 @@
+{
+  "requestedLocalTime": "2026-12-10T03:00:00+03:00",
+  "cutoffUtc": "2026-12-10T00:00:00Z",
+  "timeAssumption": "03:00AM phone/Addis Ababa time, stated to user before action",
+  "gitBaseline": "e17087ccd3cd09f3480d2c39d185a4cd4c3b7bfe",
+  "baselineCommittedUtc": "2026-12-09T23:54:14Z",
+  "provider": {
+    "version": 136,
+    "id": "b14f859e-d65c-477e-91f5-91333e05eb41",
+    "restorationDeployment": "479bb727-fbde-4344-9006-177f06febdbb",
+    "restoredAt": "2026-12-10T02:00:10.29787Z",
+    "percentage": 100,
+    "cutoffDeployment": "02d94219-83ec-4751-b2c5-0b964281dfda"
+  },
+  "agent": {
+    "version": 104,
+    "id": "43e3d64a-1f22-430a-84ad-208cb8ca06a1",
+    "alreadyMatchesCutoff": true
+  },
+  "player": {
+    "version": 510,
+    "id": "321de30c-580d-4ffa-8314-ff84df9c406b",
+    "alreadyMatchesCutoff": true
+  },
+  "canonical": {
+    "version": 3,
+    "id": "2c6919db-1c34-4bcd-8e18-8ad04a1c69f6",
+    "alreadyMatchesCutoff": true
+  },
+  "wallet": {
+    "deployment": "ec4c2deb-f066-4e09-bd6a-a3dfa4a27f41",
+    "status": "SUCCESS",
+    "reusedCutoffBuild": "f1dd485b-4032-415d-96c5-8917f4cf049c",
+    "source": "d4b3b3cc223800268a114a53532c68f049596108",
+    "originalStartCommandRestored": true,
+    "startCommandLength": 2870,
+    "startCommandSha256": "69d15da0d4546db25cdf9d4dd78834d84566dfd5388d983cc9f2436d8d3b30a6",
+    "laterSuspensionImportRemoved": true
+  },
+  "native": {
+    "deployment": "6f13160d-d4ec-4961-bfae-2eaa928a6123",
+    "status": "SUCCESS",
+    "sameSourceAsCutoffDeployment": "ae6656bb-2c74-445a-84cf-17a5ca6bc755",
+    "source": "9c0c852be95f076cf584245ce48c2d19175c04f9",
+    "originalStartCommandExact": true,
+    "startCommandLength": 19140,
+    "startCommandSha256": "9c7ebe74a390a92a5e7e7e0d1738932c6a39d15ee20485c0fe94c348b0f24070"
+  },
+  "preserved": {
+    "allLaterCustomerBalancesAndTransactions": true,
+    "accountsAndSessions": true,
+    "ledgerAndPendingWithdrawals": true,
+    "databaseAndVolumes": true,
+    "originalProviderOutcomes": true,
+    "disabledSidecarAuditData": true
+  },
+  "notPerformed": {
+    "databasePointInTimeRestore": true,
+    "financialHistoryDeletion": true,
+    "productionTestAccountsOrWagers": true,
+    "forcedOutcomes": true,
+    "unrelatedStagedPatchApply": true,
+    "newBroadTests": true
+  },
+  "dynamicData": {
+    "currentCatalogue": 8666,
+    "studios": 62,
+    "cutoffCatalogue": 8667,
+    "scheduledRefreshUtc": "2026-12-10T00:17:17.192Z",
+    "removedProviderEntitlement": "64777",
+    "restoreDisabledGame": false
+  },
+  "validation": "Original green CI for the exact historical source plus terminal live deployment/config readbacks; no additional broad tests requested."
+}
