@@ -11,6 +11,17 @@ import {WALLET_LOCK_SQL,acquireWalletRows} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
 const lockSql=WALLET_LOCK_SQL;
 const callbackBeforeMoneyBudgetMs=5000,activeWalletLockWaitMs=3500;
+const maxSharedMovements=4096;
+const deliveryHeaders=new Set(['x-csa-timestamp','x-csa-signature','cf-ray','x-railway-request-id','traceparent','tracestate']);
+function movementIdentity(request,raw){
+ // Proof is verified independently for every delivery. Include all remaining
+ // headers and the exact signed bytes, including unrecognised payload fields.
+ const context=[request.url,[...request.headers].filter(([key])=>!deliveryHeaders.has(key))];
+ return createHash('sha256').update(JSON.stringify(context)).update('\0').update(raw).digest('hex');
+}
+async function captureResponse(response){
+ return{body:response.body?new Uint8Array(await response.arrayBuffer()):null,status:response.status,statusText:response.statusText,headers:response.headers};
+}
 function installDriverAdapter(){
  if(pg.Client.prototype[patched])return;
  const query=pg.Client.prototype.query,connect=pg.Pool.prototype.connect;
@@ -46,17 +57,17 @@ export function withWalletConnectionPool(pool,connectionString,operation){
  installDriverAdapter();
  return scope.run({pool,connectionString},operation);
 }
-export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention,observeTiming,resolveAffinity,retiredPool,retiredQueue,onRetired}={}){
+export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention,observeTiming,resolveAffinity,retiredPool,retiredQueue,onRetired,onMovementJoined}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
  if(Boolean(movementPool)!==Boolean(movementQueue)||movementPool&&(typeof movementPool.connect!=='function'||typeof movementQueue.run!=='function'))throw Error('MOVEMENT_ISOLATION_CONFIGURATION');
  if(typeof walletLockAdmission!=='boolean'||walletLockAdmission&&!movementPool)throw Error('WALLET_LOCK_ADMISSION_CONFIGURATION');
  if(Boolean(retiredPool)!==Boolean(retiredQueue)||retiredPool&&(!resolveAffinity||typeof retiredPool.connect!=='function'||typeof retiredQueue.run!=='function'))throw Error('RETIRED_PLAY_ADMISSION_CONFIGURATION');
  installDriverAdapter();
- const coalesced=new Map();let nextMovementRejectionLog=0;
+ const coalesced=new Map(),inFlightMovements=new Map();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
   const started=performance.now();
-  let message,balanceKey,forwarded=request;
+  let message,balanceKey,movementKey,forwarded=request;
   try{
    // Node's Request.clone() tees the stream through a MessageChannel. Under a
    // large burst that copy starves socket/PG events. Read once and forward the
@@ -66,10 +77,11 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now})){
     message=validateMessage(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw)));
     if(message.type==='balance')balanceKey=message.player_id+'\0'+createHash('sha256').update(raw).digest('hex');
+    else if(movementQueue&&context.length===0)movementKey=movementIdentity(request,raw);
    }
   }catch{if(request.bodyUsed&&forwarded===request)return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});}
   if(!message)return previous.fetch(forwarded,...context);
-  try {
+  const execute=async()=>{
    const affinity=await resolveAffinity?.(message.player_id);
    const lane=affinity?.key||message.player_id;
    if(affinity?.ended){
@@ -81,9 +93,8 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    if(message.type!=='balance'){
     if(movementQueue&&['debit','credit'].includes(message.type)){
      try{
-      // Admission is per verified Player. Every movement still executes its
-      // original handler/transaction, original locks and original receipt.
-      // No monetary request is coalesced or retried here.
+      // Admission is per verified Player. Each admitted operation executes
+      // the original handler, complete locks and transaction exactly once.
       const useRetired=affinity?.ended&&retiredQueue;
       const admission=useRetired?retiredQueue:movementQueue,selectedPool=useRetired?retiredPool:movementPool;
       const response=await admission.run(lane,()=>scope.run({
@@ -114,8 +125,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
      // Only waiting requests can share a read. A request arriving after a
      // committed movement must not join a snapshot that has already started.
      coalesced.delete(balanceKey);
-     const response=await work();
-     return{body:new Uint8Array(await response.arrayBuffer()),status:response.status,statusText:response.statusText,headers:response.headers};
+     return captureResponse(await work());
     });coalesced.set(balanceKey,pending);
     void pending.finally(()=>{if(coalesced.get(balanceKey)===pending)coalesced.delete(balanceKey);}).catch(()=>{});
    }
@@ -123,7 +133,27 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    catch(error){if(!(error instanceof BalanceQueueError))throw error;
     return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
    }
-  } finally {
+  };
+  try{
+   if(!movementKey)return await execute();
+   const existing=inFlightMovements.get(movementKey);
+   if(existing){
+    try{onMovementJoined?.();}catch{}
+    const reply=await existing;
+    return new Response(reply.body,reply);
+   }
+   if(inFlightMovements.size>=maxSharedMovements)return await execute();
+   const pending=execute().then(captureResponse);
+   inFlightMovements.set(movementKey,pending);
+   try{
+    const reply=await pending;
+    return new Response(reply.body,reply);
+   }finally{
+    // Only unresolved operations share a receipt. A later retry reaches the
+    // durable journal and reads the authoritative balance again.
+    inFlightMovements.delete(movementKey);
+   }
+  }finally{
    try {observeTiming?.(message.rollback?'rollback':message.type,performance.now()-started);} catch {}
   }
  }};

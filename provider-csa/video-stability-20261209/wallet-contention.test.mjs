@@ -89,9 +89,10 @@ try{
   const errors=[],handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,origin:'https://fixture.invalid',onError:r=>errors.push(r.code)});
   let ready;
   const waiting=new Promise(resolve=>{ready=resolve;});
+  const queue=createFairBalanceQueue({concurrency:6,maxWaitMs:2200,maxPendingPerPlayer:3});
+  let joined=0;
   const app=withBalanceSnapshots({fetch:async request=>await handler.handle(request)},{pool:balance,env,movementPool:movement,
-   movementQueue:createFairBalanceQueue({concurrency:6,maxWaitMs:2200,maxPendingPerPlayer:32}),walletLockAdmission:true,
-   onWalletContention:ready});
+   movementQueue:queue,walletLockAdmission:true,onMovementJoined:()=>{joined++;},onWalletContention:ready});
   const server=createWalletExpressServer(app);
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const endpoint='http://127.0.0.1:'+server.address().port+'/api/csa/wallet';
@@ -109,11 +110,13 @@ try{
    work.push(send('a',a1));
    await Promise.race([waiting,new Promise((_,reject)=>setTimeout(()=>reject(Error('ADMISSION_WAIT_NOT_OBSERVED')),800))]);
    work.push(send('a',a2));
+   work.push(...Array.from({length:24},()=>send('a',a1)));
    inFlight=(async()=>{await new Promise(resolve=>setTimeout(resolve,1850));await blocker.query('COMMIT');})();
    const start=performance.now();
    for(let i=1;i<=20;i++)assert.deepEqual(await send('b',randomUUID()),{status:'OK',balance:100000-400*i});
    assert(performance.now()-start<1500,'the other game must finish while the first wallet remains locked');
-   assert.deepEqual(await Promise.all(work),[{status:'OK',balance:99600},{status:'OK',balance:99200}]);
+   assert.deepEqual(await Promise.all(work),[{status:'OK',balance:99600},{status:'OK',balance:99200},...Array(24).fill({status:'OK',balance:99600})]);
+   assert.equal(joined,24);assert.equal(queue.stats().rejected,0);
    assert.deepEqual(await send('a',a1),{status:'OK',balance:99200});
    assert.deepEqual(await send('a',a2),{status:'OK',balance:99200});
    assert.deepEqual(await send('a',randomUUID(),{amount:100000}),{status:'INSUFFICIENT_FUNDS',balance:99200});

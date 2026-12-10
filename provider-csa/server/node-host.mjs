@@ -57,10 +57,15 @@ const admit=createPlaySessionAdmission({
 });
 const playSession=withActivePlayRenewal(request=>app.fetch(request),{pool:sessionScopePool,accountId:process.env.CSA_KEY_ID,admit});
 const retiredCounts={balance:0,debit:0,credit:0};
+let joinedMovements=0;
 const callbackTiming=createWalletCallbackTiming();
 const timingTimer=setInterval(()=>{
  callbackTiming.flush();
  playTiming.flush();
+ if(joinedMovements){
+  console.info(JSON.stringify({event:'csa_duplicate_movements_joined',count:joinedMovements}));
+  joinedMovements=0;
+ }
  if(playActions.some(action=>playRejected[action])){
   console.warn(JSON.stringify({event:'csa_play_admission_rejected',...playRejected}));
   for(const action of playActions)playRejected[action]=0;
@@ -78,7 +83,7 @@ const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request
  if(path===CALLBACK_PATH)return app.fetch(request);
  if(path==='/api/csa/play-session')return playSession(request);
  return await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
-}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;}}));
+}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;}}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
