@@ -14,6 +14,26 @@ let closing = false;
 let closed = false;
 let inactive = false;
 let providerReturned = false;
+let presencePending = false;
+let nextPresenceAt = 0;
+
+async function renewPresence(keepalive = false) {
+  if (closed || closing || inactive || providerReturned || presencePending ||
+      (!keepalive && performance.now() < nextPresenceAt)) return;
+  presencePending = true;
+  nextPresenceAt = performance.now() + 10000;
+  try {
+    const response = await fetch('/_player/presence', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store', keepalive,
+      headers: { 'content-type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(4000),
+    });
+    if (response.ok) nextPresenceAt = performance.now() + 45000;
+  } catch {
+    // The next scheduled check can retry while the current game stays in place.
+  } finally {
+    presencePending = false;
+  }
+}
 
 function requestSession(action, keepalive = false) {
   const headers = { 'content-type': 'application/json' };
@@ -56,6 +76,7 @@ async function leave(event) {
 
 async function heartbeat() {
   if (closed || closing || inactive || providerReturned) return;
+  void renewPresence();
   try {
     const response = await requestSession('heartbeat');
     const result = await response.json().catch(() => null);
@@ -91,7 +112,14 @@ for (const name of ['focus', 'online']) {
 }
 window.addEventListener('pageshow',()=>{pageActive=true;heartbeatClock.wake();});
 window.addEventListener('pagehide',()=>{pageActive=false;heartbeatClock.pause();});
-document.addEventListener('visibilitychange', () => { if (document.hidden) heartbeatClock.pause(); else heartbeatClock.wake(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    heartbeatClock.pause();
+    void renewPresence(true);
+  } else {
+    heartbeatClock.wake();
+  }
+});
 window.addEventListener('message', event => {
   if (closed || closing || inactive || providerReturned || event.origin !== location.origin || event.source !== frame.contentWindow ||
       !['nextwin.returned', 'nextwin.exit'].includes(event.data?.type) || event.data.id !== id) return;

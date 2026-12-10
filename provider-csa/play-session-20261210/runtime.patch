@@ -4,7 +4,7 @@
  import {supportLogos} from './support-logos.mjs';
  import {patchDepositUi} from './deposit-ui-patch.mjs';
  const mobileCss='.player-support{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px}.player-support .nextwin-support-contact{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 10px;color:inherit;text-decoration:none}.nextwin-support-contact img{flex:0 0 32px;width:32px;height:32px;border-radius:50%;object-fit:cover}.player-support .nextwin-support-contact:focus-visible{outline:2px solid #2aabee;outline-offset:3px}html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}button,a,input,textarea,select{touch-action:manipulation}input,textarea,select{font-size:16px!important}.payment-page{min-width:0}.nextwin-sms-deposit form{display:grid;gap:16px}.nextwin-sms-deposit label{display:grid;gap:8px}.nextwin-sms-deposit input,.nextwin-sms-deposit textarea{box-sizing:border-box;width:100%;min-height:44px}.deposit-receiving-account{font-size:24px;display:block;overflow-wrap:anywhere}';
-+import {directoryResponse,gameEntryRedirect,fullDirectory,catalogueEntry,originalLobby} from './directory.mjs';
++import {directoryResponse,gameEntryDocument,playableGame,catalogueEntry,playableLobby} from './directory.mjs';
  import {providerRequest,ProviderError,launchUrl} from './api.mjs';
  import {coalesceLaunch} from './launch-coalescing.mjs';
 -import {playContext,walletReadiness} from './play-context.mjs';
@@ -98,32 +98,43 @@
      if(target!=='/'||!headers.get('content-type')?.includes('text/html'))return json({error:'NOT_FOUND'},404);
      const policy=headers.get('content-security-policy');if(policy)headers.set('content-security-policy',policy.replace(/(img-src[^;]*)/g,'$1 https://cdn.imagesai.org'));
 -    return new HTMLRewriter().on('meta[name=viewport]',{element(e){e.setAttribute('content','width=device-width,initial-scale=1,viewport-fit=cover');}}).on('head',{element(e){e.append('<style>'+mobileCss+portalStartupCss+readabilityCss+'</style>',{html:true});}}).on('html',{element(e){e.setAttribute('class',((e.getAttribute('class')||'')+' nextwin-labels csa-dashboard-r3').trim());}}).on('body',{element(e){e.setAttribute('data-portal-view',new URL(request.url).searchParams.get('view')||'games');}}).on('title',{element(e){e.setInnerContent('Superwinnbet');}}).on('head',{element(e){e.append('<link rel=\"stylesheet\" href=\"/csa-assets-r3/brand.css?v=superwin-only-brand-20261207-r6\"><link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/dashboard-r3.mjs?v=live-dashboard-20261209-r2\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=live-dashboard-20261209-r2\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/withdrawal.css?v=support-flow-20261206-r2\"><script type=\"module\" src=\"/csa-assets-r3/dashboard-r3.mjs?v=live-dashboard-20261209-r2\"></script>',{html:true});e.append('<script type="module" src="/csa-assets-r3/play-resume.mjs?v=unified-back-20261206-r8"></script>',{html:true});}}).on('link[href]',{element(e){try{const p=new URL(e.getAttribute('href'),request.url).pathname;if(p==='/csa-assets-r3/nextwin-player.css')e.remove();}catch{}}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&(retiredDashboardScript(p)||p==='/csa-assets-r3/nextwin-player.mjs')){e.remove();return;}if(u.origin===url.origin&&p==='/zplay-ui-v194.js'){e.setAttribute('src','/csa-assets-r3/brand.mjs?v=superwin-only-brand-20261207-r6');e.setAttribute('type','module');return;}if(u.origin===url.origin&&p==='/zplaybet-v232/shell.js'){e.setAttribute('src','/csa-assets-r3/brand-shell.mjs?v=superwin-only-brand-20261207-r6');e.setAttribute('type','module');return;}if(p===lobby)e.setAttribute('src',p+'?csa=unified-back-20261206-r8');else if(apps.includes(p))e.setAttribute('src',p+'?csa=support-flow-20261206-r2');}catch{}}}).transform(new Response(source,{headers}));
-+    return new HTMLRewriter().on('meta[name=viewport]',{element(e){e.setAttribute('content','width=device-width,initial-scale=1,viewport-fit=cover');}}).on('head',{element(e){e.prepend('<script type="module" async src="/csa-assets-r3/catalogue-first-page.mjs?v=1"></script>',{html:true});e.append('<style>'+mobileCss+portalStartupCss+readabilityCss+'</style>',{html:true});}}).on('html',{element(e){e.setAttribute('class',((e.getAttribute('class')||'')+' nextwin-labels csa-dashboard-r3').trim());}}).on('body',{element(e){e.setAttribute('data-portal-view',new URL(request.url).searchParams.get('view')||'games');}}).on('title',{element(e){e.setInnerContent('Superwinnbet');}}).on('head',{element(e){e.append('<link rel=\"stylesheet\" href=\"/csa-assets-r3/brand.css?v=superwin-only-brand-20261207-r6\"><link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/catalogue-controls.mjs?v=20261210-quiet\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=live-dashboard-20261209-r2\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/withdrawal.css?v=support-flow-20261206-r2\"><script type=\"module\" src=\"/csa-assets-r3/catalogue-controls.mjs?v=20261210-quiet\"></script>',{html:true});e.append('<script type="module" src="/csa-assets-r3/play-resume.mjs?v=unified-back-20261206-r8"></script>',{html:true});}}).on('link[href]',{element(e){try{const p=new URL(e.getAttribute('href'),request.url).pathname;if(p==='/csa-assets-r3/nextwin-player.css')e.remove();}catch{}}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&(retiredDashboardScript(p)||p==='/csa-assets-r3/nextwin-player.mjs')){e.remove();return;}if(u.origin===url.origin&&p==='/zplay-ui-v194.js'){e.setAttribute('src','/csa-assets-r3/brand.mjs?v=superwin-only-brand-20261207-r6');e.setAttribute('type','module');return;}if(u.origin===url.origin&&p==='/zplaybet-v232/shell.js'){e.setAttribute('src','/csa-assets-r3/brand-shell.mjs?v=superwin-only-brand-20261207-r6');e.setAttribute('type','module');return;}if(p===lobby)e.setAttribute('src',p+'?csa=unified-back-20261206-r8');else if(apps.includes(p))e.setAttribute('src',p+'?csa=support-flow-20261206-r2');}catch{}}}).transform(new Response(source,{headers}));
++    return new HTMLRewriter().on('meta[name=viewport]',{element(e){e.setAttribute('content','width=device-width,initial-scale=1,viewport-fit=cover');}}).on('head',{element(e){e.prepend('<script type="module" async src="/csa-assets-r3/catalogue-first-page.mjs?v=etb-20261211"></script>',{html:true});e.append('<style>'+mobileCss+portalStartupCss+readabilityCss+'</style>',{html:true});}}).on('html',{element(e){e.setAttribute('class',((e.getAttribute('class')||'')+' nextwin-labels csa-dashboard-r3').trim());}}).on('body',{element(e){e.setAttribute('data-portal-view',new URL(request.url).searchParams.get('view')||'games');}}).on('title',{element(e){e.setInnerContent('Superwinnbet');}}).on('head',{element(e){e.append('<link rel=\"stylesheet\" href=\"/csa-assets-r3/brand.css?v=superwin-only-brand-20261207-r6\"><link rel=\"preconnect\" href=\"https://cdn.imagesai.org\" crossorigin><link rel=\"modulepreload\" href=\"/csa-assets-r3/catalogue-controls.mjs?v=etb-20261211\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/dashboard-r3.css?v=live-dashboard-20261209-r2\"><link rel=\"stylesheet\" href=\"/csa-assets-r3/withdrawal.css?v=support-flow-20261206-r2\"><script type=\"module\" src=\"/csa-assets-r3/catalogue-controls.mjs?v=etb-20261211\"></script>',{html:true});e.append('<script type="module" src="/csa-assets-r3/play-resume.mjs?v=unified-back-20261206-r8"></script>',{html:true});}}).on('link[href]',{element(e){try{const p=new URL(e.getAttribute('href'),request.url).pathname;if(p==='/csa-assets-r3/nextwin-player.css')e.remove();}catch{}}}).on('script[src]',{element(e){try{const u=new URL(e.getAttribute('src'),request.url),p=u.pathname;if(u.origin===url.origin&&(retiredDashboardScript(p)||p==='/csa-assets-r3/nextwin-player.mjs')){e.remove();return;}if(u.origin===url.origin&&p==='/zplay-ui-v194.js'){e.setAttribute('src','/csa-assets-r3/brand.mjs?v=superwin-only-brand-20261207-r6');e.setAttribute('type','module');return;}if(u.origin===url.origin&&p==='/zplaybet-v232/shell.js'){e.setAttribute('src','/csa-assets-r3/brand-shell.mjs?v=superwin-only-brand-20261207-r6');e.setAttribute('type','module');return;}if(p===lobby)e.setAttribute('src',p+'?csa=etb-20261211');else if(apps.includes(p))e.setAttribute('src',p+'?csa=support-flow-20261206-r2');}catch{}}}).transform(new Response(source,{headers}));
     }catch{return json({error:'PRESENTATION_SOURCE_CHANGED'},503);}
    }
    if(path==='/_csa/patch-app'&&request.method==='POST'){
-@@ -131,46 +159,71 @@
+@@ -122,7 +150,6 @@
+   }
+   if(path==='/provider-games/'||path==='/provider-games')return Response.redirect(url.origin+'/?view=games',302);
+   const gamePage=/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/.test(path);
+-  let launchProblem=null;
+   // A genuine document navigation hands the original authenticated session to
+   // the provider directly. Prefetch/HEAD/API reads never create a session.
+   // The original Player service boundary can rewrite Fetch Metadata. Preserve
+@@ -131,60 +158,97 @@
    const directPlay=gamePage&&request.method==='POST';
    if(directPlay||gamePage&&request.method==='GET'&&htmlNavigation&&!/prefetch|prerender/i.test((request.headers.get('purpose')||'')+' '+(request.headers.get('sec-purpose')||''))){
 
-+   const id=path.match(/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/)[1];
+-   try{
+-    const id=path.match(/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/)[1];
++   const requestedId=path.match(/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/)[1];
++   let id=requestedId;
 +   let title='Play · ETB';
 +   const retry=(code,status,resume=false)=>retryPlayDocument({path:officialGamePath(id),title,code,status,resume})||playFailure(code,status);
-    try{
--    const id=path.match(/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/)[1];
++   const listing=async()=>playableGame(await catalog(env),env.SSG_OFFICIAL_REFERENCES,requestedId);
++   try{
      const playId=url.searchParams.get('launch');
      const mobile=request.headers.get('sec-ch-ua-mobile')==='?1'||/Android|iPhone|Mobile/i.test(request.headers.get('user-agent')||'');
      if(directPlay){
       if(request.headers.get('origin')!==url.origin||!/^application\/x-www-form-urlencoded(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return playFailure('INVALID_PLAY_ORIGIN',403);
       const choice=await request.text();
 +     // Old demo forms must return to an explicit ETB choice before creating a wallet session.
-+     if(choice==='mode=demo')return gameEntryRedirect(url.origin,id);
++     if(choice==='mode=demo')return gameEntryDocument(await listing());
       if(choice!=='mode=real')return playFailure('REAL_PLAY_REQUIRED',400);
      }else if(!playId||!/^[0-9a-f-]{36}$/.test(playId)){
 -     const receipt=await readPlayReceipt(request,env,id);
 -     if(!receipt)return Response.redirect(url.origin+'/?view=games',303);
 +     const receipt=await readReceipt(request,env,id);
-+     if(!receipt)return gameEntryRedirect(url.origin,id);
++     if(!receipt)return gameEntryDocument(await listing());
       // The original authenticated heartbeat rejects expired/ended/revoked or
       // foreign grants. Reload never creates/opens/replays a provider session.
 -     const check=await playAction(request,env,{action:'heartbeat',id:receipt.play_id}),lease=await check.json();
@@ -146,6 +157,10 @@
 +     const cookie=await renewReceipt(request,env,receipt,lease.expires);if(cookie)response.headers.append('set-cookie',cookie);
       return response;
      }
++    const game=await listing();
++    if(!game)return gameEntryDocument(null);
++    id=game.game_id;
++    title=game.name.trim();
      if(!directPlay&&env.SECURITY_ENFORCE==='true'){
       const body=JSON.stringify({game_id:id,mode:'real',device:mobile?'mobile':'desktop'}),headers=new Headers(request.headers);headers.set('origin',url.origin);headers.set('content-type','application/json');headers.delete('content-length');headers.delete('content-encoding');headers.set('content-length',String(new TextEncoder().encode(body).length));
       const checked=await handleRequestGate(new Request(new URL('/api/csa/launch',url),{method:'POST',headers,body}),env);if(checked.status!==204)return checked;
@@ -167,28 +182,55 @@
 -     return playShell({url:data.launch_url,id:data.play_id,title:data.game_name});
 -    }
 -    if(result.status===410)return playFailure('PLAY_SESSION_EXPIRED',410);
+-    launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
 +     const response=playShell({url:data.launch_url,id:data.play_id,title:data.game_name});
 +     response.headers.set('server-timing',timing);
 +     return response;
 +    }
 +    if(result.status===410)return retry('PLAY_SESSION_EXPIRED',410);
-     launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
-+    if(result.status===404&&launchProblem==='GAME_NOT_FOUND')return gameEntryRedirect(url.origin,id);
++    const launchProblem=data.error||'GAME_CONNECTION_UNAVAILABLE';
++    if(result.status===404&&launchProblem==='GAME_NOT_FOUND')return gameEntryDocument(null);
      if(result.status===401&&['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(launchProblem)){
        const destination=new URL('/',url.origin);
        destination.searchParams.set('view','games');
-       destination.searchParams.set('return_to',path);
+-      destination.searchParams.set('return_to',path);
++      destination.searchParams.set('return_to',officialGamePath(id));
        return new Response(null,{status:303,headers:{location:destination.href,'cache-control':'no-store','referrer-policy':'same-origin'}});
      }
 -    return playFailure(launchProblem,result.status);
 -   }catch(error){return playFailure(error instanceof ProviderError?error.code:'PROVIDER_CONNECTION_UNAVAILABLE',error.status||503);}
-+    try{title=findOfficialGame(await catalog(env),id)?.name.trim()||title;}catch{}
 +    return retry(launchProblem,result.status);
 +   }catch(error){return retry(error instanceof ProviderError?error.code:'PROVIDER_CONNECTION_UNAVAILABLE',error.status||503);}
    }
    const supportLogoName=path.startsWith('/csa-assets-r3/')?path.slice('/csa-assets-r3/'.length):'';
    const promo=/^\/csa-assets-r3\/promotions\/(20\d{2}-\d{2}-\d{2})\.jpg$/.exec(path);
-@@ -206,20 +259,21 @@
+   if(promo&&read){const bytes=await env.SSG_OFFICIAL_REFERENCES.get('support/promotions/'+promo[1]+'.jpg','arrayBuffer');return bytes?new Response(request.method==='HEAD'?null:bytes,{headers:{'content-type':'image/jpeg','cache-control':'public, max-age=86400','x-content-type-options':'nosniff'}}):new Response(null,{status:404,headers:{'cache-control':'no-store'}});}
+   if(read&&Object.hasOwn(supportLogos,supportLogoName))return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(supportLogos[supportLogoName]),c=>c.charCodeAt(0)),{headers:{'content-type':'image/jpeg','cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}});
+   const assetPrefix=PREFIXES.find(prefix=>path.startsWith(prefix));
+-  if(assetPrefix||gamePage){
++  if(gamePage){
+    if(!read)return json({error:'METHOD_NOT_ALLOWED'},405);
+-   const name=gamePage?'game.html':path.slice(assetPrefix.length);const a=Object.hasOwn(assets,name)?assets[name]:null;if(!a)return json({error:'NOT_FOUND'},404);
++   const id=path.match(/^\/games\/csa_([a-z0-9_-]{1,64})\/?$/)[1];
++   try{
++    return gameEntryDocument(await playableGame(await catalog(env),env.SSG_OFFICIAL_REFERENCES,id),{head:request.method==='HEAD'});
++   }catch{
++    return request.method==='HEAD'?new Response(null,{status:503,headers:{'cache-control':'no-store'}}):playFailure('PROVIDER_CONNECTION_UNAVAILABLE',503);
++   }
++  }
++  if(assetPrefix){
++   if(!read)return json({error:'METHOD_NOT_ALLOWED'},405);
++   const name=path.slice(assetPrefix.length);const a=Object.hasOwn(assets,name)?assets[name]:null;if(!a)return json({error:'NOT_FOUND'},404);
+    const headers={'content-type':a.type,'cache-control':name==='index.html'?'no-store':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'};
+    if(name.endsWith('.html')){headers['cache-control']='no-store';headers['content-security-policy']="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";}
+-   let body=a.body;
+-   if(gamePage&&launchProblem){const login=['PLAYER_LOGIN_REQUIRED','ACTIVE_PLAYER_SESSION_REQUIRED'].includes(launchProblem),state=login?'login':'idle',code=/^[A-Z0-9_]{1,64}$/.test(launchProblem)?launchProblem:'GAME_CONNECTION_UNAVAILABLE';body=body.replace('<body data-state="loading">','<body data-state="'+state+'" data-initial-state="'+state+'" data-initial-error="'+code+'">');}
+-   return new Response(request.method==='HEAD'?null:body,{headers});
++   return new Response(request.method==='HEAD'?null:a.body,{headers});
+   }
+   if(path.startsWith('/api/csa/')){
+    try{
+@@ -206,20 +270,21 @@
       // Existing shells provide their own game path. Cookie renewal is optional
       // and never changes the native heartbeat/end result or its authorization.
       const game=request.headers.get('referer')?.match(/^https:\/\/[^/]+\/games\/csa_([a-z0-9_-]{1,64})(?:[/?#]|$)/)?.[1];
@@ -214,16 +256,16 @@
      }
      if(path==='/api/csa/wallet-status'&&request.method==='GET'){
       try{const r=await walletBackend(env,'/health'),b=await r.json();const ready=r.ok&&b.service==='superwin-csa-wallet'&&b.walletReady===true&&b.currency==='ETB';return json({currency:'ETB',walletReady:ready},ready?200:503);}catch{return json({currency:'ETB',walletReady:false},503);}
-@@ -242,7 +296,7 @@
+@@ -242,7 +307,7 @@
       }catch{return json({status:'ERROR'});}
      }
      if(request.method==='GET'&&path==='/api/csa/lobby'){
 -     const c=await catalog(env);return json(lobbyPage(c,url));
-+     const c=await catalog(env);return json(await originalLobby(c,env.SSG_OFFICIAL_REFERENCES,url));
++     const c=await catalog(env);return json(playableLobby(c,url));
      }
      if(request.method==='GET'&&path==='/api/csa/winners'){
       const period=url.searchParams.get('period')||'month';if(!['day','month'].includes(period)||[...url.searchParams.keys()].some(k=>k!=='period')||url.searchParams.getAll('period').length>1)return json({error:'INVALID_WINNERS_PERIOD'},400);
-@@ -256,10 +310,10 @@
+@@ -256,10 +321,13 @@
       const c=await catalog(env),studio=url.searchParams.get('studio')||'',category=url.searchParams.get('category')||'',q=(url.searchParams.get('q')||'').slice(0,100).toLowerCase();
       const raw=Number(url.searchParams.get('offset')||0),offset=Number.isSafeInteger(raw)&&raw>=0?raw:0;
       const games=c.games.filter(g=>(!studio||g.studio===studio)&&(!category||g.category===category)&&(!q||(g.name+' '+g.studio_name).toLowerCase().includes(q)));
@@ -232,7 +274,10 @@
      }
      if(request.method==='GET'&&path==='/api/csa/dashboard-catalog'){
 -     const c=await catalog(env);return json({games:c.games.map(g=>({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,g.images.square||g.images.landscape||g.images.portrait),landscape:gameArtwork(g,g.images.landscape||g.images.square||g.images.portrait),portrait:gameArtwork(g,g.images.portrait||g.images.square),studioLogo:g.studio_logo,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id})),studios:c.studios,total:c.games.length});
-+     const c=await catalog(env),directory=await fullDirectory(c,env.SSG_OFFICIAL_REFERENCES);return json({games:directory.archive.games.map(g=>catalogueEntry({id:'csa_'+g.game_id,title:g.name.trim(),edition:g.studio_name,category:g.category,group:'all',status:'available',accountPath:officialGamePath(g.game_id),cover:gameArtwork(g,g.images.square||g.images.landscape||g.images.portrait),landscape:gameArtwork(g,g.images.landscape||g.images.square||g.images.portrait),portrait:gameArtwork(g,g.images.portrait||g.images.square),studioLogo:g.studio_logo,demo:false,featured:g.featured===true,new:g.new===true,mobile:g.mobile===true,symbols:[],hue:145,studio:g.studio,providerGameId:g.game_id},directory)),studios:directory.archive.studios,total:directory.rows.length});
++     const c=await catalog(env);
++     const games=c.games.map(g=>catalogueEntry({...gameDto(g),
++      landscape:gameArtwork(g,g.images?.landscape||g.images?.square||g.images?.portrait||''),studioLogo:g.studio_logo}));
++     return json({games,studios:c.studios,total:games.length});
      }
      if(request.method==='GET'&&path==='/api/csa/play-context'){
       const id=url.searchParams.get('game_id'),c=await catalog(env),g=findOfficialGame(c,id);if(!g)return json({error:'GAME_NOT_FOUND'},404);
@@ -245,7 +290,7 @@
   if(!/^[0-9a-f-]{36}$/.test(id))throw Error('INVALID_PLAY_ID');
   const studioOrigin = new URL(url).origin;
 - return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="' + escape(studioOrigin) + '"><title>' + escape(title) + ' · Superwinnbet</title><link rel="stylesheet" href="/csa-assets-r3/play-session.css?v=unified-back-20261206-r8"><script type=\"module\" src=\"/player-v236/presence.63ed199a80b6c700.mjs\"></script><script type="module" src="/csa-assets-r3/play-session-navigation-v2.mjs?v=play-document-20261209-r1"></script><script type="module" src="/csa-assets-r3/play-recover.mjs?v=unified-back-20261206-r8"></script></head><body data-play-id="'+escape(id)+'"><header><a id="exit" href="/?view=games" aria-label="Exit game">← Games</a><span>'+escape(title)+'</span></header><main><iframe title="'+escape(title)+'" src="'+escape(url)+'" allow="autoplay; fullscreen" referrerpolicy="no-referrer" allowfullscreen></iframe></main><p id="connection" role="status" hidden>Reconnecting to the game…</p><button id="retry-play" type="button" hidden>Resume game</button></body></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https:; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
-+ return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="' + escape(studioOrigin) + '"><title>' + escape(title) + ' · Superwinnbet</title><link rel="stylesheet" href="/csa-assets-r3/play-session.css?v=game-20261210-quiet"><script type=\"module\" src=\"/player-v236/presence.63ed199a80b6c700.mjs\"></script><script type="module" src="/csa-assets-r3/play-session-v3.mjs?v=session-20261210-quiet"></script><script type="module" src="/csa-assets-r3/play-recover.mjs?v=unified-back-20261206-r8"></script></head><body data-play-id="'+escape(id)+'"'+(serverChecked?' data-session-checked="true"':'')+'><header><a id="exit" href="/?view=games" aria-label="Exit game">← Games</a><span>'+escape(title)+'</span><p id="connection" role="status" hidden></p><button id="retry-play" type="button" hidden>Resume game</button></header><main><iframe title="'+escape(title)+'" src="'+escape(url)+'" allow="autoplay; fullscreen" referrerpolicy="no-referrer" allowfullscreen></iframe></main></body></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https:; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
++ return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="' + escape(studioOrigin) + '"><title>' + escape(title) + ' · Superwinnbet</title><link rel="stylesheet" href="/csa-assets-r3/play-session.css?v=game-20261210-quiet"><script type="module" src="/csa-assets-r3/play-session-v3.mjs?v=session-20261211-etb"></script><script type="module" src="/csa-assets-r3/play-recover.mjs?v=unified-back-20261206-r8"></script></head><body data-play-id="'+escape(id)+'"'+(serverChecked?' data-session-checked="true"':'')+'><header><a id="exit" href="/?view=games" aria-label="Exit game">← Games</a><span>'+escape(title)+'</span><p id="connection" role="status" hidden></p><button id="retry-play" type="button" hidden>Resume game</button></header><main><iframe title="'+escape(title)+'" src="'+escape(url)+'" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock" referrerpolicy="no-referrer" allowfullscreen></iframe></main></body></html>',{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src https:; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
  }
  export function playFailure(code,status=503){
   try{
@@ -303,7 +348,7 @@
  const IMPORT="import {games, CATALOG_RELEASE} from './catalog-data.mjs';";
  const SOURCE_MARKER='// CSA_EXISTING_DASHBOARD_R3';
 -const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/dashboard-r3.mjs?v=live-dashboard-20261209-r2';
-+const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/catalogue-play.mjs?v=original-20261210-quiet';
++const DATA_IMPORT=`import {createDashboard} from '/csa-assets-r3/catalogue-play.mjs?v=etb-20261211';
  import {createLikeButton,preparePlayLink} from '/csa-assets-r3/preferences.mjs?v=unified-back-20261206-r8';
  ${SOURCE_MARKER}
  const CATALOG_RELEASE='csa-original-studios-fast-v1';

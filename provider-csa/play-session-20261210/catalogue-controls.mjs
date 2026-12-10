@@ -1,5 +1,5 @@
-import {createDashboard as originalDashboard} from '/csa-assets-r3/dashboard-catalogue.mjs?v=original-20261210-quiet';
-export {createWinnersPanel} from '/csa-assets-r3/dashboard-catalogue.mjs?v=original-20261210-quiet';
+import {createDashboard as originalDashboard} from '/csa-assets-r3/dashboard-catalogue.mjs?v=etb-20261211';
+export {createWinnersPanel} from '/csa-assets-r3/dashboard-catalogue.mjs?v=etb-20261211';
 
 export function createDashboard(options) {
   const dashboard = originalDashboard(options);

@@ -7,8 +7,8 @@ import {createGameHeartbeat} from '../game-session/heartbeat.mjs';
 import {playFixture,origin,auth,gamePath} from '../video-stability-20261209/play-fixture.mjs';
 
 const script=(await readFile(new URL('session-monitor.mjs',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'');
-function browser(responses){
-  const events={},timers=new Map(),calls=[];
+function browser(responses,presence=()=>new Response(null,{status:204})){
+  const events={},timers=new Map(),calls=[],presenceCalls=[];
   const element={hidden:true,addEventListener(){},removeAttribute(){},setAttribute(){}};
   const frame={contentWindow:{},removed:false,remove(){this.removed=true;}};
   const status={...element},resume={...element},clock={now:0};
@@ -19,8 +19,11 @@ function browser(responses){
   let seq=0;
   runInNewContext(script,{createGameHeartbeat,installGameBack(){},window,document,location:{origin},performance:{now:()=>clock.now},
     setTimeout(fn){timers.set(++seq,fn);return seq;},clearTimeout:id=>timers.delete(id),AbortSignal,
-    fetch:async(_url,options)=>{calls.push(JSON.parse(options.body));return responses.shift();}});
-  return{events,frame,status,resume,timers,calls,clock};
+    fetch:async(url,options)=>{
+      if(url==='/_player/presence'){presenceCalls.push(options);return presence();}
+      calls.push(JSON.parse(options.body));return responses.shift();
+    }});
+  return{events,frame,status,resume,timers,calls,clock,presenceCalls};
 }
 test('a final denial unloads the studio frame and stops focus/online and timer retries',async()=>{
   for(const status of [401,403,410,200]){
@@ -35,6 +38,24 @@ test('temporary service failure retains the game and resumes the original sessio
   await setImmediate();assert(!ui.frame.removed);assert.equal(ui.timers.size,1);assert(ui.resume.hidden);
   ui.clock.now=30001;ui.events.online();await setImmediate();assert(!ui.frame.removed);assert(ui.status.hidden);
   assert.deepEqual(ui.calls.map(r=>[r.action,r.id]),[['heartbeat','test-grant'],['heartbeat','test-grant']]);
+});
+test('an authorized hour stays on the same game through transient presence and wallet replies',async()=>{
+  const responses=Array.from({length:121},(_,i)=>i===60
+    ?Response.json({error:'WALLET_UNAVAILABLE'},{status:503}):Response.json({active:true}));
+  let attempts=0;
+  const ui=browser(responses,()=>new Response(null,++attempts===8
+    ?{status:503,headers:{'X-Zplay-Session':'expired'}}:{status:204}));
+  await setImmediate();
+  for(let second=30;second<=3600;second+=30){
+    ui.clock.now=second*1000;
+    ui.events.online();
+    await setImmediate();
+    assert(!ui.frame.removed);assert(ui.status.hidden);assert(ui.resume.hidden);
+  }
+  assert.equal(ui.calls.length,121);
+  assert(ui.calls.every(call=>call.id==='test-grant'&&call.action==='heartbeat'));
+  assert(ui.presenceCalls.length>59&&ui.presenceCalls.length<65);
+  assert(ui.presenceCalls.every(call=>call.credentials==='same-origin'&&call.cache==='no-store'));
 });
 test('guest Play reaches existing login for the exact game without studio account or wallet health calls',async()=>{
   const f=await playFixture({guest:true});
@@ -170,8 +191,8 @@ test('a brief heartbeat failure retries the same grant in place without creating
 test('old game bookmarks retain the original game ID without minting a session on GET',async()=>{
   const f=await playFixture();try{
     const r=await f.runtime.dispatchFetch(origin+gamePath,{redirect:'manual',headers:{accept:'text/html'}});
-    const target=new URL(r.headers.get('location'));assert.equal(r.status,303);assert.equal(target.searchParams.get('id'),'fixture');
-    const entry=await f.runtime.dispatchFetch(target.href);assert.equal(entry.status,200);assert.match(await entry.text(),/<form class="play" action="\/games\/csa_fixture" method="post">/);
+    assert.equal(r.status,200);assert.equal(r.headers.get('location'),null);
+    assert.match(await r.text(),/<form class="play" action="\/games\/csa_fixture" method="post">/);
     assert.equal(f.calls.filter(c=>c.action==='create'||c.path==='/v1/sessions').length,0);
   }finally{await f.runtime.dispose();}
 });
@@ -184,10 +205,9 @@ test('a cached FUN form goes to the same title for explicit ETB Play without ope
     assert.equal((await submit('https://example.test',auth)).status,403);
     for(const cookie of ['',auth]){
       const response=await submit(origin,cookie);
-      assert.equal(response.status,303);assert.equal(response.headers.get('set-cookie'),null);
-      const url=new URL(response.headers.get('location'));
-      assert.equal(url.searchParams.get('id'),'fixture');
-      const html=await(await f.runtime.dispatchFetch(url.href)).text();
+      assert.equal(response.status,200);assert.equal(response.headers.get('set-cookie'),null);
+      assert.equal(response.headers.get('location'),null);
+      const html=await response.text();
       assert.equal((html.match(/name="mode" value="real"/g)||[]).length,1);assert.doesNotMatch(html,/Play demo|<iframe/i);
     }
     assert.equal(f.calls.length,0);assert.equal(f.grants.size,0);
@@ -216,16 +236,15 @@ test('top-level official studio exits go straight to Games while an iframe can s
  }finally{await f.runtime.dispose();}
 });
 
-test('the dashboard uses all archived IDs while only the provider account can supply a paid launch',async()=>{
+test('the dashboard and public catalogue use only current ETB games',async()=>{
  const f=await playFixture({demoGame:true,withArchive:true});try{
   const read=async path=>(await f.runtime.dispatchFetch(origin+path)).json();
   const [batch,page,account]=await Promise.all([read('/api/csa/dashboard-catalog'),read('/api/csa/lobby?q=fixture'),read('/api/csa/games')]);
-  assert.equal(batch.total,11913);assert.equal(batch.games.length,11913);assert.equal(page.overallTotal,11913);
+  assert.equal(batch.total,1);assert.equal(batch.games.length,1);assert.equal(page.overallTotal,1);
   assert.equal(account.total,1);assert.equal(account.games[0].demo,false);
   for(const game of [batch.games[0],page.games[0]]){
     assert.equal(game.providerGameId,'fixture');assert.equal(game.playPath,gamePath);assert.equal(game.demo,false);
   }
-  assert.equal(batch.games[1].status,'unavailable');assert.equal(batch.games[1].playPath,null);
-  assert.equal(batch.games[1].accountPath,'/games/'+batch.games[1].id);
+  assert.deepEqual((await read('/api/csa/lobby?q=definitely-retired')).games,[]);
  }finally{await f.runtime.dispose();}
 });
