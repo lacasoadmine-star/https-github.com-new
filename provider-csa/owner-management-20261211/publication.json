@@ -1,0 +1,100 @@
+{
+  "status": "published_owner_verification_pending",
+  "date": "2026-12-11",
+  "timezone": "Africa/Addis_Ababa",
+  "repository": "lacasoadmine-star/https-github.com-new",
+  "pullRequest": 66,
+  "backend": {
+    "serviceId": "ff396b0b-c86b-410f-9bfc-d9288605b41a",
+    "deploymentId": "dd168976-5def-4c65-84c6-ab4741903b10",
+    "status": "SUCCESS",
+    "commit": "59993177649b58dd196c58a3ace7a3f65d6678da",
+    "priorDeploymentId": "9718258f-94af-4c3d-a5e4-42915c8a8435",
+    "startCommandPreserved": true,
+    "buildDeployConfigPreserved": true,
+    "variableNamesPreserved": true,
+    "unrelatedStagedPatchApplied": false
+  },
+  "agent": {
+    "url": "https://agentsystem.superwinn.net/",
+    "version": 108,
+    "versionId": "31c9c9ca-0476-44b9-bdbd-4dcb132179a9",
+    "deploymentId": "f3f23422-3459-41ba-bff9-0c24d9dceeeb",
+    "percentage": 100,
+    "commit": "cddda5a07d92226aa21ec817bac432995c37f6e9",
+    "moduleHashesVerified": 47,
+    "retained104Modules": 36,
+    "changed104Modules": 7,
+    "newModules": 4,
+    "bindingsAndRuntimePreserved": true
+  },
+  "preserved": {
+    "player": "321de30c-580d-4ffa-8314-ff84df9c406b",
+    "provider": "b1901f7f-a254-44f7-8434-52fcf3b3ed90",
+    "productionFinancialTestWrites": 0,
+    "productionAccountTestWrites": 0,
+    "telegramMessages": 0
+  },
+  "validation": {
+    "initialNodeChecks": 38,
+    "initialChromiumViews": 68,
+    "focusedBoundaryChecks": 5,
+    "actualWorkerRuntimeChecks": 1,
+    "widths": [
+      320,
+      390,
+      430,
+      1280
+    ],
+    "ci": [
+      {
+        "run": 48675539568,
+        "commit": "59993177649b58dd196c58a3ace7a3f65d6678da",
+        "conclusion": "success"
+      },
+      {
+        "run": 48677520309,
+        "commit": "99f7472d2f64e014cc70fbed8b7446e8e9fd19c3",
+        "conclusion": "success"
+      },
+      {
+        "run": 48678155076,
+        "commit": "cddda5a07d92226aa21ec817bac432995c37f6e9",
+        "conclusion": "success"
+      }
+    ],
+    "liveAgent": [
+      "Existing signed-in Agent session retained",
+      "History displays existing real deposits",
+      "Full View opens and EPOS Info tab switches",
+      "Payment Requests opens",
+      "Payment Reviews reaches existing backend and correctly returns BT_ACCESS_REQUIRED for this ungranted Agent"
+    ],
+    "liveOwner": "Not verified: current browser is signed in as an Agent, not Lacaso Owner",
+    "health": {
+      "status": 200,
+      "walletReady": true,
+      "currency": "ETB",
+      "agentOperationsReady": true,
+      "btManagementReady": true
+    }
+  },
+  "corrections": [
+    {
+      "version": 106,
+      "issue": "New identity subrequest omitted original client headers and returned LOGIN_REQUIRED",
+      "fixedIn": 107
+    },
+    {
+      "version": 107,
+      "issue": "redirect:error is unsupported at unchanged2026-10-17 compatibility date without additional flag; request threw before backend",
+      "fixedIn": 108,
+      "fix": "Use redirect:manual and explicitly reject every3xx; no compatibility or authentication relaxation"
+    }
+  ],
+  "observations": {
+    "financialLogs": "Pre-existing55P03 lock timeouts,BALANCE_QUEUE_TIMEOUT and PLAY_SESSION_EXPIRED occur before and after publication. No owner_management_failed observed. Do not claim error-free financial traffic or every monetary operation verified.",
+    "parity": "Supplied-video-derived fixture layouts checked; pixel-exact parity and authenticated Owner views remain unverified."
+  },
+  "nextAction": "Have the user switch the existing Cloud Browser to Lacaso Owner, then verify read-only Overview, global directory, permissions, receiving-account settings, audit and history. Do not promote or impersonate the existing Agent or issue production financial test actions."
+}

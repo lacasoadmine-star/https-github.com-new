@@ -23,3 +23,13 @@ Wallet live9718258f sourcec2f462be is the backend baseline. Add only owner-manag
 Real disposable PostgreSQL tests cover Owner authorization, global pagination beyond500 accounts, safe field projections, summaries, payment history,12concurrent duplicate requests, exact-target account edits, original funding/ledger contracts and repeat bootstrap under financial relation locks. Actual compiled React tests exercise profile/password/access submissions and unverified-receipt refusal. Chromium covers68views at320/390/430/1280 for Owner,Agent,guest. This is fixture evidence, not authenticated production monetary testing. No production credit, payment, account creation, wager or Telegram message was issued.
 
 Production publication and readback results are recorded separately in publication.json. A signed-in Owner session is necessary to finish live authenticated visual verification. Do not claim every account/financial action or pixel-exact video parity solely from isolated fixtures.
+
+## Published continuation
+
+Backend dd168976 is SUCCESS at pinned5999317. Agent10831c9c9ca is active100% atcddda5a. See publication.json for exact IDs. Original start/build/deploy settings, four Agent bindings/runtime, Player and Provider versions are retained. All47uploaded modules were read back and hash verified; the additional core bridge correction leaves36of43baseline modules exact.
+
+The first live check found that new management identity requests discarded the original client headers. After preserving those headers, the next check exposed unsupported redirect:error in the unchanged2026-10-17 Cloudflare runtime. Both management and retained core Owner bridges now use redirect:manual and reject every3xx explicitly. No authentication or redirect protection was weakened. Five focused checks and one actual workerd test pass; GitHub runs are in publication.json.
+
+The existing signed-in Agent can open real History records, Full View, EPOS Info and Payment Requests. Its ungranted Payment Reviews access correctly returns BT_ACCESS_REQUIRED. The current browser is not signed in as Lacaso Owner, so Owner Overview, directory, settings and permission checks still require user account switching. No live financial/account mutation was used for verification.
+
+Pre-existing financial lock/queue timeouts and expired-session refusals are visible in both the previous and new backend logs. No owner_management_failed was observed. Those observations are not proof of error-free money traffic; do not change game/wallet rules to hide them.
