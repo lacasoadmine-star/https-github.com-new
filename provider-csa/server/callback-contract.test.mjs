@@ -25,7 +25,8 @@ const env={DATABASE_URL:connectionString,CSA_KEY_ID:'callback-fixture',CSA_SECRE
 const errors=[],store=createCsaPostgresStore({pool:original,accountId:env.CSA_KEY_ID});
 const handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,origin:'https://fixture.invalid',onError:e=>errors.push(e.code)});
 const queue=createCallbackQueue({concurrency:16}),movementQueue=createCallbackQueue({concurrency:16});
-const app=withBalanceSnapshots({fetch:async request=>await handler.handle(request)||new Response('retained')},
+let originalCalls=0;
+const app=withBalanceSnapshots({fetch:async request=>{originalCalls++;return await handler.handle(request)||new Response('retained');}},
   {pool:reads,env,queue,movementPool:movements,movementQueue,walletLockAdmission:true});
 const server=createWalletExpressServer(app);
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -109,19 +110,35 @@ try {
       evidence.push({blockedPlayerDeliveries:160,otherPlayerMs:otherMs,allAccepted:true});
     } finally {clearTimeout(timer);await locker.query('ROLLBACK');locker.release();await Promise.allSettled(held);}
   });
+  await test('freshly signed retries with changed delivery timestamps share only the pending movement',async()=>{
+    await addPlayer('retry','retry');const locker=await fixture.connect();
+    await locker.query('BEGIN');await locker.query("SELECT id FROM sw_rebuild.wallets WHERE id='retry' FOR UPDATE");
+    const start=originalCalls,bet=message('debit',{player_id:'retry',transaction_id:'retry-with-new-time'});
+    const work=Array.from({length:32},(_,n)=>send({...bet,timestamp:1765470000+n}));
+    let timer;
+    try {
+      timer=setTimeout(()=>{void locker.query('ROLLBACK');},180);
+      assert((await Promise.all(work)).every(r=>r.status==='OK'&&r.balance===98000));
+      assert.equal(originalCalls-start,1,'each proof is checked, but pending identical money work runs once');
+      await send(message('credit',{player_id:'retry',amount:5000}));
+      assert.deepEqual(await send(bet),{status:'OK',balance:103000});
+      assert.deepEqual(await send({...bet,amount:2001}),{status:'ERROR'});
+    } finally {clearTimeout(timer);await locker.query('ROLLBACK');locker.release();await Promise.allSettled(work);}
+  });
   await test('mixed callbacks from 1000 Players preserve once-only transfers, current balances and double-entry totals',async()=>{
     await fixture.query("INSERT INTO sw_rebuild.users(id,role,status) SELECT 'burst-user-'||n,'player','active' FROM generate_series(1,1000)n");
     await fixture.query("INSERT INTO sw_rebuild.wallets(id,balance) SELECT 'burst-user-'||n,100000 FROM generate_series(1,1000)n");
     await fixture.query("INSERT INTO sw_csa.players(account_id,player_id,currency,user_id,email,phone) SELECT $1,'burst-'||n,'ETB','burst-user-'||n,'fixture@example.test','+251911000000' FROM generate_series(1,1000)n",[env.CSA_KEY_ID]);
     const start=performance.now(),sampleStart=latencies.length;
-    await Promise.all(Array.from({length:1000},async(_,n)=>{
+    const results=await Promise.allSettled(Array.from({length:1000},async(_,n)=>{
       const player_id='burst-'+(n+1),bet=message('debit',{player_id,transaction_id:'burst-bet-'+n}),win=message('credit',{player_id,transaction_id:'burst-win-'+n,amount:5000});
       const debits=await Promise.all([send(bet),send({...bet,timestamp:1765470002})]);
-      assert(debits.every(r=>r.status==='OK'&&r.balance===98000));
+      assert(debits.every(r=>r.status==='OK'&&r.balance===98000),JSON.stringify({debits,errors:errors.slice(-8)}));
       assert.deepEqual(await send(win),{status:'OK',balance:103000});
       assert.deepEqual(await send(bet),{status:'OK',balance:103000});
       assert.deepEqual(await send(message('balance',{player_id})),{status:'OK',balance:103000});
     }));
+    assert(results.every(r=>r.status==='fulfilled'),JSON.stringify(results.filter(r=>r.status==='rejected').slice(0,3).map(r=>r.reason?.message)));
     const samples=latencies.slice(sampleStart).sort((a,b)=>a-b),max=Math.ceil(samples.at(-1));
     assert(max<8000);
     assert.deepEqual((await fixture.query("SELECT count(*)::int n,min(balance)::text min,max(balance)::text max FROM sw_rebuild.wallets WHERE id LIKE 'burst-user-%'")).rows[0],{n:1000,min:'103000',max:'103000'});
