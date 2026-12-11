@@ -1,11 +1,19 @@
+export function AWUseReportPage(base){
+ const [position,setPosition]=m.useState({base,page:1,size:10}),[revision,setRevision]=m.useState(0),asOf=m.useMemo(()=>new Date().toISOString(),[base,revision]);
+ const page=position.base===base?position.page:1,size=position.size,sort=position.base===base?position.sort:null;
+ const load=AWUseLoad(base?base+'&page='+page+'&size='+size+'&as_of='+encodeURIComponent(asOf)+(sort?'&sort='+encodeURIComponent(sort.id)+'&direction='+sort.direction:''):null);
+ return {...load,pagination:{page,size,sort,total:load.data?.total||0,onChange:(page,size)=>setPosition({base,page,size,sort}),onSort:sort=>setPosition({base,page:1,size,sort})},reload:()=>{setPosition({base,page:1,size});setRevision(v=>v+1);}};
+}
+
 export function AWOwnerOverview({user,navigate,openAccount}){
  const [period,setPeriod]=m.useState('day'),load=AWUseLoad(user.role==='owner'?'owner/summary?period='+period:null),d=load.data;
  if(user.role!=='owner')return null;
  const stats=d?[['All Players',d.counts.players,'players'],['All Agents',d.counts.agents,'agents'],['New registrations',d.counts.new_players,'players'],['Signed in',d.counts.signed_in,'players'],['Active · last 5 minutes',d.activity.recent_players,'players'],['Returning · 30 days',d.activity.returning_players,'players'],['Regular · 30 days',d.activity.regular_players,'players'],['Blocked Players',d.counts.blocked_players,'players']]:[];
  return AWEl('section',{className:'om-overview'},AWEl('header',{className:'aw-toolbar'},AWEl('h1',{className:'aw-mobile-title'},'Owner Overview'),AWEl('button',{type:'button','aria-label':'Refresh overview',onClick:load.reload,disabled:load.loading},'↻')),
-  AWEl(SRTabs,{label:'Overview period',items:[['day','Today'],['month','This month']],value:period,onChange:setPeriod}),
+  AWEl(SRTabs,{label:'Overview period',items:[['day','Today'],['month','This month'],['all','All time']],value:period,onChange:setPeriod}),
   load.error&&AWEl('p',{role:'alert',className:'aw-error'},load.error),load.loading&&!d&&AWEl(AWLoading,{}),d&&AWEl(m.Fragment,null,
    AWEl('div',{className:'om-stat-grid'},stats.map(([label,value,page])=>AWEl('button',{key:label,type:'button',onClick:()=>navigate(page)},AWEl('span',null,label),AWEl('strong',null,value)))),
+   d.payment_totals&&AWEl('section',{className:'aw-totals'},AWEl(SRFields,{grid:true,rows:[['Currency','ETB'],['Deposit Count',d.payment_totals.deposit_count],['Deposit Amount',AWMoney(d.payment_totals.deposit_amount)],['Withdraw Count',d.payment_totals.withdrawal_count],['Withdrawal Amount',AWMoney(d.payment_totals.withdrawal_amount)]]})),
    AWEl('p',{className:'aw-record-scope'},'Activity uses recorded game transactions. Returning: 2+ active days; regular: 7+ active days in the last 30 days. Signed in counts valid login sessions.'),
    AWEl('div',{className:'om-quick-actions'},[['requests','Payment Requests'],['history','Deposit / Withdrawal History'],['transactions','User Transactions'],['owner-gateway','Telebirr / CBE'],['owner-funding','Admin Credit'],['owner-permissions','Manage Permissions'],['owner-activity','Management History']].map(([id,label])=>AWEl('button',{key:id,type:'button',onClick:()=>navigate(id)},label))),
    AWEl(AWTable,{name:'Pending Requests',columns:[AWColumn('type','Type',r=>r.type,{required:true}),AWColumn('count','Requests',r=>r.count),AWColumn('amount','Amount (ETB)',r=>AWMoney(r.amount_minor||'0'))],rows:d.pending,compact:true,onOpen:r=>navigate(r.type==='deposit'?'owner-gateway':'requests')}),

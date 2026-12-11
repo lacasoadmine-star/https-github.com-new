@@ -1,5 +1,5 @@
 export function installManagementBoundary(previous,{fetcher=fetch}={}){
- const read=new Set(['/api/owner/directory','/api/owner/summary','/api/owner/payment-history','/api/owner/audit']);
+ const read=new Set(['/api/owner/directory','/api/owner/summary','/api/owner/payment-history','/api/owner/audit','/api/owner/transactions','/api/owner/performance','/api/owner/payment-records']);
  const origins=new Set(['https://agentsystem.superwinn.net','https://agent.superwinn.net','https://superwin-agent.apdiy61.workers.dev']);
  const error=(message,status)=>Response.json({error:message},{status,headers:{'cache-control':'private, no-store'}});
  return {...previous,async fetch(request,env,ctx){

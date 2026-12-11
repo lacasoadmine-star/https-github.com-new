@@ -1,8 +1,9 @@
 // Additive management API. No schema installation, wallet or game writes.
 import {createHash,createHmac} from 'node:crypto';
 import {readBody} from './contract.mjs';
+import {OWNER_REPORT_PATHS,readOwnerReport,PLAYER_PAYMENTS} from './owner-reports.mjs';
 import {WINNERS_SQL,periodStart} from './winners.mjs';
-const readPaths=new Set(['/api/owner/directory','/api/owner/summary','/api/owner/payment-history','/api/owner/audit']);
+const readPaths=new Set(['/api/owner/directory','/api/owner/summary','/api/owner/payment-history','/api/owner/audit',...OWNER_REPORT_PATHS]);
 const origins=new Set(['https://agentsystem.superwinn.net','https://agent.superwinn.net','https://superwin-agent.apdiy61.workers.dev']);
 const tiers=new Set(['agent','sub_agent','super_agent','master_agent']);
 const fail=(code,status=400)=>{throw Object.assign(Error(code),{code,status});};
@@ -28,14 +29,15 @@ export function createOwnerManagement({pool,env=process.env,now=Date.now,onError
     if(!env.CSA_SECRET)fail('MANAGEMENT_UNAVAILABLE',503);
    }
    const allowed=read?url.pathname.endsWith('/directory')?['role','q','after','user_id']:url.pathname.endsWith('/summary')?['period']:url.pathname.endsWith('/payment-history')?['user_id']:['after']:[];
-   if([...url.searchParams.keys()].some(k=>!allowed.includes(k)||url.searchParams.getAll(k).length!==1))fail('INVALID_FILTER');
+   if(!OWNER_REPORT_PATHS.includes(url.pathname)&&[...url.searchParams.keys()].some(k=>!allowed.includes(k)||url.searchParams.getAll(k).length!==1))fail('INVALID_FILTER');
    c=await pool.connect();await c.query(read?'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY':'BEGIN');
    await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='3500ms'; SET LOCAL lock_timeout='750ms'");
    const auth=await c.query('SELECT u.id,u.role,u.status FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id WHERE s.token=ANY($1::text[]) AND s.expires>$2'+(write?' FOR SHARE OF s,u':''),[[token,hash(token)],now()]);
    if(auth.rowCount!==1)fail('LOGIN_REQUIRED',401);const actor=auth.rows[0];
    if(actor.role!=='owner'||actor.status!=='active')fail('OWNER_ACCESS_REQUIRED',403);
    let result;
-   if(write){
+   if(OWNER_REPORT_PATHS.includes(url.pathname)){result=await readOwnerReport(c,url,now());}
+   else if(write){
     const fingerprint=createHmac('sha256',env.CSA_SECRET).update('owner-access-v1\n'+JSON.stringify(body)).digest('hex');
     await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['owner-access:'+actor.id+':'+body.request_id]);
     const old=(await c.query("SELECT details FROM sw_rebuild.audit WHERE actor=$1 AND event='owner_access_change' AND details->>'request_id'=$2 ORDER BY id DESC LIMIT 2",[actor.id,body.request_id])).rows;
@@ -63,8 +65,8 @@ export function createOwnerManagement({pool,env=process.env,now=Date.now,onError
     const counts=(await c.query("SELECT count(*) FILTER(WHERE role IN('agent','cashier'))::int agents,count(*) FILTER(WHERE role='player')::int players,count(*) FILTER(WHERE role='player' AND created_at>now()-interval '1 day')::int new_players FROM sw_rebuild.users")).rows[0];
     result={accounts:rows.rows.slice(0,100),counts,next:rows.rowCount>100?rows.rows[99].public_id:null};
    }else if(url.pathname.endsWith('/summary')){
-    const period=url.searchParams.get('period')||'day';if(!['day','month'].includes(period))fail('INVALID_PERIOD');
-    const at=now(),from=periodStart(period,at),to=new Date(at);
+    const period=url.searchParams.get('period')||'day';if(!['day','month','all'].includes(period))fail('INVALID_PERIOD');
+    const at=now(),from=period==='all'?new Date(0):periodStart(period,at),to=new Date(at);
     const counts=(await c.query(`SELECT count(*) FILTER(WHERE role='player')::int players,count(*) FILTER(WHERE role IN('agent','cashier'))::int agents,
      count(*) FILTER(WHERE role='player' AND created_at>=$1)::int new_players,
      count(*) FILTER(WHERE role='player' AND status='blocked')::int blocked_players,
@@ -78,7 +80,8 @@ export function createOwnerManagement({pool,env=process.env,now=Date.now,onError
     const pending=(await c.query("SELECT 'withdrawal' type,count(*)::text count,sum(amount)::text amount_minor FROM sw_rebuild.withdrawals WHERE status='pending' UNION ALL SELECT 'deposit',count(*)::text,sum(amount)::text FROM sw_rebuild.deposits WHERE status='pending' AND (review_state IS NULL OR review_state<>'REJECTED')")).rows;
     await c.query('SET LOCAL join_collapse_limit=1');
     const winners=env.CSA_KEY_ID?(await c.query(WINNERS_SQL,[env.CSA_KEY_ID,from,to])).rows:[];
-    result={currency:'ETB',period,as_of:to.toISOString(),from:from.toISOString(),counts,activity,activity_window_days:30,recent_window_minutes:5,payments,pending,winners};
+    const paymentTotals=(await c.query(`WITH p AS (${PLAYER_PAYMENTS}) SELECT count(*) FILTER(WHERE direction='deposit')::text deposit_count,coalesce(sum(amount) FILTER(WHERE direction='deposit'),0)::text deposit_amount,count(*) FILTER(WHERE direction='withdrawal')::text withdrawal_count,coalesce(sum(amount) FILTER(WHERE direction='withdrawal'),0)::text withdrawal_amount FROM p WHERE created_at>=$1 AND created_at<=$2`,[from,to])).rows[0];
+    result={payment_totals:paymentTotals,currency:'ETB',period,as_of:to.toISOString(),from:from.toISOString(),counts,activity,activity_window_days:30,recent_window_minutes:5,payments,pending,winners};
    }else if(url.pathname.endsWith('/payment-history')){
     const uid=url.searchParams.get('user_id')||'';if(uid.length>128)fail('INVALID_HISTORY_FILTER');
     const deposits=(await c.query(`SELECT t.id,t.amount::text,t.created_at,t.notes,r.public_id::text player_external_id,r.username player_username,r.id user_id,a.username agent_username,a.address,p.value->>'address' payment_address

@@ -15,7 +15,7 @@ async def main():
    try:
     for role in ['guest','agent','owner']:
      for width in [320,390,430,1280]:
-      context=await browser.new_context(viewport={'width':width,'height':900})
+      context=await browser.new_context(viewport={'width':width,'height':900},is_mobile=width<700,has_touch=width<700)
       page=await context.new_page();page.set_default_timeout(10000);errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
       async def network(route):
        if route.request.url.startswith(origin+'/'):await route.continue_()
@@ -33,7 +33,7 @@ async def main():
        count=await page.locator('[data-management]').count()
        assert count>0 if role=='owner'else count==0
        await page.locator('.aw-drawer-close'if width<700 else '[aria-label="Collapse navigation"]').click()
-      views=['login']if role=='guest'else(['agents','payment-reviews','bet-history','requests']if role=='agent'else['agents','players','owner-center','owner-overview','owner-gateway','owner-audit','owner-activity','owner-accounts','owner-permissions','payment-reviews','bet-history','requests'])
+      views=['login']if role=='guest'else(['agents','payment-reviews','bet-history','requests']if role=='agent'else['agents','players','owner-center','owner-overview','owner-gateway','owner-audit','owner-activity','owner-accounts','owner-permissions','payment-reviews','bet-history','requests','history','transactions','performance'])
       for view in views:
        if view!='login':
         await page.evaluate('(view)=>location.hash="page="+view',view)
@@ -43,9 +43,27 @@ async def main():
        assert metrics['workspaces']==(0 if role=='guest'else 1)
        assert not errors,(role,width,view,errors)
        results.append({'role':role,'width':width,'view':view,**metrics,'pageErrors':list(errors)})
-       if width==390 and view in ['login','agents','owner-overview','owner-gateway','payment-reviews','owner-permissions']:
+       if width==390 and view in ['login','agents','owner-overview','owner-gateway','payment-reviews','owner-permissions','history','transactions','performance']:
         destination=Path(os.environ.get('SUPERWIN_CORE_SCREENSHOT_DIR','/tmp/superwin-core-browser'))
         destination.mkdir(parents=True,exist_ok=True);await page.screenshot(path=str(destination/(role+'-'+view+'.png')),full_page=True)
+      if role=='owner':
+       await page.evaluate('location.hash="page=transactions"')
+       await page.get_by_role('button',name='Totals',exact=True).click()
+       await page.get_by_text('631.00',exact=True).wait_for()
+       await page.get_by_role('button',name='Date range',exact=True).click()
+       await page.get_by_role('dialog',name='Date range').wait_for()
+       await page.get_by_role('button',name='OK',exact=True).click()
+       await page.get_by_role('button',name='Open fixture-transfer',exact=True).click()
+       await page.get_by_text('View Transaction',exact=True).wait_for()
+       await page.get_by_text('30.00',exact=False).wait_for()
+       await page.get_by_role('dialog',name='View Transaction').get_by_role('button',name='Close',exact=True).click()
+       await page.get_by_role('dialog',name='View Transaction').wait_for(state='hidden')
+       await page.evaluate('location.hash="page=history"')
+       await page.get_by_role('button',name='Open fixture-payment',exact=True).click()
+       await page.get_by_text('Full View',exact=True).wait_for()
+       await page.get_by_role('tab',name='EPOS Info',exact=True).click()
+       await page.get_by_text('Fixture address',exact=True).wait_for()
+       assert not errors,(width,errors)
       await context.close()
    finally:await browser.close()
   assert not external,{'unexpectedExternalRequests':external}

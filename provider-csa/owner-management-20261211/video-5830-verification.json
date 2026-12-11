@@ -1,0 +1,48 @@
+{
+  "reference": "1000005830.mp4",
+  "durationSeconds": 83.500533,
+  "observed": {
+    "0-26": "History Deposit/Withdrawal, eye opens bottom Full View, Details / EPOS Info, real IDs/status/operator/times/notes",
+    "28-48": "User Transactions, calendar range and presets, collapsible Total Deposit/Withdrawals, transaction filters, participant balance detail",
+    "50-70": "Performance Agent/Player, count and amount totals, Full View Details/Additional",
+    "72-83": "Product account preview and Player search"
+  },
+  "changes": [
+    "Owner reports aggregate complete canonical data before pagination",
+    "Owner transaction default is financial transfers, excluding the game stream; filters can select original kinds",
+    "History returns a single row per canonical request or EPOS transfer",
+    "Completed Player totals exclude pending/rejected requests, administrative credit and game movements",
+    "Owner performance includes all registered accounts and real first deposit counts",
+    "All-time period and registration totals visible in Owner Overview and directory"
+  ],
+  "validation": {
+    "postgresAndUI": 40,
+    "browser": {
+      "views": 80,
+      "widths": [
+        320,
+        390,
+        430,
+        1280
+      ],
+      "interactionChecks": [
+        "date calendar opens/applies",
+        "transaction participant detail opens/closes",
+        "History Full View EPOS Info opens"
+      ],
+      "unexpectedExternalRequests": 0,
+      "writes": 0
+    },
+    "productionFinancialWrites": 0,
+    "actualWorkerRuntime": 1,
+    "sortedReportPostgresChecks": 9
+  },
+  "publication": {
+    "status": "APPROVED_PUBLICATION_IN_PROGRESS",
+    "codeCommit": "7e929d4",
+    "githubCreateTree": "Rejected twice by automatic approval review; explicit approval question pending",
+    "liveChanged": false,
+    "repository": "lacasoadmine-star/https-github.com-new",
+    "approval": "User explicitly approved public GitHub publication and live update after the visibility consequence was explained."
+  }
+}

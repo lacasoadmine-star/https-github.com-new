@@ -1,3 +1,13 @@
+# New video reporting continuation — 11 December 2026
+
+User supplied 1000005830.mp4 and requested complete real deposit/withdrawal and registration counts with its exact History, User Transactions and Performance tap flows. Authenticated Lacaso Owner is now available in Cloud Browser. Before this update, the live transaction page was dominated by 500 latest game movements and calculated only their sum.
+
+New Owner-only READ ONLY reports paginate all matching records and aggregate before pagination. Financial transfers are the default transaction list; game movements remain selectable using existing kinds. Complete Player payment totals exclude administrative credit, pending/rejected holds and duplicate bank requests. History uses canonical request/transfer IDs, correct operator and timestamps, one row per payment. Performance includes every account, direct registrations, first deposits and completed counts/amounts. Date calendar and presets reuse the video-matched picker. Native transaction detail and all financial mutations stay untouched.
+
+Validation: 40 PostgreSQL/UI checks, 80 Chromium layouts with transaction/calendar/EPOS interactions, and actual workerd bridge regression. Video observations: video-5830-verification.json. The user explicitly approved public GitHub publication and live deployment in the next message: “Haa waan ognaladay”. Publication/readback is now in progress. GitHub create_tree was rejected twice by automatic approval review, including after verifying repository ownership, admin/push rights, existing local remote and Railway source, and a credential-pattern scan. Do not bypass via another tool or split payload. The public repository destination lacasoadmine-star/https-github.com-new and visibility consequence were named in the approval question and accepted by the user. No new source was pushed and neither Railway nor Cloudflare was changed in this continuation. Local code commit: 7e929d4. Existing live source pins remain those below. Do not treat earlier publication below as the new report source pin.
+
+---
+
 # Additive Owner and Agent management — 11 December 2026
 
 The user authorizes publication of additional management in the existing Lacaso Owner dashboard. Visual references are only the two supplied videos (132.76s and24.36s) and two screenshots. No other video or reference site was used. Preserve the current Player/game services, identities, money, histories, login and original payment handlers.
