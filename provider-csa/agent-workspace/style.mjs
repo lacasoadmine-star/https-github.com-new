@@ -1,3 +1,4 @@
+import {managementCss} from '../owner-management-20261211/style.mjs';
 import {ownerControlCss} from './owner-controls-style.mjs';
 import {liveReferenceFontFaceCss} from './reference-assets.mjs';
 import {accountConfigLiveCss} from './account-config-live-helpers.mjs';
@@ -229,4 +230,4 @@ body:has(.aw-app .sw-staff-sheet[open]){overflow:hidden;overscroll-behavior:none
  .aw-rail nav .aw-rail-group.selected[aria-label=Players]{background:#242331}
  .aw-filter-badge{display:grid;place-items:center;top:-3px;right:-2px;min-width:16px;height:16px;line-height:16px}
 }
-` + mobileParityCss + loginPresentationCss + ownerControlCss + coreOwnerCss).replaceAll(/(?<!AgentReference)Roboto/g,'AgentReferenceRoboto');
+` + mobileParityCss + loginPresentationCss + ownerControlCss + coreOwnerCss + managementCss).replaceAll(/(?<!AgentReference)Roboto/g,'AgentReferenceRoboto');

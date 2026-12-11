@@ -1,4 +1,16 @@
-# Current user-directed03:00AM restoration — 10 December 2026
+# Current additive Owner management continuation — 11 December 2026
+
+The latest user explicitly resumes the two-video Owner/Agent management task and authorizes additive publication. This supersedes the older code-restoration-only restriction below for this scope. Authoritative records: provider-csa/owner-management-20261211/HANDOFF.md, publication.json, verification.json and PR66. Preserve existing Player/provider games, login, ETB wallets, ledger and original payment handlers.
+
+Wallet dd168976-5def-4c65-84c6-ab4741903b10 is SUCCESS at pinned59993177649b58dd196c58a3ace7a3f65d6678da; its previous start/build/deploy configuration is exact. Agent10831c9c9ca-0476-44b9-bdbd-4dcb132179a9 is100% throughf3f23422-3459-41ba-bff9-0c24d9dceeeb atcddda5a07d92226aa21ec817bac432995c37f6e9. All47module hashes and four bindings/runtime were verified;36active104 modules remain exact,7are changed and4are new. Player510321de30c and Providerb1901f7f remain unchanged by this task. Never apply staged deletionc6a932e7, reset customer data, replay uncertain payments or redeploy an older checkout over these pins.
+
+Live Agent validation found and fixed two transport defects: preserve original client headers in the identity subrequest; use redirect:manual with explicit3xx rejection at the original2026-10-17 Worker compatibility date. Do not reintroduce redirect:error without runtime support. Five focused checks and an actual workerd regression cover this. The retained core Owner bridge received the same redirect correction. Live Agent History, Full View, EPOS Info and Payment Requests work. Payment Reviews reaches the original backend and correctly denies an Agent without delegated payment grants.
+
+Authenticated Lacaso Owner inspection remains pending: the current Cloud Browser is signed in as an Agent. Request user account switching through the browser; do not promote/impersonate that Agent, extract sessions, or create production financial test records. No production money/account write or Telegram message was issued. Existing55P03,BALANCE_QUEUE_TIMEOUT and expired-session refusals appear both before and after publication; do not claim uninterrupted error-free monetary traffic or pixel-exact parity. Keep the original tests distinct from authenticated live evidence. Historical notes follow.
+
+---
+
+# Historical user-directed03:00AM restoration — 10 December 2026
 
 The latest user explicitly withdraws all later updates and requests the exact working code/settings from03:00AM Addis Ababa Dec10, cutoff2026-12-10T00:00:00Z. Git baseline e17087ccd3cd09f3480d2c39d185a4cd4c3b7bfe was committed23:54:14UTC and is the last ancestor beforecutoff. All tracked application/workflow source is restored to that tree. Only this restoration record is new. Do not redeploy withdrawn payment-scope or launch-recovery code or add features/tests without a new user instruction. Preserve later legitimate customer accounts, balances, ledger and transactions; this is a code/settings rollback, not a database rewind.
 

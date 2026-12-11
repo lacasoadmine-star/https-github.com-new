@@ -14,6 +14,7 @@ import {createFairBalanceQueue} from './fair-balance-queue.mjs';
 import {warmBalancePool} from './warm-balance-pool.mjs';
 import {auditWithdrawalLedger} from './withdrawal-ledger-audit.mjs';
 import {createOwnerAccounts} from './owner-accounts.mjs';
+import {createOwnerManagement} from './owner-management.mjs';
 import {CALLBACK_PATH} from './contract.mjs';
 import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
 import {createCallbackAffinity,createPlaySessionAdmission,withActivePlayRenewal} from './play-session-scope.mjs';
@@ -26,6 +27,7 @@ const winnersPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,c
 const winners=createWinnersReader({pool:winnersPool});
 const fundingPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:3,connectionTimeoutMillis:2000,idleTimeoutMillis:1000});
 const ownerFunding=createOwnerFunding({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const ownerManagement=createOwnerManagement({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const ownerAccounts=createOwnerAccounts({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:6,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
@@ -82,7 +84,7 @@ const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request
  const path=new URL(request.url).pathname;
  if(path===CALLBACK_PATH)return app.fetch(request);
  if(path==='/api/csa/play-session')return playSession(request);
- return await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
+ return await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
 }},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;}}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{

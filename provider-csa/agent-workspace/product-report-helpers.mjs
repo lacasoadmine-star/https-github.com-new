@@ -132,7 +132,7 @@ export function AWProductReport({user,accounts=[],operations={},loading=false,on
 
 export function AWPerformanceDetail({row,scope='agents',onClose}) {
   const [tab,setTab]=m.useState('Details');
-  const detail=[...AWReportAccountDetails(row,scope),['Player Signups',AWText(row.signups)],['FTD Count',AWText(row.ftd_count)],['Deposit Count',AWText(row.deposit_count)],['Withdraw Count',AWText(row.withdrawal_count)]];
+  const detail=[...AWReportAccountDetails(row,scope),['Player Signups',AWText(row.signups)],['FTD Count',AWText(row.ftd_count)],['Deposit Count',AWText(row.deposit_count)],['Withdraw Count',AWText(row.withdrawal_count)],['Deposit Amount',AWMoney(row.deposit_amount)],['Withdrawal Amount',AWMoney(row.withdrawal_amount)],['Net Deposit Amount',row.deposit_amount!=null&&row.withdrawal_amount!=null?AWMoney(BigInt(row.deposit_amount)-BigInt(row.withdrawal_amount)):'—']];
   const additional=[['Currency',AWText(row.currency)],['Player Signups',AWText(row.signups)],['Deposit Count',AWText(row.deposit_count)],['Deposit Amount',AWMoney(row.deposit_amount)],['Withdraw Count',AWText(row.withdrawal_count)],['Withdraw Amount',AWMoney(row.withdrawal_amount)]];
   return AWEl(SWStaffSheet,{title:'Full View',onClose},AWEl('div',{className:'aw-report-detail aw-performance-detail'},
     AWEl(SRTabs,{label:'Performance report details',items:[['Details','Details'],['Additional','Additional']],value:tab,onChange:setTab}),AWEl(SRFields,{grid:tab==='Additional',rows:tab==='Additional'?additional:detail})));
