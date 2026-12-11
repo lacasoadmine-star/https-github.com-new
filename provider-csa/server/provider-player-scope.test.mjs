@@ -9,7 +9,7 @@ if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(connect
 }
 
 test('provider Player scope remains stable across browser changes and attributes only the matching game',async t=>{
-  const pool=new pg.Pool({connectionString,max:2});
+  const pool=new pg.Pool({connectionString,max:4});
   const sql=STABLE_PLAYER_SCOPE_SQL.replaceAll('sw_csa','qa_provider_scope').replaceAll('sw_rebuild','qa_provider_native');
   const read=game=>pool.query(sql,['account','stable-a','ETB',game]);
   try{
@@ -43,6 +43,54 @@ test('provider Player scope remains stable across browser changes and attributes
       assert.equal(rows[0].play_id,null);
       assert.equal((await read('58059')).rows[0].play_id,'grant-a');
       assert.equal((await read(null)).rows[0].play_id,'grant-a');
+    });
+    await t.test('a locked browser grant cannot stop a signed callback resolving its durable Player',async()=>{
+      const browser=await pool.connect(),callback=await pool.connect();
+      try{
+        await browser.query('BEGIN');
+        await browser.query("SELECT id FROM qa_provider_scope.play_sessions WHERE id='grant-a' FOR UPDATE");
+        await callback.query("BEGIN;SET LOCAL lock_timeout='150ms';SET LOCAL statement_timeout='1000ms'");
+        const result=await callback.query(sql,['account','stable-a','ETB','58059']);
+        assert.equal(result.rowCount,1);
+        assert.equal(result.rows[0].user_id,'a');
+        assert.equal(result.rows[0].play_id,'grant-a');
+        // Unrelated Players use their own mapping while the browser row is held.
+        assert.equal((await read('58069')).rows[0].user_id,'a');
+        const other=await pool.query(sql,['account','stable-b','ETB','58069']);
+        assert.equal(other.rows[0].user_id,'b');
+      }finally{
+        await callback.query('ROLLBACK');await browser.query('ROLLBACK');
+        callback.release();browser.release();
+      }
+    });
+    await t.test('an in-flight callback does not lock browser heartbeat or game-close metadata',async()=>{
+      const callback=await pool.connect(),browser=await pool.connect();
+      try{
+        await callback.query('BEGIN');
+        assert.equal((await callback.query(sql,['account','stable-a','ETB','58059'])).rows[0].user_id,'a');
+        await browser.query("BEGIN;SET LOCAL lock_timeout='150ms';SET LOCAL statement_timeout='1000ms'");
+        const result=await browser.query("UPDATE qa_provider_scope.play_sessions SET expires=expires+60000 WHERE id='grant-a' RETURNING id");
+        assert.equal(result.rowCount,1);
+      }finally{
+        await browser.query('ROLLBACK');await callback.query('ROLLBACK');
+        browser.release();callback.release();
+      }
+    });
+    await t.test('account suspension and provider mapping changes still serialize against financial authorization',async()=>{
+      const callback=await pool.connect(),admin=await pool.connect();
+      try{
+        await callback.query('BEGIN');
+        await callback.query(sql,['account','stable-a','ETB','58059']);
+        for(const update of ["UPDATE qa_provider_native.users SET status='blocked' WHERE id='a'",
+          "UPDATE qa_provider_scope.players SET enabled=false WHERE player_id='stable-a'"]){
+          await admin.query("BEGIN;SET LOCAL lock_timeout='100ms'");
+          await assert.rejects(admin.query(update),error=>error.code==='55P03');
+          await admin.query('ROLLBACK');
+        }
+      }finally{
+        await admin.query('ROLLBACK');await callback.query('ROLLBACK');
+        admin.release();callback.release();
+      }
     });
     await t.test('closing a browser grant retains the provider mapping',async()=>{
       await pool.query("UPDATE qa_provider_scope.play_sessions SET state='ended',expires=0 WHERE id='grant-a'");

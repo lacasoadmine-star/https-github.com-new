@@ -4,6 +4,10 @@ const privateWalletHash = '52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24
 
 // Provider signatures authorize wallet callbacks against the durable account.
 // A matching browser grant supplies attribution when it is still active.
+// Read that optional attribution from the committed snapshot. Locking it for
+// the entire financial transaction blocks heartbeat/open/end, and those browser
+// operations can in turn block callbacks. The authoritative Player and account
+// rows remain SHARE locked below, including suspension and mapping changes.
 export const STABLE_PLAYER_SCOPE_SQL = `
  SELECT p.user_id,p.enabled,u.role,u.status,p.player_id,
         play.id AS play_id,play.auth_hash,play.game_id,play.state,play.expires
@@ -15,7 +19,6 @@ export const STABLE_PLAYER_SCOPE_SQL = `
   WHERE l.account_id=p.account_id AND l.user_id=p.user_id
     AND l.player_id=p.player_id AND l.currency=p.currency AND l.state='active'
     AND ($4::text IS NULL OR l.game_id=$4)
-  FOR SHARE OF l
  ) play ON true
  WHERE p.account_id=$1 AND p.player_id=$2 AND p.currency=$3
  FOR SHARE OF p,u`;
