@@ -248,3 +248,31 @@ test('the dashboard and public catalogue use only current ETB games',async()=>{
   assert.deepEqual((await read('/api/csa/lobby?q=definitely-retired')).games,[]);
  }finally{await f.runtime.dispose();}
 });
+
+test('provider launches keep the same account ID across games and logins, with a new private grant per launch',async()=>{
+ const same='zplay_'+'2'.repeat(48),other='zplay_'+'3'.repeat(48);
+ const f=await playFixture({
+  extraGames:[{game_id:'fixture-two',name:'Second fixture',studio:'smartsoft',category:'slots',images:{}}],
+  accountIdentity:login=>login==='c'.repeat(64)?other:same,
+ });
+ try{
+  for(const [game,token] of [['fixture','a'],['fixture-two','b'],['fixture','c']]){
+   const r=await f.runtime.dispatchFetch(origin+'/games/csa_'+game,{method:'POST',redirect:'manual',
+    headers:{origin,cookie:'sw_session='+token.repeat(64),'content-type':'application/x-www-form-urlencoded'},body:'mode=real'});
+   assert.equal(r.status,303);
+   assert.equal(new URL(r.headers.get('location')).pathname,'/games/csa_'+game);
+   assert.doesNotMatch(r.headers.get('location'),/zplay_|nw_s_/);
+  }
+  assert.deepEqual(f.launches.map(p=>p.player_id),[same,same,other]);
+  assert.equal(new Set(f.launches.map(p=>new URL(p.return_url).searchParams.get('id'))).size,3);
+ }finally{await f.runtime.dispose();}
+});
+
+test('the dashboard no longer serves the removed internal activity report',async()=>{
+ const f=await playFixture();
+ try{
+  const r=await f.runtime.dispatchFetch(origin+'/api/csa/activity?period=day',{headers:{cookie:auth}});
+  assert.equal(r.status,404);
+  assert.deepEqual(await r.json(),{error:'NOT_FOUND'});
+ }finally{await f.runtime.dispose();}
+});
