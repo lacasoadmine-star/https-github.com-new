@@ -1,3 +1,17 @@
+# Current LIVE provider wallet callbacks — 11 December 2026, Addis Ababa
+
+Wallet deployment 2b5d13d7-ff92-42a3-ad7b-da0c37ff068a is SUCCESS, pinned to e586ece1c5b38a9377dc206d7ffb26d69b868c7b. Source builds on PR68 with the completed free-row admission probe in PR69. Exact record: provider-csa/server/evidence/callback-publication-20261211.json; contract: provider-csa/server/CALLBACK-CONTRACT-20261211.md. Documentation commits after this pin do not deploy automatically.
+
+The owner asked for the existing debit/credit/balance minor-unit contract inside the server, with no example JSON or operational text on dashboards. Callback-only fair lanes admit one movement per canonical Player over sixteen movement connections, independently of sixteen balance connections; capacity waiting itself has no queue-full/timeout refusal. Each independently verified retry may share only pending equivalent work. Original raw signed bytes, financial SQL, immutable journal, current-balance accepted replays, free-spin/jackpot credits, grants and all portal assets remain intact. Never relabel a refused insufficient-funds debit as successful. Lock acquisition always makes one nonblocking attempt even after its admission waiting budget expires; money/commit work is never automatically retried.
+
+CI48837275141 passed on the deployed source. Local86 PostgreSQL/HTTP financial checks,9 backend checks, three frontend builds and wallet TypeScript pass. A real queued callback waits6700ms and returnsOK in6742ms with one balanced transfer. Separate1000-Player/5000-callback test: HTTP200 throughout, p99 5942ms/max6210ms, ledger netzero. These are isolated component tests, not arbitrary-traffic/private-production load guarantees.
+
+Live17:33:26–17:36:07UTC:3985 wallet callbacks allHTTP200; HTTP200 does not imply every application result wasOK. First two complete timing buckets show debit max3244ms then972ms, credit2712ms then442ms and balance1835ms then985ms. One genuine55P03 and original PLAY_SESSION_EXPIRED refusals remained visible. Do not claim every live operation is error-free or suppress real failures. The single unsigned read-only balance probe correctly returned HTTP200 ERROR/INVALID_SIGNATURE. Browser sees one canonical Player dashboard and no callback examples. The existing Agent User Transactions read returnedHTTP500 (native57014 timeout observed); it was not changed or certified fixed by this backend-only release.
+
+All build/start/deploy/networking settings and variable names were read back unchanged. Startup verifies the original private financial SHA52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed and isolated QA; no production test funds or accounts were created. Do not replace private loaders/source parts, publish old public runtime snapshots, apply staged deletionc6a932e7, restart Postgres or deploy an older source over this pin. No Player, Agent, Provider Worker or route was published by this task. Later legitimate financial records must be preserved. Historical notes follow.
+
+---
+
 # Current additive Owner management continuation — 11 December 2026
 
 The latest user explicitly resumes the two-video Owner/Agent management task and authorizes additive publication. This supersedes the older code-restoration-only restriction below for this scope. Authoritative records: provider-csa/owner-management-20261211/HANDOFF.md, publication.json, verification.json and PR66. Preserve existing Player/provider games, login, ETB wallets, ledger and original payment handlers.

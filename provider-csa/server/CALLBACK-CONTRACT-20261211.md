@@ -30,18 +30,26 @@ The callback's pre-money admission budget is 6500 ms rather than 5000 ms, leavin
 room for commit/response before the provider deadline while avoiding an early
 refusal of an otherwise-ready request.
 
-Validation: 83 PostgreSQL/HTTP/financial checks and 9 isolated backend checks passed; TypeScript and wallet
+After a long admission wait, lock acquisition always makes one nonblocking
+attempt. An expired waiting budget alone can no longer reject an otherwise-free
+wallet. A genuinely busy row still releases the partial lock set and respects
+the existing lock budget. No transfer, journal or uncertain commit is retried.
+An actual HTTP/PostgreSQL regression waits 6700 ms in admission, then obtains
+the free original rows, returns OK in 6742 ms and posts one balanced transfer.
+
+Validation: 86 PostgreSQL/HTTP/financial checks and 9 isolated backend checks passed; TypeScript and wallet
 build passed; all three frontend builds passed. Generated public wallet build
 outputs were restored to the deployed baseline, because production retains its
 original private runtime and exact hash guard. The runtime changes are confined
-to `node-host.mjs`, its new callback queue, the existing admission wrapper and
-the Docker copy of the new module. No financial SQL or private runtime is changed.
+to `node-host.mjs`, its new callback queue, the existing admission wrapper,
+the nonblocking lock probe and the Docker copy of the new module. No financial
+SQL or private runtime is changed.
 
 The isolated mixed-load test used 1000 synthetic Players and 5000 real HTTP
-callbacks. All responses were HTTP 200, p99 4956 ms, maximum 5287 ms; the complete
-multi-stage arrival batch took 9615 ms. All 2000 unique nonzero movements
+callbacks. All responses were HTTP 200, p99 5942 ms, maximum 6210 ms; the complete
+multi-stage arrival batch took 11622 ms. All 2000 unique nonzero movements
 posted once; every transfer had two balanced ledger legs. With 160 movements
-waiting for one locked Player, an unrelated Player completed in 107 ms. Queue
+waiting for one locked Player, an unrelated Player completed in 159 ms. Queue
 capacity refusals and ledger imbalance were zero. Evidence:
 `evidence/callback-contract-20261211.json`.
 

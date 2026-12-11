@@ -13,13 +13,16 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{waitM
  if(!Array.isArray(ids)||ids.length<1||ids.length>2||ids.some(id=>typeof id!=='string'||!id))return nativeQuery.call(client,statement,...args);
  const required=new Set(ids).size,deadline=Math.min(now()+waitMs,deadlineAt);
  const timedOut=()=>Object.assign(Error('WALLET_LOCK_WAIT_TIMEOUT'),{code:'55P03'});
- if(now()>=deadline)throw timedOut();
  const locked=typeof statement==='string'?WALLET_LOCK_SQL+' SKIP LOCKED':{...statement,text:WALLET_LOCK_SQL+' SKIP LOCKED'};
  if(typeof locked==='object')delete locked.name;
  const query=(text,params)=>nativeQuery.call(client,text,params);
  await query('SAVEPOINT '+savepoint);
- let existsChecked=false,noted=false,retryDelay=8;
- while(now()<deadline){
+ // A callback can spend its waiting budget in admission while these rows are
+ // free. Always make one nonblocking attempt; only actual lock contention may
+ // exhaust the budget. This never replays a transfer or journal statement.
+ let existsChecked=false,noted=false,retryDelay=8,firstAttempt=true;
+ while(firstAttempt||now()<deadline){
+  firstAttempt=false;
   let result;
   try{result=await nativeQuery.call(client,locked,...args);}
   catch(error){await query('ROLLBACK TO SAVEPOINT '+savepoint);await query('RELEASE SAVEPOINT '+savepoint);throw error;}

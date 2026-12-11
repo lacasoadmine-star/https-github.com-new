@@ -1,0 +1,184 @@
+{
+  "sourceCommit": "e586ece1c5b38a9377dc206d7ffb26d69b868c7b",
+  "service": "superwin-csa-wallet-runtime",
+  "deploymentId": "2b5d13d7-ff92-42a3-ad7b-da0c37ff068a",
+  "deploymentStatus": "SUCCESS",
+  "previousSourceCommit": "3cca8a8e90c91effa560f4968c7a87b8cc9cce6b",
+  "ci": {
+    "id": 48837275141,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "configurationRetained": {
+    "build": true,
+    "startAndDeploy": true,
+    "networking": true,
+    "variableNames": true,
+    "privateFinancialSha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+    "unrelatedStagedPatchNotApplied": true
+  },
+  "liveHttpSample": {
+    "from": "2026-12-11T17:33:26Z",
+    "to": "2026-12-11T17:36:07.627Z",
+    "callbackRequests": 3985,
+    "status200": 3985,
+    "applicationOkNotImpliedByHttp200": true
+  },
+  "timings": [
+    {
+      "at": "2026-12-11 17:35:26.262",
+      "event": "csa_signed_callback_timing",
+      "kind": "credit",
+      "count": 51,
+      "p50UpperMs": 50,
+      "p95UpperMs": 250,
+      "maxMs": 442
+    },
+    {
+      "at": "2026-12-11 17:35:26.262",
+      "event": "csa_signed_callback_timing",
+      "kind": "debit",
+      "count": 470,
+      "p50UpperMs": 50,
+      "p95UpperMs": 250,
+      "maxMs": 972
+    },
+    {
+      "at": "2026-12-11 17:35:26.259",
+      "event": "csa_signed_callback_timing",
+      "kind": "balance",
+      "count": 995,
+      "p50UpperMs": 25,
+      "p95UpperMs": 100,
+      "maxMs": 985
+    },
+    {
+      "at": "2026-12-11 17:34:26.261",
+      "event": "csa_signed_callback_timing",
+      "kind": "credit",
+      "count": 46,
+      "p50UpperMs": 100,
+      "p95UpperMs": 2000,
+      "maxMs": 2712
+    },
+    {
+      "at": "2026-12-11 17:34:26.261",
+      "event": "csa_signed_callback_timing",
+      "kind": "debit",
+      "count": 421,
+      "p50UpperMs": 100,
+      "p95UpperMs": 2000,
+      "maxMs": 3244
+    },
+    {
+      "at": "2026-12-11 17:34:26.259",
+      "event": "csa_signed_callback_timing",
+      "kind": "balance",
+      "count": 922,
+      "p50UpperMs": 25,
+      "p95UpperMs": 1000,
+      "maxMs": 1835
+    }
+  ],
+  "failures": [
+    {
+      "at": "2026-12-11 17:35:33.113",
+      "code": "INVALID_SIGNATURE"
+    },
+    {
+      "at": "2026-12-11 17:35:25.154",
+      "code": "PLAY_SESSION_EXPIRED"
+    },
+    {
+      "at": "2026-12-11 17:34:53.607",
+      "code": "PLAY_SESSION_EXPIRED"
+    },
+    {
+      "at": "2026-12-11 17:34:53.059",
+      "code": "PLAY_SESSION_EXPIRED"
+    },
+    {
+      "at": "2026-12-11 17:34:49.086",
+      "code": "PLAY_SESSION_EXPIRED"
+    },
+    {
+      "at": "2026-12-11 17:34:20.317",
+      "code": "PLAY_SESSION_EXPIRED"
+    },
+    {
+      "at": "2026-12-11 17:34:19.633",
+      "code": "PLAY_SESSION_EXPIRED"
+    },
+    {
+      "at": "2026-12-11 17:34:10.629",
+      "code": "55P03"
+    }
+  ],
+  "guards": [
+    {
+      "at": "2026-12-11 17:33:26.267",
+      "event": "superwin_native_withdrawal_ledger_audit",
+      "pending": 12,
+      "inconsistent": 0,
+      "readOnly": true,
+      "financialWrites": 0
+    },
+    {
+      "at": "2026-12-11 17:33:03.917",
+      "event": "superwin_private_spin_release",
+      "verified": true,
+      "sha256": "52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed",
+      "oneUsePlayRetained": true,
+      "providerRtpChanged": false
+    },
+    {
+      "at": "2026-12-11 17:33:03.780",
+      "event": "superwin_spin_contention_qa",
+      "verified": true,
+      "cases": 9,
+      "checks": [
+        "old balance waits for shared house lock; repaired balance completes while it remains locked",
+        "balance read creates no transfer or transaction",
+        "own in-flight wallet settlement is still respected",
+        "ten simultaneous wager retries debit once",
+        "confirmed payout and balance use original canonical ledger",
+        "exit still denies new balance/wagers while late payouts and accepted retries settle",
+        "fresh Play cannot reactivate old game links",
+        "original login-bound lease expiration retained",
+        "wallet ledger conserves funds and provider receipts reject mutation"
+      ],
+      "before": {
+        "waited": true,
+        "elapsedMs": 360,
+        "lockHeldMs": 352,
+        "balance": 100000
+      },
+      "after": {
+        "waited": false,
+        "elapsedMs": 12,
+        "lockHeldMs": 11,
+        "balance": 100000
+      },
+      "productionFinancialWrites": 0,
+      "isolatedSchemas": true,
+      "fixturesRemoved": true
+    }
+  ],
+  "portals": {
+    "publishedByThisTask": false,
+    "playerProtocolExamplesVisible": false,
+    "agentProtocolExamplesVisible": false,
+    "agentTransactionReport": {
+      "status": 500,
+      "error": "Service error. Please retry.",
+      "fixed": false
+    }
+  },
+  "productionVerificationFinancialWrites": 0,
+  "remainingLimits": [
+    "A genuine PostgreSQL lock error 55P03 occurred once in the observed live window.",
+    "Original expired-session refusals remain authoritative.",
+    "Agent /api/transactions?include_related=true returned HTTP 500; no claim that report is fixed.",
+    "Isolated throughput tests do not guarantee eight-second responses at arbitrary traffic."
+  ]
+}
