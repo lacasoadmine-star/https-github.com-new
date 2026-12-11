@@ -1,0 +1,33 @@
+{
+  "scope": "isolated PostgreSQL + real Express HTTP; existing financial handler",
+  "evidence": [
+    {
+      "blockedPlayerDeliveries": 160,
+      "otherPlayerMs": 126,
+      "allAccepted": true
+    },
+    {
+      "players": 1000,
+      "httpCallbacks": 5000,
+      "p99Ms": 6283,
+      "maxMs": 6620,
+      "totalElapsedMs": 10976,
+      "allResponsesHttp200": true,
+      "ledgerNet": "0"
+    }
+  ],
+  "productionFinancialWrites": 0,
+  "privateProductionRuntimeLoadTested": false,
+  "arbitraryTrafficLatencyGuaranteed": false,
+  "queue": {
+    "active": 0,
+    "pending": 0,
+    "players": 0,
+    "peakPending": 1727,
+    "rejected": 0,
+    "timedOut": 0,
+    "maxWaitObservedMs": 4878,
+    "maxWorkObservedMs": 882,
+    "maxQueuePlusWorkMs": 4987
+  }
+}
