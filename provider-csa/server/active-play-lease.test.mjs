@@ -77,11 +77,12 @@ await test('active Play lease: actual isolated PostgreSQL trigger and rolling-se
   await t.test('live heartbeat renews only its original authorized ETB grant; callback affinity resolves the canonical player',async()=>{
    await reset();
    await pool.query(`ALTER TABLE qa_csa_lease.play_sessions ALTER COLUMN id TYPE uuid USING id::uuid;
-    ALTER TABLE qa_csa_lease.play_sessions ADD COLUMN account_id text NOT NULL,
+    ALTER TABLE qa_csa_lease.play_sessions ADD COLUMN account_id text NOT NULL, ADD COLUMN player_id text NOT NULL,
     ADD UNIQUE(provider_player_id)`);
    const at=Date.now(),near=at+30000,nativeExpiry=at+45*60000;
    const signedIn='c'.repeat(64),gameHash=createHash('sha256').update(signedIn).digest('hex');
    await pool.query('INSERT INTO qa_native_lease.sessions VALUES($1,$2,$3)',[signedIn,'player',nativeExpiry]);
+   const stableId='zplay_'+'a'.repeat(48),otherId='zplay_'+'b'.repeat(48);
    const fixtures=[
     ['live','player','active',near,'fixture'],
     ['ended','player','ended',near,'fixture'],
@@ -93,13 +94,13 @@ await test('active Play lease: actual isolated PostgreSQL trigger and rolling-se
    ];
    const id=(index)=>'1f000000-0000-4000-a000-'+String(index+1).padStart(12,'0');
    for(const [index,[provider,user,state,expires,account]] of fixtures.entries()){
-    await pool.query("INSERT INTO qa_csa_lease.play_sessions VALUES($1,$2,$3,'ETB',$4,$5,$6,'58069',$7)",
-      [id(index),user,gameHash,state,expires,provider,account]);
+    await pool.query("INSERT INTO qa_csa_lease.play_sessions VALUES($1,$2,$3,'ETB',$4,$5,$6,'58069',$7,$8)",
+      [id(index),user,gameHash,state,expires,provider,account,user==='player'?stableId:otherId]);
    }
    const scopedPool={query:config=>pool.query({...config,text:config.text.replaceAll('sw_csa','qa_csa_lease').replaceAll('sw_rebuild','qa_native_lease')})};
    const resolve=createCallbackAffinity({pool:scopedPool,accountId:'fixture',now:()=>at});
-   assert.deepEqual(await Promise.all(['live','ended','other','foreign','missing'].map(resolve)),[
-    {key:'player:player',ended:false},{key:'player:player',ended:true},{key:'player:other',ended:false},null,null,
+   assert.deepEqual(await Promise.all(['live','ended','other','foreign','missing',stableId].map(resolve)),[
+    {key:stableId,ended:false},{key:stableId,ended:true},{key:otherId,ended:false},null,null,{key:stableId,ended:false},
    ]);
    let accepted=true;
    const wrapped=withActivePlayRenewal(async request=>{

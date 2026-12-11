@@ -13,13 +13,14 @@ test('actual PostgreSQL rejection diagnosis distinguishes ended/expired/revoked 
   CREATE TABLE qa_native_diag.users(id text PRIMARY KEY,role text,status text);
   CREATE TABLE qa_native_diag.sessions(token text,user_id text,expires bigint);
   CREATE TABLE qa_native_diag.wallets(id text PRIMARY KEY,balance bigint);
-  CREATE TABLE qa_csa_diag.play_sessions(account_id text,provider_player_id text,user_id text,auth_hash text,currency text,state text,expires bigint,game_id text DEFAULT 'fixture-game');
+  CREATE TABLE qa_csa_diag.play_sessions(account_id text,provider_player_id text,player_id text,user_id text,auth_hash text,currency text,state text,expires bigint,game_id text DEFAULT 'fixture-game');
   INSERT INTO qa_native_diag.users VALUES('original','player','active');INSERT INTO qa_native_diag.wallets VALUES('original',50000);`);
   await pool.query('INSERT INTO qa_native_diag.sessions VALUES($1,$2,$3)',[token,'original',at+3600000]);
-  await pool.query("INSERT INTO qa_csa_diag.play_sessions(account_id,provider_player_id,user_id,auth_hash,currency,state,expires) VALUES($1,$2,'original',$3,'ETB','active',$4)",[account,player,token,at-1000]);
+  await pool.query("INSERT INTO qa_csa_diag.play_sessions(account_id,provider_player_id,player_id,user_id,auth_hash,currency,state,expires) VALUES($1,$2,'stable-player','original',$3,'ETB','active',$4)",[account,player,token,at-1000]);
   const response=error();await diagnose(response,message);assert.deepEqual(await response.json(),{status:'ERROR'});
   assert.deepEqual(logs.at(-1),{event:'csa_rejected_balance_scope',state:'active',leaseExpired:true,nativeSessionActive:true,financialWrites:0});
   await diagnose(error(),message);assert.equal(queries,1);
+  at+=60001;await diagnose(error(),{...message,player_id:'stable-player'});assert.equal(logs.at(-1).state,'active');
   at+=60001;await pool.query("UPDATE qa_csa_diag.play_sessions SET state='ended'");await diagnose(error(),message);assert.equal(logs.at(-1).state,'ended');
   at+=60001;await pool.query('UPDATE qa_csa_diag.play_sessions SET auth_hash=$1',[createHash('sha256').update(token).digest('hex')]);await diagnose(error(),message);assert.equal(logs.at(-1).nativeSessionActive,true);
   at+=60001;await pool.query('DELETE FROM qa_native_diag.sessions');await diagnose(error(),message);assert.equal(logs.at(-1).nativeSessionActive,false);

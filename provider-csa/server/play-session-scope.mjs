@@ -6,7 +6,7 @@ import {withWalletConnectionPool} from './balance-snapshot.mjs';
 const playId = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 const playActions = new Set(['create','open','heartbeat','end']);
 const playingOwner = `
-  SELECT user_id, state
+  SELECT player_id, state
   FROM sw_csa.play_sessions
   WHERE provider_player_id=$1 AND account_id=$2 AND currency='ETB'
 `;
@@ -16,6 +16,8 @@ const playingOwner = `
 export function createCallbackAffinity({pool,accountId,now=Date.now}) {
   const cache=new Map(),pending=new Map(),maxEntries=4096;
   return async providerId=>{
+    // The stable ID itself is already the queue key for this account.
+    if(/^zplay_[a-f0-9]{48}$/.test(providerId))return {key:providerId,ended:false};
     const cached=cache.get(providerId);
     if(cached?.until>now())return cached.value;
     if(pending.has(providerId))return pending.get(providerId);
@@ -24,8 +26,8 @@ export function createCallbackAffinity({pool,accountId,now=Date.now}) {
       try{
         const {rows}=await pool.query({text:playingOwner,values:[providerId,accountId],query_timeout:250});
         const row=rows.length===1?rows[0]:null;
-        const value=typeof row?.user_id==='string'&&row.user_id
-          ? {key:'player:'+row.user_id,ended:row.state==='ended'}:null;
+        const value=typeof row?.player_id==='string'&&row.player_id
+          ? {key:row.player_id,ended:row.state==='ended'}:null;
         cache.delete(providerId);
         if(cache.size>=maxEntries)cache.delete(cache.keys().next().value);
         cache.set(providerId,{value,until:now()+(value?.ended?60000:5000)});
