@@ -10,14 +10,20 @@ import {BalanceQueueError} from './fair-balance-queue.mjs';
 import {WALLET_LOCK_SQL,acquireWalletRows} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
 const lockSql=WALLET_LOCK_SQL;
-const callbackBeforeMoneyBudgetMs=5000,activeWalletLockWaitMs=3500;
+// Keep room for the original commit and gateway response inside eight seconds.
+// The old five-second admission budget could reject a correctly queued callback
+// before the provider deadline even when its wallet rows were already available.
+const callbackBeforeMoneyBudgetMs=6500,activeWalletLockWaitMs=3500;
 const maxSharedMovements=4096;
 const deliveryHeaders=new Set(['x-csa-timestamp','x-csa-signature','cf-ray','x-railway-request-id','traceparent','tracestate']);
-function movementIdentity(request,raw){
- // Proof is verified independently for every delivery. Include all remaining
- // headers and the exact signed bytes, including unrecognised payload fields.
+function movementIdentity(request,payload){
+ // Proof is verified independently for every delivery. A provider retry may
+ // have a new delivery timestamp or JSON key order. Keep every other payload
+ // field (including unknown metadata) and all non-delivery headers in the key.
+ // Only the key is normalized; forward the original signed bytes unchanged.
  const context=[request.url,[...request.headers].filter(([key])=>!deliveryHeaders.has(key))];
- return createHash('sha256').update(JSON.stringify(context)).update('\0').update(raw).digest('hex');
+ const identity=Object.fromEntries(Object.keys(payload).filter(key=>key!=='timestamp').sort().map(key=>[key,payload[key]]));
+ return createHash('sha256').update(JSON.stringify(context)).update('\0').update(JSON.stringify(identity)).digest('hex');
 }
 async function captureResponse(response){
  return{body:response.body?new Uint8Array(await response.arrayBuffer()):null,status:response.status,statusText:response.statusText,headers:response.headers};
@@ -75,9 +81,10 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    const raw=await readBody(request);
    forwarded=new Request(request,{body:new Uint8Array(raw)});
    if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now})){
-    message=validateMessage(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw)));
+    const payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
+    message=validateMessage(payload);
     if(message.type==='balance')balanceKey=message.player_id+'\0'+createHash('sha256').update(raw).digest('hex');
-    else if(movementQueue&&context.length===0)movementKey=movementIdentity(request,raw);
+    else if(movementQueue&&context.length===0)movementKey=movementIdentity(request,payload);
    }
   }catch{if(request.bodyUsed&&forwarded===request)return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});}
   if(!message)return previous.fetch(forwarded,...context);
