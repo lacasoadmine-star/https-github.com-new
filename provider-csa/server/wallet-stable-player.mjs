@@ -2,8 +2,8 @@ import {createHash} from 'node:crypto';
 
 const privateWalletHash = '52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed';
 
-// The account mapping is durable. The active grant remains a separate,
-// login-bound authorization for balance and new bets.
+// Provider signatures authorize wallet callbacks against the durable account.
+// A matching browser grant supplies attribution when it is still active.
 export const STABLE_PLAYER_SCOPE_SQL = `
  SELECT p.user_id,p.enabled,u.role,u.status,p.player_id,
         play.id AS play_id,play.auth_hash,play.game_id,play.state,play.expires
@@ -14,6 +14,7 @@ export const STABLE_PLAYER_SCOPE_SQL = `
   FROM sw_csa.play_sessions l
   WHERE l.account_id=p.account_id AND l.user_id=p.user_id
     AND l.player_id=p.player_id AND l.currency=p.currency AND l.state='active'
+    AND ($4::text IS NULL OR l.game_id=$4)
   FOR SHARE OF l
  ) play ON true
  WHERE p.account_id=$1 AND p.player_id=$2 AND p.currency=$3
@@ -40,8 +41,13 @@ export function patchPrivateWallet(source) {
   const originalLookup = 'let N=E.player_id.startsWith("nw_s_"),p=await f.query(N?Fr:z.mapping,[t,E.player_id,E.currency]);';
   const scopedLookup = 'const stablePlayer=/^zplay_[a-f0-9]{48}$/.test(E.player_id);' +
     'let N=stablePlayer||E.player_id.startsWith("nw_s_"),p=await f.query(stablePlayer?' +
-    JSON.stringify(STABLE_PLAYER_SCOPE_SQL) + ':N?Fr:z.mapping,[t,E.player_id,E.currency]);';
+    JSON.stringify(STABLE_PLAYER_SCOPE_SQL) + ':N?Fr:z.mapping,stablePlayer?[t,E.player_id,E.currency,E.game_id]:[t,E.player_id,E.currency]);';
   source = replaceOnce(source, originalLookup, scopedLookup);
+
+  // CSA callbacks contain a Player ID, never our one-use browser grant ID.
+  // The original handler verifies HMAC, active account, amounts and receipts.
+  source = replaceOnce(source, 'F=async()=>{if(!N){',
+    'F=async()=>{if(stablePlayer)return;if(!N){');
 
   // Never attribute a late settlement to whichever game is active now. Old
   // aliases still carry their own grant and retain their original receipts.
