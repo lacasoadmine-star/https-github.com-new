@@ -22,7 +22,7 @@ export function installOwnerAccountApi(previous,{fetcher=fetch}={}){
     body=new Uint8Array(size);let offset=0;for(const part of chunks){body.set(part,offset);offset+=part.length;}
    }
    const headers=new Headers({'origin':'https://superwin-agent.apdiy61.workers.dev'});for(const k of['cookie','content-type'])if(request.headers.has(k))headers.set(k,request.headers.get(k));
-   const response=await fetcher(new Request('https://superwin-csa-wallet-runtime-staging.up.railway.app'+url.pathname+(overview?url.search:''),{method:request.method,headers,body,redirect:'error',signal:AbortSignal.timeout(10000)}));
+   const response=await fetcher(new Request('https://superwin-csa-wallet-runtime-staging.up.railway.app'+url.pathname+(overview?url.search:''),{method:request.method,headers,body,redirect:'manual',signal:AbortSignal.timeout(10000)}));
    if(response.status>=300&&response.status<400)return json('ACCOUNT_CHANGE_UNCONFIRMED',503);
    return new Response(response.body,{status:response.status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'}});
   }catch{return json('ACCOUNT_CHANGE_UNCONFIRMED',503);}

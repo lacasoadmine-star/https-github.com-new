@@ -28,7 +28,7 @@ export function installManagementBoundary(previous,{fetcher=fetch}={}){
     try{for(;;){const r=await reader.read();if(r.done)break;size+=r.value.length;if(size>8192){await reader.cancel();return error('REQUEST_TOO_LARGE',413);}chunks.push(r.value);}}finally{reader.releaseLock();}
     body=new Uint8Array(size);let offset=0;for(const chunk of chunks){body.set(chunk,offset);offset+=chunk.length;}
    }
-   const response=await fetcher(new Request('https://superwin-csa-wallet-runtime-staging.up.railway.app'+target+u.search,{method:request.method,headers:{cookie:request.headers.get('cookie')||'',origin:'https://superwin-agent.apdiy61.workers.dev','content-type':'application/json'},body,redirect:'error',signal:AbortSignal.timeout(10000)}));
+   const response=await fetcher(new Request('https://superwin-csa-wallet-runtime-staging.up.railway.app'+target+u.search,{method:request.method,headers:{cookie:request.headers.get('cookie')||'',origin:'https://superwin-agent.apdiy61.workers.dev','content-type':'application/json'},body,redirect:'manual',signal:AbortSignal.timeout(10000)}));
    if(response.status>=300&&response.status<400)return error('MANAGEMENT_UNAVAILABLE',503);
    return new Response(response.body,{status:response.status,headers:{'content-type':'application/json','cache-control':'private, no-store','x-content-type-options':'nosniff'}});
   }catch{return error('MANAGEMENT_UNAVAILABLE',503);}
