@@ -1,12 +1,1 @@
-import {createDashboard as originalDashboard} from '/csa-assets-r3/dashboard-catalogue.mjs?v=etb-20261211';
-export {createWinnersPanel} from '/csa-assets-r3/dashboard-catalogue.mjs?v=etb-20261211';
-
-export function createDashboard(options) {
-  const dashboard = originalDashboard(options);
-  const root = dashboard.element;
-  const link = root.querySelector('a[href="/csa-assets-r3/catalogue-directory.html"]');
-  // The original results row is clipped for screen readers. Keep links in flow.
-  link.classList.add('csa-full-catalogue');
-  root.querySelector('.csa-studio-rail').before(link);
-  return dashboard;
-}
+export {createDashboard,createWinnersPanel} from '/csa-assets-r3/dashboard-catalogue.mjs?v=games-20261211';

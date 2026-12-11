@@ -38,10 +38,7 @@ function change(source,from,to){
   if(source.split(from).length!==2)throw Error('Dashboard source changed: '+from);
   return source.replace(from,to);
 }
-const anchor='statusRow.append(heading,status);';
-if(dashboard.body.split(anchor).length!==2)throw Error('Dashboard results row changed');
-const link="const directoryLink=el('a','','Full catalogue');directoryLink.href='/csa-assets-r3/catalogue-directory.html';statusRow.append(heading,status,directoryLink);";
-let main=change(dashboard.body,anchor,link).replaceAll("'Play Now", "'Play · ETB");
+let main=dashboard.body.replaceAll("'Play Now", "'Play · ETB");
 main=change(main,"'superwin:csa:enabled-pages:v4',CACHE_VERSION=4","'superwin:csa:etb-active:v6',CACHE_VERSION=6");
 main=change(main," const cover=imageUrl(game.landscape||game.cover);",` if(game.status!=='available'||game.playPath!==game.accountPath)return null;
  const cover=imageUrl(game.landscape||game.cover);`);

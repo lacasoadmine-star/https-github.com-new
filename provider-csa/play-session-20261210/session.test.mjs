@@ -236,16 +236,31 @@ test('top-level official studio exits go straight to Games while an iframe can s
  }finally{await f.runtime.dispose();}
 });
 
-test('the dashboard and public catalogue use only current ETB games',async()=>{
+test('old full catalogue and export URLs are closed while the Games lobby and Play remain available',async()=>{
  const f=await playFixture({demoGame:true,withArchive:true});try{
-  const read=async path=>(await f.runtime.dispatchFetch(origin+path)).json();
-  const [batch,page,account]=await Promise.all([read('/api/csa/dashboard-catalog'),read('/api/csa/lobby?q=fixture'),read('/api/csa/games')]);
-  assert.equal(batch.total,1);assert.equal(batch.games.length,1);assert.equal(page.overallTotal,1);
-  assert.equal(account.total,1);assert.equal(account.games[0].demo,false);
-  for(const game of [batch.games[0],page.games[0]]){
-    assert.equal(game.providerGameId,'fixture');assert.equal(game.playPath,gamePath);assert.equal(game.demo,false);
+  const paths=[
+    '/csa-assets-r3/catalogue-directory.html','/csa-assets-r3/catalogue-directory.html?format=csv',
+    '/csa-assets-r3/catalogue-directory.html?id=fixture','/csa-assets-r3/catalogue-demo.html',
+    '/csa-assets-r2/catalogue-directory.html','/api/csa/dashboard-catalog',
+  ];
+  for(const path of paths){
+    for(const method of ['GET','HEAD']){
+      const response=await f.runtime.dispatchFetch(origin+path,{method,redirect:'manual'});
+      assert.equal(response.status,404,path);
+      assert.equal(response.headers.get('location'),null);
+      assert.equal(response.headers.get('cache-control'),'no-store');
+      assert.equal(await response.text(),'');
+    }
   }
+  const read=async path=>(await f.runtime.dispatchFetch(origin+path)).json();
+  const [page,account]=await Promise.all([read('/api/csa/lobby?q=fixture'),read('/api/csa/games')]);
+  assert.equal(page.overallTotal,1);
+  assert.equal(account.total,1);assert.equal(account.games[0].demo,false);
+  assert.equal(page.games[0].providerGameId,'fixture');
+  assert.equal(page.games[0].playPath,gamePath);assert.equal(page.games[0].demo,false);
   assert.deepEqual((await read('/api/csa/lobby?q=definitely-retired')).games,[]);
+  const play=await f.runtime.dispatchFetch(origin+gamePath,{headers:{accept:'text/html'},redirect:'manual'});
+  assert.equal(play.status,200);assert.match(await play.text(),/Play · ETB/);
  }finally{await f.runtime.dispose();}
 });
 

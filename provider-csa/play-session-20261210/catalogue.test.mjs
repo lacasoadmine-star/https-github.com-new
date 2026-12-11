@@ -34,33 +34,11 @@ test('search, studio, category and personal collections retain the same selectio
   }
 });
 
-test('the public directory and CSV omit all retired IDs',async()=>{
-  const {directoryResponse}=await import(pathToFileURL(join(process.env.CSA_PLAY_FIXTURE_MODULE_DIR,'directory.mjs')));
-  const retired=snapshot.games[0];
-  const active={...snapshot,games:snapshot.games.slice(1,21)};
-  const keys=[];
-  const env={SSG_OFFICIAL_REFERENCES:{async get(key){keys.push(key);return key==='csa/catalog-v1'?active:snapshot;}}};
-  const url='https://example.test/csa-assets-r3/catalogue-directory.html';
-  const get=query=>directoryResponse(new Request(url+query),env);
-  const html=await(await get('')).text();
-  assert.match(html,/20 ETB games/);
-  assert.match(html,/Page 1 of 1/);
-  assert.doesNotMatch(html,/Play demo|value="demo"/i);
-  assert.equal((html.match(/<form class="play"/g)||[]).length,20);
-  const removed=await(await get('?q='+retired.game_id)).text();
-  assert.match(removed,/No matching games/);
-  assert.doesNotMatch(removed,/<form class="play"/);
-  const file=await get('?format=csv');assert.match(file.headers.get('content-disposition'),/attachment/);
-  const csv=await file.text();
-  assert.equal(csv.trim().split('\r\n').length,21);
-  assert.equal((csv.match(/,"Available","https:\/\/superwinn\.net\/games\/csa_[a-z0-9_-]+","\/games\/csa_/g)||[]).length,20);
-  assert(!csv.includes('"/games/csa_'+retired.game_id+'"'));
-  assert.deepEqual(keys,['csa/catalog-v1']);
-  assert.match(await(await get('?id='+active.games[0].game_id)).text(),/<form class="play"/);
-  const inactive=await get('?id='+retired.game_id);
-  assert.equal(inactive.status,404);assert.doesNotMatch(await inactive.text(),/<form class="play"/);
-  assert.equal((await get('?id=unknown-id')).status,404);
-  assert.deepEqual(keys,['csa/catalog-v1','csa/catalog-before-19273ad-20261209']);
+test('dashboard catalogue modules do not offer the full list or CSV',async()=>{
+  const {assets}=await import(pathToFileURL(join(process.env.CSA_PLAY_FIXTURE_MODULE_DIR,'assets.mjs')));
+  for(const name of ['dashboard-catalogue.mjs','catalogue-controls.mjs','catalogue-play.mjs']){
+    assert.doesNotMatch(assets[name].body,/Full catalogue|catalogue-directory\.html|Download ETB games/i);
+  }
 });
 
 test('the original directory keeps its membership when the studio adds new IDs',async()=>{
