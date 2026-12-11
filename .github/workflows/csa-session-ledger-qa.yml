@@ -5,6 +5,7 @@ on:
       - 'integrations/player-session/**'
       - 'integrations/canonical-player/**'
       - 'provider-csa/server/**'
+      - 'provider-csa/guest-play-entry-20261212/**'
       - 'provider-csa/portal-boundary/**'
       - 'provider-csa/releases/session-ledger-20261209/**'
       - 'provider-csa/session-ledger-20261209/**'
@@ -91,6 +92,8 @@ jobs:
           playwright install --with-deps chromium
           openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -keyout "$RUNNER_TEMP/csa-browser.key" -out "$RUNNER_TEMP/csa-browser.crt" -days 2 -subj /CN=superwinn.net -addext 'subjectAltName=DNS:superwinn.net,DNS:api.casinosoftwareaggregator.com'
           MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" CSA_BROWSER_KEY="$RUNNER_TEMP/csa-browser.key" CSA_BROWSER_CERT="$RUNNER_TEMP/csa-browser.crt" python provider-csa/video-stability-20261209/browser-qa.py
+      - name: Guest deep-game Play continuation and original submission
+        run: AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test --test-concurrency=1 provider-csa/guest-play-entry-20261212/*.test.mjs
       - name: Chromium Owner, Agent and Login mobile/desktop layouts
         run: python provider-csa/core-owner-spin-20261210/browser-qa.py
       - name: Player native Back and lobby return navigation
