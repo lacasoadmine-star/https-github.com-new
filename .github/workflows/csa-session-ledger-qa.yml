@@ -15,6 +15,7 @@ on:
       - 'provider-csa/releases/video-stability-20261209/**'
       - 'provider-csa/video-stability-20261209/**'
       - 'provider-csa/play-session-20261210/**'
+      - 'provider-csa/video-navigation-20261211/**'
       - 'provider-csa/native-runtime/**'
       - 'provider-csa/agent-workspace/**'
       - 'provider-csa/core-owner-spin-20261210/**'
@@ -92,6 +93,10 @@ jobs:
           MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" CSA_BROWSER_KEY="$RUNNER_TEMP/csa-browser.key" CSA_BROWSER_CERT="$RUNNER_TEMP/csa-browser.crt" python provider-csa/video-stability-20261209/browser-qa.py
       - name: Chromium Owner, Agent and Login mobile/desktop layouts
         run: python provider-csa/core-owner-spin-20261210/browser-qa.py
+      - name: Player native Back and lobby return navigation
+        run: |
+          node --test provider-csa/video-navigation-20261211/wrapper.test.mjs
+          python provider-csa/video-navigation-20261211/browser-qa.py
       - name: Canonical settled-payout rules and large monthly read planning
         run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test --test-concurrency=1 provider-csa/server/winners.test.mjs provider-csa/video-stability-20261209/winners-query.test.mjs
       - run: pip install -r requirements.txt

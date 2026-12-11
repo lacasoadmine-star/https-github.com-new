@@ -41,7 +41,7 @@ async def main():
  checks=[]
  try:
   async with async_playwright() as p:
-   browser=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
+   browser=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').exists() else None),headless=True,args=['--no-sandbox'])
    for width in [360,390,430,1280]:
     context=await browser.new_context(viewport={'width':width,'height':844},is_mobile=width<700,has_touch=width<700)
     errors=[];context.on('page',lambda page:page.on('pageerror',lambda error:errors.append(str(error))))
