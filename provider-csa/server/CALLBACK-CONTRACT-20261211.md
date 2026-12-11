@@ -23,18 +23,25 @@ savepoint/skip-locked admission releases partial row sets while waiting, so one
 blocked Player cannot hold the house row and stop other Players. Original Play
 admission and already-ended grant handling remain unchanged. No automatic money
 retry is introduced; accepted duplicate delivery still uses the durable journal.
+Independently verified in-flight retries can share work across a changed delivery
+timestamp or JSON key order; all other fields and non-delivery headers remain in
+their identity. Forward the exact original raw body to the financial handler.
+The callback's pre-money admission budget is 6500 ms rather than 5000 ms, leaving
+room for commit/response before the provider deadline while avoiding an early
+refusal of an otherwise-ready request.
 
-Validation: 82 PostgreSQL/HTTP/financial checks passed; TypeScript and wallet
+Validation: 83 PostgreSQL/HTTP/financial checks and 9 isolated backend checks passed; TypeScript and wallet
 build passed; all three frontend builds passed. Generated public wallet build
 outputs were restored to the deployed baseline, because production retains its
-original private runtime and exact hash guard. The rollout changes only
-`node-host.mjs`, its new callback queue and the Docker copy of that module.
+original private runtime and exact hash guard. The runtime changes are confined
+to `node-host.mjs`, its new callback queue, the existing admission wrapper and
+the Docker copy of the new module. No financial SQL or private runtime is changed.
 
 The isolated mixed-load test used 1000 synthetic Players and 5000 real HTTP
-callbacks. All responses were HTTP 200, p99 6283 ms, maximum 6620 ms; the complete
-multi-stage arrival batch took 10976 ms. All 2000 unique nonzero movements
+callbacks. All responses were HTTP 200, p99 4956 ms, maximum 5287 ms; the complete
+multi-stage arrival batch took 9615 ms. All 2000 unique nonzero movements
 posted once; every transfer had two balanced ledger legs. With 160 movements
-waiting for one locked Player, an unrelated Player completed in 126 ms. Queue
+waiting for one locked Player, an unrelated Player completed in 107 ms. Queue
 capacity refusals and ledger imbalance were zero. Evidence:
 `evidence/callback-contract-20261211.json`.
 
