@@ -15,11 +15,13 @@ The retained favicon, robots and sitemap endpoints remain available.
 Search engines choose their own result name/ranking and need a recrawl.
 
 The Provider release starts from the exact 45 modules of active version 165
-`804e2ffe-66b3-474f-a43a-a1c43f1396e9`. Five modules change and 40 retain
+`804e2ffe-66b3-474f-a43a-a1c43f1396e9`. Seven modules change and 38 retain
 their exact bytes. Native POST forms replace detail/hero Play links so the
 original ETB launch remains usable without waiting for a click interceptor.
 Duplicate submission is blocked, the hidden `mode=real` field stays successful,
-and Back restores the control. One listener handles restored forms.
+and Back restores the control. One listener handles restored forms. The
+existing navigation controller remembers native form submissions as well as
+links, retaining search, studio, loaded rows and scroll position after Back.
 Updated asset import versions avoid older cached presentation modules.
 The game iframe fills the visible viewport; the original retry control is
 available when a session genuinely needs recovery. No provider rejection is

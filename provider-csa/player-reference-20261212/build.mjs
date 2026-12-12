@@ -11,7 +11,7 @@ for(const[name,source]of Object.entries(baseline)){
  if(hash(source)!==manifest.modules[name])throw Error('PROVIDER_BASELINE_DRIFT '+name);
 }
 const once=(s,a,b)=>{if(s.split(a).length!==2)throw Error('SOURCE_ANCHOR_CHANGED '+a.slice(0,80));return s.replace(a,b);};
-const revision='reference-20261212-r1';
+const revision='reference-20261212-r2';
 let assets=JSON.parse(baseline['assets.mjs'].slice('export const assets='.length).trim().replace(/;$/,''));
 const oldPreferences='/csa-assets-r3/preferences.mjs?v=unified-back-20261206-r8';
 const newPreferences='/csa-assets-r3/preferences.mjs?v='+revision;
@@ -36,6 +36,22 @@ baseline['dashboard-patch.mjs']=versionUrls(dashboard);
 baseline['worker.mjs']=versionUrls(baseline['worker.mjs'].replace("e.setInnerContent('Superwinnbet')","e.setInnerContent('Superwin')"));
 baseline['play-shell.mjs']=versionUrls(baseline['play-shell.mjs']);
 baseline['launch-retry.mjs']=baseline['launch-retry.mjs'].replace(' · Superwinnbet',' · Superwin');
+let navigation=baseline['video-navigation-20261211/client.mjs'];
+navigation=once(navigation,'  function onClick(event) {',`  function onSubmit(event) {
+    if(disposed||event.defaultPrevented)return;
+    const form=event.target;
+    if(!form?.matches?.('form.sw-launch-form')||form.method.toLowerCase()!=='post')return;
+    let target;try{target=new URL(form.action,win.location.href);}catch{return;}
+    const modes=new win.FormData(form).getAll('mode');
+    if(target.origin!==win.location.origin||target.search||target.hash||!/^\\/games\\/csa_[a-z0-9_-]{1,64}$/.test(target.pathname)||modes.length!==1||modes[0]!=='real')return;
+    remember();try{win.sessionStorage.setItem(returnKey,JSON.stringify({at:Date.now(),state:current()}));}catch{}
+  }
+  function onClick(event) {`);
+navigation=once(navigation,"doc.addEventListener('click',onClick,true);","doc.addEventListener('submit',onSubmit,true);doc.addEventListener('click',onClick,true);");
+navigation=once(navigation,"doc.removeEventListener('click',onClick,true);","doc.removeEventListener('submit',onSubmit,true);doc.removeEventListener('click',onClick,true);");
+navigation=once(navigation,"}else if(event.persisted&&safeState(current()))restore(current());","}else if(safeState(current())&&(event.persisted||current().lobby))restore(current(),!event.persisted);");
+baseline['video-navigation-20261211/client.mjs']=navigation;
+baseline['video-navigation-20261211/wrapper.mjs']=once(baseline['video-navigation-20261211/wrapper.mjs'],'video-navigation.mjs?v=20261211-r1','video-navigation.mjs?v='+revision);
 const changed=[];
 for(const[name,source]of Object.entries(baseline)){
  const file=join(output,name);await mkdir(dirname(file),{recursive:true});await writeFile(file,source,{flag:'wx'});

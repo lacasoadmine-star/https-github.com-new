@@ -46,6 +46,30 @@ test('one exact Superwin title, canonical and WebSite schema replace conflicting
 });
 test('release retains provider routing, wallet, identity, contacts and all durable code byte for byte',async()=>{
  const manifest=JSON.parse(await readFile(process.env.SW_REFERENCE_BUILD+'/manifest.json','utf8'));
- assert.equal(manifest.moduleCount,45);assert.equal(manifest.retained,40);
- assert.deepEqual(manifest.changed.sort(),['assets.mjs','dashboard-patch.mjs','launch-retry.mjs','play-shell.mjs','worker.mjs']);
+ assert.equal(manifest.moduleCount,45);assert.equal(manifest.retained,38);
+ assert.deepEqual(manifest.changed.sort(),['assets.mjs','dashboard-patch.mjs','launch-retry.mjs','play-shell.mjs','video-navigation-20261211/client.mjs','video-navigation-20261211/wrapper.mjs','worker.mjs']);
+});
+test('native Play remembers the original search, studio and loaded rows for Back',async()=>{
+ const {win,form}=fixture();
+ win.document.body.dataset.portalView='games';
+ const root=win.document.createElement('section');root.id='zplay-live-catalog';
+ root.innerHTML='<input type="search" value="Habesha"><button data-csa-view="all" aria-selected="true"></button><button data-catalog-filter="all" aria-pressed="true"></button><button data-csa-studio="smartsoft" aria-pressed="true"></button><div data-csa-grid data-csa-loaded="48"></div>';
+ win.document.body.prepend(root);
+ const navigation=await readFile(process.env.SW_REFERENCE_BUILD+'/video-navigation-20261211/client.mjs','utf8');
+ win.eval(navigation.replace('export function installVideoNavigation','function installVideoNavigation')+'\nwindow.navigationFixture=installVideoNavigation();');
+ form.dispatchEvent(new win.SubmitEvent('submit',{bubbles:true,cancelable:true}));
+ const saved=JSON.parse(win.sessionStorage.getItem('superwin:lobby-return:v1'));
+ assert.equal(saved.state.lobby.query,'Habesha');assert.equal(saved.state.lobby.studio,'smartsoft');assert.equal(saved.state.lobby.loaded,48);
+ win.navigationFixture.dispose();win.close();
+});
+test('a Back navigation restored through a new document keeps the remembered lobby state',async()=>{
+ const{win}=fixture();win.requestAnimationFrame=callback=>win.setTimeout(callback,0);win.scrollTo=()=>{};
+ win.document.body.dataset.portalView='games';const root=win.document.createElement('section');root.id='zplay-live-catalog';
+ root.innerHTML='<input type="search" value=""><button data-csa-view="all" aria-selected="true"></button><button data-catalog-filter="all" aria-pressed="true"></button><button data-csa-studio="smartsoft" aria-pressed="true"></button><div data-csa-grid data-csa-loaded="48"></div>';
+ win.document.body.prepend(root);const nav=win.document.createElement('nav');nav.className='bottom-nav';nav.innerHTML='<button type="button">GAMES</button>';win.document.body.append(nav);
+ win.history.replaceState({swVideoNavigation:{version:1,view:'games',x:0,y:30,lobby:{view:'all',filter:'all',studio:'smartsoft',query:'Habesha',loaded:48,category:'all'}}},'');
+ const source=await readFile(process.env.SW_REFERENCE_BUILD+'/video-navigation-20261211/client.mjs','utf8');
+ win.eval(source.replace('export function installVideoNavigation','function installVideoNavigation')+'\nwindow.navigationFixture=installVideoNavigation();');
+ await new Promise(resolve=>win.setTimeout(resolve,20));assert.equal(root.querySelector('input').value,'Habesha');
+ win.navigationFixture.dispose();win.close();
 });
