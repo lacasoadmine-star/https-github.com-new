@@ -25,11 +25,12 @@ async function add(id,state='active',remaining=90000,extra={}){
 const row=async id=>(await pool.query('SELECT *,expires-floor(extract(epoch from clock_timestamp())*1000) remaining FROM qa_csa_lease.play_sessions WHERE id=$1',[id])).rows[0];
 await test('active Play lease: actual isolated PostgreSQL trigger and rolling-session preservation',async t=>{
  try{
-  await t.test('existing live active records become sixty-minute leases; pending, ended and expired rows remain exact',async()=>{
+  await t.test('existing live active records follow the canonical login beyond one hour; pending, ended and expired rows remain exact',async()=>{
    await reset();await add('live');await add('pending','pending');await add('ended','ended');await add('expired','active',-1000);
    const before=(await pool.query('SELECT * FROM qa_csa_lease.play_sessions ORDER BY id')).rows;
    await pool.query(sql);
-   const live=await row('live');assert(Number(live.remaining)>3590000);assert(Number(live.remaining)<=3600000);
+   const live=await row('live');assert(Number(live.remaining)>23*3600000);
+   assert.equal(live.expires,(await pool.query('SELECT expires FROM qa_native_lease.sessions')).rows[0].expires);
    for(const id of ['pending','ended','expired']){const actual=await row(id);delete actual.remaining;assert.deepEqual(actual,before.find(r=>r.id===id));}
    const original=before.find(r=>r.id==='live');delete original.expires;const preserved={...live};delete preserved.expires;delete preserved.remaining;assert.deepEqual(preserved,original);
    assert.deepEqual((await pool.query('SELECT * FROM qa_native_lease.wallets ORDER BY id')).rows,[{id:'other',balance:'10000'},{id:'player',balance:'1234500'}]);
@@ -43,15 +44,15 @@ await test('active Play lease: actual isolated PostgreSQL trigger and rolling-se
    assert.equal((await pool.query('SELECT count(*)::int n FROM qa_csa_lease.play_sessions')).rows[0].n,1);
    assert.equal((await pool.query('SELECT count(*)::int n FROM qa_native_lease.wallets')).rows[0].n,2);
   });
-  await t.test('the original raw-token login format receives the same bounded lease as the hashed-token format',async()=>{
+  await t.test('raw-token and hashed-token logins retain the same original login expiry',async()=>{
    const raw='c'.repeat(64),authHash=createHash('sha256').update(raw).digest('hex');
    await reset();await pool.query('DELETE FROM qa_native_lease.sessions');
    const until=Date.now()+24*3600000;await pool.query('INSERT INTO qa_native_lease.sessions VALUES($1,$2,$3)',[raw,'player',until]);
    await add('raw-existing','active',90000,{hash:authHash});await add('raw-ended','ended',90000,{hash:authHash});await add('raw-expired','active',-1000,{hash:authHash});
-   await pool.query(sql);assert(Number((await row('raw-existing')).remaining)>3590000);
+   await pool.query(sql);assert.equal((await row('raw-existing')).expires,String(until));
    assert.equal((await row('raw-ended')).state,'ended');assert(Number((await row('raw-ended')).remaining)<100000);assert(Number((await row('raw-expired')).remaining)<0);
    await add('raw-new','pending',90000,{hash:authHash});await pool.query("UPDATE qa_csa_lease.play_sessions SET state='active',expires=$1 WHERE id='raw-new'",[Date.now()+60000]);
-   assert(Number((await row('raw-new')).remaining)>3590000);
+   assert.equal((await row('raw-new')).expires,String(until));
    await pool.query('UPDATE qa_native_lease.sessions SET expires=$1',[Date.now()+20*60000]);await pool.query("UPDATE qa_csa_lease.play_sessions SET expires=$1 WHERE id='raw-new'",[Date.now()+60000]);
    assert(Number((await row('raw-new')).remaining)<21*60000);
    await pool.query('DELETE FROM qa_native_lease.sessions');await add('raw-revoked','active',90000,{hash:authHash});assert(Number((await row('raw-revoked')).remaining)<100000);

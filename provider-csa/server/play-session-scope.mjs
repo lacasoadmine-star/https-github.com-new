@@ -41,7 +41,7 @@ export function createCallbackAffinity({pool,accountId,now=Date.now}) {
 
 const renew = `
  WITH eligible AS (
-  SELECT p.id,least(s.expires,$4::bigint+3600000) AS renewed
+  SELECT p.id,s.expires AS renewed
   FROM sw_csa.play_sessions p
   JOIN sw_rebuild.users u ON u.id=p.user_id AND u.status='active' AND u.role='player'
   JOIN sw_rebuild.sessions s ON s.user_id=p.user_id
