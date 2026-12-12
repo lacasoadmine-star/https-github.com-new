@@ -1,0 +1,12 @@
+/* Match the supplied mobile reference without covering catalogue or dialog controls. */
+.sw-launch-form{display:contents}
+.sw-launch-form button{cursor:pointer;touch-action:manipulation}
+#zplay-game-detail-sheet .sw-launch-form>.restored-sheet-play{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:8px;background:#29ce5c;color:#fff;font:700 18px/1.4 Arial,sans-serif;text-align:center;padding:12px 18px}
+#zplay-live-catalog .sw-launch-form>.csa-hero-play{border:0;font:700 16px/1.4 Arial,sans-serif;min-height:44px;touch-action:manipulation}
+.sw-launch-form button:focus-visible{outline:3px solid #a2f4bb;outline-offset:3px}
+html.csa-dashboard-r3{scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+html.csa-dashboard-r3 body .bottom-nav{padding-bottom:env(safe-area-inset-bottom)}
+html.csa-dashboard-r3 #zplay-live-catalog{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+html.csa-dashboard-r3 #zplay-game-detail-sheet{max-height:calc(100dvh - max(12px,env(safe-area-inset-top)));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+body:has(#zplay-game-detail-sheet[open]) .sw-support-launcher{visibility:hidden;pointer-events:none}
+@media(max-width:480px){#zplay-live-catalog .csa-filter-tabs button,#zplay-live-catalog .csa-studio-rail button{font-size:14px;min-height:44px}#zplay-live-catalog .csa-view-tabs button{font-size:16px;min-height:50px}}
