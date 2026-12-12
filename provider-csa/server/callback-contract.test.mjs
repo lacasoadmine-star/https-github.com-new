@@ -11,6 +11,10 @@ import {createCsaWalletHandler} from './handler.mjs';
 import {createWalletExpressServer} from './express-server.mjs';
 import {withBalanceSnapshots} from './balance-snapshot.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
+import {warmBalancePool} from './warm-balance-pool.mjs';
+import {installDatabaseFaultIsolation} from './database-fault-isolation.mjs';
+
+installDatabaseFaultIsolation(pg.Pool);
 
 const url=process.env.CSA_QA_DATABASE_URL||'postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa';
 if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(url))throw Error('LOCAL_DISPOSABLE_CALLBACK_DATABASE_REQUIRED');
@@ -29,7 +33,10 @@ let originalCalls=0;
 const app=withBalanceSnapshots({fetch:async request=>{originalCalls++;return await handler.handle(request)||new Response('retained');}},
   {pool:reads,env,queue,movementPool:movements,movementQueue,walletLockAdmission:true});
 const server=createWalletExpressServer(app);
-await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+// Match node-host's existing warmed pools and 8192 socket backlog. Keep the
+// same cold HTTP burst and 8-second assertion; include the new fault listeners.
+await Promise.all([reads,movements].map(warmBalancePool));
+await new Promise(resolve=>server.listen(0,'127.0.0.1',8192,resolve));
 const endpoint=new URL('http://127.0.0.1:'+server.address().port+'/api/csa/wallet');
 const latencies=[],evidence=[];
 
