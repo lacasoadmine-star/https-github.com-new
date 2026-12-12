@@ -1,17 +1,39 @@
 import {installGameBack} from '/csa-assets-r3/play-navigation-v2.mjs?v=play-document-20261209-r1';
-import {createGameHeartbeat} from '/csa-assets-r3/play-heartbeat-v3.mjs?v=session-20261210';
+import {createGameHeartbeat} from '/csa-assets-r3/play-heartbeat-v3.mjs?v=session-20261210-checked';
 try{sessionStorage.removeItem('nextwin:pending-play:v1');}catch{}
 const id = document.body.dataset.playId;
 const exit = document.getElementById('exit');
 const status = document.getElementById('connection');
 const resume = document.getElementById('retry-play');
 const frame = document.querySelector('iframe');
+// A document load marks the browser handoff. The studio controls game readiness.
+frame?.addEventListener?.('load', () => performance.mark?.('studio-document-loaded'), {once:true});
 
 let pageActive = true;
 let closing = false;
 let closed = false;
 let inactive = false;
 let providerReturned = false;
+let presencePending = false;
+let nextPresenceAt = 0;
+
+async function renewPresence(keepalive = false) {
+  if (closed || closing || inactive || providerReturned || presencePending ||
+      (!keepalive && performance.now() < nextPresenceAt)) return;
+  presencePending = true;
+  nextPresenceAt = performance.now() + 10000;
+  try {
+    const response = await fetch('/_player/presence', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store', keepalive,
+      headers: { 'content-type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(4000),
+    });
+    if (response.ok) nextPresenceAt = performance.now() + 45000;
+  } catch {
+    // The next scheduled check can retry while the current game stays in place.
+  } finally {
+    presencePending = false;
+  }
+}
 
 function requestSession(action, keepalive = false) {
   const headers = { 'content-type': 'application/json' };
@@ -54,6 +76,7 @@ async function leave(event) {
 
 async function heartbeat() {
   if (closed || closing || inactive || providerReturned) return;
+  void renewPresence();
   try {
     const response = await requestSession('heartbeat');
     const result = await response.json().catch(() => null);
@@ -75,7 +98,8 @@ async function heartbeat() {
       resume.hidden = true;
     }
   } catch {
-    if (!closed && !closing && !inactive && !providerReturned) show('Reconnecting to the game…');
+    // The heartbeat scheduler retries the same grant. A temporary network
+    // error must neither cover the game nor be mistaken for a final denial.
   }
 }
 
@@ -88,7 +112,14 @@ for (const name of ['focus', 'online']) {
 }
 window.addEventListener('pageshow',()=>{pageActive=true;heartbeatClock.wake();});
 window.addEventListener('pagehide',()=>{pageActive=false;heartbeatClock.pause();});
-document.addEventListener('visibilitychange', () => { if (document.hidden) heartbeatClock.pause(); else heartbeatClock.wake(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    heartbeatClock.pause();
+    void renewPresence(true);
+  } else {
+    heartbeatClock.wake();
+  }
+});
 window.addEventListener('message', event => {
   if (closed || closing || inactive || providerReturned || event.origin !== location.origin || event.source !== frame.contentWindow ||
       !['nextwin.returned', 'nextwin.exit'].includes(event.data?.type) || event.data.id !== id) return;
@@ -97,6 +128,6 @@ window.addEventListener('message', event => {
   frame.remove();
   show('Select Resume game to reconnect.', true);
 });
-heartbeatClock.start();
+heartbeatClock.start({verified:document.body.dataset.sessionChecked==='true'});
 
 installGameBack({id,frame,exit,requestEnd:()=>requestSession('end',true),onClose(){closed=true;closing=true;heartbeatClock.stop();frame.inert=true;frame.remove();}});

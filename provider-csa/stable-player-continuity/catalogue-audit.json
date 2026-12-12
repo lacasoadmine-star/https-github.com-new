@@ -1,0 +1,163 @@
+{
+  "scope": "Read-only comparison of the saved pre-cutoff 8,667 Game IDs with the current public KV catalogue. Catalogue metadata is not paid-launch verification or official alias confirmation.",
+  "observedAt": "2026-12-12T01:56:44.474Z",
+  "reference": {
+    "catalogueEvidence": "provider-csa/core-owner-spin-20261210/evidence/live-enabled-catalogue.json",
+    "idCapture": "/workspace/recovery/video-stability-20261209/account-game-ids.json",
+    "count": 8667,
+    "idsSha256": "04d4ee1c0f1cc30de0c19e55ebcec09c243ae717f4659d8e474457e2e0c05c11",
+    "savedIDCaptureDigestMatchesEvidence": true
+  },
+  "current": {
+    "source": "Cloudflare KV csa/catalog-v1",
+    "updatedAt": "2026-12-12T00:18:01.978Z",
+    "count": 8670,
+    "uniqueIds": 8670,
+    "studioCount": 62,
+    "idsSha256": "5069373e427908dc8963e09e8e2ed9e57e9e25fada0f765f5b062a8b8d0c83d0"
+  },
+  "comparison": {
+    "overlap": 8662,
+    "removedIds": [
+      "43404",
+      "43553",
+      "45120",
+      "56921",
+      "58177"
+    ],
+    "addedIds": [
+      "50855",
+      "51460",
+      "53866",
+      "54910",
+      "55735",
+      "60328",
+      "64102",
+      "64135"
+    ],
+    "removedCount": 5,
+    "addedCount": 8
+  },
+  "removedMetadataAndPotentialMatches": [
+    {
+      "old": {
+        "game_id": "43404",
+        "name": "King of Slots",
+        "studio": "netent",
+        "category": "slots"
+      },
+      "candidates": []
+    },
+    {
+      "old": {
+        "game_id": "43553",
+        "name": "3 Kingdoms - Battle of Red Cliffs",
+        "studio": "pragmaticplay",
+        "category": "slots"
+      },
+      "candidates": [
+        {
+          "game_id": "51460",
+          "name": "3 Kingdoms - Battle of Red Cliffs",
+          "studio": "pragmaticplay",
+          "category": "slots"
+        }
+      ]
+    },
+    {
+      "old": {
+        "game_id": "45120",
+        "name": "Roulette",
+        "studio": "fazi",
+        "category": "table"
+      },
+      "candidates": []
+    },
+    {
+      "old": {
+        "game_id": "56921",
+        "name": "Golden Plinko",
+        "studio": "belatra",
+        "category": "instant"
+      },
+      "candidates": [
+        {
+          "game_id": "64135",
+          "name": "Golden Plinko",
+          "studio": "belatra",
+          "category": "instant"
+        }
+      ]
+    },
+    {
+      "old": {
+        "game_id": "58177",
+        "name": "Donny Dough",
+        "studio": "hacksawgaming",
+        "category": "slots"
+      },
+      "candidates": []
+    }
+  ],
+  "addedMetadata": [
+    {
+      "game_id": "51460",
+      "name": "3 Kingdoms - Battle of Red Cliffs",
+      "studio": "pragmaticplay",
+      "category": "slots"
+    },
+    {
+      "game_id": "64102",
+      "name": "American Roulette",
+      "studio": "belatra",
+      "category": "table"
+    },
+    {
+      "game_id": "53866",
+      "name": "Big Bass Crash",
+      "studio": "pragmaticplay",
+      "category": "crash"
+    },
+    {
+      "game_id": "54910",
+      "name": "English Roulette",
+      "studio": "playngo",
+      "category": "table"
+    },
+    {
+      "game_id": "64135",
+      "name": "Golden Plinko",
+      "studio": "belatra",
+      "category": "instant"
+    },
+    {
+      "game_id": "60328",
+      "name": "Penalty Roulette",
+      "studio": "evoplay",
+      "category": "table"
+    },
+    {
+      "game_id": "55735",
+      "name": "Super Ace",
+      "studio": "jili",
+      "category": "slots"
+    },
+    {
+      "game_id": "50855",
+      "name": "Wild Celebrity Bus Megaways",
+      "studio": "pragmaticplaylive",
+      "category": "live"
+    }
+  ],
+  "matchingRule": "Same studio, same category and normalized exact title. These are metadata candidates only; the API has not explicitly identified them as replacement aliases.",
+  "officialReplacementAliasesConfirmed": false,
+  "confirmedAliases": [],
+  "actions": {
+    "aliasesCreated": 0,
+    "listingWrites": 0,
+    "productionFinancialWrites": 0,
+    "paidLaunchAttempts": 0,
+    "providerSessionRequests": 0,
+    "providerApiRequests": 0
+  }
+}

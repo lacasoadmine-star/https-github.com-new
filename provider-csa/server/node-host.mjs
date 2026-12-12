@@ -19,6 +19,7 @@ import {createOwnerManagement} from './owner-management.mjs';
 import {CALLBACK_PATH} from './contract.mjs';
 import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
 import {createCallbackAffinity,createPlaySessionAdmission,withActivePlayRenewal} from './play-session-scope.mjs';
+import {prepareMultiGameIndex} from './per-game-play-index.mjs';
 register('./wallet-stable-player.mjs',import.meta.url,{data:{target:new URL('./wallet.mjs',import.meta.url).href}});
 const {default:app,closeWalletPool}=await import('./wallet.mjs');
 const createPool=()=>new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
@@ -89,6 +90,9 @@ const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request
  return await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
 }},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;}}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
+// Prepare only an additive online index. Operator activation waits until the
+// compatible replicas and matching per-game browser receipts are live.
+void prepareMultiGameIndex(createPool);
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
  for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,sessionScopePool,...playPools])void pool.end();

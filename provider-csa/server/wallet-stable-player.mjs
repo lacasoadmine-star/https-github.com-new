@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {PER_GAME_MODE_SQL} from './per-game-play-index.mjs';
 
 const privateWalletHash = '52d1cf196dd60ce86208738155c153028e60ab81f18c96d91cb24c8688babaed';
 
@@ -14,11 +15,14 @@ export const STABLE_PLAYER_SCOPE_SQL = `
  FROM sw_csa.players p
  JOIN sw_rebuild.users u ON u.id=p.user_id
  LEFT JOIN LATERAL (
-  SELECT l.id,l.auth_hash,l.game_id,l.state,l.expires
-  FROM sw_csa.play_sessions l
-  WHERE l.account_id=p.account_id AND l.user_id=p.user_id
-    AND l.player_id=p.player_id AND l.currency=p.currency AND l.state='active'
-    AND ($4::text IS NULL OR l.game_id=$4)
+  WITH candidates AS MATERIALIZED (
+   SELECT l.id,l.auth_hash,l.game_id,l.state,l.expires
+   FROM sw_csa.play_sessions l
+   WHERE l.account_id=p.account_id AND l.user_id=p.user_id
+     AND l.player_id=p.player_id AND l.currency=p.currency AND l.state='active'
+     AND ($4::text IS NULL OR l.game_id=$4)
+   LIMIT 2
+  ) SELECT * FROM candidates WHERE (SELECT count(*) FROM candidates)=1
  ) play ON true
  WHERE p.account_id=$1 AND p.player_id=$2 AND p.currency=$3
  FOR SHARE OF p,u`;
@@ -36,10 +40,35 @@ function replaceOnce(source, before, after) {
   return source.replace(before, () => after);
 }
 
+export function perGamePlayRuntimeSource(){
+ return `async function swPerGamePlayMode(client){
+  const result=await client.query(${JSON.stringify(PER_GAME_MODE_SQL)});
+  const row=result.rows[0];
+  if(result.rowCount!==1||!row||(!row.ready&&!row.legacy))m("PLAY_SESSION_UNAVAILABLE",503);
+  return row.ready===true;
+ }
+ async function swEndPendingGame(client,account,user,game){
+  const ready=await swPerGamePlayMode(client);
+  return client.query(ready?"UPDATE sw_csa.play_sessions SET state='ended' WHERE account_id=$1 AND user_id=$2 AND state='pending' AND game_id=$3":"UPDATE sw_csa.play_sessions SET state='ended' WHERE account_id=$1 AND user_id=$2 AND state='pending'",ready?[account,user,game]:[account,user]);
+ }
+ async function swEndActiveGame(client,account,user,id,game){
+  const ready=await swPerGamePlayMode(client);
+  return client.query(ready?"UPDATE sw_csa.play_sessions SET state='ended' WHERE account_id=$1 AND user_id=$2 AND id<>$3 AND state='active' AND game_id=$4":"UPDATE sw_csa.play_sessions SET state='ended' WHERE account_id=$1 AND user_id=$2 AND id<>$3 AND state='active'",ready?[account,user,id,game]:[account,user,id]);
+ }\n`;
+}
+
 export function patchPrivateWallet(source) {
   if(createHash('sha256').update(source).digest('hex')!==privateWalletHash) {
     throw Error('CSA_STABLE_PLAYER_UNVERIFIED_RUNTIME');
   }
+
+  // Preserve the original single-active behavior until an operator has built
+  // the exact replacement index and separately removed the legacy index.
+  source=replaceOnce(source,'await _.query("UPDATE sw_csa.play_sessions SET state=\'ended\' WHERE account_id=$1 AND user_id=$2 AND state=\'pending\'",[e,y])','await swEndPendingGame(_,e,y,s.game_id)');
+  source=replaceOnce(source,'o==="open"&&await _.query("UPDATE sw_csa.play_sessions SET state=\'ended\' WHERE account_id=$1 AND user_id=$2 AND id<>$3 AND state=\'active\'",[e,y,I.id])','o==="open"&&await swEndActiveGame(_,e,y,I.id,I.game_id)');
+  // The existing trigger can extend the stored lease beyond the proposed
+  // one-minute value. Return that actual authorized expiry to the browser.
+  source=replaceOnce(source,'if(await _.query("UPDATE sw_csa.play_sessions SET state=\'active\',expires=$2 WHERE id=$1",[I.id,E]),o==="heartbeat")','if(E=Number((await _.query("UPDATE sw_csa.play_sessions SET state=\'active\',expires=$2 WHERE id=$1 RETURNING expires",[I.id,E])).rows[0].expires),o==="heartbeat")');
 
   const originalLookup = 'let N=E.player_id.startsWith("nw_s_"),p=await f.query(N?Fr:z.mapping,[t,E.player_id,E.currency]);';
   const scopedLookup = 'const stablePlayer=/^zplay_[a-f0-9]{48}$/.test(E.player_id);' +
@@ -67,7 +96,8 @@ export function patchPrivateWallet(source) {
     'const grant=await f.query('+JSON.stringify(SETTLED_ROUND_GRANT_SQL)+',[t,E.player_id,E.round_id,E.game_id,L,E.currency]);' +
     'if(grant.rowCount===1)journalPlayId=grant.rows[0].play_session_id;}' +
     'let v=BigInt(E.amount)');
-  return replaceOnce(source, 'I,N?T.play_id:null]),{status:G,balance:J(j)}', 'I,journalPlayId]),{status:G,balance:J(j)}');
+  source=replaceOnce(source, 'I,N?T.play_id:null]),{status:G,balance:J(j)}', 'I,journalPlayId]),{status:G,balance:J(j)}');
+  return perGamePlayRuntimeSource()+source;
 }
 
 let walletUrl;

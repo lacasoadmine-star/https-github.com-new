@@ -18,6 +18,15 @@ test('restoring focus, network and visibility together shares one check and neve
 test('resuming a recently hidden document schedules one bounded fresh check',async()=>{
  const f=fixture(),c=f.clocks[0];c.start();await settle();await f.advance(1000);f.hide();f.show();f.show();await settle();assert.equal(f.calls(),1);assert.equal(f.timers.size,1);await f.advance(2000);assert.equal(f.calls(),2);c.stop();
 });
+test('a freshly verified game document does not duplicate the server check during startup',async()=>{
+ const f=fixture(),c=f.clocks[0];
+ c.start({verified:true});c.wake();c.wake();
+ assert.equal(f.calls(),0);
+ await f.advance(2999);assert.equal(f.calls(),0);
+ await f.advance(1);assert.equal(f.calls(),1);
+ assert.equal(f.timers.size,1);
+ c.stop();assert.equal(f.timers.size,0);
+});
 test('jitter spreads clients, and a stopped or hidden in-flight check cannot restart its timer',async()=>{
  let value=0;const f=fixture({count:3,random:()=>value++/2});f.clocks.forEach(c=>c.start());await settle();assert.deepEqual([...f.timers.values()].map(t=>t.at),[25000,27500,30000]);f.clocks.forEach(c=>c.stop());await f.advance(100000);assert.equal(f.calls(),3);
  let finish;const pending=fixture({check:()=>new Promise(resolve=>finish=resolve)}),c=pending.clocks[0];c.start();pending.hide();finish();await settle();assert.equal(pending.timers.size,0);c.stop();pending.show();assert.equal(pending.calls(),1);

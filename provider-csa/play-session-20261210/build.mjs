@@ -19,32 +19,48 @@ for (const [name,expectedHash] of Object.entries(manifest.modules)) {
 execFileSync('patch',['--batch','--fuzz=0','-p0','-i',fileURLToPath(new URL('runtime.patch',import.meta.url))],{cwd:destination});
 await writeFile(join(destination,'directory.mjs'),await readFile(new URL('directory.mjs',import.meta.url)),{flag:'wx'});
 await writeFile(join(destination,'scoped-receipt.mjs'),await readFile(new URL('scoped-receipt.mjs',import.meta.url)),{flag:'wx'});
+for (const name of ['provider-launch-check.mjs','launch-retry.mjs']) {
+  await writeFile(join(destination,name),await readFile(new URL(name,import.meta.url)),{flag:'wx'});
+}
+const durableEntry=join(destination,'security/durable-entry.mjs');
+const persistedDurable=await readFile(durableEntry,'utf8');
+const method=' async reservePlayerProbe()';
+if(persistedDurable.split(method).length!==2)throw Error('Original request coordinator method changed');
+await writeFile(durableEntry,"import {createProviderReadinessCoordinator} from '../provider-launch-check.mjs';\n"+
+  persistedDurable.replace(method,` async providerPlayReadiness(){
+  this.providerReadiness??=createProviderReadinessCoordinator(this.env);
+  return this.providerReadiness();
+ }
+${method}`));
 const updated={...assets};
 const dashboard=assets['dashboard-r3.mjs'];
 function change(source,from,to){
   if(source.split(from).length!==2)throw Error('Dashboard source changed: '+from);
   return source.replace(from,to);
 }
-const anchor='statusRow.append(heading,status);';
-if(dashboard.body.split(anchor).length!==2)throw Error('Dashboard results row changed');
-const link="const directoryLink=el('a','','Full catalogue');directoryLink.href='/csa-assets-r3/catalogue-directory.html';statusRow.append(heading,status,directoryLink);";
-let main=change(dashboard.body,anchor,link).replaceAll("'Play Now", "'Play · ETB");
-main=change(main,"'superwin:csa:enabled-pages:v4',CACHE_VERSION=4","'superwin:csa:original-etb:v5',CACHE_VERSION=5");
-main=change(main," const cover=imageUrl(game.landscape||game.cover);",` const currentId=game.currentGameId||null;
- if(currentId!==null&&!validId('csa_'+currentId))return null;
- const canonical=currentId?'/games/csa_'+currentId:game.accountPath;
- const target=game.playPath===undefined?game.accountPath:game.playPath;
- if(target!==null&&target!==canonical)return null;
- const ready=game.status==='available'&&target!==null;
+let main=dashboard.body.replaceAll("'Play Now", "'Play · ETB");
+main=change(main,"'superwin:csa:enabled-pages:v4',CACHE_VERSION=4","'superwin:csa:etb-active:v6',CACHE_VERSION=6");
+main=change(main," const cover=imageUrl(game.landscape||game.cover);",` if(game.status!=='available'||game.playPath!==game.accountPath)return null;
  const cover=imageUrl(game.landscape||game.cover);`);
-main=change(main,"category:String(game.category||'slots').slice(0,50),accountPath:'/games/'+game.id","category:String(game.category||'slots').slice(0,50),currentGameId:currentId,playPath:target,accountPath:game.accountPath");
-main=change(main,"group:'all',status:'available',symbols","group:'all',status:ready?'available':'unavailable',symbols");
+main=change(main,"category:String(game.category||'slots').slice(0,50),accountPath:'/games/'+game.id","category:String(game.category||'slots').slice(0,50),playPath:game.playPath,accountPath:game.accountPath");
 main=change(main,"if(game.studio==='smartsoft')menuGames.set(game.title.toLowerCase(),game.accountPath)","if(game.studio==='smartsoft'&&game.status==='available')menuGames.set(game.title.toLowerCase(),game.playPath)");
 main=change(main,"play.href=g.accountPath;","play.href=g.playPath;");
 main=change(main,`const firstPageAt=Date.now(),firstPage=location.pathname==='/'?fetch('/api/csa/lobby?offset=0&filter=all',{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(20000)}).then(async response=>{if(!response.ok)throw Error('CATALOGUE_UNAVAILABLE');return pageData(await response.json());}):null;`,
   `const firstPage=firstPageResponse?.then(async response=>{if(!response.ok)throw Error('CATALOGUE_UNAVAILABLE');return pageData(await response.json());});`);
-main="import {firstPageAt,firstPageResponse} from '/csa-assets-r3/catalogue-first-page.mjs?v=1';\n"+main;
+main="import {firstPageAt,firstPageResponse} from '/csa-assets-r3/catalogue-first-page.mjs?v=etb-20261211';\n"+main;
+main=change(main,'dashboard-live.mjs?v=live-20261209-r1','dashboard-live.mjs?v=live-20261210-quiet');
 updated['dashboard-catalogue.mjs']={...dashboard,body:main};
+const winners=assets['dashboard-live.mjs'];
+updated['dashboard-live.mjs']={...winners,body:change(winners.body,
+  "status.textContent=stored?'Updates are delayed. Showing the last recorded payouts.':'Winner updates are temporarily unavailable.';retry.hidden=false;",
+  "status.textContent=stored?.message||'';retry.hidden=true;")};
+updated['play-retry.css']={type:'text/css; charset=utf-8',body:await readFile(new URL('launch-retry.css',import.meta.url),'utf8')};
+const shellStyle=assets['play-session.css'];
+const overlayStart=shellStyle.body.indexOf('#connection{');
+if (overlayStart<0) throw Error('Original game overlay CSS not found');
+updated['play-session.css']={...shellStyle,body:shellStyle.body.slice(0,overlayStart)+
+  '#connection{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}'+
+  '#retry-play:not([hidden]){margin-inline-start:auto;flex-shrink:0;min-height:36px;padding:0 10px}'};
 updated['catalogue-directory.css']={type:'text/css; charset=utf-8',body:await readFile(new URL('directory.css',import.meta.url),'utf8')};
 // Older catalogue documents can finish loading their stylesheet during rollout.
 updated['catalogue-demo.css']=updated['catalogue-directory.css'];
