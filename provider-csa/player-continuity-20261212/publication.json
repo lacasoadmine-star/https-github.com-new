@@ -1,0 +1,78 @@
+{
+  "scope": "Persistent account-scoped CSA Player identity and active game continuity",
+  "sourceCommit": "9c481ba6632f873cdc4cb5b180a772b3f577a60e",
+  "ci": {
+    "id": 48967815084,
+    "conclusion": "success",
+    "nodeTests": 410,
+    "backendTests": 9,
+    "frontendBuilds": 3
+  },
+  "wallet": {
+    "deployment": "4a573d9c-0efa-473c-8f75-d2b4129d9d0d",
+    "status": "SUCCESS",
+    "successAt": "2026-12-12T11:22:25.883Z",
+    "previousSource": "a3448c2606efabb4d824d99e07de026051ae3637",
+    "buildStartDeployNetworkingAnd29VariablesRetained": true,
+    "onlineLeaseInstall": {
+      "event": "csa_active_play_lease_upgraded",
+      "timestamp": "2026-12-12T11:22:17.922Z",
+      "leasePolicy": "canonical-login",
+      "sessionTableDdl": false,
+      "financialWrites": 0
+    }
+  },
+  "provider": {
+    "version": 163,
+    "id": "65e71cd6-c053-419a-9552-8c038c467432",
+    "deployment": "1c6a3bc5-8788-49db-a3c2-4505c7d4ec3b",
+    "percentage": 100,
+    "unchanged": true
+  },
+  "validation": {
+    "localTests": 97,
+    "walletHealthDuringRollout": {
+      "probes": 50,
+      "http200": 50
+    },
+    "browser": {
+      "widths": [
+        320,
+        390,
+        1280
+      ],
+      "correctNativeGuestLoginContinuation": true,
+      "singlePlayPostPerSelectedGame": true,
+      "popups": 0,
+      "publicGamesStatus": 200,
+      "walletStatus": {
+        "http": 200,
+        "currency": "ETB",
+        "walletReady": true
+      }
+    },
+    "newReplicaFirstTimingInterval": {
+      "timestamp": "2026-12-12T11:23:18.063Z",
+      "debitCallbacks": 51,
+      "debitMaxMs": 126,
+      "creditCallbacks": 6,
+      "creditMaxMs": 44,
+      "heartbeatCallbacks": 7,
+      "heartbeatMaxMs": 81
+    },
+    "logObservation": {
+      "start": "2026-12-12T11:22:20Z",
+      "end": "2026-12-12T11:23:43.827Z",
+      "newRequestFailuresOrPlayGuardRefusals": 0,
+      "retiredLegacyBalanceRefusals": 10
+    }
+  },
+  "limitations": [
+    "Provider-issued game session tokens retain provider-controlled validity; the persistent Player ID is distinct from those tokens.",
+    "Existing ended, expired, revoked or foreign grants retain their refusals.",
+    "Own authenticated production paid spin and all-title rendering were not exercised.",
+    "Python urllib public-host probes received 403/1010; these are not application health evidence. The original probe also used an incorrect public health path. Actual Chromium checks use /api/csa/wallet-status and passed.",
+    "Bounded live callback timing is not proof of future error-free operation or thousands of simultaneous paid players."
+  ],
+  "productionAccountOrFinancialTestWrites": 0
+}
