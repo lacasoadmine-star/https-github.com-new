@@ -17,6 +17,7 @@ on:
       - 'provider-csa/video-stability-20261209/**'
       - 'provider-csa/play-session-20261210/**'
       - 'provider-csa/stable-player-continuity/**'
+      - 'provider-csa/session-expiry-20261212/**'
       - 'provider-csa/video-navigation-20261211/**'
       - 'provider-csa/native-runtime/**'
       - 'provider-csa/agent-workspace/**'
@@ -75,6 +76,8 @@ jobs:
         run: |
           node provider-csa/stable-player-continuity/build.mjs "$RUNNER_TEMP/provider-continuity" > "$RUNNER_TEMP/provider-continuity-manifest.json"
           CSA_CONTINUITY_MODULE_DIR="$RUNNER_TEMP/provider-continuity" CSA_LOCAL_FINANCE_FIXTURES=1 MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" node --test --test-concurrency=1 provider-csa/stable-player-continuity/*.test.mjs provider-csa/stable-player-continuity/tests/*.test.mjs
+      - name: Exact expired-grant causes and bounded private diagnostics
+        run: node --test provider-csa/session-expiry-20261212/*.test.mjs
       - name: Actual PostgreSQL and HTTP financial regressions
         working-directory: provider-csa/server
         run: node --test --test-concurrency=1 single-balance-snapshot.test.mjs provider-player-scope.test.mjs official-http.test.mjs postgres.test.mjs active-play-lease.test.mjs balance-snapshot.test.mjs balance-diagnostics.test.mjs fair-balance-queue.test.mjs withdraw-after-play.test.mjs play-schema-audit.test.mjs callback-queue.test.mjs callback-contract.test.mjs callback-admission.test.mjs

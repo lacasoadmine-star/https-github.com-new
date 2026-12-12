@@ -57,6 +57,19 @@ export function perGamePlayRuntimeSource(){
  }\n`;
 }
 
+export function playSessionDiagnosticsRuntimeSource(){
+ return `const swPlayGuardLogTimes=new Map();
+ function swObservePlayGuard(action,reason){
+  try{
+   if(!["open","heartbeat","end"].includes(action)||!["SCOPED_MISSING","LEASE_EXPIRED","STATE_ENDED","STATE_PENDING","STATE_ACTIVE","STATE_OTHER"].includes(reason))return;
+   const at=Date.now(),key=action+":"+reason;
+   if(at<(swPlayGuardLogTimes.get(key)||0))return;
+   swPlayGuardLogTimes.set(key,at+60000);
+   console.warn(JSON.stringify({event:"csa_play_guard_refused",action,reason,financialWrites:0}));
+  }catch{}
+ }\n`;
+}
+
 export function patchPrivateWallet(source) {
   if(createHash('sha256').update(source).digest('hex')!==privateWalletHash) {
     throw Error('CSA_STABLE_PLAYER_UNVERIFIED_RUNTIME');
@@ -69,6 +82,11 @@ export function patchPrivateWallet(source) {
   // The existing trigger can extend the stored lease beyond the proposed
   // one-minute value. Return that actual authorized expiry to the browser.
   source=replaceOnce(source,'if(await _.query("UPDATE sw_csa.play_sessions SET state=\'active\',expires=$2 WHERE id=$1",[I.id,E]),o==="heartbeat")','if(E=Number((await _.query("UPDATE sw_csa.play_sessions SET state=\'active\',expires=$2 WHERE id=$1 RETURNING expires",[I.id,E])).rows[0].expires),o==="heartbeat")');
+  // Observe only the two original browser guards, from their already-loaded
+  // row/action. No query, grant transition, response or financial rule changes.
+  source=replaceOnce(source,'g.rowCount!==1&&m("PLAY_SESSION_EXPIRED",410);','g.rowCount!==1&&(swObservePlayGuard(o,"SCOPED_MISSING"),m("PLAY_SESSION_EXPIRED",410));');
+  source=replaceOnce(source,'(Number(I.expires)<=l||I.state!==(o==="open"?"pending":"active"))&&m("PLAY_SESSION_EXPIRED",410)',
+   '(Number(I.expires)<=l||I.state!==(o==="open"?"pending":"active"))&&(swObservePlayGuard(o,Number(I.expires)<=l?"LEASE_EXPIRED":I.state==="ended"?"STATE_ENDED":I.state==="pending"?"STATE_PENDING":I.state==="active"?"STATE_ACTIVE":"STATE_OTHER"),m("PLAY_SESSION_EXPIRED",410))');
 
   const originalLookup = 'let N=E.player_id.startsWith("nw_s_"),p=await f.query(N?Fr:z.mapping,[t,E.player_id,E.currency]);';
   const scopedLookup = 'const stablePlayer=/^zplay_[a-f0-9]{48}$/.test(E.player_id);' +
@@ -97,7 +115,7 @@ export function patchPrivateWallet(source) {
     'if(grant.rowCount===1)journalPlayId=grant.rows[0].play_session_id;}' +
     'let v=BigInt(E.amount)');
   source=replaceOnce(source, 'I,N?T.play_id:null]),{status:G,balance:J(j)}', 'I,journalPlayId]),{status:G,balance:J(j)}');
-  return perGamePlayRuntimeSource()+source;
+  return perGamePlayRuntimeSource()+playSessionDiagnosticsRuntimeSource()+source;
 }
 
 let walletUrl;
