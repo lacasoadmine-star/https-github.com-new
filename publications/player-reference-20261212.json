@@ -1,0 +1,97 @@
+{
+  "project": "Superwin",
+  "date": "2026-12-12",
+  "publicUrl": "https://superwinn.net/",
+  "codeCommit": "03879cbfa34aef0f85801a2b453bb5c3fa64b67e",
+  "pullRequest": "https://github.com/lacasoadmine-star/https-github.com-new/pull/76",
+  "provider": {
+    "version": "2d1c47f1-5e70-4812-ab33-440c4b78fd8a",
+    "number": 167,
+    "deployment": "6cfb7c59-715e-40c5-b319-692d867f2cd5",
+    "percentage": 100,
+    "mainModule": "guest-play-entry-20261212/entry.mjs",
+    "modules": 45,
+    "retainedExact": 38,
+    "changed": [
+      "video-navigation-20261211/wrapper.mjs",
+      "play-shell.mjs",
+      "worker.mjs",
+      "dashboard-patch.mjs",
+      "launch-retry.mjs",
+      "assets.mjs",
+      "video-navigation-20261211/client.mjs"
+    ],
+    "hashReadbackDrift": [],
+    "bindingsInherited": true,
+    "runtimeAndDurableExportsPreserved": true
+  },
+  "seo": {
+    "version": "9b73f6a8-98cf-43da-a9eb-3f27d57dd22d",
+    "deployment": "3ab3a7d7-e90b-4c94-a0ef-93dba23ea71b",
+    "percentage": 100,
+    "sourceCommit": "7ba180079b89db91f4c856025079dc34625e0299",
+    "playerServiceBindingPreserved": true
+  },
+  "validation": {
+    "focusedNodeChecks": 12,
+    "focusedNodePassed": 12,
+    "ci": {
+      "id": 48992127728,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "03879cbfa34aef0f85801a2b453bb5c3fa64b67e",
+      "url": "https://github.com/lacasoadmine-star/https-github.com-new/actions/runs/48992127728"
+    },
+    "ciStepsPassed": 37,
+    "existingPostgresAndSessionChecks": "passed in disposable fixtures",
+    "backendTests": "passed",
+    "frontendBuilds": [
+      "player",
+      "agent",
+      "admin"
+    ],
+    "sourceAndRuntimeReadback": "passed",
+    "routes": {
+      "count": 28,
+      "changed": false
+    }
+  },
+  "liveChrome": {
+    "title": "Superwin",
+    "descriptionCount": 1,
+    "canonical": [
+      "https://superwinn.net/"
+    ],
+    "nativePlayForm": true,
+    "detailSubmitButtons": 1,
+    "guestPlayReturnsToExistingLogin": true,
+    "detailSupportLauncherHidden": true,
+    "backSearchRestored": "Habesha",
+    "backReturnedPlayEnabled": true,
+    "searchResultCount": "1 / 8,672 games"
+  },
+  "continuity": {
+    "nativePlayerLoginRetained": true,
+    "stableAccountProviderPlayerIdRetained": true,
+    "perGameSessionsRetained": true,
+    "existingActiveLeaseFollowsNativeLogin": true,
+    "providerTokenLifetimeStillProviderControlled": true
+  },
+  "preservation": {
+    "walletDeployment": "72fe7331-f86d-49ea-86d3-3c70244f24b1",
+    "walletRedeployed": false,
+    "walletVariablesChanged": false,
+    "productionFinancialWrites": false,
+    "productionTestAccounts": false,
+    "productionWagers": false,
+    "customerHistoryRewritten": false,
+    "providerOutcomesOrRtpChanged": false,
+    "agentAndNativePlayerWorkersChanged": false
+  },
+  "limits": [
+    "All enabled titles were not tested with paid production rounds.",
+    "Authenticated customer settlement reconciliation is not established by guest UI or disposable fixtures.",
+    "Google indexing and result ranking depend on its recrawl and were not verified as changed.",
+    "Operational callback timings are bounded samples, not a guarantee for every round or provider animation."
+  ]
+}
