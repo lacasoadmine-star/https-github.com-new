@@ -15,6 +15,7 @@ export function SWFundingAmount(value){
 // Uses the existing application's React runtime, session API, balance refresh,
 // menu and transfer sheet. No second account or wallet is introduced.
 export function SWOwnerFunding({user,refresh,onTransfer}){
+ if(!SWCanFund(user))return null;
  const [state,setState]=m.useState(null),[amount,setAmount]=m.useState(''),[notes,setNotes]=m.useState('');
  const [review,setReview]=m.useState(false),[busy,setBusy]=m.useState(false),[error,setError]=m.useState(''),[receipt,setReceipt]=m.useState(null);
  const pending=m.useRef(null),locked=m.useRef(false),storage='sw-owner-funding-pending:'+user.id;
@@ -39,7 +40,14 @@ export function SWOwnerFunding({user,refresh,onTransfer}){
  const input=(label,props)=>a.jsxs('label',{className:'field',children:[a.jsx('span',{children:label}),a.jsx('input',props)]});
  return a.jsxs('section',{className:'management-page owner-funding-page',children:[
   a.jsx('h1',{children:'Admin credit'}),
-  a.jsx('p',{children:'Lacaso · ID 100002 — add credit to your existing balance.'}),
+  a.jsx('p',{children:'Create internal administrative credit in your existing management balance.'}),
+  a.jsxs('section',{className:'white-card','aria-label':'Game credit and packages',children:[
+   a.jsx('h2',{children:'Game credit & packages'}),
+   a.jsx('p',{children:'View the current studio prepaid balance, available top-ups and packages in your provider account.'}),
+   a.jsx('a',{className:'teal',href:'https://casinosoftwareaggregator.com/portal/',target:'_blank',rel:'noopener noreferrer',children:'Open provider credit & packages'}),
+   a.jsx('p',{children:'Administrative ETB credit is recorded separately from prepaid provider funds and customer deposits.'}),
+   a.jsxs('div',{className:'row',style:{flexWrap:'wrap',gap:12},children:[a.jsx('a',{href:'#page=owner-audit',children:'Game movements'}),a.jsx('a',{href:'#page=bet-history',children:'Bet history'}),a.jsx('a',{href:'#page=transactions',children:'Transactions'})]})
+  ]}),
   error&&a.jsx('p',{role:'alert',children:error}),
   !state&&a.jsx('button',{className:'teal',disabled:busy,onClick:load,children:'Refresh balance'}),
   state&&a.jsxs(a.Fragment,{children:[
@@ -51,7 +59,7 @@ export function SWOwnerFunding({user,refresh,onTransfer}){
     a.jsxs('form',{onSubmit:e=>{e.preventDefault();setError('');setReceipt(null);try{setAmount(SWFundingAmount(amount));setReview(true);}catch(error){setError(SWFundingMessage(error.message));}},children:[
      input('Amount to add (ETB)',{name:'amount',type:'text',inputMode:'decimal',placeholder:'1,000,000',maxLength:20,required:true,value:amount,onChange:e=>setAmount(e.target.value)}),
      input('Notes (optional)',{name:'notes',maxLength:300,value:notes,onChange:e=>setNotes(e.target.value)}),
-     a.jsx('p',{children:'This amount will be added to your current balance.'}),
+     a.jsx('p',{children:'This creates one internal administrative allocation in your current balance, with a recorded receipt.'}),
      a.jsx('button',{className:'teal',type:'submit',disabled:busy,children:'Review'})
     ]})
    ]}),
@@ -71,3 +79,4 @@ export function patchOwnerFundingUi(source){
  for(const [from,to]of changes){if(source.split(from).length!==2)throw Error('OWNER_FUNDING_UI_ANCHOR_DRIFT');source=source.replace(from,to);}
  return source+'\n'+SWCanFund.toString()+'\n'+SWFundingMessage.toString()+'\n'+SWFundingAmount.toString()+'\n'+SWOwnerFunding.toString()+'\n'+FUNDING_UI_MARKER+'\n';
 }
+
