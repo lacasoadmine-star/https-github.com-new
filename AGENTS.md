@@ -1,3 +1,13 @@
+# Current stable Player and independent game continuity — 12 December 2026
+
+The latest user authorizes fixing one durable provider Player ID across all games and sessions, actual60-minute active continuity and removal of cross-game invalidation. Preserve current live Wallet8e0ff and Provider162/583352, all later Owner/Agent controls, original native login/register, existing canonical ETB wallets/ledger and signed late settlements. This focused scope supersedes historical restoration-only notes. See provider-csa/stable-player-continuity/README.md, online-migration.md and verification artifacts.
+
+Provider162 already sends validated account_player_id=zplay_…; keep it. Internal nw_s_… grant aliases must not become provider identities. New pending/active transitions remain single-game until exact csa_one_active_game_v1 is valid and old csa_one_active_play is absent. Prepare index concurrently, deploy compatible Wallet and receipt assets, drain older replicas, then explicitly remove only the old standalone partial unique index concurrently. No financial/history/account writes for migration. Never use a plain unique three-column index or apply unrelated staged deletionc6a932e7. After activation retain compatible per-game bootstrap guards during rollback; do not recreate the old index or mass-end games.
+
+Return the existing authenticated UPDATE's actual stored expiry; never revive ended/revoked/foreign/expired grants or extend beyond original native login. Keep Back distinct from explicit Exit/logout. All45 Provider modules must read back: four changed,41 retained exact,16bindings/runtime/SQLite exports and routes unchanged. Bump both immutable script imports; do not force-refresh active frames. No production test account/wallet/credit/wager/withdrawal, uncertain provider POST retry, session impersonation, forced win/loss quota or withdrawn payment gate. Preserve all current Owner/Agent and financial contracts. Historical notes follow.
+
+---
+
 # Current additive Owner management continuation — 11 December 2026
 
 The latest user explicitly resumes the two-video Owner/Agent management task and authorizes additive publication. This supersedes the older code-restoration-only restriction below for this scope. Authoritative records: provider-csa/owner-management-20261211/HANDOFF.md, publication.json, verification.json and PR66. Preserve existing Player/provider games, login, ETB wallets, ledger and original payment handlers.

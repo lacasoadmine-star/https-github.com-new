@@ -13,7 +13,7 @@ function expectedEtbPage(snapshot,url){
   for(const key of ['games','hero','featured'])page[key]=page[key].map(game=>({...game,demo:false}));
   return page;
 }
-test('every archived catalogue page retains exact order, game identity and Play route',()=>{
+test('every account catalogue page retains exact order, game identity and Play route',()=>{
   const seen=new Set();
   for(let offset=0;offset<snapshot.games.length;offset+=48){
     const u=new URL('https://example.test/?filter=all&category=all&offset='+offset);
@@ -34,33 +34,11 @@ test('search, studio, category and personal collections retain the same selectio
   }
 });
 
-test('complete directory and CSV retain all 11,913 IDs and restrict Play to the current account list',async()=>{
-  const {directoryResponse}=await import(pathToFileURL(join(process.env.CSA_PLAY_FIXTURE_MODULE_DIR,'directory.mjs')));
-  const archived={...snapshot,games:snapshot.games.map((g,i)=>i===0?{...g,name:'=Retired "game" <b>'}:g)};
-  const enabled={...snapshot,games:snapshot.games.slice(1,21)};
-  let reads=0;
-  const env={SSG_OFFICIAL_REFERENCES:{async get(k){reads++;return k==='csa/catalog-v1'?enabled:archived;}}};
-  const url='https://example.test/csa-assets-r3/catalogue-directory.html';
-  const get=async query=>directoryResponse(new Request(url+query),env);
-  const html=await(await get('')).text();
-  assert.match(html,/11,913 games · 20 available · 11,893 unavailable/);
-  assert.match(html,/Page 1 of 249/);assert.match(html,/href="[^"]+page=2"/);
-  const retired=await(await get('?status=unavailable&q='+archived.games[0].game_id)).text();
-  assert.match(retired,/&lt;b&gt;/);assert.doesNotMatch(retired,/<form class="play"/);
-  const available=await(await get('?status=available&page=10')).text();
-  assert.doesNotMatch(available,/Play demo|value="demo"/i);
-  assert.equal((available.match(/name="mode" value="real"/g)||[]).length,20);
-  assert.equal((available.match(/<form class="play"/g)||[]).length,20);assert.match(available,/Page 1 of 1/);
-  const file=await get('?format=csv');assert.match(file.headers.get('content-disposition'),/attachment/);
-  const csv=await file.text();assert.match(csv,/"'=Retired ""game"" <b>"/);
-  assert.equal((csv.match(/,"Unavailable","https:\/\/superwinn\.net\/games\/csa_[a-z0-9_-]+",""/g)||[]).length,11893);
-  assert.equal((csv.match(/,"Available","https:\/\/superwinn\.net\/games\/csa_[a-z0-9_-]+","\/games\/csa_/g)||[]).length,20);
-  const active=await get('?id='+enabled.games[0].game_id),inactive=await get('?id='+archived.games[0].game_id);
-  assert.match(await active.text(),/<form class="play"/);assert.equal(inactive.status,200);assert.doesNotMatch(await inactive.text(),/<form class="play"/);
-  assert.equal((await get('?id=unknown-id')).status,404);
-  assert.equal(reads,2);
-  const bad={SSG_OFFICIAL_REFERENCES:{get:async k=>k==='csa/catalog-v1'?enabled:{games:[]}}};
-  assert.equal((await directoryResponse(new Request(url),bad)).status,503);
+test('dashboard catalogue modules do not offer the full list or CSV',async()=>{
+  const {assets}=await import(pathToFileURL(join(process.env.CSA_PLAY_FIXTURE_MODULE_DIR,'assets.mjs')));
+  for(const name of ['dashboard-catalogue.mjs','catalogue-controls.mjs','catalogue-play.mjs']){
+    assert.doesNotMatch(assets[name].body,/Full catalogue|catalogue-directory\.html|Download ETB games/i);
+  }
 });
 
 test('the original directory keeps its membership when the studio adds new IDs',async()=>{

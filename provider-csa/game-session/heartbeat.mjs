@@ -28,7 +28,16 @@ export function createGameHeartbeat({check,isVisible,now=Date.now,random=Math.ra
   pause();void run(true);
  }
  return{
-  start(){if(stopped||started)return;started=true;void run(false);},
+  start({verified=false}={}){
+   if(stopped||started)return;
+   started=true;
+   if(verified){
+    // This document has just been authorised by the existing server heartbeat.
+    // Use the same minimum gap as a recently completed client check.
+    lastStarted=now();
+    schedule(minGap);
+   }else void run(false);
+  },
   wake,pause,
   stop(){stopped=true;pause();}
  };

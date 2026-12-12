@@ -1,6 +1,7 @@
 // Only the five pinned original bootstrap batches are eligible. Monetary SQL,
 // original migration DML and unknown migrations pass through unchanged.
 import{createHash}from'node:crypto';
+import{LEGACY_PLAY_INDEX_SQL,PER_GAME_INDEX_VALID_EXPRESSION}from'./per-game-play-index.mjs';
 export const WALLET_MIGRATION_HASHES=new Set([
  'ff5342963d4894fa5d55c7a040e159cc4474da5a2b86e081a50d7f5d64cdf9c4',
  '8d8a20937485012f0fc635e751ba07653b31d91c57494a8873198c1a711a8a5c',
@@ -18,7 +19,7 @@ export function repeatSafeWalletDdl(sql){
   return wrap("NOT EXISTS(SELECT 1 FROM pg_catalog.pg_trigger t WHERE t.tgrelid=pg_catalog.to_regclass('"+table+"') AND t.tgname='"+name+"' AND NOT t.tgisinternal AND t.tgfoid=pg_catalog.to_regprocedure('"+fn+"()') AND t.tgtype="+type+" AND t.tgenabled='O' AND t.tgnargs=0 AND t.tgqual IS NULL AND cardinality(t.tgattr::smallint[])=0)",statement);
  });
  result=result.replace(/^ALTER TABLE ([a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*) ADD COLUMN IF NOT EXISTS ([a-z_][a-z0-9_]*) ([^;]+);/gm,(statement,table,column)=>wrap("NOT EXISTS(SELECT 1 FROM pg_catalog.pg_attribute WHERE attrelid=pg_catalog.to_regclass('"+table+"') AND attname='"+column+"' AND attnum>0 AND NOT attisdropped)",statement));
- result=result.replace(/^CREATE (?:UNIQUE )?INDEX IF NOT EXISTS ([a-z_][a-z0-9_]*) ON ([a-z_][a-z0-9_]*)\.[^;]+;/gm,(statement,index,schema)=>wrap("pg_catalog.to_regclass('"+schema+'.'+index+"') IS NULL",statement));
+ result=result.replace(/^CREATE (?:UNIQUE )?INDEX IF NOT EXISTS ([a-z_][a-z0-9_]*) ON ([a-z_][a-z0-9_]*)\.[^;]+;/gm,(statement,index,schema)=>wrap("pg_catalog.to_regclass('"+schema+'.'+index+"') IS NULL"+(statement===LEGACY_PLAY_INDEX_SQL?' AND NOT ('+PER_GAME_INDEX_VALID_EXPRESSION+')':''),statement));
  result=result.replace(/^CREATE TABLE IF NOT EXISTS ([a-z_][a-z0-9_]*\.[a-z_][a-z0-9_]*)\s*\([^;]+\);/gm,(statement,table)=>wrap("pg_catalog.to_regclass('"+table+"') IS NULL",statement));
  result=result.replace(/^CREATE SCHEMA IF NOT EXISTS ([a-z_][a-z0-9_]*);/gm,(statement,schema)=>wrap("NOT EXISTS(SELECT 1 FROM pg_catalog.pg_namespace WHERE nspname='"+schema+"')",statement));
  return result;

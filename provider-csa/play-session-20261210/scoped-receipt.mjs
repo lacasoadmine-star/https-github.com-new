@@ -42,3 +42,7 @@ export async function renewReceipt(request, env, receipt, expires) {
 export function expireReceipt(request, id) {
   return cookie(request,selector) === undefined ? clearPlayReceipt() : prefix+id+'='+attributes+'; Max-Age=0';
 }
+export function expireReadReceipt(request, id) {
+  // A delayed GET must not clear the legacy shared cookie or a newer grant.
+  return cookie(request,selector) === id ? expireReceipt(request,id) : null;
+}
