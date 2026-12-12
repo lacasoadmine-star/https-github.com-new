@@ -17,5 +17,6 @@ COPY wallet-lock-admission.mjs ./
 COPY owner-accounts.mjs owner-management.mjs owner-reports.mjs ./
 COPY wallet-repeat-schema.mjs wallet-repeat-install.mjs wallet-stable-player.mjs ./
 COPY per-game-play-index.mjs ./
+COPY database-fault-isolation.mjs ./
 USER node
 CMD ["node","node-host.mjs"]
