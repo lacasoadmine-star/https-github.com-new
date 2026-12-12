@@ -311,7 +311,7 @@ export function installCsa(previous){
      let data;try{data=await readCachedWinnerFeed(env,period);}catch{return json({error:'WINNERS_UNAVAILABLE'},503);}
      if(data?.currency!=='ETB'||data.period!==period||!Array.isArray(data.winners)||data.winners.length>10)return json({error:'WINNERS_UNAVAILABLE'},503);
      const c=await catalog(env);
-     const winners=data.winners.flatMap(w=>{const game=findOfficialGame(c,w.game_id);return game&&typeof w.player==='string'&&/^\d{2}\*{4}\d{3}$/.test(w.player)&&Number.isSafeInteger(w.amount_minor)&&w.amount_minor>0&&typeof w.played_at==='string'&&Number.isFinite(Date.parse(w.played_at))?[{player:w.player,amount_minor:w.amount_minor,played_at:w.played_at,game:gameDto(game)}]:[];});
+     const winners=data.winners.flatMap(w=>{const game=findOfficialGame(c,w.game_id);return game&&typeof w.player==='string'&&/^\d{2}\*{4}\d{3}$/.test(w.player)&&Number.isSafeInteger(w.amount_minor)&&w.amount_minor>0&&typeof w.played_at==='string'&&Number.isFinite(Date.parse(w.played_at))?[{player:w.player,amount_minor:w.amount_minor,played_at:w.played_at,game:{...gameDto(game),playPath:officialGamePath(game.game_id)}}]:[];});
      return json({currency:'ETB',period,winners,...(data.updated_at?{updated_at:data.updated_at}:{})});
     }
     if(request.method==='GET'&&path==='/api/csa/games'){
