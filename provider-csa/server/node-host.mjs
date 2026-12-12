@@ -20,6 +20,8 @@ import {CALLBACK_PATH} from './contract.mjs';
 import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
 import {createCallbackAffinity,createPlaySessionAdmission,withActivePlayRenewal} from './play-session-scope.mjs';
 import {prepareMultiGameIndex} from './per-game-play-index.mjs';
+import {installDatabaseFaultIsolation} from './database-fault-isolation.mjs';
+installDatabaseFaultIsolation(pg.Pool);
 register('./wallet-stable-player.mjs',import.meta.url,{data:{target:new URL('./wallet.mjs',import.meta.url).href}});
 const {default:app,closeWalletPool}=await import('./wallet.mjs');
 const createPool=()=>new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
