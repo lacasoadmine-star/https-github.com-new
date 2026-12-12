@@ -1,0 +1,169 @@
+{
+  "scope": "Stable canonical Player identity and independent game continuity; no financial history/account reset",
+  "sourceCommit": "b5abad14bccc86decbddf0d0eea0ab773ac0e5cc",
+  "pullRequest": "https://github.com/lacasoadmine-star/https-github.com-new/pull/73",
+  "ci": {
+    "id": 48916966284,
+    "conclusion": "success",
+    "nodeTests": 406,
+    "backendTests": 9,
+    "frontendBuilds": 3
+  },
+  "wallet": {
+    "deployment": "cbbf78a8-baa7-45a3-af8f-eb18c4134abd",
+    "status": "SUCCESS",
+    "previousDeployment": "75072306-84e1-4278-8ab2-00e36a4f51f3",
+    "previousStatus": "REMOVED",
+    "sourceCommit": "b5abad14bccc86decbddf0d0eea0ab773ac0e5cc",
+    "originalBuildStartDeployNetworkingRetained": true,
+    "privatePatchedSha256": "30269a23452788f3a4d9a354626b1423a7f8bddd74dacd11efe6a8e088b3386d"
+  },
+  "edge": {
+    "deployment": "1c6a3bc5-8788-49db-a3c2-4505c7d4ec3b",
+    "versions": [
+      {
+        "version_id": "65e71cd6-c053-419a-9552-8c038c467432",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-12-12T02:09:48.267875Z",
+    "previous": "1f4ef2cb-ef6d-4722-868e-29cc0530038f",
+    "version": "65e71cd6-c053-419a-9552-8c038c467432",
+    "number": 163,
+    "modules": 45,
+    "changed": [
+      "worker.mjs",
+      "scoped-receipt.mjs",
+      "play-shell.mjs",
+      "assets.mjs"
+    ],
+    "unchangedModules": 41,
+    "bindings": 16,
+    "runtimeAndSqliteExportsRetained": true,
+    "hashes": {
+      "api.mjs": "4dfcf171e94674817b342921b8f33881dbc5593fb20cb8a422f1a645ef4a21a8",
+      "assets.mjs": "da9d1fdf9a1224a0a0902f49c0bf4559c96fa964177ea3793a4a292a45fc731a",
+      "catalogue-snapshot.mjs": "08a0e211e346f5720d3efb379065ae2c24717aee345c9ca8cd78895a82598738",
+      "catalogue.mjs": "3752dae4d1b79938e9e7df695d74d7cb5a33194afcfd14dbece1812b7407930d",
+      "dashboard-patch.mjs": "07d415fd4e0c297d9e732b48c7533c605a4d5f46efd42d252dea53b66c01f59f",
+      "deposit-ui-patch.mjs": "ccdf4890c0fd78a31054c2b661d81480dbf4334b9aabc2bb67e5fb408d90410e",
+      "directory.mjs": "a5f31d514b8d659b4188b57eeb53aed36df1af09c87fc35d836704a55875d7af",
+      "entry.mjs": "60eb120fde9f2d8b64133e3986a2272134c38b5d68850a4db66cc6aaf4d14f57",
+      "guest-play-entry-20261212/entry.mjs": "5494c044bae12b756bee48b08db597ee9fa170189a16ab03c1818ad0d416f6b9",
+      "guest-play-entry-20261212/intent.mjs": "1353df314a03fddbb5384619fe633c2417ef2cbefd4ba47c8537caf24bea745b",
+      "guest-play-entry-20261212/wrapper.mjs": "ecc088a53b999f8451dfc883ff6256bb20826db3f9cac3744e5a9a122568c8a9",
+      "launch-coalescing.mjs": "7ac83b8dddcf8fe2c76592b954a7cedb2160dd188ed31e98c1ef552303cf03fe",
+      "launch-retry.mjs": "ecef066343e6bc6a7340f9f4e7bd90d7bf19a1597199baa236cfe4b1912ea5c2",
+      "mailbox/core.mjs": "caa93e51bc6ef1212041b534b601053a72d0470b3f8eb9f45cad68723afc0b75",
+      "mailbox/provider.mjs": "6825ad0769424b0ee56bd774f32aa9dfe5cc715ec0c18bc0e4a3719db2155190",
+      "mailbox/ui-patch.mjs": "5cd2feb28e75311098e8bdcdee5072dbbe851edd3d944ec0fdd47b151233a67a",
+      "nextwin-brand/portal-links.mjs": "731a47d666f51e194f05f64c0546858ff2159ac689d1b8bc5bee51e5acace932",
+      "play-context.mjs": "10131bf776994ab691c9b8b5dff84d91d76c440dc49904d53f805a3b4e7041b0",
+      "play-errors.mjs": "f1b2d6b74c4c88d5668641ef9502295bb31e620a9021fb2356bf53017e006db7",
+      "play-receipt.mjs": "cf1e2173f0471e6f05d828feb445ad6714486937d559f831a3b2ddebefdb9ba2",
+      "play-shell.mjs": "072c4692cf9649e2531ec3c5504c3d0c5f1e934b1289f00a644328ca40bbf528",
+      "player-activity-ui.mjs": "586ea4735ee79d70940918a73e7b5eb95a2a524472b9c4bd7b625ee1bc009332",
+      "player-services/client.mjs": "067f01f0f1f9ecec74ec8d98f9f73a8c14592f158b2836af367bcfa09217b94b",
+      "player-services/entry.mjs": "f634b42caccb0a99826309483111657870dac7b3e52dd8b3b27680dc4efd2283",
+      "player-services/style.mjs": "68eda037d43754947a7d224fc2001418d6688f2118d2996d870a9badb32730e5",
+      "player-services/wrapper.mjs": "a55b3b83d51dd4c62bc1793208308848db26cf26b9199be0267235bb31f24342",
+      "portal-entry.mjs": "abdfcf0ea67da4528c3d6a33702f2481ed3d901f86d698bc10f047716873e339",
+      "provider-launch-check.mjs": "4722f613b03788c38975096ac859ab837397576691524518511dc96a39d27d6e",
+      "readability.mjs": "b0ffd9ec68f8520e61a1ed36880f3e3857e9b0f40a2152d35378b47f5b6ee819",
+      "round-history.mjs": "21aeca50f899d337479e18e935a573d3894e4353ca1ef9986600d812deda01df",
+      "scoped-receipt.mjs": "3bf808909b3a17d03e597f352d13a41abacf638ca560ab7e16c9990bc6c82a88",
+      "security/durable-entry.mjs": "3d0ef9b22c03891f343368d098a4681604aecfb48651827d3c678ca523bd7e56",
+      "security/gate.mjs": "a20355360aa5e4487cf3b99b25bd379565796fbdbb0b8dc475b30eb870f5fc65",
+      "server/route-contract.mjs": "21fb85a10569cb2d5788839f5c1623019538e751623fcfa7ab0ce791555b910a",
+      "stability-entry.mjs": "9fab5ffd3f12aaafe0bc7123e48f2995303deb6803d009630e3b5d116c6d1bd9",
+      "studio-landing.mjs": "cd670aaaeea5cbb487ff8c5217ff1df2ca59b79c0cc004561fc7fb2ab3f222e2",
+      "support-logos.mjs": "792f4462afd9b582b60112add7e8e32f1d26d2139715f2ba39a1e5ed9ebcefbb",
+      "video-navigation-20261211/client.mjs": "9c45ac883fac68f48b11633ada8728289fd9bd6dd903638fd37c83a0ab862529",
+      "video-navigation-20261211/entry.mjs": "5db0ddc312f0bd2189cc592a2e4d82dfe92bcbd9cc426bfa862d5cee660fa0ac",
+      "video-navigation-20261211/wrapper.mjs": "a56b67aeb1abf9c7dfec096a99fa780b6c9df2cb4bc4ed38874509a6b70fa626",
+      "wallet-backend.mjs": "ca41b247062b4f2d72a25cc700f6e2433116fdad67b8cf4b1b04e7bf13aed1c8",
+      "withdrawal-code/durable-bridge.mjs": "6b8da3d341b542fc40b5fc1c16d9f9c59066485300036b432fd2939722cb7940",
+      "withdrawal-code/durable-entry.mjs": "87f806f09adef37ff99f3c4c89ccea30356511c30030cfd67ae8a4b6edfecefa",
+      "withdrawal-code/ui-patch.mjs": "abde539f13553fda9ce73f5b5688a029d0c873fceb41d44e192c09e5dd807af9",
+      "worker.mjs": "4b574cd9f111b32691565a230b70b428933dbfc72474233a3095d353eded20e7"
+    }
+  },
+  "migration": {
+    "replacement": {
+      "schema": "sw_csa",
+      "table": "play_sessions",
+      "name": "csa_one_active_game_v1",
+      "method": "btree",
+      "isPrimary": false,
+      "isUnique": true,
+      "isValid": true,
+      "sizeBytes": 49152,
+      "scans": 726,
+      "definition": "CREATE UNIQUE INDEX csa_one_active_game_v1 ON sw_csa.play_sessions USING btree (account_id, user_id, game_id) WHERE (state = 'active'::text)",
+      "constraint": null
+    },
+    "removed": {
+      "schema": "sw_csa",
+      "table": "play_sessions",
+      "name": "csa_one_active_play",
+      "method": "btree",
+      "isPrimary": false,
+      "isUnique": true,
+      "isValid": true,
+      "sizeBytes": 147456,
+      "scans": 914358,
+      "definition": "CREATE UNIQUE INDEX csa_one_active_play ON sw_csa.play_sessions USING btree (account_id, user_id) WHERE (state = 'active'::text)",
+      "constraint": null
+    },
+    "concurrent": true,
+    "previousReplicaDrainedBeforeActivation": true,
+    "financialWrites": 0
+  },
+  "otherWorkers": {
+    "unchanged": [
+      "superwinn-api",
+      "superwin-agent",
+      "superwin-player",
+      "superwin-seo-edge",
+      "superwin-telegram-support",
+      "superwin-agent-static-cache",
+      "superwin-public-catalog-cache",
+      "superwin-search-entrance-edge",
+      "superwin-player-canonical"
+    ],
+    "routes": 28
+  },
+  "guestBrowser": {
+    "success": true,
+    "result": {
+      "rootStatus": 200,
+      "title": "Superwin | Player Games",
+      "results": [
+        {
+          "name": "play-session-v3.mjs",
+          "status": 200,
+          "sha256": "3ee07337e1f224d0a60fbd1f1a90979bc8c8a9776bb59e7e8896e1013bb117c7",
+          "newRevision": true,
+          "backStillEnds": false
+        },
+        {
+          "name": "play-navigation-v2.mjs",
+          "status": 200,
+          "sha256": "aa54f10642d857b3c28903a47e0b29430d3eb44343cda82b47a40b1d8ec67ea4",
+          "newRevision": false,
+          "backStillEnds": false
+        }
+      ],
+      "pageErrors": 0
+    }
+  },
+  "limits": [
+    "Fixture and guest/health evidence do not certify every paid title or 20,000 concurrent paid players.",
+    "The bounded live log sample still contains two PLAY_SESSION_EXPIRED refusals after publication; the original generic logs cannot establish their scope or cause. Do not suppress real expired/ended/revoked refusals or claim all sessions error-free.",
+    "Existing executing old scripts are not forcibly refreshed. New documents/reloads receive the versioned asset chain."
+  ],
+  "productionTestAccounts": 0,
+  "productionWalletsCreated": 0,
+  "productionWagers": 0,
+  "productionMoneyWrites": 0
+}

@@ -1,0 +1,163 @@
+{
+  "scope": "Bounded service aggregates; no player identifiers or session values",
+  "events": [
+    {
+      "at": "2026-12-12 02:11:19.935",
+      "event": "csa_play_action_timing",
+      "kind": "end",
+      "count": 5,
+      "maxMs": 129
+    },
+    {
+      "at": "2026-12-12 02:11:19.935",
+      "event": "csa_play_action_timing",
+      "kind": "heartbeat",
+      "count": 30,
+      "maxMs": 52
+    },
+    {
+      "at": "2026-12-12 02:11:19.935",
+      "event": "csa_play_action_timing",
+      "kind": "open",
+      "count": 3,
+      "maxMs": 23
+    },
+    {
+      "at": "2026-12-12 02:11:19.935",
+      "event": "csa_play_action_timing",
+      "kind": "create",
+      "count": 3,
+      "maxMs": 94
+    },
+    {
+      "at": "2026-12-12 02:11:19.935",
+      "event": "csa_signed_callback_timing",
+      "kind": "rollback",
+      "count": 1,
+      "maxMs": 26
+    },
+    {
+      "at": "2026-12-12 02:11:19.935",
+      "event": "csa_signed_callback_timing",
+      "kind": "credit",
+      "count": 20,
+      "maxMs": 76
+    },
+    {
+      "at": "2026-12-12 02:11:19.935",
+      "event": "csa_signed_callback_timing",
+      "kind": "debit",
+      "count": 173,
+      "maxMs": 171
+    },
+    {
+      "at": "2026-12-12 02:11:19.935",
+      "event": "csa_signed_callback_timing",
+      "kind": "balance",
+      "count": 205,
+      "maxMs": 65
+    },
+    {
+      "at": "2026-12-12 02:10:40.788",
+      "event": "csa_request_failed",
+      "code": "PLAY_SESSION_EXPIRED"
+    },
+    {
+      "at": "2026-12-12 02:10:19.935",
+      "event": "csa_play_action_timing",
+      "kind": "end",
+      "count": 2,
+      "maxMs": 32
+    },
+    {
+      "at": "2026-12-12 02:10:19.935",
+      "event": "csa_play_action_timing",
+      "kind": "heartbeat",
+      "count": 26,
+      "maxMs": 468
+    },
+    {
+      "at": "2026-12-12 02:10:19.935",
+      "event": "csa_play_action_timing",
+      "kind": "open",
+      "count": 1,
+      "maxMs": 32
+    },
+    {
+      "at": "2026-12-12 02:10:19.935",
+      "event": "csa_play_action_timing",
+      "kind": "create",
+      "count": 1,
+      "maxMs": 97
+    },
+    {
+      "at": "2026-12-12 02:10:19.935",
+      "event": "csa_signed_callback_timing",
+      "kind": "credit",
+      "count": 23,
+      "maxMs": 603
+    },
+    {
+      "at": "2026-12-12 02:10:19.935",
+      "event": "csa_signed_callback_timing",
+      "kind": "debit",
+      "count": 171,
+      "maxMs": 583
+    },
+    {
+      "at": "2026-12-12 02:10:19.935",
+      "event": "csa_signed_callback_timing",
+      "kind": "balance",
+      "count": 236,
+      "maxMs": 405
+    },
+    {
+      "at": "2026-12-12 02:10:19.815",
+      "event": "csa_request_failed",
+      "code": "PLAY_SESSION_EXPIRED"
+    },
+    {
+      "at": "2026-12-12 02:09:36.012",
+      "event": "csa_play_action_timing",
+      "kind": "end",
+      "count": 2,
+      "maxMs": 36
+    },
+    {
+      "at": "2026-12-12 02:09:36.012",
+      "event": "csa_play_action_timing",
+      "kind": "heartbeat",
+      "count": 13,
+      "maxMs": 113
+    },
+    {
+      "at": "2026-12-12 02:09:36.012",
+      "event": "csa_signed_callback_timing",
+      "kind": "rollback",
+      "count": 3,
+      "maxMs": 87
+    },
+    {
+      "at": "2026-12-12 02:09:36.012",
+      "event": "csa_signed_callback_timing",
+      "kind": "credit",
+      "count": 10,
+      "maxMs": 36
+    },
+    {
+      "at": "2026-12-12 02:09:36.012",
+      "event": "csa_signed_callback_timing",
+      "kind": "debit",
+      "count": 64,
+      "maxMs": 194
+    },
+    {
+      "at": "2026-12-12 02:09:36.012",
+      "event": "csa_signed_callback_timing",
+      "kind": "balance",
+      "count": 86,
+      "maxMs": 204
+    }
+  ],
+  "notEveryPaidRound": true
+}
