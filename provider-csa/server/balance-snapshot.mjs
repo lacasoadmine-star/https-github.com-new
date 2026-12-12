@@ -10,6 +10,7 @@ import {BalanceQueueError} from './fair-balance-queue.mjs';
 import {WALLET_LOCK_SQL,acquireWalletRows} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
 const lockSql=WALLET_LOCK_SQL;
+const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR SHARE';
 // Keep room for the original commit and gateway response inside eight seconds.
 // The old five-second admission budget could reject a correctly queued callback
 // before the provider deadline even when its wallet rows were already available.
@@ -44,8 +45,14 @@ function installDriverAdapter(){
    return operation;
   }
   if(current?.readOnly===true){
-   if(statement===lockSql){statement=lockSql.slice(0,-' FOR UPDATE'.length);note();}
-   else if(statement&&typeof statement==='object'&&statement.text===lockSql){statement={...statement,text:lockSql.slice(0,-' FOR UPDATE'.length)};note();}
+   const text=typeof statement==='string'?statement:statement?.text;
+   const snapshot=text===lockSql?lockSql.slice(0,-' FOR UPDATE'.length)
+    :text===singleBalanceSql?singleBalanceSql.slice(0,-' FOR SHARE'.length):null;
+   if(snapshot){
+    if(typeof statement==='string')statement=snapshot;
+    else{statement={...statement,text:snapshot};delete statement.name;}
+    note();
+   }
   }
   return query.call(this,statement,...args);
  };
