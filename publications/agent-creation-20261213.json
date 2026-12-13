@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "timezone": "Africa/Addis_Ababa",
+  "scope": "Add subordinate Agent creation inside the existing video-matched Agent workspace; preserve all prior pages, Owner tools, Player portal and provider games.",
+  "repository": "lacasoadmine-star/https-github.com-new",
+  "branch": "feat/agent-create-video-20261213",
+  "pull_request": "https://github.com/lacasoadmine-star/https-github.com-new/pull/78",
+  "source": {
+    "backend": "0005e19695c6a3ba621d499dda2697651b44a123",
+    "agent_edge": "84e4c3dd1d7856f5221435f6a9aca7696dc80ee9",
+    "baseline_agent_version": "d2318f1b-09f1-4c26-a183-a5575cd16970"
+  },
+  "deployment": {
+    "agent": {
+      "script": "superwin-agent",
+      "version": "3d0323d6-be07-4392-b6b8-654ac50cd3aa",
+      "deployment": "366f88b9-c88d-4f58-80c8-083445b97106",
+      "percentage": 100,
+      "modules": 50,
+      "original_baseline_modules_retained_exact": 44,
+      "bindings_and_runtime_unchanged": true,
+      "script_exports_preserved": true,
+      "revision": "superwin-agent-create-20261213-r2"
+    },
+    "wallet": {
+      "service_id": "ff396b0b-c86b-410f-9bfc-d9288605b41a",
+      "deployment": "33cdc9c1-a863-408e-ac17-d9746b3682c7",
+      "status": "SUCCESS",
+      "pinned_source": "0005e19695c6a3ba621d499dda2697651b44a123",
+      "original_start_build_deploy_config_preserved": true,
+      "variable_names_preserved": 29
+    },
+    "native": {
+      "deployment": "6f13160d-d4ec-4961-bfae-2eaa928a6123",
+      "unchanged": true
+    },
+    "other_worker_deployments": {
+      "superwin-player": "4890c07d-7088-4fb6-afb4-21ce0af41c06",
+      "superwin-studio-provider": "6cfb7c59-715e-40c5-b319-692d867f2cd5",
+      "superwin-player-canonical": "25245795-6b61-4576-9cc3-817005f68eb4",
+      "superwin-player-registration": "20c8d8b5-450b-4087-ad64-8837dfa54aca"
+    },
+    "unrelated_environment_staged_deletion_applied": false
+  },
+  "capabilities": {
+    "owner": [
+      "master_agent",
+      "super_agent",
+      "agent",
+      "sub_agent"
+    ],
+    "master_agent": [
+      "super_agent",
+      "agent",
+      "sub_agent"
+    ],
+    "super_agent": [
+      "agent",
+      "sub_agent"
+    ],
+    "agent": [
+      "sub_agent"
+    ],
+    "sub_agent": [],
+    "cashier": [],
+    "parent": "authenticated creator",
+    "currency": "ETB",
+    "new_wallet_balance": 0,
+    "existing_accounts_and_balances_updated": false
+  },
+  "validation": {
+    "ci": [
+      {
+        "run": 49054383818,
+        "source": "0005e19695c6a3ba621d499dda2697651b44a123",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "run": 49055337155,
+        "source": "84e4c3dd1d7856f5221435f6a9aca7696dc80ee9",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "isolated": {
+      "postgres_creation_and_existing_owner_report_checks": 23,
+      "original_backend_checks": 9,
+      "frontend_builds": 3,
+      "chromium_layouts": 16,
+      "new_compiled_ui_checks": 7,
+      "original_ui_permission_checks": 13,
+      "actual_workerd_boundary_checks": true,
+      "rapid_close_then_create_regression_passed": true
+    },
+    "live": {
+      "agent_form_opened": true,
+      "empty_form_only": true,
+      "revision_from_dom_script_and_style": "superwin-agent-create-20261213-r2",
+      "horizontal_overflow": false,
+      "existing_authenticated_agent_sees_sub_agent_only": true,
+      "performance_full_view_details_and_additional_opened": true,
+      "player_catalogue_and_guest_login_register_present": true,
+      "wallet_health_samples": [
+        {
+          "status": 200,
+          "walletReady": true,
+          "currency": "ETB"
+        },
+        {
+          "status": 200,
+          "walletReady": true,
+          "currency": "ETB"
+        },
+        {
+          "status": 200,
+          "walletReady": true,
+          "currency": "ETB"
+        },
+        {
+          "status": 200,
+          "walletReady": true,
+          "currency": "ETB"
+        },
+        {
+          "status": 200,
+          "walletReady": true,
+          "currency": "ETB"
+        }
+      ],
+      "bounded_new_deployment_warn_error_log_rows": 0
+    },
+    "production_test_account_creations": 0,
+    "production_financial_writes": 0,
+    "production_wagers": 0,
+    "limits": [
+      "Owner/Master/Super production creation was not exercised; hierarchy and canonical login compatibility are proven in disposable PostgreSQL and compiled UI fixtures.",
+      "No authenticated paid game or every-title test was performed. Existing Player/provider deployments were verified unchanged.",
+      "Bounded health/log checks do not assert unlimited load or that all historical production errors are absent."
+    ]
+  },
+  "recordings": [
+    "23093.mp4",
+    "1000003693.mp4",
+    "1000003694.mp4",
+    "1000006604.mp4"
+  ],
+  "notes": [
+    "Existing Details/Additional, History/EPOS, User Transactions, Commission Calculations, Payment Requests, filters, totals and profile/format settings remain their original implementations.",
+    "Performance mobile cards now include ID, username, Player Signups and FTD Count from live data.",
+    "Original users-mutation preflight, active native session authorization, hierarchy scope, atomic audit receipt and retry idempotency apply.",
+    "Do not redeploy the backend for later Agent-only or publication-only commits. Keep the backend source pinned.",
+    "Do not apply unrelated staged deletion c6a932e7-c076-43ca-9ebe-8b01d0d14f11."
+  ]
+}
