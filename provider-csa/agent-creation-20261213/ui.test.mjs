@@ -24,6 +24,8 @@ async function mount(tier,{uncertain=false}={}){
   if(path==='me')return Response.json(user);
   if(path==='users')return Response.json(accounts);
   if(path==='owner/directory')return Response.json({accounts,counts:{agents:accounts.length,players:0},next:null});
+  if(path==='operations')return Response.json({deposits:[],withdrawals:[],rounds:[],transfers:[]});
+  if(path==='agent-payment-history')return Response.json({deposits:[],withdrawals:[]});
   if(path==='sync')return Response.json({revision:'fixture'});
   if(path==='notification-preferences')return Response.json({muted:false});
   if(['notifications','favourites','sessions','commissions'].includes(path))return Response.json([]);
@@ -55,5 +57,15 @@ test('sub-agent/cashier gain no higher-tier creation and uncertain form retries 
   form.dispatchEvent(new a.w.Event('submit',{bubbles:true,cancelable:true}));await a.until(()=>a.doc.body.textContent.includes('Retry the same request.'));assert(form.querySelector('fieldset').disabled);
   form.dispatchEvent(new a.w.Event('submit',{bubbles:true,cancelable:true}));await a.until(()=>a.doc.querySelector('.aw-agent-created'));
   const posts=a.calls.filter(c=>c.method==='POST');assert.equal(posts.length,2);assert.deepEqual(posts[0].body,posts[1].body);assert.deepEqual(a.errors,[]);
+ }finally{a.dom.window.close();}
+});
+
+test('rapid Close and Create preserves the newly opened action sheet',async()=>{
+ const a=await mount('master_agent');try{
+  await a.until(()=>a.doc.querySelector('.aw-create-trigger'));a.doc.querySelector('[aria-label="Balance"]').click();await a.until(()=>a.doc.querySelector('dialog[open]'));
+  a.doc.querySelector('dialog[open] header button').click();a.doc.querySelector('.aw-create-trigger').click();
+  await new Promise(r=>setTimeout(r,220));
+  assert(a.doc.querySelector('dialog[open]'),'new Create sheet must outlive previous close animation');
+  assert.equal(a.doc.querySelector('dialog[open] h2').textContent,'Create');assert.deepEqual(a.errors,[]);
  }finally{a.dom.window.close();}
 });

@@ -15,7 +15,7 @@ const {AWPermissionsLive}=livePermissions;
 import {AWAccount,AWAccountPreview,accountPresentationHelpers} from './account-presentation-helpers.mjs';
 const {AWProductReport,AWPerformanceDetail,AWCommissionDetail}=productPresentation;
 const {AWPayments,AWPaymentRangePicker}=paymentPresentation;
-export const WORKSPACE_REVISION = 'superwin-agent-create-20261213-r1';
+export const WORKSPACE_REVISION = 'superwin-agent-create-20261213-r2';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -538,7 +538,7 @@ export function AWApp({user,busy,action,logout,notice}) {
       AWEl('button',{type:'button',className:'aw-account-menu','aria-label':'Account menu',onClick:()=>setSheet({kind:'menu'})},AWEl('span',{className:'aw-avatar','aria-hidden':true},AWEl('b',null,(user.username||'').slice(0,2).toUpperCase()),AWEl(AWIcon,{name:'profile',size:24})),AWEl('span',null,AWEl('strong',null,user.username),AWEl('small',null,'ID: '+AWText(user.public_id))),AWEl('small',null,'⌄')))),
     AWEl('main',{className:'agent-main aw-main'},AWEl('div',{className:'aw-breadcrumb'},AWEl('button',{type:'button','aria-label':'Agents home',onClick:()=>navigate('agents')},AWEl(AWIcon,{name:'dashboard',size:16})),AWEl('span',null,' / '+titles[view]+(currentAccount?' / '+currentAccount.username:''))),[error,resourceErrors.accounts,needsOperations&&resourceErrors.operations].filter(Boolean).map(message=>AWEl('p',{key:message,role:'alert',className:'aw-error'},message)),content),
     sheet?.kind==='deposit'&&AWEl(AWTransferToPlayer,{user,busy,action:run,onClose:close}),sheet?.kind==='player-withdraw'&&AWEl(SWStaffWithdrawal,{busy,action:run,onClose:close}),
-    sheet&&!['deposit','player-withdraw'].includes(sheet.kind)&&AWEl(SWStaffSheet,{title:receipt?'Transfer Successful!':title,busy:busy||creating,onClose:close},
+    sheet&&!['deposit','player-withdraw'].includes(sheet.kind)&&AWEl(SWStaffSheet,{key:sheet.kind,title:receipt?'Transfer Successful!':title,busy:busy||creating,onClose:close},
       receipt?AWEl(SRFields,{rows:[['Transaction ID',receipt.id||receipt.transfer_id],['Amount',AWMoney(receipt.amount)],['Recipient',receipt.recipient_name],['Currency','ETB']]}):AWEl(m.Fragment,null,
         sheet.kind==='create-menu'&&creation.data?.can_create_agents&&AWEl('div',{className:'aw-action-menu'},AWEl('button',{type:'button',onClick:()=>setSheet({kind:'create-agent'})},'Agent')),
         sheet.kind==='create-agent'&&creation.data?.can_create_agents&&AWEl(AWCreateAgent,{capabilities:creation.data,onClose:close,onBusyChange:setCreating,onCreated:async()=>{await Promise.all([refreshAccounts(),creation.reload()]);}}),
