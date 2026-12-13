@@ -94,9 +94,11 @@ export function AWLivePermissionMobile({group}) {
         ))))));
 }
 
-export function AWPermissionsLive({user}) {
+export function AWPermissionsLive({user,creation}) {
   const load=AWUseLoad('account-detail?id='+encodeURIComponent(user.id)),[resource,setResource]=m.useState('All');
-  const groups=AWLivePermissionModel(load.data?.permissions||{});
+  const grants={...(load.data?.permissions||{})};
+  if(typeof creation?.can_create_agents==='boolean')grants.create_agents=creation.can_create_agents;
+  const groups=AWLivePermissionModel(grants);
   return AWEl('section',{className:'aw-permissions aw-permissions-live','aria-labelledby':'aw-permissions-title','aria-busy':load.loading},
     AWEl('header',{className:'aw-permissions-heading'},AWEl('h1',{id:'aw-permissions-title'},'Permissions')),
     AWEl('div',{className:'aw-permissions-filter'},AWEl('label',null,AWEl('span',{className:'aw-sr-only'},'Resources'),AWEl('select',{'aria-label':'Resources',value:resource,onChange:event=>setResource(event.target.value)},['All',...groups.map(group=>group.name)].map(name=>AWEl('option',{key:name,value:name},name))))),

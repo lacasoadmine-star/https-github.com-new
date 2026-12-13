@@ -1,18 +1,19 @@
 // Explicit, loopback-only browser fixture. No production credentials, bindings,
 // provider sessions or financial writes are available in this process.
 import{createServer}from'node:http';import{readFileSync}from'node:fs';import{gunzipSync}from'node:zlib';
-import{patchAgentWorkspace}from'../agent-workspace/ui.mjs';import{workspaceCss}from'../agent-workspace/style.mjs';import{liveReferenceFontAssets}from'../agent-workspace/reference-assets.mjs';import{wordmark}from'../agent-workspace/wordmark.mjs';
+import{patchAgentWorkspace,agentCreationCss}from'../agent-workspace/ui.mjs';import{workspaceCss}from'../agent-workspace/style.mjs';import{liveReferenceFontAssets}from'../agent-workspace/reference-assets.mjs';import{wordmark}from'../agent-workspace/wordmark.mjs';
 if(process.env.SUPERWIN_CORE_BROWSER_QA!=='1')throw Error('EXPLICIT_LOOPBACK_BROWSER_FIXTURE_REQUIRED');
 const unpack=name=>gunzipSync(Buffer.from(readFileSync(new URL('../core-owner-spin-20261210/baseline/'+name+'.gz.b64',import.meta.url),'utf8').trim(),'base64'));
 const source=patchAgentWorkspace(unpack('agent-before-workspace.js').toString()),assets=JSON.parse(unpack('assets.json'));
-const html=unpack('index.html').toString().replace('</head>','<style data-core-owner-fixture>'+workspaceCss+'</style></head>');
-let writes=0;const calls=[];
+const html=unpack('index.html').toString().replace('</head>','<style data-core-owner-fixture>'+workspaceCss+agentCreationCss+'</style></head>');
+let writes=0;const calls=[];const creationUi=process.env.SUPERWIN_AGENT_CREATION_UI_QA==='1',roles=creationUi?['owner','agent','guest','master_agent','super_agent','sub_agent']:['owner','agent','guest'];
 const server=createServer(async(req,res)=>{
- const url=new URL(req.url,'http://127.0.0.1'),role=req.headers.cookie?.match(/core_role=(owner|agent|guest)/)?.[1]||'guest';
+ const url=new URL(req.url,'http://127.0.0.1'),role=req.headers.cookie?.match(/core_role=(owner|agent|guest|master_agent|super_agent|sub_agent)/)?.[1]||'guest';
+ if(creationUi&&url.pathname==='/api/agent-creation'&&req.method==='POST'){let text='';for await(const chunk of req)text+=chunk;const value=JSON.parse(text);writes++;res.writeHead(201,{'content-type':'application/json'});return res.end(JSON.stringify({ok:true,account:{id:'fixture-created-agent',public_id:'100901',username:value.username,tier:value.tier},parent:{username:'fixture_'+role}}));}
  if(req.method!=='GET'){writes++;res.writeHead(403,{'content-type':'application/json'});res.end(JSON.stringify({error:'Read-only isolated browser fixture'}));return;}
  if(url.pathname==='/__health'){res.writeHead(200,{'content-type':'application/json'});return res.end(JSON.stringify({writes,calls:calls.length}));}
  if(url.pathname==='/'){
-  const selected=url.searchParams.get('role');if(['owner','agent','guest'].includes(selected))res.setHeader('set-cookie','core_role='+selected+'; Path=/; SameSite=Lax');
+  const selected=url.searchParams.get('role');if(roles.includes(selected))res.setHeader('set-cookie','core_role='+selected+'; Path=/; SameSite=Lax');
   res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store'});return res.end(html);
  }
  if(url.pathname==='/assets/agent-reference-v2134.js'){res.writeHead(200,{'content-type':'application/javascript'});return res.end(source);}
@@ -21,7 +22,7 @@ const server=createServer(async(req,res)=>{
  if(assets[url.pathname]){const a=assets[url.pathname];res.writeHead(200,{'content-type':a.contentType});return res.end(Buffer.from(a.base64,'base64'));}
  if(url.pathname.startsWith('/api/')){
   calls.push(url.pathname);res.setHeader('content-type','application/json');
-  const user={id:'fixture-'+role,public_id:role==='owner'?100002:100100,username:role==='owner'?'lacaso':'fixture_agent',name:'Isolated fixture',role,status:'active',currency:'ETB',balance:'0',permissions:{deposit_players:true,withdraw_players:true}},agent={...user,id:'fixture-agent-record',username:'fixture_agent_record',role:'agent',public_id:100200,phone:'251922000000',address:'Fixture address',parent_id:user.id},player={...user,id:'fixture-player-record',public_id:100300,username:'251911000000',role:'player',parent_id:agent.id};
+  const user={id:'fixture-'+role,public_id:role==='owner'?100002:100100,username:role==='owner'?'lacaso':'fixture_agent',name:'Isolated fixture',role:['master_agent','super_agent','sub_agent'].includes(role)?'agent':role,status:'active',currency:'ETB',balance:'0',permissions:{deposit_players:true,withdraw_players:true}},agent={...user,id:'fixture-agent-record',username:'fixture_agent_record',role:'agent',public_id:100200,phone:'251922000000',address:'Fixture address',parent_id:user.id},player={...user,id:'fixture-player-record',public_id:100300,username:'251911000000',role:'player',parent_id:agent.id};
   const api=url.pathname.slice(5);let data;
   if(api==='config')data={portal:'agent',currency:'ETB',games:[],site:'Superwin',telegram:{connected:false}};
   else if(api==='me'){if(role==='guest'){res.statusCode=401;data={error:'Please log in'};}else data=user;}
@@ -44,6 +45,7 @@ const server=createServer(async(req,res)=>{
   else if(api==='dashboard/overview')data={currency:'ETB',officialBackend:{netBetsMinor:'100',netPayoutsMinor:'250',netGgrMovementMinor:'-150',debitMovementCount:'1',creditMovementCount:'1',reversalMovementCount:'0',roundIdsSeenCount:'1',movementsWithoutRoundIdCount:'0'}};
   else if(api==='report-options')data={kinds:[],participant_roles:[]};
   else if(api==='notification-preferences')data={muted:false};
+  else if(creationUi&&api==='agent-creation'){const levels=['master_agent','super_agent','agent','sub_agent'],allowed=role==='owner'?levels:role==='guest'?[]:levels.slice(levels.indexOf(role)+1);data={actor:{id:user.id,username:'fixture_'+role,tier:role},currency:'ETB',allowed_tiers:allowed,can_create_agents:allowed.length>0,agent_tiers:[]};}
   else if(api==='agent-operations')data={daily:[]};
   else if(api==='telegram-settings')data={connected:false};
   else if(['notifications','favourites','transactions','commissions','sessions'].includes(api))data=[];
