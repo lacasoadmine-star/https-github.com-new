@@ -1,12 +1,12 @@
 {
   "date": "2026-12-14",
-  "source_commit": "673be424df234ff50df1a49b487b47cf2f0ccbca",
+  "source_commit": "08e80383088bb664c4ae1ed8e545d37881de4b6f",
   "pull_request": "https://github.com/lacasoadmine-star/https-github.com-new/pull/80",
   "scope": "Existing Player Deposit, Agent Deposit menu, System Management, Balance/Wallets and Commission Calculations; no parallel website or finance navigation",
   "ci": {
-    "id": 49197691125,
+    "id": 49205103030,
     "status": "success",
-    "url": "https://github.com/lacasoadmine-star/https-github.com-new/actions/runs/49197691125"
+    "url": "https://github.com/lacasoadmine-star/https-github.com-new/actions/runs/49205103030"
   },
   "local_checks": {
     "focused": 28,
@@ -14,14 +14,16 @@
     "deposit_menu": 3,
     "production_test_money_writes": 0,
     "production_test_accounts": 0,
-    "promotional_test_messages": 0
+    "promotional_test_messages": 0,
+    "telegram_linked_discussion_regression": "10 isolated PostgreSQL checks and 4 synthetic bot checks passed"
   },
   "railway": {
     "service_id": "ff396b0b-c86b-410f-9bfc-d9288605b41a",
-    "deployment": "20fddf71-cc58-4802-8bbd-653aa8a7570d",
+    "deployment": "006f16c2-f48c-415f-b0b2-679aeedf30a1",
     "status": "SUCCESS",
     "original_service_configuration_preserved": true,
-    "scope": "one-off pinned commit deployment to the existing staging environment that serves production"
+    "scope": "one-off pinned commit deployment to the existing staging environment that serves production",
+    "previous_deployment": "20fddf71-cc58-4802-8bbd-653aa8a7570d"
   },
   "workers": [
     {
@@ -147,9 +149,9 @@
   "remaining_limits": [
     "No authenticated Owner UI review: current browser is an ordinary Agent",
     "No real production payment or wager used as a test",
-    "Google reindex timing is controlled by Google; Search Console still shows the property setup page",
-    "New Telegram channel/group requires an authenticated Telegram user and original bot administrator access",
-    "Historical private chat IDs cannot be recovered from Bot API unless retained by the prior service"
+    "Historical private chat IDs cannot be recovered from Bot API unless retained by the prior service",
+    "Google indexing timing is controlled by Google; Search Console verification awaits confirmation of the intended Google account",
+    "No production scheduled promotional photo was sent as a test; channel/group creation and the posting-only bot role were verified in Telegram"
   ],
   "preserved": [
     "Existing Player/Agent hosts and routed Workers",
@@ -157,5 +159,46 @@
     "Original Railway source/build/start/network settings",
     "Original Cloudflare bindings and runtime flags",
     "Both existing SQLite Durable Object classes and namespace IDs"
-  ]
+  ],
+  "telegram_configuration": {
+    "channel": {
+      "id": "-1005734356963",
+      "name": "Superwin Official",
+      "username": "SuperwinnNetOfficial",
+      "url": "https://t.me/SuperwinnNetOfficial",
+      "public": true
+    },
+    "discussion": {
+      "id": "-1005960515137",
+      "name": "Superwin Community",
+      "private": true,
+      "linked_to_channel": true
+    },
+    "bot": "SuperwinSupport_bot",
+    "channel_bot_permissions": [
+      "Post Messages"
+    ],
+    "group_bot_is_administrator": false,
+    "group_delivery": "Telegram linked-discussion forwarding; no duplicate group sendPhoto claim",
+    "configuration_defaults": [
+      "SW_TELEGRAM_PROMOTION_CHANNEL",
+      "SW_TELEGRAM_PROMOTION_GROUP",
+      "SW_TELEGRAM_DISCUSSION_VIA_CHANNEL"
+    ],
+    "owner_settings_override_defaults": true,
+    "production_scheduled_photo_sent_during_verification": false,
+    "automatic_review": "Rejected the unneeded Pin Messages grant and public discussion-group visibility; neither was applied. Channel posting-only access was saved and verified.",
+    "live_settings_verified": {
+      "http_status": 200,
+      "channel_matches": true,
+      "group_matches": true,
+      "allowed": true,
+      "day": "2026-12-14"
+    }
+  },
+  "google_search_console": {
+    "property": "sc-domain:superwinn.net",
+    "state": "manual DNS TXT verification prepared; verified-owner access awaits user confirmation",
+    "dns_verification_record_written": false
+  }
 }
