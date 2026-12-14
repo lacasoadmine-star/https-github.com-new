@@ -150,8 +150,8 @@
     "No authenticated Owner UI review: current browser is an ordinary Agent",
     "No real production payment or wager used as a test",
     "Historical private chat IDs cannot be recovered from Bot API unless retained by the prior service",
-    "Google indexing timing is controlled by Google; Search Console verification awaits confirmation of the intended Google account",
-    "No production scheduled promotional photo was sent as a test; channel/group creation and the posting-only bot role were verified in Telegram"
+    "No production scheduled promotional photo was sent as a test; channel/group creation and the posting-only bot role were verified in Telegram",
+    "Google controls when refreshed titles and structured branding appear; successful submission does not guarantee an immediate search-result change"
   ],
   "preserved": [
     "Existing Player/Agent hosts and routed Workers",
@@ -198,7 +198,15 @@
   },
   "google_search_console": {
     "property": "sc-domain:superwinn.net",
-    "state": "manual DNS TXT verification prepared; verified-owner access awaits user confirmation",
-    "dns_verification_record_written": false
+    "state": "Ownership verified",
+    "dns_verification_record_written": true,
+    "dns_record_id": "ccb03b92ed61005ced3ad618b3d07246",
+    "user_confirmed_verified_owner": true,
+    "account_email_published": false,
+    "sitemap_url": "https://superwinn.net/sitemap.xml",
+    "sitemap_submission": "Sitemap submitted successfully",
+    "canonical_url": "https://superwinn.net/",
+    "canonical_index_state": "URL is on Google; Page is indexed",
+    "indexing_request": "Indexing requested; URL added to a priority crawl queue"
   }
 }

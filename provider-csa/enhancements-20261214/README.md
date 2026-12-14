@@ -15,3 +15,5 @@ Server configuration: `SW_SELF_DEPOSIT_CHECK_KEY` on the wallet runtime and `SW_
 Public identity is Superwin with alternate name Superwinn.bet and canonical https://superwinn.net/. Structured identity does not register a separate domain or guarantee the date Google recrawls.
 
 Validation: isolated PostgreSQL authorization, concurrent/replayed deposits, receipt matching, ledger rollback and scope; React DOM integration of the existing menu and account summaries; actual workerd compatibility; synthetic Telegram dispatch and image caching. No production test wallet, credit, wager or promotional message is used for verification. See the publication record for actual rollout status.
+
+Google Search Console domain ownership was verified after explicit user confirmation with one DNS TXT record. The canonical sitemap was submitted successfully, and Google accepted the homepage indexing request into its priority crawl queue. The account email is not part of public metadata, DNS record content or site identity. Retain the verification TXT record; Google controls when refreshed branding appears.
