@@ -23,7 +23,13 @@ export function repairSupportDiagnostics(source) {
   const anchor='async function swAnswerQueue(';
   if (source.split(anchor).length!==2 || source.includes('swObservedAnswerQueue')) throw Error('SUPPORT_DIAGNOSTIC_SOURCE_DRIFT');
   const renamed='async function swObservedAnswerQueue(';
-  const helper='\n'+queueFailure.toString()+'\nasync function swAnswerQueue(...args){try{return await swObservedAnswerQueue(...args)}catch(error){try{console.warn(JSON.stringify(queueFailure(error)))}catch{}throw error}}\n';
+  const contracts=[];
+  for(const match of source.matchAll(/throw (?:new )?Error\((['"])ROUND_HISTORY_INVALID\1\)/g)){
+    const preceding=source.slice(Math.max(0,match.index-900),match.index),start=preceding.lastIndexOf('if(');
+    if(start>=0)contracts.push(preceding.slice(start).replace(/(['"`])(?:\\.|(?!\1)[^\\])*?\1/g,'"<literal>"').slice(0,900));
+  }
+  const helper='\n'+queueFailure.toString()+'\nasync function swAnswerQueue(...args){try{return await swObservedAnswerQueue(...args)}catch(error){try{console.warn(JSON.stringify(queueFailure(error)))}catch{}throw error}}\n'+
+    'console.info('+JSON.stringify(JSON.stringify({event:'round_history_validation_contract',guards:contracts.slice(0,10)}))+');\n';
   const revised=source.replace(anchor,renamed)+helper;
   if (revised.slice(0,-helper.length).replace(renamed,anchor)!==source) throw Error('SUPPORT_DIAGNOSTIC_UNRELATED_CHANGE');
   return revised;

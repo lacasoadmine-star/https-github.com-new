@@ -11,7 +11,7 @@ test('queue diagnostics never record free-form messages, account data or request
   assert.equal(queueFailure({message:'private_account_100000'}).reason,undefined);
 });
 test('existing queue result and original thrown error are preserved',async()=>{
-  const logs=[];const sandbox=vm.createContext({console:{warn:message=>logs.push(JSON.parse(message))}});
+  const logs=[];const sandbox=vm.createContext({console:{info:()=>{},warn:message=>logs.push(JSON.parse(message))}});
   const source='async function swAnswerQueue(request,db,env){if(request.fail)throw request.fail;return {request,db,env}}';
   vm.runInContext(repairSupportDiagnostics(source),sandbox);
   const request={id:'private'};const result=await sandbox.swAnswerQueue(request,2,3);
