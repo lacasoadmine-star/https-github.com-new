@@ -7,7 +7,7 @@ for(const name of names){const walk=async path=>{const out={};for(const e of awa
 const plans={
  'superwin-agent':{main:'enhancements-20261214/agent-entry.mjs',replace:['agent-workspace/ui.mjs','agent-workspace/mobile-parity-style.mjs','agent-workspace/wrapper.mjs','agent-workspace/owner-controls.mjs','agent-workspace/account-presentation-helpers.mjs','owner-management-20261211/ui.mjs','management-finance-20261214/boundary.mjs','management-finance-20261214/ui.mjs','enhancements-20261214/ui.mjs','enhancements-20261214/agent-entry.mjs','enhancements-20261214/boundary.mjs']},
  'superwin-studio-provider':{main:'enhancements-20261214/provider-entry.mjs',replace:['enhancements-20261214/provider-entry.mjs','enhancements-20261214/boundary.mjs'],alias:{'deposit-ui-patch.mjs':'enhancements-20261214/deposit-ui-patch.mjs',
- 'player-activity-ui.mjs':'releases/catalog-withdrawal-20261209/player-activity-ui.mjs',
+ 'player-activity-ui.mjs':'enhancements-20261214/player-activity-ui.mjs',
  'player-services/client.mjs':'public-identity-owner-20261212/player-services.mjs'}},
  'superwin-seo-edge':{main:'worker.mjs',replace:[],alias:{'worker.mjs':'enhancements-20261214/seo-worker.mjs'}},
  'superwin-telegram-support':{main:'enhancements-20261214/telegram-entry.mjs',replace:['enhancements-20261214/telegram-entry.mjs','enhancements-20261214/telegram-promotions.mjs']},
@@ -26,7 +26,7 @@ for(const[name,plan]of Object.entries(plans)){
   const prefix='export const assets=';
   if(!modules['assets.mjs'].startsWith(prefix))throw Error('ACTIVE_ASSET_MODULE_CHANGED');
   const assets=JSON.parse(modules['assets.mjs'].slice(prefix.length).trimEnd().replace(/;$/,''));
-  const live=await readFile(join(root,'../catalog-withdrawal-burst-20261209/dashboard/dashboard-live.mjs'),'utf8');
+  const live=await readFile(join(root,'player-home-live.mjs'),'utf8');
   assets['dashboard-live.mjs'].body=live;
   for(const file of ['dashboard-r3.mjs','dashboard-catalogue.mjs','catalogue-play.mjs']){
    assets[file].body=assets[file].body.replace(/(dashboard-(?:live|catalogue)\.mjs)\?v=[a-z0-9-]+/gi,'$1?v=wallet-20261214-r4');
