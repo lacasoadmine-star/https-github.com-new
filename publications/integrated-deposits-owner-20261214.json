@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-14",
+  "source_commit": "673be424df234ff50df1a49b487b47cf2f0ccbca",
+  "pull_request": "https://github.com/lacasoadmine-star/https-github.com-new/pull/80",
+  "scope": "Existing Player Deposit, Agent Deposit menu, System Management, Balance/Wallets and Commission Calculations; no parallel website or finance navigation",
+  "ci": {
+    "id": 49197691125,
+    "status": "success",
+    "url": "https://github.com/lacasoadmine-star/https-github.com-new/actions/runs/49197691125"
+  },
+  "local_checks": {
+    "focused": 28,
+    "owner_editor": 7,
+    "deposit_menu": 3,
+    "production_test_money_writes": 0,
+    "production_test_accounts": 0,
+    "promotional_test_messages": 0
+  },
+  "railway": {
+    "service_id": "ff396b0b-c86b-410f-9bfc-d9288605b41a",
+    "deployment": "20fddf71-cc58-4802-8bbd-653aa8a7570d",
+    "status": "SUCCESS",
+    "original_service_configuration_preserved": true,
+    "scope": "one-off pinned commit deployment to the existing staging environment that serves production"
+  },
+  "workers": [
+    {
+      "name": "superwin-agent",
+      "active": [
+        {
+          "version_id": "75c3c462-2fe2-46fd-b898-67b85d271363",
+          "percentage": 100
+        }
+      ],
+      "module_count": 56,
+      "verified_modules": 55,
+      "mismatch": [],
+      "bindingsPreserved": true,
+      "runtimePreserved": true
+    },
+    {
+      "name": "superwin-studio-provider",
+      "active": [
+        {
+          "version_id": "f7c4b2fe-1164-46e0-bba3-2af93ad33f3e",
+          "percentage": 100
+        }
+      ],
+      "module_count": 47,
+      "verified_modules": 47,
+      "mismatch": [],
+      "bindingsPreserved": true,
+      "runtimePreserved": true,
+      "exports": {
+        "RequestSecurity": {
+          "type": "durable-object",
+          "storage": "sqlite"
+        },
+        "WithdrawalCodes": {
+          "type": "durable-object",
+          "storage": "sqlite"
+        },
+        "default": {
+          "type": "worker"
+        }
+      }
+    },
+    {
+      "name": "superwin-seo-edge",
+      "active": [
+        {
+          "version_id": "a40f80bd-fa00-497f-8e86-50b2cbaccf02",
+          "percentage": 100
+        }
+      ],
+      "module_count": 2,
+      "verified_modules": 2,
+      "mismatch": [],
+      "bindingsPreserved": true,
+      "runtimePreserved": true
+    },
+    {
+      "name": "superwin-telegram-support",
+      "active": [
+        {
+          "version_id": "4168c4c1-226d-42e6-8daf-00a7e0fc326e",
+          "percentage": 100
+        }
+      ],
+      "module_count": 4,
+      "verified_modules": 4,
+      "mismatch": [],
+      "bindingsPreserved": true,
+      "runtimePreserved": true
+    },
+    {
+      "name": "nextwin-support-assistant",
+      "active": [
+        {
+          "version_id": "ad9de0d8-db97-495b-9fbd-69833f7151cb",
+          "percentage": 100
+        }
+      ],
+      "module_count": 4,
+      "verified_modules": 4,
+      "mismatch": [],
+      "bindingsPreserved": true,
+      "runtimePreserved": true
+    }
+  ],
+  "live_observations": {
+    "agent_balance_credit_commission": "Verified authenticated existing Agent, exact six summary fields and real canonical values",
+    "network_commission": "Verified existing Commission Calculations / My network with real scoped commission",
+    "ordinary_agent_self_funding": "Not shown in the existing Deposit menu",
+    "player_deposit": "Published Telebirr and retained original Agent deposit; existing phone/password Login still required",
+    "google_identity": {
+      "name": "Superwin",
+      "alternateName": "Superwinn.bet",
+      "canonical": "https://superwinn.net/",
+      "dom_verified": true
+    },
+    "wallet_health": {
+      "walletReady": true,
+      "currency": "ETB",
+      "playSessionsRequired": true,
+      "agentOperationsReady": true,
+      "btManagementReady": true
+    },
+    "telegram_health": {
+      "identityVerified": true,
+      "webhookReady": true,
+      "menuCommands": true,
+      "commandsVerified": true,
+      "bot": "SuperwinSupport_bot"
+    },
+    "guest_routes": {
+      "self_deposit": 401,
+      "control_center": 401
+    }
+  },
+  "schedule": {
+    "kept": "*/10 * * * *",
+    "daily_claim": "one per day per chat in Africa/Addis_Ababa",
+    "additional_schedule_applied": false,
+    "automatic_review": "Rejected optional once-per-minute six-hour schedule due to broadcast/service-abuse risk; original schedule retained"
+  },
+  "remaining_limits": [
+    "No authenticated Owner UI review: current browser is an ordinary Agent",
+    "No real production payment or wager used as a test",
+    "Google reindex timing is controlled by Google; Search Console still shows the property setup page",
+    "New Telegram channel/group requires an authenticated Telegram user and original bot administrator access",
+    "Historical private chat IDs cannot be recovered from Bot API unless retained by the prior service"
+  ],
+  "preserved": [
+    "Existing Player/Agent hosts and routed Workers",
+    "All customer accounts, wallets, ledger, sessions and game authority",
+    "Original Railway source/build/start/network settings",
+    "Original Cloudflare bindings and runtime flags",
+    "Both existing SQLite Durable Object classes and namespace IDs"
+  ]
+}

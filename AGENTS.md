@@ -1,3 +1,21 @@
+# Current integrated deposits and Owner controls — 14 December 2026
+
+The latest user requires improvements inside the existing pages, with no parallel website, duplicate Finance navigation or extra header overlays. Current source is `673be424df234ff50df1a49b487b47cf2f0ccbca`, PR80, green preservation CI49197691125. See `publications/integrated-deposits-owner-20261214.json` and `provider-csa/enhancements-20261214/README.md`.
+
+Wallet deployment `20fddf71-cc58-4802-8bbd-653aa8a7570d` is SUCCESS as a one-off commit deployment. Original source configuration, build/start command, networking and private runtime variables are unchanged; do not redeploy the older configured source pin over this release. Existing native primary and other services remain untouched.
+
+Active Cloudflare versions: Agent115 `75c3c462-2fe2-46fd-b898-67b85d271363`; Provider170 `f7c4b2fe-1164-46e0-bba3-2af93ad33f3e`; SEO12 `a40f80bd-fa00-497f-8e86-50b2cbaccf02`; Telegram18 `4168c4c1-226d-42e6-8daf-00a7e0fc326e`; Assistant17 `ad9de0d8-db97-495b-9fbd-69833f7151cb`. Every reviewed module hash, original binding and compatibility flag was read back. Provider keeps both existing RequestSecurity and WithdrawalCodes SQLite exports and namespaces. Version uploads must explicitly preserve the original declarative exports; omitting them was rejected without changing active traffic.
+
+Player Deposit adds official Telebirr SMS/link verification (100–1,000,000 ETB), retaining the existing Agent deposit and Withdrawal. Master/Super Agent funding (10,000–10,000,000 ETB) belongs only in the existing Deposit menu; ordinary Agent/Sub-agent never receive it. Destination0999999482; SW_SELF_DEPOSIT_CHECK_KEY is server-only and separate from the original verifier key. Never invent a production receipt, account, balance or paid spin.
+
+Owner controls/profit are inside existing System Management. Six balance/credit/commission values replace the existing Balance/Wallets summary. Descendant commissions are inside Commission Calculations / My network. Existing account editors and original Active / Blocked editor remain, with audited Owner quick Allow / Don’t allow. Deposits remain funding and do not count as profit. No parallel owner-profit, financial-report or network-finance navigation is installed.
+
+The original Telegram bot, AI, commands and webhook are live and verified. Retain its original `*/10 * * * *` schedule; bounded batches claim each chat once per Ethiopia day after18:00. An optional once-per-minute six-hour schedule was rejected by automatic approval review and was not applied. Do not add it by an indirect route. New channel/group configuration still requires the Owner and a signed-in Telegram user; historical private chat IDs cannot be invented or recovered from the Bot API. Current browser is an ordinary Agent, so authenticated Owner UI and actual production receipt tests remain unverified.
+
+Live read-only verification passed authenticated Agent balance and scoped commissions, ordinary-Agent funding exclusion, public Player Deposit with original phone/password login protection, wallet readiness, original bot identity/webhook/menu and canonical Superwin / alternateName Superwinn.bet metadata. Google indexing timing is not guaranteed. No production test money/account or promotional test message was created. Historical instructions follow.
+
+---
+
 # Current persistent Player login continuity — 12 December 2026
 
 The latest user removes the separate game idle expiry and requires the same existing account-scoped provider Player ID across Back, games and logins. Wallet `4a573d9c-0efa-473c-8f75-d2b4129d9d0d` is SUCCESS at pinned source `9c481ba6632f873cdc4cb5b180a772b3f577a60e`. CI48967815084 passed 410 Node checks, 9 backend checks, three frontend builds and Chromium flows. Preserve Provider163 `65e71cd6-c053-419a-9552-8c038c467432` at100%, its activated per-game index, all later Owner/Agent controls, original settings and29 variables. Never restore preactivation Wallet/edge or the old single-active-game index.
