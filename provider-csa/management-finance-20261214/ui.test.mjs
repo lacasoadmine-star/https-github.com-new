@@ -4,7 +4,7 @@ import {patchAgentWorkspace} from '../agent-workspace/ui.mjs';
 const{JSDOM,VirtualConsole}=await import(process.env.AGENT_JSDOM||'jsdom');
 const base=gunzipSync(Buffer.from(readFileSync(new URL('../core-owner-spin-20261210/baseline/agent-before-workspace.js.gz.b64',import.meta.url),'utf8').trim(),'base64')).toString();
 const source=patchAgentWorkspace(base),pause=()=>new Promise(r=>setTimeout(r,15));
-const wallet={balance_minor:'9007199254740993',credit_available_minor:'75000',credit_outstanding_minor:'25000',commission_earned_minor:'35912',commission_pending_minor:'12456',commission_paid_minor:'23456'};
+const wallet={balance_minor:'9007199254740993',credit_capacity_minor:'100000',credit_available_minor:'75000',credit_outstanding_minor:'25000',commission_earned_minor:'35912',commission_pending_minor:'12456',commission_paid_minor:'23456'};
 async function mount(role,view='agents',{failSummary=false}={}){
  const errors=[],calls=[],vc=new VirtualConsole();vc.on('jsdomError',e=>{if(!/navigation|scrollTo/.test(e.message))errors.push(e.message);});vc.on('error',(...v)=>errors.push(v.join(' ')));
  const dom=new JSDOM('<!doctype html><div id="root"></div>',{url:'https://agentsystem.superwinn.net/#page='+view,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc}),w=dom.window;
@@ -31,10 +31,10 @@ test('each staff balance popup presents exact balance, credit and commission wit
    assert.equal(a.calls.filter(c=>c.path==='management-finance').length,0);
    a.w.document.querySelector('[aria-label="Balance"]').click();await a.until(()=>a.w.document.querySelector('.aw-finance-summary dd'));
    const section=a.w.document.querySelector('.aw-finance-summary'),labels=[...section.querySelectorAll('dt')].map(n=>n.textContent);
-   assert.deepEqual(labels,['Available balance','Available credit','Outstanding credit','Commission earned','Pending commission','Paid commission']);
-   assert.equal(section.querySelectorAll('dd').length,6);assert([...section.querySelectorAll('dd')].every(n=>n.textContent.endsWith(' ETB')));
-   assert.equal(section.querySelector('dd').textContent.replaceAll(/[ ,]/g,''),'90071992547409.93ETB');
-   assert(section.textContent.includes('Pending commission becomes available after settlement.'));
+   assert.deepEqual(labels,['Balance','Credit','Credit Line']);
+   assert.equal(section.querySelectorAll('dd').length,3);assert.equal(section.querySelector('.aw-balance-currency').textContent,'ETB');assert.equal(section.querySelectorAll('dd')[1].textContent,'-250.00');assert.equal(section.querySelectorAll('dd')[2].textContent,'1 000.00');
+   assert.equal(section.querySelector('dd').textContent.replaceAll(/[ ,]/g,''),'90071992547409.93');
+   assert.equal(section.querySelector('.aw-finance-cards'),null);assert.equal(section.querySelector('.aw-spinner'),null);
    assert.equal(a.calls.filter(c=>c.path==='management-finance').length,1);assert(a.calls.every(c=>c.method==='GET'));assert.deepEqual(a.errors,[]);
   }finally{a.dom.window.close();}
  }
@@ -42,7 +42,7 @@ test('each staff balance popup presents exact balance, credit and commission wit
 test('unavailable summary stays visibly unavailable and Refresh recovers actual funds',async()=>{
  const a=await mount('agent','agents',{failSummary:true});try{
   a.w.document.querySelector('[aria-label="Balance"]').click();await a.until(()=>a.w.document.querySelector('.aw-finance-summary [role=alert]'));
-  assert.equal(a.w.document.querySelectorAll('.aw-finance-summary dd').length,0);
+  assert.equal(a.w.document.querySelectorAll('.aw-finance-summary dd')[1].textContent,'—');
   [...a.w.document.querySelectorAll('.aw-finance-summary button')].find(b=>b.textContent==='Refresh').click();await a.until(()=>a.w.document.querySelector('.aw-finance-summary dd'));assert.deepEqual(a.errors,[]);
  }finally{a.dom.window.close();}
 });

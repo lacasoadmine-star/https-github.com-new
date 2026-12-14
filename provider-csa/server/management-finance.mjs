@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {readOwnerReport,reportParameters} from './owner-reports.mjs';
 
 export const MANAGEMENT_FINANCE_PATH='/api/management-finance';
 const reject=(code,status=400)=>{throw Object.assign(Error(code),{code,status});};
@@ -31,7 +32,12 @@ export function createManagementFinance({pool,now=Date.now,onError=()=>{}}){retu
  let c;
  try{
   if(request.method!=='GET')reject('METHOD_NOT_ALLOWED',405);
-  const filters=financeParameters(url,now());
+  let report=null;
+  if(url.searchParams.has('report')){
+   if(url.searchParams.getAll('report').length!==1||url.searchParams.get('report')!=='transactions')reject('INVALID_FINANCE_FILTER');
+   report=new URL(url);report.pathname='/api/owner/transactions';report.searchParams.delete('report');reportParameters(report,now());
+  }
+  const filters=report?null:financeParameters(url,now());
   const token=request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];
   if(!token)reject('LOGIN_REQUIRED',401);
   c=await pool.connect();
@@ -43,6 +49,7 @@ export function createManagementFinance({pool,now=Date.now,onError=()=>{}}){retu
   if(sessions.length!==1)reject('LOGIN_REQUIRED',401);
   const actor=sessions[0],owner=actor.role==='owner';
   if(actor.status!=='active'||!['owner','agent','cashier'].includes(actor.role))reject('STAFF_ACCESS_REQUIRED',403);
+  if(report){const result=await readOwnerReport(c,report,now(),{scopeRoot:owner?null:actor.id});await c.query('COMMIT');return json(result);}
   const self=(await c.query(`SELECT w.balance::text balance_minor,coalesce(f.capacity,0)::text credit_capacity_minor,
    coalesce(f.outstanding,0)::text credit_outstanding_minor,(coalesce(f.capacity,0)-coalesce(f.outstanding,0))::text credit_available_minor,
    (SELECT coalesce(sum(amount),0)::text FROM sw_agent.commissions WHERE agent_id=$1) commission_earned_minor,

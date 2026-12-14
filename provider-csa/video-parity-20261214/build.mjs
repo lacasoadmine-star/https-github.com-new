@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {build} from '../server/node_modules/esbuild/lib/main.js';
+import {managementFinanceCss} from '../management-finance-20261214/ui.mjs';
+const output=resolve(process.argv[2]||'provider-csa/video-parity-20261214/release');mkdirSync(output,{recursive:true});
+const files=['provider-csa/management-finance-20261214/ui.mjs','provider-csa/agent-workspace/ui.mjs'];
+const before=files.map(file=>execFileSync('git',['show','cad2306f040076f036f71a5675fa59916b257b58:'+file],{encoding:'utf8'})),after=files.map(file=>readFileSync(file,'utf8'));
+const extract=(s,n)=>{const a=s.indexOf('function '+n+'('),b=s.indexOf('\n}',a);if(a<0||b<0)throw Error('FUNCTION_ANCHOR_MISSING');return s.slice(a,b+2);};
+const patches=['AWBalanceSummary','AWTransactions'].map((name,i)=>[extract(before[i],name),extract(after[i],name)]);
+patches.push(["wide&&AWEl('button',{type:'button',className:'aw-rail-child',onClick:()=>navigate('network-commissions')},'Network & Commission'),",'']);
+patches.push(["else if(['commissions','performance'].includes(view))content=AWEl(AWReports,{key:view,type:view,","else if(['commissions','performance','network-commissions'].includes(view))content=AWEl(AWReports,{key:view,type:view==='network-commissions'?'commissions':view,"]);
+writeFileSync(output+'/patches.mjs','export const patches='+JSON.stringify(patches)+';\nexport const style='+JSON.stringify(managementFinanceCss)+';\n');
+const source=readFileSync(new URL('./worker.mjs',import.meta.url),'utf8').replace("'./release/patches.mjs'",JSON.stringify(output+'/patches.mjs'));
+await build({stdin:{contents:source,resolveDir:process.cwd(),sourcefile:'presentation.mjs'},outfile:output+'/worker.mjs',bundle:true,format:'esm',platform:'browser',target:'es2022',minify:false});
+console.log(JSON.stringify({output,patches:patches.length}));

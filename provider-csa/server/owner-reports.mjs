@@ -28,7 +28,7 @@ export const PLAYER_PAYMENTS=`SELECT t.id,t.created_at,t.amount,'deposit'::text 
 const sums=`count(*) FILTER(WHERE direction='deposit')::text deposit_count,coalesce(sum(amount) FILTER(WHERE direction='deposit'),0)::text deposit_amount,
  count(*) FILTER(WHERE direction='withdrawal')::text withdrawal_count,coalesce(sum(amount) FILTER(WHERE direction='withdrawal'),0)::text withdrawal_amount`;
 
-export async function readOwnerReport(c,url,now){
+export async function readOwnerReport(c,url,now,{scopeRoot=null}={}){
  const v=reportParameters(url,now),{p,page,size,q,from,to,asOf,offset}=v;
  const direction=p.get('direction')||'desc';if(!['asc','desc'].includes(direction))bad();
  function order(fields,fallback){const key=p.get('sort');if(!key)return fallback;if(!Object.hasOwn(fields,key))bad();return fields[key]+' '+direction+' NULLS LAST,id '+direction;}
@@ -51,6 +51,10 @@ export async function readOwnerReport(c,url,now){
  }
  if(url.pathname.endsWith('/transactions')){
   const args=[],bind=x=>{args.push(x);return'$'+args.length;},checks=[];
+  const scopeParameter=scopeRoot?bind(scopeRoot):null;
+  const scope=scopeParameter?`scope AS MATERIALIZED(WITH RECURSIVE tree AS(SELECT id,ARRAY[id] path FROM sw_rebuild.users WHERE id=${scopeParameter} UNION ALL SELECT u.id,t.path||u.id FROM sw_rebuild.users u JOIN tree t ON u.parent_id=t.id WHERE NOT u.id=ANY(t.path)) SELECT id FROM tree),`:'';
+  const visible=scopeParameter?`(t.actor=${scopeParameter} OR t.sender IN(SELECT id FROM scope) OR t.recipient IN(SELECT id FROM scope))`:'true';
+  checks.push(visible);
   const kinds=p.getAll('kind');if(kinds.length>60||kinds.some(k=>!/^\w{1,64}$/.test(k)))bad();
   checks.push('t.kind=ANY('+bind(kinds.length?kinds:FINANCIAL)+'::text[])');
   if(from)checks.push('t.created_at>='+bind(from)+'::timestamptz');if(to)checks.push('t.created_at<='+bind(to)+'::timestamptz');
@@ -61,7 +65,7 @@ export async function readOwnerReport(c,url,now){
   }
   const related=p.get('include_related')||'true';if(!['true','false'].includes(related))bad();
   const group="CASE WHEN t.kind IN('bet','win') THEN regexp_replace(t.id,':(bet|win)$','') ELSE t.id END";
-  const cte=`WITH matched AS MATERIALIZED(SELECT t.*,${group} group_id FROM sw_rebuild.transfers t WHERE ${checks.join(' AND ')}),records AS(SELECT * FROM matched${related==='true'&&kinds.some(k=>['bet','win'].includes(k))?` UNION ALL SELECT t.*,${group} group_id FROM sw_rebuild.transfers t WHERE t.kind IN('bet','win') AND ${group} IN(SELECT group_id FROM matched) AND NOT EXISTS(SELECT 1 FROM matched m WHERE m.id=t.id)`:''})`;
+  const cte=`WITH ${scope}matched AS MATERIALIZED(SELECT t.*,${group} group_id FROM sw_rebuild.transfers t WHERE ${checks.join(' AND ')}),records AS(SELECT * FROM matched${related==='true'&&kinds.some(k=>['bet','win'].includes(k))?` UNION ALL SELECT t.*,${group} group_id FROM sw_rebuild.transfers t WHERE ${visible} AND t.kind IN('bet','win') AND ${group} IN(SELECT group_id FROM matched) AND NOT EXISTS(SELECT 1 FROM matched m WHERE m.id=t.id)`:''})`;
   const ordering=order({group:'group_id',date:'created_at',amount:'amount::bigint',type:'kind',participants:'participant_count'},'created_at DESC,id DESC');
   const totals=(await c.query(cte+` SELECT count(*)::text transactions,coalesce(sum(amount) FILTER(WHERE kind IN('agent_transfer','telebirr_deposit','cbebirr_deposit')),0)::text deposit_amount,coalesce(sum(amount) FILTER(WHERE kind IN('agent_withdrawal','agent_cash_withdrawal')),0)::text withdrawal_amount FROM records`,args)).rows[0];
   const rows=(await c.query(cte+` SELECT r.id,r.group_id,r.kind,r.amount::text,r.created_at,(SELECT count(DISTINCT l.wallet_id)::int FROM sw_rebuild.ledger l WHERE l.transfer_id=r.id) participant_count FROM records r ORDER BY ${ordering} LIMIT ${bind(size)} OFFSET ${bind(offset)}`,args)).rows;
