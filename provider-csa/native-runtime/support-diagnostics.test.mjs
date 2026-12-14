@@ -4,9 +4,11 @@ import vm from 'node:vm';
 import {queueFailure,repairSupportDiagnostics} from './support-diagnostics.mjs';
 
 test('queue diagnostics never record free-form messages, account data or request inputs',()=>{
-  assert.deepEqual(queueFailure(new Error('private receipt, password or account content')),{event:'support_queue_failure',type:'Error'});
-  assert.deepEqual(queueFailure(new ReferenceError('missingHelper is not defined')),{event:'support_queue_failure',type:'ReferenceError',symbol:'missingHelper'});
+  assert.deepEqual(queueFailure({message:'private receipt, password or account content'}),{event:'support_queue_failure',type:'Error'});
+  assert.deepEqual(queueFailure({name:'ReferenceError',message:'missingHelper is not defined'}),{event:'support_queue_failure',type:'ReferenceError',symbol:'missingHelper'});
   assert.equal(queueFailure(Object.assign(new Error('private database detail'),{code:'23505'})).code,'23505');
+  assert.deepEqual(queueFailure({message:'ROUND_INVALID',status:400,stack:'Error: private\n    at checkRound (/private/account/key.mjs:1:2)'}),{event:'support_queue_failure',type:'Error',reason:'ROUND_INVALID',status:400,frames:['checkRound']});
+  assert.equal(queueFailure({message:'private_account_100000'}).reason,undefined);
 });
 test('existing queue result and original thrown error are preserved',async()=>{
   const logs=[];const sandbox=vm.createContext({console:{warn:message=>logs.push(JSON.parse(message))}});
@@ -16,7 +18,8 @@ test('existing queue result and original thrown error are preserved',async()=>{
   assert.equal(result.request,request);assert.equal(result.db,2);assert.equal(result.env,3);
   const failure=new TypeError("Cannot read properties of undefined (reading 'day')");
   await assert.rejects(sandbox.swAnswerQueue({fail:failure}),error=>error===failure);
-  assert.deepEqual(logs,[{event:'support_queue_failure',type:'TypeError',subject:'undefined',property:'day'}]);
+  assert.equal(logs[0].type,'TypeError');assert.equal(logs[0].subject,'undefined');assert.equal(logs[0].property,'day');
+  assert.ok(!JSON.stringify(logs).includes('private'));
   assert.throws(()=>repairSupportDiagnostics(''),/SOURCE_DRIFT/);
   assert.throws(()=>repairSupportDiagnostics(repairSupportDiagnostics(source)),/SOURCE_DRIFT/);
 });

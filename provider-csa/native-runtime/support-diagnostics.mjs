@@ -4,6 +4,10 @@ export function queueFailure(error) {
   const record = {event:'support_queue_failure',type:['ReferenceError','TypeError','RangeError'].includes(error?.name)?error.name:'Error'};
   if (/^[0-9A-Z]{5}$/.test(error?.code || '')) record.code=error.code;
   const message=String(error?.message || '');
+  if (/^[A-Z][A-Z_]{2,60}$/.test(message)) record.reason=message;
+  if (Number.isInteger(error?.status) && error.status>=400 && error.status<=599) record.status=error.status;
+  const frame=String(error?.stack || '').split('\n').slice(1,4).map(line=>line.match(/^\s+at (?:async )?([A-Za-z_$][\w$.]{0,70}) \(/)?.[1]).filter(Boolean);
+  if (frame.length) record.frames=frame;
   const missing=message.match(/^([A-Za-z_$][\w$]{0,60}) is not defined$/);
   if (missing) record.symbol=missing[1];
   const property=message.match(/^Cannot read properties of (undefined|null) \(reading '([A-Za-z_$][\w$]{0,60})'\)$/);
