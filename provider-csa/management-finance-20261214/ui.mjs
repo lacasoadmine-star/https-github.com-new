@@ -14,7 +14,8 @@ export function AWBalanceSummary({user}){
    AWEl('small',null,user.username+' · '+user.public_id),
    AWEl('button',{type:'button',disabled:load.loading,onClick:load.reload},load.loading?'Updating…':'Refresh')),
   load.error&&AWEl('p',{role:'alert'},load.error),load.loading&&!data&&AWEl(AWLoading,{}),
-  data&&AWEl(AWFinanceCards,{wallet:data.self}));
+  data&&AWEl(m.Fragment,null,AWEl(AWFinanceCards,{wallet:data.self}),
+    AWEl('small',{className:'aw-finance-note'},'Pending commission becomes available after settlement.')));
 }
 
 export function AWManagementFinance({user}){
