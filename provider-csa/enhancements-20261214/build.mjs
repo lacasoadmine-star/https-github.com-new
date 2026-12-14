@@ -42,16 +42,25 @@ for(const[name,plan]of Object.entries(plans)){
   #zplay-live-catalog .csa-winner-order{font:inherit;font-size:13px;background:#0d1f30;color:#eef6ff;border:1px solid #426174;border-radius:5px;padding:6px 8px}
   `;
   modules['assets.mjs']=prefix+JSON.stringify(assets)+'\n';
+  modules['player-services/client.mjs']=replaceOnce(modules['player-services/client.mjs'],
+    "SERVICES_REVISION='superwin-public-20261212-r1'", "SERVICES_REVISION='superwin-wallet-20261214-r5'");
+  modules['player-services/client.mjs']=replaceOnce(modules['player-services/client.mjs'],
+    '&&link.href!==BOT)link.href=BOT;',
+    "&&link.href!==BOT&&link.href!=='https://t.me/SuperwinnNetOfficial')link.href=BOT;");
   modules['player-services/style.mjs']=replaceOnce(modules['player-services/style.mjs'],
     '#sw-daily-cashback,#sw-cashback-bonus,#sw-support-launcher{display:none!important}',
     '#sw-daily-cashback,#sw-cashback-bonus,#sw-support-launcher,.app.player>.cashback{display:none!important}');
+  modules['player-services/style.mjs']=modules['player-services/style.mjs'].replace(/^\.app\.player>\.cashback\[data-sw-cashback\].*?(?=\.app\.player>\.release-version)/m,'');
   // Refresh new dashboard loads while existing game frame URLs retain their revision.
   const revisions=/((?:dashboard-r3\.(?:mjs|css)|catalogue-play\.mjs))\?v=[a-z0-9-]+/gi;
   modules['worker.mjs']=modules['worker.mjs']
    .replaceAll(revisions,'$1?v=wallet-20261214-r4')
-   .replace("p+'?csa=support-flow-20261206-r2'","p+'?csa=wallet-20261214-r4'");
+   .replace("p+'?csa=player-history-20261211-r2'","p+'?csa=wallet-20261214-r5'");
   modules['dashboard-patch.mjs']=modules['dashboard-patch.mjs'].replaceAll(revisions,'$1?v=wallet-20261214-r4');
   let worker=modules['worker.mjs'];
+  worker=replaceOnce(worker,"import {patchDepositUi} from './deposit-ui-patch.mjs';",
+   "import {patchDepositUi} from './deposit-ui-patch.mjs';\nimport {patchPlayerActivity} from './player-activity-ui.mjs';");
+  worker=replaceOnce(worker,'patchVideoAccountUi(patched)','patchVideoAccountUi(patchPlayerActivity(patched))');
   worker=replaceOnce(worker,"const period=url.searchParams.get('period')||'month';if(!['day','month'].includes(period)||[...url.searchParams.keys()].some(k=>k!=='period')||url.searchParams.getAll('period').length>1)",
    "const period=url.searchParams.get('period')||'month',order=url.searchParams.get('order')||'biggest';if(!['day','month'].includes(period)||!['biggest','recent'].includes(order)||[...url.searchParams.keys()].some(k=>!['period','order'].includes(k)||url.searchParams.getAll(k).length>1))");
   worker=replaceOnce(worker,'readCachedWinnerFeed(env,period)','readCachedWinnerFeed(env,period,{order})');
@@ -68,7 +77,13 @@ for(const[name,plan]of Object.entries(plans)){
   modules['wallet-backend.mjs']=wallet;
  }
  // Correct only the unverified promotional claim; existing support model and round jobs remain byte-for-byte.
- if(name==='nextwin-support-assistant')modules['worker.mjs']=modules['worker.mjs'].replace('5% daily cashback applies to eligible verified net losses after reconciliation. See Cashback in the menu for terms. ','');
+ if(name==='nextwin-support-assistant'){
+  modules['worker.mjs']=replaceOnce(modules['worker.mjs'],
+   '5% daily cashback applies to eligible verified net losses after reconciliation. See Cashback in the menu for terms. ','');
+  modules['worker.mjs']=replaceOnce(modules['worker.mjs'],
+   "if(!r.ok)throw Error('Support queue HTTP '+r.status);",
+   "if(!r.ok)throw Error('Support queue '+body.operation+' HTTP '+r.status);");
+ }
  const changed=Object.entries(modules).filter(([n,b])=>original[n]!==sha(b)).map(([n])=>n),retained=Object.keys(original).filter(n=>!changed.includes(n));
  for(const[n,b]of Object.entries(modules)){const p=join(output,name,n);await mkdir(dirname(p),{recursive:true});await writeFile(p,b);}
  const info={main_module:plan.main,moduleCount:Object.keys(modules).length,changed,retained:retained.length,original,modules:Object.fromEntries(Object.entries(modules).map(([n,b])=>[n,sha(b)]))};manifest.workers[name]=info;await writeFile(join(output,name,'manifest.json'),JSON.stringify(info,null,2)+'\n');

@@ -74,8 +74,35 @@ export async function readCashbackReadiness(pool) {
         AND table_name ~ '(cashback|reconcil|round|reward)'
       GROUP BY table_schema,table_name ORDER BY table_schema,table_name LIMIT 40
     `);
+    const support = new Set(relations.filter(r => r.table_schema === 'sw_support').map(r => r.table_name));
+    let settlement = null;
+    if (['cashback_awards', 'cashback_policy', 'cashback_settlements', 'round_jobs', 'verified_rounds'].every(name => support.has(name))) {
+      await connection.query('SAVEPOINT diagnostics');
+      try {
+        const {rows:[summary]} = await connection.query(`
+        SELECT
+          (SELECT rate_bps FROM sw_support.cashback_policy ORDER BY activated_at DESC LIMIT 1) AS rate_bps,
+          (SELECT count(*)::int FROM sw_support.verified_rounds WHERE confirmed AND checked_at >= now()-interval '7 days') AS verified_recent,
+          (SELECT count(*)::int FROM sw_support.cashback_awards a JOIN sw_rebuild.transfers t ON t.id=a.transfer_id WHERE a.created_at >= now()-interval '7 days') AS posted_awards,
+          (SELECT json_object_agg(status, count) FROM (
+            SELECT status::text,count(*)::int FROM sw_support.cashback_awards WHERE created_at >= now()-interval '7 days' GROUP BY status
+          ) a) AS awards,
+          (SELECT json_object_agg(status, count) FROM (
+            SELECT status::text,count(*)::int FROM sw_support.cashback_settlements WHERE created_at >= now()-interval '7 days' GROUP BY status
+          ) s) AS settlements,
+          (SELECT json_object_agg(status, count) FROM (
+            SELECT status::text,count(*)::int FROM sw_support.round_jobs WHERE updated_at >= now()-interval '7 days' GROUP BY status
+          ) r) AS jobs
+        `);
+        settlement = summary;
+      } catch (error) {
+        await connection.query('ROLLBACK TO SAVEPOINT diagnostics');
+        settlement = {unavailable: /^[0-9A-Z]{5}$/.test(error.code || '') ? error.code : 'READ_UNAVAILABLE'};
+      }
+      await connection.query('RELEASE SAVEPOINT diagnostics');
+    }
     await connection.query('COMMIT');
-    return {state,relations};
+    return {state,relations,settlement};
   } catch {
     await connection?.query('ROLLBACK').catch(() => {});
     return null;

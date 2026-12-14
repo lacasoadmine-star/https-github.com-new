@@ -40,11 +40,13 @@ export function patchPlayerActivity(source) {
   if (source.includes(marker)) return source;
   const wallet = 'a.jsx(my,{rows:Nt.ledger})';
   const game = ',a.jsxs("section",{className:"player-panel",children:[a.jsx("h2",{children:"Game History"}),a.jsx(um,{rows:Nt.rounds})]})';
+  const offer = /!be&&!_&&a\.jsxs\("div",\{className:"cashback",children:\[a\.jsx\("span",\{children:"⚑"\}\),"ETB · (?:superwinn\.net|Superwin)"\]\}\),/;
   if (source.split(wallet).length !== 2 || source.split(game).length !== 2) {
     throw Error('PLAYER_WALLET_HISTORY_SOURCE_DRIFT');
   }
   return source.replace(wallet, 'a.jsx(SWPaymentActivity,{fallback:Nt.ledger},o.id)')
     .replace(game, '')
+    .replace(offer, '')
     .replace('a.jsx(SWPlayerActivity,{}),', '') +
     '\n' + [SWWalletHistory,SWPaymentActivity].map(fn=>fn.toString()).join('\n') + '\n' + marker;
 }
