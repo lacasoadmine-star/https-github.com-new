@@ -5,6 +5,7 @@ export function AWOwnerControls({user,accounts,open,navigate}) {
   const owner=user.role==='owner';
   if(!owner)return null;
   const tools=[
+    ['owner-profit','Financial Report','Review system revenue, costs and account credit or commission.'],
     ['owner-overview','Owner Overview','Players, registrations, recent activity and payments.'],
     ['owner-activity','Management History','Review account changes and payment decisions.'],
     ['agents','All Agents','Create and manage all Agent accounts and payment addresses.'],
