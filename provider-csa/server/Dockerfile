@@ -16,6 +16,8 @@ COPY --chmod=0644 play-session-scope.mjs ./
 COPY wallet-lock-admission.mjs ./
 COPY owner-accounts.mjs owner-management.mjs owner-reports.mjs ./
 COPY agent-creation.mjs ./
+COPY management-finance.mjs ./
+COPY self-deposit.mjs control-center.mjs promotion-control.mjs native-mobile-money-plan.mjs ./
 COPY wallet-repeat-schema.mjs wallet-repeat-install.mjs wallet-stable-player.mjs ./
 COPY per-game-play-index.mjs ./
 COPY database-fault-isolation.mjs ./

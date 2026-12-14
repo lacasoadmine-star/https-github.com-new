@@ -1,0 +1,13 @@
+// Bound to the existing AI service; no wallet or account permissions.
+const equal=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let v=0;for(let i=0;i<a.length;i++)v|=a.charCodeAt(i)^b.charCodeAt(i);return v===0;};
+export function promotionImages(previous){return{...previous,async fetch(request,env,ctx){
+ const u=new URL(request.url);if(!u.pathname.startsWith('/tg-promotion'))return previous.fetch(request,env,ctx);
+ if(!env.TELEGRAM_BRIDGE_SECRET||!equal(request.headers.get('x-superwin-bridge-key')||'',env.TELEGRAM_BRIDGE_SECRET))return new Response(null,{status:401});
+ const day=new Date(Date.now()+3*3600000).toISOString().slice(0,10),file=u.pathname.match(/^\/tg-promotion\/(20\d{2}-\d{2}-\d{2})\.jpg$/),key=d=>'support/promotions/superwin-daily-v2/'+d+'.jpg';
+ if(file&&request.method==='GET'){const bytes=await env.PROMO_ASSETS.get(key(file[1]),'arrayBuffer');return bytes?new Response(bytes,{headers:{'content-type':'image/jpeg','cache-control':'public, max-age=86400'}}):new Response(null,{status:404});}
+ if(request.method!=='POST'||u.pathname!=='/tg-promotion')return new Response(null,{status:405});
+ try{let bytes=await env.PROMO_ASSETS.get(key(day),'arrayBuffer');if(!bytes){const styles=['luminous turquoise and violet gaming symbols, a golden crown and dynamic rings','cinematic emerald and purple neon, elegant golden playing-card shapes','vibrant teal-violet light trails, polished gold geometric gaming symbols'];const at=Number(day.replaceAll('-',''))%styles.length;
+ const output=await env.AI.run('@cf/black-forest-labs/flux-1-schnell',{prompt:'Premium square Superwin games promotional poster. '+styles[at]+'. Rich midnight navy background, striking central composition, crisp professional 3D artwork, small elegant Superwin wordmark. No people, no cash, no numeric prizes, no winner claims, no bonus promises. The illustration promotes an adult games catalogue. Typography only Superwin if any.',steps:4});if(typeof output.image!=='string'||output.image.length>1500000||!/^[A-Za-z0-9+/]+={0,2}$/.test(output.image))throw Error();const v=Uint8Array.from(atob(output.image),c=>c.charCodeAt(0));if(v[0]!==255||v[1]!==216||v.byteLength>1000000)throw Error();await env.PROMO_ASSETS.put(key(day),v,{metadata:{contentType:'image/jpeg'}});bytes=v;}
+ return Response.json({day,photo:'https://superwinn.net/telegram/promotion/'+day+'.jpg',caption:'SUPERWIN\nDiscover the games on Superwin. Play with your existing account.\nhttps://superwinn.net/?view=games\nSupport: @SuperwinSupport_bot\n18+ · Play responsibly. /promotions_off stops daily updates.'},{headers:{'cache-control':'no-store'}});
+ }catch{return Response.json({error:'PROMOTION_TEMPORARILY_UNAVAILABLE'},{status:503});}
+}};}

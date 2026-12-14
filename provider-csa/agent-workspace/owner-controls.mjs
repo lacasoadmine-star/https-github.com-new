@@ -1,7 +1,7 @@
 export * from '../owner-management-20261211/ui.mjs';
 // Reuse existing authenticated editors and endpoint contracts. No new role,
 // ledger, grant type or configuration store is introduced by this screen.
-export function AWOwnerControls({user,accounts,open,navigate}) {
+export function AWOwnerControls({user,accounts,open,navigate,action}) {
   const owner=user.role==='owner';
   if(!owner)return null;
   const tools=[
@@ -27,6 +27,7 @@ export function AWOwnerControls({user,accounts,open,navigate}) {
   return AWEl('section',{className:'aw-owner-controls','aria-label':'System management'},
     AWEl('h1',null,'System Management'),
     AWEl('p',{className:'aw-owner-description'},owner?'Manage Superwin accounts, permissions and settings.':'Management controls are available to the Owner.'),
+    AWEl(AWControlCenter,{user,action}),
     AWEl('div',{className:'aw-owner-grid'},tools.map(([id,label,description])=>
       AWEl('button',{key:id,type:'button',disabled:!owner,'aria-disabled':!owner,'data-management':id,onClick:()=>owner&&navigate(id)},AWEl(AWIcon,{name:id==='owner-permissions'?'agent':'settings',size:24}),AWEl('strong',null,label),AWEl('span',null,description),!owner&&AWEl('small',null,'Owner only')))),
     AWEl('div',{className:'aw-owner-payment-actions'},

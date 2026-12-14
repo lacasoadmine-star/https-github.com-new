@@ -17,6 +17,10 @@ import {auditWithdrawalLedger} from './withdrawal-ledger-audit.mjs';
 import {createOwnerAccounts} from './owner-accounts.mjs';
 import {createOwnerManagement} from './owner-management.mjs';
 import {createAgentCreation} from './agent-creation.mjs';
+import {createSelfDeposits,installSelfDeposits} from './self-deposit.mjs';
+import{createPromotionControl}from'./promotion-control.mjs';
+import {createManagementFinance} from './management-finance.mjs';
+import {createControlCenter} from './control-center.mjs';
 import {CALLBACK_PATH} from './contract.mjs';
 import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
 import {createCallbackAffinity,createPlaySessionAdmission,withActivePlayRenewal} from './play-session-scope.mjs';
@@ -37,6 +41,12 @@ const ownerFunding=createOwnerFunding({pool:fundingPool,onError:event=>console.e
 const ownerManagement=createOwnerManagement({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const ownerAccounts=createOwnerAccounts({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const agentCreation=createAgentCreation({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const paymentPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:4,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
+await installSelfDeposits(paymentPool);
+const selfDeposits=createSelfDeposits({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
+const promotionControl=createPromotionControl({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
+const managementFinance=createManagementFinance({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const controlCenter=createControlCenter({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const retiredPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:400,idleTimeoutMillis:10000});
@@ -91,7 +101,7 @@ const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request
  const path=new URL(request.url).pathname;
  if(path===CALLBACK_PATH)return app.fetch(request);
  if(path==='/api/csa/play-session')return playSession(request);
- return await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
+ return await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
 }},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;}}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 // Prepare only an additive online index. Operator activation waits until the
@@ -100,5 +110,6 @@ void prepareMultiGameIndex(createPool);
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
  for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,sessionScopePool,...playPools])void pool.end();
+ void paymentPool.end();
  void closeWalletPool();
 });server.closeIdleConnections();});

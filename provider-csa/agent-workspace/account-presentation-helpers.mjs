@@ -53,9 +53,7 @@ export function AWAccountPreview({account,row,columns=[],onClose}) {
       AWEl(SRTabs,{label:'Account preview',items:[['Details','Details'],['Wallets','Wallets']],value:tab,onChange:setTab}),
       load.error&&AWEl('p',{role:'alert',className:'aw-error'},load.error),
       tab==='Details'&&AWEl(SRFields,{rows:details}),
-      tab==='Wallets'&&(load.loading&&!detail?AWEl(AWLoading,{label:'Loading wallet'}):AWEl(SRFields,{grid:true,rows:[
-        ['Currency',detail?'ETB':'—'],['Balance',AWAccountMoney(detail?.wallet?.balance)],['Credit',credit],['Credit Line',AWAccountMoney(detail?.credit_facility?.available)]
-      ]}))
+      tab==='Wallets'&&AWEl(AWAccountWallet,{account:record})
     )
   );
 }
@@ -198,6 +196,7 @@ export function AWAccount({account,user,action,busy,onBack}) {
     AWEl(SRTabs,{label:'Account details',items:tabs.map(value=>[value,value]),value:tab,onChange:value=>{setTab(value);setSelected(null);setFilter(false);setSearchOpen(false);}}),
     load.error&&AWEl('p',{role:'alert',className:'aw-error'},load.error),load.loading&&!data&&AWEl(AWLoading,{label:'Loading account'}),
     data&&tab==='General'&&AWEl(m.Fragment,null,AWEl(AWAccountGeneral,{detail:data,account,user,action,busy,onSaved:load.reload}),AWEl(AWOwnerAccountMaintenance,{account:data.user,user,onSaved:load.reload}),AWEl(AWOwnerPlayerPayments,{account:data.user,user})),
+    data&&tab==='Wallets'&&AWEl(AWAccountWallet,{account:data.user}),
     data&&tab==='Wallets'&&AWEl(AWTable,{key:tab,name:'Wallets',columns:wallets,mobileColumns:['id','date','amount','kind','username'],rows:filteredRows,query,setQuery,searchPlaceholder,tools:filterControl,onOpen:row=>setSelected({kind:'transaction',row}),onRefresh:load.reload}),
     data&&tab==='Commission Plans'&&AWEl(AWTable,{key:tab,name:'Commission Plans',columns:plans,mobileColumns:['name','income','currency','source','state','direction','next','online','retail'],rows:filteredRows,query,setQuery,searchPlaceholder,tools:filterControl,onOpen:row=>setSelected({kind:'plan',row}),onRefresh:load.reload}),
     data&&tab==='Limits'&&AWEl(AWAccountLimits,{detail:data,user,action,busy,onSaved:load.reload}),
