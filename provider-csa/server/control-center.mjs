@@ -1,12 +1,13 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {readBody} from './contract.mjs';
+import {promotionTelegramDefaults} from './promotion-control.mjs';
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=(code,status=400)=>{throw Object.assign(Error(code),{code,status});};
 const json=(v,status=200)=>Response.json(v,{status,headers:{'cache-control':'private, no-store','x-content-type-options':'nosniff'}});
 const origins=new Set(['https://agentsystem.superwinn.net','https://agent.superwinn.net','https://superwin-agent.apdiy61.workers.dev']);
 export const CONTROL_CENTER_PATH='/api/control-center';
 const tier=`coalesce((SELECT a.details->>'value' FROM sw_rebuild.audit a WHERE a.target=u.id AND a.event='owner_access_change' AND a.details->>'action'='tier' ORDER BY a.id DESC LIMIT 1),to_jsonb(u)->>'tier','agent')`;
-export function createControlCenter({pool,now=Date.now,onError=()=>{}}){return async request=>{
+export function createControlCenter({pool,env=process.env,now=Date.now,onError=()=>{}}){return async request=>{
  const url=new URL(request.url);if(url.pathname!==CONTROL_CENTER_PATH)return null;let c;
  try{
   if(!['GET','POST'].includes(request.method))fail('METHOD_NOT_ALLOWED',405);
@@ -50,7 +51,7 @@ export function createControlCenter({pool,now=Date.now,onError=()=>{}}){return a
    const payments=(await c.query("SELECT coalesce(sum(t.amount) FILTER(WHERE t.kind IN('telebirr_deposit','cbebirr_deposit')),0)::text verified_deposits_minor FROM sw_rebuild.transfers t WHERE t.created_at>=$1::timestamptz AND t.created_at<=$2::timestamptz",[start,end])).rows[0];
    profit={...games,...payments,commission_minor:comm,recorded_costs_minor:costs,net_after_recorded_costs_minor:String(BigInt(games.ggr_minor)-BigInt(comm)-BigInt(costs)),basis:'Posted game ledger including refunds and reversals. Deposits are wallet funding. Net excludes costs not yet recorded.',provider_fee_status:'Record provider invoices under Costs; no fee or final net profit is assumed.'};
    const saved=(await c.query("SELECT DISTINCT ON(details->>'action') details->>'action' action,(details->>'value')::boolean value FROM sw_rebuild.audit WHERE event='owner_service_control' ORDER BY details->>'action',id DESC")).rows;
-   telegram=(await c.query("SELECT details->>'channel' channel,details->>'group' \"group\" FROM sw_rebuild.audit WHERE event='owner_service_telegram' ORDER BY id DESC LIMIT 1")).rows[0]||{channel:'',group:''};
+   telegram=(await c.query("SELECT details->>'channel' channel,details->>'group' \"group\" FROM sw_rebuild.audit WHERE event='owner_service_telegram' ORDER BY id DESC LIMIT 1")).rows[0]||promotionTelegramDefaults(env);
    controls={self_deposit_player:true,self_deposit_agent:true,daily_promotions:true,...Object.fromEntries(saved.map(v=>[v.action,v.value]))};
    activity=(await c.query("SELECT r.id,r.purpose,r.amount::text amount_minor,r.reference,r.status,r.created_at,r.credited_at,u.public_id::text,u.username FROM sw_self_deposit.requests r JOIN sw_rebuild.users u ON u.id=r.user_id ORDER BY r.created_at DESC LIMIT 100")).rows;
   }
