@@ -154,7 +154,13 @@ export function AWOwnerAccounts({user,accounts,busy,action,openAccount,onRefresh
 
 export function AWOwnerDirectory({user,kind='all',busy,action,openAccount,navigate,open}){
  const [query,setQuery]=m.useState(''),[search,setSearch]=m.useState(''),[after,setAfter]=m.useState('0'),[back,setBack]=m.useState([]),[creating,setCreating]=m.useState(false),[notice,setNotice]=m.useState(''),[preview,setPreview]=m.useState(null);
- const role=kind==='players'?'player':kind==='agents'?'staff':'all',load=AWUseLoad(user.role==='owner'?'owner/directory?role='+role+'&q='+encodeURIComponent(search)+'&after='+after:null),data=load.data;
+ const [tier,setTier]=m.useState(''),[parent,setParent]=m.useState('');
+ const role=parent?'all':kind==='players'?'player':kind==='agents'?'staff':'all';
+ const params=new URLSearchParams({role,q:search,after,...tier&&{tier},...parent&&{parent}});
+ const load=AWUseLoad(user.role==='owner'?'owner/directory?'+params:null),data=load.data;
+ function filter(nextParent,nextTier,nextSearch) {
+  setParent(nextParent);setTier(nextTier);setSearch(nextSearch);setAfter('0');setBack([]);
+ }
  const locked=m.useRef(false),[saving,setSaving]=m.useState(false);
  if(user.role!=='owner')return null;
  async function create(values){
@@ -176,9 +182,27 @@ export function AWOwnerDirectory({user,kind='all',busy,action,openAccount,naviga
    AWEl(Ne,{label:'Role'},AWEl('select',{name:'role',defaultValue:kind==='players'?'player':'agent'},[['agent','Agent'],['cashier','Cashier'],['player','Player']].map(([value,label])=>AWEl('option',{key:value,value},label)))),
    AWEl(Ne,{label:'Phone / Telebirr support number',name:'phone',maxLength:30}),AWEl(Ne,{label:'Address',name:'address',maxLength:400}),AWEl(Ne,{label:'Country',name:'country',maxLength:50}),
    AWEl('p',null,'The account opens with its existing role defaults. Review Permissions and Payment Settings in its account details.')),
-  AWEl('form',{className:'aw-owner-directory-search',onSubmit:e=>{e.preventDefault();setSearch(query.trim());setAfter('0');setBack([]);}},AWEl('label',null,'Username, name or Player / Agent ID',AWEl('input',{value:query,maxLength:80,onChange:e=>setQuery(e.target.value)})),AWEl('button',{type:'submit'},'Search all accounts')),
-  AWEl(AWTable,{name:'Owner account directory',columns:[AWColumn('username','Username',r=>r.username,{required:true,render:r=>AWEl('button',{type:'button',className:'aw-user-link',onClick:()=>openAccount(r)},r.username)}),AWColumn('id','ID',r=>r.public_id,{copy:true}),AWColumn('name','Name',r=>r.name),AWColumn('role','Role',r=>(r.tier||r.role).replaceAll('_',' ')),AWColumn('status','Status',r=>r.status),AWColumn('phone','Phone / support',r=>r.phone),AWColumn('address','Address',r=>r.payment?.address||r.address),AWColumn('balance','Balance ETB',r=>AWMoney(r.balance)),AWColumn('date','Registration date',r=>AWDisplayDate(r.created_at))],mobileColumns:['username','date','role','id','status','balance'],rows:data?.accounts||[],loading:load.loading,error:load.error,onRefresh:load.reload,onOpen:openAccount,onView:setPreview}),preview&&AWEl(AWAccountPreview,{account:preview,onClose:()=>setPreview(null)}),
-  data?.counts&&AWEl(SRFields,{grid:true,rows:[['All Players',data.counts.players],['All Agents',data.counts.agents],['New Players · 24 hours',data.counts.new_players]]}),
+  AWEl('form',{className:'aw-owner-directory-search',onSubmit:e=>{e.preventDefault();filter(parent,tier,query.trim());}},AWEl('label',null,'Username, name or Player / Agent ID',AWEl('input',{value:query,maxLength:80,onChange:e=>setQuery(e.target.value)})),AWEl('button',{type:'submit'},'Search all accounts')),
+  AWEl('div',{className:'om-directory-filters'},
+   AWEl('div',{className:'aw-owner-editor-actions','aria-label':'Directory view'},
+    AWEl('button',{type:'button','aria-pressed':!parent,onClick:()=>filter('',tier,search)},'All accounts'),
+    AWEl('button',{type:'button','aria-pressed':Boolean(parent),onClick:()=>filter('root','',search)},'Hierarchy')),
+   kind!=='players'&&AWEl('label',null,'Tier ',AWEl('select',{value:tier,
+    onChange:event=>filter(parent,event.target.value,search)},
+    [['','All tiers'],['master_agent','Master Agent'],['super_agent','Super Agent'],['agent','Agent'],['sub_agent','Sub-Agent']]
+     .map(([value,label])=>AWEl('option',{key:value,value},label))))),
+  data?.counts&&AWEl('div',{className:'om-directory-counts','aria-label':'Account totals'},
+   [['Players','players'],['Master','master_agents'],['Super','super_agents'],['Agents','regular_agents'],['Sub-agents','sub_agents']]
+    .filter(([,key])=>data.counts[key]!==undefined)
+    .map(([label,key])=>AWEl('span',{key},label+' ',AWEl('strong',null,data.counts[key])))),
+  parent&&AWEl('nav',{className:'aw-owner-editor-actions','aria-label':'Upline'},
+   AWEl('button',{type:'button',onClick:()=>filter('root','',search)},'Top level'),
+   ...(data?.trail||[]).map(row=>AWEl('button',{key:row.id,type:'button',
+    'aria-current':row.id===parent?'location':undefined,onClick:()=>filter(row.id,'',search)},row.username))),
+  AWEl(AWTable,{name:'Owner account directory',columns:[AWColumn('username','Username',r=>r.username,{required:true,render:r=>AWEl('button',{type:'button',className:'aw-user-link',onClick:()=>openAccount(r)},r.username)}),AWColumn('id','ID',r=>r.public_id,{copy:true}),AWColumn('name','Name',r=>r.name),AWColumn('role','Role',r=>(r.tier||r.role).replaceAll('_',' ')),AWColumn('status','Status',r=>r.status),
+    AWColumn('upline','Upline',r=>r.parent_username),
+    AWColumn('downline','Downline',r=>r.has_children?'View downline':'',{render:r=>r.has_children&&AWEl('button',{type:'button',className:'aw-text-button',onClick:()=>filter(r.id,'','')},'View downline')}),
+    AWColumn('phone','Phone / support',r=>r.phone),AWColumn('address','Address',r=>r.payment?.address||r.address),AWColumn('balance','Balance ETB',r=>AWMoney(r.balance)),AWColumn('date','Registration date',r=>AWDisplayDate(r.created_at))],mobileColumns:['username','role','id','status','balance','upline','downline'],rows:data?.accounts||[],loading:load.loading,error:load.error,onRefresh:load.reload,onOpen:openAccount,onView:setPreview}),preview&&AWEl(AWAccountPreview,{account:preview,onClose:()=>setPreview(null)}),
   AWEl('div',{className:'aw-owner-editor-actions'},AWEl('button',{type:'button',disabled:!back.length||load.loading,onClick:()=>{setAfter(back.at(-1));setBack(v=>v.slice(0,-1));}},'Previous page'),AWEl('button',{type:'button',disabled:!data?.next||load.loading,onClick:()=>{setBack(v=>[...v,after]);setAfter(data.next);}},'Next page')));
 }
 

@@ -54,16 +54,59 @@ export function createOwnerManagement({pool,env=process.env,now=Date.now,onError
      await c.query("INSERT INTO sw_rebuild.audit(actor,event,target,details)VALUES($1,'owner_access_change',$2,$3::jsonb)",[actor.id,target.id,JSON.stringify({request_id:body.request_id,fingerprint,action:body.action,value:body.value,previous:body.action==='status'?target.status:undefined,reason:body.reason.trim(),receipt:result})]);
     }
    }else if(url.pathname.endsWith('/directory')){
-    const role=url.searchParams.get('role')||'all',q=url.searchParams.get('q')||'',after=url.searchParams.get('after')||'0',uid=url.searchParams.get('user_id')||'';
-    if(!['all','staff','agent','cashier','player'].includes(role)||q.length>80||uid.length>128||!/^\d{1,20}$/.test(after))fail('INVALID_DIRECTORY_FILTER');
-    const rows=await c.query(`SELECT u.id,u.public_id::text,u.username,u.name,u.role,u.status,u.created_at,u.address,u.phone,u.country,u.parent_id,w.balance::text,jsonb_build_object('address',p.value->>'address','city',p.value->>'city','mode',p.value->>'mode','epos_enabled',p.value->'epos_enabled') payment,
-     (SELECT a.details->>'value' FROM sw_rebuild.audit a WHERE a.target=u.id AND a.event='owner_access_change' AND a.details->>'action'='tier' ORDER BY a.id DESC LIMIT 1) tier,
-     parent.username parent_username,coalesce(bt.can_review,false) can_review,coalesce(bt.can_withdraw,false) can_withdraw
-     FROM sw_rebuild.users u LEFT JOIN sw_rebuild.wallets w ON w.id=u.id LEFT JOIN sw_rebuild.agent_payment_settings p ON p.user_id=u.id LEFT JOIN sw_rebuild.users parent ON parent.id=u.parent_id LEFT JOIN sw_bt.staff bt ON bt.user_id=u.id
-     WHERE u.role IN('agent','cashier','player') AND ($1='all' OR u.role=$1 OR $1='staff' AND u.role IN('agent','cashier'))
-      AND ($2='' OR position(lower($2) in lower(u.username||' '||coalesce(u.name,'')||' '||u.public_id::text))>0) AND u.public_id>$3::bigint AND ($4='' OR u.id=$4) ORDER BY u.public_id LIMIT 101`,[role,q,after,uid]);
-    const counts=(await c.query("SELECT count(*) FILTER(WHERE role IN('agent','cashier'))::int agents,count(*) FILTER(WHERE role='player')::int players,count(*) FILTER(WHERE role='player' AND created_at>now()-interval '1 day')::int new_players FROM sw_rebuild.users")).rows[0];
-    result={accounts:rows.rows.slice(0,100),counts,next:rows.rowCount>100?rows.rows[99].public_id:null};
+    const role=url.searchParams.get('role')||'all';
+    const q=url.searchParams.get('q')||'';
+    const after=url.searchParams.get('after')||'0';
+    const uid=url.searchParams.get('user_id')||'';
+    const parent=url.searchParams.get('parent')||'';
+    const tier=url.searchParams.get('tier')||'';
+    if (!['all','staff','agent','cashier','player'].includes(role) ||
+        q.length>80 || uid.length>128 || !/^[A-Za-z0-9_-]{0,128}$/.test(parent) ||
+        (tier&&!tiers.has(tier)) || !/^\d{1,19}$/.test(after) ||
+        BigInt(after)>9223372036854775807n) fail('INVALID_DIRECTORY_FILTER');
+
+    const effectiveTier = `coalesce((SELECT a.details->>'value' FROM sw_rebuild.audit a
+      WHERE a.target=u.id AND a.event='owner_access_change' AND a.details->>'action'='tier'
+      ORDER BY a.id DESC LIMIT 1),nullif(to_jsonb(u)->>'tier',''),'agent')`;
+    const page = await c.query(`SELECT u.id,u.public_id::text,u.username,u.name,u.role,u.status,u.created_at,
+      u.address,u.phone,u.country,u.parent_id,w.balance::text,
+      jsonb_build_object('address',p.value->>'address','city',p.value->>'city','mode',p.value->>'mode',
+        'epos_enabled',p.value->'epos_enabled') payment,
+      CASE WHEN u.role='agent' THEN ${effectiveTier} ELSE u.role END tier,
+      parent.username parent_username,coalesce(bt.can_review,false) can_review,coalesce(bt.can_withdraw,false) can_withdraw,
+      EXISTS(SELECT 1 FROM sw_rebuild.users child WHERE child.parent_id=u.id
+        AND child.role IN('agent','cashier','player')) has_children
+      FROM sw_rebuild.users u
+      LEFT JOIN sw_rebuild.wallets w ON w.id=u.id
+      LEFT JOIN sw_rebuild.agent_payment_settings p ON p.user_id=u.id
+      LEFT JOIN sw_rebuild.users parent ON parent.id=u.parent_id
+      LEFT JOIN sw_bt.staff bt ON bt.user_id=u.id
+      WHERE u.role IN('agent','cashier','player')
+        AND ($1='all' OR u.role=$1 OR $1='staff' AND u.role IN('agent','cashier'))
+        AND ($2='' OR position(lower($2) in lower(concat_ws(' ',u.username,u.name,u.public_id::text)))>0)
+        AND u.public_id>$3::bigint AND ($4='' OR u.id=$4)
+        AND ($5='' OR ($5='root' AND (parent.id IS NULL OR parent.role NOT IN('agent','cashier','player')))
+          OR ($5<>'root' AND u.parent_id=$5))
+        AND ($6='' OR u.role='agent' AND ${effectiveTier}=$6)
+      ORDER BY u.public_id LIMIT 101`,[role,q,after,uid,parent,tier]);
+
+    const counts = (await c.query(`SELECT count(*) FILTER(WHERE role IN('agent','cashier'))::int agents,
+      count(*) FILTER(WHERE role='player')::int players,
+      count(*) FILTER(WHERE role='player' AND created_at>now()-interval '1 day')::int new_players,
+      count(*) FILTER(WHERE role='agent' AND effective_tier='master_agent')::int master_agents,
+      count(*) FILTER(WHERE role='agent' AND effective_tier='super_agent')::int super_agents,
+      count(*) FILTER(WHERE role='agent' AND effective_tier='agent')::int regular_agents,
+      count(*) FILTER(WHERE role='agent' AND effective_tier='sub_agent')::int sub_agents
+      FROM (SELECT u.role,u.created_at,CASE WHEN u.role='agent' THEN ${effectiveTier} END effective_tier
+        FROM sw_rebuild.users u) accounts`)).rows[0];
+    const trail = parent && parent!=='root' ? (await c.query(`WITH RECURSIVE upline AS (
+      SELECT u.id,u.username,u.parent_id,u.role,ARRAY[u.id] visited FROM sw_rebuild.users u WHERE u.id=$1
+      UNION ALL
+      SELECT u.id,u.username,u.parent_id,u.role,p.visited||u.id
+      FROM upline p JOIN sw_rebuild.users u ON u.id=p.parent_id WHERE NOT u.id=ANY(p.visited)
+    ) SELECT id,username FROM upline WHERE role IN('agent','cashier','player')
+      ORDER BY cardinality(visited) DESC`,[parent])).rows : [];
+    result={accounts:page.rows.slice(0,100),counts,trail,next:page.rows[100]?page.rows[99].public_id:null};
    }else if(url.pathname.endsWith('/summary')){
     const period=url.searchParams.get('period')||'day';if(!['day','month','all'].includes(period))fail('INVALID_PERIOD');
     const at=now(),from=period==='all'?new Date(0):periodStart(period,at),to=new Date(at);

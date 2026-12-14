@@ -21,7 +21,7 @@ export function installPlayerServices({doc=document,win=window}={}){
   scheduled=false;if(win.location.pathname.startsWith('/games/')||doc.body.dataset.superwinPlaying==='true')return;
   const header=doc.querySelector('.player-header');
   for(const id of ['sw-daily-cashback','sw-cashback-bonus','sw-support-launcher']){let legacy=doc.getElementById(id);if(!legacy){legacy=el('span');legacy.id=id;doc.body.append(legacy);}if(!legacy.hidden){legacy.hidden=true;legacy.setAttribute('aria-hidden','true');legacy.setAttribute('tabindex','-1');}}
-  const banner=doc.querySelector('.app.player > .cashback');if(banner&&!banner.dataset.swCashback){banner.dataset.swCashback='true';banner.setAttribute('role','img');banner.setAttribute('aria-label','5% daily cashback');banner.style.setProperty('font-size','0','important');banner.style.setProperty('color','transparent','important');}
+  const banner=doc.querySelector('.app.player > .cashback');if(banner)banner.hidden=true;
   if(header&&!doc.getElementById('sw-support-launcher-r5')){const link=bot('➤','sw-support-launcher');link.id='sw-support-launcher-r5';link.setAttribute('aria-label','Superwin Telegram bot');doc.body.append(link);}
   const telegram=doc.querySelector('.csa-home-telegram');
   if(telegram&&!telegram.dataset.swServices){telegram.dataset.swServices='true';telegram.replaceChildren(el('span','sw-telegram-icon','➤'),el('strong','','Superwin Telegram bot'),el('span','sw-telegram-arrow','›'));telegram.target='_blank';telegram.rel='noopener noreferrer';}

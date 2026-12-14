@@ -4,7 +4,9 @@ export function enhancedBoundary(previous,{agent=false,fetcher=fetch}={}){
  const failure=(code,status)=>Response.json({error:code},{status,headers:{'cache-control':'private, no-store'}});
  return{...previous,async fetch(request,env,ctx){
   const u=new URL(request.url),path=u.pathname;
-  if(!['/api/self-deposit','/api/control-center'].includes(path))return previous.fetch(request,env,ctx);
+  const walletHistory=!agent&&path==='/api/csa/activity'&&u.searchParams.get('scope')==='wallet';
+  if(!walletHistory&&!['/api/self-deposit','/api/control-center'].includes(path))return previous.fetch(request,env,ctx);
+  if(walletHistory&&request.method!=='GET')return failure('METHOD_NOT_ALLOWED',405);
   if(!agent&&path==='/api/control-center')return failure('NOT_FOUND',404);
   if(!['GET','POST'].includes(request.method))return failure('METHOD_NOT_ALLOWED',405);
   if(request.method==='POST'&&request.headers.get('origin')!==u.origin)return failure('ORIGIN_NOT_ALLOWED',403);

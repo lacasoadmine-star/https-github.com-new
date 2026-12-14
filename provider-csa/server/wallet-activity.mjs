@@ -1,0 +1,85 @@
+import {createHash} from 'node:crypto';
+
+export const CASHBACK_KINDS = ['cashback', 'daily_cashback', 'cashback_bonus', 'cashback_credit', 'cashback_payout'];
+const paymentKinds = [
+  'agent_transfer', 'agent_withdrawal', 'agent_cash_withdrawal', 'telebirr_deposit',
+  'cbebirr_deposit', 'deposit', 'withdrawal', 'withdrawal_refund', 'withdrawal_reversal',
+  ...CASHBACK_KINDS
+];
+
+export function createWalletActivity({pool, now = Date.now}) {
+  return async request => {
+    const url = new URL(request.url);
+    if (url.pathname !== '/api/csa/activity' || url.searchParams.get('scope') !== 'wallet') return null;
+    const reply = (value, status = 200) => Response.json(value, {
+      status, headers: {'cache-control':'private, no-store', 'x-content-type-options':'nosniff'}
+    });
+    if (request.method !== 'GET') return reply({error:'METHOD_NOT_ALLOWED'}, 405);
+    if (url.searchParams.size !== 1) return reply({error:'INVALID_HISTORY_FILTER'}, 400);
+    const token = request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];
+    if (!token) return reply({error:'LOGIN_REQUIRED'}, 401);
+    const digest = createHash('sha256').update(token).digest('hex');
+    let connection;
+    try {
+      connection = await pool.connect();
+      await connection.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+      await connection.query("SET LOCAL statement_timeout='2000ms'");
+      const session = await connection.query(`
+        SELECT u.id,u.role,u.status FROM sw_rebuild.sessions s
+        JOIN sw_rebuild.users u ON u.id=s.user_id
+        WHERE s.token=ANY($1::text[]) AND s.expires>$2
+      `, [[token, digest], now()]);
+      if (session.rowCount !== 1 || session.rows[0].role !== 'player' || session.rows[0].status !== 'active') {
+        await connection.query('ROLLBACK');
+        return reply({error:'LOGIN_REQUIRED'}, 401);
+      }
+      const {id} = session.rows[0];
+      const {rows} = await connection.query(`
+        SELECT t.id AS transfer_id,t.created_at,t.kind,l.delta::text AS delta
+        FROM sw_rebuild.transfers t JOIN sw_rebuild.ledger l ON l.transfer_id=t.id
+        WHERE l.wallet_id=$1 AND (t.sender=$1 OR t.recipient=$1)
+          AND t.kind=ANY($2::text[])
+        ORDER BY t.created_at DESC,t.id DESC LIMIT 50
+      `, [id, paymentKinds]);
+      await connection.query('COMMIT');
+      return reply({currency:'ETB', ledger:rows.map(r => ({...r, id:r.transfer_id}))});
+    } catch {
+      await connection?.query('ROLLBACK').catch(() => {});
+      return reply({error:'WALLET_ACTIVITY_UNAVAILABLE'}, 503);
+    } finally {
+      connection?.release();
+    }
+  };
+}
+
+
+// Readiness only. Existing cashback workers own settlement. These aggregate
+// checks avoid a second payout path and contain no account or receipt data.
+export async function readCashbackReadiness(pool) {
+  let connection;
+  try {
+    connection = await pool.connect();
+    await connection.query('BEGIN READ ONLY');
+    await connection.query("SET LOCAL statement_timeout='2000ms'");
+    const {rows:[state]} = await connection.query(`
+      SELECT coalesce(sum(amount),0)::text total_minor, count(*)::int credits,
+        max(created_at) AS latest_credit
+      FROM sw_rebuild.transfers WHERE kind=ANY($1::text[])
+        AND created_at>=now()-interval '7 days'
+    `, [CASHBACK_KINDS]);
+    const {rows:relations} = await connection.query(`
+      SELECT table_schema,table_name,array_agg(column_name ORDER BY ordinal_position) columns
+      FROM information_schema.columns
+      WHERE table_schema IN('sw_rebuild','sw_csa','sw_support','sw_agent')
+        AND table_name ~ '(cashback|reconcil|round|reward)'
+      GROUP BY table_schema,table_name ORDER BY table_schema,table_name LIMIT 40
+    `);
+    await connection.query('COMMIT');
+    return {state,relations};
+  } catch {
+    await connection?.query('ROLLBACK').catch(() => {});
+    return null;
+  } finally {
+    connection?.release();
+  }
+}

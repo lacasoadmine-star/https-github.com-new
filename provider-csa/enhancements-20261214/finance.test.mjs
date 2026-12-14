@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import{randomUUID,createHash}from'node:crypto';
 import{createSelfDeposits,installSelfDeposits,selfDepositInput}from'../server/self-deposit.mjs';
+import{createWalletActivity}from'../server/wallet-activity.mjs';
 import{createPromotionControl}from'../server/promotion-control.mjs';
 import{createControlCenter}from'../server/control-center.mjs';import{isolatedDatabase}from'../core-owner-spin-20261210/local-db.mjs';
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -15,6 +16,7 @@ test('official receipt verification, concurrent canonical credit, replay, rollba
  CREATE TABLE sw_rebuild.audit(id bigserial PRIMARY KEY,actor text,event text,target text,details jsonb,created_at timestamptz DEFAULT now());
  CREATE TABLE sw_rebuild.notifications(id text PRIMARY KEY,user_id text,message text);
  CREATE TABLE sw_rebuild.account_limits(user_id text PRIMARY KEY,max_balance bigint);
+ CREATE TABLE sw_rebuild.withdrawals(id text PRIMARY KEY,user_id text,status text);
  CREATE TABLE sw_rebuild.used_receipts(reference text PRIMARY KEY,kind text,request_id text);
  CREATE TABLE sw_bt.deposit_reviews(reference text PRIMARY KEY);
  CREATE TABLE sw_agent.commissions(source_id text,agent_id text,amount bigint,settlement_id text,earned_at timestamptz DEFAULT now());
@@ -44,6 +46,36 @@ test('official receipt verification, concurrent canonical credit, replay, rollba
  });
  await t.test('daily Telegram contact claims are durable, one per day, opt-out preserving and Owner controlled',async()=>{const h=createPromotionControl({pool,env:{SW_PROMOTION_CONTROL_KEY:'private-local-control'},now:()=>Date.UTC(2026,11,14,15)});const pc=async(b,authorized=true)=>{const r=await h(new Request('https://fixture/internal/promotions',{method:'POST',headers:{authorization:authorized?'Bearer private-local-control':'wrong','content-type':'application/json'},body:JSON.stringify(b)}));return{status:r.status,data:await r.json()};};const original=JSON.stringify((await pool.query('SELECT * FROM sw_rebuild.wallets ORDER BY id')).rows);assert.equal((await pc({operation:'settings'},false)).status,401);assert.equal((await pc({operation:'contact',chat_id:'11111'})).status,200);await pc({operation:'contact',chat_id:'22222',enabled:false});await pc({operation:'contact',chat_id:'22222'});const claims=await Promise.all(Array.from({length:4},()=>pc({operation:'claim'})));assert.equal(claims.flatMap(c=>c.data.deliveries).length,1);assert.equal(claims.flatMap(c=>c.data.deliveries)[0].chat_id,'11111');const delivery=claims.flatMap(c=>c.data.deliveries)[0];assert.equal((await pc({operation:'finish',...delivery,status:'SENT',message_id:'123'})).status,200);assert.equal((await pc({operation:'claim'})).data.deliveries.length,0);await call('owner',{operation:'control',action:'daily_promotions',value:false,key:randomUUID()},'control');await pc({operation:'contact',chat_id:'33333'});assert.equal((await pc({operation:'claim'})).data.deliveries.length,0);assert.equal((await pc({operation:'settings'})).data.allowed,false);assert.equal(JSON.stringify((await pool.query('SELECT * FROM sw_rebuild.wallets ORDER BY id')).rows),original);});
 
+ await t.test('Player wallet history contains older payment credits and excludes game movements',async()=>{
+  await pool.query(`INSERT INTO sw_rebuild.transfers(id,sender,recipient,amount,kind,actor,notes)
+   VALUES('fixture-game','house','player',400,'win','owner',''),
+     ('fixture-cashback','house','player',25,'daily_cashback','owner','');
+   INSERT INTO sw_rebuild.ledger(transfer_id,wallet_id,delta)
+   VALUES('fixture-game','player',400),('fixture-cashback','player',25)`);
+  const history=createWalletActivity({pool});
+  const request=(actor,query='?scope=wallet')=>new Request('https://fixture/api/csa/activity'+query,{
+   headers:{cookie:'sw_session='+tokens[actor]}
+  });
+  const response=await history(request('player'));assert.equal(response.status,200);
+  const {currency,ledger}=await response.json();assert.equal(currency,'ETB');
+  assert(ledger.some(row=>row.kind==='telebirr_deposit'));
+  assert(ledger.some(row=>row.kind==='daily_cashback'&&row.delta==='25'));
+  assert(!ledger.some(row=>row.kind==='win'||row.delta==='1000000'));
+  assert.equal((await history(request('agent'))).status,401);
+  assert.equal((await history(request('player','?scope=wallet&user=foreign'))).status,400);
+ });
+ await t.test('Owner allocation policy persists without moving wallet funds',async()=>{
+  const control={operation:'profit-policy',percentage:100,key:randomUUID()};
+  assert.equal((await call('agent',control,'control')).status,403);
+  assert.equal((await call('owner',control,'control')).status,200);
+  assert.equal((await call('owner',control,'control')).data.replayed,true);
+  assert.equal((await call('owner',{...control,percentage:50},'control')).status,409);
+  const view=await call('owner',null,'control','?section=controls');
+  assert.equal(view.status,200,JSON.stringify(view));
+  assert.equal(view.data.treasury.defense_mode,true);
+  assert.equal(view.data.treasury.projected_owner_share_minor,'0');
+  assert.equal(await balance('owner'),'1000');
+ });
  assert(errors.every(e=>!JSON.stringify(e).includes('local-test-key')));
  }finally{await db.close();}
 });

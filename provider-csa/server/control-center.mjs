@@ -1,6 +1,8 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {readBody} from './contract.mjs';
 import {promotionTelegramDefaults} from './promotion-control.mjs';
+import {PLAYER_PAYMENTS} from './owner-reports.mjs';
+import {CASHBACK_KINDS} from './wallet-activity.mjs';
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=(code,status=400)=>{throw Object.assign(Error(code),{code,status});};
 const json=(v,status=200)=>Response.json(v,{status,headers:{'cache-control':'private, no-store','x-content-type-options':'nosniff'}});
@@ -19,15 +21,19 @@ export function createControlCenter({pool,env=process.env,now=Date.now,onError=(
   if(users.length!==1)fail('LOGIN_REQUIRED',401);const actor=users[0],owner=actor.role==='owner';if(actor.status!=='active'||!['owner','agent'].includes(actor.role))fail('MANAGEMENT_ACCESS_REQUIRED',403);
   if(body){
    if(!owner)fail('OWNER_ONLY',403);
-   if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['operation','action','value','amount','category','description','key','channel','group'].includes(k))||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(body.key||''))fail('INVALID_CONTROL_REQUEST');
+   if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['operation','action','value','amount','category','description','key','channel','group','percentage'].includes(k))||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(body.key||''))fail('INVALID_CONTROL_REQUEST');
    const fingerprint=hash(JSON.stringify(body));await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['owner-console:'+actor.id+':'+body.key]);
-   const prior=(await c.query("SELECT details FROM sw_rebuild.audit WHERE actor=$1 AND event IN('owner_service_control','owner_recorded_expense','owner_service_telegram') AND details->>'key'=$2",[actor.id,body.key])).rows[0];
+   const prior=(await c.query("SELECT details FROM sw_rebuild.audit WHERE actor=$1 AND event IN('owner_service_control','owner_recorded_expense','owner_service_telegram','owner_profit_policy') AND details->>'key'=$2",[actor.id,body.key])).rows[0];
    if(prior){if(prior.details.fingerprint!==fingerprint)fail('REQUEST_KEY_CONFLICT',409);await c.query('COMMIT');return json({ok:true,replayed:true});}
    if(body.operation==='control'){
     if(!['self_deposit_player','self_deposit_agent','daily_promotions'].includes(body.action)||typeof body.value!=='boolean')fail('INVALID_CONTROL_REQUEST');
     await c.query("INSERT INTO sw_rebuild.audit(actor,event,target,details) VALUES($1,'owner_service_control',$1,$2::jsonb)",[actor.id,JSON.stringify({action:body.action,value:body.value,key:body.key,fingerprint})]);
    }else if(body.operation==='telegram'){
     const valid=v=>typeof v==='string'&&(v===''||/^@[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v)||/^-[0-9]{5,19}$/.test(v));if(!valid(body.channel)||!valid(body.group))fail('INVALID_TELEGRAM_TARGET');await c.query("INSERT INTO sw_rebuild.audit(actor,event,target,details)VALUES($1,'owner_service_telegram',$1,$2::jsonb)",[actor.id,JSON.stringify({channel:body.channel,group:body.group,key:body.key,fingerprint})]);
+   }else if(body.operation==='profit-policy'){
+    if(!Number.isInteger(body.percentage)||body.percentage<0||body.percentage>100)fail('INVALID_PROFIT_PERCENTAGE');
+    await c.query("INSERT INTO sw_rebuild.audit(actor,event,target,details) VALUES($1,'owner_profit_policy',$1,$2::jsonb)",
+      [actor.id,JSON.stringify({percentage:body.percentage,key:body.key,fingerprint})]);
    }else if(body.operation==='expense'){
     if(typeof body.amount!=='string'||!/^\d{1,10}(?:\.\d{1,2})?$/.test(body.amount)||Number(body.amount)<=0||!['provider_fee','operating_cost','other'].includes(body.category)||typeof body.description!=='string'||!body.description.trim()||body.description.length>300)fail('INVALID_EXPENSE');
     const[a,b='']=body.amount.split('.'),amount=String(BigInt(a)*100n+BigInt(b.padEnd(2,'0')));
@@ -41,20 +47,47 @@ export function createControlCenter({pool,env=process.env,now=Date.now,onError=(
   const tree=`WITH RECURSIVE tree AS(SELECT id,ARRAY[id] path FROM sw_rebuild.users WHERE id=$1 UNION ALL SELECT u.id,t.path||u.id FROM sw_rebuild.users u JOIN tree t ON t.id=u.parent_id WHERE cardinality(t.path)<32 AND NOT u.id=ANY(t.path))`;
   const accounts=section==='all'?(await c.query(`${tree} SELECT u.id,u.public_id::text,u.username,u.name,u.role,u.status,u.parent_id,p.username parent_username,${tier} tier,w.balance::text balance_minor FROM sw_rebuild.users u LEFT JOIN sw_rebuild.users p ON p.id=u.parent_id LEFT JOIN sw_rebuild.wallets w ON w.id=u.id WHERE ($2::boolean OR u.id IN(SELECT id FROM tree)) AND u.role<>'system' AND u.public_id>$3::bigint AND ($4='' OR position(lower($4) in lower(concat_ws(' ',u.username,u.public_id::text,u.name)))>0) ORDER BY u.public_id LIMIT 101`,[actor.id,owner,after,q])).rows:[];
   const commission=section!=='controls'?(await c.query(`${tree} SELECT u.id,u.public_id::text,u.username,coalesce(sum(c.amount),0)::text earned_minor,coalesce(sum(c.amount) FILTER(WHERE c.settlement_id IS NULL),0)::text pending_minor,coalesce(sum(c.amount) FILTER(WHERE c.settlement_id IS NOT NULL),0)::text paid_minor FROM sw_agent.commissions c JOIN sw_rebuild.users u ON u.id=c.agent_id WHERE ($2::boolean OR c.agent_id IN(SELECT id FROM tree)) AND c.earned_at>=$3::timestamptz AND c.earned_at<=$4::timestamptz GROUP BY u.id ORDER BY u.public_id LIMIT 1000`,[actor.id,owner,start,end])).rows:[];
-  let profit=null,controls=null,activity=null,expenses=null,telegram=null,overview=null;
+  let profit=null,controls=null,activity=null,expenses=null,telegram=null,overview=null,treasury=null;
   if(owner&&section!=='commissions'){
    overview=(await c.query(`SELECT count(*)::text total,count(*) FILTER(WHERE u.role='player')::text players,count(*) FILTER(WHERE u.status='active')::text active,count(*) FILTER(WHERE u.role='agent' AND ${tier}='master_agent')::text master_agents,count(*) FILTER(WHERE u.role='agent' AND ${tier}='super_agent')::text super_agents,count(*) FILTER(WHERE u.role='agent' AND ${tier} NOT IN('master_agent','super_agent'))::text other_agents FROM sw_rebuild.users u WHERE u.role IN('owner','agent','cashier','player')`)).rows[0];
    const games=(await c.query(`SELECT count(*)::text movements,coalesce(sum(l.delta) FILTER(WHERE l.delta>0),0)::text bets_minor,coalesce(-sum(l.delta) FILTER(WHERE l.delta<0),0)::text wins_minor,coalesce(sum(l.delta),0)::text ggr_minor FROM sw_rebuild.transfers t JOIN sw_rebuild.ledger l ON l.transfer_id=t.id AND l.wallet_id='house' WHERE t.kind IN('bet','win','refund','rollback') AND t.created_at>=$1::timestamptz AND t.created_at<=$2::timestamptz`,[start,end])).rows[0];
    expenses=(await c.query("SELECT details->>'id' id,details->>'category' category,details->>'description' description,details->>'amount_minor' amount_minor,created_at FROM sw_rebuild.audit WHERE event='owner_recorded_expense' AND created_at>=$1::timestamptz AND created_at<=$2::timestamptz ORDER BY id DESC LIMIT 500",[start,end])).rows;
    const costs=(await c.query("SELECT coalesce(sum((details->>'amount_minor')::numeric),0)::text total FROM sw_rebuild.audit WHERE event='owner_recorded_expense' AND created_at>=$1::timestamptz AND created_at<=$2::timestamptz",[start,end])).rows[0].total;
    const comm=(await c.query('SELECT coalesce(sum(amount),0)::text total FROM sw_agent.commissions WHERE earned_at>=$1::timestamptz AND earned_at<=$2::timestamptz',[start,end])).rows[0].total;
-   const payments=(await c.query("SELECT coalesce(sum(t.amount) FILTER(WHERE t.kind IN('telebirr_deposit','cbebirr_deposit')),0)::text verified_deposits_minor FROM sw_rebuild.transfers t WHERE t.created_at>=$1::timestamptz AND t.created_at<=$2::timestamptz",[start,end])).rows[0];
-   profit={...games,...payments,commission_minor:comm,recorded_costs_minor:costs,net_after_recorded_costs_minor:String(BigInt(games.ggr_minor)-BigInt(comm)-BigInt(costs)),basis:'Posted game ledger including refunds and reversals. Deposits are wallet funding. Net excludes costs not yet recorded.',provider_fee_status:'Record provider invoices under Costs; no fee or final net profit is assumed.'};
+   const payments=(await c.query(`
+    SELECT coalesce(sum(amount) FILTER(WHERE direction='deposit'),0)::text player_deposits_minor,
+      coalesce(sum(amount) FILTER(WHERE direction='withdrawal'),0)::text player_payouts_minor
+    FROM (${PLAYER_PAYMENTS}) payment WHERE created_at>=$1::timestamptz AND created_at<=$2::timestamptz`,[start,end])).rows[0];
+   const cashback=(await c.query(`SELECT coalesce(sum(amount),0)::text total
+     FROM sw_rebuild.transfers WHERE kind=ANY($3::text[]) AND created_at>=$1::timestamptz AND created_at<=$2::timestamptz`,
+     [start,end,CASHBACK_KINDS])).rows[0].total;
+   const funds=(await c.query(`SELECT
+     coalesce(sum(w.balance) FILTER(WHERE u.role='player'),0)::text player_liability_minor,
+     (SELECT balance::text FROM sw_rebuild.wallets WHERE id=$1) owner_balance_minor
+     FROM sw_rebuild.users u JOIN sw_rebuild.wallets w ON w.id=u.id WHERE u.role='player'`,[actor.id])).rows[0];
+   const policy=(await c.query("SELECT details FROM sw_rebuild.audit WHERE actor=$1 AND event='owner_profit_policy' ORDER BY id DESC LIMIT 1",[actor.id])).rows[0];
+   const percentage=policy?.details?.percentage??50;
+   const netRevenue=BigInt(games.ggr_minor)-BigInt(comm)-BigInt(costs)-BigInt(cashback);
+   const cashIn=BigInt(payments.player_deposits_minor)-BigInt(payments.player_payouts_minor);
+   const reserveTarget=(cashIn>0n?cashIn:0n)*35n/100n;
+   const surplusAfterReserve=cashIn-reserveTarget-BigInt(costs)-BigInt(cashback)-BigInt(comm);
+   // Deposits remain wallet liabilities. The projection cannot exceed posted net gaming revenue.
+   const backedByEarnings=surplusAfterReserve<netRevenue?surplusAfterReserve:netRevenue;
+   const available=backedByEarnings>0n?backedByEarnings:0n;
+   const ownerShare=available*BigInt(percentage)/100n;
+   treasury={...funds,percentage,defense_mode:percentage===100,net_inflow_minor:String(cashIn),
+     reserve_target_minor:String(reserveTarget),cashback_minor:cashback,
+     available_for_split_minor:String(available),projected_owner_share_minor:String(ownerShare),
+     projected_reinvest_minor:String(available-ownerShare)};
+   profit={...games,...payments,commission_minor:comm,recorded_costs_minor:costs,cashback_minor:cashback,
+     net_after_recorded_costs_minor:String(netRevenue),
+     basis:'Posted game stakes and payouts, adjusted for reversals. Commission, cashback and recorded costs are deducted.',
+     provider_fee_status:'Record provider invoices under Costs to include them in net gaming revenue.'};
    const saved=(await c.query("SELECT DISTINCT ON(details->>'action') details->>'action' action,(details->>'value')::boolean value FROM sw_rebuild.audit WHERE event='owner_service_control' ORDER BY details->>'action',id DESC")).rows;
    telegram=(await c.query("SELECT details->>'channel' channel,details->>'group' \"group\" FROM sw_rebuild.audit WHERE event='owner_service_telegram' ORDER BY id DESC LIMIT 1")).rows[0]||promotionTelegramDefaults(env);
    controls={self_deposit_player:true,self_deposit_agent:true,daily_promotions:true,...Object.fromEntries(saved.map(v=>[v.action,v.value]))};
    activity=(await c.query("SELECT r.id,r.purpose,r.amount::text amount_minor,r.reference,r.status,r.created_at,r.credited_at,u.public_id::text,u.username FROM sw_self_deposit.requests r JOIN sw_rebuild.users u ON u.id=r.user_id ORDER BY r.created_at DESC LIMIT 100")).rows;
   }
-  const more=accounts.length>100,rows=accounts.slice(0,100);await c.query('COMMIT');return json({actor:{...actor},owner,currency:'ETB',from:start,to:end,accounts:rows,next:more?rows.at(-1).public_id:null,commissions:commission,profit,controls,activity,expenses,telegram,overview,time_zone:'Africa/Addis_Ababa'});
+  const more=accounts.length>100,rows=accounts.slice(0,100);await c.query('COMMIT');return json({actor:{...actor},owner,currency:'ETB',from:start,to:end,accounts:rows,next:more?rows.at(-1).public_id:null,commissions:commission,profit,controls,activity,expenses,telegram,overview,treasury,time_zone:'Africa/Addis_Ababa'});
  }catch(e){if(c)await c.query('ROLLBACK').catch(()=>{});if(!e.status)onError({event:'control_center_failed',code:/^[A-Z0-9]{5}$/.test(e.code||'')?e.code:'INTERNAL_ERROR'});return json({error:e.status?e.code:'MANAGEMENT_UNAVAILABLE'},e.status||503);}finally{c?.release();}
 };}

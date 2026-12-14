@@ -10,11 +10,11 @@ export function AWFinanceCards({wallet}){
 export function AWBalanceSummary({user}){
  const load=AWUseLoad('management-finance?summary=1'),data=load.data;
  return AWEl('section',{className:'aw-finance-summary','aria-label':'Balance, credit and commission','aria-busy':load.loading},
-  AWEl('div',{className:'aw-finance-toolbar'},AWEl('h2',null,'Balance, credit & commission'),AWEl('button',{type:'button',disabled:load.loading,onClick:load.reload},'Refresh')),
+  AWEl('div',{className:'aw-finance-toolbar'},
+   AWEl('small',null,user.username+' · '+user.public_id),
+   AWEl('button',{type:'button',disabled:load.loading,onClick:load.reload},load.loading?'Updating…':'Refresh')),
   load.error&&AWEl('p',{role:'alert'},load.error),load.loading&&!data&&AWEl(AWLoading,{}),
-  data&&AWEl(m.Fragment,null,AWEl('p',null,user.username+' · '+user.public_id),AWEl(AWFinanceCards,{wallet:data.self}),
-   AWEl('p',{className:'aw-finance-note'},'Paid commission is already included in your balance. Pending commission becomes available after settlement.'),
-   AWEl('small',null,'Updated '+AWDisplayDate(data.as_of))));
+  data&&AWEl(AWFinanceCards,{wallet:data.self}));
 }
 
 export function AWManagementFinance({user}){
@@ -45,5 +45,17 @@ export function AWManagementFinance({user}){
 }
 
 export const managementFinanceCss=`
-.aw-management-finance,.aw-finance-summary{color:#202738;min-width:0}.aw-management-finance{max-width:1280px;margin:auto}.aw-finance-summary{padding:12px}.aw-finance-summary h2{font-size:20px}.aw-finance-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.aw-finance-toolbar h1{font-size:25px}.aw-finance-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.aw-finance-cards>div{min-width:0;padding:18px;background:#f7fafc;border:1px solid #e3e9ef;border-radius:10px}.aw-finance-cards dt{font-size:14px;color:#526076;line-height:1.4}.aw-finance-cards dd{margin:10px 0 0;font-size:22px;font-weight:600;color:#087e9e;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.aw-finance-note{font-size:14px;color:#5a6578;line-height:1.5}.aw-finance-filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0}.aw-finance-filters label{display:grid;gap:7px;font-size:14px}.aw-finance-filters label:first-child{flex:1 1 230px}.aw-finance-filters input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #ced6df;border-radius:6px;font:inherit;font-size:16px;min-width:0}.aw-management-finance button,.aw-finance-summary button{min-height:44px;padding:10px 15px;border:1px solid #0796b3;border-radius:6px;background:#f0fafc;color:#08738a;font:inherit;cursor:pointer}.aw-management-finance button:disabled,.aw-finance-summary button:disabled{opacity:.55}.aw-finance-accounts{display:grid;gap:16px}.aw-finance-accounts>article,.aw-finance-profit{padding:20px;background:#fff;border:1px solid #e3e9ef;border-radius:12px;margin:15px 0}.aw-finance-accounts article header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.aw-finance-accounts h3{margin:0;font-size:18px;overflow-wrap:anywhere}.aw-finance-accounts header span{font-size:14px}.aw-finance-accounts .aw-finance-cards dd{font-size:19px}.aw-finance-accounts .aw-finance-cards>div{padding:14px}.aw-finance-summary .aw-finance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:650px){.aw-finance-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.aw-finance-cards>div{padding:13px}.aw-finance-cards dd{font-size:19px}.aw-finance-accounts>article,.aw-finance-profit{padding:14px}.aw-finance-accounts .aw-finance-cards dd{font-size:18px}.aw-finance-filters label{flex:1 1 125px}.aw-finance-toolbar h1{font-size:23px}.aw-management-finance{padding-bottom:24px}}
+.aw-management-finance,.aw-finance-summary{color:#202738;min-width:0}.aw-management-finance{max-width:1280px;margin:auto}.aw-finance-summary{padding:6px 0}.aw-finance-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.aw-finance-toolbar h1{font-size:25px}.aw-finance-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.aw-finance-cards>div{min-width:0;padding:18px;background:#f7fafc;border:1px solid #e3e9ef;border-radius:10px}.aw-finance-cards dt{font-size:14px;color:#526076;line-height:1.4}.aw-finance-cards dd{margin:10px 0 0;font-size:22px;font-weight:600;color:#087e9e;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.aw-finance-note{font-size:14px;color:#5a6578;line-height:1.5}.aw-finance-filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0}.aw-finance-filters label{display:grid;gap:7px;font-size:14px}.aw-finance-filters label:first-child{flex:1 1 230px}.aw-finance-filters input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #ced6df;border-radius:6px;font:inherit;font-size:16px;min-width:0}.aw-management-finance button,.aw-finance-summary button{min-height:44px;padding:10px 15px;border:1px solid #0796b3;border-radius:6px;background:#f0fafc;color:#08738a;font:inherit;cursor:pointer}.aw-management-finance button:disabled,.aw-finance-summary button:disabled{opacity:.55}.aw-finance-accounts{display:grid;gap:16px}.aw-finance-accounts>article,.aw-finance-profit{padding:20px;background:#fff;border:1px solid #e3e9ef;border-radius:12px;margin:15px 0}.aw-finance-accounts article header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.aw-finance-accounts h3{margin:0;font-size:18px;overflow-wrap:anywhere}.aw-finance-accounts header span{font-size:14px}.aw-finance-accounts .aw-finance-cards dd{font-size:19px}.aw-finance-accounts .aw-finance-cards>div{padding:14px}.aw-finance-summary .aw-finance-cards{
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 0;
+}
+.aw-finance-summary .aw-finance-cards>div{padding:8px 10px;border-radius:6px}
+.aw-finance-summary .aw-finance-cards>div:first-child{grid-column:1/-1}
+.aw-finance-summary .aw-finance-cards dt{font-size:12px;line-height:16px}
+.aw-finance-summary .aw-finance-cards dd{
+ margin:2px 0 0;font-size:clamp(12px,3.5vw,16px);
+ line-height:20px;white-space:nowrap;overflow-x:auto;font-weight:600;
+}
+.aw-finance-summary .aw-finance-cards>div:first-child dd{font-size:clamp(14px,4vw,20px)}
+.aw-finance-summary .aw-finance-toolbar button{min-height:34px;padding:4px 9px;font-size:13px}
+@media(max-width:650px){.aw-finance-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.aw-finance-cards>div{padding:13px}.aw-finance-cards dd{font-size:19px}.aw-finance-accounts>article,.aw-finance-profit{padding:14px}.aw-finance-accounts .aw-finance-cards dd{font-size:18px}.aw-finance-filters label{flex:1 1 125px}.aw-finance-toolbar h1{font-size:23px}.aw-management-finance{padding-bottom:24px}}
 `;

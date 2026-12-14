@@ -21,6 +21,7 @@ import {createSelfDeposits,installSelfDeposits} from './self-deposit.mjs';
 import{createPromotionControl}from'./promotion-control.mjs';
 import {createManagementFinance} from './management-finance.mjs';
 import {createControlCenter} from './control-center.mjs';
+import {createWalletActivity, readCashbackReadiness} from './wallet-activity.mjs';
 import {CALLBACK_PATH} from './contract.mjs';
 import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
 import {createCallbackAffinity,createPlaySessionAdmission,withActivePlayRenewal} from './play-session-scope.mjs';
@@ -46,6 +47,7 @@ await installSelfDeposits(paymentPool);
 const selfDeposits=createSelfDeposits({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
 const promotionControl=createPromotionControl({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
 const managementFinance=createManagementFinance({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const walletActivity=createWalletActivity({pool:fundingPool});
 const controlCenter=createControlCenter({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
@@ -101,9 +103,14 @@ const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request
  const path=new URL(request.url).pathname;
  if(path===CALLBACK_PATH)return app.fetch(request);
  if(path==='/api/csa/play-session')return playSession(request);
- return await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
+ return await walletActivity(request)||await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
 }},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;}}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
+const cashbackAudit=setTimeout(async()=>{
+ const evidence=await readCashbackReadiness(fundingPool);
+ console.info(JSON.stringify({event:'cashback_settlement_readiness',available:Boolean(evidence),...evidence}));
+},2500);
+cashbackAudit.unref();
 // Prepare only an additive online index. Operator activation waits until the
 // compatible replicas and matching per-game browser receipts are live.
 void prepareMultiGameIndex(createPool);

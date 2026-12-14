@@ -32,7 +32,9 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   await credit({amount:999999,account:'foreign'});await credit({amount:999999,kind:'admin_credit_allocation'});await credit({amount:999999,user:'other'});
   await credit({amount:999999,when:'2026-11-30T20:59:59Z'});await credit({amount:999999,when:'2026-12-04T00:00:00Z'});
   const month=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'month',now});assert.deepEqual(month.winners.map(w=>w.amount_minor),[60000,50000]);assert(month.winners.every(w=>w.player==='33****112'));
-  const day=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'day',now});assert.deepEqual(day.winners.map(w=>w.amount_minor),[50000]);assert.doesNotMatch(JSON.stringify(day),/user_id|username|email|phone|balance|session/);
+  const recent=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'month',order:'recent',now});
+ assert.equal(recent.order,'recent');assert.deepEqual(recent.winners.map(w=>w.amount_minor),[50000,60000]);
+ const day=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'day',now});assert.deepEqual(day.winners.map(w=>w.amount_minor),[50000]);assert.doesNotMatch(JSON.stringify(day),/user_id|username|email|phone|balance|session/);
   let connects=0;const counted={connect:async()=>{connects++;return pool.connect();}},handle=createWinnersReader({pool:counted,env,now:()=>now});const responses=await Promise.all(Array.from({length:10},()=>handle(request())));assert(responses.every(r=>r.status===200));assert.equal(connects,1);
  }finally{await pool.end();}
 });

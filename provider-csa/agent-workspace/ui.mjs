@@ -17,7 +17,7 @@ const {AWPermissionsLive}=livePermissions;
 import {AWAccount,AWAccountPreview,accountPresentationHelpers} from './account-presentation-helpers.mjs';
 const {AWProductReport,AWPerformanceDetail,AWCommissionDetail}=productPresentation;
 const {AWPayments,AWPaymentRangePicker}=paymentPresentation;
-export const WORKSPACE_REVISION = 'superwin-finance-20261214-r3';
+export const WORKSPACE_REVISION = 'superwin-workspace-20261214-r4';
 
 export function AWEl(type, props, ...children) {
   return m.createElement(type, props, ...children.flat());
@@ -93,7 +93,7 @@ export function AWUseLoad(path) {
 }
 
 export function AWLoading({label='Loading records'}) {
-  return AWEl('div',{className:'aw-loading',role:'status','aria-label':label},AWEl('span',{'aria-hidden':true}));
+  return AWEl('div',{className:'aw-loading aw-loading-text',role:'status'},label+'…');
 }
 
 export function AWEmpty({message='No Data Found'}) {

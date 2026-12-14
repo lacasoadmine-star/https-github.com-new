@@ -19,32 +19,37 @@ export const WINNERS_SQL=`SELECT u.public_id::text AS public_id,c.game_id,c.roun
  AND reversed.round_id=c.round_id AND reversed.rollback AND reversed.result_status='OK')
  GROUP BY u.public_id,c.user_id,c.game_id,c.round_id
  ORDER BY sum(c.amount_minor) DESC,max(c.created_at) DESC,c.game_id LIMIT 10`;
-export async function readWinners(pool,{accountId,period,now=Date.now()}){
+export async function readWinners(pool,{accountId,period,order='biggest',now=Date.now()}){
  const client=await pool.connect();
  try{
   await client.query('BEGIN READ ONLY');await client.query("SET LOCAL statement_timeout='2000ms'");
   // Keep the canonical Player join ahead of transfer validation; independent
   // amount/recipient estimates otherwise create a repeated full-user loop.
   await client.query('SET LOCAL join_collapse_limit=1');
-  const result=await client.query(WINNERS_SQL,[accountId,periodStart(period,now),new Date(now)]);
+  const query=order==='recent'?WINNERS_SQL.replace(
+    'ORDER BY sum(c.amount_minor) DESC,max(c.created_at) DESC,c.game_id',
+    'ORDER BY max(c.created_at) DESC,sum(c.amount_minor) DESC,c.game_id'
+  ):WINNERS_SQL;
+  const result=await client.query(query,[accountId,periodStart(period,now),new Date(now)]);
   await client.query('COMMIT');
   const winners=result.rows.flatMap(row=>{
    const amount=Number(row.amount_minor),id=String(row.public_id||''),at=new Date(row.played_at);
    if(!Number.isSafeInteger(amount)||amount<=0||!/^\d{5,12}$/.test(id)||!Number.isFinite(at.getTime())||typeof row.game_id!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(row.game_id))return[];
    return[{player:id.slice(0,2)+'****'+id.slice(-3),game_id:row.game_id,amount_minor:amount,played_at:at.toISOString()}];
   });
-  return{currency:'ETB',period,winners,updated_at:new Date(now).toISOString()};
+  return{currency:'ETB',period,...order==='recent'?{order}:{},winners,updated_at:new Date(now).toISOString()};
  }catch(error){await client.query('ROLLBACK').catch(()=>{});throw error;}finally{client.release();}
 }
 export function createWinnersReader({pool,env=process.env,now=Date.now}){
  const cache=new Map(),json=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
  return async request=>{
   const url=new URL(request.url);if(url.pathname!==WINNERS_PATH)return null;
-  const period=url.searchParams.get('period')||'month',timestamp=request.headers.get('x-sw-winners-time')||'',offered=request.headers.get('x-sw-winners-proof')||'',secret=env.CSA_SECRET;
-  if(request.method!=='GET'||!['day','month'].includes(period)||[...url.searchParams.keys()].some(k=>k!=='period')||url.searchParams.getAll('period').length>1||!secret||!env.CSA_KEY_ID||!/^\d{10,12}$/.test(timestamp)||Math.abs(now()/1000-Number(timestamp))>30||!/^[a-f0-9]{64}$/.test(offered)||!timingSafeEqual(Buffer.from(winnersProof(secret,timestamp,url.pathname+url.search)),Buffer.from(offered)))return json({error:'NOT_FOUND'},404);
-  let entry=cache.get(period);
+  const period=url.searchParams.get('period')||'month',order=url.searchParams.get('order')||'biggest',timestamp=request.headers.get('x-sw-winners-time')||'',offered=request.headers.get('x-sw-winners-proof')||'',secret=env.CSA_SECRET;
+  if(request.method!=='GET'||!['day','month'].includes(period)||!['biggest','recent'].includes(order)||
+  [...url.searchParams.keys()].some(k=>!['period','order'].includes(k)||url.searchParams.getAll(k).length>1)||!secret||!env.CSA_KEY_ID||!/^\d{10,12}$/.test(timestamp)||Math.abs(now()/1000-Number(timestamp))>30||!/^[a-f0-9]{64}$/.test(offered)||!timingSafeEqual(Buffer.from(winnersProof(secret,timestamp,url.pathname+url.search)),Buffer.from(offered)))return json({error:'NOT_FOUND'},404);
+  const cacheKey=period+':'+order;let entry=cache.get(cacheKey);
   if(!entry||entry.until<=now()){
-   entry={until:Infinity,promise:null};entry.promise=readWinners(pool,{accountId:env.CSA_KEY_ID,period,now:now()}).then(value=>{entry.until=now()+15000;return value;},error=>{if(cache.get(period)===entry)cache.delete(period);throw error;});cache.set(period,entry);
+   entry={until:Infinity,promise:null};entry.promise=readWinners(pool,{accountId:env.CSA_KEY_ID,period,order,now:now()}).then(value=>{entry.until=now()+15000;return value;},error=>{if(cache.get(cacheKey)===entry)cache.delete(cacheKey);throw error;});cache.set(cacheKey,entry);
   }
   try{return json(await entry.promise);}catch{return json({error:'WINNERS_UNAVAILABLE'},503);}
  };

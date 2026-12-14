@@ -90,4 +90,26 @@ export const mobileParityCss = `
  .app.agent.aw-app .aw-player-actions{padding:12px 16px;margin:0;background:#fff}
  .app.agent.aw-app .aw-player-actions>button{flex:1;min-width:0;min-height:44px;padding:11px 12px;font-size:16px;font-weight:500}
 }
+
+@media(max-width:699px){
+ .app.agent.aw-app{font-size:14px!important;line-height:1.35!important}
+ .app.agent.aw-app .aw-mobile-title,.app.agent.aw-app .aw-account-heading h1{font-size:16px;line-height:22px}
+ .app.agent.aw-app .aw-rail nav button,.app.agent.aw-app .aw-rail nav a{font-size:14px;line-height:19px;min-height:44px}
+ .app.agent.aw-app .aw-rail nav .aw-rail-child{font-size:14px;min-height:38px;padding-block:4px}
+ .app.agent.aw-app .aw-header-actions{gap:3px}
+ .app.agent.aw-app .aw-tools,.app.agent.aw-app .aw-account-record-tools{gap:4px}
+ .app.agent.aw-app .aw-table td[data-label]::before{font-size:12px;line-height:16px}
+ .app.agent.aw-app .aw-table td,.app.agent.aw-app .aw-table .aw-id-value,.app.agent.aw-app .aw-table .aw-user-link{font-size:14px!important;line-height:19px}
+ .app.agent.aw-app .aw-open-cell>button::after,.app.agent.aw-app .aw-expand-cell>button::after,.app.agent.aw-app .aw-icon-button::after,.app.agent.aw-app .aw-mobile-menu::after{content:none}
+ .app.agent.aw-app .sw-staff-sheet>header h2{font-size:16px;line-height:21px}
+ .app.agent.aw-app .sw-staff-sheet .sr-tabs>button,.app.agent.aw-app .aw-account-preview>.sr-tabs>button{font-size:14px;line-height:19px}
+ .app.agent.aw-app .aw-action-menu>button,.app.agent.aw-app .aw-profile-row{font-size:14px;line-height:19px;min-height:44px}
+ .app.agent.aw-app .teal,.app.agent.aw-app .sw-staff-sheet .simple-form>.sheet-footer button,.app.agent.aw-app .sw-staff-sheet .simple-form>.cancel-link,.app.agent.aw-app .aw-filter-form footer button,.app.agent.aw-app .sw-staff-footer button{font:500 14px/19px Roboto,Arial,sans-serif!important;padding:8px 14px}
+}
+.app.agent.aw-app button{touch-action:manipulation}
+.app.agent.aw-app button:not(:disabled):active{filter:brightness(.9)}
+.app.agent.aw-app .aw-loading-text{display:flex;min-height:36px;align-items:center;justify-content:center;font-size:13px;color:#5a6578}
+@media(prefers-reduced-motion:reduce){
+ .app.agent.aw-app *, .app.agent.aw-app *::before, .app.agent.aw-app *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 `;
