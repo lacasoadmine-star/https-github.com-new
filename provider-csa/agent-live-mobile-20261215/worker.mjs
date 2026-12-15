@@ -1,7 +1,7 @@
 import previous from '../video-parity-20261214/release/worker.mjs';
 import * as client from './client.mjs';
 import {css} from './style.mjs';
-const revision='agent-workspace-20261215-r5';
+const revision='agent-workspace-20261215-r6';
 function once(s,token,replacement){
  const i=s.indexOf(token);
  if(i<0||s.indexOf(token,i+token.length)!==-1)throw Error('Unexpected component boundary '+token.slice(0,32));
@@ -26,9 +26,9 @@ export function upgrade(s){
  app=between(app,"    wide&&AWEl('button'","    AWEl('main'",'    AWEl(SWAgentFrame,{user,view,groups,wide,setWide,expanded,setExpanded,navigate,setSheet,creation,canCreatePlayer}),\n');
  app=between(app,"        sheet.kind==='deposit-target'","        ['agent-transfer','agent-withdraw']", "        ['deposit-target','withdraw-target'].includes(sheet.kind)&&AWEl(SWAgentTargets,{sheet,user,creation,setSheet,navigate,close}),\n");
  app=between(app,"        sheet.kind==='money'","        ['deposit-target','withdraw-target']",`        sheet.kind==='money'&&AWEl('div',{className:'aw-action-menu sw-agent-money'},AWEl(SWMoneyMenu,{user,creation,open})),
-        ['pay-commission','give-credit'].includes(sheet.kind)&&AWEl(SWOwnWallet,{user,mode:sheet.kind,close,navigate}),
+        ['pay-commission','give-credit'].includes(sheet.kind)&&AWEl(SWOwnerPaymentView,{mode:sheet.kind,close}),
 `);
- app=once(app,"money:'',menu:''","money:'','pay-commission':'Pay Commission','give-credit':'Give Credit',menu:''");
+ app=once(app,"money:'',menu:''","money:'','pay-commission':'Pay Commission','give-credit':'Transfer To Agent',menu:''");
  app=once(app,"AWEl(AWBalanceSummary,{user})","AWEl(SWOwnWallet,{user})");
  app=once(app,"AWEl(AWAccount,{key:currentAccount.id","AWEl(SWLiveAWAccount,{key:currentAccount.id");
  app=once(app,"!owner&&AWEl(am,{operation:","!owner&&AWEl(SWAgentTransfer,{accounts:all,operation:");
