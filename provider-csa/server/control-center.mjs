@@ -53,6 +53,39 @@ export function createControlCenter({pool,env=process.env,now=Date.now,fetcher=f
    }else fail('INVALID_CONTROL_REQUEST');
    await c.query('COMMIT');return json({ok:true,replayed:false});
   }
+  // Hourly ETB aggregates for the authenticated Owner. Never used on the play path.
+  if(url.searchParams.get('section')==='game-hours'){
+   if(request.method!=='GET')fail('METHOD_NOT_ALLOWED',405);
+   if(!owner)fail('OWNER_ONLY',403);
+   const day=url.searchParams.get('from'),at=now();
+   if(url.searchParams.size!==2||!/^\d{4}-\d{2}-\d{2}$/.test(day))fail('INVALID_FILTER');
+   const start=Date.parse(day+'T00:00:00+03:00');
+   if(!Number.isFinite(start)||start>at||new Date(start+10800000).toISOString().slice(0,10)!==day)fail('INVALID_FILTER');
+   if(!env.CSA_KEY_ID)fail('PROVIDER_ACCOUNT_UNAVAILABLE',503);
+   await c.query('SET LOCAL jit=off');
+   const {rows}=await c.query(`WITH posted AS (
+    SELECT x.game_id,extract(hour FROM x.created_at AT TIME ZONE 'Africa/Addis_Ababa')::int AS hr,
+     t.kind,t.amount,x.created_at
+    FROM sw_csa.transactions x JOIN sw_rebuild.transfers t ON t.id=x.transfer_id
+     AND t.amount=x.amount_minor AND ((t.kind='bet' AND t.sender=x.user_id) OR (t.kind='win' AND t.recipient=x.user_id))
+    WHERE x.account_id=$1 AND x.currency='ETB' AND x.result_status='OK' AND NOT x.rollback
+     AND x.created_at >= $2 AND x.created_at < $3 AND x.created_at <= $4 AND t.amount>0
+     AND NOT EXISTS(SELECT 1 FROM sw_csa.transactions r WHERE r.account_id=x.account_id
+      AND r.player_id=x.player_id AND r.original_transaction_id=x.transaction_id
+      AND r.rollback AND r.result_status='OK' AND r.created_at <= $4)
+   ), ranked AS (
+    SELECT *,row_number() OVER(PARTITION BY game_id,hr,kind ORDER BY amount DESC,created_at) AS pos FROM posted
+   )
+   SELECT game_id,hr,kind,count(*)::text AS entries,sum(amount)::text AS total,
+    min(amount)::text AS smallest,max(amount)::text AS largest,
+    min(created_at) AS first_at,max(created_at) AS last_at,
+    min(created_at) FILTER(WHERE pos=1) AS peak_at
+   FROM ranked GROUP BY game_id,hr,kind ORDER BY hr,game_id,kind`,
+   [env.CSA_KEY_ID,new Date(start),new Date(start+86400000),new Date(at)]);
+   await c.query('COMMIT');
+   return json({owner:true,actor:{id:actor.id,role:actor.role},currency:'ETB',moneyUnit:'MINOR',
+    day,as_of:new Date(at).toISOString(),time_zone:'Africa/Addis_Ababa',rows});
+  }
   if(['operations','cashback'].includes(url.searchParams.get('section'))){
    if(!owner)fail('OWNER_ONLY',403);
    await c.query('SET LOCAL jit=off');
