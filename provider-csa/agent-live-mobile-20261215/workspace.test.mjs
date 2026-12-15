@@ -60,3 +60,37 @@ test('retry only a transient read error, never a payment or a permission denial'
  await assert.rejects(SWOperationsRead('agent-payment-history',async()=>{attempts++;throw Object.assign(Error(),{status:403})}))
  assert.equal(attempts,3)
 })
+
+import {SWCentralFigures,SWFinanceFields,SWCommissionRows} from './client.mjs'
+const owner={id:'O',role:'owner'},day='2026-12-15'
+const row={role:'agent',id:'A',balance_minor:'12000',credit_outstanding_minor:'900',credit_capacity_minor:'6000',commission_pending_minor:'20',commission_paid_minor:'10000',commission_period_minor:'10'}
+const page={actor:owner,owner:true,currency:'ETB',moneyUnit:'MINOR',accounts:[row],next:null}
+test('own agent only, debt is negative and a paid commission is not counted twice',()=>{
+ assert.deepEqual(SWFinanceFields(row),[['Balance',12000n],['Credit',-900n],['Credit Line',6000n]])
+ const daily=[{agent_id:'A',earned_minor:'500'},{agent_id:'B',earned_minor:'400'}]
+ assert.deepEqual(SWCommissionRows({daily},row).map(r=>r.earned_minor),['500'])
+ assert.deepEqual(SWCommissionRows({daily},owner),[])
+})
+test('owner totals include all agents once, exclude other roles and only read the requested date',async()=>{
+ const paths=[]
+ const result=await SWCentralFigures(owner,day,async path=>{
+  paths.push(path)
+  return paths.length===1?{...page,accounts:Array.from({length:100},(_,i)=>({...row,id:'a'+i})),next:'100'}:
+   {...page,accounts:[row,...['player','owner','cashier'].map(role=>({...row,role}))]}
+ })
+ assert.deepEqual(paths,['0','100'].map(n=>'management-finance?from='+day+'&to='+day+'&after='+n))
+ assert.equal(result.balance_minor,1212000n)
+ assert.equal(result.commission_period_minor,1010n)
+ assert.equal(result.commission_paid_minor,1010000n)
+ assert.equal(result.commission_pending_minor,2020n)
+ assert.equal(SWFinanceFields(result)[1][1],-90900n)
+})
+test('never show a partial total, stale identity or unreadable amount',async()=>{
+ let calls=0
+ await assert.rejects(SWCentralFigures(row,day,()=>calls++))
+ assert.equal(calls,0)
+ for(const diff of [{actor:{...owner,id:'X'}},{owner:false},{accounts:[row,row]},{next:'0'},{currency:'USD'},{accounts:[{...row,balance_minor:'1.5'}]}]){
+  await assert.rejects(SWCentralFigures(owner,day,async()=>({...page,...diff})))
+ }
+ assert.equal(await SWCentralFigures(owner,day,async()=>page,()=>false),null)
+})
