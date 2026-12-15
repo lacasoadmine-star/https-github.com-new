@@ -14,6 +14,17 @@ export function AWIcon({name,size=22,className}) {
 export function AWProfileMenu({user,onProfile,onOpen,onLogout}) {
   const notifications=AWUseLoad('notifications');
   const unread=Array.isArray(notifications.data)?notifications.data.filter(row=>!row.read_at).length:null;
+  if(user.role==='agent'){
+    const rows=[['balance','Currency:',user.currency||'ETB'],['notifications','Notifications',null],['language','Language:','English']];
+    return AWEl('section',{className:'aw-profile-menu aw-agent-profile-menu'},
+      AWEl('button',{type:'button',className:'aw-profile-identity','aria-label':'Profile',onClick:onProfile},
+        AWEl('span',{className:'aw-avatar','aria-hidden':true},(user.username||'').slice(0,2).toUpperCase()),
+        AWEl('span',null,AWEl('strong',null,user.username),AWEl('small',null,'ID '+AWText(user.public_id)))),
+      rows.map(([kind,label,value])=>AWEl('button',{key:kind,type:'button',className:'aw-profile-row',onClick:()=>onOpen(kind)},
+        AWEl('span',null,label),value&&AWEl('b',null,value),kind==='notifications'&&unread>0&&AWEl('b',{className:'aw-notification-count'},unread),
+        AWEl(AWIcon,{name:'right',size:16}))),
+      AWEl('hr'),AWEl('button',{type:'button',className:'aw-profile-row aw-logout',onClick:onLogout},'Logout'));
+  }
   return AWEl('section',{className:'aw-profile-menu'},
     AWEl('button',{type:'button',className:'aw-profile-identity','aria-label':'Profile',onClick:onProfile},AWEl('span',{className:'aw-avatar'},(user.username||'').slice(0,2).toUpperCase()),AWEl('span',null,AWEl('strong',null,user.username),AWEl('small',null,'ID: '+AWText(user.public_id)))),
     AWEl('button',{type:'button',className:'aw-profile-row',onClick:()=>onOpen('balance')},AWEl(AWIcon,{name:'currency'}),AWEl('span',null,'Currency'),AWEl('b',null,user.currency||'ETB'),AWEl(AWIcon,{name:'chevron',size:16})),

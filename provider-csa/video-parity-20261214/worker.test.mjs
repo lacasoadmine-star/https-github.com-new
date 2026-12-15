@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Script} from 'node:vm';
 import {patchPublicBundle} from './worker.mjs';
-import {patches} from './release/patches.mjs';
+import {patches,accountPatches} from './release/patches.mjs';
 
 const source=patches.map(([before])=>before).join('\n');
 test('presentation updates require exactly one match for every original control',()=>{
@@ -13,6 +13,16 @@ test('presentation updates require exactly one match for every original control'
  assert.throws(()=>patchPublicBundle(source.replace(patches[0][0],'')),/PRESENTATION_SOURCE_CHANGED/);
  assert.throws(()=>patchPublicBundle(source+'\n'+patches[0][0]),/PRESENTATION_SOURCE_CHANGED/);
  if(process.env.LIVE_PUBLIC_BUNDLE){const live=readFileSync(process.env.LIVE_PUBLIC_BUNDLE,'utf8');new Script(patchPublicBundle(live));}
+});
+test('account changes and scoped styles require the complete matching Agent source',()=>{
+ const accountSource=accountPatches.map(([before])=>before).join('\n');
+ const result=patchPublicBundle(source+'\n'+accountSource);
+ for(const [,after] of accountPatches)assert(result.includes(after));
+ assert(result.includes('agent-account-actions-20261215'));
+ assert(result.includes('.aw-app[data-agent-role=agent]'));
+ const drift=patchPublicBundle(source+'\n'+accountSource.replace(accountPatches.at(-1)[0],''));
+ assert(!drift.includes('agent-account-actions-20261215'));
+ assert(!drift.includes('.aw-app[data-agent-role=agent]'));
 });
 test('only the public script changes; source drift, origin errors, HEAD and host boundaries are safe',async()=>{
  const {Miniflare,convertV4MiniflareOptions}=await import(process.env.MINIFLARE_MODULE||'miniflare');

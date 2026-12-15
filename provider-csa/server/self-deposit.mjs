@@ -18,7 +18,10 @@ CREATE TABLE IF NOT EXISTS sw_self_deposit.requests(
  transfer_id text UNIQUE REFERENCES sw_rebuild.transfers(id),proof jsonb,
  created_at timestamptz NOT NULL DEFAULT now(),credited_at timestamptz,
  UNIQUE(user_id,request_key),CHECK((status='credited')=(transfer_id IS NOT NULL)));
-CREATE UNIQUE INDEX IF NOT EXISTS self_deposit_credited_reference ON sw_self_deposit.requests(upper(reference)) WHERE status='credited';`;
+CREATE UNIQUE INDEX IF NOT EXISTS self_deposit_credited_reference ON sw_self_deposit.requests(upper(reference)) WHERE status='credited';
+CREATE TABLE IF NOT EXISTS sw_self_deposit.rejections(
+ request_id text PRIMARY KEY REFERENCES sw_self_deposit.requests(id),
+ error_code text NOT NULL, http_status integer NOT NULL CHECK(http_status BETWEEN 400 AND 499));`;
 export async function installSelfDeposits(pool){const c=await pool.connect();try{await c.query('BEGIN');await c.query("SET LOCAL lock_timeout='1500ms'; SET LOCAL statement_timeout='5000ms'");await c.query("SELECT pg_advisory_xact_lock(hashtextextended('superwin-self-deposit-v1',0))");await c.query(SELF_DEPOSIT_SCHEMA);await c.query(PROMOTION_SCHEMA);await c.query('COMMIT');}catch(e){await c.query('ROLLBACK').catch(()=>{});throw e;}finally{c.release();}}
 
 export function selfDepositInput(body){
@@ -43,49 +46,115 @@ async function identity(c,request,now){
  if(r.rowCount!==1)fail('LOGIN_REQUIRED',401);const u=r.rows[0];if(u.status!=='active')fail('ACCOUNT_NOT_ACTIVE',403);return u;
 }
 export function selfDepositPurpose(user){if(user.role==='player')return'player';if(user.role==='agent'&&['master_agent','super_agent'].includes(user.tier))return'agent';fail('SELF_DEPOSIT_NOT_ALLOWED',403);}
+
+const definitiveReceiptErrors = new Set([
+ 'not_completed', 'receiver_mismatch', 'receiver_unknown', 'amount_mismatch',
+ 'account_mismatch', 'date_unknown', 'too_old'
+]);
+
+function verificationRejection(status, payload) {
+ if (!payload || payload.success !== false || payload.retryable === true) return null;
+ if (status === 409 && payload.code === 'duplicate' && payload.duplicate === true)
+  return {error_code:'RECEIPT_ALREADY_USED',http_status:409};
+ if (status === 404 && payload.code === 'not_found')
+  return {error_code:'RECEIPT_NOT_FOUND',http_status:422};
+ if ((status === 422 && definitiveReceiptErrors.has(payload.code)) ||
+     (status === 400 && ['invalid_reference','bank_not_identified'].includes(payload.code)))
+  return {error_code:'RECEIPT_DETAILS_DO_NOT_MATCH',http_status:409};
+ return null;
+}
+
 export function createSelfDeposits({pool,env=process.env,fetcher=fetch,now=Date.now,onError=()=>{}}){
  const active=new Map();
  async function transaction(work){const c=await pool.connect();try{await c.query('BEGIN');await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='4000ms'; SET LOCAL lock_timeout='1500ms'");const result=await work(c);await c.query('COMMIT');return result;}catch(e){await c.query('ROLLBACK').catch(()=>{});throw e;}finally{c.release();}}
- async function state(c,u,purpose){const limit=purpose==='player'?{min:'100',max:'1000000'}:{min:'10000',max:'10000000'};const history=(await c.query("SELECT id,amount::text amount_minor,reference,status,created_at,credited_at,transfer_id FROM sw_self_deposit.requests WHERE user_id=$1 ORDER BY created_at DESC LIMIT 30",[u.id])).rows;return{purpose,currency:'ETB',account:SELF_DEPOSIT_ACCOUNT,name:'Superwin',...limit,available:Boolean(env.SW_SELF_DEPOSIT_CHECK_KEY),history};}
+ async function state(c,u,purpose){
+  const limit=purpose==='player'?{min:'100',max:'1000000'}:{min:'10000',max:'10000000'};
+  const history=(await c.query(`
+   SELECT r.id,r.amount::text amount_minor,r.reference,
+    CASE WHEN r.status='credited' THEN 'credited'
+         WHEN x.request_id IS NOT NULL THEN 'rejected' ELSE r.status END status,
+    r.created_at,r.credited_at,r.transfer_id,r.proof->>'transaction_date' transaction_date
+   FROM sw_self_deposit.requests r
+   LEFT JOIN sw_self_deposit.rejections x ON x.request_id=r.id
+   WHERE r.user_id=$1 AND r.purpose=$2 ORDER BY r.created_at DESC,r.id DESC LIMIT 30
+  `,[u.id,purpose])).rows;
+  return{purpose,currency:'ETB',account:SELF_DEPOSIT_ACCOUNT,name:'Superwin',...limit,available:Boolean(env.SW_SELF_DEPOSIT_CHECK_KEY),history};
+ }
  async function receipt(c,row,replayed){const w=(await c.query('SELECT balance::text FROM sw_rebuild.wallets WHERE id=$1',[row.user_id])).rows[0];return{ok:true,status:'credited',id:row.id,currency:'ETB',amount_minor:String(row.amount),balance_minor:w.balance,transfer_id:row.transfer_id,replayed};}
+ async function readRejection(c,id) {
+  return (await c.query('SELECT error_code,http_status FROM sw_self_deposit.rejections WHERE request_id=$1',[id])).rows[0];
+ }
+ async function recordRejection(c,id,failure) {
+  await c.query('INSERT INTO sw_self_deposit.rejections(request_id,error_code,http_status) VALUES($1,$2,$3)',[id,failure.error_code,failure.http_status]);
+  return {failure};
+ }
+ function outcomeResponse(outcome) {
+  if (outcome.failure) return json({error:outcome.failure.error_code,status:'rejected'},outcome.failure.http_status);
+  return json(outcome);
+ }
  return async request=>{
   const url=new URL(request.url);if(url.pathname!==SELF_DEPOSIT_PATH)return null;
   try{
    if(!['GET','POST'].includes(request.method))fail('METHOD_NOT_ALLOWED',405);if(url.search)fail('INVALID_DEPOSIT_REQUEST');
    if(request.method==='GET')return json(await transaction(async c=>{const u=await identity(c,request,now);return state(c,u,selfDepositPurpose(u));}));
    if(!origins.has(request.headers.get('origin')))fail('ORIGIN_NOT_ALLOWED',403);
-   if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))fail('JSON_REQUIRED',415);
-   let input;try{input=selfDepositInput(JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(await readBody(request,8192))));}catch(e){if(e.status)throw e;fail('INVALID_DEPOSIT_REQUEST');}
-   if(!env.SW_SELF_DEPOSIT_CHECK_KEY)fail('VERIFICATION_UNAVAILABLE',503);
-   const fingerprint=sha(JSON.stringify([input.purpose,String(input.amount),input.reference,input.receipt]));
+   let input,invalid;
+   try{
+    if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))fail('JSON_REQUIRED',415);
+    input=selfDepositInput(JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(await readBody(request,8192))));
+   }catch(e){invalid=e;}
    const prepared=await transaction(async c=>{
-    const u=await identity(c,request,now);if(selfDepositPurpose(u)!==input.purpose)fail('SELF_DEPOSIT_NOT_ALLOWED',403);
+    const u=await identity(c,request,now),purpose=selfDepositPurpose(u);
+    if(invalid){if(invalid.status)throw invalid;fail('INVALID_DEPOSIT_REQUEST');}
+    if(purpose!==input.purpose)fail('SELF_DEPOSIT_NOT_ALLOWED',403);
+    if(!env.SW_SELF_DEPOSIT_CHECK_KEY)fail('VERIFICATION_UNAVAILABLE',503);
+    const fingerprint=sha(JSON.stringify([input.purpose,String(input.amount),input.reference,input.receipt]));
     const setting=(await c.query("SELECT details->>'value' value FROM sw_rebuild.audit WHERE event='owner_service_control' AND details->>'action'=$1 ORDER BY id DESC LIMIT 1",['self_deposit_'+input.purpose])).rows[0];if(setting?.value==='false')fail('DEPOSIT_TEMPORARILY_UNAVAILABLE',403);
     await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['self-deposit:'+u.id+':'+input.key]);
     let row=(await c.query('SELECT * FROM sw_self_deposit.requests WHERE user_id=$1 AND request_key=$2 FOR UPDATE',[u.id,input.key])).rows[0];
     if(row&&row.fingerprint!==fingerprint)fail('REQUEST_KEY_CONFLICT',409);
     if(!row){const pending=(await c.query("SELECT count(*)::int n FROM sw_self_deposit.requests WHERE user_id=$1 AND created_at>now()-interval '1 minute'",[u.id])).rows[0].n;if(pending>=5)fail('PLEASE_WAIT_BEFORE_RETRYING',429);row=(await c.query('INSERT INTO sw_self_deposit.requests(id,user_id,request_key,purpose,fingerprint,amount,reference,receiver) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *',[randomUUID(),u.id,input.key,input.purpose,fingerprint,String(input.amount),input.reference,SELF_DEPOSIT_ACCOUNT])).rows[0];}
     if(row.status==='credited')return{completed:await receipt(c,row,true)};
-    const old=(await c.query('SELECT 1 FROM sw_rebuild.used_receipts WHERE upper(reference)=upper($1) LIMIT 1',[input.reference])).rowCount;if(old)fail('RECEIPT_ALREADY_USED',409);
+    const failure=await readRejection(c,row.id);
+    if(failure)return{failure};
+    const old=(await c.query('SELECT 1 FROM sw_rebuild.used_receipts WHERE upper(reference)=upper($1) LIMIT 1',[input.reference])).rowCount;
+    if(old)return recordRejection(c,row.id,{error_code:'RECEIPT_ALREADY_USED',http_status:409});
     return{u,row};
    });
    if(prepared.completed)return json(prepared.completed);
+   if(prepared.failure)return outcomeResponse(prepared);
    const {u,row}=prepared;
-   if(active.has(row.id))return json(await active.get(row.id));
+   if(active.has(row.id))return outcomeResponse(await active.get(row.id));
    const work=(async()=>{
+    // Lock the same request as the credit transaction. This also serializes outcomes across replicas.
+    const reject=async failure=>transaction(async c=>{
+     const locked=(await c.query('SELECT * FROM sw_self_deposit.requests WHERE id=$1 FOR UPDATE',[row.id])).rows[0];
+     if(locked.status==='credited')return receipt(c,locked,true);
+     const previous=await readRejection(c,row.id);
+     return previous?{failure:previous}:recordRejection(c,row.id,failure);
+    });
     const providerKey='superwin-self-'+row.id;
     const body={bank:'telebirr',transaction_number:input.reference,account_number:swPaymentPhone(SELF_DEPOSIT_ACCOUNT),expected_amount:Number(input.amount)/100,require_receiver_match:true,client_request_id:providerKey,...(input.receiptUrl?{receipt_url:input.receiptUrl}:{receipt_text:input.receipt})};
     let response;try{response=await fetcher('https://api.check.et/api/v1/verify',{method:'POST',headers:{authorization:'Bearer '+env.SW_SELF_DEPOSIT_CHECK_KEY,'content-type':'application/json','idempotency-key':providerKey},body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});}catch{fail('PAYMENT_NOT_CONFIRMED_RETRY_SAME_REQUEST',503);}
-    if(response.status!==200){await response.body?.cancel();fail(response.status===409?'RECEIPT_ALREADY_USED':response.status===429?'VERIFICATION_BUSY_RETRY_SAME_REQUEST':'PAYMENT_NOT_CONFIRMED',response.status===409?409:503);}
+    if(response.status===429){await response.body?.cancel();fail('VERIFICATION_BUSY_RETRY_SAME_REQUEST',503);}
     const raw=await response.text();if(raw.length>131072)fail('PAYMENT_NOT_CONFIRMED',503);let payload;try{payload=JSON.parse(raw);}catch{fail('PAYMENT_NOT_CONFIRMED',503);}
+    if(response.status!==200){
+     const failure=verificationRejection(response.status,payload);
+     if(failure)return reject(failure);
+     fail('PAYMENT_NOT_CONFIRMED_RETRY_SAME_REQUEST',503);
+    }
     const checked=verifyMobileMoneyReceipt(payload,{reference:input.reference,amount:input.amount,receiver:SELF_DEPOSIT_ACCOUNT,notBefore:u.created_at,bank:'telebirr'},v=>{if(!/^\d{1,9}(?:\.\d{1,2})?$/.test(String(v)))throw Error();const[a,b='']=String(v).split('.');return BigInt(a)*100n+BigInt(b.padEnd(2,'0'));},now);
-    if(!checked.ok||payload.checks?.receiver!=='match'||payload.code!=='verified')fail('RECEIPT_DETAILS_DO_NOT_MATCH',409);
+    if(!checked.ok||payload.checks?.receiver!=='match'||payload.code!=='verified')
+     return reject({error_code:'RECEIPT_DETAILS_DO_NOT_MATCH',http_status:409});
     return transaction(async c=>{
      const actor=await identity(c,request,now);if(actor.id!==row.user_id||selfDepositPurpose(actor)!==row.purpose)fail('SELF_DEPOSIT_NOT_ALLOWED',403);
      const setting=(await c.query("SELECT details->>'value' value FROM sw_rebuild.audit WHERE event='owner_service_control' AND details->>'action'=$1 ORDER BY id DESC LIMIT 1",['self_deposit_'+row.purpose])).rows[0];if(setting?.value==='false')fail('DEPOSIT_TEMPORARILY_UNAVAILABLE',403);
      const locked=(await c.query('SELECT * FROM sw_self_deposit.requests WHERE id=$1 FOR UPDATE',[row.id])).rows[0];if(locked.status==='credited')return receipt(c,locked,true);
+     const failure=await readRejection(c,row.id);
+     if(failure)return{failure};
      await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['receipt:'+input.reference]);
-     if((await c.query('SELECT 1 FROM sw_rebuild.used_receipts WHERE upper(reference)=upper($1)',[input.reference])).rowCount||(await c.query('SELECT 1 FROM sw_bt.deposit_reviews WHERE upper(reference)=upper($1)',[input.reference])).rowCount)fail('RECEIPT_ALREADY_USED',409);
+     if((await c.query('SELECT 1 FROM sw_rebuild.used_receipts WHERE upper(reference)=upper($1)',[input.reference])).rowCount||(await c.query('SELECT 1 FROM sw_bt.deposit_reviews WHERE upper(reference)=upper($1)',[input.reference])).rowCount)
+      return recordRejection(c,row.id,{error_code:'RECEIPT_ALREADY_USED',http_status:409});
      const wallets=(await c.query('SELECT id,balance::text FROM sw_rebuild.wallets WHERE id=ANY($1::text[]) ORDER BY id FOR UPDATE',[[row.user_id,'external-clearing']])).rows;if(wallets.length!==2)fail('WALLET_UNAVAILABLE',503);
      const balance=BigInt(wallets.find(w=>w.id===row.user_id).balance),limit=(await c.query('SELECT max_balance::text FROM sw_rebuild.account_limits WHERE user_id=$1',[row.user_id])).rows[0];if(balance<0n||balance+input.amount>BigInt(Number.MAX_SAFE_INTEGER)||limit?.max_balance!=null&&balance+input.amount>BigInt(limit.max_balance))fail('BALANCE_LIMIT_EXCEEDED',409);
      const transfer='self-deposit:'+row.id;
@@ -100,7 +169,7 @@ export function createSelfDeposits({pool,env=process.env,fetcher=fetch,now=Date.
      await c.query('INSERT INTO sw_rebuild.notifications(id,user_id,message) VALUES($1,$2,$3)',[transfer,row.user_id,'Deposit confirmed · +'+(Number(input.amount)/100).toFixed(2)+' ETB']);
      return receipt(c,{...row,transfer_id:transfer},false);
     });
-   })();active.set(row.id,work);try{return json(await work);}finally{if(active.get(row.id)===work)active.delete(row.id);}
+   })();active.set(row.id,work);try{return outcomeResponse(await work);}finally{if(active.get(row.id)===work)active.delete(row.id);}
   }catch(e){if(!e.status)onError({event:'self_deposit_failed',code:/^[A-Z0-9]{5}$/.test(e.code||'')?e.code:'INTERNAL_ERROR'});return json({error:e.status?e.code:e.code==='23505'?'RECEIPT_ALREADY_USED':'PAYMENT_NOT_CONFIRMED_RETRY_SAME_REQUEST'},e.status|| (e.code==='23505'?409:503));}
  };
 }

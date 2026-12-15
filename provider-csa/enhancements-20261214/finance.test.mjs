@@ -5,7 +5,7 @@ import{createPromotionControl}from'../server/promotion-control.mjs';
 import{createControlCenter}from'../server/control-center.mjs';import{isolatedDatabase}from'../core-owner-spin-20261210/local-db.mjs';
 const hash=s=>createHash('sha256').update(s).digest('hex');
 test('official receipt verification, concurrent canonical credit, replay, rollback and Owner scope',async t=>{
- const db=await isolatedDatabase('verified_deposit'),pool=db.pool,errors=[],tokens={},actors=['owner','master_agent','super_agent','agent','sub_agent','player','foreign'];let calls=0,mutate=x=>x,fetchError=false;
+ const db=await isolatedDatabase('verified_deposit'),pool=db.pool,errors=[],tokens={},actors=['owner','master_agent','super_agent','agent','sub_agent','player','foreign'];let calls=0,mutate=x=>x,fetchError=false,providerFailure=null;
  await pool.query(`CREATE SCHEMA sw_rebuild;CREATE SCHEMA sw_agent;CREATE SCHEMA sw_bt;
  CREATE TABLE sw_rebuild.users(id text PRIMARY KEY,public_id bigint GENERATED ALWAYS AS IDENTITY(START WITH 100000),username text,name text,role text,status text,parent_id text,created_at timestamptz DEFAULT now()-interval '1 day');
  CREATE TABLE sw_rebuild.sessions(token text PRIMARY KEY,user_id text,expires bigint);
@@ -23,7 +23,7 @@ test('official receipt verification, concurrent canonical credit, replay, rollba
  INSERT INTO sw_rebuild.wallets(id)VALUES('external-clearing'),('house');`);
  for(const[ix,id]of actors.entries()){tokens[id]=(ix+1).toString(16).repeat(64);await pool.query("INSERT INTO sw_rebuild.users(id,username,name,role,status,parent_id)VALUES($1,$1,$1,$2,'active',$3)",[id,id==='owner'?'owner':id==='player'?'player':'agent',id==='foreign'||id==='owner'?null:id==='master_agent'?'owner':id==='super_agent'?'master_agent':id==='agent'?'super_agent':id==='sub_agent'?'agent':'sub_agent']);await pool.query('INSERT INTO sw_rebuild.wallets(id,balance)VALUES($1,1000)',[id]);await pool.query('INSERT INTO sw_rebuild.sessions VALUES($1,$2,$3)',[hash(tokens[id]),id,Date.now()+3600000]);if(['master_agent','super_agent','sub_agent'].includes(id))await pool.query("INSERT INTO sw_rebuild.audit(actor,event,target,details)VALUES('owner','owner_access_change',$1,$2)",[id,{action:'tier',value:id}]);}
  await installSelfDeposits(pool);
- const check=async(url,opts)=>{calls++;assert.equal(url,'https://api.check.et/api/v1/verify');assert.equal(opts.headers.authorization,'Bearer local-test-key');const b=JSON.parse(opts.body);assert.equal(b.account_number,'251999999482');assert.equal(b.require_receiver_match,true);assert.equal(opts.headers['idempotency-key'],b.client_request_id);if(fetchError)throw Error('fixture timeout');return Response.json(mutate({success:true,exists:true,duplicate:false,code:'verified',checks:{receiver:'match'},data:{bank:'telebirr',transaction_number:b.transaction_number,verification_method:'official',receipt:{status:'completed',currency:'ETB',amount:String(b.expected_amount),receiver_account:'0999999482',payer_account:'0911223344',transaction_date:new Date().toISOString()}}}));};
+ const check=async(url,opts)=>{calls++;assert.equal(url,'https://api.check.et/api/v1/verify');assert.equal(opts.headers.authorization,'Bearer local-test-key');const b=JSON.parse(opts.body);assert.equal(b.account_number,'251999999482');assert.equal(b.require_receiver_match,true);assert.equal(opts.headers['idempotency-key'],b.client_request_id);if(fetchError)throw Error('fixture timeout');if(providerFailure)return Response.json(providerFailure.body,{status:providerFailure.status});return Response.json(mutate({success:true,exists:true,duplicate:false,code:'verified',checks:{receiver:'match'},data:{bank:'telebirr',transaction_number:b.transaction_number,verification_method:'official',receipt:{status:'completed',currency:'ETB',amount:String(b.expected_amount),receiver_account:'0999999482',payer_account:'0911223344',transaction_date:new Date().toISOString()}}}));};
  const handler=createSelfDeposits({pool,env:{SW_SELF_DEPOSIT_CHECK_KEY:'local-test-key'},fetcher:check,onError:e=>errors.push(e)}),consoleHandler=createControlCenter({pool,onError:e=>errors.push(e)});
  function body(amount='100',purpose='player',ref='REF'+randomUUID().replaceAll('-','').slice(0,15)){return{key:randomUUID(),purpose,amount,receipt:'https://transactioninfo.ethiotelecom.et/receipt/'+ref};}
  async function call(actor='player',b,mode='deposit',query=''){const h=mode==='deposit'?handler:consoleHandler;const r=await h(new Request('https://fixture/api/'+(mode==='deposit'?'self-deposit':'control-center')+query,{method:b?'POST':'GET',headers:{cookie:'sw_session='+(tokens[actor]||''),origin:actor==='player'?'https://superwinn.net':'https://agentsystem.superwinn.net','content-type':'application/json'},...(b?{body:JSON.stringify(b)}:{})}));return{status:r.status,data:await r.json()};}
@@ -35,6 +35,39 @@ test('official receipt verification, concurrent canonical credit, replay, rollba
  await t.test('official amount, recipient, currency, status, date and duplicate must all match',async()=>{const variants=[p=>{p.data.receipt.amount='101';return p;},p=>{p.data.receipt.receiver_account='0911223344';return p;},p=>{p.data.receipt.currency='USD';return p;},p=>{p.data.verification_method='unofficial';return p;},p=>{p.data.receipt.status='pending';return p;},p=>{p.duplicate=true;return p;},p=>{p.data.receipt.transaction_date='2020-01-01';return p;},p=>{p.checks.receiver='unknown';return p;}];for(const f of variants){await pool.query("UPDATE sw_self_deposit.requests SET created_at=now()-interval '2 minutes' WHERE status='pending'");mutate=f;assert.equal((await call('player',body())).status,409);}mutate=x=>x;assert.equal(await balance('player'),'11000');});
  await t.test('timeout retains original key and can recover without a duplicate credit',async()=>{await pool.query("UPDATE sw_self_deposit.requests SET created_at=now()-interval '2 minutes' WHERE status='pending'");const b=body('10000','agent');fetchError=true;assert.equal((await call('super_agent',b)).status,503);fetchError=false;assert.equal((await call('super_agent',b)).status,200);assert.equal(await balance('super_agent'),'1001000');});
  await t.test('ledger failure rolls back wallet and global receipt claim, then same request can recover',async()=>{await pool.query("UPDATE sw_self_deposit.requests SET created_at=now()-interval '2 minutes' WHERE status='pending'");const b=body();await pool.query(`CREATE FUNCTION sw_rebuild.fail_fixture_ledger()RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'fixture';END $$;CREATE TRIGGER fixture_ledger BEFORE INSERT ON sw_rebuild.ledger FOR EACH ROW EXECUTE FUNCTION sw_rebuild.fail_fixture_ledger();`);assert.equal((await call('player',b)).status,503);assert.equal(await balance('player'),'11000');assert.equal((await pool.query('SELECT 1 FROM sw_rebuild.used_receipts WHERE reference=$1',[selfDepositInput(b).reference])).rowCount,0);await pool.query('DROP TRIGGER fixture_ledger ON sw_rebuild.ledger');assert.equal((await call('player',b)).status,200);});
+ await t.test('definite receipt rejection persists without claiming it and provider outages remain pending',async()=>{
+  const declined=body('10000','agent'),waiting=body('10000','agent');
+  const ref=value=>selfDepositInput(value).reference;
+  const before=await balance('master_agent');
+  providerFailure={status:422,body:{success:false,code:'receiver_mismatch',retryable:false}};
+  try{
+   const first=await call('master_agent',declined);
+   assert.equal(first.status,409);
+   assert.equal(first.data.status,'rejected');
+   const after=calls;
+   assert.deepEqual(await call('master_agent',declined),first);
+   assert.equal(calls,after);
+   providerFailure={status:503,body:{success:false,code:'provider_unavailable',retryable:true}};
+   assert.equal((await call('master_agent',waiting)).status,503);
+  }finally{providerFailure=null;}
+  const history=(await call('master_agent')).data.history;
+  assert.equal(history.find(row=>row.reference===ref(declined)).status,'rejected');
+  assert.equal(history.find(row=>row.reference===ref(waiting)).status,'pending');
+  assert.equal((await call('super_agent')).data.history.some(row=>row.reference===ref(declined)),false);
+  assert.equal(await balance('master_agent'),before);
+  assert.equal((await pool.query('SELECT 1 FROM sw_rebuild.used_receipts WHERE reference=$1',[ref(declined)])).rowCount,0);
+ });
+ await t.test('approved history exposes verified transaction time without payer details',async()=>{
+  const history=(await call('super_agent')).data.history;
+  const approved=history.find(row=>row.status==='credited');
+  assert.ok(approved.reference);
+  assert.ok(Number.isFinite(Date.parse(approved.transaction_date)));
+  assert.equal(approved.payer_account,undefined);
+  assert.equal((await call('agent',body('10000','agent'))).status,403);
+  assert.equal((await call('agent',{})).status,403);
+  assert.equal((await call('sub_agent',body('10000','agent'))).status,403);
+  assert.equal((await call('sub_agent',{})).status,403);
+ });
  await t.test('Owner-only controls, idempotent accounting costs and descendant visibility',async()=>{const control={operation:'control',action:'self_deposit_agent',value:false,key:randomUUID()};assert.equal((await call('master_agent',control,'control')).status,403);assert.equal((await call('owner',control,'control')).status,200);assert.equal((await call('owner',control,'control')).data.replayed,true);assert.equal((await call('master_agent',body('10000','agent'))).status,403);assert.equal((await call('agent',body('10000','agent'))).status,403);const r=await call('super_agent',null,'control');assert.equal(r.status,200,JSON.stringify(r));assert.equal(r.data.profit,null);assert.deepEqual(r.data.accounts.map(a=>a.id).sort(),['super_agent','agent','sub_agent','player'].sort());assert(!r.data.accounts.some(a=>a.id==='foreign'));const cost={operation:'expense',amount:'15.25',category:'provider_fee',description:'Isolated invoice',key:randomUUID()};assert.equal((await call('owner',cost,'control')).status,200);assert.equal((await call('owner',cost,'control')).data.replayed,true);const all=await call('owner',null,'control');assert.equal(all.status,200,JSON.stringify(all));assert.equal(all.data.accounts.length,actors.length);assert.equal(all.data.profit.recorded_costs_minor,'1525');assert.equal(all.data.profit.ggr_minor,'0');assert.equal(all.data.profit.net_after_recorded_costs_minor,'-1525');assert.equal(await balance('owner'),'1000');assert.equal((await call('player',null,'control')).status,403);});
  await t.test('configured linked discussion receives only the channel forward and Owner settings override deployment defaults',async()=>{
   const env={SW_PROMOTION_CONTROL_KEY:'private-local-control',SW_TELEGRAM_PROMOTION_CHANNEL:'@FixtureOfficial',SW_TELEGRAM_PROMOTION_GROUP:'-1001234567890',SW_TELEGRAM_DISCUSSION_VIA_CHANNEL:'true'},h=createPromotionControl({pool,env,now:()=>Date.UTC(2026,11,14,15)});

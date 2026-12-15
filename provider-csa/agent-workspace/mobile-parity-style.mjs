@@ -113,3 +113,62 @@ export const mobileParityCss = `
  .app.agent.aw-app *, .app.agent.aw-app *::before, .app.agent.aw-app *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 `;
+
+export const agentReferenceCss=`
+.app.agent.aw-app[data-agent-role=agent]{--aw-navy:#171727}
+.aw-app[data-agent-role=agent] .aw-resource-trigger{display:flex;align-items:center;justify-content:space-between;width:128px;min-height:36px;padding:8px 14px;border:0;border-radius:7px;background:#414963;color:#fff;font:600 14px/20px AgentReferenceRoboto,Arial,sans-serif}
+.aw-app[data-agent-role=agent] .aw-resources{display:grid;padding:0 0 24px}
+.aw-app[data-agent-role=agent] .aw-resources button{display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:8px 0;border:0;background:#fff;color:#171727;text-align:left;font:400 14px/20px AgentReferenceRoboto,Arial,sans-serif}
+.aw-app[data-agent-role=agent] .aw-resources [aria-pressed=true]{font-weight:600;color:#0097bd}
+.aw-app[data-agent-role=agent] .aw-agent-profile-menu .aw-profile-identity{gap:8px;min-height:44px;margin:0;padding:0 0 4px}
+.aw-app[data-agent-role=agent] .aw-agent-profile-menu .aw-profile-identity .aw-avatar{width:32px;height:32px;background:#fff;font-size:18px;color:#171727}
+.aw-app[data-agent-role=agent] .aw-agent-profile-menu .aw-profile-identity>span:last-child{gap:0}
+.aw-app[data-agent-role=agent] .aw-agent-profile-menu .aw-profile-identity small{color:#a0a3b8}
+.aw-app[data-agent-role=agent] .aw-agent-profile-menu .aw-profile-row{gap:7px;min-height:42px;color:#171727}
+.aw-app[data-agent-role=agent] .aw-agent-profile-menu .aw-profile-row>b{margin:0;color:#0097bd;font-weight:400}
+.aw-app[data-agent-role=agent] .aw-agent-profile-menu .aw-profile-row>svg{margin-left:auto;width:16px;height:16px;color:#a0a3b8}
+.aw-app[data-agent-role=agent] .aw-agent-profile-menu .aw-profile-row>.aw-notification-count{border-radius:100px;background:#ed2e7a;color:#fff;padding:0 4px;font-size:10px;line-height:16px}
+.aw-app[data-agent-role=agent] .aw-agent-currency button{gap:8px;min-height:44px}
+.aw-app[data-agent-role=agent] .aw-agent-currency [aria-pressed=true]{justify-content:space-between;color:#0097bd}
+.aw-app[data-agent-role=agent] .aw-create-player{display:grid;gap:12px}
+.aw-app[data-agent-role=agent] .aw-password-field{position:relative;display:flex;align-items:center}
+.aw-app[data-agent-role=agent] .aw-password-field input{width:100%;padding-right:44px}
+.aw-app[data-agent-role=agent] .aw-password-field button{position:absolute;right:0;top:0;bottom:0;display:grid;place-items:center;width:42px;padding:0;border:0;background:transparent;color:#a0a3b8}
+.aw-app[data-agent-role=agent] .aw-agent-profile>h1{margin:0;padding:12px 16px;background:#fbfaff;color:#171727;font:700 18px/24px AgentReferenceRoboto,Arial,sans-serif}
+.aw-app[data-agent-role=agent] .aw-profile-portrait{display:grid;justify-items:center;gap:16px;padding:32px 0;color:#232331}
+.aw-app[data-agent-role=agent] .aw-profile-portrait>svg{width:160px;height:160px}
+.aw-app[data-agent-role=agent] .aw-profile-portrait>button{padding:10px 12px;border:0;background:transparent;color:#0097bd;font:600 14px/20px AgentReferenceRoboto,Arial,sans-serif}
+.aw-app[data-agent-role=agent] .aw-profile-id{display:flex;align-items:center;justify-self:start;gap:5px;padding:7px 12px;border:0;border-radius:6px;background:#e4f3f7;color:#171727;font:400 14px/20px AgentReferenceRoboto,Arial,sans-serif}
+.aw-app[data-agent-role=agent] .aw-profile-id>svg{color:#0097bd}
+.aw-app[data-agent-role=agent] .aw-profile-time{display:flex;flex-wrap:wrap;gap:6px 10px;padding:0;margin:0;border:0}
+.aw-app[data-agent-role=agent] .aw-profile-time legend{padding:0;margin:0 0 5px}
+.aw-app[data-agent-role=agent] .aw-profile-time label{display:flex;align-items:center;gap:6px;color:#171727;font-size:14px}
+.aw-app[data-agent-role=agent] .aw-profile-time input{width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:#171727}
+@media(max-width:699px){
+ .app.agent.aw-app[data-agent-role=agent] .aw-header{height:55px!important;min-height:55px;background:#171727}
+ .app.agent.aw-app[data-agent-role=agent].aw-wide .aw-rail .aw-brand{box-sizing:border-box;flex:0 0 244px;width:100%;height:244px;padding:79px 0 0 40px!important;align-items:flex-start;justify-content:flex-start}
+ .aw-app[data-agent-role=agent] .aw-rail .aw-brand .aw-superwin-logo,.aw-app[data-agent-role=agent] .aw-rail .aw-brand .aw-superwin-wordmark{display:block;width:152px;height:auto}
+ .app.agent.aw-app[data-agent-role=agent] .aw-header-actions .aw-create-trigger{width:112px;min-width:0;height:38px;min-height:38px;padding:0 10px;gap:4px;border-radius:8px;background:#152335;color:#0097bd;font:500 14px/20px AgentReferenceRoboto,Arial,sans-serif}
+ .app.agent.aw-app[data-agent-role=agent] .aw-header-actions .aw-create-trigger>svg{width:17px;height:17px}
+ .aw-app[data-agent-role=agent] .sw-staff-sheet::backdrop{background:rgb(0 0 0 / 45%)}
+ .aw-app[data-agent-role=agent] .sw-staff-sheet:is([aria-label="Create Player"],[aria-label="Transfer To Player"],[aria-label="Filters"],[aria-label="Balance"])>header>button{visibility:hidden}
+ .aw-app[data-agent-role=agent] .sw-staff-sheet:has(.aw-create-player) .sheet-footer>button{width:96px;height:40px;min-height:40px}
+ .aw-app[data-agent-role=agent] .sw-staff-sheet:has(.aw-create-player) .cancel-link{right:126px}
+ .aw-app[data-agent-role=agent] .sw-staff-sheet[aria-label="Transfer To Player"] .sheet-footer>button{min-width:80px}
+ .aw-app[data-agent-role=agent] .sw-staff-sheet .aw-create-player :is(input,select){height:40px;min-height:40px}
+ .aw-app[data-agent-role=agent] .aw-agent-profile{display:flex;flex-direction:column;min-height:calc(100dvh - 55px)}
+ .aw-app[data-agent-role=agent] .aw-profile-portrait{padding-top:46px}
+ .aw-app[data-agent-role=agent] .aw-agent-profile>.sr-tabs{padding:0 16px;gap:28px;background:#fbfaff}
+ .aw-app[data-agent-role=agent] .aw-agent-profile>.sr-tabs button{padding:0 8px;min-height:44px;line-height:20px}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-general{grid-template-columns:1fr;gap:17px;padding:12px 16px 24px}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-general h3{margin:0;font-size:16px;font-weight:600;color:#0097bd}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-general label{gap:7px;color:#9095a4;font-size:12px}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-general input{min-height:40px;font-size:14px}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-filter-form{display:flex;flex:1;flex-direction:column;gap:14px;padding:28px 16px 10px;box-sizing:border-box}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-filter-form>label,.aw-app[data-agent-role=agent] .aw-profile-time legend{font-size:12px;color:#3d3c49}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-filter-form select{height:44px;color:#171727;font-size:14px;background:#f6f5fa}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-filter-form>footer{margin-top:auto;padding-top:12px;border-top:1px solid #f3f2f7}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-filter-form>footer button{width:48%;min-height:40px}
+ .aw-app[data-agent-role=agent] .aw-agent-profile .aw-filter-form>footer button:disabled{background:#eeeef5!important;color:#a0a3b8!important;opacity:1}
+}
+`;

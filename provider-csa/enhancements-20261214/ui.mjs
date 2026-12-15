@@ -1,11 +1,57 @@
 export function AWDepositWallet({user,action}){
  const meta=AWUseLoad('self-deposit'),[error,setError]=m.useState(''),[result,setResult]=m.useState(null),[busy,setBusy]=m.useState(false),pending=m.useRef(null),lock=m.useRef(false);
- async function submit(e){e.preventDefault();if(lock.current)return;lock.current=true;setBusy(true);setError('');const form=new FormData(e.currentTarget),input={purpose:'agent',amount:String(form.get('amount')),receipt:String(form.get('receipt'))};try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(input)));const sig=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');if(pending.current?.sig!==sig){let saved;try{saved=JSON.parse(sessionStorage.getItem('sw-agent-deposit:'+user.id)||'null');}catch{}pending.current=saved?.sig===sig?saved:{sig,key:crypto.randomUUID()};try{sessionStorage.setItem('sw-agent-deposit:'+user.id,JSON.stringify(pending.current));}catch{}}const value=await action(()=>ie('self-deposit',{...input,key:pending.current.key}));if(value?.status==='credited'){setResult(value);meta.reload();}else setError('Payment is not confirmed. Retry the same request.');}catch(e){setError(e.message||'Payment is not confirmed. Retry the same request.');}finally{lock.current=false;setBusy(false);}}
- return AWEl('section',{className:'sw-finance-page'},AWEl('h1',null,'Deposit Agent Wallet'),meta.loading?AWEl(AWLoading,{}):meta.error?AWEl('p',{role:'alert'},meta.error):meta.data&&AWEl(m.Fragment,null,
- AWEl('div',{className:'sw-payment-destination'},AWEl('small',null,'Telebirr · Superwin'),AWEl('strong',null,meta.data.account),AWEl('button',{type:'button',onClick:async()=>{try{await navigator.clipboard.writeText(meta.data.account);}catch{setError('Select and copy the receiving number.');}}},'Copy number'),AWEl('p',null,'10,000 – 10,000,000 ETB')),
+ const [selected,setSelected]=m.useState(null),[copied,setCopied]=m.useState(null);
+ const statusLabel=row=>({credited:'Approved',pending:'Pending',rejected:'Rejected'})[row.status]||'Pending';
+ const history=meta.data?.history??[];
+ const viewed=history.find(row=>row.id===selected);
+ async function copy(value,id){
+  try{await navigator.clipboard.writeText(String(value));setCopied(id);setError('');}
+  catch{setError('Select the number and copy it.');}
+ }
+ async function submit(e){
+  e.preventDefault();
+  if(lock.current)return;
+  lock.current=true;
+  setBusy(true);
+  setError('');
+  const form=new FormData(e.currentTarget);
+  const input={purpose:'agent',amount:String(form.get('amount')),receipt:String(form.get('receipt'))};
+  try{
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(input)));
+   const sig=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+   if(pending.current?.sig!==sig){
+    let saved;
+    try{saved=JSON.parse(sessionStorage.getItem('sw-agent-deposit:'+user.id)||'null');}catch{}
+    pending.current=saved?.sig===sig?saved:{sig,key:crypto.randomUUID()};
+    try{sessionStorage.setItem('sw-agent-deposit:'+user.id,JSON.stringify(pending.current));}catch{}
+   }
+   const value=await action(()=>ie('self-deposit',{...input,key:pending.current.key}));
+   if(value?.status==='credited')setResult(value);
+   else setError('Payment is not confirmed. Check the deposit status below.');
+  }catch(e){
+   setError(e.message||'Payment is not confirmed. Check the deposit status below.');
+  }finally{
+   meta.reload();
+   lock.current=false;
+   setBusy(false);
+  }
+ }
+ return AWEl('section',{className:'sw-finance-page'},AWEl('h1',null,'Deposit Agent Wallet'),
+ meta.error&&AWEl('p',{role:'alert'},meta.error),!meta.data&&meta.loading&&AWEl(AWLoading,{}),meta.data&&AWEl(m.Fragment,null,
+ AWEl('div',{className:'sw-payment-destination'},AWEl('small',null,'Telebirr · Superwin'),AWEl('strong',null,meta.data.account),AWEl('button',{type:'button',onClick:()=>copy(meta.data.account,'account')},copied==='account'?'Copied':'Copy number'),AWEl('p',null,'10 000 – 10 000 000 ETB')),
  result?AWEl('div',{role:'status',className:'sw-success'},AWEl('h2',null,'Deposit confirmed'),AWEl('strong',null,AWMoney(result.amount_minor)),AWEl('p',null,'Added to your Agent wallet.'),AWEl('button',{onClick:()=>{setResult(null);pending.current=null;}},'New deposit')):
- AWEl('form',{onSubmit:submit,className:'sw-finance-form'},AWEl('label',null,'Paste Telebirr SMS or receipt link',AWEl('textarea',{name:'receipt',required:true,maxLength:4000,rows:5,disabled:busy,autoComplete:'off'})),AWEl('button',{type:'button',disabled:busy,onClick:async e=>{const form=e.currentTarget.form;try{form.elements.receipt.value=await navigator.clipboard.readText();}catch{setError('Tap and hold in the message box, then Paste.');}}},'Paste SMS / link'),AWEl('label',null,'Amount (ETB)',AWEl('input',{name:'amount',type:'number',inputMode:'decimal',min:'10000',max:'10000000',step:'0.01',required:true,disabled:busy})),error&&AWEl('p',{role:'alert'},error),AWEl('button',{type:'submit',disabled:busy||!meta.data.available,className:'aw-primary'},busy?'Verifying payment…':'Verify and deposit')),
- AWEl('h2',null,'My deposits'),AWEl('div',{className:'sw-finance-records'},meta.data.history.map(row=>AWEl('article',{key:row.id},AWEl('b',null,AWMoney(row.amount_minor)),AWEl('span',null,row.status),AWEl('small',null,row.reference),AWEl('time',null,AWDisplayDate(row.created_at)))))));
+ AWEl('form',{onSubmit:submit,className:'sw-finance-form'},AWEl('label',null,'Paste Telebirr SMS or receipt link',AWEl('textarea',{name:'receipt',required:true,maxLength:4000,rows:5,disabled:busy,autoComplete:'off'})),AWEl('button',{type:'button',disabled:busy,onClick:async e=>{const form=e.currentTarget.form;try{form.elements.receipt.value=await navigator.clipboard.readText();}catch{setError('Tap and hold in the message box, then Paste.');}}},'Paste SMS / link'),AWEl('label',null,'Amount (ETB)',AWEl('input',{name:'amount',type:'number',inputMode:'decimal',min:'10000',max:'10000000',step:'0.01',required:true,disabled:busy})),AWEl('button',{type:'submit',disabled:busy||!meta.data.available,className:'aw-primary'},busy?'Verifying payment…':'Verify and deposit')),
+ error&&AWEl('p',{role:'alert'},error),
+ AWEl('h2',null,'My deposits'),AWEl('div',{className:'sw-finance-records'},history.map(row=>AWEl('article',{key:row.id},
+  AWEl('b',null,AWMoney(row.amount_minor)+' ETB'),AWEl('span',null,statusLabel(row)),
+  AWEl('small',null,'Tx ID '+row.reference),AWEl('time',null,AWDisplayDate(row.created_at)),
+  AWEl('button',{type:'button','aria-label':'Copy transaction ID '+row.reference,onClick:()=>copy(row.reference,row.id)},copied===row.id?'Copied':'Copy'),
+  AWEl('button',{type:'button',onClick:()=>setSelected(row.id)},'View Receipt')))),
+ viewed&&AWEl(SWStaffSheet,{title:'View Receipt',onClose:()=>setSelected(null)},AWEl(SRFields,{rows:[
+  ['Tx ID',viewed.reference],['Status',statusLabel(viewed)],
+  ['Amount',AWMoney(viewed.amount_minor)+' ETB'],['Receiver',meta.data.account],
+  [viewed.transaction_date?'Transaction Date':'Submitted',AWDisplayDate(viewed.transaction_date||viewed.created_at)]
+ ]}))));
 }
 export function AWControlCenter({user}){
  const [dates,setDates]=m.useState({from:'',to:''}),[error,setError]=m.useState(''),[notice,setNotice]=m.useState('');

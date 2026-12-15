@@ -96,15 +96,23 @@ export function AWLivePermissionMobile({group}) {
 
 export function AWPermissionsLive({user,creation}) {
   const load=AWUseLoad('account-detail?id='+encodeURIComponent(user.id)),[resource,setResource]=m.useState('All');
+  const [choosingResource,setChoosingResource]=m.useState(false);
   const grants={...(load.data?.permissions||{})};
   if(typeof creation?.can_create_agents==='boolean')grants.create_agents=creation.can_create_agents;
   const groups=AWLivePermissionModel(grants);
+  const agent=user.role==='agent';
+  const resources=['All','Bet Shops','Cashiers','Bet Shop Managers','Bets','Permissions','Agents','Players','Reports','Payments','Dashboard'];
   return AWEl('section',{className:'aw-permissions aw-permissions-live','aria-labelledby':'aw-permissions-title','aria-busy':load.loading},
     AWEl('header',{className:'aw-permissions-heading'},AWEl('h1',{id:'aw-permissions-title'},'Permissions')),
-    AWEl('div',{className:'aw-permissions-filter'},AWEl('label',null,AWEl('span',{className:'aw-sr-only'},'Resources'),AWEl('select',{'aria-label':'Resources',value:resource,onChange:event=>setResource(event.target.value)},['All',...groups.map(group=>group.name)].map(name=>AWEl('option',{key:name,value:name},name))))),
+    AWEl('div',{className:'aw-permissions-filter'},agent?AWEl('button',{type:'button',className:'aw-resource-trigger','aria-haspopup':'dialog','aria-expanded':choosingResource,'aria-label':'Resources: '+resource,onClick:()=>setChoosingResource(true)},resource,AWEl(AWIcon,{name:'down-small',size:16})):
+      AWEl('label',null,AWEl('span',{className:'aw-sr-only'},'Resources'),AWEl('select',{'aria-label':'Resources',value:resource,onChange:event=>setResource(event.target.value)},['All',...groups.map(group=>group.name)].map(name=>AWEl('option',{key:name,value:name},name))))),
+    agent&&choosingResource&&AWEl(SWStaffSheet,{title:'Resources',onClose:()=>setChoosingResource(false)},
+      AWEl('div',{className:'aw-resources'},resources.map(name=>AWEl('button',{
+        key:name,type:'button','aria-pressed':name===resource,onClick:()=>{setResource(name);setChoosingResource(false);}
+      },name,name===resource&&AWEl('svg',{viewBox:'0 0 20 20',width:20,height:20,fill:'none',stroke:'currentColor',strokeWidth:2,'aria-hidden':true},AWEl('path',{d:'m4 10 4 4 8-8'})))))),
     load.error&&AWEl('p',{role:'alert',className:'aw-error'},load.error),
     load.loading&&!load.data?AWEl(AWLoading,{label:'Loading permissions'}):load.data&&AWEl('div',{className:'aw-permission-list'},groups.filter(group=>resource==='All'||group.name===resource).map(group=>{
-      return AWEl('details',{className:'aw-permission-group',key:group.name},
+      return AWEl('details',{className:'aw-permission-group',key:agent?resource+':'+group.name:group.name,open:agent&&resource!=='All'?true:undefined},
         AWEl('summary',null,AWEl('svg',{className:'aw-permission-chevron',viewBox:'0 0 20 20',width:16,height:16,fill:'none',stroke:'currentColor',strokeWidth:2.5,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},AWEl('path',{d:'m4 8 6 6 6-6'})),AWEl(AWPermissionIcon,{group:group.name}),AWEl('span',null,group.name)),
         AWEl('div',{className:'aw-permission-content'},group.entries.length?AWEl(m.Fragment,null,AWEl(AWLivePermissionTable,{group}),AWEl(AWLivePermissionMobile,{group})):AWEl('p',{className:'aw-permission-empty'},'No permissions returned for this resource.'))
       );
