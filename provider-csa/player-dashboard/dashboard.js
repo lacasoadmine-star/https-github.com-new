@@ -3,7 +3,7 @@
   'use strict';
   const html = document.documentElement;
   if (location.pathname !== '/' || html.dataset.swDashboard) return;
-  html.dataset.swDashboard = 'home-v1';
+  html.dataset.swDashboard = 'home-v2';
   const style = document.createElement('style');
   style.textContent = '__CSS__';
   document.head.append(style);
@@ -49,6 +49,49 @@
     ['tv','TV Games','broadcast'], ['sports','Sports','sports'], ['tournaments','Tournaments','trophy'],
     ['bonuses','Bonuses','gift']
   ];
+  // Clipboard access only follows a deliberate tap. Server verification remains authoritative.
+  const smsField='.nextwin-sms-deposit textarea[name=sms]';
+  const receiptPattern=/https:\/\/(?:transactioninfo|apps)\.ethiotelecom\.et\/receipt\/[a-z0-9]{6,40}\b|\b(?:transaction\s*(?:number|no\.?|id)|reference|ref\.?|receipt\s*(?:number|no\.?))\s*(?:is\s+)?[:#-]?\s*[a-z0-9]{6,40}\b/i;
+  function validReceipt(value){
+    return value.length<=4000 && receiptPattern.test(value) &&
+      !/https?:\/\/(?!transactioninfo\.ethiotelecom\.et\/receipt\/|apps\.ethiotelecom\.et\/receipt\/)/i.test(value);
+  }
+  function invalidReceipt(field){
+    field.focus();
+    field.setCustomValidity('Paste a Telebirr confirmation SMS or official receipt link.');
+    field.reportValidity();
+    if(validReceipt(field.value))field.setCustomValidity("");
+  }
+  window.addEventListener('paste',event=>{
+    const field=event.target.closest?.(smsField);
+    if(!field||!event.clipboardData)return;
+    const value=event.clipboardData.getData('text/plain');
+    if(!validReceipt(value)){event.preventDefault();invalidReceipt(field);}
+  },true);
+  window.addEventListener('input',e=>{
+    if(e.target.matches?.(smsField))e.target.setCustomValidity('');
+  },true);
+  window.addEventListener('click',async event=>{
+    const btn=event.target.closest?.('.nextwin-sms-deposit button.sms-paste');
+    if(!btn || btn.disabled)return;
+    event.preventDefault();event.stopImmediatePropagation();
+    const field=one(smsField);
+    if(!field)return;
+    const before=field.value;
+    let text;
+    try{text=(await navigator.clipboard.readText()).trim();}
+    catch{field.focus();field.setCustomValidity('Touch and hold the field, then choose Paste.');field.reportValidity();if(validReceipt(field.value))field.setCustomValidity('');return;}
+    if(!field.isConnected || field.disabled || field.value!==before)return;
+    if(!validReceipt(text)){invalidReceipt(field);return;}
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(field,text);
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  },true);
+  window.addEventListener('submit',event=>{
+    const field=event.target.querySelector(smsField);
+    if(field&&!validReceipt(field.value)){
+      event.preventDefault();event.stopImmediatePropagation();invalidReceipt(field);
+    }
+  },true);
   const hero = `<b>Superwin</b><strong>One tap.<br>Instant access.</strong><span>${svg('plane')} Join us on Telegram</span>`;
   function headerTools(header) {
     const tools = block('nav','sw-desktop',button('theme','Theme','moon') + shortcuts.map(item => button(...item)).join('') + button('more','•••'));
@@ -222,7 +265,7 @@
   document.addEventListener('click',e=>{
     const action=e.target.closest('[data-sw-action]');
     if(action && !action.closest('.sw-drawer-more')) go(action.dataset.swAction);
-    if(e.target.closest('.csa-category-rail button,.csa-filter-tabs button,.csa-studio-rail button')) requestAnimationFrame(showResults);
+    if(e.isTrusted && e.target.closest('.csa-category-rail button,.csa-filter-tabs button,.csa-studio-rail button')) requestAnimationFrame(showResults);
     const btn=e.target.closest('.bottom-nav button,.drawer>button');
     if(btn && e.isTrusted){
       intent++;
@@ -279,9 +322,22 @@
         if(['livestream','promocode','superwin jetx','withdraw'].includes(name)) b.dataset.swLast='true';
       }
     }
+    const form=one('.nextwin-sms-deposit form');
+    if(form&&!form.dataset.swReady){
+      form.dataset.swReady='1';
+      const sms=one('textarea[name=sms]',form);
+      if(sms){
+        sms.rows=3;sms.placeholder='Telebirr SMS or receipt link';
+        sms.spellcheck=false;
+        const label=sms.closest('label');
+        if(label?.firstChild?.nodeType===3) label.firstChild.textContent='SMS or receipt link';
+      }
+      const amount=one('[name=amount]',form);
+      if(amount)amount.placeholder='100 – 1,000,000';
+    }
     const payment=one('.payment-page:has(> .payment-choice)');
     if(payment&&!one('.sw-payment-title',payment)){
-      one('h1',payment)?.after(block('div','sw-payment-title','<strong>What would you like to do?</strong><span>Choose your transaction type to get started</span>'));
+      one('h1',payment)?.after(block('div','sw-payment-title','<strong>Choose a payment method</strong>'));
       for(const choice of all('button.payment-choice',payment))choice.prepend(block('span','sw-choice-icon',svg('wallet')));
     }
     const support=one('.sw-support-footer');
@@ -295,7 +351,11 @@
     }
   }
   new MutationObserver(records=>{
-    if(!pending && records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1))){
+    if(!pending && records.some(r=>{
+      if(!r.addedNodes.length || r.target.closest?.('.csa-winners,.csa-hero,.restored-game-card,.csa-studio-rail,.csa-filter-tabs')) return false;
+      if(r.target.matches?.('[data-csa-grid]') && r.target.firstElementChild?.dataset.swChecked)return false;
+      return Array.prototype.some.call(r.addedNodes,n=>n.nodeType===1);
+    })){
       pending=true; requestAnimationFrame(mount);
     }
   }).observe(document.body,{subtree:true,childList:true});
