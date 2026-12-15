@@ -1,7 +1,7 @@
 import previous from '../video-parity-20261214/release/worker.mjs';
 import * as client from './client.mjs';
 import {css} from './style.mjs';
-const revision='agent-workspace-20261215-r2';
+const revision='agent-workspace-20261215-r3';
 function once(s,token,replacement){
  const i=s.indexOf(token);
  if(i<0||s.indexOf(token,i+token.length)!==-1)throw Error('Unexpected component boundary '+token.slice(0,32));
@@ -26,16 +26,18 @@ export function upgrade(s){
  app=between(app,"    wide&&AWEl('button'","    AWEl('main'",'    AWEl(SWAgentFrame,{user,view,groups,wide,setWide,expanded,setExpanded,navigate,setSheet,creation,canCreatePlayer}),\n');
  app=between(app,"        sheet.kind==='deposit-target'","        ['agent-transfer','agent-withdraw']", "        ['deposit-target','withdraw-target'].includes(sheet.kind)&&AWEl(SWAgentTargets,{sheet,user,creation,setSheet,navigate,close}),\n");
  app=once(app,"[['Deposit',()=>setSheet({kind:'deposit-target'})],['Withdraw',()=>setSheet({kind:'withdraw-target'})]", "[...(AWPlayerPaymentAllowed(user,'deposit')||user.permissions?.deposit_agents||['master_agent','super_agent'].includes(creation.data?.actor?.tier)?[['Deposit',()=>setSheet({kind:'deposit-target'})]]:[]),...(AWPlayerPaymentAllowed(user,'withdraw')||user.permissions?.withdraw_agents?[['Withdraw',()=>setSheet({kind:'withdraw-target'})]]:[])");
- app=once(app,"else if(view==='owner-overview')","else if(view==='agent-wallet-deposit')content=creation.loading?AWEl(AWLoading,{}):null;\n  else if(view==='owner-overview')");
+ app=once(app,"view=route.view;", "view=route.view==='agent-wallet-deposit'&&!creation.loading&&!['master_agent','super_agent'].includes(creation.data?.actor?.tier)?'agents':route.view;");
+ app=once(app,"else if(view==='owner-overview')","else if(view==='agent-wallet-deposit')content=AWEl(AWLoading,{});\n  else if(view==='owner-overview')");
  app=once(app,"'data-agent-role':user.role","'data-agent-role':user.role,'data-workspace':"+JSON.stringify(revision)+",'data-page':view");
  let directory=component(s,'AWAccounts');
  directory=once(directory,'AWEl(AWTable,{key:kind,',"AWEl(SWLiveAWTable,{key:kind,searchPlaceholder:players?'Username or Id':'Username Or Id',");
  directory=once(directory,"(!filters.status||row.status===filters.status)",`(players||((filters.deleted||!(row.deleted_at||row.status==='deleted'))&&
    (!filters.state||filters.state===(row.state??row.status))&&
-   (!filters.login_from||SRDate(row.last_login||row.last_login_at).slice(0,10)>=filters.login_from)&&
+   (!filters.login_from||(row.last_login||row.last_login_at)&&SRDate(row.last_login||row.last_login_at).slice(0,10)>=filters.login_from)&&
    (!filters.login_to||(row.last_login||row.last_login_at)&&SRDate(row.last_login||row.last_login_at).slice(0,10)<=filters.login_to)))&&
     (!filters.status||row.status===filters.status)`);
  directory=once(directory,'showFilter&&AWEl(AWFilters,','showFilter&&!players&&AWEl(SWDirectoryFilters,{records:accounts.filter(r=>r.role!==\'player\'),value:filters,onApply:setFilters,onClose:()=>setFilter(false)}),\n    showFilter&&players&&AWEl(AWFilters,');
+ directory=once(directory,"row=>byId.get(String(row.parent_id))?.username||row.parent_username","row=>byId.get(String(row.parent_id))?.role==='owner'?null:byId.get(String(row.parent_id))?.username||row.parent_username");
  directory=once(directory,"['agent','cashier','owner'].includes(row.role)","['agent','cashier'].includes(row.role)");
  directory=between(directory,'    toolbarExtra:players&&','    tools:AWEl(m.Fragment', '');
  let table=component(s,'AWTable');
@@ -49,7 +51,7 @@ export function upgrade(s){
 
  reports=once(reports,"const commission=type==='commissions',","const anchor=m.useRef(null),[date,pick]=m.useState(false);const commission=type==='commissions',");
  reports=once(reports,"SRMatches({...row,created_at:row.day},'',filters.from,filters.to)","SRMatches({...row,created_at:row.day},'',filters.from?.slice(0,10),filters.to?.slice(0,10))");
- reports=between(reports,'return AWEl(m.Fragment,null,commission&&AWEl(SRTabs','!commission&&!product&&AWEl(SRTabs',`return AWEl(m.Fragment,null,commission&&date&&AWEl(AWPaymentRangePicker,{title:'Date range',anchorRef:anchor,from:filters.from,to:filters.to,onApply:values=>setFilters(previous=>({...previous,...values})),onClose:()=>pick(false)}),`);
+ reports=once(reports,'return AWEl(m.Fragment,null,commission&&AWEl(SRTabs',`return AWEl(m.Fragment,null,commission&&date&&AWEl(AWPaymentRangePicker,{title:'Date range',anchorRef:anchor,from:filters.from,to:filters.to,onApply:values=>setFilters(previous=>({...previous,...values})),onClose:()=>pick(false)}),commission&&accounts.some(row=>row.role==='agent'&&row.id!==user.id)&&AWEl(SRTabs`);
  reports=once(reports,'key:title+scope,name:title,',`key:title+scope,name:title,toolbarExtra:commission&&AWEl('div',{ref:anchor},AWEl(SRRange,{from:filters.from?.replace('T',' '),to:filters.to?.replace('T',' '),onClick:()=>pick(true)})),`);
  reports=once(reports,"AWColumn('calculated','Calculated Amount'", "AWColumn('calculatedAt','Calculated At',row=>AWDisplayDate(row.calculated_at)),AWColumn('calculated','Calculated Amount'");
  reports=once(reports,"AWColumn('agent','Agent Username',row=>row.username),AWColumn('pending','Pending Amount'", "AWColumn('sourceDirection','Source Direction',row=>row.source_direction),AWColumn('incomeType','Income Type',row=>row.income_type),AWColumn('providers','Online Providers',row=>row.online_providers),AWColumn('agents','Agents',row=>row.agents??row.username),AWColumn('pending','Pending Amount'");
