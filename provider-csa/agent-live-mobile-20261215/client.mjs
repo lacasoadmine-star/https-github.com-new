@@ -51,9 +51,6 @@ export function SWAgentFrame({user,view,groups,wide,setWide,expanded,setExpanded
    onMouseEnter:e=>items.length?fly(e.currentTarget,key):close(),onMouseLeave:leave
   }),wide&&active&&links(items))
  });
- const canFund=['master_agent','super_agent'].includes(creation.data?.actor?.tier);
- const canDeposit=canFund||user.permissions?.deposit_agents===true||AWPlayerPaymentAllowed(user,'deposit');
- const canWithdraw=user.permissions?.withdraw_agents===true||AWPlayerPaymentAllowed(user,'withdraw');
  const money=e=>{
   if(mobile)return open('money');
   const r=e.currentTarget.getBoundingClientRect();
@@ -68,49 +65,109 @@ export function SWAgentFrame({user,view,groups,wide,setWide,expanded,setExpanded
    h('nav',null,nav),h('footer',null,wide&&h(AMMenuClock,null),!mobile&&button(wide?'Collapse navigation':'Expand navigation',()=>{close();setWide(!wide)},icon(wide?'collapse':'expand',20)))),
   popup&&h('div',{ref:menu,className:'sw-fly'+(popup.key==='money'?' sw-money':''),onMouseEnter:()=>clearTimeout(timer.current),onMouseLeave:popup.key==='money'?undefined:leave,
    style:popup.key==='money'?{right:popup.right}:{top:popup.top}},popup.key==='money'?
-   [canDeposit&&button('Deposit',()=>open('deposit-target'),'Deposit'),canWithdraw&&button('Withdraw',()=>open('withdraw-target'),'Withdraw')]:
+   h(SWMoneyMenu,{user,creation,open}):
    links(entries.find(([key])=>key===popup.key)?.[2]||[])),
   h('header',{className:'aw-header'},
    mobile&&button('Open navigation',e=>{trigger.current=e.currentTarget;setWide(true)},icon('menu'),{className:'aw-mobile-menu','aria-expanded':wide}),
    h('div',{className:'aw-header-actions'},
     create&&button('Create',()=>open(creation.data?.can_create_agents?'create-menu':'create-player'),[icon('plus',17),'Create'],{className:'aw-create-trigger'}),
     button('Balance',()=>open('balance'),[icon('wallet'),!mobile&&h('b',null,'ETB'),!mobile&&icon('down-small',18)],{className:'aw-balance'}),
-    (canDeposit||canWithdraw)&&button('Deposit and withdrawal',money,icon('transfer',24),{'aria-expanded':popup?.key==='money'}),
+    button('Deposit and withdrawal',money,icon('transfer',24),{'aria-expanded':popup?.key==='money'}),
     !mobile&&button('Notifications',()=>open('notifications'),[icon('notification',24),count>0&&h('sup',null,count)],{className:'sw-notify'}),
     button('Account menu',()=>open('menu'),[h('span',{className:'aw-avatar','aria-hidden':true},mobile?h('b',null,(user.username||'').slice(0,2).toUpperCase()):icon('profile',24)),
       !mobile&&h('span',null,h('strong',null,user.username),h('small',null,'ID: '+AWText(user.public_id))),!mobile&&icon('down-small',18)],{className:'aw-account-menu'})
    )))
 }
-export function SWAgentTotals({rows}) {
- const h=AWEl,[state,update]=m.useState(null);
- const ids=JSON.stringify(rows.map(r=>String(r.id)).sort());
+// Read the authenticated wallet, never derive spendable funds from commissions.
+export function SWFinanceFields(row) {
+ const minor=k=>/^-?\d+$/.test(String(row?.[k]))?BigInt(row[k]):null;
+ const due=minor('credit_outstanding_minor');
+ return [['Balance',minor('balance_minor')],['Credit',due===null?null:-due],['Credit Line',minor('credit_capacity_minor')]]
+}
+export function SWOwnWallet({user,mode='balance',close,navigate}) {
+ const h=AWEl,load=AWUseLoad('management-finance?summary=1');
+ const data=load.data, wallet=data?.actor?.id===user.id&&data.actor.role==='agent'&&data.currency==='ETB'&&data.moneyUnit==='MINOR'?data.self:null;
+ SWRefreshFinance(load.reload);
+ if(load.error||(!load.loading&&!wallet))return h('div',{role:'alert'},load.error||'Wallet unavailable',h('button',{type:'button',onClick:load.reload},'Refresh'));
+ if(!wallet)return h(AWLoading,{});
+ const figures=SWFinanceFields(wallet);
+ const show=fields=>h('dl',{className:'sw-wallet-values'},fields.map(([label,value])=>h('div',{key:label},h('dt',null,label),h('dd',null,SRMoney(value)))));
+ const summary=h('section',{className:'sw-wallet-card'},h('strong',null,'ETB'),show(figures));
+ if(mode==='balance')return summary;
+ if(mode==='preview')return h('div',{className:'sw-wallet-preview'},h(SRFields,{grid:true,rows:[['Currency','ETB'],...figures.map(([name,value])=>[name,SRMoney(value)])]}));
+ if(mode==='totals')return h('div',{className:'sw-wallet-totals'},h(SRFields,{grid:true,rows:[['Currency','ETB'],...figures.map(([name,value])=>[name,SRMoney(value)])]}));
+ if(mode==='account')return h(AWFinanceCards,{wallet});
+ const pay=mode==='pay-commission';
+ return h('section',{className:'sw-own-finance'},
+  pay?h('div',{className:'sw-wallet-card'},h('strong',null,'ETB'),show([['Commission',wallet.commission_earned_minor],['Pending',wallet.commission_pending_minor],['Paid',wallet.commission_paid_minor]])):summary,
+  pay&&h('button',{type:'button',className:'sw-report-link',onClick:()=>navigate('commissions')},'Commission Calculations',h(AWIcon,{name:'right',size:16})),
+  !pay&&h(SRFields,{rows:[['Available credit',SRMoney(wallet.credit_available_minor)],['Outstanding credit',SRMoney(wallet.credit_outstanding_minor)]]}),
+  h('footer',{className:'sw-cancel'},h('button',{type:'button',onClick:close},'Close')))
+}
+export function SWRefreshFinance(reload){
+ const callback=m.useRef(reload);callback.current=reload;
  m.useEffect(()=>{
-  if(!rows.length)return;
+  let last=Date.now();
+  const refresh=()=>{if(!document.hidden&&Date.now()-last>=15000){last=Date.now();callback.current()}};
+  const id=setInterval(refresh,60000);
+  document.addEventListener('visibilitychange',refresh);
+  return ()=>{clearInterval(id);document.removeEventListener('visibilitychange',refresh)};
+ },[])
+}
+export function SWMoneyChoices(user,creation) {
+ const choices=[];
+ if(AWPlayerPaymentAllowed(user,'deposit')||user.permissions?.deposit_agents===true||['master_agent','super_agent'].includes(creation.data?.actor?.tier))choices.push(['Deposit','deposit-target']);
+ if(AWPlayerPaymentAllowed(user,'withdraw')||user.permissions?.withdraw_agents===true)choices.push(['Withdraw','withdraw-target']);
+ return [...choices,['Pay Commission','pay-commission'],['Give Credit','give-credit']]
+}
+export function SWMoneyMenu({user,creation,open}) {
+ return SWMoneyChoices(user,creation).map(([label,kind])=>AWEl('button',{key:kind,type:'button',onClick:()=>open(kind)},label))
+}
+export function SWCommissionRows(data,user) {
+ if(user.role!=='agent'||!user.id||!Array.isArray(data?.daily))return [];
+ return data.daily.filter(row=>row.agent_id===user.id).map(row=>{
+  const source=[Number(row.deposit_minor)>0?'Deposit':'',Number(row.withdrawal_minor)>0?'Withdrawal':''].filter(Boolean).join(' / ');
+  return {...row,source:row.source||source||null,commission_name:row.commission_name||row.name||null}
+ })
+}
+// The existing Owner report can have many account pages. Fail closed on a
+// changed session, invalid money fields or an incomplete pagination chain.
+export async function SWCentralFigures(actor,day,read,active=()=>true) {
+ if(actor?.role!=='owner'||!actor.id||!/^\d{4}-\d{2}-\d{2}$/.test(day))throw Error('Owner access required.');
+ const sums={balance_minor:0n,credit_outstanding_minor:0n,credit_capacity_minor:0n,commission_pending_minor:0n,commission_paid_minor:0n,commission_period_minor:0n};
+ let cursor='0';const seen=new Set();
+ do{
+  const page=await read('management-finance?from='+day+'&to='+day+'&after='+cursor);
+  if(!active())return null;
+  if(page.owner!==true||page.actor?.role!=='owner'||page.actor.id!==actor.id||page.currency!=='ETB'||page.moneyUnit!=='MINOR'||!Array.isArray(page.accounts))throw Error('Financial report unavailable.');
+  for(const row of page.accounts){
+   if(row.role!=='agent')continue;
+   if(!row.id||seen.has(row.id))throw Error('Account list changed. Refresh the report.');
+   seen.add(row.id);
+   for(const k of Object.keys(sums)){
+    if(!/^-?\d+$/.test(String(row[k])))throw Error('Financial report incomplete.');
+    sums[k]+=BigInt(row[k])
+   }
+  }
+  if(page.next===null)break;
+  if(!/^\d+$/.test(String(page.next))||BigInt(page.next)<=BigInt(cursor))throw Error('Financial report incomplete.');
+  cursor=page.next;
+ }while(active());
+ return active()?sums:null
+}
+export function SWCentralReport({actor}){
+ const [result,setResult]=m.useState(null),[rev,refresh]=m.useState(0);
+ SWRefreshFinance(()=>refresh(n=>n+1));
+ m.useEffect(()=>{
   let live=true;
-  const load=async()=>{
-   const wanted=new Set(JSON.parse(ids)),values=[];
-   let cursor='';
-   try{
-    do {
-     const path=wanted.size===1?'?account_id='+encodeURIComponent([...wanted][0]):cursor?'?after='+encodeURIComponent(cursor):'';
-     const data=await ie('management-finance'+path);
-     if(!live)return;
-     for(const row of data.accounts||[])if(wanted.delete(String(row.id)))values.push(row);
-     if(!data.next||!wanted.size||BigInt(data.next)<=BigInt(cursor||'0'))break;
-     cursor=data.next;
-    }while(live);
-    if(live)update({ids,values:wanted.size?null:values});
-   }catch(e){if(live)update({ids,error:e.message})}
-  };
-  void load();return ()=>{live=false};
- },[ids,rows.map(r=>r.balance).join(',')]);
- if(!rows.length)return h(AWEmpty,{});
- if(state?.ids!==ids)return h(AWLoading,{});
- if(state.error)return h('p',{role:'alert'},state.error);
- const values=state.values||[{}];
- const sum=(key,sign=1n)=>values.every(row=>/^-?\d+$/.test(String(row[key])))?SRMoney(values.reduce((n,row)=>n+sign*BigInt(row[key]),0n)):null;
- const fields=[['Currency','ETB'],['Balance',sum('balance_minor')],['Credit',sum('credit_outstanding_minor',-1n)],['Credit Line',sum('credit_capacity_minor')]];
- return h('dl',{className:'sw-figures'},fields.map(([k,v])=>h('div',{key:k},h('dt',null,k),h('dd',null,v??'—'))))
+  const day=AWPaymentPresetRange('Today').from.slice(0,10);
+  SWCentralFigures(actor,day,ie,()=>live).then(values=>{if(live)setResult({values,day,actor:actor.id})}).catch(()=>{if(live)setResult({error:true})});
+  return ()=>{live=false}
+ },[actor.id,rev]);
+ if(result?.error)return AWEl('p',{role:'alert'},'Financial report unavailable.');
+ if(!result||result.actor!==actor.id)return AWEl(AWLoading,{});
+ const v=result.values;
+ return AWEl(SRFields,{grid:true,rows:[...SWFinanceFields(v).map(([k,n])=>[k,SRMoney(n)]),['Commission · '+result.day,SRMoney(v.commission_period_minor)],['Pending commission',SRMoney(v.commission_pending_minor)],['Paid commission',SRMoney(v.commission_paid_minor)]]})
 }
 export function SWAgentTargets({sheet,user,creation,setSheet,navigate,close}) {
  const h=AWEl,deposit=sheet.kind==='deposit-target',operation=deposit?'deposit':'withdraw';
@@ -149,4 +206,40 @@ export async function SWOperationsRead(path,read=ie){
   await new Promise(done=>setTimeout(done,350+Math.floor(Math.random()*250)));
   return read(path)
  }
+}
+
+// Keep the existing server lookup for recipients outside the loaded directory.
+export function SWAgentTransfer({accounts,user,busy,onCancel,notify,onTransfer,operation}) {
+ const h=AWEl,[manual,lookup]=m.useState(false),[key]=m.useState(()=>crypto.randomUUID());
+ const [error,setError]=m.useState(''),pending=m.useRef(null),active=m.useRef(false);
+ m.useEffect(()=>{active.current=true;return ()=>{active.current=false}},[]);
+ if(user.role!=='agent'||user.permissions?.[operation+'_agents']!==true)return null;
+ if(manual||operation==='withdraw')return h(am,{operation,targetRole:'agent',allowCreditLine:false,user,busy,onCancel,notify,onTransfer});
+ const eligible=accounts.filter(row=>row.id!==user.id&&['agent','cashier'].includes(row.role)&&row.username&&row.status==='active');
+ async function submit(values){
+  setError('');
+  const agent=eligible.find(row=>row.id===values.agent);
+  if(!agent)return setError('Select Agent');
+  const payload={recipient:agent.username,amount:values.amount,notes:values.notes||'',funding:'balance',key};
+  if(pending.current&&JSON.stringify(pending.current)!==JSON.stringify(payload))return setError('The previous transfer is unconfirmed. Retry the same Agent, amount and notes before changing it.');
+  try{
+   const match=await ie('lookup?q='+encodeURIComponent(agent.username));
+   if(!active.current)return;
+   if(!agent.public_id||match.role!==agent.role||match.username!==agent.username||String(match.public_id)!==String(agent.public_id)||match.status!=='active')return setError('Select an assigned agent account');
+   pending.current=payload;
+   await onTransfer(payload);
+  }catch(e){setError(e.message)}
+ }
+ return h('div',{className:'sw-to-agent'},
+  error&&h('p',{role:'alert'},error),
+  h(Ct,{busy,button:'Transfer',onSubmit:submit},
+   h('fieldset',null,h('legend',null,'Source *'),
+    h('label',null,h('input',{type:'radio',checked:true,readOnly:true}),'From Balance'),
+    h('label',null,h('input',{type:'radio',disabled:true}),'From Credit'),
+    h('label',null,h('input',{type:'checkbox',disabled:true}),'Pay Debt')),
+   h(Ne,{label:'Agent*'},h('select',{name:'agent',required:true,defaultValue:'',onChange:e=>{if(e.target.value===':find'){active.current=false;lookup(true)}}},
+    h('option',{value:'',disabled:true},'Select Agent'),eligible.map(row=>h('option',{value:row.id,key:row.id},row.username+' · '+row.public_id)),h('option',{value:':find'},'Agent ID / Username'))),
+   h(Ne,{label:'Amount to Send (Br) *',name:'amount',type:'number',min:'0.01',step:'0.01',required:true,placeholder:'Enter Amount'}),
+   h(Ne,{label:'Notes'},h('textarea',{name:'notes',placeholder:'Enter Notes'})),
+   h('button',{type:'button',className:'cancel-link',onClick:onCancel},'Cancel')))
 }
