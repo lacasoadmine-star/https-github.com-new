@@ -137,9 +137,6 @@ export const css=String.raw`
  & .sw-wallet-values>div:last-child{text-align:right}
  & .sw-wallet-values dt{font:400 12px/14px AgentReferenceRoboto,sans-serif;color:#85879c}
  & .sw-wallet-values dd{font:700 14px/18px AgentReferenceRoboto,sans-serif;margin:0;overflow-wrap:anywhere}
- & .sw-report-link{display:flex;width:100%;align-items:center;justify-content:space-between;background:white;color:#14142b;padding:0;margin-top:12px;min-height:40px;font-size:14px}
- & .sw-own-finance>.sr-fields{margin:12px 0}
- & .sw-own-finance .sr-field{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px}
  & .sw-debit{color:#e52d80}
  & .aw-totals .sr-field,& .aw-transfer-target .sr-field{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;min-width:0}
  & :is(.aw-totals,.aw-transfer-target) .sr-field>span{font:400 14px/20px AgentReferenceRoboto,sans-serif;color:#a0a3bd}
@@ -174,14 +171,13 @@ export const css=String.raw`
   & .sw-targets button{padding:0;gap:20px}
   & .sw-targets button svg{width:42px!important;height:42px!important;max-width:none}
   & .sw-cancel{margin:0 -16px;min-height:54px;align-items:center;border-top:1px solid #eff0f7;padding:7px 16px max(8px,env(safe-area-inset-bottom))}
-  & .sw-own-finance .sw-cancel{margin-top:8px;margin-bottom:-16px}
   & .sw-staff-sheet-body:has(.sw-agent-money){padding:16px 16px 33px}
   & .aw-action-menu.sw-agent-money{padding:0;gap:0}
   & .aw-action-menu.sw-agent-money button{height:40px;min-height:40px;line-height:20px;font-size:14px!important;font-weight:400!important;color:#14142b}
   & .sw-staff-sheet-body:has(.aw-agent-profile-menu){padding:8px 16px 21px}
   & .aw-agent-profile-menu .aw-profile-row{min-height:40px;height:40px;font-size:14px}
-  & .sw-staff-sheet:is([aria-label="Transfer To Agent"],[aria-label="Withdraw From Agent"])>header button{visibility:hidden}
-  & .sw-staff-sheet:is([aria-label="Transfer To Player"],[aria-label="Transfer To Agent"],[aria-label="Withdraw From Agent"]){
+  & .sw-staff-sheet:is([aria-label="Transfer To Agent"],[aria-label="Withdraw From Agent"],[aria-label="Pay Commission"])>header button{visibility:hidden}
+  & .sw-staff-sheet:is([aria-label="Transfer To Player"],[aria-label="Transfer To Agent"],[aria-label="Withdraw From Agent"],[aria-label="Pay Commission"]){
    & .sw-staff-sheet-body:has(.simple-form){padding:8px 16px 0}
    & .simple-form{gap:12px;padding:0;margin:0;display:flex;flex-direction:column}
    & .simple-form .field{gap:8px}
@@ -218,10 +214,36 @@ export const css=String.raw`
  & .sw-to-agent fieldset{min-width:0;border:none;display:flex;flex-wrap:wrap;gap:10px 24px;padding:8px 0 0;margin:0}
  & .sw-to-agent legend{font:500 12px/14px AgentReferenceRoboto,sans-serif;color:#4e4b66;padding:0}
  & .sw-to-agent fieldset label{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:#4e4b66}
- & .sw-to-agent fieldset label:last-child{flex:1 0 100%}
+ & .sw-to-agent fieldset label:nth-of-type(3){flex:1 0 100%}
  & .sw-to-agent fieldset input{appearance:auto!important;min-height:18px!important;height:18px!important;width:18px!important;margin:0;padding:0;accent-color:#181827}
  & .sw-to-agent .simple-form .field textarea[name=notes]{height:120px!important;min-height:120px!important;padding:10px 14px!important}
  & .transfer-target>p{display:none}
+ & .sw-source-options{display:grid;grid-template-columns:1fr 1fr;min-height:32px;background:#fafaff;border-radius:6px}
+ & .sw-source-options label{position:relative;display:grid;place-items:center;border:1px solid transparent;border-radius:6px;cursor:pointer;color:#181827;font:400 14px/20px AgentReferenceRoboto,sans-serif}
+ & .sw-source-options label.selected{background:white;color:#0097c3;border-color:#0097c3}
+ & .sw-source-options label:focus-within{outline:2px solid #0097c3}
+ & .sw-source-options input{position:absolute;inset:0;opacity:0;width:100%;min-height:0!important;height:100%!important;margin:0;cursor:pointer}
+ & .sw-managed .simple-form .field:has(select)>span{font:500 12px/14px AgentReferenceRoboto,sans-serif!important;color:#4e4b66!important}
+ & .sw-managed .field :is(input,textarea,select):disabled{color:#a0a3bd;opacity:1;-webkit-text-fill-color:#a0a3bd}
+ & .sw-managed .simple-form .sheet-footer button:disabled{opacity:.6;cursor:not-allowed}
+ @media(max-width:699px){
+  & .sw-to-agent .simple-form .sheet-footer>button{width:101px}
+  & .sw-to-agent .simple-form .cancel-link{right:117px}
+  & .sw-to-agent .simple-form .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M3 5L7 9L11 5' stroke='%23a0a3bd' stroke-linecap='round' stroke-width='2' fill='none'/%3E%3C/svg%3E")!important;background-position:right 14px center!important;background-repeat:no-repeat!important}
+ }
+ @media(min-width:700px){
+  & .sw-staff-sheet:has(.sw-to-agent){width:500px}
+  & .sw-staff-sheet:has(.sw-to-agent)>header button{visibility:hidden}
+  & .sw-staff-sheet-body:has(.sw-to-agent){padding:24px}
+  & .sw-to-agent .simple-form{display:flex;flex-direction:column;gap:16px;position:relative;padding:0}
+  & .sw-to-agent .simple-form .field{display:grid;gap:8px}
+  & .sw-to-agent .simple-form .field>span{font:500 12px/14px AgentReferenceRoboto,sans-serif;color:#4e4b66}
+  & .sw-to-agent .simple-form .field :is(input,select,textarea){height:38px;min-height:38px;padding:0 14px;border:0;border-radius:6px;background:#f7f7fc;font:400 14px/18px AgentReferenceRoboto,sans-serif}
+  & .sw-to-agent .simple-form .sheet-footer{display:flex;width:100%;justify-content:flex-end;padding:0;margin:8px 0 0}
+  & .sw-to-agent .simple-form .sheet-footer button,& .sw-to-agent .simple-form .cancel-link{height:38px;min-height:38px;border:0;border-radius:6px;font:500 14px/20px AgentReferenceRoboto,sans-serif}
+  & .sw-to-agent .simple-form .sheet-footer button{width:101px;background:#0097c3;color:white}
+  & .sw-to-agent .simple-form .cancel-link{width:93px;position:absolute;bottom:0;right:117px;background:none;color:#4e4b66}
+ }
  @media(prefers-reduced-motion:reduce){& .sw-fly,& .sw-staff-sheet[open]{animation:none!important}}
 }
 body:has(.sw-workspace.aw-wide .aw-mobile-scrim){overflow:hidden}
