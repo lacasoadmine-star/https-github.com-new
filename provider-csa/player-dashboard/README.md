@@ -13,21 +13,26 @@ node build.mjs "$ORIGINAL" "$OUT"
 node verify.mjs "$ORIGINAL" "$OUT"
 QA_DIR=/tmp/superwin-candidate python browser.py "$OUT/client.js"
 QA_DIR=/tmp/superwin-live python browser.py
+QA_DIR=/tmp/payment python payment-browser.py
+ENTRY="?view=deposit" QA_DIR=/tmp/direct python payment-browser.py
 ```
 
 The Python check needs Playwright and Chromium. It uses a new unauthenticated context. The candidate check substitutes only the presentation script. The live check makes no substitutions. Screenshots go to QA_DIR. Neither check submits login, registration, game launches or financial forms. Run the repository frontend build and platform regression tests separately.
 
 ## Production
 
-On 15 December 2026 the existing superwin-seo-edge Worker moved from version 13 to 14 and then to 15. Version 15 fixes menu Back handling for Live Casino and Virtual Sport and separates support from the scroll control. Both deployed modules were read back and compared with the output. Existing Cloudflare routes and service bindings, Railway workloads, databases and the provider were preserved. Only worker.mjs and identity.mjs are uploaded. The intermediate client.js file is for testing.
+Cloudflare superwin-seo-edge version 19 serves the mobile dashboard. The original two modules and the existing PLAYER binding remain in use. On direct links the original Player services module loads the same presentation once. Payment verification goes through the existing authenticated boundary and the wallet independently checks the session.
 
-- Active version a6797b74-19de-4374-b8ec-73e1d88792ee
-- Deployment e79c8abc-1551-4193-993b-24d35131c9ed
-- Original version 46e1a162-082b-4392-baee-0ac45b1d3011
-- worker.mjs SHA-256 78cd7dc1786e2f9b63c8633f82ba06f62867bd0eeaabe291e838ec821268ce38
+- Active version 09f66e05-4b3e-4b17-9e8a-81869f2eacf9
+- Deployment a4d85d18-b8ab-4dd4-b106-90fd54c97c43
+- Additional routes superwinn.net/api/self-deposit and superwinn.net/csa-assets-r3/player-services.mjs*
+- Previous dashboard version a6797b74-19de-4374-b8ec-73e1d88792ee
+- worker.mjs SHA-256 5636b525ec34bb70e1ec8208cc2f45a0eb2cf4e796ff50f2ffe444db6beb0640
 - identity.mjs SHA-256 6b35c22e636cd972ed8e5de71ad246953c76b9828f15596ac8b26d3eb87d691d
 
-For rollback, first check that version 15 is still serving the root. Restore the original version on this Worker alone if necessary. Do not roll back other services.
+If rolling back to version 15, first verify the current deployment and return only the two additional routes to the original Player routes. Version 15 cannot handle those additional paths.
+
+The mobile payment test uses a synthetic player in an isolated browser context. It blocks network writes and checks input visibility, clipboard rejection, and amount extraction at widths 320, 360, 390 and 430. The public deposit endpoint returned 401 for a signed-out read and an empty signed-out POST.
 
 ## Live limits
 
