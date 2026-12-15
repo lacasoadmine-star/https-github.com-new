@@ -31,7 +31,17 @@ export function SWAgentFrame({user,view,groups,wide,setWide,expanded,setExpanded
    if(e.shiftKey&&e.target===start){e.preventDefault();end.focus()}else if(!e.shiftKey&&e.target===end){e.preventDefault();start.focus()}};
   el?.addEventListener('keydown',trap);return ()=>el?.removeEventListener('keydown',trap);
  },[mobile,wide]);
- const entries=groups.map(([key,label,g,items])=>[key,label,items.filter(([id])=>id!=='payment-reviews')]);
+ // Preserve the existing review desk for authorized staff. The API is authoritative.
+ const [reviews,checkReviews]=m.useState(()=>user.can_review===true||user.can_withdraw===true);
+ const checked=m.useRef(false);
+ m.useEffect(()=>{
+  if(reviews||checked.current||!(wide&&expanded.payments||popup?.key==='payments'))return;
+  checked.current=true;
+  ie('owner-payment-review').then(result=>{
+   if(Array.isArray(result?.deposits)||Array.isArray(result?.withdrawals))checkReviews(true)
+  }).catch(e=>{if(e.status!==403)checked.current=false})
+ },[wide,expanded.payments,popup?.key,reviews]);
+ const entries=groups.map(([key,label,g,items])=>[key,label,items.filter(([id])=>id!=='payment-reviews'||reviews)]);
  entries.splice(3,0,['players','Players',[]]);
  const fly=(target,key)=>{if(wide||mobile)return;clearTimeout(timer.current);const r=target.getBoundingClientRect();
   trigger.current=target;show({key,top:Math.min(r.top,innerHeight-160)})};
