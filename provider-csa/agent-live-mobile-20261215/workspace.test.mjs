@@ -49,3 +49,14 @@ test('check assembled workspace, existing owner tree, fallback and asset headers
  const fallback=await worker.fetch(new Request('https://agent.superwinn.net/assets/agent-reference-v2134.js'),{AGENT_ORIGIN:{fetch:async()=>new Response(drift)}})
  assert.equal(await fallback.text(),patchPublicBundle(drift))
 })
+import {SWOperationsRead} from './client.mjs'
+test('retry only a transient read error, never a payment or a permission denial',async()=>{
+ let attempts=0
+ const read=async path=>{attempts++;if(attempts===1)throw Object.assign(Error(),{status:500});return path}
+ assert.equal(await SWOperationsRead('operations',read),'operations')
+ assert.equal(attempts,2)
+ await assert.rejects(SWOperationsRead('transfer',read))
+ assert.equal(attempts,2)
+ await assert.rejects(SWOperationsRead('agent-payment-history',async()=>{attempts++;throw Object.assign(Error(),{status:403})}))
+ assert.equal(attempts,3)
+})
