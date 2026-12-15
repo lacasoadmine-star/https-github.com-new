@@ -183,3 +183,13 @@ await test('active Play lease: actual isolated PostgreSQL trigger and rolling-se
   });
  }finally{await pool.query('DROP SCHEMA IF EXISTS qa_csa_lease CASCADE;DROP SCHEMA IF EXISTS qa_native_lease CASCADE');await pool.end();}
 });
+
+test('payout policies only gate new launches, preserving open and active sessions',async()=>{
+ const original=async()=>Response.json({ok:true});
+ const handle=withActivePlayRenewal(original,{blocked:game=>game==='limited'});
+ const request=(action,game_id)=>new Request('https://test/api/csa/play-session',{
+  method:'POST',headers:{cookie:'sw_session='+hash,'content-type':'application/json'},body:JSON.stringify({action,game_id})});
+ assert.equal((await handle(request('create','limited'))).status,409);
+ assert.equal((await handle(request('create','allowed'))).status,200);
+ for(const action of ['open','heartbeat','end'])assert.equal((await handle(request(action,'limited'))).status,200);
+});

@@ -25,7 +25,7 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
   await client.query('BEGIN READ ONLY');await client.query("SET LOCAL statement_timeout='2000ms'");
   // Keep the canonical Player join ahead of transfer validation; independent
   // amount/recipient estimates otherwise create a repeated full-user loop.
-  await client.query('SET LOCAL join_collapse_limit=1');
+  await client.query('SET LOCAL jit=off; SET LOCAL join_collapse_limit=1');
   const query=order==='recent'?WINNERS_SQL.replace(
     'ORDER BY sum(c.amount_minor) DESC,max(c.created_at) DESC,c.game_id',
     'ORDER BY max(c.created_at) DESC,sum(c.amount_minor) DESC,c.game_id'
@@ -47,9 +47,9 @@ export function createWinnersReader({pool,env=process.env,now=Date.now}){
   const period=url.searchParams.get('period')||'month',order=url.searchParams.get('order')||'biggest',timestamp=request.headers.get('x-sw-winners-time')||'',offered=request.headers.get('x-sw-winners-proof')||'',secret=env.CSA_SECRET;
   if(request.method!=='GET'||!['day','month'].includes(period)||!['biggest','recent'].includes(order)||
   [...url.searchParams.keys()].some(k=>!['period','order'].includes(k)||url.searchParams.getAll(k).length>1)||!secret||!env.CSA_KEY_ID||!/^\d{10,12}$/.test(timestamp)||Math.abs(now()/1000-Number(timestamp))>30||!/^[a-f0-9]{64}$/.test(offered)||!timingSafeEqual(Buffer.from(winnersProof(secret,timestamp,url.pathname+url.search)),Buffer.from(offered)))return json({error:'NOT_FOUND'},404);
-  const cacheKey=period+':'+order;let entry=cache.get(cacheKey);
-  if(!entry||entry.until<=now()){
-   entry={until:Infinity,promise:null};entry.promise=readWinners(pool,{accountId:env.CSA_KEY_ID,period,order,now:now()}).then(value=>{entry.until=now()+15000;return value;},error=>{if(cache.get(cacheKey)===entry)cache.delete(cacheKey);throw error;});cache.set(cacheKey,entry);
+  const cacheKey=period+':'+order;const since=+periodStart(period,now());let entry=cache.get(cacheKey);
+  if(!entry||entry.since!==since||entry.until<=now()){
+   entry={since,until:Infinity,promise:null};entry.promise=readWinners(pool,{accountId:env.CSA_KEY_ID,period,order,now:now()}).then(value=>{entry.until=now()+15000;return value;},error=>{if(cache.get(cacheKey)===entry)cache.delete(cacheKey);throw error;});cache.set(cacheKey,entry);
   }
   try{return json(await entry.promise);}catch{return json({error:'WINNERS_UNAVAILABLE'},503);}
  };

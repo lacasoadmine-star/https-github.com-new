@@ -1,3 +1,4 @@
+import {dailyCashback,readOperations,writeOperation,sendPost} from './owner-operations.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {readBody} from './contract.mjs';
 import {promotionTelegramDefaults} from './promotion-control.mjs';
@@ -9,7 +10,7 @@ const json=(v,status=200)=>Response.json(v,{status,headers:{'cache-control':'pri
 const origins=new Set(['https://agentsystem.superwinn.net','https://agent.superwinn.net','https://superwin-agent.apdiy61.workers.dev']);
 export const CONTROL_CENTER_PATH='/api/control-center';
 const tier=`coalesce((SELECT a.details->>'value' FROM sw_rebuild.audit a WHERE a.target=u.id AND a.event='owner_access_change' AND a.details->>'action'='tier' ORDER BY a.id DESC LIMIT 1),to_jsonb(u)->>'tier','agent')`;
-export function createControlCenter({pool,env=process.env,now=Date.now,onError=()=>{}}){return async request=>{
+export function createControlCenter({pool,env=process.env,now=Date.now,fetcher=fetch,refreshLimits=()=>{},onError=()=>{}}){return async request=>{
  const url=new URL(request.url);if(url.pathname!==CONTROL_CENTER_PATH)return null;let c;
  try{
   if(!['GET','POST'].includes(request.method))fail('METHOD_NOT_ALLOWED',405);
@@ -23,8 +24,19 @@ export function createControlCenter({pool,env=process.env,now=Date.now,onError=(
    if(!owner)fail('OWNER_ONLY',403);
    if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['operation','action','value','amount','category','description','key','channel','group','percentage'].includes(k))||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(body.key||''))fail('INVALID_CONTROL_REQUEST');
    const fingerprint=hash(JSON.stringify(body));await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['owner-console:'+actor.id+':'+body.key]);
-   const prior=(await c.query("SELECT details FROM sw_rebuild.audit WHERE actor=$1 AND event IN('owner_service_control','owner_recorded_expense','owner_service_telegram','owner_profit_policy') AND details->>'key'=$2",[actor.id,body.key])).rows[0];
-   if(prior){if(prior.details.fingerprint!==fingerprint)fail('REQUEST_KEY_CONFLICT',409);await c.query('COMMIT');return json({ok:true,replayed:true});}
+   const prior=(await c.query("SELECT details FROM sw_rebuild.audit WHERE actor=$1 AND event IN('owner_service_control','owner_recorded_expense','owner_service_telegram','owner_profit_policy','owner_reserve','owner_telegram_post','owner_launch_limits') AND details->>'key'=$2",[actor.id,body.key])).rows[0];
+   if(prior){if(prior.details.fingerprint!==fingerprint)fail('REQUEST_KEY_CONFLICT',409);if(body.operation==='post'){
+    const result=(await c.query("SELECT details->>'status' status FROM sw_rebuild.audit WHERE actor=$1 AND event='owner_telegram_result' AND details->>'key'=$2",[actor.id,body.key])).rows[0];
+    await c.query('COMMIT');return json({ok:result?.status==='Sent',replayed:true,status:result?.status||'Unknown'});
+   }
+   await c.query('COMMIT');return json({ok:true,replayed:true});}
+   if(['limits','reserve','post'].includes(body.operation)){
+    const post=await writeOperation(c,actor.id,body,env,fingerprint);
+    await c.query('COMMIT');c.release();c=null;
+    if(post)return json(await sendPost(pool,env,actor.id,body,post,fetcher));
+    if(body.operation==='limits')refreshLimits();
+    return json({ok:true,replayed:false});
+   }
    if(body.operation==='control'){
     if(!['self_deposit_player','self_deposit_agent','daily_promotions'].includes(body.action)||typeof body.value!=='boolean')fail('INVALID_CONTROL_REQUEST');
     await c.query("INSERT INTO sw_rebuild.audit(actor,event,target,details) VALUES($1,'owner_service_control',$1,$2::jsonb)",[actor.id,JSON.stringify({action:body.action,value:body.value,key:body.key,fingerprint})]);
@@ -40,6 +52,12 @@ export function createControlCenter({pool,env=process.env,now=Date.now,onError=(
     await c.query("INSERT INTO sw_rebuild.audit(actor,event,target,details) VALUES($1,'owner_recorded_expense',$1,$2::jsonb)",[actor.id,JSON.stringify({id:randomUUID(),amount_minor:amount,category:body.category,description:body.description.trim(),key:body.key,fingerprint,source:'owner_entered_accounting',moves_wallet:false})]);
    }else fail('INVALID_CONTROL_REQUEST');
    await c.query('COMMIT');return json({ok:true,replayed:false});
+  }
+  if(['operations','cashback'].includes(url.searchParams.get('section'))){
+   if(!owner)fail('OWNER_ONLY',403);
+   await c.query('SET LOCAL jit=off');
+   const result=url.searchParams.get('section')==='cashback'?await dailyCashback(c,env.CSA_KEY_ID,now()):await readOperations(c,env,now());
+   await c.query('COMMIT');return json(result);
   }
   const end=url.searchParams.get('to')||new Date(now()).toISOString(),start=url.searchParams.get('from')||new Date(now()-30*86400000).toISOString(),after=url.searchParams.get('after')||'0',q=url.searchParams.get('q')||'';
   if(!Number.isFinite(Date.parse(start))||!Number.isFinite(Date.parse(end))||Date.parse(start)>Date.parse(end)||!/^\d{1,20}$/.test(after)||q.length>80)fail('INVALID_FILTER');
@@ -86,7 +104,7 @@ export function createControlCenter({pool,env=process.env,now=Date.now,onError=(
    const saved=(await c.query("SELECT DISTINCT ON(details->>'action') details->>'action' action,(details->>'value')::boolean value FROM sw_rebuild.audit WHERE event='owner_service_control' ORDER BY details->>'action',id DESC")).rows;
    telegram=(await c.query("SELECT details->>'channel' channel,details->>'group' \"group\" FROM sw_rebuild.audit WHERE event='owner_service_telegram' ORDER BY id DESC LIMIT 1")).rows[0]||promotionTelegramDefaults(env);
    controls={self_deposit_player:true,self_deposit_agent:true,daily_promotions:true,...Object.fromEntries(saved.map(v=>[v.action,v.value]))};
-   activity=(await c.query("SELECT r.id,r.purpose,r.amount::text amount_minor,r.reference,r.status,r.created_at,r.credited_at,u.public_id::text,u.username FROM sw_self_deposit.requests r JOIN sw_rebuild.users u ON u.id=r.user_id ORDER BY r.created_at DESC LIMIT 100")).rows;
+   activity=(await c.query("SELECT r.id,r.transfer_id transaction_id,CASE WHEN r.purpose='player' AND r.status='credited' THEN 'Auto-Credited' END display_status,r.purpose,r.amount::text amount_minor,r.reference,r.status,r.created_at,r.credited_at,u.public_id::text,u.username FROM sw_self_deposit.requests r JOIN sw_rebuild.users u ON u.id=r.user_id ORDER BY r.created_at DESC LIMIT 100")).rows;
   }
   const more=accounts.length>100,rows=accounts.slice(0,100);await c.query('COMMIT');return json({actor:{...actor},owner,currency:'ETB',from:start,to:end,accounts:rows,next:more?rows.at(-1).public_id:null,commissions:commission,profit,controls,activity,expenses,telegram,overview,treasury,time_zone:'Africa/Addis_Ababa'});
  }catch(e){if(c)await c.query('ROLLBACK').catch(()=>{});if(!e.status)onError({event:'control_center_failed',code:/^[A-Z0-9]{5}$/.test(e.code||'')?e.code:'INTERNAL_ERROR'});return json({error:e.status?e.code:'MANAGEMENT_UNAVAILABLE'},e.status||503);}finally{c?.release();}

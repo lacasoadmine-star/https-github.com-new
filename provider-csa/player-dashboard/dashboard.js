@@ -51,7 +51,7 @@
   ];
   // Clipboard access only follows a deliberate tap. Server verification remains authoritative.
   const smsField='.nextwin-sms-deposit textarea[name=sms]';
-  const receiptPattern=/https:\/\/(?:transactioninfo|apps)\.ethiotelecom\.et\/receipt\/[a-z0-9]{6,40}\b|\b(?:transaction\s*(?:number|no\.?|id)|reference|ref\.?|receipt\s*(?:number|no\.?))\s*(?:is\s+)?[:#-]?\s*[a-z0-9]{6,40}\b/i;
+  const receiptPattern=/https:\/\/(?:transactioninfo|apps)\.ethiotelecom\.et\/receipt\/[a-z0-9]{6,40}\b|\b(?:transaction\s*(?:number|no\.?|id)|reference(?:\s*(?:number|no\.?|id))?|ref\b\.?|receipt\s*(?:number|no\.?))\s*(?:is\s+)?[:#-]?\s*[a-z0-9]{6,40}\b/i;
   function validReceipt(value){
     return value.length<=4000 && receiptPattern.test(value) &&
       !/https?:\/\/(?!transactioninfo\.ethiotelecom\.et\/receipt\/|apps\.ethiotelecom\.et\/receipt\/)/i.test(value);
@@ -336,9 +336,10 @@
       if(amount)amount.placeholder='100 – 1,000,000';
     }
     const payment=one('.payment-page:has(> .payment-choice)');
-    if(payment&&!one('.sw-payment-title',payment)){
+    if(payment){
+      if(!one('.sw-payment-title',payment))
       one('h1',payment)?.after(block('div','sw-payment-title','<strong>Choose a payment method</strong>'));
-      for(const choice of all('button.payment-choice',payment))choice.prepend(block('span','sw-choice-icon',svg('wallet')));
+      for(const choice of all('button.payment-choice:not(:has(.sw-choice-icon))',payment))choice.prepend(block('span','sw-choice-icon',svg('wallet')));
     }
     const support=one('.sw-support-footer');
     if(support && !one('.sw-contacts',support))footer(support);

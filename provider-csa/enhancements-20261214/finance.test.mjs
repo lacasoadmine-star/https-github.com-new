@@ -109,6 +109,51 @@ test('official receipt verification, concurrent canonical credit, replay, rollba
   assert.equal(view.data.treasury.projected_owner_share_minor,'0');
   assert.equal(await balance('owner'),'1000');
  });
+ await t.test('SMS variants and links resolve one unique reference',()=>{
+   for(const receipt of ['Transaction number is Abc12345.','Ref: ABC12345','Ref 099999948 https://transactioninfo.ethiotelecom.et/receipt/abc12345','Reference number: ABC12345'])
+    assert.equal(selfDepositInput({...body(),receipt}).reference,'ABC12345');
+   for(const receipt of ['Ref 099999948','Ref 0999999482','Transaction ID AA121212 Ref: BB121212','https://transactioninfo.ethiotelecom.et/receipt/abc12345 Ref: OTHER999'])
+    assert.throws(()=>selfDepositInput({...body(),receipt}));
+ });
+ await t.test('Owner operations use immutable transfer IDs, single reserve debits and a durable Telegram claim',async()=>{
+   await pool.query(`CREATE SCHEMA sw_csa;
+     CREATE TABLE sw_csa.transactions(account_id text,transaction_id text,original_transaction_id text,transfer_id text,player_id text,user_id text,game_id text,currency text,result_status text,amount_minor bigint,rollback boolean,created_at timestamptz);
+     INSERT INTO sw_csa.transactions VALUES('a','bet',null,'test-bet','alias','player','jet','ETB','OK',1000,false,now()),('a','win',null,'test-win','alias','player','jet','ETB','OK',900,false,now());
+     INSERT INTO sw_rebuild.transfers(id,sender,recipient,kind,amount) VALUES('test-bet','player','house','bet',1000),('test-win','house','player','win',900);
+     CREATE SCHEMA sw_support;CREATE TABLE sw_support.verified_rounds(user_id text,account_id text,confirmed boolean,voided boolean,bet_minor bigint,win_minor bigint,ended_at timestamptz);
+     INSERT INTO sw_support.verified_rounds VALUES('a','a',true,false,10015,0,now()-interval '1 day'),('b','a',true,false,10000,1,now()-interval '1 day'),('c','a',true,false,5000,0,now()-interval '1 day');
+     ALTER TABLE sw_rebuild.withdrawals ADD COLUMN created_at timestamptz;
+     INSERT INTO sw_rebuild.withdrawals VALUES('test','c','paid',now()-interval '1 day');
+     CREATE TABLE sw_support.round_jobs(user_id text,account_id text,status text,unconfirmed_count integer,day date);
+     INSERT INTO sw_support.round_jobs SELECT user_id,'a','DONE',0,(ended_at AT TIME ZONE 'Africa/Addis_Ababa')::date FROM sw_support.verified_rounds;
+     CREATE TABLE sw_support.cashback_policy(rate_bps integer,activated_at timestamptz);
+     INSERT INTO sw_support.cashback_policy VALUES(500,now());
+     CREATE TABLE sw_support.cashback_awards(user_id text,account_id text,day date,transfer_id text);`);
+   let sent=0;
+   const handle=createControlCenter({pool,env:{CSA_KEY_ID:'a',TELEGRAM_BOT_TOKEN:'fixture'},fetcher:async(url,opts)=>{
+    assert.equal(JSON.parse(opts.body).chat_id,'@testchannel');sent++;return Response.json({ok:true,result:{message_id:1}});
+   }});
+   async function ops(b,who='owner',section='operations'){
+    const r=await handle(new Request('https://fixture/api/control-center?section='+section,{method:b?'POST':'GET',headers:{cookie:'sw_session='+tokens[who],origin:'https://agentsystem.superwinn.net','content-type':'application/json'},body:b?JSON.stringify(b):undefined}));
+    return {status:r.status,...await r.json()};
+   }
+   const add={key:randomUUID(),operation:'reserve',amount:'1.25',value:true};
+   assert.equal((await ops(null,'agent')).status,403);
+   assert.equal((await ops(add,'agent')).status,403);
+   assert.equal((await ops({...add,amount:'200'})).status,409);
+   const results=await Promise.all([ops(add),ops(add)]);
+   assert(results.every(v=>v.ok));assert.equal(await balance('owner'),'875');assert.equal(await balance('house'),'125');
+   assert.equal((await ops({...add,amount:'1.30'})).status,409);
+   const policy={key:randomUUID(),operation:'limits',percentage:90,amount:99,value:true};
+   assert.equal((await ops({...policy,amount:101})).status,400);
+   assert.equal((await ops(policy)).ok,true);
+   const view=await ops();assert.equal(view.paused,1,JSON.stringify(view));assert.equal(view.games[0].day_wins,'900');
+   const cashback=await ops(null,'owner','cashback');assert.equal(cashback.due,'500',JSON.stringify(cashback));assert.equal(cashback.eligible,1);
+   assert.equal((await ops({key:randomUUID(),operation:'telegram',channel:'@testchannel',group:''})).ok,true);
+   const post={operation:'post',description:'fixture',key:randomUUID(),action:'channel',value:'@testchannel'};
+   assert.equal((await ops({...post,value:'@others'})).status,400);
+   assert.equal((await ops(post)).status,'Sent');assert.equal((await ops(post)).replayed,true);assert.equal(sent,1);
+ });
  assert(errors.every(e=>!JSON.stringify(e).includes('local-test-key')));
  }finally{await db.close();}
 });

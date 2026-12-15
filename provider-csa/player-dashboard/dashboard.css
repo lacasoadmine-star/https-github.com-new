@@ -241,3 +241,5 @@ html[data-sw-dashboard] #root#root#root#root .nextwin-sms-deposit button.sms-pas
  html[data-sw-dashboard] #root#root#root#root .player-header:has(.header-actions button:nth-child(3)){height:auto!important;flex-wrap:wrap!important;row-gap:0!important}
  html[data-sw-dashboard] #root#root#root#root .player-header:has(.header-actions button:nth-child(3)) .header-actions{flex-wrap:wrap!important;max-width:100%!important;justify-content:flex-end}
 }
+html[data-sw-dashboard] #root#root#root#root .payment-page:not(:has(> .payment-choice)) .sw-payment-title{display:none!important}
+html[data-sw-dashboard] #root#root#root#root .nextwin-sms-deposit textarea::placeholder{color:#637080;font-weight:400}

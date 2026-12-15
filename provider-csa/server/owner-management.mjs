@@ -70,6 +70,7 @@ export function createOwnerManagement({pool,env=process.env,now=Date.now,onError
       ORDER BY a.id DESC LIMIT 1),nullif(to_jsonb(u)->>'tier',''),'agent')`;
     const page = await c.query(`SELECT u.id,u.public_id::text,u.username,u.name,u.role,u.status,u.created_at,
       u.address,u.phone,u.country,u.parent_id,w.balance::text,
+      coalesce(f.capacity,0)::text credit_capacity,coalesce(f.outstanding,0)::text credit_outstanding,
       jsonb_build_object('address',p.value->>'address','city',p.value->>'city','mode',p.value->>'mode',
         'epos_enabled',p.value->'epos_enabled') payment,
       CASE WHEN u.role='agent' THEN ${effectiveTier} ELSE u.role END tier,
@@ -78,6 +79,7 @@ export function createOwnerManagement({pool,env=process.env,now=Date.now,onError
         AND child.role IN('agent','cashier','player')) has_children
       FROM sw_rebuild.users u
       LEFT JOIN sw_rebuild.wallets w ON w.id=u.id
+      LEFT JOIN sw_rebuild.credit_facilities f ON f.user_id=u.id
       LEFT JOIN sw_rebuild.agent_payment_settings p ON p.user_id=u.id
       LEFT JOIN sw_rebuild.users parent ON parent.id=u.parent_id
       LEFT JOIN sw_bt.staff bt ON bt.user_id=u.id
@@ -130,6 +132,11 @@ export function createOwnerManagement({pool,env=process.env,now=Date.now,onError
     const deposits=(await c.query(`SELECT t.id,t.amount::text,t.created_at,t.notes,r.public_id::text player_external_id,r.username player_username,r.id user_id,a.username agent_username,a.address,p.value->>'address' payment_address
      FROM sw_rebuild.transfers t JOIN sw_rebuild.users r ON r.id=t.recipient JOIN sw_rebuild.users a ON a.id=t.sender LEFT JOIN sw_rebuild.agent_payment_settings p ON p.user_id=a.id
      WHERE t.kind='agent_transfer' AND t.actor=t.sender AND r.role='player' AND ($1='' OR r.id=$1 OR a.id=$1) ORDER BY t.created_at DESC,t.id DESC LIMIT 500`,[uid])).rows;
+    const automatic=(await c.query(`SELECT t.id,t.id transaction_id,substr(t.id,14) request_id,t.amount::text,t.created_at,t.created_at processed_at,t.notes,
+      r.public_id::text player_external_id,r.username player_username,r.id user_id,'telebirr' method,'Telebirr' payment_method,
+      'completed' status,'Auto-Credited' display_status,'Auto-Credited' operated_by,'ETB' currency
+      FROM sw_rebuild.transfers t JOIN sw_rebuild.users r ON r.id=t.recipient WHERE t.kind='telebirr_deposit'
+      AND t.id LIKE 'self-deposit:%' AND r.role='player' AND ($1='' OR r.id=$1) ORDER BY t.created_at DESC,t.id DESC LIMIT 500`,[uid])).rows;
     const bankDeposits=(await c.query(`SELECT d.id,d.user_id,d.amount::text,d.status,d.review_state,d.created_at,d.verified_at processed_at,
       u.public_id::text player_external_id,u.username player_username,r.bank,operator.username operated_by,r.transfer_id transaction_id
       FROM sw_rebuild.deposits d JOIN sw_rebuild.users u ON u.id=d.user_id LEFT JOIN sw_bt.deposit_reviews r ON r.deposit_id=d.id LEFT JOIN sw_rebuild.users operator ON operator.id=r.reviewed_by
@@ -139,7 +146,7 @@ export function createOwnerManagement({pool,env=process.env,now=Date.now,onError
      FROM sw_rebuild.withdrawals w JOIN sw_rebuild.users r ON r.id=w.user_id LEFT JOIN sw_rebuild.transfers t ON t.id='agent-payout:'||w.id::text
      LEFT JOIN sw_rebuild.users operator ON operator.id=w.paid_by LEFT JOIN sw_rebuild.users issuer ON issuer.id=w.agent_id LEFT JOIN sw_rebuild.agent_payment_settings p ON p.user_id=issuer.id
      WHERE ($1='' OR w.user_id=$1 OR w.agent_id=$1 OR w.paid_by=$1) ORDER BY w.created_at DESC,w.id DESC LIMIT 500`,[uid])).rows;
-    result={currency:'ETB',limit:500,deposits:[...deposits.map(r=>({...r,transaction_id:r.id,request_id:r.id,method:'agent',payment_method:'EPOS',status:'completed',operated_by:r.agent_username,address:r.payment_address||r.address,currency:'ETB'})),...bankDeposits.map(r=>({...r,request_id:r.id,transaction_id:r.transaction_id||'—',method:r.bank||'bank',payment_method:r.bank==='cbebirr'?'CBE Birr':r.bank==='telebirr'?'Telebirr':'Bank',status:r.review_state==='REJECTED'?'rejected':r.status==='verified'?'completed':r.status,currency:'ETB'}))].sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,500),withdrawals:withdrawals.map(r=>({...r,request_id:r.id,transaction_id:r.transaction_id||'—',payment_method:r.method==='agent'?'EPOS':r.method,address:r.payment_address||r.address,currency:'ETB'}))};
+    result={currency:'ETB',limit:500,deposits:[...automatic,...deposits.map(r=>({...r,transaction_id:r.id,request_id:r.id,method:'agent',payment_method:'EPOS',status:'completed',operated_by:r.agent_username,address:r.payment_address||r.address,currency:'ETB'})),...bankDeposits.map(r=>({...r,request_id:r.id,transaction_id:r.transaction_id||'—',method:r.bank||'bank',payment_method:r.bank==='cbebirr'?'CBE Birr':r.bank==='telebirr'?'Telebirr':'Bank',status:r.review_state==='REJECTED'?'rejected':r.status==='verified'?'completed':r.status,currency:'ETB'}))].sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at)).slice(0,500),withdrawals:withdrawals.map(r=>({...r,request_id:r.id,transaction_id:r.transaction_id||'—',payment_method:r.method==='agent'?'EPOS':r.method,address:r.payment_address||r.address,currency:'ETB'}))};
    }else{
     const after=url.searchParams.get('after')||'9223372036854775807';if(!/^\d{1,19}$/.test(after))fail('INVALID_CURSOR');
     const rows=(await c.query(`SELECT a.id::text,a.event,a.target,a.created_at,u.username actor_username,t.username target_username,

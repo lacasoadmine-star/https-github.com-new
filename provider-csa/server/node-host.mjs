@@ -20,6 +20,7 @@ import {createAgentCreation} from './agent-creation.mjs';
 import {createSelfDeposits,installSelfDeposits} from './self-deposit.mjs';
 import{createPromotionControl}from'./promotion-control.mjs';
 import {createManagementFinance} from './management-finance.mjs';
+import {checkReports,launchMonitor} from './owner-operations.mjs';
 import {createControlCenter} from './control-center.mjs';
 import {createWalletActivity, readCashbackReadiness} from './wallet-activity.mjs';
 import {CALLBACK_PATH} from './contract.mjs';
@@ -48,7 +49,12 @@ const selfDeposits=createSelfDeposits({pool:paymentPool,onError:event=>console.e
 const promotionControl=createPromotionControl({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
 const managementFinance=createManagementFinance({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const walletActivity=createWalletActivity({pool:fundingPool});
-const controlCenter=createControlCenter({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const monitor=launchMonitor(fundingPool,process.env.CSA_KEY_ID);
+const refreshLimits=()=>void monitor.refresh().catch(()=>console.warn('Owner game limit refresh unavailable'));
+const limitTimer=setInterval(refreshLimits,30000);
+limitTimer.unref();
+refreshLimits();
+const controlCenter=createControlCenter({pool:fundingPool,refreshLimits,onError:event=>console.error(JSON.stringify(event))});
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const retiredPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:400,idleTimeoutMillis:10000});
@@ -76,7 +82,7 @@ const admit=createPlaySessionAdmission({
  connectionString:process.env.DATABASE_URL,observe:playTiming.observe,
  rejected:action=>{playRejected[action]++;},
 });
-const playSession=withActivePlayRenewal(request=>app.fetch(request),{pool:sessionScopePool,accountId:process.env.CSA_KEY_ID,admit});
+const playSession=withActivePlayRenewal(request=>app.fetch(request),{pool:sessionScopePool,accountId:process.env.CSA_KEY_ID,admit,blocked:monitor.blocked});
 const retiredCounts={balance:0,debit:0,credit:0};
 let joinedMovements=0;
 const callbackTiming=createWalletCallbackTiming();
@@ -111,6 +117,7 @@ const cashbackAudit=setTimeout(async()=>{
  console.info(JSON.stringify({event:'cashback_settlement_readiness',available:Boolean(evidence),...evidence}));
 },2500);
 cashbackAudit.unref();
+setTimeout(()=>void checkReports(fundingPool,process.env),15000).unref();
 // Prepare only an additive online index. Operator activation waits until the
 // compatible replicas and matching per-game browser receipts are live.
 void prepareMultiGameIndex(createPool);

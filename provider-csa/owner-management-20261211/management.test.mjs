@@ -6,6 +6,7 @@ test('Owner management uses real PostgreSQL with unchanged canonical money and u
  await p.query(`CREATE SCHEMA sw_rebuild;CREATE SCHEMA sw_csa;CREATE SCHEMA sw_bt;
  CREATE TABLE sw_rebuild.users(id text PRIMARY KEY,public_id bigint UNIQUE,username text,name text,role text,status text,parent_id text,address text,phone text,country text,created_at timestamptz DEFAULT now());
  CREATE TABLE sw_rebuild.sessions(token text PRIMARY KEY,user_id text,expires bigint);
+ CREATE TABLE sw_rebuild.credit_facilities(user_id text PRIMARY KEY,capacity bigint,outstanding bigint);
  CREATE TABLE sw_rebuild.wallets(id text PRIMARY KEY,balance bigint);
  CREATE TABLE sw_rebuild.agent_payment_settings(user_id text PRIMARY KEY,value jsonb);
  CREATE TABLE sw_rebuild.audit(id bigserial PRIMARY KEY,actor text,event text,target text,details jsonb,created_at timestamptz DEFAULT now());
@@ -60,6 +61,15 @@ test('Owner management uses real PostgreSQL with unchanged canonical money and u
   const summary=await call('summary?period=all');assert.equal(summary.data.payment_totals.deposit_amount,'63100');assert.equal(summary.data.payment_totals.withdrawal_amount,'250');
   for(const path of ['transactions?size=999','performance?scope=owner','transactions?from=invalid','payment-records?filters=[]','transactions?page=0','performance?from=2026-12-12&to=2026-12-01'])assert.equal((await call(path)).status,400,path);
   assert.equal(await finance(),snapshot);
+ });
+ await t.test('one posted automatic player credit appears in both Owner views and payment history',async()=>{
+  await p.query("INSERT INTO sw_rebuild.transfers(id,sender,recipient,actor,amount,kind) VALUES('self-deposit:fixture','external-clearing','player','player',12345,'telebirr_deposit')");
+  for(const path of ['transactions?q=self-deposit','payment-records?type=deposit&q=self-deposit','payment-history']){
+   const data=(await call(path)).data;
+   const rows=(data.rows||data.deposits).filter(r=>r.transaction_id==='self-deposit:fixture');
+   assert.equal(rows.length,1);assert.equal(rows[0].display_status,'Auto-Credited');
+   assert.equal(rows[0].amount,'12345');assert(rows[0].created_at);assert(rows[0].player_external_id);
+  }
  });
  assert.deepEqual(errors,[]);
  }finally{await db.close();}

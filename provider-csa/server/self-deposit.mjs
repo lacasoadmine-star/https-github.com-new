@@ -35,7 +35,13 @@ export function selfDepositInput(body){
  const receipt=body.receipt.trim(),urls=[...receipt.matchAll(/https?:\/\/[^\s<>]+/gi)].map(m=>m[0].replace(/[).,]+$/,''));
  let receiptUrl=null,reference='';
  for(const value of urls){let u;try{u=new URL(value);}catch{fail('INVALID_RECEIPT_LINK');}if(u.protocol!=='https:'||u.username||u.password||u.port||!['transactioninfo.ethiotelecom.et','apps.ethiotelecom.et'].includes(u.hostname))fail('OFFICIAL_TELEBIRR_RECEIPT_REQUIRED');const m=u.pathname.match(/^\/receipt\/([a-z0-9]{6,40})\/?$/i);if(!m)fail('INVALID_RECEIPT_LINK');if(reference&&reference!==m[1].toUpperCase())fail('MULTIPLE_RECEIPTS');reference=m[1].toUpperCase();receiptUrl=u.href;}
- if(!reference){const m=receipt.match(/\b(?:transaction\s*(?:number|no\.?|id)|reference|ref\.?|receipt\s*(?:number|no\.?))\s*[:#-]?\s*([a-z0-9]{6,40})\b/i);if(!m)fail('TRANSACTION_NUMBER_REQUIRED');reference=m[1].toUpperCase();}
+ for(const m of receipt.replace(/https?:\/\/[^\s<>]+/gi," ").matchAll(/\b(?:transaction\s*(?:number|no\.?|id)|reference(?:\s*(?:number|no\.?|id))?|ref\b\.?|receipt\s*(?:number|no\.?))\s*(?:is\s+)?[:#-]?\s*([a-z0-9]{6,40})\b/gi)){
+  const id=m[1].toUpperCase();
+  if(id==='099999948'||id===SELF_DEPOSIT_ACCOUNT)continue;
+  if(reference&&reference!==id)fail('MULTIPLE_RECEIPTS');
+  reference=id;
+ }
+ if(!reference||reference==='099999948'||reference===SELF_DEPOSIT_ACCOUNT)fail('TRANSACTION_NUMBER_REQUIRED');
  return{key:body.key.toLowerCase(),purpose:body.purpose,amount,receipt,receiptUrl,reference};
 }
 async function identity(c,request,now){
@@ -65,6 +71,7 @@ function verificationRejection(status, payload) {
 }
 
 export function createSelfDeposits({pool,env=process.env,fetcher=fetch,now=Date.now,onError=()=>{}}){
+ const checkKey=env.SW_SELF_DEPOSIT_CHECK_KEY||env.CHECK_ET_API_KEY;
  const active=new Map();
  async function transaction(work){const c=await pool.connect();try{await c.query('BEGIN');await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='4000ms'; SET LOCAL lock_timeout='1500ms'");const result=await work(c);await c.query('COMMIT');return result;}catch(e){await c.query('ROLLBACK').catch(()=>{});throw e;}finally{c.release();}}
  async function state(c,u,purpose){
@@ -78,7 +85,7 @@ export function createSelfDeposits({pool,env=process.env,fetcher=fetch,now=Date.
    LEFT JOIN sw_self_deposit.rejections x ON x.request_id=r.id
    WHERE r.user_id=$1 AND r.purpose=$2 ORDER BY r.created_at DESC,r.id DESC LIMIT 30
   `,[u.id,purpose])).rows;
-  return{purpose,currency:'ETB',account:SELF_DEPOSIT_ACCOUNT,name:'Superwin',...limit,available:Boolean(env.SW_SELF_DEPOSIT_CHECK_KEY),history};
+  return{purpose,currency:'ETB',account:SELF_DEPOSIT_ACCOUNT,name:'Superwin',...limit,available:Boolean(checkKey),history};
  }
  async function receipt(c,row,replayed){const w=(await c.query('SELECT balance::text FROM sw_rebuild.wallets WHERE id=$1',[row.user_id])).rows[0];return{ok:true,status:'credited',id:row.id,currency:'ETB',amount_minor:String(row.amount),balance_minor:w.balance,transfer_id:row.transfer_id,replayed};}
  async function readRejection(c,id) {
@@ -107,7 +114,7 @@ export function createSelfDeposits({pool,env=process.env,fetcher=fetch,now=Date.
     const u=await identity(c,request,now),purpose=selfDepositPurpose(u);
     if(invalid){if(invalid.status)throw invalid;fail('INVALID_DEPOSIT_REQUEST');}
     if(purpose!==input.purpose)fail('SELF_DEPOSIT_NOT_ALLOWED',403);
-    if(!env.SW_SELF_DEPOSIT_CHECK_KEY)fail('VERIFICATION_UNAVAILABLE',503);
+    if(!checkKey)fail('VERIFICATION_UNAVAILABLE',503);
     const fingerprint=sha(JSON.stringify([input.purpose,String(input.amount),input.reference,input.receipt]));
     const setting=(await c.query("SELECT details->>'value' value FROM sw_rebuild.audit WHERE event='owner_service_control' AND details->>'action'=$1 ORDER BY id DESC LIMIT 1",['self_deposit_'+input.purpose])).rows[0];if(setting?.value==='false')fail('DEPOSIT_TEMPORARILY_UNAVAILABLE',403);
     await c.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['self-deposit:'+u.id+':'+input.key]);
@@ -135,7 +142,7 @@ export function createSelfDeposits({pool,env=process.env,fetcher=fetch,now=Date.
     });
     const providerKey='superwin-self-'+row.id;
     const body={bank:'telebirr',transaction_number:input.reference,account_number:swPaymentPhone(SELF_DEPOSIT_ACCOUNT),expected_amount:Number(input.amount)/100,require_receiver_match:true,client_request_id:providerKey,...(input.receiptUrl?{receipt_url:input.receiptUrl}:{receipt_text:input.receipt})};
-    let response;try{response=await fetcher('https://api.check.et/api/v1/verify',{method:'POST',headers:{authorization:'Bearer '+env.SW_SELF_DEPOSIT_CHECK_KEY,'content-type':'application/json','idempotency-key':providerKey},body:JSON.stringify(body),signal:AbortSignal.timeout(12000)});}catch{fail('PAYMENT_NOT_CONFIRMED_RETRY_SAME_REQUEST',503);}
+    let response;try{response=await fetcher('https://api.check.et/api/v1/verify',{method:'POST',headers:{authorization:'Bearer '+checkKey,'content-type':'application/json','idempotency-key':providerKey},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(12000)});}catch{fail('PAYMENT_NOT_CONFIRMED_RETRY_SAME_REQUEST',503);}
     if(response.status===429){await response.body?.cancel();fail('VERIFICATION_BUSY_RETRY_SAME_REQUEST',503);}
     const raw=await response.text();if(raw.length>131072)fail('PAYMENT_NOT_CONFIRMED',503);let payload;try{payload=JSON.parse(raw);}catch{fail('PAYMENT_NOT_CONFIRMED',503);}
     if(response.status!==200){
