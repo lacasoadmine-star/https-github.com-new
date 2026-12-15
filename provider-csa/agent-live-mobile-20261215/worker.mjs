@@ -1,7 +1,7 @@
 import previous from '../video-parity-20261214/release/worker.mjs';
 import * as client from './client.mjs';
 import {css} from './style.mjs';
-const revision='agent-workspace-20261215-r3';
+const revision='agent-workspace-20261215-r4';
 function once(s,token,replacement){
  const i=s.indexOf(token);
  if(i<0||s.indexOf(token,i+token.length)!==-1)throw Error('Unexpected component boundary '+token.slice(0,32));
@@ -29,6 +29,7 @@ export function upgrade(s){
  app=once(app,"view=route.view;", "view=route.view==='agent-wallet-deposit'&&!creation.loading&&!['master_agent','super_agent'].includes(creation.data?.actor?.tier)?'agents':route.view;");
  app=once(app,"else if(view==='owner-overview')","else if(view==='agent-wallet-deposit')content=AWEl(AWLoading,{});\n  else if(view==='owner-overview')");
  app=once(app,"'data-agent-role':user.role","'data-agent-role':user.role,'data-workspace':"+JSON.stringify(revision)+",'data-page':view");
+ app=once(app,"ie('operations'),ie(owner?'owner/payment-history':'agent-payment-history')","SWOperationsRead('operations'),SWOperationsRead('agent-payment-history')");
  let directory=component(s,'AWAccounts');
  directory=once(directory,'AWEl(AWTable,{key:kind,',"AWEl(SWLiveAWTable,{key:kind,searchPlaceholder:players?'Username or Id':'Username Or Id',");
  directory=once(directory,"(!filters.status||row.status===filters.status)",`(players||((filters.deleted||!(row.deleted_at||row.status==='deleted'))&&
