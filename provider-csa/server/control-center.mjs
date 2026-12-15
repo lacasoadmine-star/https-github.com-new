@@ -53,6 +53,52 @@ export function createControlCenter({pool,env=process.env,now=Date.now,fetcher=f
    }else fail('INVALID_CONTROL_REQUEST');
    await c.query('COMMIT');return json({ok:true,replayed:false});
   }
+  // Bound the Owner cards to seven calendar days. Never read the full transfer
+  // history, permissions or member directory to calculate provider turnover.
+  if(url.searchParams.get('section')==='game-totals'){
+   if(request.method!=='GET')fail('METHOD_NOT_ALLOWED',405);
+   if(!owner)fail('OWNER_ONLY',403);
+   if(url.searchParams.size!==1)fail('INVALID_FILTER');
+   if(!env.CSA_KEY_ID)fail('PROVIDER_ACCOUNT_UNAVAILABLE',503);
+   const at=now(),start=Math.floor((at+10800000)/86400000)*86400000-10800000;
+   const params=[env.CSA_KEY_ID,new Date(start-6*86400000),new Date(at),new Date(start)];
+   await c.query('SET LOCAL jit=off');
+   const movements=(await c.query(`WITH corrections AS MATERIALIZED (
+     SELECT r.player_id,r.original_transaction_id
+     FROM sw_csa.transactions r
+     WHERE r.account_id=$1 AND r.rollback AND r.result_status='OK'
+      AND r.created_at >= $2 AND r.created_at <= $3
+    )
+    SELECT x.created_at >= $4 AS today,x.movement_type AS kind,sum(x.amount_minor)::text AS amount
+    FROM sw_csa.transactions x
+    WHERE x.account_id=$1 AND x.currency='ETB' AND x.result_status='OK' AND NOT x.rollback
+      AND x.transfer_id IS NOT NULL AND x.amount_minor>0 AND x.movement_type IN ('credit','debit')
+      AND x.created_at >= $2 AND x.created_at <= $3
+      AND NOT EXISTS(SELECT 1 FROM corrections r WHERE r.player_id=x.player_id AND r.original_transaction_id=x.transaction_id)
+    GROUP BY 1,2`,params)).rows;
+   const costs=(await c.query(`
+    SELECT earned_at >= $4 AS today,'commission' AS kind,sum(amount)::text AS amount
+     FROM sw_agent.commissions WHERE earned_at >= $2 AND earned_at <= $3 GROUP BY 1
+    UNION ALL
+    SELECT created_at >= $4,'cost',sum((details->>'amount_minor')::numeric)::text
+     FROM sw_rebuild.audit WHERE event='owner_recorded_expense' AND created_at >= $2 AND created_at <= $3 GROUP BY 1
+    UNION ALL
+    SELECT t.created_at >= $4,'cashback',sum(t.amount)::text
+     FROM sw_support.cashback_awards a JOIN sw_rebuild.transfers t ON t.id=a.transfer_id AND t.recipient=a.user_id
+     WHERE a.account_id=$1 AND t.created_at >= $2 AND t.created_at <= $3 GROUP BY 1`,params)).rows;
+   function totals(today){
+    const sum=(rows,kind)=>rows.reduce((n,r)=>n+(r.kind===kind&&(!today||r.today)?BigInt(r.amount):0n),0n);
+    const bets=sum(movements,'debit'),wins=sum(movements,'credit'),commission=sum(costs,'commission'),
+     expenses=sum(costs,'cost'),cashback=sum(costs,'cashback');
+    return {bets_minor:String(bets),wins_minor:String(wins),ggr_minor:String(bets-wins),
+     commission_minor:String(commission),recorded_costs_minor:String(expenses),cashback_minor:String(cashback),
+     net_after_recorded_costs_minor:String(bets-wins-expenses-commission-cashback)};
+   }
+   const daily=totals(true),weekly=totals(false);
+   await c.query('COMMIT');
+   return json({owner:true,actor:{id:actor.id,role:actor.role},currency:'ETB',moneyUnit:'MINOR',
+    day:new Date(start+10800000).toISOString().slice(0,10),as_of:new Date(at).toISOString(),daily,weekly});
+  }
   // Hourly ETB aggregates for the authenticated Owner. Never used on the play path.
   if(url.searchParams.get('section')==='game-hours'){
    if(request.method!=='GET')fail('METHOD_NOT_ALLOWED',405);
