@@ -94,3 +94,13 @@ test('never show a partial total, stale identity or unreadable amount',async()=>
  }
  assert.equal(await SWCentralFigures(owner,day,async()=>page,()=>false),null)
 })
+test('agent payment menu has no commission or credit mutation path',{skip:!process.env.AGENT_BUNDLE},()=>{
+ const code=upgrade(patchPublicBundle(readFileSync(process.env.AGENT_BUNDLE,'utf8')))
+ const start=code.indexOf('function SWOwnerPaymentView(')
+ assert.ok(start>0)
+ const locked=code.slice(start,code.indexOf('\n}',start))
+ assert.ok(locked.includes("disabled:true,className:'teal'"))
+ assert.doesNotMatch(locked,/\bie\(|onSubmit|onTransfer|fetch\(/)
+ for(const name of ['By Cash','Cashless','PaymentSource *','From Balance','From Credit','Transfer'])assert.ok(locked.includes(name))
+ assert.ok(code.includes("['pay-commission','give-credit'].includes(sheet.kind)&&AWEl(SWOwnerPaymentView"))
+})
