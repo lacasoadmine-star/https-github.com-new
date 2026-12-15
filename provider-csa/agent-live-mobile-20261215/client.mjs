@@ -32,15 +32,7 @@ export function SWAgentFrame({user,view,groups,wide,setWide,expanded,setExpanded
   el?.addEventListener('keydown',trap);return ()=>el?.removeEventListener('keydown',trap);
  },[mobile,wide]);
  // Preserve the existing review desk for authorized staff. The API is authoritative.
- const [reviews,checkReviews]=m.useState(()=>user.can_review===true||user.can_withdraw===true);
- const checked=m.useRef(false);
- m.useEffect(()=>{
-  if(reviews||checked.current||!(wide&&expanded.payments||popup?.key==='payments'))return;
-  checked.current=true;
-  ie('owner-payment-review').then(result=>{
-   if(Array.isArray(result?.deposits)||Array.isArray(result?.withdrawals))checkReviews(true)
-  }).catch(e=>{if(e.status!==403)checked.current=false})
- },[wide,expanded.payments,popup?.key,reviews]);
+ const reviews=user.can_review===true||user.can_withdraw===true||user.permissions?.can_review===true||user.permissions?.can_withdraw===true;
  const entries=groups.map(([key,label,g,items])=>[key,label,items.filter(([id])=>id!=='payment-reviews'||reviews)]);
  entries.splice(3,0,['players','Players',[]]);
  const fly=(target,key)=>{if(wide||mobile)return;clearTimeout(timer.current);const r=target.getBoundingClientRect();
@@ -146,4 +138,15 @@ export function SWDirectoryFilters({value,onApply,onClose,records}){
   field('email','Email','Enter Email'),field('parent','Belongs To','Enter Belongs To'),list('country','Country','Select Country',records.map(r=>r.country)),
   h('label',{className:'sw-check'},h('input',{type:'checkbox',checked:!!draft.deleted,onChange:change('deleted')}),'Include Deleted Users'),
   h('footer',null,h('button',{type:'button',disabled:!enabled,onClick:()=>edit({})},'Reset'),h('button',{type:'submit',className:'teal',disabled:!dirty},'Apply'))))
+}
+
+// This helper has no write arguments. Retrying it can only issue a GET.
+export async function SWOperationsRead(path,read=ie){
+ if(path!=='operations'&&path!=='agent-payment-history')throw Error('Unexpected report');
+ try{return await read(path)}
+ catch(error){
+  if(![500,502,503,504].includes(error?.status))throw error;
+  await new Promise(done=>setTimeout(done,350+Math.floor(Math.random()*250)));
+  return read(path)
+ }
 }
