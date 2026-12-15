@@ -1,0 +1,209 @@
+html[data-sw-dashboard] {--sw-green:#29c65b;--sw-ink:#edf5fa;--sw-bg:#0c1a2a;--sw-deep:#020f1c;--sw-tile:#0a1522;--sw-soft:#17293d}
+:is(.sw-notice,.sw-quick,.sw-desktop,.sw-panel,.sw-related,.sw-contacts,.sw-payments,.sw-info,.sw-categories,.sw-invite) :is(a,button) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:inherit;cursor:pointer;text-decoration:none;font:inherit;padding:0
+}
+:is(.sw-notice,.sw-quick,.sw-desktop,.sw-panel,.sw-related,.sw-contacts,.sw-payments,.sw-info,.sw-categories,.sw-invite) svg {width:18px;height:18px;flex:none}
+:is(.sw-notice,.sw-quick,.sw-desktop,.sw-panel,.sw-related,.sw-contacts,.sw-payments,.sw-info,.sw-categories,.sw-invite) :is(a,button):hover{color:#42df7a;filter:brightness(1.12)}
+html[data-sw-dashboard] #root#root#root#root .app.player{padding-top:0!important}
+html[data-sw-dashboard] #root#root#root#root .player-header {height:52px!important;min-height:52px!important;top:0!important;position:relative!important;padding:0 20px 0 12px!important;background:var(--sw-deep)!important}
+html[data-sw-dashboard] #root#root#root#root .player-header .site-brand.brand{min-width:72px!important}
+html[data-sw-dashboard] #root#root#root#root .player-header .site-brand.brand::after{font-size:18px!important}
+html[data-sw-dashboard] #root#root#root#root .sw-local-time{display:flex!important;align-items:center;justify-content:center;height:24px!important;background:var(--sw-bg)!important;color:var(--sw-ink)!important;font-size:12px!important;padding:0!important}
+html[data-sw-dashboard] #root#root#root#root .bottom-nav{height:calc(65px + env(safe-area-inset-bottom))!important;max-width:none!important;border-radius:0!important;background:var(--sw-deep)!important}
+html[data-sw-dashboard] #root#root#root#root .bottom-nav button{font-size:12px!important;gap:5px!important}
+html[data-sw-dashboard] #root#root#root#root .drawer>button{min-height:54px!important;font-size:14px!important}
+html[data-sw-dashboard] #root#root#root#root .drawer-top{justify-content:flex-start!important;gap:4px}
+html[data-sw-dashboard] #root#root#root#root .drawer-top button{order:-1}
+html[data-sw-dashboard] #root#root#root#root .drawer-top .site-brand::after{font-size:22px!important}
+.sw-desktop,.sw-quick{display:none}
+.sw-notice{display:flex;align-items:center;justify-content:center;height:46px;color:var(--sw-ink);background:var(--sw-bg);font:14px Arial,sans-serif}
+.sw-notice button{height:100%}
+.sw-notice svg{background:var(--sw-deep);padding:8px;width:32px;height:32px;border-radius:50%;color:var(--sw-green)}
+html[data-sw-dashboard] #zplay-live-catalog .csa-daily-activity,
+html[data-sw-dashboard] #zplay-live-catalog :is(.csa-home-nav,.csa-home-telegram,.csa-promotions),
+html[data-sw-dashboard] body[data-portal-view=home] #zplay-live-catalog :is(.csa-hero,.csa-view-tabs,.csa-category-rail),
+html[data-sw-dashboard] #zplay-live-catalog[data-collection-mode=fast] .csa-category-rail,
+body:not([data-portal-view=home]) :is(.sw-invite,.sw-categories){display:none!important}
+html[data-sw-dashboard] #zplay-live-catalog .csa-view-tabs button{min-height:40px;font-size:12px;border:0}
+html[data-sw-dashboard] #zplay-live-catalog .csa-winner-tabs button{min-height:42px;font-size:12px}
+html[data-sw-dashboard] #zplay-live-catalog .csa-winner-heading{min-height:44px;padding:6px 16px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px}
+html[data-sw-dashboard] #zplay-live-catalog .csa-winner-label{margin:0;color:var(--sw-ink);font-size:14px}
+html[data-sw-dashboard] #zplay-live-catalog .csa-winner-order{border:none;border-radius:22px;background:var(--sw-soft);color:var(--sw-green);font-size:13px;min-height:40px;padding:0 12px}
+html[data-sw-dashboard] #zplay-live-catalog .csa-winner-description{display:none}
+html[data-sw-dashboard] #zplay-live-catalog .csa-winner-entry{flex-basis:72%}
+html[data-sw-dashboard] #zplay-live-catalog .csa-winners{margin-top:36px;border-radius:14px;overflow:hidden}
+html[data-sw-dashboard] #zplay-live-catalog .csa-winner-footer{padding:6px 16px 0}
+html[data-sw-dashboard] #zplay-live-catalog .csa-winner-status{font-size:11px}
+html[data-sw-dashboard] #zplay-live-catalog .csa-hero-slide{aspect-ratio:16/9;height:auto;max-height:440px}
+html[data-sw-dashboard] #zplay-live-catalog[data-collection-mode=fast] .csa-hero-slide{aspect-ratio:1.15}
+html[data-sw-dashboard] #zplay-live-catalog .csa-hero-art img{object-position:center}
+html[data-sw-dashboard] #zplay-live-catalog .csa-hero-copy{background:linear-gradient(0deg,#03111ee6,transparent);padding:28px 16px 16px;bottom:0;left:0;width:100%}
+html[data-sw-dashboard] #zplay-live-catalog .csa-hero-copy strong{font-size:clamp(20px,5vw,36px)}
+html[data-sw-dashboard] #zplay-live-catalog .csa-hero-dots{bottom:16px;right:12px}
+html[data-sw-dashboard] #zplay-live-catalog .csa-hero-dots button{width:30px;min-width:28px}
+html[data-sw-dashboard] #zplay-live-catalog .csa-discover:not([hidden]){display:flex;flex-direction:column}
+html[data-sw-dashboard] #zplay-live-catalog .csa-discover>*{min-width:0}
+html[data-sw-dashboard] #zplay-live-catalog[data-collection-mode=casino] :is(.csa-featured,.csa-category-rail){order:2}
+html[data-sw-dashboard] #zplay-live-catalog[data-collection-mode=casino] .csa-winners{order:3}
+html[data-sw-dashboard] #zplay-live-catalog .csa-results-row{scroll-margin-top:130px}
+body[data-portal-view=home] #zplay-live-catalog .sw-categories{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:12px 0 0}
+body[data-portal-view=home] #zplay-live-catalog .sw-categories button{display:flex;flex:1 0 100px;flex-direction:column;gap:0;height:90px;scroll-snap-align:start;border-radius:8px;overflow:hidden;background:var(--sw-tile);color:var(--sw-ink);font-size:11px;text-transform:uppercase}
+.sw-categories button span{width:100%;background:#0002;line-height:32px;white-space:nowrap}
+.sw-categories button svg{width:26px;height:26px;margin:auto;stroke-width:1.8;color:#2eca6f;filter:drop-shadow(0 2px 5px #21d96f35)}
+.sw-categories button:first-child svg{color:#50e4f9;fill:#a438ee;stroke-width:2.7}
+.sw-categories button:nth-child(2) svg{color:#ffce6f;fill:#ac304e}
+.sw-categories button:nth-child(3) svg{fill:#174479;color:#8ceaff}
+.sw-categories button:hover span,.sw-categories button:focus-visible span{background:#125435}
+.sw-invite{margin:clamp(26px,14vw,58px) auto 40px;width:min(94%,370px);aspect-ratio:1.74;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,#060e23df 5%,transparent 82%),url('/assets/player-v2137/hero.webp') center/cover}
+#zplay-live-catalog .sw-invite a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 5%;height:100%;gap:12px;color:white}
+.sw-invite b,.sw-promo-hero b{font:bold italic 18px Arial;letter-spacing:-.8px}
+.sw-invite strong{font:900 clamp(19px,6vw,24px)/1.04 Arial;text-shadow:0 2px 5px #000;text-transform:uppercase;letter-spacing:-.9px}
+.sw-invite span,.sw-promo-hero a{display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:26px;background:linear-gradient(120deg,#1475db,#6821cc);box-shadow:0 0 14px #6366f19e,inset 0 1px 2px #fff9;font-weight:700;font-size:13px}
+.sw-invite svg{fill:white}
+html[data-sw-dashboard] body[data-portal-view=home] #zplay-live-catalog .csa-home-wallet{display:flex;order:-1;gap:12px;background:transparent;padding:0;width:min(100%,420px);margin:0 auto;min-height:53px}
+html[data-sw-dashboard] #zplay-live-catalog .csa-home-wallet strong{display:none}
+html[data-sw-dashboard] #zplay-live-catalog .csa-home-wallet button{flex:1;border:2px solid #24d966;border-radius:14px;min-height:53px;font:bold 18px Arial;background:linear-gradient(#28df69,#16b84c);color:white;box-shadow:0 4px 16px #24df6838}
+html[data-sw-dashboard] #zplay-live-catalog .csa-home-wallet button:last-child{background:transparent;color:#21e56b;box-shadow:none}
+html[data-sw-dashboard] body[data-portal-view=home] #zplay-live-catalog .csa-winners{order:0;margin-top:32px;display:flex;flex-direction:column;gap:12px;padding-top:10px}
+body[data-portal-view=home] #zplay-live-catalog .csa-winner-heading{order:-1}
+html[data-sw-dashboard] body[data-portal-view=home] #zplay-live-catalog .csa-winner-tabs{margin:4px 16px;gap:8px;background:transparent}
+html[data-sw-dashboard] body[data-portal-view=home] #zplay-live-catalog .csa-winner-tabs button{border-radius:22px;background:var(--sw-soft);min-height:36px;font-size:14px;text-transform:capitalize}
+html[data-sw-dashboard] #zplay-live-catalog .csa-featured{margin-top:28px}
+.sw-contacts,.sw-payments,.sw-info,.sw-related{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.sw-contacts a,.sw-payments,.sw-related button{background:#15283e;border-radius:12px;border:1px solid #304457;padding:12px;color:white}
+.sw-contacts a{flex:1;text-align:left;justify-content:flex-start}
+.sw-contacts small{display:block;margin-top:4px;color:#b2c1d2}
+.sw-contacts svg{background:#229edd;border-radius:50%;width:32px;height:32px;padding:7px}
+.sw-payments{margin:12px 0;gap:14px;text-align:left;background:#0b192a}
+.sw-payments strong{width:100%}
+.sw-payments div{flex:1;position:relative}
+.sw-payments button:first-child,.sw-panel section>button{width:100%;background:#29c65b;border-radius:10px;color:#03111e;min-height:44px;font-weight:bold}
+.sw-payments div:last-child button:first-child{background:transparent;border:1px solid var(--sw-green);color:white}
+.sw-payments button+button{position:absolute;top:-9px;right:-3px;padding:3px 7px;color:#161100;background:#ffbf19;font:bold 10px Arial;border-radius:12px}
+.sw-info{padding:14px 0;border-top:1px solid #294056}
+.sw-info button{color:#beccdc;font-size:12px;min-height:32px}
+.sw-panel{position:fixed;inset:0;box-sizing:border-box;width:min(680px,94vw);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #28425b;border-radius:20px;background:#0d1c2c;color:white;margin:auto;padding:0;text-align:left}
+.sw-panel::backdrop{background:#000b}
+.sw-panel section{padding:20px}
+.sw-panel header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.sw-panel header button{width:40px;height:40px;background:#1d334a;border-radius:50%;font-size:28px}
+.sw-panel h2,.sw-panel h3{margin:0;font-size:24px}
+.sw-panel p{line-height:1.6;color:#cbd8e7}
+.sw-panel section>a{padding:14px 0;color:var(--sw-green)}
+.sw-promo-hero{padding:6%;background:linear-gradient(90deg,#06162aea,transparent),url('/assets/player-v2137/hero.webp') center/cover;border-radius:14px}
+.sw-promo-hero h3{font-size:clamp(24px,6vw,42px);margin:12px 0 20px}
+.sw-panel .sw-promo-hero a{padding:10px 16px}
+.sw-panel img{max-width:100%;width:auto;height:auto;display:block;margin:12px auto}
+.sw-promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.sw-panel .sw-promo-grid button,.sw-panel section>button{padding:12px;font-size:14px;min-height:56px}
+.sw-panel .sw-promo-grid button{border-radius:12px;background:#1a344a}
+.sw-promo-grid svg{color:#3bdf75}
+@media(min-width:1000px){
+ html[data-sw-dashboard] #root#root#root#root .player-header{height:56px!important}
+ .sw-desktop,.sw-quick{display:flex;align-items:center;justify-content:center;gap:18px;white-space:nowrap;font-size:13px;color:var(--sw-ink);height:100%}
+ .sw-desktop{flex:1;justify-content:flex-start;min-width:0;overflow:auto;scrollbar-width:none}
+ .sw-desktop button{text-transform:uppercase;font-size:13px;height:100%}
+ .sw-desktop button:first-child{border-radius:20px;background:var(--sw-green);color:var(--sw-deep);font-size:0;padding:0 7px;height:28px;gap:0}
+ .sw-desktop button:first-child:after{content:'';width:21px;height:21px;background:white;border-radius:50%;margin-left:8px}
+ .sw-desktop button[aria-pressed=true]:after{order:-1;margin:0 8px 0 0}
+ .sw-quick{height:48px;background:var(--sw-soft);position:relative}
+ .sw-quick button{height:100%;font-size:12px}
+ html[data-sw-dashboard] #root#root#root#root .sw-local-time{margin-top:-48px!important;position:relative!important;pointer-events:none;height:48px!important;justify-content:flex-start!important;padding-left:16px!important;background:transparent!important}
+ html[data-sw-dashboard] body[data-portal-view=home] #root#root#root#root :is(.player-main,#portal-r9-gallery,#zplay-live-catalog){max-width:none!important;width:100%!important}
+ body[data-portal-view=home] #zplay-live-catalog .sw-categories{padding:12px 24px 0}
+ body[data-portal-view=home] #zplay-live-catalog .sw-categories button{height:177px;font-size:14px}
+ .sw-categories button svg{width:44px;height:44px}
+ .sw-categories button span{line-height:56px}
+ .sw-invite{width:290px;margin:16px auto 30px}
+ .sw-invite strong{font-size:19px}
+ .sw-invite span{font-size:12px;padding:8px 12px}
+ html[data-sw-dashboard] body[data-portal-view=home] #zplay-live-catalog :is(.csa-winners,.csa-featured){width:min(100%,1080px);margin-inline:auto}
+ html[data-sw-dashboard] #root#root#root#root .bottom-nav{max-width:720px!important;border-radius:16px 16px 0 0!important}
+ html.sw-light #root#root#root#root :is(.app.player,.player-main,#portal-r9-gallery,#zplay-live-catalog,.sw-notice){background:#e4eef6!important}
+ html.sw-light{--sw-ink:#102943;--sw-bg:#e4eef6;--sw-tile:white;--sw-soft:#d0e0ed}
+ html.sw-light :is(.sw-desktop,#zplay-live-catalog .csa-winner-label){color:white!important}
+ html.sw-light #zplay-live-catalog .csa-winner-order{color:#123456}
+ html.sw-light #zplay-live-catalog .csa-winner-tabs button[aria-selected=false]{color:#21384c}
+}
+@media(max-width:1240px){.sw-desktop button:nth-child(n+7):not(:last-child){display:none}}
+@media(max-width:359px){html[data-sw-dashboard] #root#root#root#root .player-header{padding:0 6px!important}.sw-invite{margin-bottom:24px}.sw-contacts a{padding:8px}}
+html[data-sw-dashboard] #root#root#root#root .sw-local-time{position:relative!important;top:0!important}
+html[data-sw-dashboard] #root#root#root#root .csa-home-wallet button:last-child{border-color:#24df67!important}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog :is(.csa-view-tabs,.csa-winner-tabs) button{font-size:12px!important}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .csa-category{font-size:12px!important}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .csa-category-icon{width:76px;height:76px}
+#zplay-live-catalog .csa-category-icon:not(:has(img)) svg{position:relative;inset:auto;width:44px;height:44px;background:transparent;color:#4ee788;box-shadow:none}
+html[data-sw-dashboard] #root#root#root#root .sw-support-cta{background:linear-gradient(105deg,#41df72,#1eab50)!important;color:#041629!important;min-height:68px!important;border-radius:16px!important;padding:8px 12px!important;margin-bottom:10px!important}
+html[data-sw-dashboard] #root#root#root#root .sw-support-cta strong{font-size:14px!important}
+html[data-sw-dashboard] #root#root#root#root .payment-page:has(>.payment-choice){padding:0 14px 120px!important;margin:0 auto!important;max-width:560px!important}
+html[data-sw-dashboard] #root#root#root#root .payment-page:has(>.payment-choice)>h1{display:none!important}
+.sw-payment-title{display:flex;flex-direction:column;align-items:center;gap:9px;margin:28px 0 21px;color:white}
+.sw-payment-title strong{font-size:20px}
+.sw-payment-title span{color:#a2b3c4;font-size:13px}
+html[data-sw-dashboard] #root#root#root#root .payment-page .payment-choice{display:flex!important;align-items:center;gap:14px;background:linear-gradient(110deg,#0c1425,#122434)!important;font:bold 16px Arial!important;min-height:94px!important;padding:14px!important;border-radius:19px!important}
+.sw-choice-icon{display:grid;flex:none;place-items:center;color:white;border-radius:15px;background:linear-gradient(145deg,#02cd9a,#00975e);width:48px;height:48px}
+.payment-choice.withdrawal .sw-choice-icon{background:linear-gradient(145deg,#ffad03,#fb6300)}
+.sw-choice-icon svg{width:24px}
+.payment-choice .sw-choice-icon+span{flex:1}
+.sw-drawer-more{display:grid;flex:none;gap:1px;background:#1b2e40}
+.sw-drawer-more button{display:flex;align-items:center;gap:12px;background:#020f1c;color:#fff;border:0;padding:16px 20px;font-size:14px;text-transform:uppercase}
+.sw-drawer-more svg{width:22px;height:22px}
+html[data-sw-dashboard] #root#root#root#root .drawer{overflow-y:auto!important;overscroll-behavior:contain}
+html[data-sw-dashboard] #root#root#root#root .drawer>button{flex-shrink:0!important}
+html[data-sw-dashboard] #root#root#root#root .sw-drawer-more button:hover{background:#153044}
+html[data-sw-dashboard] #root#root#root#root .player-dialog :is(input,button,label){font-size:14px!important}
+html[data-sw-dashboard] #root#root#root#root .player-dialog .auth-brand{height:90px!important}
+@media(max-width:699px){
+ html[data-sw-dashboard] #root#root#root#root .header-actions :is(.login-button,.register-button){font-size:12px!important;min-width:74px!important}
+ html[data-sw-dashboard] #root#root#root#root .header-actions .register-button{min-width:84px!important}
+ html[data-sw-dashboard] #root#root#root#root .bottom-nav button{font-size:12px!important}
+}
+/* Preserve the phone navigation stack while browsing the grid. */
+@media(max-width:999px) and (min-height:560px){
+ html[data-sw-dashboard] #root#root#root#root .app.player>:is(.sw-notice,.player-header,.sw-local-time){position:sticky!important;z-index:30!important}
+ html[data-sw-dashboard] #root#root#root#root .app.player>.sw-notice{top:0!important}
+ html[data-sw-dashboard] #root#root#root#root .app.player>.player-header{top:46px!important}
+ html[data-sw-dashboard] #root#root#root#root .app.player>.sw-local-time{top:98px!important}
+ html[data-sw-dashboard] #zplay-live-catalog .csa-results-row{scroll-margin-top:232px}
+}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .restored-catalog-search{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;height:44px}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .restored-catalog-search input{height:42px!important;min-width:0!important;width:100%!important;font-size:14px!important}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .csa-studio-rail button{font-size:12px!important;text-transform:uppercase}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .csa-filter-tabs button{font-size:14px!important}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .restored-catalog-grid{gap:8px!important}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog[data-card-layout=landscape] :is(.restored-game-card,.restored-game-art){aspect-ratio:1.46}
+html[data-sw-dashboard] #root#root#root#root .player-dialog.dialog-register .auth-brand{height:56px!important;margin-block:8px!important}
+html[data-sw-dashboard] #root#root#root#root .player-dialog:is(.dialog-register,.dialog-login) form :is(label,input){font-size:13px!important}
+html[data-sw-dashboard] #root#root#root#root .dialog-login .auth-brand{background:linear-gradient(90deg,#060b29ed,transparent),url('/assets/player-v2137/hero.webp') center/cover!important}
+html[data-sw-dashboard] #root#root#root#root .dialog-login .auth-brand::after{text-shadow:0 1px 5px #010926}
+html[data-sw-dashboard] #root#root#root#root .sw-invite{margin-bottom:49px}
+html[data-sw-dashboard] #root#root#root#root .csa-home-wallet button{font-size:18px!important}
+html[data-sw-dashboard] #root#root#root#root .drawer>button[data-sw-last]{order:4}
+html[data-sw-dashboard] #root#root#root#root .drawer .sw-drawer-more{order:3}
+html[data-sw-dashboard] .sw-panel button:focus-visible,.sw-notice button:focus-visible{outline:2px solid #40de79}
+html[data-sw-dashboard] .sw-panel section>button:hover{color:#052818}
+html[data-sw-dashboard] :where(.sw-categories,.sw-notice,.sw-quick,.sw-desktop,.sw-panel,.sw-payments,.sw-contacts,.sw-drawer-more,.sw-info,.sw-related) :is(button,a){touch-action:manipulation}
+html[data-sw-dashboard] :where(.sw-categories,.sw-notice,.sw-panel,.sw-payments,.sw-contacts,.sw-drawer-more,.sw-info,.sw-related) :is(button,a):active{filter:brightness(1.3)}
+html[data-sw-dashboard] #root#root#root#root .drawer-top{position:sticky;top:0;z-index:1;background:#020f1c}
+html[data-sw-dashboard] body:has(.sw-panel[open]){overflow:hidden}
+@media(prefers-reduced-motion:reduce){html[data-sw-dashboard] *{scroll-behavior:auto!important}}
+#zplay-live-catalog[data-collection-mode=fast][data-saved-view=false] .restored-catalog-grid>[data-sw-first]{order:-1}
+html[data-sw-dashboard] #root#root#root#root .drawer:has(.sw-drawer-more){display:flex!important;flex-direction:column!important}
+html[data-sw-dashboard] #root#root#root#root .drawer .drawer-top{flex:none!important;order:-1}
+html[data-sw-dashboard] #root#root#root#root .drawer>button[data-sw-last]{order:4!important}
+html[data-sw-dashboard] #root#root#root#root .drawer .sw-drawer-more{order:3!important}
+html[data-sw-dashboard] #root#root#root#root .drawer>button{width:100%!important}
+#zplay-live-catalog .csa-category-rail [data-csa-category=live]{order:-3}
+#zplay-live-catalog .csa-category-rail [data-csa-category=virtual]{order:-2}
+#zplay-live-catalog .csa-category-rail [data-csa-category=crash]{order:-1}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog[data-collection-mode=casino] .csa-category-rail{padding-top:38px!important}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog[data-collection-mode=casino] .csa-featured{margin-top:34px}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .csa-category-icon>img{border-radius:45%}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .csa-category-icon{border-radius:45%}
+html[data-sw-dashboard] #root#root#root#root #zplay-live-catalog .csa-view-tabs button{height:40px!important;min-height:40px!important}
+html[data-sw-dashboard] #zplay-game-detail-sheet .sw-launch-form>.restored-sheet-play{font-size:16px;min-height:44px}
+html[data-sw-dashboard] #root#root#root#root .portal-r9-scroll-top,
+html[data-sw-dashboard] body button.portal-r9-scroll-top{right:22px!important;bottom:calc(148px + env(safe-area-inset-bottom))!important}
+@media(max-width:359px) and (max-height:740px){
+ html[data-sw-dashboard] body #sw-support-launcher-r5.sw-support-launcher{bottom:calc(72px + env(safe-area-inset-bottom))!important;width:40px!important;height:40px!important}
+}
