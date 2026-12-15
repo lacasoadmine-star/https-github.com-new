@@ -130,6 +130,98 @@ export const css=String.raw`
   & .sw-staff-sheet .simple-form .sheet-footer>button{min-height:38px;border-radius:6px}
   & .sw-directory footer{position:sticky;bottom:0;background:white;padding-bottom:max(8px,env(safe-area-inset-bottom))}
  }
+ & .sw-wallet-card{background:#f7f7fc;border-radius:6px;padding:12px;color:#14142b}
+ & .sw-wallet-card>strong{display:block;color:#0097bc;font:600 16px/18px AgentReferenceRoboto,sans-serif}
+ & .sw-wallet-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 0;gap:4px}
+ & .sw-wallet-values>div:nth-child(2){text-align:center}
+ & .sw-wallet-values>div:last-child{text-align:right}
+ & .sw-wallet-values dt{font:400 12px/14px AgentReferenceRoboto,sans-serif;color:#85879c}
+ & .sw-wallet-values dd{font:700 14px/18px AgentReferenceRoboto,sans-serif;margin:0;overflow-wrap:anywhere}
+ & .sw-report-link{display:flex;width:100%;align-items:center;justify-content:space-between;background:white;color:#14142b;padding:0;margin-top:12px;min-height:40px;font-size:14px}
+ & .sw-own-finance>.sr-fields{margin:12px 0}
+ & .sw-own-finance .sr-field{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px}
+ & .sw-debit{color:#e52d80}
+ & .aw-totals .sr-field,& .aw-transfer-target .sr-field{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;min-width:0}
+ & :is(.aw-totals,.aw-transfer-target) .sr-field>span{font:400 14px/20px AgentReferenceRoboto,sans-serif;color:#a0a3bd}
+ & :is(.aw-totals,.aw-transfer-target) .sr-field>strong{font:500 16px/20px AgentReferenceRoboto,sans-serif;color:#14142b;overflow-wrap:anywhere}
+ @media(max-width:699px){
+  & .aw-header-actions .aw-create-trigger{height:38px!important;min-height:38px!important;margin-right:9px}
+  & .aw-header-actions>button:not(.aw-create-trigger){width:40px;min-width:40px}
+  & .aw-header-actions .aw-account-menu{width:34px!important;min-width:34px!important;margin-left:8px}
+  & .aw-header-actions .aw-avatar b{font-size:18px;font-weight:500}
+  & .aw-mobile-menu svg{width:24px;height:24px}
+  & .aw-mobile-title{font-size:18px!important;font-weight:700!important}
+  &.aw-wide .aw-rail .aw-brand{flex:0 0 clamp(125px,33dvh,240px);padding:clamp(32px,10dvh,74px) 0 0 44px!important}
+  & .aw-rail nav button.aw-rail-group{min-height:50px;height:50px;font-size:14px;padding-left:18px;gap:10px}
+  & .aw-rail nav button.aw-rail-child{height:32px;min-height:32px;font-size:14px;background:transparent}
+  & .aw-rail nav button.aw-rail-group svg{width:20px;height:20px}
+  & .aw-rail footer time{font-size:14px}
+  & .aw-totals>button{font-size:14px!important}
+  & .aw-totals .sr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 0;padding:12px 16px 18px;background:#fafaff}
+  & .aw-table tbody>tr:not(.aw-expanded){column-gap:0!important;row-gap:4px!important}
+  & .aw-table td[data-column]:not(.aw-open-cell){font-size:16px!important;font-weight:500!important;padding-right:5px}
+  & .aw-table td[data-column]::before{font-size:14px!important}
+  & .aw-table td .aw-user-link{color:#8690f5!important;font:500 16px/20px AgentReferenceRoboto,sans-serif}
+  & .aw-table .aw-state{padding:2px 8px;border-radius:4px;font:500 16px/20px AgentReferenceRoboto,sans-serif}
+  & .aw-table .aw-open-cell{gap:0!important}
+  & .aw-table .aw-open-cell button{height:32px;min-height:32px}
+  & .aw-table .aw-participants{background:#d8eff6;color:#14142b;width:106px;min-height:28px;height:28px;padding:0 8px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font:500 16px/28px AgentReferenceRoboto,sans-serif}
+  & .sw-staff-sheet>header h2{font:600 16px/20px AgentReferenceRoboto,sans-serif}
+  & .sw-staff-sheet:has(.sw-targets)>header button{visibility:hidden}
+  & .sw-staff-sheet-body:has(>.sw-wallet-card){padding:8px 16px 23px}
+  & .sw-staff-sheet-body:has(.sw-targets){padding:8px 16px 0}
+  & .sw-targets{grid-template-columns:repeat(2,minmax(0,106px));padding-bottom:8px}
+  & .sw-targets button{padding:0;gap:20px}
+  & .sw-targets button svg{width:42px!important;height:42px!important;max-width:none}
+  & .sw-cancel{margin:0 -16px;min-height:54px;align-items:center;border-top:1px solid #eff0f7;padding:7px 16px max(8px,env(safe-area-inset-bottom))}
+  & .sw-own-finance .sw-cancel{margin-top:8px;margin-bottom:-16px}
+  & .sw-staff-sheet-body:has(.sw-agent-money){padding:16px 16px 33px}
+  & .aw-action-menu.sw-agent-money{padding:0;gap:0}
+  & .aw-action-menu.sw-agent-money button{height:40px;min-height:40px;line-height:20px;font-size:14px!important;font-weight:400!important;color:#14142b}
+  & .sw-staff-sheet-body:has(.aw-agent-profile-menu){padding:8px 16px 21px}
+  & .aw-agent-profile-menu .aw-profile-row{min-height:40px;height:40px;font-size:14px}
+  & .sw-staff-sheet:is([aria-label="Transfer To Agent"],[aria-label="Withdraw From Agent"])>header button{visibility:hidden}
+  & .sw-staff-sheet:is([aria-label="Transfer To Player"],[aria-label="Transfer To Agent"],[aria-label="Withdraw From Agent"]){
+   & .sw-staff-sheet-body:has(.simple-form){padding:8px 16px 0}
+   & .simple-form{gap:12px;padding:0;margin:0;display:flex;flex-direction:column}
+   & .simple-form .field{gap:8px}
+   & .simple-form .field>span{line-height:14px;min-height:14px}
+   & .simple-form .field:has(select)>span{font:400 14px/18px AgentReferenceRoboto,sans-serif;color:#14142b}
+   & .simple-form :is(input:not([type=radio],[type=checkbox]),select,textarea){height:40px!important;min-height:40px!important;padding:0 14px;font:400 14px/20px AgentReferenceRoboto,sans-serif;border:0;background:#f7f7fc;color:#14142b}
+   & .simple-form :is(input,textarea)::placeholder{color:#a0a3bd}
+   & .simple-form select{appearance:none;background:#f7f7fc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M3 5L7 9L11 5' stroke='%23a0a3bd' stroke-linecap='round' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:34px;box-shadow:none}
+   & .simple-form select:not(:focus-visible){outline:none}
+   & .simple-form:has(select) .sheet-footer{margin-top:-5px}
+   & .simple-form:has(fieldset) .field:has(select)>span{font:500 12px/14px AgentReferenceRoboto,sans-serif;color:#4e4b66}
+   & .simple-form:has(fieldset) select:invalid{color:#a0a3bd}
+   & .simple-form .sheet-footer{height:54px;min-height:54px;width:calc(100% + 32px);margin:-4px -16px 0;padding:7px 16px 8px;justify-content:flex-end;border-top:1px solid #eff0f7}
+   & .simple-form .sheet-footer>button{min-width:75px;height:38px;font:500 14px/20px AgentReferenceRoboto,sans-serif;background:#0097bc}
+   & .simple-form .cancel-link{position:absolute!important;bottom:8px;right:91px;min-width:92px;height:38px;min-height:38px;color:#4e4b66;font:500 14px/20px AgentReferenceRoboto,sans-serif}
+   & .simple-form:has(.aw-transfer-target,fieldset) .sheet-footer>button{width:101px}
+   & .simple-form:has(.aw-transfer-target,fieldset) .cancel-link{right:117px}
+   & .simple-form:has(input[name=amount]:invalid) .sheet-footer>button{background:#60bfd9}
+   & .simple-form textarea{height:120px!important;min-height:120px!important;padding-top:10px!important}
+   & .simple-form .field:not(:has(select))>span{font:500 12px/14px AgentReferenceRoboto,sans-serif}
+   & .simple-form .field:has(select)>span{line-height:18px}
+   & .simple-form:has(.transfer-target) .sheet-footer>button{width:110px}
+   & .simple-form:has(.transfer-target) .cancel-link{right:126px}
+   & .simple-form .field select{background-color:#f7f7fc!important}
+   & .simple-form .field select:focus:not(:focus-visible){outline:none}
+   & .simple-form .field textarea[name=notes]{height:120px!important}
+   & .simple-form .sw-staff-back{font-weight:500}
+   & .sw-staff-back{min-height:20px;height:20px;font-size:14px;font-weight:500}
+   & .aw-transfer-target{padding:16px;min-height:116px;border-radius:12px}
+   & .aw-transfer-target header strong{font-size:16px}
+   & .aw-transfer-target .sr-grid{column-gap:0}
+  }
+ }
+ & .sw-to-agent fieldset{min-width:0;border:none;display:flex;flex-wrap:wrap;gap:10px 24px;padding:8px 0 0;margin:0}
+ & .sw-to-agent legend{font:500 12px/14px AgentReferenceRoboto,sans-serif;color:#4e4b66;padding:0}
+ & .sw-to-agent fieldset label{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:#4e4b66}
+ & .sw-to-agent fieldset label:last-child{flex:1 0 100%}
+ & .sw-to-agent fieldset input{appearance:auto!important;min-height:18px!important;height:18px!important;width:18px!important;margin:0;padding:0;accent-color:#181827}
+ & .sw-to-agent .simple-form .field textarea[name=notes]{height:120px!important;min-height:120px!important;padding:10px 14px!important}
+ & .transfer-target>p{display:none}
  @media(prefers-reduced-motion:reduce){& .sw-fly,& .sw-staff-sheet[open]{animation:none!important}}
 }
 body:has(.sw-workspace.aw-wide .aw-mobile-scrim){overflow:hidden}
