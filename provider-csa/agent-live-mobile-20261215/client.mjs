@@ -84,7 +84,7 @@ export function SWFinanceFields(row) {
  const due=minor('credit_outstanding_minor');
  return [['Balance',minor('balance_minor')],['Credit',due===null?null:-due],['Credit Line',minor('credit_capacity_minor')]]
 }
-export function SWOwnWallet({user,mode='balance',close,navigate}) {
+export function SWOwnWallet({user,mode='balance'}) {
  const h=AWEl,load=AWUseLoad('management-finance?summary=1');
  const data=load.data, wallet=data?.actor?.id===user.id&&data.actor.role==='agent'&&data.currency==='ETB'&&data.moneyUnit==='MINOR'?data.self:null;
  SWRefreshFinance(load.reload);
@@ -97,12 +97,23 @@ export function SWOwnWallet({user,mode='balance',close,navigate}) {
  if(mode==='preview')return h('div',{className:'sw-wallet-preview'},h(SRFields,{grid:true,rows:[['Currency','ETB'],...figures.map(([name,value])=>[name,SRMoney(value)])]}));
  if(mode==='totals')return h('div',{className:'sw-wallet-totals'},h(SRFields,{grid:true,rows:[['Currency','ETB'],...figures.map(([name,value])=>[name,SRMoney(value)])]}));
  if(mode==='account')return h(AWFinanceCards,{wallet});
- const pay=mode==='pay-commission';
- return h('section',{className:'sw-own-finance'},
-  pay?h('div',{className:'sw-wallet-card'},h('strong',null,'ETB'),show([['Commission',wallet.commission_earned_minor],['Pending',wallet.commission_pending_minor],['Paid',wallet.commission_paid_minor]])):summary,
-  pay&&h('button',{type:'button',className:'sw-report-link',onClick:()=>navigate('commissions')},'Commission Calculations',h(AWIcon,{name:'right',size:16})),
-  !pay&&h(SRFields,{rows:[['Available credit',SRMoney(wallet.credit_available_minor)],['Outstanding credit',SRMoney(wallet.credit_outstanding_minor)]]}),
-  h('footer',{className:'sw-cancel'},h('button',{type:'button',onClick:close},'Close')))
+ return null
+}
+// Agent sessions can inspect the two payment modes. Settlement and credit
+// allocation remain in the existing Owner controls. No submission path here.
+export function SWOwnerPaymentView({mode,close}){
+ const h=AWEl,pay=mode==='pay-commission',[cash,setCash]=m.useState(false),[credit,setCredit]=m.useState(false);
+ const option=(text,value)=>h('label',{className:cash===value?'selected':''},h('input',{type:'radio',name:'transactionSource',checked:cash===value,onChange:()=>setCash(value)}),text);
+ const source=(text,value)=>h('label',null,h('input',{type:'radio',name:'paymentSource',checked:credit===value,onChange:()=>setCredit(value)}),text);
+ return h('div',{className:'sw-to-agent sw-managed'},
+  h('div',{className:'simple-form'},
+   pay&&h('div',{className:'sw-source-options'},option('By Cash',true),option('Cashless',false)),
+   pay&&!cash&&h('fieldset',null,h('legend',null,'PaymentSource *'),source('From Balance',false),source('From Credit',true)),
+   h(Ne,{label:'Agent*'},h('select',{disabled:true,title:'Owner access required.'},h('option',null,'Select Agent'))),
+   h(Ne,{label:'Amount to Send (Br) *'},h('input',{placeholder:'Enter Amount',disabled:true})),
+   h(Ne,{label:'Notes'},h('textarea',{name:'notes',placeholder:'Enter Notes',disabled:true})),
+   h('button',{type:'button',className:'cancel-link',onClick:close},'Cancel'),
+   h('div',{className:'sheet-footer'},h('button',{type:'button',disabled:true,className:'teal',title:'Owner access required.'},'Transfer'))))
 }
 export function SWRefreshFinance(reload){
  const callback=m.useRef(reload);callback.current=reload;
@@ -214,7 +225,7 @@ export function SWAgentTransfer({accounts,user,busy,onCancel,notify,onTransfer,o
  const [error,setError]=m.useState(''),pending=m.useRef(null),active=m.useRef(false);
  m.useEffect(()=>{active.current=true;return ()=>{active.current=false}},[]);
  if(user.role!=='agent'||user.permissions?.[operation+'_agents']!==true)return null;
- if(manual||operation==='withdraw')return h(am,{operation,targetRole:'agent',allowCreditLine:false,user,busy,onCancel,notify,onTransfer});
+ if(manual)return h(am,{operation,targetRole:'agent',allowCreditLine:false,user,busy,onCancel,notify,onTransfer});
  const eligible=accounts.filter(row=>row.id!==user.id&&['agent','cashier'].includes(row.role)&&row.username&&row.status==='active');
  async function submit(values){
   setError('');
@@ -232,7 +243,7 @@ export function SWAgentTransfer({accounts,user,busy,onCancel,notify,onTransfer,o
  }
  return h('div',{className:'sw-to-agent'},
   error&&h('p',{role:'alert'},error),
-  h(Ct,{busy,button:'Transfer',onSubmit:submit},
+  h(Ct,{busy,button:operation==='withdraw'?'Withdraw':'Transfer',onSubmit:submit},
    h('fieldset',null,h('legend',null,'Source *'),
     h('label',null,h('input',{type:'radio',checked:true,readOnly:true}),'From Balance'),
     h('label',null,h('input',{type:'radio',disabled:true}),'From Credit'),
