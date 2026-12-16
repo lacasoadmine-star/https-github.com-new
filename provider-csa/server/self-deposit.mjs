@@ -108,7 +108,14 @@ export function createSelfDeposits({pool,env=process.env,fetcher=fetch,now=Date.
    let input,invalid;
    try{
     if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))fail('JSON_REQUIRED',415);
-    input=selfDepositInput(JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(await readBody(request,8192))));
+    const raw=new TextDecoder('utf8',{fatal:true}).decode(await readBody(request,8192));
+    const parsed=JSON.parse(raw);
+    input=selfDepositInput(parsed);
+    // The validated deposit is a flat record of four strings. Count actual
+    // JSON keys, ignoring escaped quotes and punctuation inside receipt text.
+    // An overwritten field (including an escaped key) must not reach Check.et.
+    const keys=[...raw.matchAll(/"(?:[^"\\]|\\.)*"\s*(:?)/g)].filter(m=>m[1]===':');
+    if(keys.length!==Object.keys(parsed).length)fail('INVALID_DEPOSIT_REQUEST');
    }catch(e){invalid=e;}
    const prepared=await transaction(async c=>{
     const u=await identity(c,request,now),purpose=selfDepositPurpose(u);
