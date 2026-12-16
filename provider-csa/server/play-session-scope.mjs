@@ -77,6 +77,30 @@ export function createPlaySessionAdmission({launch,active,connectionString,obser
 
 export function withActivePlayRenewal(original,{pool,accountId,admit,now=Date.now,log=event=>console.info(JSON.stringify(event))}) {
   let logged=false;
+  const checking=new Map();
+  // Only identical, simultaneous checks can share the result. A close/open
+  // invalidates any in-flight check before the next check enters the queue.
+  async function checked(request,body,token,operation){
+    if(!admit||!playActions.has(body?.action))return operation();
+    const run=()=>admit(body.action,token,operation);
+    if(typeof body.id!=='string'||!playId.test(body.id))return run();
+    const key=createHash('sha256').update(token+':'+body.id.toLowerCase()).digest('hex');
+    if(body.action!=='heartbeat'){checking.delete(key);return run();}
+    const headers=[...request.headers].filter(([k])=>!['traceparent','tracestate','cf-ray','x-railway-request-id'].includes(k));
+    const fingerprint=createHash('sha256').update(JSON.stringify([request.url,headers,body])).digest('hex');
+    let entry=checking.get(key);
+    if(entry?.fingerprint!==fingerprint){
+      if(checking.size>=4096)return run();
+      const promise=run().then(async r=>({status:r.status,statusText:r.statusText,
+        headers:r.headers,body:r.body?await r.arrayBuffer():null}));
+      entry={fingerprint,promise};
+      checking.set(key,entry);
+      const clear=()=>{if(checking.get(key)===entry)checking.delete(key);};
+      promise.then(clear,clear);
+    }
+    const reply=await entry.promise;
+    return new Response(reply.body,reply);
+  }
   return async request=>{
     const token=request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];
     if(request.method!=='POST'||!token||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return original(request);
@@ -89,7 +113,7 @@ export function withActivePlayRenewal(original,{pool,accountId,admit,now=Date.no
       if(request.bodyUsed&&forwarded===request)return Response.json({error:'INVALID_PLAY_REQUEST'},{status:400});
     }
     const operation=()=>original(forwarded);
-    const response=admit&&playActions.has(body?.action)?await admit(body.action,token,operation):await operation();
+    const response=await checked(request,body,token,operation);
     if(!response.ok||body?.action!=='heartbeat'||typeof body.id!=='string'||!playId.test(body.id))return response;
     try{
       const reply=await response.clone().json(),at=now(),expires=Number(reply.expires);
