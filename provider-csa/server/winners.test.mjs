@@ -34,7 +34,26 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   const month=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'month',now});assert.deepEqual(month.winners.map(w=>w.amount_minor),[60000,50000]);assert(month.winners.every(w=>w.player==='33****112'));
   const recent=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'month',order:'recent',now});
  assert.equal(recent.order,'recent');assert.deepEqual(recent.winners.map(w=>w.amount_minor),[50000,60000]);
+ const lifetime=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'all',now});
+ assert.deepEqual(lifetime.winners.map(w=>w.amount_minor),[999999,60000,50000]);
  const day=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'day',now});assert.deepEqual(day.winners.map(w=>w.amount_minor),[50000]);assert.doesNotMatch(JSON.stringify(day),/user_id|username|email|phone|balance|session/);
   let connects=0;const counted={connect:async()=>{connects++;return pool.connect();}},handle=createWinnersReader({pool:counted,env,now:()=>now});const responses=await Promise.all(Array.from({length:10},()=>handle(request())));assert(responses.every(r=>r.status===200));assert.equal(connects,1);
  }finally{await pool.end();}
+});
+test('lifetime is authenticated, ranked only, masked, shared and asynchronously refreshed', async()=>{
+ let count=0,t=now;
+ const pool={connect:async()=>{count++;return {release(){},async query(sql){
+  if(sql.startsWith('SELECT'))return {rows:[{public_id:'12345678',amount_minor:'12345',played_at:new Date(t),game_id:'1'}]};
+ }}}};
+ const handle=createWinnersReader({pool,env,now:()=>t});
+ assert.equal((await handle(request('?period=all&order=recent'))).status,404);
+ assert.equal((await handle(new Request('https://wallet.test/api/csa/winners?period=all'))).status,404);
+ assert.equal(count,0);
+ const current=()=>handle(request('?period=all',{ts:String(t/1000)}));
+ await Promise.all(Array.from({length:50},current));
+ await new Promise(setImmediate);
+ const data=await (await current()).json();
+ assert.equal(data.period,'all');assert.equal(data.winners[0].player,'12****678');assert.equal(count,1);
+ t+=310000;assert.equal((await current()).status,200);assert.equal(count,2);
+ await new Promise(setImmediate);t+=620000;assert.equal((await current()).status,503);
 });

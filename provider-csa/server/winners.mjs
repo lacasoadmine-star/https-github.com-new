@@ -3,6 +3,7 @@ import {createHmac,timingSafeEqual} from 'node:crypto';
 export const WINNERS_PATH='/api/csa/winners';
 export function winnersProof(secret,timestamp,path){return createHmac('sha256',secret).update('superwin-public-winners-v1\n'+timestamp+'\nGET\n'+path).digest('hex');}
 export function periodStart(period,now){
+ if(period==='all')return new Date(0);
  const date=new Date(now+3*3600000);date.setUTCHours(0,0,0,0);if(period==='month')date.setUTCDate(1);return new Date(date.getTime()-3*3600000);
 }
 export const WINNERS_SQL=`SELECT u.public_id::text AS public_id,c.game_id,c.round_id,
@@ -22,7 +23,9 @@ export const WINNERS_SQL=`SELECT u.public_id::text AS public_id,c.game_id,c.roun
 export async function readWinners(pool,{accountId,period,order='biggest',now=Date.now()}){
  const client=await pool.connect();
  try{
-  await client.query('BEGIN READ ONLY');await client.query("SET LOCAL statement_timeout='2000ms'");
+  await client.query('BEGIN READ ONLY');await client.query(period==='all'
+   ? "SET LOCAL statement_timeout='45s'; SET LOCAL lock_timeout='750ms'; SET LOCAL max_parallel_workers_per_gather=0"
+   : "SET LOCAL statement_timeout='2000ms'");
   // Keep the canonical Player join ahead of transfer validation; independent
   // amount/recipient estimates otherwise create a repeated full-user loop.
   await client.query('SET LOCAL jit=off; SET LOCAL join_collapse_limit=1');
@@ -40,13 +43,43 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
   return{currency:'ETB',period,...order==='recent'?{order}:{},winners,updated_at:new Date(now).toISOString()};
  }catch(error){await client.query('ROLLBACK').catch(()=>{});throw error;}finally{client.release();}
 }
+// All-time ranking uses a single, read-only report connection. Never delay
+// a play or a settlement while a report is being produced.
+export function allTimeReport({pool,accountId,now,log=()=>{}}){
+ let value=null,job=null,next=0;
+ function refresh(){
+  if(job || now()<next)return job;
+  const started=now();
+  job=readWinners(pool,{accountId,period:'all',now:started}).then(data=>{
+   value=data; next=started+300000;
+   log({event:'sw_all_time_ready',rows:data.winners.length,ms:now()-started});
+  },error=>{
+   next=now()+120000;
+   log({event:'sw_all_time_delayed',code:/^[A-Z0-9]{5}$/.test(error.code)?error.code:'OTHER'});
+  }).finally(()=>{job=null;});
+  return job;
+ }
+ return {refresh,read(){
+  refresh();
+  return value && now()-Date.parse(value.updated_at)<600000 ? value : null;
+ }};
+}
 export function createWinnersReader({pool,env=process.env,now=Date.now}){
+ const live=env===process.env && !!env.DATABASE_URL && !!env.CSA_KEY_ID && !!env.CSA_SECRET;
+ const reportPool=live?new pool.constructor({connectionString:env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1500,allowExitOnIdle:true,application_name:'sw_top_readonly'}):pool;
+ if(live)reportPool.on('error',()=>console.warn('sw_top_readonly_idle'));
+ const report=allTimeReport({pool:reportPool,accountId:env.CSA_KEY_ID,now,log:live?e=>console.info(JSON.stringify(e)):undefined});
+ if(live)setTimeout(report.refresh,8000).unref();
  const cache=new Map(),json=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
  return async request=>{
   const url=new URL(request.url);if(url.pathname!==WINNERS_PATH)return null;
   const period=url.searchParams.get('period')||'month',order=url.searchParams.get('order')||'biggest',timestamp=request.headers.get('x-sw-winners-time')||'',offered=request.headers.get('x-sw-winners-proof')||'',secret=env.CSA_SECRET;
-  if(request.method!=='GET'||!['day','month'].includes(period)||!['biggest','recent'].includes(order)||
+  if(request.method!=='GET'||!['day','month','all'].includes(period)||(period==='all'&&order!=='biggest')||!['biggest','recent'].includes(order)||
   [...url.searchParams.keys()].some(k=>!['period','order'].includes(k)||url.searchParams.getAll(k).length>1)||!secret||!env.CSA_KEY_ID||!/^\d{10,12}$/.test(timestamp)||Math.abs(now()/1000-Number(timestamp))>30||!/^[a-f0-9]{64}$/.test(offered)||!timingSafeEqual(Buffer.from(winnersProof(secret,timestamp,url.pathname+url.search)),Buffer.from(offered)))return json({error:'NOT_FOUND'},404);
+  if(period==='all'){
+   const result=report.read();
+   return result?json(result):json({error:'WINNERS_UNAVAILABLE'},503);
+  }
   const cacheKey=period+':'+order;const since=+periodStart(period,now());let entry=cache.get(cacheKey);
   if(!entry||entry.since!==since||entry.until<=now()){
    entry={since,until:Infinity,promise:null};entry.promise=readWinners(pool,{accountId:env.CSA_KEY_ID,period,order,now:now()}).then(value=>{entry.until=now()+15000;return value;},error=>{if(cache.get(cacheKey)===entry)cache.delete(cacheKey);throw error;});cache.set(cacheKey,entry);
