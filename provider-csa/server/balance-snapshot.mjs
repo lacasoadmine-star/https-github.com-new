@@ -2,6 +2,7 @@
 // journal. A signed balance callback needs a committed snapshot, not an
 // exclusive lock on the shared house wallet. Money movements retain that lock.
 import pg from 'pg';
+import {auditProviderReceipts} from './provider-audit.mjs';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {readBody,verifySignature,validateMessage} from './contract.mjs';
 import {createHash} from 'node:crypto';
@@ -108,6 +109,12 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
  if(typeof walletLockAdmission!=='boolean'||walletLockAdmission&&!movementPool)throw Error('WALLET_LOCK_ADMISSION_CONFIGURATION');
  if(Boolean(retiredPool)!==Boolean(retiredQueue)||retiredPool&&(!resolveAffinity||typeof retiredPool.connect!=='function'||typeof retiredQueue.run!=='function'))throw Error('RETIRED_PLAY_ADMISSION_CONFIGURATION');
  installDriverAdapter();
+ // The host also loads the independent payment controls. Leave its startup
+ // file untouched and perform this bounded check on a separate connection.
+ if(env===process.env&&env.CSA_KEY_ID&&walletLockAdmission){
+  const createPool=()=>new pg.Pool({connectionString:env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
+  setTimeout(()=>void auditProviderReceipts(createPool,env.CSA_KEY_ID),20000).unref();
+ }
  const ticket=createHouseTurns();
  const coalesced=new Map(),inFlightMovements=new Map();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){

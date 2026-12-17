@@ -14,7 +14,6 @@ import {createFairBalanceQueue} from './fair-balance-queue.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
 import {warmBalancePool} from './warm-balance-pool.mjs';
 import {auditWithdrawalLedger} from './withdrawal-ledger-audit.mjs';
-import {auditProviderReceipts} from './provider-audit.mjs';
 import {createOwnerAccounts} from './owner-accounts.mjs';
 import {createOwnerManagement} from './owner-management.mjs';
 import {createAgentCreation} from './agent-creation.mjs';
@@ -36,7 +35,6 @@ const createPool=()=>new pg.Pool({connectionString:process.env.DATABASE_URL,max:
 await installActivePlayLease(createPool);
 void auditPlaySchema(createPool);
 void auditWithdrawalLedger(createPool);
-setTimeout(()=>void auditProviderReceipts(createPool,process.env.CSA_KEY_ID),20000).unref();
 const diagnostic=createSchemaDiagnostic({createPool}),operatorInspection=createOperatorInspection({createPool});
 const winnersPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1000,idleTimeoutMillis:1000});
 const winners=createWinnersReader({pool:winnersPool});
