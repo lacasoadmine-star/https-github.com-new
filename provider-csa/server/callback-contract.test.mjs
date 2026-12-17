@@ -32,7 +32,7 @@ const queue=createCallbackQueue({concurrency:16}),movementQueue=createCallbackQu
 let originalCalls=0;
 const app=withBalanceSnapshots({fetch:async request=>{originalCalls++;return await handler.handle(request)||new Response('retained');}},
   {pool:reads,env,queue,movementPool:movements,movementQueue,walletLockAdmission:true});
-const server=createWalletExpressServer(app);
+const server=createWalletExpressServer(app,env);
 // Match node-host's existing warmed pools and 8192 socket backlog. Keep the
 // same cold HTTP burst and 8-second assertion; include the new fault listeners.
 await Promise.all([reads,movements].map(warmBalancePool));

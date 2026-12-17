@@ -2,13 +2,12 @@
 // journal. A signed balance callback needs a committed snapshot, not an
 // exclusive lock on the shared house wallet. Money movements retain that lock.
 import pg from 'pg';
-import {auditProviderReceipts} from './provider-audit.mjs';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {readBody,verifySignature,validateMessage} from './contract.mjs';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
 import {BalanceQueueError} from './fair-balance-queue.mjs';
-import {WALLET_LOCK_SQL,acquireWalletRows,createHouseTurns} from './wallet-lock-admission.mjs';
+import {WALLET_LOCK_SQL,acquireWalletRows} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
 const lockSql=WALLET_LOCK_SQL;
 const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR SHARE';
@@ -17,39 +16,7 @@ const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR S
 // before the provider deadline even when its wallet rows were already available.
 const callbackBeforeMoneyBudgetMs=6500,activeWalletLockWaitMs=3500;
 const maxSharedMovements=4096;
-const deliveryHeaders=new Set(['content-length','x-csa-timestamp','x-csa-signature','cf-ray','x-railway-request-id','traceparent','tracestate']);
-// JSON.parse resolves duplicate keys to the last value and rounds numbers to
-// doubles. Check the literal top-level amount and keys before any admission.
-// This runs only on valid JSON. Nested metadata and quoted text are opaque.
-function unambiguousMovement(text,payload){
- if(!payload||typeof payload!=='object'||Array.isArray(payload))return false;
- let depth=0;
- const fields=new Set();
- for(let i=0;i<text.length;i++){
-  const c=text[i];
-  if(c==='{'||c==='['){depth++;continue;}
-  if(c==='}'||c===']'){depth--;continue;}
-  if(c!=='"')continue;
-  const start=i++;
-  while(i<text.length&&text[i]!=='"'){if(text[i]==='\\')i++;i++;}
-  if(depth!==1)continue;
-  let j=i+1;
-  while(j<text.length&&/\s/.test(text[j]))j++;
-  if(text[j]!==':')continue;
-  const key=JSON.parse(text.slice(start,i+1));
-  if(fields.has(key))return false;
-  fields.add(key);
-  if(key!=='amount')continue;
-  const literal=/^\s*(-?)(\d+)(?:\.(\d+))?(?:[Ee]([+-]?\d+))?\s*[,}]/.exec(text.slice(j+1));
-  if(!literal||!Number.isSafeInteger(payload.amount)||payload.amount<0)return false;
-  const digits=(literal[2]+(literal[3]||'')).replace(/^0+/,'');
-  if(!digits)continue;
-  const significant=digits.replace(/0+$/,'');
-  const power=Number(literal[4]||0)-(literal[3]?.length||0)+digits.length-significant.length;
-  if(literal[1]||power<0||power>15||significant+'0'.repeat(power)!==String(payload.amount))return false;
- }
- return true;
-}
+const deliveryHeaders=new Set(['x-csa-timestamp','x-csa-signature','cf-ray','x-railway-request-id','traceparent','tracestate']);
 function movementIdentity(request,payload){
  // Proof is verified independently for every delivery. A provider retry may
  // have a new delivery timestamp or JSON key order. Keep every other payload
@@ -72,7 +39,7 @@ function installDriverAdapter(){
   if(current?.readOnly===false&&current.walletLockAdmission&&(statement===lockSql||statement?.text===lockSql)){
    const callback=typeof args.at(-1)==='function'?args.pop():null;
    const operation=acquireWalletRows(this,query,statement,args,{
-    turn:current.turn,waitMs:current.walletLockWaitMs,deadlineAt:current.walletLockDeadline,onContention:current.onWalletContention,
+    waitMs:current.walletLockWaitMs,deadlineAt:current.walletLockDeadline,onContention:current.onWalletContention,
    });
    if(callback){void operation.then(result=>callback(null,result),error=>callback(error));return;}
    return operation;
@@ -109,18 +76,9 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
  if(typeof walletLockAdmission!=='boolean'||walletLockAdmission&&!movementPool)throw Error('WALLET_LOCK_ADMISSION_CONFIGURATION');
  if(Boolean(retiredPool)!==Boolean(retiredQueue)||retiredPool&&(!resolveAffinity||typeof retiredPool.connect!=='function'||typeof retiredQueue.run!=='function'))throw Error('RETIRED_PLAY_ADMISSION_CONFIGURATION');
  installDriverAdapter();
- // The host also loads the independent payment controls. Leave its startup
- // file untouched and perform this bounded check on a separate connection.
- if(env===process.env&&env.CSA_KEY_ID&&walletLockAdmission){
-  const createPool=()=>new pg.Pool({connectionString:env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
-  setTimeout(()=>void auditProviderReceipts(createPool,env.CSA_KEY_ID),20000).unref();
- }
- const ticket=createHouseTurns();
  const coalesced=new Map(),inFlightMovements=new Map();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
-  if(new URL(request.url).pathname!=='/api/csa/wallet')return previous.fetch(request,...context);
-  const refuse=()=>Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
-  if(request.method!=='POST'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return refuse();
+  if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
   const started=performance.now();
   let message,balanceKey,movementKey,forwarded=request;
   try{
@@ -129,14 +87,14 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    // exact signed bytes; never parse and re-encode the provider's payload.
    const raw=await readBody(request);
    forwarded=new Request(request,{body:new Uint8Array(raw)});
-   if(!verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now}))return refuse();
-   const text=new TextDecoder('utf-8',{fatal:true}).decode(raw);
-   const payload=JSON.parse(text);
-   if(!unambiguousMovement(text,payload))return refuse();
-   message=validateMessage(payload);
-   if(message.type==='balance')balanceKey=message.player_id+'\0'+createHash('sha256').update(raw).digest('hex');
-   else if(movementQueue&&context.length===0)movementKey=movementIdentity(request,payload);
-  }catch{return refuse();}
+   if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now})){
+    const payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
+    message=validateMessage(payload);
+    if(message.type==='balance')balanceKey=message.player_id+'\0'+createHash('sha256').update(raw).digest('hex');
+    else if(movementQueue&&context.length===0)movementKey=movementIdentity(request,payload);
+   }
+  }catch{if(request.bodyUsed&&forwarded===request)return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});}
+  if(!message)return previous.fetch(forwarded,...context);
   const execute=async()=>{
    const affinity=await resolveAffinity?.(message.player_id);
    const lane=affinity?.key||message.player_id;
@@ -153,17 +111,13 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
       // the original handler, complete locks and transaction exactly once.
       const useRetired=affinity?.ended&&retiredQueue;
       const admission=useRetired?retiredQueue:movementQueue,selectedPool=useRetired?retiredPool:movementPool;
-      const response=await admission.run(lane,async()=>{
-       const turn=walletLockAdmission?ticket():null;
-       try{return await scope.run({turn,
+      const response=await admission.run(lane,()=>scope.run({
        pool:selectedPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention,
        // Queueing, identity resolution and lock acquisition share a deadline.
        // The original transaction and receipt are never replayed here.
        walletLockDeadline:started+callbackBeforeMoneyBudgetMs,
        walletLockWaitMs:useRetired?undefined:activeWalletLockWaitMs,
-       },()=>previous.fetch(forwarded,...context));}
-       finally{turn?.leave();}
-      });
+      },()=>previous.fetch(forwarded,...context)));
       if(diagnose)void diagnose(response,message).catch(()=>{});
       return response;
      }catch(error){if(!(error instanceof BalanceQueueError))throw error;

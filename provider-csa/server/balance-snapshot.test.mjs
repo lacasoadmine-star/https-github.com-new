@@ -1,3 +1,4 @@
+import {providerDelivery} from './provider-delivery.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';
 import pg from 'pg';import {readFile} from 'node:fs/promises';import {createHmac} from 'node:crypto';
 import {createCsaPostgresStore} from './postgres.mjs';import {createCsaWalletHandler} from './handler.mjs';
@@ -42,7 +43,7 @@ await test('signed balance snapshots preserve original authorization and financi
    assert.equal((await pool.query('SELECT count(*)::int n FROM sw_rebuild.ledger')).rows[0].n,0);
   });
   await t.test('raw signed bytes survive actual Express HTTP and return the same original wallet balance',async()=>{
-   await reset();const server=createWalletExpressServer(app);await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+   await reset();const server=createWalletExpressServer(app,env);await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
    try{const q=signed(' {"type":"balance", "player_id":"'+id+'", "currency":"ETB"}\n');const r=await fetch('http://127.0.0.1:'+server.address().port+'/api/csa/wallet',{method:'POST',headers:q.headers,body:await q.text()});assert.equal(r.status,200);assert.deepEqual(await r.json(),{status:'OK',balance:10000});}finally{await new Promise(resolve=>server.close(resolve));}
   });
   await t.test('unrelated routes retain the original Request, context and response',async()=>{
@@ -61,7 +62,8 @@ await test('signed balance snapshots preserve original authorization and financi
    await pool.query("INSERT INTO sw_rebuild.wallets SELECT x,100000 FROM unnest($1::text[]) x", [players]);
    await pool.query("INSERT INTO sw_csa.players(account_id,player_id,currency,user_id,email,phone) SELECT $1,p,'ETB',x,'test@example.test','+251911000000' FROM unnest($2::text[],$3::text[]) a(x,p)",[key,players,players.map(x=>providerPlayerId(key,x))]);
    const blocker=await pool.connect();
-   const send=data=>routed.fetch(signed(data)).then(r=>r.json());
+   const deliver=providerDelivery(routed,env);
+   const send=data=>deliver(signed(data)).then(r=>r.json());
    let slow,finished=false;
    try{
     await blocker.query("BEGIN; SELECT id FROM sw_rebuild.wallets WHERE id='player' FOR UPDATE");
@@ -88,7 +90,8 @@ await test('signed balance snapshots preserve original authorization and financi
    const {createCallbackQueue}=await import('./callback-queue.mjs');
    const routed=withBalanceSnapshots({fetch:q=>handler.handle(q)},{pool:readPool,env,
     movementPool:pool,movementQueue:createCallbackQueue(),walletLockAdmission:true});
-   const send=data=>routed.fetch(signed(data)).then(r=>r.json());
+   const deliver=providerDelivery(routed,env);
+   const send=data=>deliver(signed(data)).then(r=>r.json());
    const check=async()=>{
     let event;
     await auditProviderReceipts(()=>new pg.Pool({connectionString,max:1}),key,r=>{event=r;});

@@ -47,7 +47,7 @@ test('real queued HTTP callback succeeds below eight seconds after its 6.5-secon
   const store=createCsaPostgresStore({pool:original,accountId:env.CSA_KEY_ID}),handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET});
   let invoked=0;
   const app=withBalanceSnapshots({fetch:r=>{invoked++;return handler.handle(r);}},{pool:reads,env,movementPool:movements,movementQueue:queue,walletLockAdmission:true});
-  const {createWalletExpressServer}=await import('./express-server.mjs');server=createWalletExpressServer(app);
+  const {createWalletExpressServer}=await import('./express-server.mjs');server=createWalletExpressServer(app,env);
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const raw=JSON.stringify({type:'debit',transaction_id:'delayed-once',player_id:'p-1042',currency:'ETB',amount:2000,reason:'bet',rollback:false,round_id:'r-555',game_id:'fixture-game'}),ts=String(Math.floor(Date.now()/1000)),started=performance.now();
   const work=fetch('http://127.0.0.1:'+server.address().port+'/api/csa/wallet',{method:'POST',headers:{'content-type':'application/json','x-csa-key-id':env.CSA_KEY_ID,'x-csa-timestamp':ts,'x-csa-signature':createHmac('sha256',env.CSA_SECRET).update(ts+'.'+raw).digest('hex')},body:raw});

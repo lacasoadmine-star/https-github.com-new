@@ -68,10 +68,10 @@ test('ended grants leave healthy callbacks isolated without replacing original s
  const request=(player,type='balance',signature)=>signed(JSON.stringify({
   type,player_id:player,currency:'ETB',...(type==='balance'?{}:{amount:5000,transaction_id:player,rollback:player==='old'}),
  }),signature);
- assert.deepEqual(await (await app.fetch(request('forged','balance','0'.repeat(64)))).json(),{status:'ERROR'});
+ await app.fetch(request('forged','balance','0'.repeat(64)));
  assert.deepEqual(resolutions,[]);
  assert.deepEqual(await(await app.fetch(request('old'))).json(),{status:'ERROR'});
- assert.deepEqual(started,[]);
+ assert.deepEqual(started,['forged']);
  const retired=app.fetch(request('old','credit'));
  const first=app.fetch(request('active-one','debit'));
  const results=[];
@@ -99,11 +99,11 @@ test('callback measurements report only aggregated verified operation categories
  assert(!JSON.stringify(notes).includes('private-'));
  assert(notes.every(note=>note.p95UpperMs>=note.p50UpperMs&&note.maxMs>=note.p95UpperMs));
 });
-test('valid movement keeps exact bytes and malformed or forged deliveries never reach the handler',async()=>{
+test('movement, malformed and forged callbacks keep exact signed bytes and never enter the balance queue',async()=>{
  const seen=[],app=withBalanceSnapshots({async fetch(q){seen.push(await q.text());return Response.json({status:'ERROR'});}},{pool,env,queue:{run(){assert.fail('non-balance queued');}}});
  const raw=' {"type":"debit", "transaction_id":"same", "amount":1,"player_id":"a","currency":"ETB"}\n';
  for(const q of [signed(raw),signed('not-json'),signed('{"type":"balance","player_id":"a","currency":"ETB"}','0'.repeat(64))])assert.deepEqual(await(await app.fetch(q)).json(),{status:'ERROR'});
- assert.deepEqual(seen,[raw]);
+ assert.deepEqual(seen,[raw,'not-json','{"type":"balance","player_id":"a","currency":"ETB"}']);
 });
 test('different raw balance payloads cannot coalesce a refusal into somebody else\'s successful response',async()=>{
  let calls=0;const app=withBalanceSnapshots({async fetch(q){calls++;const m=await q.json();return Response.json(m.extra?{status:'ERROR'}:{status:'OK',balance:123});}},{pool,env,queue:createFairBalanceQueue({concurrency:2})});
