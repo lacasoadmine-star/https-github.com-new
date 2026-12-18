@@ -6,6 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {restoreGames} from './restore.mjs';
+import {titles200} from './title-search.mjs';
 import {release, studio199} from './handoff.mjs';
 import {continueGames, revision as initialRevision} from './continuity.mjs';
 
@@ -15,9 +16,11 @@ function sources(root) {
   return Object.fromEntries(files.map(n=>[n,fs.readFileSync(path.join(root,n),'utf8')]));
 }
 const live=sources(activeDir), historical=sources(decDir);
-const touch=flag==='--touch';
+const names=flag==='--titles';
+const touch=names||flag==='--touch';
 const revision=touch?release:initialRevision;
-const restored=(touch?studio199:s=>s)(continueGames(restoreGames(live,historical)));
+const base=(touch?studio199:s=>s)(continueGames(restoreGames(live,historical)));
+const restored=names?titles200(base):base;
 const candidate=fs.mkdtempSync(path.join(os.tmpdir(),'superwin-games-'));
 const read=(root,file)=>import(pathToFileURL(path.resolve(root,file)).href);
 const origin='https://superwinn.net';
@@ -99,7 +102,22 @@ try {
     }
   }
   assert.equal(ids.size,snapshot.games.length);
-  assert.equal(restored['catalogue.mjs'],live['catalogue.mjs']);
+  assert.equal(base['catalogue.mjs'],live['catalogue.mjs']);
+  if(names){
+    assert.deepEqual(Object.keys(restored).filter(k=>base[k]!==restored[k]),['catalogue.mjs']);
+    const games=q=>next.playableLobby(snapshot,page(q)).games;
+    for(const q of ['Multi+Hot+5','Multihot5','MuLti%20Hot5','MULTI-HOT-5']){
+      const results=games('q='+q);
+      assert.equal(results[0].playPath,'/games/csa_58069');
+      assert.equal(results.filter(g=>g.providerGameId==='58069').length,1);
+    }
+    assert.equal(games('q=Multi+Hot+5').length,5);
+    assert.equal(games('q=Multi+Hot+5+Deluxe')[0].providerGameId,'65476');
+    assert.equal(games('q=HabeshaFortune5')[0].providerGameId,'58874');
+    assert.equal(games('q=Multi+Hot+5&studio=kagaming').length,0);
+    assert.equal(games('q=Multi+Hot+5&filter=favorites&ids=csa_65476').length,1);
+    assert.equal(games('q=Foxy+Hot+20').length,0);
+  }
   let compared=pages;
   for(const q of [...Array.from(categories,c=>'category='+encodeURIComponent(c)),
       ...Array.from(studios,s=>'studio='+encodeURIComponent(s)), 'q=jetx','q=20','filter=new','filter=featured',

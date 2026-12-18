@@ -20,3 +20,7 @@ One browser selection owns navigation. A late result from a dismissed sheet cann
 Only an explicit HTTP 502 JSON refusal containing just `LAUNCH_FAILED` can start a single follow-up attempt. This follows [CSA API documentation](https://casinosoftwareaggregator.com/docs/) and requires a fresh positive heartbeat on that same grant. A gateway page, transport error, ambiguous reply, revoked grant or rate limit must never trigger that second POST. A player can explicitly try again from the existing form. The authenticated provider alone determines the outcome of a spin.
 
 The default period is Monthly. Daily and All Time stay selectable. The promotion dated 15 December is labelled with its date. Current eligibility information remains accessible in Promotions. No historical transfer or win is recreated.
+
+## Catalogue title lookup
+
+Use `titles200` from title-search.mjs on the prior studio output, retaining the same edge. Verify with `--titles` in place of `--touch`. This adds exact title comparisons ignoring spaces, underscores and hyphens. Existing partial search, studios, favourites, categories, enabled listings and game IDs remain authoritative.
