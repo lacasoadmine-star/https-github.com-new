@@ -9,7 +9,7 @@ import {createCsaWalletHandler} from '../server/handler.mjs';
 import {createWalletExpressServer} from '../server/express-server.mjs';
 import {withBalanceSnapshots} from '../server/balance-snapshot.mjs';
 import {createFairBalanceQueue} from '../server/fair-balance-queue.mjs';
-import {acquireWalletRows,WALLET_LOCK_SQL} from '../server/wallet-lock-admission.mjs';
+import {acquireWalletRows,WALLET_LOCK_SQL,observeWalletReleases} from '../server/wallet-lock-admission.mjs';
 if(process.env.CSA_LOCAL_FINANCE_FIXTURES!=='1')throw Error('LOCAL_FINANCE_FIXTURE_OPT_IN_REQUIRED');
 const database='csa_video_'+process.pid+'_qa';
 const url='postgres://postgres:csa-local-test-only@127.0.0.1:55432/'+database;
@@ -33,6 +33,7 @@ try{
  for(const admission of [false,true])await test((admission?'corrected':'baseline')+' house-first lock acquisition does not turn another Player\'s stalled wallet into a shared-house wait',async()=>{
   await reset();
   const original=new pg.Pool({connectionString:url,max:6}),balance=new pg.Pool({connectionString:url,max:2}),movement=new pg.Pool({connectionString:url,max:6,application_name:'video-movement'});
+  observeWalletReleases(movement);
   const failures=[],env={DATABASE_URL:url,CSA_KEY_ID:'fixture',CSA_SECRET:'local-fixture-signature'};
   const store=createCsaPostgresStore({pool:original,accountId:'fixture',houseWalletId:'external-clearing'});
   const handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,origin:'https://fixture.invalid',onError:r=>failures.push(r.code)});
@@ -84,6 +85,7 @@ try{
  await test('consecutive 4 ETB spins survive a transient wallet lock and another Player continues independently',async()=>{
   await reset();
   const original=new pg.Pool({connectionString:url,max:6}),balance=new pg.Pool({connectionString:url,max:2}),movement=new pg.Pool({connectionString:url,max:6});
+  observeWalletReleases(movement);
   const env={DATABASE_URL:url,CSA_KEY_ID:'fixture',CSA_SECRET:'consecutive-spin-local-signature'};
   const store=createCsaPostgresStore({pool:original,accountId:env.CSA_KEY_ID,houseWalletId:'external-clearing'});
   const errors=[],handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,origin:'https://fixture.invalid',onError:r=>errors.push(r.code)});

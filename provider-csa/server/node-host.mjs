@@ -11,6 +11,7 @@ import {installActivePlayLease} from './active-play-lease.mjs';
 import {withBalanceSnapshots} from './balance-snapshot.mjs';
 import {createBalanceDiagnostics} from './balance-diagnostics.mjs';
 import {createFairBalanceQueue} from './fair-balance-queue.mjs';
+import {observeWalletReleases} from './wallet-lock-admission.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
 import {warmBalancePool} from './warm-balance-pool.mjs';
 import {auditWithdrawalLedger} from './withdrawal-ledger-audit.mjs';
@@ -58,6 +59,7 @@ const controlCenter=createControlCenter({pool:fundingPool,refreshLimits,onError:
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const retiredPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:400,idleTimeoutMillis:10000});
+observeWalletReleases(movementPool,retiredPool);
 const sessionScopePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
  options:'-c statement_timeout=250ms -c lock_timeout=150ms'});
 const playLaunchPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:12,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});

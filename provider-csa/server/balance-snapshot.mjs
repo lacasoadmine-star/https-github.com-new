@@ -7,10 +7,14 @@ import {readBody,verifySignature,validateMessage} from './contract.mjs';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
 import {BalanceQueueError} from './fair-balance-queue.mjs';
-import {WALLET_LOCK_SQL,acquireWalletRows,createWalletWakeups} from './wallet-lock-admission.mjs';
+import {WALLET_LOCK_SQL,acquireWalletRows} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
 const lockSql=WALLET_LOCK_SQL;
 const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR SHARE';
+// Keep room for the original commit and gateway response inside eight seconds.
+// The old five-second admission budget could reject a correctly queued callback
+// before the provider deadline even when its wallet rows were already available.
+const callbackBeforeMoneyBudgetMs=6500,activeWalletLockWaitMs=3500;
 const maxSharedMovements=4096;
 const deliveryHeaders=new Set(['x-csa-timestamp','x-csa-signature','cf-ray','x-railway-request-id','traceparent','tracestate']);
 function movementIdentity(request,payload){
@@ -35,12 +39,7 @@ function installDriverAdapter(){
   if(current?.readOnly===false&&current.walletLockAdmission&&(statement===lockSql||statement?.text===lockSql)){
    const callback=typeof args.at(-1)==='function'?args.pop():null;
    const operation=acquireWalletRows(this,query,statement,args,{
-    transactionBound:true,wakeups:current.wakeups,onContention:current.onWalletContention,
-    onLocked:ids=>{
-     if(current.finished){current.wakeups.released(ids);return;}
-     current.lockedIds.push(ids);
-     current.wakeups.acquired(ids);
-    },
+    waitMs:current.walletLockWaitMs,deadlineAt:current.walletLockDeadline,onContention:current.onWalletContention,
    });
    if(callback){void operation.then(result=>callback(null,result),error=>callback(error));return;}
    return operation;
@@ -77,7 +76,6 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
  if(typeof walletLockAdmission!=='boolean'||walletLockAdmission&&!movementPool)throw Error('WALLET_LOCK_ADMISSION_CONFIGURATION');
  if(Boolean(retiredPool)!==Boolean(retiredQueue)||retiredPool&&(!resolveAffinity||typeof retiredPool.connect!=='function'||typeof retiredQueue.run!=='function'))throw Error('RETIRED_PLAY_ADMISSION_CONFIGURATION');
  installDriverAdapter();
- const wakeups=createWalletWakeups();
  const coalesced=new Map(),inFlightMovements=new Map();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
@@ -113,17 +111,13 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
       // the original handler, complete locks and transaction exactly once.
       const useRetired=affinity?.ended&&retiredQueue;
       const admission=useRetired?retiredQueue:movementQueue,selectedPool=useRetired?retiredPool:movementPool;
-      const response=await admission.run(lane,async()=>{
-       const movement={pool:selectedPool,connectionString:env.DATABASE_URL,readOnly:false,
-        walletLockAdmission,onWalletContention,wakeups,lockedIds:[],finished:false};
-       try{return await scope.run(movement,()=>previous.fetch(forwarded,...context));}
-       finally{
-        // The original handler finishes its transaction before returning.
-        // Wake a contender on commit or rollback, never replay money.
-        movement.finished=true;
-        for(const ids of movement.lockedIds)wakeups.released(ids);
-       }
-      });
+      const response=await admission.run(lane,()=>scope.run({
+       pool:selectedPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention,
+       // Queueing, identity resolution and lock acquisition share a deadline.
+       // The original transaction and receipt are never replayed here.
+       walletLockDeadline:started+callbackBeforeMoneyBudgetMs,
+       walletLockWaitMs:useRetired?undefined:activeWalletLockWaitMs,
+      },()=>previous.fetch(forwarded,...context)));
       if(diagnose)void diagnose(response,message).catch(()=>{});
       return response;
      }catch(error){if(!(error instanceof BalanceQueueError))throw error;

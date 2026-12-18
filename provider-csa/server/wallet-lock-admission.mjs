@@ -35,8 +35,24 @@ export function createWalletWakeups(){
  };
 }
 
+// Track a checkout only until pg returns or discards the client. This
+// preserves the verified balance adapter and also covers rollback and errors.
+const checkouts=new WeakMap();
+export function observeWalletReleases(...pools){
+ const wakeups=createWalletWakeups();
+ for(const pool of pools){
+  pool.on('acquire',client=>checkouts.set(client,{wakeups,ids:[]}));
+  pool.on('release',(_err,client)=>{
+   const state=checkouts.get(client);
+   if(!state)return;
+   checkouts.delete(client);
+   for(const ids of state.ids)state.wakeups.released(ids);
+  });
+ }
+}
+
 export async function acquireWalletRows(client,nativeQuery,statement,args,{
- waitMs=1500,deadlineAt=Infinity,transactionBound=false,wakeups,onLocked,
+ waitMs=1500,deadlineAt=Infinity,
  onContention=observed,now=()=>performance.now(),sleep=ms=>pause(ms)
 }={}){
  const values=Array.isArray(args[0])?args[0]:typeof statement==='object'?statement.values:undefined;
@@ -44,7 +60,9 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
  if(!Array.isArray(ids)||ids.length<1||ids.length>2||ids.some(id=>typeof id!=='string'||!id))return nativeQuery.call(client,statement,...args);
  // A verified movement already has an enclosing transaction deadline.
  // Keep the bounded fallback for callers without that cancellation path.
- const activeGame=transactionBound&&typeof client.release==='function';
+ const activeGame=Number.isFinite(deadlineAt)&&typeof client.release==='function';
+ const checkout=activeGame&&checkouts.get(client);
+ const wakeups=checkout?.wakeups;
  const required=new Set(ids).size,deadline=activeGame?Infinity:Math.min(now()+waitMs,deadlineAt);
  const timedOut=()=>Object.assign(Error('WALLET_LOCK_WAIT_TIMEOUT'),{code:'55P03'});
  const locked=typeof statement==='string'?WALLET_LOCK_SQL+' SKIP LOCKED':{...statement,text:WALLET_LOCK_SQL+' SKIP LOCKED'};
@@ -59,7 +77,7 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
   firstAttempt=false;
   // Defer redundant probes when the same process is already acquiring
   // a conflicting row. A stale hint can cost at most one fallback interval.
-  const hints=activeGame&&onLocked&&wakeups;
+  const hints=wakeups;
   if(hints){
    const busy=hints.busy(ids);
    if(busy.length)await hints.wait(busy,120); // wake immediately on local release
@@ -72,7 +90,10 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
    catch(error){await query('ROLLBACK TO SAVEPOINT '+savepoint);await query('RELEASE SAVEPOINT '+savepoint);throw error;}
    if(result.rowCount===required){
     await query('RELEASE SAVEPOINT '+savepoint);
-    onLocked?.(ids);
+    if(checkout&&checkouts.get(client)===checkout){
+     checkout.ids.push(ids);
+     wakeups.acquired(ids);
+    }else if(announced)hints.released(ids);
     complete=true;
     return result;
    }

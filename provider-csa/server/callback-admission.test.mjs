@@ -8,7 +8,7 @@ import {createCsaPostgresStore} from './postgres.mjs';
 import {createCsaWalletHandler} from './handler.mjs';
 import {withBalanceSnapshots} from './balance-snapshot.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
-import {acquireWalletRows,WALLET_LOCK_SQL} from './wallet-lock-admission.mjs';
+import {acquireWalletRows,WALLET_LOCK_SQL,observeWalletReleases} from './wallet-lock-admission.mjs';
 
 test('expired pre-money budget still probes free rows once, without running any financial work',async()=>{
  const calls=[],client={};
@@ -86,6 +86,7 @@ test('signed late credit survives a busy player, queue delay and repeated delive
  const connectionString=url.href;
  const pool=new pg.Pool({connectionString,max:3}),retiredPool=new pg.Pool({connectionString,max:2});
  const env={DATABASE_URL:connectionString,CSA_KEY_ID:'late-qa',CSA_SECRET:'isolated-late-fixture'};
+ observeWalletReleases(pool,retiredPool);
  const retiredQueue=createCallbackQueue({concurrency:2});
  let blocker,release,started=0,joined=0;
  try{
