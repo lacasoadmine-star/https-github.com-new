@@ -72,7 +72,12 @@ try {
   for(const asset of Object.values(assets))if(asset.type.includes('javascript'))
     assert.doesNotMatch(asset.body,/AbortSignal\.timeout\(|setTimeout\(\(\)=>[\w?.]+abort\(/);
   assert.ok(restored['play-shell.mjs'].includes('play-session-v3.mjs?v='+revision));
-  const title=await (await seo.fetch(new Request(origin+'/seo-title.js?v='+revision),{},{})).text();
+  // The CSS and button labels are served on a literal route, without a query.
+  const edgeSource=fs.readFileSync(path.join(seoDir,'worker.mjs'),'utf8');
+  assert.ok(edgeSource.includes("script.src='/seo-title.js';"));
+  assert.ok(edgeSource.includes('<script defer src="/seo-title.js">'));
+  assert.ok(!edgeSource.includes('/seo-title.js?'));
+  const title=await (await seo.fetch(new Request(origin+'/seo-title.js'),{},{})).text();
   assert.ok(title.includes("'touch-r5'")&&title.includes('Superwin promotions')&&title.includes('5% daily cashback'));
   assert.ok(title.includes('.csa-winner-description{display:block}'));
   const page=q=>new URL('/api/csa/lobby?'+q,origin);

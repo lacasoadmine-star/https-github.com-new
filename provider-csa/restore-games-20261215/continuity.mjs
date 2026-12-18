@@ -127,8 +127,7 @@ export function playerDashboard(live,historical){
   const anchor=active.split(mount)[1]?.slice(0,50);
   if(!anchor)throw Error('Unexpected style mount');
   original=once(original,anchor,mount+anchor);
-  let code=once(live['worker.mjs'],active,original);
-  code=once(code,"script.src='/seo-title.js';","script.src='/seo-title.js?v="+revision+"';");
-  code=once(code,'<script defer src="/seo-title.js">','<script defer src="/seo-title.js?v='+revision+'">');
+  // Only the literal /seo-title.js URL matches the public dashboard route.
+  const code=once(live['worker.mjs'],active,original);
   return {...live,'worker.mjs':winnerRead(code)};
 }
