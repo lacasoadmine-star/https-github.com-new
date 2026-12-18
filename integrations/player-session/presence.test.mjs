@@ -51,7 +51,7 @@ test('forged leases, foreign tokens and foreign-origin renewal remain refused',a
  assert.equal((await sessionGate(new Request(q,{headers}),env,previous,{}, {now})).status,403);
 });
 test('recovery preserves native revocation, staff and blocked-user refusal, and transient errors never clear login',async()=>{
- for(const result of [new Response(null,{status:401}),Response.json({id:'staff',role:'agent'}),Response.json({id:'blocked',role:'player',status:'blocked'})]){
+ for(const result of [new Response(null,{status:401}),Response.json({id:'staff',role:'agent'}),Response.json({authenticated:false,id:'inactive',role:'player'}),Response.json({id:'blocked',role:'player',status:'blocked'})]){
   const refused=await sessionGate(request('/_player/presence','','POST'),env,{fetch:async()=>result},{},{now});
   assert.equal(refused.status,401);assert.equal(refused.headers.get('x-zplay-session'),'expired');
  }
@@ -73,24 +73,40 @@ test('recovery runs one authorized original action after a canonical read and re
  },body:JSON.stringify({action:'heartbeat',id:'the-current-game'})});
  assert.equal((await sessionGate(action(true),env,native,{}, {now})).status,403);
  assert.deepEqual(calls,[]);
- const result=await sessionGate(action(false),env,native,{}, {now});
+ const requestOnce=action(false);
+ assert.equal(await sessionGate(requestOnce,env,native,{}, {now}),null);
+ assert.deepEqual(calls,[['GET','/api/me']]);
+ const result=await decorateSession(requestOnce,await native.fetch(requestOnce),env,{now});
  assert.deepEqual(await result.json(),{active:true});
  assert.equal(result.headers.getSetCookie().length,1);
  assert.deepEqual(calls,[['GET','/api/me'],['POST','/api/csa/play-session']]);
 });
+test('only the checked request can renew after the machine router succeeds, without overriding rotation',async()=>{
+ const native={fetch:async()=>Response.json({id:'existing',role:'player',status:'active'})};
+ const next=()=>request('/api/machine-session','');
+ for(const response of [new Response(null,{status:401}),new Response(null,{status:503}),
+    new Response(null,{headers:{'set-cookie':'sw_session=; Max-Age=0'}}),Response.json({ok:true})]){
+  const checked=next();
+  assert.equal(await sessionGate(checked,env,native,{}, {now}),null);
+  assert.equal((await decorateSession(next(),Response.json({}),env,{now})).headers.has('set-cookie'),false);
+  const actual=await decorateSession(checked,response,env,{now});
+  if(response.ok&&!response.headers.has('set-cookie'))assert.match(actual.headers.get('set-cookie'),/^__Host-zplay_presence=/);
+  else assert.equal(actual,response);
+ }
+ const duplicate=new Request(origin+'/api/me',{headers:{cookie:'sw_session='+token+'; sw_session='+'b'.repeat(64)}});
+ assert.equal((await sessionGate(duplicate,env,previous,{}, {now})).status,401);
+});
 test('a wallet or game refusal does not delete a valid canonical login',async()=>{
  const lease=await issue(token,secret,now);
- for(const path of ['/api/csa/play-session','/api/csa/launch','/api/wallet/status']){
+ for(const path of ['/api/csa/play-session','/api/csa/launch','/api/wallet/status','/api/machine-session','/api/slots/session']){
   const upstream=Response.json({error:'PLAY_SESSION_EXPIRED'},{status:401});
   const r=await decorateSession(request(path,lease),upstream,env,{now});
   assert.equal(r,upstream);assert.equal(r.status,401);assert.equal(r.headers.get('set-cookie'),null);
  }
 });
 test('canonical revocation and explicit logout still clear both cookies',async()=>{
- for(const path of ['/api/me','/api/machine-session','/api/slots/session']){
-  const r=await decorateSession(request(path,''),new Response(null,{status:401}),env,{now});
-  assert.equal(r.headers.get('x-zplay-session'),'expired');assert.equal(r.headers.getSetCookie().length,2);
- }
+ const revoked=await decorateSession(request('/api/me',''),new Response(null,{status:401}),env,{now});
+ assert.equal(revoked.headers.get('x-zplay-session'),'expired');assert.equal(revoked.headers.getSetCookie().length,2);
  const r=await decorateSession(request('/api/logout','','POST'),new Response(null,{status:200}),env,{now});
  assert.equal(r.headers.get('x-zplay-session'),'expired');assert.match(r.headers.get('set-cookie'),/Max-Age=0/);
 });

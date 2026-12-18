@@ -27,9 +27,19 @@ export function expire(response){const r=new Response(response.body,response);r.
 const reply=(body,status)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 export function publicAPI(path){return ['/api/config','/api/health','/api/session','/api/slots/session','/api/slots/games','/api/player-game-catalog','/api/internal-catalog'].includes(path)||/^\/api\/slots\/games\/[a-z0-9_]+$/.test(path);}
 export function withoutSession(request){const headers=new Headers(request.headers);headers.delete('cookie');headers.delete('authorization');return new Request(request,{headers});}
+// The original Player router calls decorateSession with this exact request
+// after its own machine/API checks. Never forward an action from this gate.
+const renewAfterAuthorization=new WeakSet();
+async function renewed(response,token,env,now){
+ if(!response.ok||response.headers.has('set-cookie')||response.headers.get('X-Zplay-Session')==='expired')return response;
+ const r=new Response(response.body,response);
+ r.headers.append('Set-Cookie',cookie(await issue(token,env.PLAYER_PRESENCE_KEY,now)));
+ r.headers.set('Cache-Control','private, no-store');
+ return r;
+}
 async function checkNativePlayer(request,previous,env,ctx,token){
  const headers=new Headers(request.headers);
- for(const name of ['authorization','content-type','content-length','content-encoding','x-guard-content-length'])headers.delete(name);
+ for(const name of ['authorization','content-type','content-length','content-encoding','x-guard-content-length','if-modified-since','if-none-match','range'])headers.delete(name);
  headers.set('cookie','sw_session='+token);
  headers.set('accept','application/json');
  headers.set('cache-control','no-store');
@@ -38,6 +48,7 @@ async function checkNativePlayer(request,previous,env,ctx,token){
   if(response.status===401)return {active:false};
   if(!response.ok)return null;
   const identity=await response.clone().json();
+  if(identity?.authenticated===false)return {active:false};
   const user=identity?.user??identity;
   if(!user?.id||typeof user.role!=='string')return null;
   return {active:user.role==='player'&&(!user.status||user.status==='active'),response};
@@ -52,6 +63,8 @@ export async function sessionGate(request,env,previous,ctx,{now=Date.now()}={}){
  if(!presence&&!path.startsWith('/api/'))return null;
  if(!presence&&request.method==='POST'&&/^\/api\/(?:(?:auth|player)\/)?(?:login|register|logout)$/.test(path))return null;
  if(!c.session)return presence?reply({active:false},401):null;
+ if((request.headers.get('cookie')||'').split(';').filter(x=>x.trim().startsWith('sw_session=')).length!==1)
+  return reply({detail:'PLAYER_SESSION_AMBIGUOUS'},401);
  const expiry=c.lease?await signedExpiry(c.lease,c.session,env.PLAYER_PRESENCE_KEY):null;
  const valid=expiry!==null&&expiry>now&&expiry<=now+TTL;
  let checked=null;
@@ -72,12 +85,8 @@ export async function sessionGate(request,env,previous,ctx,{now=Date.now()}={}){
  }
  if(presence){const r=reply({active:true,expiresAt:now+TTL},200);r.headers.append('Set-Cookie',cookie(await issue(c.session,env.PLAYER_PRESENCE_KEY,now)));return r;}
  if(checked){
-  const upstream=path==='/api/me'&&request.method==='GET'?checked.response:await previous.fetch(request,env,ctx);
-  if(!upstream.ok)return decorateSession(request,upstream,env,{now});
-  const r=new Response(upstream.body,upstream);
-  r.headers.append('Set-Cookie',cookie(await issue(c.session,env.PLAYER_PRESENCE_KEY,now)));
-  r.headers.set('Cache-Control','no-store');
-  return r;
+  if(path==='/api/me'&&request.method==='GET')return renewed(checked.response,c.session,env,now);
+  renewAfterAuthorization.add(request);
  }
  return null;
 }
@@ -91,6 +100,7 @@ export async function decorateSession(request,response,env,{now=Date.now()}={}){
  // A game grant or a separate upstream service can refuse a request while
  // the canonical login remains valid. Only canonical identity endpoints may
  // end the login here; every other handler still enforces its own auth.
- if(response.status===401&&c.session&&['/api/me','/api/machine-session','/api/slots/session'].includes(path))return expire(response);
+ if(response.status===401&&c.session&&path==='/api/me')return expire(response);
+ if(renewAfterAuthorization.delete(request))return renewed(response,c.session,env,now);
  return response;
 }
