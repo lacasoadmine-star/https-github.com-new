@@ -1,4 +1,6 @@
 import {providerDelivery} from './provider-delivery.mjs';
+import {createCreditRecovery} from './credit-recovery.mjs';
+import {observeWalletReleases} from './wallet-lock-admission.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';
 import pg from 'pg';import {readFile} from 'node:fs/promises';import {createHmac} from 'node:crypto';
 import {createCsaPostgresStore} from './postgres.mjs';import {createCsaWalletHandler} from './handler.mjs';
@@ -50,12 +52,56 @@ await test('signed balance snapshots preserve original authorization and financi
    const request=new Request('https://fixture.invalid/api/me'),context={fixture:true},response=new Response('original');
    const wrapped=withBalanceSnapshots({fetch(q,c){assert.equal(q,request);assert.equal(c,context);return response;}},{pool:readPool,env});assert.equal(await wrapped.fetch(request,context),response);
   });
-  await t.test('one locked player, 32 other players, distinct ETB bets and wins on the same round, repeated signed deliveries',async()=>{
+  await t.test('a signed balance following an admitted win waits for that player only, including split awards',async()=>{
+   await reset();
+   const {createCallbackQueue}=await import('./callback-queue.mjs');
+   const waiter=Promise.withResolvers(),movements=new pg.Pool({connectionString,max:3});
+   const routed=withBalanceSnapshots({fetch:q=>handler.handle(q)},{pool:readPool,env,queue:createCallbackQueue({concurrency:1}),
+    movementPool:movements,movementQueue:createCallbackQueue({concurrency:3}),walletLockAdmission:true,onWalletContention:waiter.resolve});
+   const deliver=providerDelivery(routed,env),send=data=>deliver(signed(data)).then(r=>r.json());
+   const other=providerPlayerId(key,'other');
+   await pool.query("INSERT INTO sw_rebuild.users VALUES('other','player','active');INSERT INTO sw_rebuild.wallets VALUES('other',30000)");
+   await pool.query("INSERT INTO sw_csa.players(account_id,player_id,currency,user_id,email,phone) VALUES($1,$2,'ETB','other','other@example.test','+251911000001')",[key,other]);
+   const blocker=await pool.connect();
+   const prize=(tx,amount)=>body('credit',{transaction_id:tx,amount,round_id:'shared',game_id:'58069'});
+   let first,second,reading;
+   try{
+    await blocker.query("BEGIN; SELECT id FROM sw_rebuild.wallets WHERE id='player' FOR UPDATE");
+    first=send(prize('a',2000000));
+    await waiter.promise;
+    second=send(prize('b',735));
+    await new Promise(setImmediate);
+    reading=send(body());
+    assert.deepEqual(await send(body('balance',{player_id:other})),{status:'OK',balance:30000});
+    assert.deepEqual(await send({...prize('c',50000),player_id:other}),{status:'OK',balance:80000});
+   }finally{
+    await blocker.query('ROLLBACK');blocker.release();
+    await Promise.allSettled([first,second,reading]);await movements.end();
+   }
+   assert.deepEqual(await first,{status:'OK',balance:2010000});
+   assert.deepEqual(await second,{status:'OK',balance:2010735});
+   assert.deepEqual(await reading,{status:'OK',balance:2010735});
+   assert.deepEqual((await pool.query("SELECT count(*)::int n,sum(delta)::text net FROM sw_rebuild.ledger")).rows[0],{n:6,net:'0'});
+  });
+  for(const loseReplies of [false,true])await t.test(loseReplies?
+   '32 simultaneous HTTP 200 error replies recover only the committed award for each player':
+   'one locked player, 32 other players, distinct ETB bets and wins on the same round, repeated signed deliveries',async()=>{
    await reset();
    const {createCallbackQueue}=await import('./callback-queue.mjs');
    const movementPool=new pg.Pool({connectionString,max:16});
-   let partial=0;
-   const routed=withBalanceSnapshots({fetch:q=>handler.handle(q)},{pool:readPool,env,movementPool,
+   let partial=0,errorsInjected=0,lookups=0;
+   observeWalletReleases(movementPool);
+   const dedicated=new pg.Pool({connectionString,max:1,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
+    options:'-c default_transaction_read_only=on -c statement_timeout=150ms -c lock_timeout=100ms'});
+   const recoverCredit=createCreditRecovery({accountId:key,pool:{query:q=>{lookups++;return dedicated.query(q);}}});
+   const routed=withBalanceSnapshots({fetch:async q=>{
+    const simulate=loseReplies&&(await q.clone().json()).type==='credit';
+    const response=await handler.handle(q);
+    if(!simulate)return response;
+    assert.equal((await response.json()).status,'OK');errorsInjected++;
+    await new Promise(resolve=>setTimeout(resolve,20));
+    return Response.json({status:'ERROR'});
+   }},{pool:readPool,env,movementPool,recoverCredit,queue:createCallbackQueue(),
     movementQueue:createCallbackQueue(),walletLockAdmission:true,onWalletContention:()=>partial++});
    const players=Array.from({length:32},(_,i)=>'peer'+i);
    await pool.query("INSERT INTO sw_rebuild.users SELECT x,'player','active' FROM unnest($1::text[]) x", [players]);
@@ -68,20 +114,24 @@ await test('signed balance snapshots preserve original authorization and financi
    try{
     await blocker.query("BEGIN; SELECT id FROM sw_rebuild.wallets WHERE id='player' FOR UPDATE");
     slow=send(body('debit')).then(v=>{finished=true;return v;});
-    await Promise.all(players.map(async user=>{
+    const awards=[735,20000,30000,50000,150000,200000,400000,500000,2000000];
+    await Promise.all(players.map(async (user,i)=>{
      const leg=(type,amount)=>body(type,{amount,transaction_id:type+user,player_id:providerPlayerId(key,user),game_id:'g',round_id:'shared'});
      assert.deepEqual(await send(leg('debit',2000)),{status:'OK',balance:98000});
-     const payout=leg('credit',5000);
+     const amount=awards[i%awards.length],payout=leg('credit',amount);
      const replies=await Promise.all(Array.from({length:6},(_,timestamp)=>send({...payout,timestamp})));
-     for(const reply of replies)assert.deepEqual(reply,{status:'OK',balance:103000});
+     for(const reply of replies)assert.deepEqual(reply,{status:'OK',balance:98000+amount});
+     assert.deepEqual(await send(body('balance',{player_id:payout.player_id})),{status:'OK',balance:98000+amount});
     }));
     assert.equal(finished,false);
+    assert.equal(errorsInjected,loseReplies?32:0);
+    assert.equal(lookups,errorsInjected);
     t.diagnostic('Partial lock incidents including blocked fixture: '+partial);
     assert.equal((await blocker.query('SELECT count(*)::int n FROM sw_csa.transactions')).rows[0].n,64);
     assert.deepEqual((await blocker.query('SELECT count(*)::int legs,sum(delta)::text net FROM sw_rebuild.ledger')).rows[0],{legs:128,net:'0'});
    }finally{
     await blocker.query('ROLLBACK');blocker.release();
-    try{assert.deepEqual(await slow,{status:'OK',balance:9900});}finally{await movementPool.end();}
+    try{assert.deepEqual(await slow,{status:'OK',balance:9900});}finally{await Promise.all([movementPool.end(),dedicated.end()]);}
    }
   });
   await t.test('exact uncapped signed win, simultaneous parts, immutable history and bounded receipt audit',async()=>{

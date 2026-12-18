@@ -8,6 +8,8 @@ import {createCsaPostgresStore} from './postgres.mjs';
 import {createCsaWalletHandler} from './handler.mjs';
 import {withBalanceSnapshots} from './balance-snapshot.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
+import {providerPlayerId} from './contract.mjs';
+import {createCreditRecovery} from './credit-recovery.mjs';
 import {acquireWalletRows,WALLET_LOCK_SQL,observeWalletReleases} from './wallet-lock-admission.mjs';
 
 test('expired pre-money budget still probes free rows once, without running any financial work',async()=>{
@@ -127,4 +129,82 @@ test('credit timing counts each over-one-second callback and resets each interva
  for(const ms of [12,999,1000,1000.1,5001])timing.observe('credit',ms);
  timing.flush();timing.observe('credit',5);timing.flush();
  assert.deepEqual(logs.map(x=>[x.kind,x.count,x.overOneSecond]),[['credit',5,2],['credit',1,0]]);
+});
+
+test('the legacy callback acknowledges an unconfirmed committed credit only from its exact canonical receipt',async()=>{
+ if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(base))throw Error('LOCAL_DISPOSABLE_DATABASE_REQUIRED');
+ const root=new pg.Pool({connectionString:base,max:1}),db='credit_recovery_'+randomUUID().replaceAll('-','');
+ await root.query('CREATE DATABASE '+db);
+ const url=new URL(base);url.pathname='/'+db;
+ const connectionString=url.href;
+ const pool=new pg.Pool({connectionString,max:2}),recoveryPool=new pg.Pool({connectionString,max:1,
+  options:'-c default_transaction_read_only=on -c statement_timeout=150ms'});
+ const env={DATABASE_URL:connectionString,CSA_KEY_ID:'recovery-fixture',CSA_SECRET:'fixture-only-recovery'};
+ const player=providerPlayerId(env.CSA_KEY_ID,'player'),other=providerPlayerId(env.CSA_KEY_ID,'other');
+ const error={status:'ERROR'},reports=[];
+ let server,reads=0,handlerCalls=0,discard=true,elapsed=6000,clock=0;
+ try{
+  await pool.query(await readFile(new URL('./schema.sql',import.meta.url),'utf8'));
+  await pool.query("INSERT INTO sw_rebuild.users(id,role,status)VALUES('player','player','active'),('other','player','active'),('house','system','active');INSERT INTO sw_rebuild.wallets(id,balance)VALUES('player',1000),('other',1000),('house',100000)");
+  await pool.query("INSERT INTO sw_csa.players(account_id,player_id,currency,user_id,email,phone) VALUES($1,$2,'ETB','player','fixture@example.test','+251911000001'),($1,$3,'ETB','other','other@example.test','+251911000002')",[env.CSA_KEY_ID,player,other]);
+  const store=createCsaPostgresStore({pool,accountId:env.CSA_KEY_ID});
+  const handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET});
+  const recover=createCreditRecovery({pool:{query:query=>{reads++;return recoveryPool.query(query);}},accountId:env.CSA_KEY_ID,
+   now:()=>clock,report:record=>reports.push(record)});
+  const app=withBalanceSnapshots({async fetch(request){
+   handlerCalls++;
+   const message=await request.clone().json();
+   if(message.transaction_id!=='unposted')await handler.handle(request);
+   if(discard)(await pool.connect()).release(true);
+   return Response.json(error);
+  }},{pool,env,movementPool:pool,movementQueue:createCallbackQueue(),
+   recoverCredit:(reply,message,started)=>{clock=started+elapsed;return recover(reply,message,started);}});
+  const {createWalletExpressServer}=await import('./release/express-server.mjs');
+  server=createWalletExpressServer(app,env);
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const deliver=async(extra={},verified=true)=>{
+   const raw=JSON.stringify({type:'credit',transaction_id:'paid-once',player_id:player,currency:'ETB',amount:735,
+    round_id:'official-round',game_id:'official-title',...extra}),ts=String(Math.floor(Date.now()/1000));
+   const signature=verified?createHmac('sha256',env.CSA_SECRET).update(ts+'.'+raw).digest('hex'):'0'.repeat(64);
+   const result=await fetch('http://127.0.0.1:'+server.address().port+'/api/csa/wallet',{method:'POST',body:raw,
+    headers:{'content-type':'application/json','x-csa-key-id':env.CSA_KEY_ID,'x-csa-timestamp':ts,'x-csa-signature':signature}});
+   assert.equal(result.status,200);
+   return result.json();
+  };
+  assert.deepEqual(await deliver(),{status:'OK',balance:1735});
+  assert.equal(handlerCalls,1);
+  assert.equal(reads,1);
+  assert.deepEqual(await deliver(),{status:'OK',balance:1735});
+  assert.deepEqual(await deliver({player_id:other}),error);
+  assert.deepEqual(await deliver({amount:736}),error);
+  assert.deepEqual(await deliver({transaction_id:'unposted'}),error);
+  assert.equal(reads,5);
+  discard=false;
+  elapsed=25;
+  assert.deepEqual(await deliver(),{status:'OK',balance:1735});
+  discard=true;
+  elapsed=7400;
+  assert.deepEqual(await deliver(),{status:'OK',balance:1735});
+  elapsed=12500;
+  assert.deepEqual(await deliver(),{status:'OK',balance:1735});
+  assert.deepEqual(await deliver({game_id:'different-title'}),error);
+  assert.deepEqual(await deliver({round_id:'different-round'}),error);
+  assert.deepEqual(await deliver({},false),error);
+  assert.equal(handlerCalls,10);
+  assert.equal(reads,10);
+  await pool.query("UPDATE sw_rebuild.users SET status='blocked' WHERE id='player'");
+  assert.deepEqual(await deliver(),error);
+  await pool.query("UPDATE sw_rebuild.users SET status='active' WHERE id='player'");
+  assert.equal(reports.length,1);
+  assert.deepEqual((await pool.query('SELECT id,balance FROM sw_rebuild.wallets ORDER BY id')).rows,
+   [{id:'house',balance:'99265'},{id:'other',balance:'1000'},{id:'player',balance:'1735'}]);
+  assert.deepEqual((await pool.query('SELECT count(*)::int legs,sum(delta)::text net FROM sw_rebuild.ledger')).rows[0],{legs:2,net:'0'});
+  await store.apply({type:'rollback',transaction_id:'reversed',player_id:player,currency:'ETB',amount:735,
+   round_id:'official-round',game_id:'official-title'},{strict:true,originalTransactionId:'paid-once'});
+  assert.deepEqual(await deliver(),error);
+  assert.equal((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='player'")).rows[0].balance,'1000');
+ }finally{
+  await new Promise(resolve=>server?server.close(resolve):resolve());
+  await Promise.all([pool.end(),recoveryPool.end()]);await root.query('DROP DATABASE '+db);await root.end();
+ }
 });

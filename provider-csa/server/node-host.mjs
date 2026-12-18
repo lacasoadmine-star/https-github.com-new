@@ -26,6 +26,7 @@ import {createControlCenter} from './control-center.mjs';
 import {createWalletActivity, readCashbackReadiness} from './wallet-activity.mjs';
 import {CALLBACK_PATH} from './contract.mjs';
 import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
+import {createCreditRecovery} from './credit-recovery.mjs';
 import {createCallbackAffinity,createPlaySessionAdmission,withActivePlayRenewal} from './play-session-scope.mjs';
 import {prepareMultiGameIndex} from './per-game-play-index.mjs';
 import {installDatabaseFaultIsolation} from './database-fault-isolation.mjs';
@@ -59,6 +60,10 @@ const controlCenter=createControlCenter({pool:fundingPool,refreshLimits,onError:
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const retiredPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:400,idleTimeoutMillis:10000});
+const creditRecoveryPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
+ options:'-c default_transaction_read_only=on -c statement_timeout=150ms -c lock_timeout=100ms'});
+creditRecoveryPool.on('error',()=>console.error(JSON.stringify({event:'csa_credit_recovery_connection_error'})));
+const recoverCredit=createCreditRecovery({pool:creditRecoveryPool,accountId:process.env.CSA_KEY_ID});
 observeWalletReleases(movementPool,retiredPool);
 const sessionScopePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
  options:'-c statement_timeout=250ms -c lock_timeout=150ms'});
@@ -114,7 +119,7 @@ const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request
  if(path===CALLBACK_PATH)return app.fetch(request);
  if(path==='/api/csa/play-session')return playSession(request);
  return await walletActivity(request)||await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
-}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;}}));
+}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 const cashbackAudit=setTimeout(async()=>{
  const evidence=await readCashbackReadiness(fundingPool);
@@ -127,7 +132,7 @@ setTimeout(()=>void checkReports(fundingPool,process.env),15000).unref();
 void prepareMultiGameIndex(createPool);
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
- for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,sessionScopePool,...playPools])void pool.end();
+ for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,...playPools])void pool.end();
  void paymentPool.end();
  void closeWalletPool();
 });server.closeIdleConnections();});

@@ -34,6 +34,21 @@ test('official ETB movements and existing withdrawal engine share the original c
    const done=await Promise.all(Array.from({length:4},()=>cash.settle(req(at),params(tickets[0]))));assert(done.every(x=>x.status==='settled'));assert.equal(await balance(),35000n);assert.equal(await balance('escrow'),0n);assert.equal(await balance('agent'),1020000n);assert.equal(await balance('other'),100000n);
    const sums=(await pool.query('SELECT transfer_id,sum(delta)::text net,count(*)::int legs FROM sw_rebuild.ledger GROUP BY transfer_id')).rows;assert(sums.every(r=>r.net==='0'&&r.legs===2));assert.equal((await pool.query('SELECT count(*)::int n FROM sw_rebuild.wallets')).rows[0].n,5);
   });
+  await t.test('a 20,000 ETB award becomes withdrawable once under the unchanged agent policy',async()=>{
+   await reset();
+   const award=movement('credit','official-award',2000000,{game_id:'58069',round_id:'same',reason:'win'});
+   const replies=await Promise.all(Array.from({length:8},()=>game.apply(award)));
+   assert(replies.every(x=>x.status==='OK'&&x.balance===2100000));
+   const ticket=await issue('twenty-thousand-withdraw','20000');
+   assert.equal(ticket.status,'pending');
+   assert.equal(await balance(),100000n);
+   assert.equal(await balance('escrow'),2000000n);
+   assert.deepEqual(await game.apply(award),{status:'OK',balance:100000});
+   assert.equal((await cash.settle(req(at),params(ticket))).status,'settled');
+   assert.equal(await balance('escrow'),0n);
+   assert.equal(await balance('other'),100000n);
+   assert.equal((await pool.query('SELECT sum(delta)::text net FROM sw_rebuild.ledger')).rows[0].net,'0');
+  });
   await t.test('a wager racing a withdrawal cannot reserve or spend more than the same Player owns',async()=>{
    await reset();const results=await Promise.allSettled([game.apply(movement('debit','race-bet',60000)),issue('race-withdrawal-key','800')]);
    const accepted=results.filter(r=>r.status==='fulfilled'&&(r.value.status==='OK'||r.value.status==='pending'));assert.equal(accepted.length,1);assert(await balance()>=0n);assert.equal(await balance('other'),100000n);

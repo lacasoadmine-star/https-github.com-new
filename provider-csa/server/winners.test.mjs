@@ -52,10 +52,14 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   await credit({game:null,round:'unresolved',amount:55000,rollback:true,movement:'debit'});
   await credit({game:'A',round:'shared',amount:25000,rollback:true,movement:'debit',account:'elsewhere'});
   await credit({game:'A',round:'shared',amount:25000,rollback:true,movement:'debit',status:'ERROR'});
+  await credit({game:'E',round:'refunded-bet',amount:8000});
+  await credit({game:'E',round:'refunded-bet',amount:8000,rollback:true,movement:'credit'});
+  const oldWin=await credit({game:'F',round:'known-receipt',amount:70000});
+  await credit({game:null,round:'missing-original-round',amount:70000,rollback:true,movement:'debit',original:oldWin});
   for(const [period,order] of [['day','biggest'],['month','recent'],['all','biggest']]){
    const result=await readWinners(pool,{accountId:env.CSA_KEY_ID,period,order,now});
-   assert.deepEqual(result.winners.filter(w=>['A','B','C','D'].includes(w.game_id)).map(w=>[w.game_id,w.player,w.amount_minor]),
-    [['A','33****112',25000],['B','72****901',23000],['C','33****112',13000]],period);
+   assert.deepEqual(result.winners.filter(w=>['A','B','C','D','E','F'].includes(w.game_id)).map(w=>[w.game_id,w.player,w.amount_minor]),
+    [['A','33****112',25000],['B','72****901',23000],['C','33****112',13000],['E','33****112',8000]],period);
   }
   let clock=now;
   const events=[],monthly=monthlyReport({pool,accountId:env.CSA_KEY_ID,now:()=>clock,log:x=>events.push(x)});
@@ -69,6 +73,45 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   clock+=90000;assert.equal(monthly.read('biggest'),null);
   clock=Date.parse('2026-12-31T20:59:59Z');await monthly.refresh();
   clock+=1000;assert.equal(monthly.read('recent'),null);
+  // Disjoint newest and biggest groups. Verify split wins, a later removed
+  // part, and the full-query fallback when a boundary tie remains possible.
+  const compareViews=async expectedQueries=>{
+   let queries=0;
+   const observed={connect:async()=>{
+    const c=await pool.connect();
+    return {query:(sql,params)=>{if(params)queries++;return c.query(sql,params);},release:()=>c.release()};
+   }};
+   const views=await readWinners(observed,{accountId:env.CSA_KEY_ID,period:'month',order:'both',now});
+   assert.equal(queries,expectedQueries);
+   for(const order of ['recent','biggest']){
+    const reference=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'month',order,now});
+    assert.deepEqual(views[order],reference);
+   }
+   return views;
+  };
+  for(let n=0;n<145;n++)await credit({game:'split',round:'batch-'+n,amount:200000-n*1000,
+    when:new Date(now-200000+n*1000).toISOString()});
+  await credit({game:'split',round:'batch-144',amount:150000,when:'2026-12-02T09:00:00Z'});
+  const undo=await credit({game:'split',round:'batch-140',amount:300000,when:new Date(now-1).toISOString()});
+  await credit({game:'split',round:'batch-140',movement:'debit',rollback:true,original:undo});
+  const fast=await compareViews(1);
+  assert.equal(fast.biggest.winners[0].amount_minor,206000);
+  assert.equal(fast.recent.winners[0].amount_minor,206000);
+  const opened=connects;
+  const today=await Promise.all(['biggest','recent'].map(async order=>{
+   const reply=await handle(request('?period=day&order='+order));
+   assert.equal(reply.status,200);
+   return reply.json();
+  }));
+  assert.equal(connects-opened,1);
+  for(const [index,order] of ['biggest','recent'].entries()){
+   const expected=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'day',order,now});
+   assert.deepEqual(today[index],expected);
+  }
+  assert.equal(today[0].winners[0].amount_minor,200000);
+  assert.equal(today[1].winners[0].amount_minor,56000);
+  await pool.query("UPDATE sw_csa.transactions SET created_at=$1 WHERE game_id='split'",[new Date(now-1)]);
+  await compareViews(2);
  }finally{await pool.end();}
 });
 test('lifetime is authenticated, ranked only, masked, shared and asynchronously refreshed', async()=>{

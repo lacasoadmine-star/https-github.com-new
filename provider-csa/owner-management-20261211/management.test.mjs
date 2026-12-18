@@ -16,7 +16,7 @@ test('Owner management uses real PostgreSQL with unchanged canonical money and u
  CREATE TABLE sw_rebuild.withdrawals(id text,user_id text,agent_id text,paid_by text,amount bigint,status text,method text,created_at timestamptz DEFAULT now());
  CREATE TABLE sw_bt.deposit_reviews(deposit_id text,reviewed_by text,transfer_id text,bank text,closed_at timestamptz);
  CREATE TABLE sw_bt.staff(user_id text,can_review boolean,can_withdraw boolean);
- CREATE TABLE sw_csa.transactions(account_id text,user_id text,player_id text,transfer_id text,amount_minor bigint,currency text,movement_type text,result_status text,rollback boolean,game_id text,round_id text,created_at timestamptz DEFAULT now());
+ CREATE TABLE sw_csa.transactions(account_id text,transaction_id text,original_transaction_id text,user_id text,player_id text,transfer_id text,amount_minor bigint,currency text,movement_type text,result_status text,rollback boolean,game_id text,round_id text,created_at timestamptz DEFAULT now());
  INSERT INTO sw_rebuild.users(id,public_id,username,name,role,status,parent_id)VALUES('owner',100002,'lacaso','Owner','owner','active',null),('agent',100010,'agent_one','Agent One','agent','active','owner'),('player',100020,'251911000000','Player','player','active','agent'),('second',100030,'agent_two','Agent Two','agent','active','owner');
  INSERT INTO sw_rebuild.wallets VALUES('owner',100000),('agent',2000),('player',3000),('second',4000);
  INSERT INTO sw_rebuild.ledger(id,delta) VALUES(1,-5000),(2,2000),(3,3000);
@@ -24,7 +24,7 @@ test('Owner management uses real PostgreSQL with unchanged canonical money and u
  INSERT INTO sw_rebuild.withdrawals VALUES('pending','player','second',null,50,'pending','agent',now());
  INSERT INTO sw_rebuild.deposits(id,user_id,amount,status,review_state) VALUES('review','player',100,'pending','VERIFIED');
  INSERT INTO sw_rebuild.agent_payment_settings VALUES('agent','{"address":"Agent office","api_key":"secret-never-return"}');
- INSERT INTO sw_csa.transactions(account_id,user_id,player_id,amount_minor,currency,movement_type,result_status,rollback,game_id,round_id,created_at)VALUES('fixture','player','provider-player',100,'ETB','debit','OK',false,'g1','r1',now()),('fixture','player','provider-player',100,'ETB','debit','OK',false,'g1','r2',now()-interval '2 days');
+ INSERT INTO sw_csa.transactions(account_id,transaction_id,user_id,player_id,amount_minor,currency,movement_type,result_status,rollback,game_id,round_id,created_at)VALUES('fixture','bet-r1','player','provider-player',100,'ETB','debit','OK',false,'g1','r1',now()),('fixture','bet-r2','player','provider-player',100,'ETB','debit','OK',false,'g1','r2',now()-interval '2 days');
  INSERT INTO sw_rebuild.audit(actor,event,target,details)VALUES('owner','private_setting','owner','{"token":"must-never-be-returned"}');`);
  for(const [who,token]of Object.entries(tokens))await p.query('INSERT INTO sw_rebuild.sessions VALUES($1,$2,$3)',[hash(token),who,Date.now()+3600000]);
  const finance=async()=>JSON.stringify({wallets:(await p.query('SELECT * FROM sw_rebuild.wallets ORDER BY id')).rows,ledger:(await p.query('SELECT * FROM sw_rebuild.ledger ORDER BY id')).rows,transfers:(await p.query('SELECT * FROM sw_rebuild.transfers ORDER BY id')).rows});const before=await finance();

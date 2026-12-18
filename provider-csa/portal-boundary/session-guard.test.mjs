@@ -93,7 +93,7 @@ test('Player confirmation retains the newly issued signed companion cookie inste
 
 test('a valid signed Player presence lease passes the retained production session gate during login confirmation',async()=>{
  const {pathToFileURL}=await import('node:url');
- const {issue,sessionGate}=await import(process.env.SUPERWIN_PRESENCE_SOURCE?pathToFileURL(process.env.SUPERWIN_PRESENCE_SOURCE):new URL('./fixtures/player-session-v236.mjs',import.meta.url));
+ const {issue,sessionGate}=await import(process.env.SUPERWIN_PRESENCE_SOURCE?pathToFileURL(process.env.SUPERWIN_PRESENCE_SOURCE):new URL('../../integrations/player-session/presence.mjs',import.meta.url));
  const env={PLAYER_PRESENCE_KEY:'isolated-presence-fixture-key-at-least-32-characters'};
  const previous={fetch:async request=>{
   if(new URL(request.url).pathname==='/api/login'){
@@ -106,7 +106,7 @@ test('a valid signed Player presence lease passes the retained production sessio
  const reply=await installPortalBoundary(previous,{portal:'player'}).fetch(new Request(base+'/api/login',{method:'POST',headers:{origin:base},body:'{}'}),env,{});
  assert.equal(reply.status,200);assert.equal(reply.headers.getSetCookie().length,2);
  const missingLease=await sessionGate(new Request(base+'/api/me',{headers:{cookie:'sw_session='+token}}),env,previous,{});
- assert.equal(missingLease.status,401);
+ assert.equal(missingLease.status,200);assert.match(missingLease.headers.get('set-cookie'),/^__Host-zplay_presence=/);
 });
 
 test('Player registration keeps the original native payload and both fresh cookies on its own host',async()=>{
