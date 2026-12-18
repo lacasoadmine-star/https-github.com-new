@@ -89,13 +89,14 @@ test('immutable versions follow the changed client through shell, lobby and logi
   const candidate = patchPlayerModules({
     'assets.mjs':'export const assets='+JSON.stringify(assets)+';\n',
     'worker.mjs':'<script src="/csa-assets-r3/catalogue-play.mjs?v=old">',
-    'directory.mjs':'<script src="/csa-assets-r3/catalogue-directory.mjs?v=old">',
+    'directory.mjs':`<script src="/csa-assets-r3/catalogue-directory.mjs?v=old"> script-src 'self'; style-src 'self';`,
     'untouched.mjs':'untouched',
   });
   assert.match(candidate['worker.mjs'],/catalogue-play\.mjs\?v=play-continuity/);
   assert.match(candidate['assets.mjs'],/dashboard-catalogue\.mjs\?v=play-continuity/);
   assert.match(candidate['assets.mjs'],/preferences\.mjs\?v=play-continuity/);
   assert.match(candidate['directory.mjs'],/catalogue-directory\.mjs\?v=play-continuity/);
+  assert.match(candidate['directory.mjs'],/connect-src 'self'/);
   const transformed = JSON.parse(candidate['assets.mjs'].slice('export const assets='.length,-2));
   assert.match(transformed['catalogue-directory.mjs'].body,/^import \{createPlayForm\}/m);
   assert.match(candidate['assets.mjs'],/unrelated\.mjs\?v=old/);

@@ -116,5 +116,9 @@ if (original && original.method === 'post' && new FormData(original).get('mode')
   for (const name of ['worker.mjs', 'dashboard-patch.mjs', 'directory.mjs']) {
     if (typeof candidate[name] === 'string') candidate[name] = reversion(candidate[name]);
   }
+  if (directory && typeof candidate['directory.mjs'] === 'string') {
+    candidate['directory.mjs'] = replaceOnce(candidate['directory.mjs'],
+      "script-src 'self'; style-src 'self';", "script-src 'self'; connect-src 'self'; style-src 'self';");
+  }
   return candidate;
 }
