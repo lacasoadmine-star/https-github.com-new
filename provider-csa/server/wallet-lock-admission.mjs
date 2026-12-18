@@ -11,7 +11,12 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{waitM
  const values=Array.isArray(args[0])?args[0]:typeof statement==='object'?statement.values:undefined;
  const ids=values?.[0];
  if(!Array.isArray(ids)||ids.length<1||ids.length>2||ids.some(id=>typeof id!=='string'||!id))return nativeQuery.call(client,statement,...args);
- const required=new Set(ids).size,deadline=Math.min(now()+waitMs,deadlineAt);
+ // Active game callbacks have the longer admission window and run inside
+ // the bounded native transaction. Let that transaction own cancellation:
+ // its client is discarded on expiry. A queued callback need not fail at
+ // a second, earlier cutoff. Keep the short retired-session policy intact.
+ const activeGame=waitMs>=3500&&Number.isFinite(deadlineAt)&&typeof client.release==='function';
+ const required=new Set(ids).size,deadline=activeGame?Infinity:Math.min(now()+waitMs,deadlineAt);
  const timedOut=()=>Object.assign(Error('WALLET_LOCK_WAIT_TIMEOUT'),{code:'55P03'});
  const locked=typeof statement==='string'?WALLET_LOCK_SQL+' SKIP LOCKED':{...statement,text:WALLET_LOCK_SQL+' SKIP LOCKED'};
  if(typeof locked==='object')delete locked.name;
@@ -38,7 +43,9 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{waitM
   if(!noted){noted=true;try{onContention();}catch{}}
   const remaining=deadline-now();
   if(remaining<=0)break;
-  await sleep(Math.min(retryDelay,remaining));
+  // Stagger contenders for the shared row. No lock is held during sleep.
+  const stagger=activeGame?(client.processID||0)%Math.floor(retryDelay/2):0;
+  await sleep(Math.min(retryDelay-stagger,remaining));
   retryDelay=Math.min(24,retryDelay+4);
  }
  await query('RELEASE SAVEPOINT '+savepoint);
