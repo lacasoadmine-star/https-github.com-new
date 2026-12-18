@@ -52,10 +52,14 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   await credit({game:null,round:'unresolved',amount:55000,rollback:true,movement:'debit'});
   await credit({game:'A',round:'shared',amount:25000,rollback:true,movement:'debit',account:'elsewhere'});
   await credit({game:'A',round:'shared',amount:25000,rollback:true,movement:'debit',status:'ERROR'});
+  await credit({game:'E',round:'refunded-bet',amount:8000});
+  await credit({game:'E',round:'refunded-bet',amount:8000,rollback:true,movement:'credit'});
+  const oldWin=await credit({game:'F',round:'known-receipt',amount:70000});
+  await credit({game:null,round:'missing-original-round',amount:70000,rollback:true,movement:'debit',original:oldWin});
   for(const [period,order] of [['day','biggest'],['month','recent'],['all','biggest']]){
    const result=await readWinners(pool,{accountId:env.CSA_KEY_ID,period,order,now});
-   assert.deepEqual(result.winners.filter(w=>['A','B','C','D'].includes(w.game_id)).map(w=>[w.game_id,w.player,w.amount_minor]),
-    [['A','33****112',25000],['B','72****901',23000],['C','33****112',13000]],period);
+   assert.deepEqual(result.winners.filter(w=>['A','B','C','D','E','F'].includes(w.game_id)).map(w=>[w.game_id,w.player,w.amount_minor]),
+    [['A','33****112',25000],['B','72****901',23000],['C','33****112',13000],['E','33****112',8000]],period);
   }
   let clock=now;
   const events=[],monthly=monthlyReport({pool,accountId:env.CSA_KEY_ID,now:()=>clock,log:x=>events.push(x)});

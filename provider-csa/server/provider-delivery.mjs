@@ -1,14 +1,20 @@
 import {createHash} from 'node:crypto';
-import {verifySignature,validateMessage,readBody} from './contract.mjs';
+import {CALLBACK_PATH,CsaWalletError,fail,readBody,response,validateMessage,verifySignature} from './contract.mjs';
+import {officialCallback} from './route-contract.mjs';
 import {auditProviderReceipts} from './provider-audit.mjs';
 import pg from 'pg';
 const deliveryHeaders=new Set(['content-length','x-csa-timestamp','x-csa-signature','cf-ray','x-railway-request-id','traceparent','tracestate']);
 // JSON.parse resolves duplicate keys to the last value and rounds numbers to
 // doubles. Check the literal top-level amount and keys before any admission.
 // This runs only on valid JSON. Nested metadata and quoted text are opaque.
-function unambiguousMovement(text,payload){
- if(!payload||typeof payload!=='object'||Array.isArray(payload))return false;
- let depth=0;
+function parseCallback(raw){
+ let text,payload;
+ try{
+  text=new TextDecoder('utf-8',{fatal:true}).decode(raw);
+  payload=JSON.parse(text);
+ }catch{fail('INVALID_JSON');}
+ if(!payload||typeof payload!=='object'||Array.isArray(payload))fail('INVALID_CALLBACK');
+ let depth=0,amountLiteral;
  const fields=new Set();
  for(let i=0;i<text.length;i++){
   const c=text[i];
@@ -22,18 +28,19 @@ function unambiguousMovement(text,payload){
   while(j<text.length&&/\s/.test(text[j]))j++;
   if(text[j]!==':')continue;
   const key=JSON.parse(text.slice(start,i+1));
-  if(fields.has(key))return false;
+  if(fields.has(key))fail('AMBIGUOUS_CALLBACK_FIELD');
   fields.add(key);
-  if(key!=='amount')continue;
-  const literal=/^\s*(-?)(\d+)(?:\.(\d+))?(?:[Ee]([+-]?\d+))?\s*[,}]/.exec(text.slice(j+1));
-  if(!literal||!Number.isSafeInteger(payload.amount)||payload.amount<0)return false;
-  const digits=(literal[2]+(literal[3]||'')).replace(/^0+/,'');
-  if(!digits)continue;
-  const significant=digits.replace(/0+$/,'');
-  const power=Number(literal[4]||0)-(literal[3]?.length||0)+digits.length-significant.length;
-  if(literal[1]||power<0||power>15||significant+'0'.repeat(power)!==String(payload.amount))return false;
+  if(key==='amount')amountLiteral=/^\s*(-?)(\d+)(?:\.(\d+))?(?:[Ee]([+-]?\d+))?\s*[,}]/.exec(text.slice(j+1));
  }
- return true;
+ if(!fields.has('amount'))return payload;
+ if(!amountLiteral||!Number.isSafeInteger(payload.amount)||payload.amount<0)fail('INVALID_AMOUNT');
+ const [,sign,whole,fraction='',exponent='0']=amountLiteral;
+ const digits=(whole+fraction).replace(/^0+/,'');
+ if(!digits)return payload;
+ const significant=digits.replace(/0+$/,'');
+ const power=Number(exponent)-fraction.length+digits.length-significant.length;
+ if(sign||power<0||power>15||significant+'0'.repeat(power)!==String(payload.amount))fail('INVALID_AMOUNT');
+ return payload;
 }
 function movementIdentity(request,payload){
  // Proof is verified independently for every delivery. A provider retry may
@@ -51,25 +58,27 @@ async function captureResponse(response){
 // copies may join. A later retry always reads the durable wallet journal.
 export function providerDelivery(application,env=process.env){
  const active=new Map();
- const refuse=()=>Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
  if(env===process.env&&env.CSA_KEY_ID&&env.DATABASE_URL){
   const createPool=()=>new pg.Pool({connectionString:env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
   setTimeout(()=>void auditProviderReceipts(createPool,env.CSA_KEY_ID),20000).unref();
  }
  return async request=>{
-  if(new URL(request.url).pathname!=='/api/csa/wallet')return application.fetch(request);
-  if(request.method!=='POST'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return refuse();
+  const path=new URL(request.url).pathname,strict=officialCallback(path);
+  if(path!==CALLBACK_PATH&&!strict)return application.fetch(request);
+  const refuse=(error,status)=>strict?response({status:'ERROR',error},status):response({status:'ERROR'});
+  if(request.method!=='POST')return refuse('METHOD_NOT_ALLOWED',405);
+  if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return refuse('JSON_REQUIRED',400);
   let payload,raw;
   try{
    raw=await readBody(request);
-   if(!verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET}))return refuse();
-   const text=new TextDecoder('utf-8',{fatal:true}).decode(raw);
-   payload=JSON.parse(text);
-   if(!unambiguousMovement(text,payload))return refuse();
-   validateMessage(payload);
-  }catch{return refuse();}
+   if(!verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET}))fail('INVALID_SIGNATURE',401);
+   payload=parseCallback(raw);
+   if(!strict)validateMessage(payload);
+  }catch(error){
+   return error instanceof CsaWalletError?refuse(error.code,error.status):refuse('WALLET_UNAVAILABLE',503);
+  }
   const deliver=()=>application.fetch(new Request(request,{body:new Uint8Array(raw)}));
-  if(payload.type==='balance')return deliver();
+  if(strict||payload.type==='balance')return deliver();
   const key=movementIdentity(request,payload);
   let work=active.get(key);
   if(!work){

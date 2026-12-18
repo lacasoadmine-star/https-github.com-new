@@ -6,9 +6,8 @@ export function periodStart(period,now){
  if(period==='all')return new Date(0);
  const date=new Date(now+3*3600000);date.setUTCHours(0,0,0,0);if(period==='month')date.setUTCDate(1);return new Date(date.getTime()-3*3600000);
 }
-// Prefer a reversal's exact receipt. Older callbacks without a receipt
-// reference can only identify a round within their game. If both fields
-// are missing, keep the conservative exclusion for that Player and round.
+// A debit reversal can undo a credit. A credit reversal refunds a wager.
+// Match an explicit receipt before considering the older round-only format.
 export const WINNERS_SQL=`SELECT u.public_id::text AS public_id,c.game_id,c.round_id,
  sum(c.amount_minor)::text AS amount_minor,max(c.created_at) AS played_at
  FROM sw_csa.transactions c JOIN sw_rebuild.users u ON u.id=c.user_id
@@ -21,9 +20,9 @@ export const WINNERS_SQL=`SELECT u.public_id::text AS public_id,c.game_id,c.roun
  AND NOT EXISTS(SELECT 1 FROM sw_csa.transactions reversed
  WHERE reversed.account_id=c.account_id AND reversed.player_id=c.player_id
  AND reversed.user_id=c.user_id AND reversed.currency=c.currency
- AND reversed.round_id=c.round_id AND reversed.rollback AND reversed.result_status='OK'
+ AND reversed.movement_type='debit' AND reversed.rollback AND reversed.result_status='OK'
  AND (reversed.original_transaction_id=c.transaction_id OR
-      (reversed.original_transaction_id IS NULL AND
+      (reversed.original_transaction_id IS NULL AND reversed.round_id=c.round_id AND
        (reversed.game_id=c.game_id OR reversed.game_id IS NULL))))
  GROUP BY u.public_id,c.user_id,c.game_id,c.round_id
  ORDER BY sum(c.amount_minor) DESC,max(c.created_at) DESC,c.game_id LIMIT 10`;
@@ -47,8 +46,8 @@ const SHORTLIST_SQL = `SELECT ranked.* FROM (
   FROM possible p CROSS JOIN LATERAL unnest(p.ids) AS ids(id)
   JOIN sw_csa.transactions x ON x.account_id=$1 AND x.transaction_id=ids.id
  ), reversals AS MATERIALIZED (
-  SELECT account_id,player_id,user_id,currency,game_id,round_id,original_transaction_id,rollback,result_status FROM sw_csa.transactions
-  WHERE account_id=$1 AND rollback AND result_status='OK'
+  SELECT account_id,player_id,user_id,currency,game_id,round_id,original_transaction_id,rollback,result_status,movement_type FROM sw_csa.transactions
+  WHERE account_id=$1 AND movement_type='debit' AND rollback AND result_status='OK'
  ), verified AS (
   ${WINNERS_SQL.replace('FROM sw_csa.transactions c JOIN','FROM selected c JOIN')
     .replace('FROM sw_csa.transactions reversed','FROM reversals reversed')}
