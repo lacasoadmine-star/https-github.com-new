@@ -11,7 +11,7 @@ function accelerate(m){
  edit('provider-launch-check.mjs',`return ()=>providerRequest(env,'GET','/v1/account',undefined,{
     fetcher:(url,init)=>fetch(url,{...init,signal:AbortSignal.timeout(1800)})
   });`,`return ()=>providerRequest(env,'GET','/v1/account');`);
- edit('wallet-backend.mjs',"signal:AbortSignal.timeout(path==='/health'?4000:7500)",`...(path==='/api/csa/play-session'?{}:{signal:AbortSignal.timeout(path==='/health'?4000:7500)})`);
+ edit('wallet-backend.mjs',"signal:AbortSignal.timeout(path==='/health'?4000:7500)",`...(path==='/health'?{signal:AbortSignal.timeout(4000)}:{})`);
  // Only the public, immutable catalogue can overlap the game gate. All
  // protected reads and side effects continue to require its approved response.
  const gate="  if(env.SECURITY_ENFORCE==='true'&&(path.startsWith('/api/')||/^\\/games\\//.test(path)))";
