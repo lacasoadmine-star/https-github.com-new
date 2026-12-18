@@ -55,11 +55,20 @@ try {
     }
   }
   assert.equal(ids.size,snapshot.games.length);
+  assert.equal(restored['catalogue.mjs'],live['catalogue.mjs']);
+  let compared=pages;
   for(const q of [...Array.from(categories,c=>'category='+encodeURIComponent(c)),
-      ...Array.from(studios,s=>'studio='+encodeURIComponent(s)), 'q=jetx','filter=new','filter=featured',
-      'filter=favorites&ids='+[...ids].slice(0,3).join(',')])
-    assert.deepEqual(next.playableLobby(snapshot,page(q)),old.playableLobby(snapshot,page(q)));
-  console.log({games:ids.size,pages,categories:categories.size,studios:studios.size});
+      ...Array.from(studios,s=>'studio='+encodeURIComponent(s)), 'q=jetx','q=20','filter=new','filter=featured',
+      ...['baccarat','roulette','blackjack','poker','card','christmas'].map(s=>'type='+s),
+      'filter=favorites&ids='+snapshot.games.slice(0,90).map(g=>'csa_'+g.game_id).join(',')]) {
+    for(let offset=0;;offset+=48){
+      const u=page(q+'&offset='+offset), expected=old.playableLobby(snapshot,u);
+      assert.deepEqual(next.playableLobby(snapshot,u),expected);
+      compared++;
+      if(offset+48>=expected.total) break;
+    }
+  }
+  console.log({games:ids.size,pages,compared,categories:categories.size,studios:studios.size});
 
   // Only fixture responses can reach the launch adapter. No real profile, funds or game tokens.
   const login='sw_session='+'a'.repeat(64), account='zplay_'+'b'.repeat(48);

@@ -41,7 +41,9 @@ export function restoreGames(live, historical) {
   if (fingerprint(historical) !== december15 || fingerprint(live) !== current)
     throw Error('Recheck the two deployed sources before building Games');
   const result = {...live};
-  for (const path of ['api.mjs','provider-launch-check.mjs','catalogue.mjs',
+  // The current lazy index returns the same pages while avoiding a full sort
+  // and eager DTO construction on the first visit to each isolate.
+  for (const path of ['api.mjs','provider-launch-check.mjs',
                       'dashboard-patch.mjs','directory.mjs','play-shell.mjs'])
     result[path] = fresh(historical[path]);
 
