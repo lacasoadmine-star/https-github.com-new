@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {runInNewContext} from 'node:vm';
-import {revision} from '../restore-games-20261215/restore.mjs';
+import {revision} from '../restore-games-20261215/continuity.mjs';
 import {withGuestEntryPlay, originalDirectoryScript} from './wrapper.mjs';
 
 // A fresh directory script must continue to work after Back in the same tab.

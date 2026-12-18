@@ -1,11 +1,12 @@
-// Offline verification. Usage: node verify.mjs ACTIVE_DIR DEC15_DIR SEO_DIR public-rows.json
+// Offline verification. Usage: node verify.mjs ACTIVE_DIR DEC15_DIR RESTORED_EDGE_DIR public-rows.json
 // Each row has game_id, name, studio, studio_name, category, mobile, new and featured.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {pathToFileURL} from 'node:url';
-import {restoreGames, revision} from './restore.mjs';
+import {restoreGames} from './restore.mjs';
+import {continueGames, revision} from './continuity.mjs';
 
 const [activeDir, decDir, seoDir, rows] = process.argv.slice(2);
 function sources(root) {
@@ -13,7 +14,7 @@ function sources(root) {
   return Object.fromEntries(files.map(n=>[n,fs.readFileSync(path.join(root,n),'utf8')]));
 }
 const live=sources(activeDir), historical=sources(decDir);
-const restored=restoreGames(live,historical);
+const restored=continueGames(restoreGames(live,historical));
 const candidate=fs.mkdtempSync(path.join(os.tmpdir(),'superwin-games-'));
 const read=(root,file)=>import(pathToFileURL(path.resolve(root,file)).href);
 const origin='https://superwinn.net';
@@ -30,15 +31,50 @@ try {
   for (const [file,source] of Object.entries(restored)) {
     fs.mkdirSync(path.dirname(path.join(candidate,file)),{recursive:true});
     fs.writeFileSync(path.join(candidate,file),source);
-    if (/wallet|withdrawal|ranking|report|security|boundary|receipt|mailbox|support|deposit/.test(file))
+    if(file==='wallet-backend.mjs')assert.equal(source,live[file].replace(',signal:AbortSignal.timeout(4500)',''));
+    else if (/wallet|withdrawal|ranking|report|security|boundary|receipt|mailbox|support|deposit/.test(file))
       assert.equal(source,live[file],file);
   }
   const {assets}=await read(candidate,'assets.mjs');
+  const {providerLaunchReadiness,createProviderReadinessCoordinator}=await read(candidate,'provider-launch-check.mjs');
+  const {ProviderError}=await read(candidate,'api.mjs');
+  const activeAccount={status:'active',credit:3,wallet_url:origin+'/api/csa/wallet'};
+  let clock=10,reads=0;
+  const now=()=>clock;
+  const coordinator=createProviderReadinessCoordinator({PLAYER_ORIGIN:origin},{now,read:async()=>{
+    reads++; throw new ProviderError('PROVIDER_CONNECTION_UNAVAILABLE',502);
+  }});
+  const group=await Promise.all(Array.from({length:20},coordinator));
+  assert.equal(reads,2); assert.ok(group.every(v=>v.transient&&!v.ready));
+  async function recheck(verdict,expected,number,account=activeAccount){
+    let count=0;
+    const read=async()=>{count++;return account;};
+    const testEnv={PLAYER_ORIGIN:origin,REQUEST_GUARD:{getByName:()=>({providerPlayReadiness:async()=>verdict})}};
+    const result=await providerLaunchReadiness(testEnv,origin,{now,read,slot:1});
+    assert.equal(result.ready,expected);assert.equal(count,number);
+  }
+  await recheck(group[0],true,1);
+  await recheck({ready:true,reason:null,until:clock-1},true,1);
+  await recheck({ready:false,reason:'PROVIDER_CREDIT_REQUIRED'},false,0);
+  await recheck({ready:false,reason:'WALLET_CONNECTION_PENDING'},false,0);
+  for(const fields of [{credit:0},{status:'inactive'},{wallet_url:'https://wrong.invalid'}])
+    await recheck(group[0],false,1,{...activeAccount,...fields});
+  let done;
+  const slow=createProviderReadinessCoordinator({PLAYER_ORIGIN:origin},{now,read:()=>new Promise(r=>{done=r})});
+  const pending=slow();
+  clock+=61000;
+  done(activeAccount);
+  assert.ok((await pending).ready);
   const old=await read(decDir,'directory.mjs'), next=await read(candidate,'directory.mjs');
   const {installCsa}=await read(candidate,'worker.mjs');
   const {withGuestEntryPlay}=await read(candidate,'guest-play-entry-20261212/wrapper.mjs');
   const {default:seo}=await read(seoDir,'worker.mjs');
-  assert.equal(assets['dashboard-live.mjs'].body,(await read(activeDir,'assets.mjs')).assets['dashboard-live.mjs'].body);
+  for(const asset of Object.values(assets))if(asset.type.includes('javascript'))
+    assert.doesNotMatch(asset.body,/AbortSignal\.timeout\(|setTimeout\(\(\)=>[\w?.]+abort\(/);
+  assert.ok(restored['play-shell.mjs'].includes('play-session-v3.mjs?v='+revision));
+  const title=await (await seo.fetch(new Request(origin+'/seo-title.js?v='+revision),{},{})).text();
+  assert.ok(title.includes("'touch-r5'")&&title.includes('Superwin promotions')&&title.includes('5% daily cashback'));
+  assert.ok(title.includes('.csa-winner-description{display:block}'));
   const page=q=>new URL('/api/csa/lobby?'+q,origin);
   const ids=new Set();
   let pages=0;
@@ -91,9 +127,22 @@ try {
     return Response.json({authenticated:req.headers.get('cookie')?.includes(login)===true});
   }}));
   const call=(p,init)=>provider.fetch(new Request(new URL(p,origin),init),env,{});
+  // A scheduling failure in the independent ranking prefetch must never
+  // replace the first page. No wallet is contacted by this offline fixture.
+  let lookups=0;
+  const sample={...env,SSG_OFFICIAL_REFERENCES:{async get(key){
+    assert.equal(key,'csa/catalog-v1');lookups++;
+    if(lookups===1)throw Error('A cancelled public read');
+    return snapshot;
+  }},REQUEST_GUARD:{getByName(){throw Error('Offline fixture');}},CSA_WALLET_ORIGIN:'https://fixture.invalid'};
+  const first=await provider.fetch(new Request(origin+'/api/csa/lobby?offset=0&filter=all'),sample,
+    {waitUntil(){throw Error('Scheduling unavailable')}});
+  assert.equal(first.status,200);
+  assert.equal((await first.json()).games.length,48);assert.equal(lookups,2);
   let failure=false;
   globalThis.fetch=async (url,options)=>{
     assert.ok(url.startsWith('https://api.casinosoftwareaggregator.com/v1/'));
+    assert.equal(options.signal,undefined);
     if(url.endsWith('/account'))return Response.json({status:'active',credit:1,wallet_url:origin+'/api/csa/wallet'});
     assert.ok(url.endsWith('/sessions')); assert.equal(options.method,'POST');
     const p=JSON.parse(options.body);posts.push(p);
@@ -104,7 +153,8 @@ try {
   const play=(p,cookie='',body='mode=real')=>call(p,{method:'POST',body,headers:{
     cookie,origin,accept:'application/json','x-superwin-play':'inline-v1','content-type':'application/x-www-form-urlencoded'}});
   for(const category of categories) {
-    const game=snapshot.games.find(g=>g.category===category), p='/games/csa_'+game.game_id;
+    const game=snapshot.games.find(g=>category==='crash'?g.game_id==='58069':g.category===category), p='/games/csa_'+game.game_id;
+    if(category==='crash')assert.ok(game.name==='Multihot5' && game.studio_name==='SmartSoft Gaming');
     const start=posts.length;
     const detail=await call(p);
     assert.match(await detail.text(),new RegExp('catalogue-directory.mjs[?]v='+revision));
@@ -131,6 +181,8 @@ try {
     {PLAYER:{fetch:r=>provider.fetch(r,env,{})}},{});
   assert.equal(response.headers.get('x-sw-touch'),'ranked-2');
   const dashboard=await response.text();
+  assert.doesNotMatch(dashboard,/active\.abort\(\)|AbortSignal\.timeout\(/);
+  assert.ok(dashboard.includes('Largest')&&dashboard.includes('Top Winners'));
   assert.match(dashboard,/export function createDashboard\(/);assert.match(dashboard,/export function createWinnersPanel\(/);
   assert.ok(dashboard.includes('preferences.mjs?v='+revision));
   const guestScript=await (await call('/csa-assets-r3/catalogue-directory.mjs?v='+revision)).text();
