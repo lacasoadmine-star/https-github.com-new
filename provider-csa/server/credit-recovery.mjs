@@ -1,3 +1,4 @@
+import {createCallbackQueue} from './callback-queue.mjs';
 import {performance} from 'node:perf_hooks';
 import {fingerprint,response as json,safeBalance} from './contract.mjs';
 
@@ -29,6 +30,10 @@ const committedCredit = `SELECT wallet.balance
        AND (r.game_id IS NULL OR r.game_id=receipt.game_id))))`;
 
 export function createCreditRecovery({pool,accountId,now=()=>performance.now(),report=event=>console.info(JSON.stringify(event))}) {
+ // The single read connection is dedicated to proofs. Wait in memory
+ // for its turn so pg's connection timer applies to establishing a socket
+ // without rejecting other players during a previous lookup.
+ const checks=createCallbackQueue({concurrency:1});
  let lastReport=-Infinity;
  return async (reply,message)=>{
   if(reply.status!==200||!accountId||message.type!=='credit'||
@@ -38,8 +43,8 @@ export function createCreditRecovery({pool,accountId,now=()=>performance.now(),r
    if(body?.status!=='ERROR'||Object.keys(body).length!==1)return reply;
    // This dedicated read-only pool has its own short connection and query
    // budgets. Time spent waiting for the original reply never rejects proof.
-   const {rows}=await pool.query({text:committedCredit,values:[accountId,message.transaction_id,
-    message.player_id,fingerprint(message),String(message.amount),message.game_id,message.round_id],query_timeout:200});
+   const {rows}=await checks.run(message.player_id,()=>pool.query({text:committedCredit,values:[accountId,message.transaction_id,
+    message.player_id,fingerprint(message),String(message.amount),message.game_id,message.round_id],query_timeout:200}));
    if(rows.length!==1)return reply;
    const balance=safeBalance(rows[0].balance);
    if(now()-lastReport>=60000){
