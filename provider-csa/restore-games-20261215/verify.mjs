@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {pathToFileURL} from 'node:url';
+import {studioHour} from './studio-hour.mjs';
 import {restoreGames} from './restore.mjs';
 import {withRefusalMessage} from './launch-refusal.mjs';
 import {titles200} from './title-search.mjs';
@@ -17,13 +18,15 @@ function sources(root) {
   return Object.fromEntries(files.map(n=>[n,fs.readFileSync(path.join(root,n),'utf8')]));
 }
 const live=sources(activeDir), historical=sources(decDir);
-const reviewed=flag==='--reviewed';
+const campaign=flag==='--campaign';
+const reviewed=campaign||flag==='--reviewed';
 const names=reviewed||flag==='--titles';
 const touch=names||flag==='--touch';
 const revision=touch?release:initialRevision;
 const base=(touch?studio199:s=>s)(continueGames(restoreGames(live,historical)));
 const withTitles=names?titles200(base):base;
-const restored=reviewed?withRefusalMessage(withTitles):withTitles;
+const pre=reviewed?withRefusalMessage(withTitles):withTitles;
+const restored=campaign?studioHour(pre):pre;
 const candidate=fs.mkdtempSync(path.join(os.tmpdir(),'superwin-games-'));
 const read=(root,file)=>import(pathToFileURL(path.resolve(root,file)).href);
 const origin='https://superwinn.net';
@@ -107,7 +110,7 @@ try {
   assert.equal(ids.size,snapshot.games.length);
   assert.equal(base['catalogue.mjs'],live['catalogue.mjs']);
   if(names){
-    assert.deepEqual(Object.keys(restored).filter(k=>base[k]!==restored[k]).sort(),reviewed?['api.mjs','catalogue.mjs']:['catalogue.mjs']);
+    assert.deepEqual(Object.keys(restored).filter(k=>base[k]!==restored[k]).sort(),campaign?['api.mjs','catalogue.mjs','launch-coalescing.mjs','provider-launch-check.mjs','round-history.mjs','worker.mjs']:reviewed?['api.mjs','catalogue.mjs']:['catalogue.mjs']);
     const games=q=>next.playableLobby(snapshot,page(q)).games;
     for(const q of ['Multi+Hot+5','Multihot5','MuLti%20Hot5','MULTI-HOT-5']){
       const results=games('q='+q);
@@ -169,10 +172,11 @@ try {
     {waitUntil(){throw Error('Scheduling unavailable')}});
   assert.equal(first.status,200);
   assert.equal((await first.json()).games.length,48);assert.equal(lookups,2);
-  let failure=false;
+  let failure=false,accountReads=0;
   globalThis.fetch=async (url,options)=>{
     assert.ok(url.startsWith('https://api.casinosoftwareaggregator.com/v1/'));
     assert.equal(options.signal,undefined);
+    if(url.endsWith('/account'))accountReads++;
     if(url.endsWith('/account'))return Response.json({status:'active',credit:1,wallet_url:origin+'/api/csa/wallet'});
     assert.ok(url.endsWith('/sessions')); assert.equal(options.method,'POST');
     const p=JSON.parse(options.body);posts.push(p);
@@ -231,6 +235,28 @@ try {
     assert.equal(actions.filter(a=>a==='create').length,grants.size);
     assert.equal(actions.filter(a=>a==='open').length,grants.size);
     assert.ok(actions.every(a=>['create','open','heartbeat'].includes(a)));
+  }
+  if(campaign){
+    const path='/games/csa_46868';
+    active=true;failure='plain';
+    const start=posts.length;
+    const shelby=await call(path,{method:'POST',body:'mode=real',headers:{origin,cookie:login,accept:'text/html','content-type':'application/x-www-form-urlencoded'}});
+    assert.equal(shelby.status,303);
+    const loc=shelby.headers.get('location');
+    assert.equal(loc,path+'?entry=retry');
+    for(let i=0;i<3;i++){
+     const page=await call(loc,{headers:{accept:'text/html',cookie:login}});
+     assert.equal(page.status,200);
+     const html=await page.text();assert.ok(html.includes('Shelby Online Video Slot')&&html.includes('action="'+path+'"'));
+    }
+    assert.equal(posts.length,start+1);
+    const before=accountReads;failure=false;
+    const reopened=await play(path,login);
+    assert.equal(reopened.status,200);
+    assert.equal(accountReads,before+1);assert.equal(posts.length,start+2);
+    assert.equal(posts.at(-1).game_id,'46868');assert.equal(posts.at(-1).player_id,posts.at(-2).player_id);
+    assert.equal((await reopened.json()).path,path);
+    console.log('PASS: Shelby uncertain gateway, three safe page views, one fresh readiness read on deliberate retry');
   }
   const response=await seo.fetch(new Request(origin+'/csa-assets-r3/dashboard-catalogue.mjs?v='+revision),
     {PLAYER:{fetch:r=>provider.fetch(r,env,{})}},{});
