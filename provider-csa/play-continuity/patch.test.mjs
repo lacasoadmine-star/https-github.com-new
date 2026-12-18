@@ -22,8 +22,6 @@ export function createPlayForm(button,form){
 `;
 
 const paths = ['/games/csa_58059','/games/csa_58069'];
-const studio = 'https://eu-server.ssgportal.com/GameLauncher/Loader.aspx?fixture=1';
-
 function browser() {
   const requests = [], navigations = [], values = new Map();
   const origin = 'https://superwinn.net';
@@ -34,7 +32,7 @@ function browser() {
     fetch(path,options) {
       return new Promise((resolve,reject)=>requests.push({path,options,resolve,reject}));
     },
-    document:{createElement:()=>({click(){assert.equal(this.referrerPolicy,'no-referrer');navigations.push(this.href);}})},
+    document:{},
   };
   const source = patchPreferences(original).replace(/^export /gm,'');
   const {beginPlay,pendingPlay} = runInNewContext(source+'\n;({beginPlay,pendingPlay})',sandbox);
@@ -49,14 +47,14 @@ test('same-title clicks join once and a late result cannot open a previously sel
   assert.deepEqual(requests.map(r=>r.path),paths);
   assert.ok(pendingPlay(paths[1]));
   assert.equal(requests[1].options.signal,undefined);
-  assert.equal(requests[1].options.headers['x-superwin-target'],'studio-v1');
-  requests[0].resolve(Response.json({requested_path:paths[0],launch_url:studio}));
+  assert.equal(requests[1].options.headers['x-superwin-play'],'inline-v1');
+  requests[0].resolve(Response.json({requested_path:paths[0],path:paths[0]}));
   await Promise.all([first,repeat]);
   assert.deepEqual(navigations,[]);
   assert.ok(pendingPlay(paths[1]));
-  requests[1].resolve(Response.json({requested_path:paths[1],launch_url:studio}));
+  requests[1].resolve(Response.json({requested_path:paths[1],path:paths[1]}));
   await second;
-  assert.deepEqual(navigations,[studio]);
+  assert.deepEqual(navigations,[paths[1]]);
   assert.equal(pendingPlay(paths[1]),false);
 });
 
@@ -69,7 +67,7 @@ test('login resumes the specific selection; hosted and foreign launches are chec
   assert.match(navigations[0],/^https:\/\/superwinn\.net\/\?return_to=/);
 
   const invalid = beginPlay(paths[0]);
-  requests[1].resolve(Response.json({requested_path:paths[0],launch_url:'https://untrusted.example/'}));
+  requests[1].resolve(Response.json({requested_path:paths[0],path:paths[1]}));
   await assert.rejects(invalid,/PLAY_RESPONSE_INVALID/);
   assert.equal(navigations.length,1);
 
@@ -90,13 +88,11 @@ test('immutable versions follow the changed client through shell, lobby and logi
   };
   const candidate = patchPlayerModules({
     'assets.mjs':'export const assets='+JSON.stringify(assets)+';\n',
-    'worker.mjs':'<script src="/csa-assets-r3/catalogue-play.mjs?v=old">\n'+
-      '     const cookies=await launchCookies(request,env,{...data,game_id:id});',
+    'worker.mjs':'<script src="/csa-assets-r3/catalogue-play.mjs?v=old">',
     'directory.mjs':'<script src="/csa-assets-r3/catalogue-directory.mjs?v=old">',
     'untouched.mjs':'untouched',
   });
   assert.match(candidate['worker.mjs'],/catalogue-play\.mjs\?v=play-continuity/);
-  assert.match(candidate['worker.mjs'],/inlinePlay&&request\.headers\.get\('x-superwin-target'\)==='studio-v1'/);
   assert.match(candidate['assets.mjs'],/dashboard-catalogue\.mjs\?v=play-continuity/);
   assert.match(candidate['assets.mjs'],/preferences\.mjs\?v=play-continuity/);
   assert.match(candidate['directory.mjs'],/catalogue-directory\.mjs\?v=play-continuity/);

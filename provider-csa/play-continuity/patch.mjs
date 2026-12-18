@@ -30,14 +30,7 @@ export async function beginPlay(path) {
   if (activeIntent !== intent) return;
   if (result.login) { location.assign(result.login); return; }
   clearPendingPlay();
-  if (result.studio) {
-   const link = document.createElement('a');
-   link.href = result.studio;
-   link.rel = 'noreferrer';
-   link.referrerPolicy = 'no-referrer';
-   link.target = '_self';
-   link.click();
-  } else if (result.path) location.assign(result.path);
+  if (result.path) location.assign(result.path);
   else {
    history.pushState(null, '', path);
    document.open(); document.write(result.html); document.close();
@@ -59,7 +52,7 @@ async function requestPlay(path) {
  const response = await fetch(path, {
   method: 'POST', credentials: 'same-origin', cache: 'no-store', redirect: 'error',
   headers: {'content-type':'application/x-www-form-urlencoded','accept':'application/json',
-   'x-superwin-play':'inline-v1','x-superwin-target':'studio-v1'}, body: 'mode=real',
+   'x-superwin-play':'inline-v1'}, body: 'mode=real',
  });
  const data = await response.json();
  if (response.status === 401 && typeof data.login_url === 'string') {
@@ -68,14 +61,6 @@ async function requestPlay(path) {
   return {login: url.href};
  }
  if (!response.ok) throw Error('PLAY_NOT_OPENED');
- if (Object.hasOwn(data, 'launch_url')) {
-  if (data.requested_path !== path || typeof data.launch_url !== 'string') throw Error('PLAY_RESPONSE_INVALID');
-  const url = new URL(data.launch_url);
-  const trusted = url.origin === 'https://api.casinosoftwareaggregator.com' ||
-   (url.origin === 'https://eu-server.ssgportal.com' && url.pathname === '/GameLauncher/Loader.aspx');
-  if (!trusted || url.username || url.password) throw Error('PLAY_RESPONSE_INVALID');
-  return {studio: url.href};
- }
  if (data.path === path && data.requested_path === path) return {path};
  if ((!data.requested_path || data.requested_path === path) && typeof data.html === 'string' && data.html.startsWith('<!doctype html>')) return {html: data.html};
  throw Error('PLAY_RESPONSE_INVALID');
@@ -130,17 +115,6 @@ if (original && original.method === 'post' && new FormData(original).get('mode')
   const candidate = {...modules, 'assets.mjs': prefix + JSON.stringify(assets) + ';\n'};
   for (const name of ['worker.mjs', 'dashboard-patch.mjs', 'directory.mjs']) {
     if (typeof candidate[name] === 'string') candidate[name] = reversion(candidate[name]);
-  }
-  if (typeof candidate['worker.mjs'] === 'string') {
-    const cookies = '     const cookies=await launchCookies(request,env,{...data,game_id:id});';
-    candidate['worker.mjs'] = replaceOnce(candidate['worker.mjs'], cookies, `     if(inlinePlay&&request.headers.get('x-superwin-target')==='studio-v1'){
-      const response=json({requested_path:officialGamePath(requestedId),launch_url:launchUrl(data)});
-      response.headers.set('cache-control','private, no-store');
-      response.headers.set('referrer-policy','no-referrer');
-      response.headers.set('server-timing',timing);
-      return response;
-     }
-` + cookies);
   }
   return candidate;
 }
