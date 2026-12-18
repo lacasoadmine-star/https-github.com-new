@@ -23,7 +23,7 @@ try{for(const isolated of [false,true])await test((isolated?'isolated':'baseline
  const store=createCsaPostgresStore({pool:original,accountId:'fixture'}),handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,origin:'https://fixture.invalid',onError:r=>failures.push(r.code)});
  const app=withBalanceSnapshots({fetch:async q=>await handler.handle(q)||new Response(null,{status:404})},{pool:balance,env,...(isolated?{movementPool:movements,movementQueue:createFairBalanceQueue({concurrency:6,maxWaitMs:1000,maxPendingPerPlayer:32})}:{})});
  await warmBalancePool(original);await warmBalancePool(movements);
- const server=createWalletExpressServer(app);await new Promise(r=>server.listen(0,'127.0.0.1',r));const endpoint='http://127.0.0.1:'+server.address().port+'/api/csa/wallet';
+ const server=createWalletExpressServer(app,env);await new Promise(r=>server.listen(0,'127.0.0.1',r));const endpoint='http://127.0.0.1:'+server.address().port+'/api/csa/wallet';
  const send=async(player,id,extra={})=>{const body=JSON.stringify({type:'debit',player_id:'provider-'+player,currency:'ETB',transaction_id:id,amount:100,round_id:id,game_id:'fixture',...extra}),time=String(Math.floor(Date.now()/1000));const response=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json','x-csa-key-id':env.CSA_KEY_ID,'x-csa-timestamp':time,'x-csa-signature':createHmac('sha256',env.CSA_SECRET).update(time+'.'+body).digest('hex')},body});return response.json();};
  const blocker=await admin.connect();let pending=[];
  try{

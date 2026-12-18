@@ -1,5 +1,5 @@
-// Active Play follows the existing authenticated login instead of a separate
-// one-hour idle clock. Pending, ended and expired records are not renewed.
+// Match the edge's rolling one-hour receipt on authorized Play and heartbeat.
+// The original login is an upper bound. Signed settlements do not use this clock.
 // Provider-issued game tokens remain owned by the provider.
 export const ACTIVE_PLAY_LEASE_SQL=`BEGIN;
 SET LOCAL lock_timeout='2000ms';
@@ -18,7 +18,7 @@ BEGIN
  AND s.user_id=NEW.user_id AND s.expires>at_ms
  AND u.role='player' AND u.status='active';
  IF canonical_expires IS NOT NULL THEN
-  NEW.expires := canonical_expires;
+  NEW.expires := least(canonical_expires,at_ms+3600000);
  END IF;
  RETURN NEW;
 END $$;
@@ -48,7 +48,8 @@ async function activePlayLeaseDefinition(client){
  return result.rows.length===1&&JSON.stringify(r.config)==='["search_path=pg_catalog"]'&&r.type===23&&r.enabled==='O'&&r.args===0&&r.condition===null&&JSON.stringify(r.columns)==='["expires","state"]'?r:null;
 }
 const currentBody=ACTIVE_PLAY_LEASE_SQL.split('AS $$')[1].split('$$;')[0].trim();
-const previousBody=currentBody.replace('NEW.expires := canonical_expires;','NEW.expires := greatest(NEW.expires,least(canonical_expires,at_ms+3600000));');
+const previousBody=currentBody.replace('NEW.expires := least(canonical_expires,at_ms+3600000);','NEW.expires := canonical_expires;');
+const legacyBody=previousBody.replace('NEW.expires := canonical_expires;','NEW.expires := greatest(NEW.expires,least(canonical_expires,at_ms+3600000));');
 // The existing trigger does not need to be dropped during a rolling update.
 // Replacing its function acquires no lock on the active game-session table,
 // and each still-authorized heartbeat extends only its own existing record.
@@ -63,16 +64,18 @@ export async function installActivePlayLease(createPool,log=record=>console.info
   client=await pool.connect();
   const definition=await activePlayLeaseDefinition(client);
   if(definition?.body.trim()===currentBody){
-   log({event:'csa_active_play_lease_current',leasePolicy:'canonical-login',canonicalSessionRequired:true,sessionTableDdl:false,financialWrites:0});
+   log({event:'csa_active_play_lease_current',leasePolicy:'rolling-60m',loginBound:true,canonicalSessionRequired:true,sessionTableDdl:false,financialWrites:0});
    return;
   }
-  if(definition?.body.trim()===previousBody){
+  if([previousBody,legacyBody].includes(definition?.body.trim())){
    await client.query(ACTIVE_PLAY_FUNCTION_SQL);
-   log({event:'csa_active_play_lease_upgraded',leasePolicy:'canonical-login',canonicalSessionRequired:true,sessionTableDdl:false,financialWrites:0});
+   log({event:'csa_active_play_lease_upgraded',leasePolicy:'rolling-60m',loginBound:true,canonicalSessionRequired:true,sessionTableDdl:false,financialWrites:0});
    return;
   }
+  // Never replace an unexpected live definition or bulk-edit active grants.
+  if(definition)throw Error('CSA_ACTIVE_PLAY_LEASE_DRIFT');
   await client.query(ACTIVE_PLAY_LEASE_SQL);
-  log({event:'csa_active_play_lease_installed',leasePolicy:'canonical-login',canonicalSessionRequired:true,financialWrites:0});
+  log({event:'csa_active_play_lease_installed',leasePolicy:'rolling-60m',loginBound:true,canonicalSessionRequired:true,financialWrites:0});
  }catch(error){if(client)await client.query('ROLLBACK').catch(()=>{});throw error;}
  finally{client?.release();await pool.end();}
 }

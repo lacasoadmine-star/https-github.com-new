@@ -20,6 +20,7 @@ export function createWalletCallbackTiming({log = event => console.info(JSON.str
         }
       }
       log({event, kind, count: sample.count,
+        overOneSecond: sample.buckets.slice(limitsMs.indexOf(1000)+1).reduce((a,b)=>a+b,0),
         p50UpperMs: percentile(0.5), p95UpperMs: percentile(0.95), maxMs: sample.maxMs});
       sample.buckets.fill(0);
       sample.count = 0;

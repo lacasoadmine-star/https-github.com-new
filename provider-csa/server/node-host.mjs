@@ -70,7 +70,9 @@ const diagnose=createBalanceDiagnostics({pool:balancePool,accountId:process.env.
 await Promise.all([balancePool,movementPool,...playPools].map(warmBalancePool));
 const queue=createCallbackQueue({concurrency:16});
 const movementQueue=createCallbackQueue({concurrency:16});
-const retiredQueue=createFairBalanceQueue({concurrency:2,maxPending:64,maxWaitMs:1000,maxPendingPerPlayer:32});
+// A signed late settlement still needs the original wallet decision. Give
+// old grants separate capacity without rejecting queued money after 1s.
+const retiredQueue=createCallbackQueue({concurrency:2});
 const resolveAffinity=createCallbackAffinity({pool:sessionScopePool,accountId:process.env.CSA_KEY_ID});
 const playActions=['create','open','heartbeat','end'];
 const playTiming=createWalletCallbackTiming({kinds:playActions,event:'csa_play_action_timing'});
@@ -103,7 +105,7 @@ const timingTimer=setInterval(()=>{
  }
 },60_000);
 timingTimer.unref();
-console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:16,movementActivePerPlayer:1,busyAdmissionErrors:false,originalFinancialHandlerRetained:true,financialWrites:0}));
+console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:16,movementActivePerPlayer:1,releaseWakeups:true,lateMovementConnections:2,busyAdmissionErrors:false,originalFinancialHandlerRetained:true,financialWrites:0}));
 console.info(JSON.stringify({event:'csa_play_admission_installed',launchConnections:12,activeConnections:8,originalPlayHandlerRetained:true}));
 const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){
  const path=new URL(request.url).pathname;

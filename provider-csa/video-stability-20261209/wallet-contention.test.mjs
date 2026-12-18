@@ -38,7 +38,7 @@ try{
   const handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,origin:'https://fixture.invalid',onError:r=>failures.push(r.code)});
   let invoked=0,waitObserved;const waiting=new Promise(resolve=>waitObserved=resolve);
   const app=withBalanceSnapshots({fetch:async q=>{invoked++;return await handler.handle(q)||new Response(null,{status:404});}},{pool:balance,env,movementPool:movement,movementQueue:createFairBalanceQueue({concurrency:6,maxWaitMs:1000,maxPendingPerPlayer:32}),walletLockAdmission:admission,onWalletContention:()=>waitObserved()});
-  const server=createWalletExpressServer(app);await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const server=createWalletExpressServer(app,env);await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const endpoint='http://127.0.0.1:'+server.address().port+'/api/csa/wallet';
   const send=async(player,id,extra={})=>{const body=JSON.stringify({type:'debit',player_id:'provider-'+player,currency:'ETB',transaction_id:id,amount:100,game_id:'fixture',round_id:id,...extra}),ts=String(Math.floor(Date.now()/1000));const r=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json','x-csa-key-id':env.CSA_KEY_ID,'x-csa-timestamp':ts,'x-csa-signature':createHmac('sha256',env.CSA_SECRET).update(ts+'.'+body).digest('hex')},body});assert.equal(r.status,200);return r.json();};
   const blocker=await admin.connect();let a;
@@ -90,10 +90,10 @@ try{
   let ready;
   const waiting=new Promise(resolve=>{ready=resolve;});
   const queue=createFairBalanceQueue({concurrency:6,maxWaitMs:2200,maxPendingPerPlayer:3});
-  let joined=0;
-  const app=withBalanceSnapshots({fetch:async request=>await handler.handle(request)},{pool:balance,env,movementPool:movement,
-   movementQueue:queue,walletLockAdmission:true,onMovementJoined:()=>{joined++;},onWalletContention:ready});
-  const server=createWalletExpressServer(app);
+  let handlerCalls=0;
+  const app=withBalanceSnapshots({fetch:async request=>{handlerCalls++;return handler.handle(request);}},{pool:balance,env,movementPool:movement,
+   movementQueue:queue,walletLockAdmission:true,onWalletContention:ready});
+  const server=createWalletExpressServer(app,env);
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const endpoint='http://127.0.0.1:'+server.address().port+'/api/csa/wallet';
   async function send(player,id,extra={}){
@@ -116,7 +116,7 @@ try{
    for(let i=1;i<=20;i++)assert.deepEqual(await send('b',randomUUID()),{status:'OK',balance:100000-400*i});
    assert(performance.now()-start<1500,'the other game must finish while the first wallet remains locked');
    assert.deepEqual(await Promise.all(work),[{status:'OK',balance:99600},{status:'OK',balance:99200},...Array(24).fill({status:'OK',balance:99600})]);
-   assert.equal(joined,24);assert.equal(queue.stats().rejected,0);
+   assert.equal(handlerCalls,22,"the 24 duplicate deliveries must share the original handler call");assert.equal(queue.stats().rejected,0);
    assert.deepEqual(await send('a',a1),{status:'OK',balance:99200});
    assert.deepEqual(await send('a',a2),{status:'OK',balance:99200});
    assert.deepEqual(await send('a',randomUUID(),{amount:100000}),{status:'INSUFFICIENT_FUNDS',balance:99200});
