@@ -10,3 +10,13 @@ Use only exported JavaScript module trees, stripped of binding values. The publi
 4. Validate that existing bindings, module types and runtime settings are unchanged and the expected active versions still have all traffic before deployment. Preserve the previous release IDs for recovery. Do not deploy a full repository rollback.
 
 The waiting changes cover catalogue reads, winner reads, registration, launch, presence and game heartbeats. Closing a view or selecting another filter can still cancel its read. A negative provider or account decision remains authoritative. No new retry of a session POST, spin, debit or credit is introduced.
+
+## 19 December follow-up
+
+For the touch update, apply `studio199` to the output of `continueGames`. Apply `edge44` to the output of `playerDashboard` and the original edge 24 module dictionary. Both functions are in handoff.mjs. Add `--touch` to the verification command above, using the new edge output. The historical command remains valid for its original inputs.
+
+One browser selection owns navigation. A late result from a dismissed sheet cannot replace a different selection. Public lobby lookups have a bounded recovery path. The isolated coalescing tests exercise over 256 pending logins and keep results scoped to their login, title, device, origin and grant. Existing request guards remain authoritative across workers.
+
+Only an explicit HTTP 502 JSON refusal containing just `LAUNCH_FAILED` can start a single follow-up attempt. This follows [CSA API documentation](https://casinosoftwareaggregator.com/docs/) and requires a fresh positive heartbeat on that same grant. A gateway page, transport error, ambiguous reply, revoked grant or rate limit must never trigger that second POST. A player can explicitly try again from the existing form. The authenticated provider alone determines the outcome of a spin.
+
+The default period is Monthly. Daily and All Time stay selectable. The promotion dated 15 December is labelled with its date. Current eligibility information remains accessible in Promotions. No historical transfer or win is recreated.

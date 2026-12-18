@@ -6,15 +6,18 @@ import path from 'node:path';
 import os from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {restoreGames} from './restore.mjs';
-import {continueGames, revision} from './continuity.mjs';
+import {release, studio199} from './handoff.mjs';
+import {continueGames, revision as initialRevision} from './continuity.mjs';
 
-const [activeDir, decDir, seoDir, rows] = process.argv.slice(2);
+const [activeDir, decDir, seoDir, rows, flag] = process.argv.slice(2);
 function sources(root) {
   const files=fs.readdirSync(root,{recursive:true}).filter(n=>n.endsWith('.mjs'));
   return Object.fromEntries(files.map(n=>[n,fs.readFileSync(path.join(root,n),'utf8')]));
 }
 const live=sources(activeDir), historical=sources(decDir);
-const restored=continueGames(restoreGames(live,historical));
+const touch=flag==='--touch';
+const revision=touch?release:initialRevision;
+const restored=(touch?studio199:s=>s)(continueGames(restoreGames(live,historical)));
 const candidate=fs.mkdtempSync(path.join(os.tmpdir(),'superwin-games-'));
 const read=(root,file)=>import(pathToFileURL(path.resolve(root,file)).href);
 const origin='https://superwinn.net';
@@ -78,7 +81,7 @@ try {
   assert.ok(edgeSource.includes('<script defer src="/seo-title.js">'));
   assert.ok(!edgeSource.includes('/seo-title.js?'));
   const title=await (await seo.fetch(new Request(origin+'/seo-title.js'),{},{})).text();
-  assert.ok(title.includes("'touch-r5'")&&title.includes('Superwin promotions')&&title.includes('5% daily cashback'));
+  assert.ok(title.includes("'touch-r5'")&&title.includes(touch?'News & offers':'Superwin promotions')&&title.includes('5% daily cashback'));
   assert.ok(title.includes('.csa-winner-description{display:block}'));
   const page=q=>new URL('/api/csa/lobby?'+q,origin);
   const ids=new Set();
@@ -113,6 +116,7 @@ try {
 
   // Only fixture responses can reach the launch adapter. No real profile, funds or game tokens.
   const login='sw_session='+'a'.repeat(64), account='zplay_'+'b'.repeat(48);
+  let active=true;
   const grants=new Map(), posts=[], actions=[];
   const env={PORTAL:'player',PLAYER_ORIGIN:origin,CSA_KEY_ID:'fixture',CSA_SECRET:crypto.randomUUID(),
     SSG_OFFICIAL_REFERENCES:{async get(key){assert.equal(key,'csa/catalog-v1');return snapshot}},
@@ -122,7 +126,7 @@ try {
       const b=await request.json(); actions.push(b.action);
       if(b.action==='create'){const id=crypto.randomUUID();grants.set(id,b.game_id);return Response.json({id});}
       assert.ok(grants.has(b.id));
-      if(b.action==='heartbeat')return Response.json({active:true,expires:Date.now()+3600000});
+      if(b.action==='heartbeat')return Response.json({active,expires:Date.now()+3600000});
       assert.equal(b.action,'open');
       return Response.json({player_id:'local',account_player_id:account,game_id:grants.get(b.id),
         email:'local@example.invalid',phone:'+251000000000',country:'ET'});
@@ -152,7 +156,12 @@ try {
     assert.ok(url.endsWith('/sessions')); assert.equal(options.method,'POST');
     const p=JSON.parse(options.body);posts.push(p);
     assert.equal(p.player_id,account);assert.equal(p.currency,'ETB');assert.notEqual(p.demo,true);
-    if(failure)return Response.json({error:'LAUNCH_FAILED'},{status:502});
+    if(failure==='plain')return new Response('error code: 502\n',{status:502});
+    if(failure==='ambiguous')return Response.json({error:'LAUNCH_FAILED',session_id:'unknown'},{status:502});
+    if(failure){
+      if(failure==='once')failure=false;
+      return Response.json({error:'LAUNCH_FAILED'},{status:502});
+    }
     return Response.json({currency:'ETB',demo:false,player_id:p.player_id,launch_url:'https://api.casinosoftwareaggregator.com/fixture/'+p.game_id});
   };
   const play=(p,cookie='',body='mode=real')=>call(p,{method:'POST',body,headers:{
@@ -177,11 +186,28 @@ try {
     assert.equal(posts.length,start+1);assert.equal(posts.at(-1).game_id,game.game_id);
   }
   const p='/games/'+ids.values().next().value;
-  failure=true;
+  failure=touch?'plain':true;
   assert.equal((await play(p,login)).status,502);assert.equal(posts.length,categories.size+1);
   assert.equal(actions.filter(a=>a==='create').length,posts.length);
   assert.equal(actions.filter(a=>a==='open').length,posts.length);
   assert.equal(actions.filter(a=>a==='heartbeat').length,categories.size);
+  if(touch){
+    assert.ok(title.includes('/telegram/promotion/2026-12-15.jpg'));
+    assert.ok(title.includes('swGameOpen .36s'));
+    for(const scenario of ['once','repeated','revoked','ambiguous']){
+      const start=posts.length,issued=grants.size;
+      active=scenario!=='revoked';failure=scenario;
+      const r=await play(p,login);
+      assert.equal(r.status,scenario==='once'?200:502);
+      assert.equal(grants.size,issued+1);
+      const retried=scenario==='once'||scenario==='repeated';
+      assert.equal(posts.length,start+(retried?2:1));
+      if(retried)assert.deepEqual(posts.at(-1),posts.at(-2));
+    }
+    assert.equal(actions.filter(a=>a==='create').length,grants.size);
+    assert.equal(actions.filter(a=>a==='open').length,grants.size);
+    assert.ok(actions.every(a=>['create','open','heartbeat'].includes(a)));
+  }
   const response=await seo.fetch(new Request(origin+'/csa-assets-r3/dashboard-catalogue.mjs?v='+revision),
     {PLAYER:{fetch:r=>provider.fetch(r,env,{})}},{});
   assert.equal(response.headers.get('x-sw-touch'),'ranked-2');
@@ -205,6 +231,17 @@ try {
   assert.deepEqual(requests,[p]);assert.deepEqual(nav,[p]);
   signals.dispatchEvent(new Event('pagehide'));signals.dispatchEvent(new Event('pageshow'));
   await beginPlay(q);assert.deepEqual(requests,[p,q]);assert.deepEqual(nav,[p,q]);
+  if(touch){
+    signals.dispatchEvent(new Event('pagehide'));
+    let finish;
+    const delayed=new Promise(resolve=>{finish=resolve;});
+    globalThis.fetch=async path=>{if(path===p)await delayed;return Response.json({path,requested_path:path});};
+    const source={isConnected:true,closest:()=>false};
+    const late=beginPlay(p,source);
+    source.isConnected=false;
+    await beginPlay(q,{isConnected:true,closest:()=>false});
+    finish();assert.equal(await late,false);assert.deepEqual(nav,[p,q,q]);
+  }
   console.log('PASS: directory, guest login, real-mode contract, per-title reload, identity isolation, failed launch, dashboard, repeated taps, Back');
 } finally {
   globalThis.fetch=previousFetch;
