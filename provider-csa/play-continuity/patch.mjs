@@ -1,6 +1,6 @@
 // Apply to the existing Provider assets module without modifying the game engine.
 const preferencesPath = 'preferences.mjs';
-const revision = 'play-continuity-20261218-r1';
+const revision = 'play-continuity-20261218-r2';
 
 function replaceOnce(source, before, after) {
   if (source.split(before).length !== 2) throw Error('Unexpected Player asset: ' + before.slice(0, 48));

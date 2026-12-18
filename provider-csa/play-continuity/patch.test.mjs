@@ -7,6 +7,7 @@ import {patchPlayerModules,patchPreferences} from './patch.mjs';
 const original = process.env.CSA_PUBLIC_PREFERENCES ? readFileSync(process.env.CSA_PUBLIC_PREFERENCES,'utf8') : `
 const PENDING_PLAY='nextwin:pending-play:v1';
 const permitted=path=>/^\\/games\\/csa_[a-z0-9_-]{1,64}$/.test(path);
+export function readLikedGames(){return new Set();}
 export function pendingPlay(path){return JSON.parse(sessionStorage.getItem(PENDING_PLAY)||'null')?.path===path;}
 let playInFlight=null;
 export function beginPlay(){return playInFlight;}
@@ -22,6 +23,15 @@ export function createPlayForm(button,form){
 `;
 
 const paths = ['/games/csa_58059','/games/csa_58069'];
+
+test('the transformed preferences module still provides the dashboard imports',async()=>{
+  const dataUrl = `data:text/javascript;base64,${Buffer.from(patchPreferences(original)).toString('base64')}`;
+  const preferences = await import(dataUrl);
+  for (const name of ['readLikedGames','preparePlayLink','beginPlay','createPlayForm','pendingPlay']) {
+    assert.equal(typeof preferences[name],'function',name);
+  }
+});
+
 function browser() {
   const requests = [], navigations = [], values = new Map();
   const origin = 'https://superwinn.net';
