@@ -17,6 +17,35 @@ const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR S
 // before the provider deadline even when its wallet rows were already available.
 const callbackBeforeMoneyBudgetMs=6500,activeWalletLockWaitMs=3500;
 const maxSharedMovements=4096;
+// Balance and money callbacks use independent connections. A balance requested
+// during a payout must first give that Player's earlier credits time to commit.
+// Each queue is FIFO per lane. Only its last accepted job is needed, including
+// when an old grant settles while the same Player is in a new game.
+function pendingCredits(){
+ const tails=new Map();
+ return {
+  track(lane,queue,job){
+   let byQueue=tails.get(lane);
+   if(!byQueue){byQueue=new Map();tails.set(lane,byQueue);}
+   byQueue.set(queue,job);
+   const clear=()=>{
+    if(byQueue.get(queue)!==job)return;
+    byQueue.delete(queue);
+    if(!byQueue.size)tails.delete(lane);
+   };
+   job.then(clear,clear);
+  },
+  async wait(lane,started){
+   const jobs=tails.get(lane);
+   const remaining=callbackBeforeMoneyBudgetMs-(performance.now()-started);
+   if(!jobs||remaining<=0)return;
+   let timer;
+   try{
+    await Promise.race([Promise.allSettled(jobs.values()),new Promise(resolve=>{timer=setTimeout(resolve,remaining);})]);
+   }finally{clearTimeout(timer);}
+  },
+ };
+}
 const deliveryHeaders=new Set(['x-csa-timestamp','x-csa-signature','cf-ray','x-railway-request-id','traceparent','tracestate']);
 function movementIdentity(request,payload){
  // Proof is verified independently for every delivery. A provider retry may
@@ -29,6 +58,25 @@ function movementIdentity(request,payload){
 }
 async function captureResponse(response){
  return{body:response.body?new Uint8Array(await response.arrayBuffer()):null,status:response.status,statusText:response.statusText,headers:response.headers};
+}
+function acknowledged(reply){
+ try{
+  const result=JSON.parse(new TextDecoder().decode(reply.body));
+  return reply.status===200&&result.status==='OK'&&Number.isSafeInteger(result.balance)&&result.balance>=0;
+ }catch{return false;}
+}
+// Reuse PostgreSQL's plans on each callback connection. Keep only bounded
+// parameterized statement text here. Values, results and authorizations
+// always come from the original transaction on this checkout.
+const plans=new Map();
+function prepared(text){
+ let name=plans.get(text);
+ if(!name){
+  if(plans.size>=32||text.length>8192)return text;
+  name='sw_csa_'+createHash('sha256').update(text).digest('hex').slice(0,48);
+  plans.set(text,name);
+ }
+ return {text,name};
 }
 function installDriverAdapter(){
  if(pg.Client.prototype[patched])return;
@@ -54,6 +102,9 @@ function installDriverAdapter(){
     else{statement={...statement,text:snapshot};delete statement.name;}
     note();
    }
+  }
+  if(typeof current?.readOnly==='boolean'&&typeof statement==='string'&&Array.isArray(args[0])&&args[0].length&&statement.includes('$1')){
+   statement=prepared(statement);
   }
   return query.call(this,statement,...args);
  };
@@ -91,11 +142,11 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
   observeRecoveryDiscards(movementPool);
   if(retiredPool)observeRecoveryDiscards(retiredPool);
  }
- const coalesced=new Map(),inFlightMovements=new Map();let nextMovementRejectionLog=0;
+ const coalesced=new Map(),inFlightMovements=new Map(),credits=pendingCredits();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
   const started=performance.now();
-  let message,balanceKey,movementKey,forwarded=request;
+  let message,balanceKey,movementKey,forwarded=request,positiveCreditReply;
   try{
    // Node's Request.clone() tees the stream through a MessageChannel. Under a
    // large burst that copy starves socket/PG events. Read once and forward the
@@ -126,7 +177,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
       // the original handler, complete locks and transaction exactly once.
       const useRetired=affinity?.ended&&retiredQueue;
       const admission=useRetired?retiredQueue:movementQueue,selectedPool=useRetired?retiredPool:movementPool;
-      const response=await admission.run(lane,async()=>{
+      const job=admission.run(lane,async()=>{
        const movement={
         pool:selectedPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention,
         // Queueing, identity resolution and lock acquisition share a deadline.
@@ -137,6 +188,8 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
        const reply=await scope.run(movement,()=>previous.fetch(forwarded,...context));
        return recoverCredit&&movement.connectionDiscarded?recoverCredit(reply,message,started):reply;
       });
+      if(message.type==='credit'&&message.amount>0)credits.track(lane,admission,job);
+      const response=await job;
       if(diagnose)void diagnose(response,message).catch(()=>{});
       return response;
      }catch(error){if(!(error instanceof BalanceQueueError))throw error;
@@ -146,6 +199,9 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
     }
     return await previous.fetch(forwarded,...context);
    }
+   // Wait outside the shared read pool. Even on a refusal or a slow credit,
+   // only a fresh, authorized database read determines the actual balance.
+   if(movementQueue)await credits.wait(lane,started);
    const work=async()=>{
     const response=await scope.run({pool,connectionString:env.DATABASE_URL,readOnly:true},()=>previous.fetch(forwarded,...context));
     if(diagnose)void diagnose(response,message).catch(()=>{});
@@ -176,10 +232,14 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
     return new Response(reply.body,reply);
    }
    if(inFlightMovements.size>=maxSharedMovements)return await execute();
+   // HTTP 200 also carries refusals. Measure only responses to primary
+   // positive credit requests, without logging any identifier or amount.
+   if(message.type==='credit'&&!message.rollback&&message.amount>0)positiveCreditReply=false;
    const pending=execute().then(captureResponse);
    inFlightMovements.set(movementKey,pending);
    try{
     const reply=await pending;
+    if(positiveCreditReply===false)positiveCreditReply=acknowledged(reply);
     return new Response(reply.body,reply);
    }finally{
     // Only unresolved operations share a receipt. A later retry reaches the
@@ -187,7 +247,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
     inFlightMovements.delete(movementKey);
    }
   }finally{
-   try {observeTiming?.(message.rollback?'rollback':message.type,performance.now()-started);} catch {}
+   try {observeTiming?.(message.rollback?'rollback':message.type,performance.now()-started,positiveCreditReply);} catch {}
   }
  }};
 }

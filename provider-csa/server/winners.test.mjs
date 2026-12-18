@@ -73,6 +73,32 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   clock+=90000;assert.equal(monthly.read('biggest'),null);
   clock=Date.parse('2026-12-31T20:59:59Z');await monthly.refresh();
   clock+=1000;assert.equal(monthly.read('recent'),null);
+  // Disjoint newest and biggest groups. Verify split wins, a later removed
+  // part, and the full-query fallback when a boundary tie remains possible.
+  const compareViews=async expectedQueries=>{
+   let queries=0;
+   const observed={connect:async()=>{
+    const c=await pool.connect();
+    return {query:(sql,params)=>{if(params)queries++;return c.query(sql,params);},release:()=>c.release()};
+   }};
+   const views=await readWinners(observed,{accountId:env.CSA_KEY_ID,period:'month',order:'both',now});
+   assert.equal(queries,expectedQueries);
+   for(const order of ['recent','biggest']){
+    const reference=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'month',order,now});
+    assert.deepEqual(views[order],reference);
+   }
+   return views;
+  };
+  for(let n=0;n<145;n++)await credit({game:'split',round:'batch-'+n,amount:200000-n*1000,
+    when:new Date(now-200000+n*1000).toISOString()});
+  await credit({game:'split',round:'batch-144',amount:150000,when:'2026-12-02T09:00:00Z'});
+  const undo=await credit({game:'split',round:'batch-140',amount:300000,when:new Date(now-1).toISOString()});
+  await credit({game:'split',round:'batch-140',movement:'debit',rollback:true,original:undo});
+  const fast=await compareViews(1);
+  assert.equal(fast.biggest.winners[0].amount_minor,206000);
+  assert.equal(fast.recent.winners[0].amount_minor,206000);
+  await pool.query("UPDATE sw_csa.transactions SET created_at=$1 WHERE game_id='split'",[new Date(now-1)]);
+  await compareViews(2);
  }finally{await pool.end();}
 });
 test('lifetime is authenticated, ranked only, masked, shared and asynchronously refreshed', async()=>{

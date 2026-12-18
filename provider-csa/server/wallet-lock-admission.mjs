@@ -65,8 +65,10 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
  const wakeups=checkout?.wakeups;
  const required=new Set(ids).size,deadline=activeGame?Infinity:Math.min(now()+waitMs,deadlineAt);
  const timedOut=()=>Object.assign(Error('WALLET_LOCK_WAIT_TIMEOUT'),{code:'55P03'});
- const locked=typeof statement==='string'?WALLET_LOCK_SQL+' SKIP LOCKED':{...statement,text:WALLET_LOCK_SQL+' SKIP LOCKED'};
+ const lockText=WALLET_LOCK_SQL+' SKIP LOCKED';
+ const locked=typeof statement==='string'?lockText:{...statement,text:lockText};
  if(typeof locked==='object')delete locked.name;
+ const probe=checkout&&typeof locked==='string'?{text:locked,name:'sw_csa_sorted_wallet_probe_v1'}:locked;
  const query=(text,params)=>nativeQuery.call(client,text,params);
  await query('SAVEPOINT '+savepoint);
  // A callback can spend its waiting budget in admission while these rows are
@@ -86,7 +88,7 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
   if(announced)hints.acquired(ids);
   let result,complete=false;
   try{
-   try{result=await nativeQuery.call(client,locked,...args);}
+   try{result=await nativeQuery.call(client,probe,...args);}
    catch(error){await query('ROLLBACK TO SAVEPOINT '+savepoint);await query('RELEASE SAVEPOINT '+savepoint);throw error;}
    if(result.rowCount===required){
     await query('RELEASE SAVEPOINT '+savepoint);

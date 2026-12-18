@@ -99,6 +99,20 @@ test('callback measurements report only aggregated verified operation categories
  assert(!JSON.stringify(notes).includes('private-'));
  assert(notes.every(note=>note.p95UpperMs>=note.p50UpperMs&&note.maxMs>=note.p95UpperMs));
 });
+test('positive award responses distinguish refusals inside HTTP 200 without disclosing a wallet',async()=>{
+ const logs=[],timing=createWalletCallbackTiming({log:event=>logs.push(event)});
+ const queue=createFairBalanceQueue({concurrency:2});
+ const app=withBalanceSnapshots({async fetch(q){
+  const {transaction_id}=await q.json();
+  return Response.json(transaction_id==='refused'?{status:'ERROR'}:{status:'OK',balance:1234567});
+ }},{pool,env,queue,movementPool:pool,movementQueue:createFairBalanceQueue({concurrency:2}),observeTiming:timing.observe});
+ for(const [transaction_id,amount,rollback] of [['prize',900,true],['zero',0,false],['refused',100,false],['prize-2',999,false]]){
+  await app.fetch(signed(JSON.stringify({type:'credit',currency:'ETB',player_id:'private-user',transaction_id,amount,rollback})));
+ }
+ timing.flush();timing.observe('credit',10,true);timing.flush();
+ assert.deepEqual(logs.filter(e=>e.kind==='credit').map(e=>[e.count,e.positiveOK,e.positiveUnconfirmed]),[[3,1,1],[1,1,0]]);
+ assert.doesNotMatch(JSON.stringify(logs),/1234567|private-user|prize-2|refused/);
+});
 test('movement, malformed and forged callbacks keep exact signed bytes and never enter the balance queue',async()=>{
  const seen=[],app=withBalanceSnapshots({async fetch(q){seen.push(await q.text());return Response.json({status:'ERROR'});}},{pool,env,queue:{run(){assert.fail('non-balance queued');}}});
  const raw=' {"type":"debit", "transaction_id":"same", "amount":1,"player_id":"a","currency":"ETB"}\n';

@@ -67,14 +67,60 @@ async function lifetimeLeaders(client,args){
 }
 // Produce both monthly views from one read-only snapshot. Large histories
 // can take longer than the public request budget. Keep them off wallet pools.
-const monthViewsSQL=`WITH verified AS MATERIALIZED (
- ${WINNERS_SQL.slice(0,WINNERS_SQL.lastIndexOf(' ORDER BY '))}
-)
-(SELECT 'biggest' AS view_name,* FROM verified
+const verifiedRounds=WINNERS_SQL.slice(0,WINNERS_SQL.lastIndexOf(' ORDER BY '));
+const monthlyRanks=`(SELECT 'biggest' AS view_name,* FROM verified
  ORDER BY amount_minor::numeric DESC,played_at DESC,game_id,public_id,round_id LIMIT 10)
 UNION ALL
 (SELECT 'recent' AS view_name,* FROM verified
  ORDER BY played_at DESC,amount_minor::numeric DESC,game_id,public_id,round_id LIMIT 10)`;
+const monthViewsSQL=`WITH verified AS MATERIALIZED (${verifiedRounds}) ${monthlyRanks}`;
+
+// All eligible parts of a round must be checked, including older parts of
+// a recent split win. A removed part can only reduce the sum and the latest
+// timestamp. Use these bounds to avoid joining the entire month of transfers
+// every refresh. Prove both rankings inside one snapshot at database precision.
+const monthCandidatesSQL=`WITH possible AS MATERIALIZED (
+ SELECT c.user_id,c.game_id,c.round_id,sum(c.amount_minor) AS ceiling,
+        max(c.created_at) AS latest,array_agg(c.transaction_id) AS ids
+ FROM sw_csa.transactions c
+ WHERE c.account_id=$1 AND c.currency='ETB' AND c.movement_type='credit'
+   AND c.result_status='OK' AND NOT c.rollback AND c.amount_minor>0
+   AND c.game_id IS NOT NULL AND c.round_id IS NOT NULL
+   AND c.created_at >=$2 AND c.created_at <=$3
+ GROUP BY c.user_id,c.game_id,c.round_id
+), high AS MATERIALIZED (
+ SELECT ceiling,ids FROM possible ORDER BY ceiling DESC LIMIT 64
+), fresh AS MATERIALIZED (
+ SELECT latest,ids FROM possible ORDER BY latest DESC LIMIT 64
+), candidates AS MATERIALIZED (
+ SELECT unnest(ids) AS id FROM high UNION SELECT unnest(ids) AS id FROM fresh
+), selected AS MATERIALIZED (
+ SELECT x.* FROM candidates k JOIN sw_csa.transactions x
+   ON x.account_id=$1 AND x.transaction_id=k.id
+), verified AS MATERIALIZED (
+ ${verifiedRounds.replace('FROM sw_csa.transactions c JOIN','FROM selected c JOIN')}
+), ranked AS MATERIALIZED (
+ ${monthlyRanks}
+), proof AS (
+ SELECT (SELECT count(*)<64 FROM high) OR (
+   (SELECT count(*)=10 AND min(amount_minor::numeric)>(SELECT min(ceiling) FROM high)
+    FROM ranked WHERE view_name='biggest')
+   AND (SELECT count(*)=10 AND min(played_at)>(SELECT min(latest) FROM fresh)
+    FROM ranked WHERE view_name='recent')
+ ) AS complete
+)
+SELECT ranked.*,proof.complete FROM ranked CROSS JOIN proof
+ORDER BY view_name,
+ CASE WHEN view_name='biggest' THEN amount_minor::numeric END DESC,
+ played_at DESC,amount_minor::numeric DESC,game_id,public_id,round_id`;
+
+async function monthlyLeaders(client,args){
+ const result=await client.query(monthCandidatesSQL,args);
+ // Ties, reversals and ineligible candidates can leave either list
+ // unproven. Fall back to the complete query for both views together.
+ if(result.rows[0]?.complete!==true)return client.query(monthViewsSQL,args);
+ return result;
+}
 
 export async function readWinners(pool,{accountId,period,order='biggest',now=Date.now()}){
  const monthly=period==='month'&&order==='both';
@@ -92,7 +138,7 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
     'ORDER BY max(c.created_at) DESC,sum(c.amount_minor) DESC,c.game_id'
   ):WINNERS_SQL;
   const args=[accountId,periodStart(period,now),new Date(now)];
-  const result=monthly?await client.query(monthViewsSQL,args)
+  const result=monthly?await monthlyLeaders(client,args)
     :period==='all'&&order==='biggest'?await lifetimeLeaders(client,args)
     :await client.query(query,args);
   await client.query('COMMIT');

@@ -13,6 +13,7 @@ import {withBalanceSnapshots} from './balance-snapshot.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
 import {warmBalancePool} from './warm-balance-pool.mjs';
 import {installDatabaseFaultIsolation} from './database-fault-isolation.mjs';
+import {observeWalletReleases} from './wallet-lock-admission.mjs';
 
 installDatabaseFaultIsolation(pg.Pool);
 
@@ -24,6 +25,8 @@ await admin.query('CREATE DATABASE '+name);
 const isolated=new URL(url);isolated.pathname='/'+name;
 const connectionString=isolated.href;
 const original=new pg.Pool({connectionString,max:2}),reads=new pg.Pool({connectionString,max:16}),movements=new pg.Pool({connectionString,max:16});
+// Use the same release notifications as node-host for the shared house row.
+observeWalletReleases(movements);
 const fixture=new pg.Pool({connectionString,max:2});
 const env={DATABASE_URL:connectionString,CSA_KEY_ID:'callback-fixture',CSA_SECRET:'local-callback-contract-only'};
 const errors=[],store=createCsaPostgresStore({pool:original,accountId:env.CSA_KEY_ID});
