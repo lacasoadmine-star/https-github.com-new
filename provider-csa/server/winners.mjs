@@ -20,6 +20,45 @@ export const WINNERS_SQL=`SELECT u.public_id::text AS public_id,c.game_id,c.roun
  AND reversed.round_id=c.round_id AND reversed.rollback AND reversed.result_status='OK')
  GROUP BY u.public_id,c.user_id,c.game_id,c.round_id
  ORDER BY sum(c.amount_minor) DESC,max(c.created_at) DESC,c.game_id LIMIT 10`;
+// A round's eligible positive credits are an upper bound, never a payout.
+// Only the original query authorizes a row for display. Avoid joining the
+// whole transfer ledger when even the best omitted round cannot enter the
+// top ten. Both parts of the proof use the same PostgreSQL statement snapshot.
+const SHORTLIST_SQL = `SELECT ranked.* FROM (
+ WITH possible AS MATERIALIZED (
+  SELECT c.user_id,c.game_id,c.round_id,sum(c.amount_minor) AS ceiling, array_agg(c.transaction_id) AS ids
+  FROM sw_csa.transactions c
+  WHERE c.account_id=$1 AND c.currency='ETB' AND c.movement_type='credit'
+   AND c.result_status='OK' AND NOT c.rollback AND c.amount_minor>0
+   AND c.game_id IS NOT NULL AND c.round_id IS NOT NULL
+   AND c.created_at >=$2 AND c.created_at <=$3
+  GROUP BY c.user_id,c.game_id,c.round_id
+  ORDER BY ceiling DESC LIMIT 64
+ ), selected AS MATERIALIZED (
+  SELECT x.user_id,x.game_id,x.round_id,x.account_id,x.currency,x.movement_type,
+   x.amount_minor,x.created_at,x.rollback,x.result_status,x.transfer_id,x.player_id
+  FROM possible p CROSS JOIN LATERAL unnest(p.ids) AS ids(id)
+  JOIN sw_csa.transactions x ON x.account_id=$1 AND x.transaction_id=ids.id
+ ), reversals AS MATERIALIZED (
+  SELECT account_id,player_id,round_id,rollback,result_status FROM sw_csa.transactions
+  WHERE account_id=$1 AND rollback AND result_status='OK'
+ ), verified AS (
+  ${WINNERS_SQL.replace('FROM sw_csa.transactions c JOIN','FROM selected c JOIN')
+    .replace('FROM sw_csa.transactions reversed','FROM reversals reversed')}
+ )
+ SELECT verified.*, (SELECT min(ceiling)::text FROM possible HAVING count(*)=64) AS cutoff
+ FROM verified ORDER BY verified.amount_minor::numeric DESC,verified.played_at DESC,verified.game_id
+) ranked`;
+async function lifetimeLeaders(client,args){
+ const result=await client.query(SHORTLIST_SQL,args);
+ if(!result.rows.length)return client.query(WINNERS_SQL,args);
+ const cutoff=result.rows[0].cutoff;
+ // Equality needs the complete tie-break, and missing/invalid transfers or
+ // reversals may shrink the leaderboard. Never return an unproven subset.
+ if(cutoff!=null&&(result.rows.length<10||BigInt(result.rows[9].amount_minor)<=BigInt(cutoff)))
+  return client.query(WINNERS_SQL,args);
+ return result;
+}
 export async function readWinners(pool,{accountId,period,order='biggest',now=Date.now()}){
  const client=await pool.connect();
  try{
@@ -33,7 +72,8 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
     'ORDER BY sum(c.amount_minor) DESC,max(c.created_at) DESC,c.game_id',
     'ORDER BY max(c.created_at) DESC,sum(c.amount_minor) DESC,c.game_id'
   ):WINNERS_SQL;
-  const result=await client.query(query,[accountId,periodStart(period,now),new Date(now)]);
+  const args=[accountId,periodStart(period,now),new Date(now)];
+  const result=period==='all'&&order==='biggest'?await lifetimeLeaders(client,args):await client.query(query,args);
   await client.query('COMMIT');
   const winners=result.rows.flatMap(row=>{
    const amount=Number(row.amount_minor),id=String(row.public_id||''),at=new Date(row.played_at);
