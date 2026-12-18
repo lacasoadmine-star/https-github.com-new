@@ -1,10 +1,10 @@
 import { board } from './winner-promotion.mjs';
 
-const release = 'top-winners-20261219-r1';
-const feedQuery = '?asset=' + release;
-export const feedPath = '/seo-title.js' + feedQuery;
+const dashboardAsset = '/csa-assets-r3/dashboard-catalogue.mjs';
+const feedQuery = '?v=top-winners-20261219-r2-feed';
+export const feedPath = dashboardAsset + feedQuery;
 const dashboardStart = 'const {createLiveHeader,createPromotions,liveWinnersPanel}=(()=>{';
-const assetRoute = '    if (url.pathname === "/seo-title.js")';
+const dashboardRoute = "    if(url.pathname.startsWith('/csa-assets-r3/dashboard-catalogue.mjs'))";
 const safeReplace = (source, before, after) => {
   if (source.split(before).length !== 2) throw Error('Unexpected source near ' + before.slice(0, 80));
   return source.replace(before, () => after);
@@ -32,6 +32,13 @@ export function dashboardWinners(source, encode = value => value) {
     "orderPicker.querySelector('[value=recent]').disabled=period==='all';if(period==='all'){order='biggest';orderPicker.value=order;}");
   source = patch("order=orderPicker.value;if(period==='all'&&order==='recent')period='day';void load();", 'order=orderPicker.value;void load();');
   return source;
+}
+
+export function gamesWinnersPosition(source) {
+  const line = "  root.dataset.collectionMode=fastMode?'fast':'casino';";
+  const move = '  if(fastMode){if(discover.firstElementChild!==winners.element)discover.prepend(winners.element);}'
+    + 'else if(winners.element.previousElementSibling!==promotions){promotions.after(winners.element);}\n';
+  return source.replace(line, () => move + line);
 }
 
 const css = '.sw-panel .sw-board .sw-periods button,.sw-panel .sw-board .sw-score summary{min-height:44px}'
@@ -82,16 +89,38 @@ export function edgeWinners(modules, browserSource) {
   if (start < 0 || end <= start) throw Error('Embedded dashboard module was not found');
   let worker = baseline.slice(0, start) + dashboardWinners(baseline.slice(start, end), encodeJs) + baseline.slice(end);
   worker = promotionsWinners(worker, encodeJs);
-  worker = safeReplace(worker, assetRoute, '    if (url.pathname === "/seo-title.js" && url.search === '
-    + JSON.stringify(feedQuery) + ') return staticResponse(' + JSON.stringify(browserSource)
-    + ', "application/javascript; charset=utf-8", request);\n' + assetRoute);
-  worker = safeReplace(worker, '<script defer src="/seo-title.js"></script>',
-    '<script defer src="/seo-title.js?v=' + release + '"></script>');
   const aliases = 'const aliases=["Superwin","Superwinn.net","Superwinnbet","Superwin bet","Superwinbet","Superwin games","Superwinn games","Superwin homepage"];';
   worker = safeReplace(worker, aliases, 'const aliases=' + JSON.stringify([
     'Superwin', 'Superwinn.net', 'Superwin.net', 'Superwinnbet', 'Superwin bet',
     'Superwinbet', 'Superwin betting', 'Superwin sport', 'Superwin sports',
     'Superwin games', 'Superwinn games', 'Superwin homepage'
   ]) + ';');
-  return { ...modules, 'worker.mjs': worker };
+  return { ...modules, 'worker.mjs': finishEdge(worker, browserSource) };
+}
+
+export const firstPaint = '<div id="root"><div class="sw-first-paint" role="status">'
+  + '<img src="/logo-192x192.png" alt="" width="36" height="36"><span>Superwinn</span></div></div>';
+
+export const firstPaintCss = '<style id="sw-first-paint">'
+  + '.sw-first-paint{min-height:100svh;display:flex;align-items:center;justify-content:center;gap:9px;background:#0b0e14;color:#effcf6;font:700 20px/1.2 system-ui,sans-serif}'
+  + 'body>.sw-public-guide{display:none}html[data-sw-dashboard] body[data-portal-view="home"]:has(#root .player-header)>.sw-public-guide{display:block}'
+  + '#root .tournament-page:not(.management-page) .tournament-card table{display:block;max-height:min(52dvh,540px);overflow:auto;overscroll-behavior:contain;font-variant-numeric:tabular-nums}'
+  + '#root .tournament-page:not(.management-page) .tournament-card :is(thead,tbody tr){display:table;width:100%;table-layout:fixed}'
+  + '#root .tournament-page:not(.management-page) .tournament-card thead{position:sticky;top:0;background:#102032}'
+  + '#root .tournament-page:not(.management-page) .tournament-card :is(td,th){padding:8px 5px;min-height:40px}'
+  + '#root .tournament-page:not(.management-page) .tournament-card :is(td,th):last-child{text-align:right}'
+  + '</style><noscript><style>.sw-first-paint{min-height:80px}body>.sw-public-guide{display:block;padding:16px}</style></noscript>';
+
+export function finishEdge(worker, browserSource) {
+  worker = safeReplace(worker, dashboardRoute, '    if (url.pathname === ' + JSON.stringify(dashboardAsset)
+    + ' && url.search === ' + JSON.stringify(feedQuery) + ' && ["GET","HEAD"].includes(request.method)) return staticResponse('
+    + JSON.stringify(browserSource) + ', "application/javascript; charset=utf-8", request);\n' + dashboardRoute);
+  const renderer = 'async function renderMobileAsset(request,env){';
+  worker = safeReplace(worker, renderer, gamesWinnersPosition.toString() + '\n' + renderer);
+  const originalReturn = " return new Response(request.method==='HEAD'?null:next,{headers});";
+  worker = safeReplace(worker, originalReturn, " return new Response(request.method==='HEAD'?null:enabled?gamesWinnersPosition(next):next,{headers});");
+  worker = safeReplace(worker, '    const extra = [\n', '    const extra = [\n      ' + JSON.stringify(firstPaintCss) + ',\n');
+  return safeReplace(worker, '    if(!crawled)return rendered;\n    const html=await rendered.text();',
+    '    const html=(await rendered.text()).replace(' + JSON.stringify('<div id="root"></div>') + ',' + JSON.stringify(firstPaint) + ');\n'
+    + '    if(!crawled)return new Response(html,{headers:rendered.headers,status:rendered.status});');
 }
