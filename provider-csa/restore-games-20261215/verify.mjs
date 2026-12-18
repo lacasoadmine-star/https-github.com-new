@@ -6,6 +6,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {restoreGames} from './restore.mjs';
+import {withRefusalMessage} from './launch-refusal.mjs';
 import {titles200} from './title-search.mjs';
 import {release, studio199} from './handoff.mjs';
 import {continueGames, revision as initialRevision} from './continuity.mjs';
@@ -16,11 +17,13 @@ function sources(root) {
   return Object.fromEntries(files.map(n=>[n,fs.readFileSync(path.join(root,n),'utf8')]));
 }
 const live=sources(activeDir), historical=sources(decDir);
-const names=flag==='--titles';
+const reviewed=flag==='--reviewed';
+const names=reviewed||flag==='--titles';
 const touch=names||flag==='--touch';
 const revision=touch?release:initialRevision;
 const base=(touch?studio199:s=>s)(continueGames(restoreGames(live,historical)));
-const restored=names?titles200(base):base;
+const withTitles=names?titles200(base):base;
+const restored=reviewed?withRefusalMessage(withTitles):withTitles;
 const candidate=fs.mkdtempSync(path.join(os.tmpdir(),'superwin-games-'));
 const read=(root,file)=>import(pathToFileURL(path.resolve(root,file)).href);
 const origin='https://superwinn.net';
@@ -104,7 +107,7 @@ try {
   assert.equal(ids.size,snapshot.games.length);
   assert.equal(base['catalogue.mjs'],live['catalogue.mjs']);
   if(names){
-    assert.deepEqual(Object.keys(restored).filter(k=>base[k]!==restored[k]),['catalogue.mjs']);
+    assert.deepEqual(Object.keys(restored).filter(k=>base[k]!==restored[k]).sort(),reviewed?['api.mjs','catalogue.mjs']:['catalogue.mjs']);
     const games=q=>next.playableLobby(snapshot,page(q)).games;
     for(const q of ['Multi+Hot+5','Multihot5','MuLti%20Hot5','MULTI-HOT-5']){
       const results=games('q='+q);
@@ -174,6 +177,8 @@ try {
     assert.ok(url.endsWith('/sessions')); assert.equal(options.method,'POST');
     const p=JSON.parse(options.body);posts.push(p);
     assert.equal(p.player_id,account);assert.equal(p.currency,'ETB');assert.notEqual(p.demo,true);
+    if(failure==='message'){failure=false;return Response.json({error:'LAUNCH_FAILED',message:'Launch failed'},{status:502});}
+    if(failure==='later')return Response.json({error:'LAUNCH_FAILED',message:'Busy'},{status:502,headers:{'retry-after':'30'}});
     if(failure==='plain')return new Response('error code: 502\n',{status:502});
     if(failure==='ambiguous')return Response.json({error:'LAUNCH_FAILED',session_id:'unknown'},{status:502});
     if(failure){
@@ -212,13 +217,14 @@ try {
   if(touch){
     assert.ok(title.includes('/telegram/promotion/2026-12-15.jpg'));
     assert.ok(title.includes('swGameOpen .36s'));
-    for(const scenario of ['once','repeated','revoked','ambiguous']){
+    for(const scenario of ['once','repeated','revoked','ambiguous','message','later']){
       const start=posts.length,issued=grants.size;
       active=scenario!=='revoked';failure=scenario;
       const r=await play(p,login);
-      assert.equal(r.status,scenario==='once'?200:502);
+      const recovers=scenario==='once'||(reviewed&&scenario==='message');
+      assert.equal(r.status,recovers?200:502);
       assert.equal(grants.size,issued+1);
-      const retried=scenario==='once'||scenario==='repeated';
+      const retried=recovers||scenario==='repeated';
       assert.equal(posts.length,start+(retried?2:1));
       if(retried)assert.deepEqual(posts.at(-1),posts.at(-2));
     }

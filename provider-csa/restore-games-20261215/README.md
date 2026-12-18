@@ -24,3 +24,7 @@ The default period is Monthly. Daily and All Time stay selectable. The promotion
 ## Catalogue title lookup
 
 Use `titles200` from title-search.mjs on the prior studio output, retaining the same edge. Verify with `--titles` in place of `--touch`. This adds exact title comparisons ignoring spaces, underscores and hyphens. Existing partial search, studios, favourites, categories, enabled listings and game IDs remain authoritative.
+
+## Confirmed launch refusals
+
+Use `withRefusalMessage` from launch-refusal.mjs after `titles200` and run the same verification with `--reviewed`. An optional CSA message string is allowed alongside the explicit `LAUNCH_FAILED` code. An uncertain gateway response, an HTTP Retry-After header, any other property or any session data still prevents replay. The text of the provider message is never logged or displayed.
