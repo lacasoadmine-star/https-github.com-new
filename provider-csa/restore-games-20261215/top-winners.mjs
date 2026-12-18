@@ -75,7 +75,12 @@ export function promotionsWinners(source, encode = value => value) {
 }
 
 export function edgeWinners(modules, browserSource) {
-  let worker = dashboardWinners(modules['worker.mjs'], encodeJs);
+  const baseline = modules['worker.mjs'];
+  const endMarker = 'return {createLiveHeader,createPromotions,liveWinnersPanel:createWinnersPanel};})();';
+  const start = baseline.indexOf(dashboardStart);
+  const end = baseline.indexOf(endMarker, start);
+  if (start < 0 || end <= start) throw Error('Embedded dashboard module was not found');
+  let worker = baseline.slice(0, start) + dashboardWinners(baseline.slice(start, end), encodeJs) + baseline.slice(end);
   worker = promotionsWinners(worker, encodeJs);
   worker = safeReplace(worker, assetRoute, '    if (url.pathname === "/seo-title.js" && url.search === '
     + JSON.stringify(feedQuery) + ') return staticResponse(' + JSON.stringify(browserSource)
