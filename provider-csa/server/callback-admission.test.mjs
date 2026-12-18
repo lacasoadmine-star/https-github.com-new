@@ -180,17 +180,29 @@ test('the legacy callback acknowledges an unconfirmed committed credit only from
   assert.deepEqual(await deliver({transaction_id:'unposted'}),error);
   assert.equal(reads,5);
   discard=false;
-  assert.deepEqual(await deliver(),error);
+  elapsed=25;
+  assert.deepEqual(await deliver(),{status:'OK',balance:1735});
   discard=true;
   elapsed=7400;
-  assert.deepEqual(await deliver(),error);
+  assert.deepEqual(await deliver(),{status:'OK',balance:1735});
+  elapsed=12500;
+  assert.deepEqual(await deliver(),{status:'OK',balance:1735});
+  assert.deepEqual(await deliver({game_id:'different-title'}),error);
+  assert.deepEqual(await deliver({round_id:'different-round'}),error);
   assert.deepEqual(await deliver({},false),error);
-  assert.equal(handlerCalls,7);
-  assert.equal(reads,5);
+  assert.equal(handlerCalls,10);
+  assert.equal(reads,10);
+  await pool.query("UPDATE sw_rebuild.users SET status='blocked' WHERE id='player'");
+  assert.deepEqual(await deliver(),error);
+  await pool.query("UPDATE sw_rebuild.users SET status='active' WHERE id='player'");
   assert.equal(reports.length,1);
   assert.deepEqual((await pool.query('SELECT id,balance FROM sw_rebuild.wallets ORDER BY id')).rows,
    [{id:'house',balance:'99265'},{id:'other',balance:'1000'},{id:'player',balance:'1735'}]);
   assert.deepEqual((await pool.query('SELECT count(*)::int legs,sum(delta)::text net FROM sw_rebuild.ledger')).rows[0],{legs:2,net:'0'});
+  await store.apply({type:'rollback',transaction_id:'reversed',player_id:player,currency:'ETB',amount:735,
+   round_id:'official-round',game_id:'official-title'},{strict:true,originalTransactionId:'paid-once'});
+  assert.deepEqual(await deliver(),error);
+  assert.equal((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='player'")).rows[0].balance,'1000');
  }finally{
   await new Promise(resolve=>server?server.close(resolve):resolve());
   await Promise.all([pool.end(),recoveryPool.end()]);await root.query('DROP DATABASE '+db);await root.end();

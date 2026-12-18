@@ -65,21 +65,21 @@ async function lifetimeLeaders(client,args){
   return client.query(WINNERS_SQL,args);
  return result;
 }
-// Produce both monthly views from one read-only snapshot. Large histories
+// Produce both period views from one read-only snapshot. Large histories
 // can take longer than the public request budget. Keep them off wallet pools.
 const verifiedRounds=WINNERS_SQL.slice(0,WINNERS_SQL.lastIndexOf(' ORDER BY '));
-const monthlyRanks=`(SELECT 'biggest' AS view_name,* FROM verified
+const periodRanks=`(SELECT 'biggest' AS view_name,* FROM verified
  ORDER BY amount_minor::numeric DESC,played_at DESC,game_id,public_id,round_id LIMIT 10)
 UNION ALL
 (SELECT 'recent' AS view_name,* FROM verified
  ORDER BY played_at DESC,amount_minor::numeric DESC,game_id,public_id,round_id LIMIT 10)`;
-const monthViewsSQL=`WITH verified AS MATERIALIZED (${verifiedRounds}) ${monthlyRanks}`;
+const periodViewsSQL=`WITH verified AS MATERIALIZED (${verifiedRounds}) ${periodRanks}`;
 
 // All eligible parts of a round must be checked, including older parts of
 // a recent split win. A removed part can only reduce the sum and the latest
-// timestamp. Use these bounds to avoid joining the entire month of transfers
+// timestamp. Use these bounds to avoid joining the entire period of transfers
 // every refresh. Prove both rankings inside one snapshot at database precision.
-const monthCandidatesSQL=`WITH possible AS MATERIALIZED (
+const periodCandidatesSQL=`WITH possible AS MATERIALIZED (
  SELECT c.user_id,c.game_id,c.round_id,sum(c.amount_minor) AS ceiling,
         max(c.created_at) AS latest,array_agg(c.transaction_id) AS ids
  FROM sw_csa.transactions c
@@ -100,7 +100,7 @@ const monthCandidatesSQL=`WITH possible AS MATERIALIZED (
 ), verified AS MATERIALIZED (
  ${verifiedRounds.replace('FROM sw_csa.transactions c JOIN','FROM selected c JOIN')}
 ), ranked AS MATERIALIZED (
- ${monthlyRanks}
+ ${periodRanks}
 ), proof AS (
  SELECT (SELECT count(*)<64 FROM high) OR (
    (SELECT count(*)=10 AND min(amount_minor::numeric)>(SELECT min(ceiling) FROM high)
@@ -114,16 +114,17 @@ ORDER BY view_name,
  CASE WHEN view_name='biggest' THEN amount_minor::numeric END DESC,
  played_at DESC,amount_minor::numeric DESC,game_id,public_id,round_id`;
 
-async function monthlyLeaders(client,args){
- const result=await client.query(monthCandidatesSQL,args);
+async function periodLeaders(client,args){
+ const result=await client.query(periodCandidatesSQL,args);
  // Ties, reversals and ineligible candidates can leave either list
  // unproven. Fall back to the complete query for both views together.
- if(result.rows[0]?.complete!==true)return client.query(monthViewsSQL,args);
+ if(result.rows[0]?.complete!==true)return client.query(periodViewsSQL,args);
  return result;
 }
 
 export async function readWinners(pool,{accountId,period,order='biggest',now=Date.now()}){
- const monthly=period==='month'&&order==='both';
+ const paired=(period==='day'||period==='month')&&order==='both';
+ const monthly=paired&&period==='month';
  const client=await pool.connect();
  try{
   await client.query('BEGIN READ ONLY');await client.query(period==='all'||monthly
@@ -138,7 +139,7 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
     'ORDER BY max(c.created_at) DESC,sum(c.amount_minor) DESC,c.game_id'
   ):WINNERS_SQL;
   const args=[accountId,periodStart(period,now),new Date(now)];
-  const result=monthly?await monthlyLeaders(client,args)
+  const result=paired?await periodLeaders(client,args)
     :period==='all'&&order==='biggest'?await lifetimeLeaders(client,args)
     :await client.query(query,args);
   await client.query('COMMIT');
@@ -150,7 +151,7 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
    });
    return{currency:'ETB',period,...order==='recent'?{order}:{},winners,updated_at:new Date(now).toISOString()};
   };
-  if(monthly)return Object.fromEntries(['biggest','recent'].map(name=>[name,view(name,result.rows.filter(r=>r.view_name===name))]));
+  if(paired)return Object.fromEntries(['biggest','recent'].map(name=>[name,view(name,result.rows.filter(r=>r.view_name===name))]));
   return view(order,result.rows);
  }catch(error){await client.query('ROLLBACK').catch(()=>{});throw error;}finally{client.release();}
 }
@@ -225,10 +226,16 @@ export function createWinnersReader({pool,env=process.env,now=Date.now}){
    const result=report.read();
    return result?json(result):json({error:'WINNERS_UNAVAILABLE'},503);
   }
-  const cacheKey=period+':'+order;const since=+periodStart(period,now());let entry=cache.get(cacheKey);
+  // The two daily tabs share one round verification and one read connection.
+  // Never reuse yesterday's payout list after midnight in Addis Ababa.
+  const at=now(),cacheKey=period==='day'?'day:both':period+':'+order;
+  const since=+periodStart(period,at);let entry=cache.get(cacheKey);
   if(!entry||entry.since!==since||entry.until<=now()){
-   entry={since,until:Infinity,promise:null};entry.promise=readWinners(pool,{accountId:env.CSA_KEY_ID,period,order,now:now()}).then(value=>{entry.until=now()+15000;return value;},error=>{if(cache.get(cacheKey)===entry)cache.delete(cacheKey);throw error;});cache.set(cacheKey,entry);
+   entry={since,until:Infinity,promise:null};entry.promise=readWinners(pool,{accountId:env.CSA_KEY_ID,period,order:period==='day'?'both':order,now:at}).then(value=>{entry.until=now()+15000;return value;},error=>{if(cache.get(cacheKey)===entry)cache.delete(cacheKey);throw error;});cache.set(cacheKey,entry);
   }
-  try{return json(await entry.promise);}catch{return json({error:'WINNERS_UNAVAILABLE'},503);}
+  try{
+   const result=await entry.promise;
+   return json(period==='day'?result[order]:result);
+  }catch{return json({error:'WINNERS_UNAVAILABLE'},503);}
  };
 }

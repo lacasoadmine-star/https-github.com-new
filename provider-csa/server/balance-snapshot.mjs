@@ -9,7 +9,6 @@ import {performance} from 'node:perf_hooks';
 import {BalanceQueueError} from './fair-balance-queue.mjs';
 import {WALLET_LOCK_SQL,acquireWalletRows} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
-const recoveryPools=new WeakSet();
 const lockSql=WALLET_LOCK_SQL;
 const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR SHARE';
 // Keep room for the original commit and gateway response inside eight seconds.
@@ -35,14 +34,9 @@ function pendingCredits(){
    };
    job.then(clear,clear);
   },
-  async wait(lane,started){
+  async wait(lane){
    const jobs=tails.get(lane);
-   const remaining=callbackBeforeMoneyBudgetMs-(performance.now()-started);
-   if(!jobs||remaining<=0)return;
-   let timer;
-   try{
-    await Promise.race([Promise.allSettled(jobs.values()),new Promise(resolve=>{timer=setTimeout(resolve,remaining);})]);
-   }finally{clearTimeout(timer);}
+   if(jobs)await Promise.allSettled(jobs.values());
   },
  };
 }
@@ -122,26 +116,12 @@ export function withWalletConnectionPool(pool,connectionString,operation){
  installDriverAdapter();
  return scope.run({pool,connectionString},operation);
 }
-function observeRecoveryDiscards(pool){
- if(recoveryPools.has(pool))return;
- recoveryPools.add(pool);
- pool.on('release',(error)=>{
-  const current=scope.getStore();
-  // The canonical deadline destroys its checked-out connection with
-  // release(true). Business refusals release normally and never recover.
-  if(error===true&&current?.pool===pool)current.connectionDiscarded=true;
- });
-}
 export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention,observeTiming,resolveAffinity,retiredPool,retiredQueue,onRetired,onMovementJoined,recoverCredit}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');
  if(Boolean(movementPool)!==Boolean(movementQueue)||movementPool&&(typeof movementPool.connect!=='function'||typeof movementQueue.run!=='function'))throw Error('MOVEMENT_ISOLATION_CONFIGURATION');
  if(typeof walletLockAdmission!=='boolean'||walletLockAdmission&&!movementPool)throw Error('WALLET_LOCK_ADMISSION_CONFIGURATION');
  if(Boolean(retiredPool)!==Boolean(retiredQueue)||retiredPool&&(!resolveAffinity||typeof retiredPool.connect!=='function'||typeof retiredQueue.run!=='function'))throw Error('RETIRED_PLAY_ADMISSION_CONFIGURATION');
  installDriverAdapter();
- if(recoverCredit&&movementPool){
-  observeRecoveryDiscards(movementPool);
-  if(retiredPool)observeRecoveryDiscards(retiredPool);
- }
  const coalesced=new Map(),inFlightMovements=new Map(),credits=pendingCredits();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
@@ -186,7 +166,8 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
         walletLockWaitMs:useRetired?undefined:activeWalletLockWaitMs,
        };
        const reply=await scope.run(movement,()=>previous.fetch(forwarded,...context));
-       return recoverCredit&&movement.connectionDiscarded?recoverCredit(reply,message,started):reply;
+       return recoverCredit&&message.type==='credit'&&message.amount>0&&!message.rollback
+        ?recoverCredit(reply,message,started):reply;
       });
       if(message.type==='credit'&&message.amount>0)credits.track(lane,admission,job);
       const response=await job;
@@ -201,7 +182,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    }
    // Wait outside the shared read pool. Even on a refusal or a slow credit,
    // only a fresh, authorized database read determines the actual balance.
-   if(movementQueue)await credits.wait(lane,started);
+   if(movementQueue)await credits.wait(lane);
    const work=async()=>{
     const response=await scope.run({pool,connectionString:env.DATABASE_URL,readOnly:true},()=>previous.fetch(forwarded,...context));
     if(diagnose)void diagnose(response,message).catch(()=>{});

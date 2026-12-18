@@ -97,6 +97,19 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   const fast=await compareViews(1);
   assert.equal(fast.biggest.winners[0].amount_minor,206000);
   assert.equal(fast.recent.winners[0].amount_minor,206000);
+  const opened=connects;
+  const today=await Promise.all(['biggest','recent'].map(async order=>{
+   const reply=await handle(request('?period=day&order='+order));
+   assert.equal(reply.status,200);
+   return reply.json();
+  }));
+  assert.equal(connects-opened,1);
+  for(const [index,order] of ['biggest','recent'].entries()){
+   const expected=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'day',order,now});
+   assert.deepEqual(today[index],expected);
+  }
+  assert.equal(today[0].winners[0].amount_minor,200000);
+  assert.equal(today[1].winners[0].amount_minor,56000);
   await pool.query("UPDATE sw_csa.transactions SET created_at=$1 WHERE game_id='split'",[new Date(now-1)]);
   await compareViews(2);
  }finally{await pool.end();}
