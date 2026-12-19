@@ -28,3 +28,11 @@ Use `titles200` from title-search.mjs on the prior studio output, retaining the 
 ## Confirmed launch refusals
 
 Use `withRefusalMessage` from launch-refusal.mjs after `titles200` and run the same verification with `--reviewed`. An optional CSA message string is allowed alongside the explicit `LAUNCH_FAILED` code. An uncertain gateway response, an HTTP Retry-After header, any other property or any session data still prevents replay. The text of the provider message is never logged or displayed.
+
+## Live Winners and one-tap navigation
+
+Use `edgeWinners(edge53['worker.mjs'], readFileSync('live-results.mjs', 'utf8'))` from `live-winners.mjs`. Preserve the other four modules. Keep the old feed URL available to open tabs. On Telegram version 32 apply `winnerLinks` from `winner-telegram.mjs` only to `enhancements-20261214/telegram-promotions.mjs`. Verify the resulting worker with `node check-hourly.mjs <assistant> <bot> --live-winners` against local exports, with outbound requests mocked. Do not change schedules or regenerate historical posts.
+
+The shared public feed serves up to ten settled ETB payouts including returned stakes. Monthly, Daily and All time rank rounds by amount. Live requests today's recent payouts every 15 seconds while visible. Repeated masked IDs are possible. The separate native tournament screen keeps its own scoring and sign-in. The daily photo fallback is retired. Promotions links directly to the current Telegram edition.
+
+On Home and Games, test swiping versus tapping, Share, both periods, View all and returning from game details. Open `/?view=winners` and `/?view=promotions`. Verify a cached period switch clears any open row. Confirm a Play Now tap gives one request for the chosen game using an intercepted launch in an isolated browser. The script must never replay a wager.

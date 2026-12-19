@@ -34,7 +34,13 @@ try{
    assert.equal(f.get('chat_id'),'-12');
    assert.equal(f.get('photo').type,'image/jpeg');
    assert.equal(f.has('clip')||f.has('media'),false);
-   const txt=f.get('caption'),link=JSON.parse(f.get('caption_entities'))[0];
+   const txt=f.get('caption'),links=JSON.parse(f.get('caption_entities'));
+   const link=links.find(item=>item.url==='https://superwinn.net/');
+   const winner=links.find(item=>item.url==='https://superwinn.net/?view=winners');
+   if(process.argv.includes('--live-winners')){
+    assert.ok(winner);
+    assert.equal(txt.slice(winner.offset,winner.offset+winner.length),txt.split('  ·  ')[1].split('\n')[0]);
+   }
    assert.equal(txt.slice(link.offset,link.offset+link.length),'Superwin');
    assert.equal(link.url,'https://superwinn.net/');
    assert.doesNotMatch(txt,/\b(?:ai|automatic|automatically)\b/i);
