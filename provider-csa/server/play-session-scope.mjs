@@ -75,7 +75,7 @@ export function createPlaySessionAdmission({launch,active,connectionString,obser
   };
 }
 
-export function withActivePlayRenewal(original,{pool,accountId,admit,now=Date.now,log=event=>console.info(JSON.stringify(event))}) {
+export function withActivePlayRenewal(original,{pool,accountId,admit,blocked,now=Date.now,log=event=>console.info(JSON.stringify(event))}) {
   let logged=false;
   return async request=>{
     const token=request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];
@@ -87,6 +87,9 @@ export function withActivePlayRenewal(original,{pool,accountId,admit,now=Date.no
       body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
     }catch{
       if(request.bodyUsed&&forwarded===request)return Response.json({error:'INVALID_PLAY_REQUEST'},{status:400});
+    }
+    if(body?.action==='create'&&blocked?.(body.game_id)){
+      return Response.json({error:'GAME_UNAVAILABLE'},{status:409,headers:{'cache-control':'private, no-store'}});
     }
     const operation=()=>original(forwarded);
     const response=admit&&playActions.has(body?.action)?await admit(body.action,token,operation):await operation();

@@ -12,9 +12,13 @@ COPY active-play-lease.mjs ./
 COPY balance-snapshot.mjs balance-diagnostics.mjs fair-balance-queue.mjs warm-balance-pool.mjs contract.mjs ./
 COPY callback-queue.mjs ./
 COPY --chmod=0644 wallet-callback-timing.mjs ./
+COPY credit-recovery.mjs ./
 COPY --chmod=0644 play-session-scope.mjs ./
 COPY wallet-lock-admission.mjs ./
 COPY owner-accounts.mjs owner-management.mjs owner-reports.mjs ./
+COPY agent-creation.mjs ./
+COPY management-finance.mjs ./
+COPY owner-operations.mjs self-deposit.mjs control-center.mjs wallet-activity.mjs promotion-control.mjs native-mobile-money-plan.mjs ./
 COPY wallet-repeat-schema.mjs wallet-repeat-install.mjs wallet-stable-player.mjs ./
 COPY per-game-play-index.mjs ./
 COPY database-fault-isolation.mjs ./

@@ -13,6 +13,7 @@ import {withBalanceSnapshots} from './balance-snapshot.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
 import {warmBalancePool} from './warm-balance-pool.mjs';
 import {installDatabaseFaultIsolation} from './database-fault-isolation.mjs';
+import {observeWalletReleases} from './wallet-lock-admission.mjs';
 
 installDatabaseFaultIsolation(pg.Pool);
 
@@ -24,6 +25,8 @@ await admin.query('CREATE DATABASE '+name);
 const isolated=new URL(url);isolated.pathname='/'+name;
 const connectionString=isolated.href;
 const original=new pg.Pool({connectionString,max:2}),reads=new pg.Pool({connectionString,max:16}),movements=new pg.Pool({connectionString,max:16});
+// Use the same release notifications as node-host for the shared house row.
+observeWalletReleases(movements);
 const fixture=new pg.Pool({connectionString,max:2});
 const env={DATABASE_URL:connectionString,CSA_KEY_ID:'callback-fixture',CSA_SECRET:'local-callback-contract-only'};
 const errors=[],store=createCsaPostgresStore({pool:original,accountId:env.CSA_KEY_ID});
@@ -32,7 +35,7 @@ const queue=createCallbackQueue({concurrency:16}),movementQueue=createCallbackQu
 let originalCalls=0;
 const app=withBalanceSnapshots({fetch:async request=>{originalCalls++;return await handler.handle(request)||new Response('retained');}},
   {pool:reads,env,queue,movementPool:movements,movementQueue,walletLockAdmission:true});
-const server=createWalletExpressServer(app);
+const server=createWalletExpressServer(app,env);
 // Match node-host's existing warmed pools and 8192 socket backlog. Keep the
 // same cold HTTP burst and 8-second assertion; include the new fault listeners.
 await Promise.all([reads,movements].map(warmBalancePool));

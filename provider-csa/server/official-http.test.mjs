@@ -13,11 +13,12 @@ if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(connect
 const pool=new pg.Pool({connectionString,max:30}),accountId='official-fixture',secret='test-only-not-production',uid='official-player',token='b'.repeat(64),playerId=providerPlayerId(accountId,uid);
 const bootstrap=await readFile(new URL('./canonical-bootstrap.sql',import.meta.url),'utf8'),migration=await readFile(new URL('./migration.sql',import.meta.url),'utf8');
 const store=createCsaPostgresStore({pool,accountId}),handler=createCsaWalletHandler({store,keyId:accountId,secret,origin:'https://player.example'});
-const server=createWalletExpressServer({fetch:async r=>await handler.handle(r)||Response.json({status:'ERROR',error:'NOT_FOUND'},{status:404})});
+const server=createWalletExpressServer({fetch:async r=>await handler.handle(r)||Response.json({status:'ERROR',error:'NOT_FOUND'},{status:404})},
+ {CSA_KEY_ID:accountId,CSA_SECRET:secret});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
 const body=(action,transactionId,amount=100,extra={})=>({action,userId:playerId,currency:'ETB',amount,transactionId,roundId:'round-1',...extra});
-async function send(action,payload,headers={},raw=JSON.stringify(payload)){
- const timestamp=String(Math.floor(Date.now()/1000));return fetch(base+'/api/wallet/callback/'+action,{method:'POST',headers:{'content-type':'application/json','X-CSA-Key-Id':accountId,'X-CSA-Timestamp':timestamp,'X-CSA-Signature':createHmac('sha256',secret).update(timestamp+'.'+raw).digest('hex'),...headers},body:raw});
+async function send(action,payload,headers={},raw=JSON.stringify(payload),path='/api/wallet/callback/'+action){
+ const timestamp=String(Math.floor(Date.now()/1000));return fetch(base+path,{method:'POST',headers:{'content-type':'application/json','X-CSA-Key-Id':accountId,'X-CSA-Timestamp':timestamp,'X-CSA-Signature':createHmac('sha256',secret).update(timestamp+'.'+raw).digest('hex'),...headers},body:raw});
 }
 async function funds(){return Number((await pool.query('SELECT balance FROM sw_rebuild.wallets WHERE id=$1',[uid])).rows[0].balance);}
 async function counts(){return(await pool.query('SELECT (SELECT count(*)::int FROM sw_csa.transactions) receipts,(SELECT count(*)::int FROM sw_csa.ledger_entries) ledger,(SELECT count(*)::int FROM sw_rebuild.transfers) transfers')).rows[0];}
@@ -70,6 +71,30 @@ try{await test('official callbacks: actual Express HTTP and PostgreSQL transacti
   assert.equal(await funds(),6700);
   assert.deepEqual(await counts(),{receipts:2,ledger:2,transfers:2});
  });
+ await check('a shared round ID preserves independent player results and credits once across callback paths',async()=>{
+  const other='independent-player',otherId=providerPlayerId(accountId,other);
+  await pool.query("INSERT INTO sw_rebuild.users(id,role,status) VALUES($1,'player','active')",[other]);
+  await pool.query('INSERT INTO sw_rebuild.wallets(id,balance) VALUES($1,10000)',[other]);
+  await pool.query("INSERT INTO sw_csa.players(account_id,player_id,currency,user_id,email,phone) VALUES($1,$2,'ETB',$3,'another@example.test','+251911000002')",[accountId,otherId,other]);
+  const first=body('debit','player-bet',200,{gameId:'shared-title'});
+  const second=body('debit','other-bet',200,{gameId:'shared-title',userId:otherId});
+  const bets=await Promise.all([send('debit',first),send('debit',second)]);
+  for(const response of bets)assert.equal((await response.json()).balance,9800);
+
+  const win=body('credit','other-win',735,{gameId:'shared-title',userId:otherId});
+  const legacy={type:'credit',player_id:otherId,currency:'ETB',amount:735,transaction_id:'other-win',round_id:'round-1',game_id:'shared-title'};
+  const [official,replay]=await Promise.all([
+   send('credit',win),send('credit',legacy,{},JSON.stringify(legacy),'/api/csa/wallet'),
+  ]);
+  assert.deepEqual(await official.json(),{status:'OK',roundId:'round-1',winAmount:735,balance:10535});
+  assert.deepEqual(await replay.json(),{status:'OK',balance:10535});
+  const crossPlayer=await send('credit',{...win,userId:playerId});
+  assert.equal(crossPlayer.status,409);
+  assert.equal(await funds(),9800);
+  assert.equal((await pool.query('SELECT balance FROM sw_rebuild.wallets WHERE id=$1',[other])).rows[0].balance,'10535');
+  assert.deepEqual(await counts(),{receipts:3,ledger:3,transfers:3});
+  assert.equal((await pool.query('SELECT sum(delta) AS total FROM sw_rebuild.ledger')).rows[0].total,'0');
+ });
  await check('distinct concurrent debits never overspend or create a negative balance',async()=>{
   const r=await Promise.all(Array.from({length:20},(_,i)=>send('debit',body('debit','bet-'+i,1000))));assert.equal(r.filter(x=>x.status===200).length,10);assert.equal(r.filter(x=>x.status===409).length,10);assert.equal(await funds(),0);assert.deepEqual(await counts(),{receipts:20,ledger:20,transfers:10});
  });
@@ -101,6 +126,23 @@ try{await test('official callbacks: actual Express HTTP and PostgreSQL transacti
  await check('strict ETB positive minor units and required identity/transaction/round fields',async()=>{
   for(const extra of[{amount:0},{amount:-1},{amount:.5},{amount:Number.MAX_SAFE_INTEGER+1},{currency:'USD'},{roundId:''},{transactionId:''},{userId:''},{unexpected:'value'},{action:'balance'}])assert.equal((await send('debit',body('debit','invalid',100,extra))).status,400);
   assert.equal((await send('debit',body('debit','unmapped',100,{userId:'unknown'}))).status,404);assert.equal((await counts()).receipts,0);
+ });
+ await check('named callback routes reject ambiguous signed fields and preserve exactly representable minor units',async()=>{
+  const p=body('credit','exact-credit',735),raw=JSON.stringify(p);
+  for(const [wire,error] of [
+   [raw.replace('735','735.00000000000000001'),'INVALID_AMOUNT'],
+   [raw.replace('735','9007199254740990.5'),'INVALID_AMOUNT'],
+   [raw.slice(0,-1)+',"\\u0061mount":736}','AMBIGUOUS_CALLBACK_FIELD'],
+   [raw.slice(0,-1)+',"userId":"other"}','AMBIGUOUS_CALLBACK_FIELD'],
+  ]){
+   const rejected=await send('credit',p,{},wire);
+   assert.equal(rejected.status,400);
+   assert.deepEqual(await rejected.json(),{status:'ERROR',error});
+  }
+  assert.equal(await funds(),10000);
+  assert.deepEqual(await counts(),{receipts:0,ledger:0,transfers:0});
+  const credit=await send('credit',p,{},raw.replace('735','7.35e2'));
+  assert.deepEqual(await credit.json(),{status:'OK',roundId:'round-1',winAmount:735,balance:10735});
  });
  await check('blocked account refuses new movements but matching accepted replays remain readable',async()=>{
   await send('debit',body('debit','accepted'));await pool.query("UPDATE sw_rebuild.users SET status='blocked' WHERE id=$1",[uid]);

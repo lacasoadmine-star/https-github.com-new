@@ -11,18 +11,49 @@ export async function issue(token,secret,now=Date.now()){
  const payload=base64(utf8.encode(JSON.stringify({v:1,s:await identity(token),exp:now+TTL})));
  return payload+'.'+base64(await crypto.subtle.sign('HMAC',await key(secret),utf8.encode(payload)));
 }
-export async function verify(value,token,secret,now=Date.now()){
- try{const [payload,signature,...rest]=value.split('.');if(rest.length||!payload||!signature)return false;
- if(!await crypto.subtle.verify('HMAC',await key(secret),bytes(signature),utf8.encode(payload)))return false;
+async function signedExpiry(value,token,secret){
+ try{const [payload,signature,...rest]=value.split('.');if(rest.length||!payload||!signature)return null;
+ if(!await crypto.subtle.verify('HMAC',await key(secret),bytes(signature),utf8.encode(payload)))return null;
  const d=JSON.parse(new TextDecoder().decode(bytes(payload)));
- return d.v===1&&d.s===await identity(token)&&Number.isSafeInteger(d.exp)&&d.exp>now&&d.exp<=now+TTL;
- }catch{return false;}
+ return d.v===1&&d.s===await identity(token)&&Number.isSafeInteger(d.exp)?d.exp:null;
+ }catch{return null;}
+}
+export async function verify(value,token,secret,now=Date.now()){
+ const expiry=await signedExpiry(value,token,secret);
+ return expiry!==null&&expiry>now&&expiry<=now+TTL;
 }
 function cookie(value,seconds=TTL/1000){return LEASE+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+seconds;}
 export function expire(response){const r=new Response(response.body,response);r.headers.append('Set-Cookie',cookie('',0));r.headers.append('Set-Cookie','sw_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0');r.headers.set('Cache-Control','no-store');r.headers.set('X-Zplay-Session','expired');return r;}
 const reply=(body,status)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}});
 export function publicAPI(path){return ['/api/config','/api/health','/api/session','/api/slots/session','/api/slots/games','/api/player-game-catalog','/api/internal-catalog'].includes(path)||/^\/api\/slots\/games\/[a-z0-9_]+$/.test(path);}
 export function withoutSession(request){const headers=new Headers(request.headers);headers.delete('cookie');headers.delete('authorization');return new Request(request,{headers});}
+// The original Player router calls decorateSession with this exact request
+// after its own machine/API checks. Never forward an action from this gate.
+const renewAfterAuthorization=new WeakSet();
+async function renewed(response,token,env,now){
+ if(!response.ok||response.headers.has('set-cookie')||response.headers.get('X-Zplay-Session')==='expired')return response;
+ const r=new Response(response.body,response);
+ r.headers.append('Set-Cookie',cookie(await issue(token,env.PLAYER_PRESENCE_KEY,now)));
+ r.headers.set('Cache-Control','private, no-store');
+ return r;
+}
+async function checkNativePlayer(request,previous,env,ctx,token){
+ const headers=new Headers(request.headers);
+ for(const name of ['authorization','content-type','content-length','content-encoding','x-guard-content-length','if-modified-since','if-none-match','range'])headers.delete(name);
+ headers.set('cookie','sw_session='+token);
+ headers.set('accept','application/json');
+ headers.set('cache-control','no-store');
+ try{
+  const response=await previous.fetch(new Request(new URL('/api/me',request.url),{headers,redirect:'manual'}),env,ctx);
+  if(response.status===401)return {active:false};
+  if(!response.ok)return null;
+  const identity=await response.clone().json();
+  if(identity?.authenticated===false)return {active:false};
+  const user=identity?.user??identity;
+  if(!user?.id||typeof user.role!=='string')return null;
+  return {active:user.role==='player'&&(!user.status||user.status==='active'),response};
+ }catch{return null;}
+}
 export async function sessionGate(request,env,previous,ctx,{now=Date.now()}={}){
  const url=new URL(request.url),path=url.pathname,c=cookies(request),presence=path==='/_player/presence';
  if(presence){
@@ -32,21 +63,31 @@ export async function sessionGate(request,env,previous,ctx,{now=Date.now()}={}){
  if(!presence&&!path.startsWith('/api/'))return null;
  if(!presence&&request.method==='POST'&&/^\/api\/(?:(?:auth|player)\/)?(?:login|register|logout)$/.test(path))return null;
  if(!c.session)return presence?reply({active:false},401):null;
- let valid=await verify(c.lease,c.session,env.PLAYER_PRESENCE_KEY,now),migration=false;
- if(!valid&&!c.lease&&now<Number(env.PLAYER_PRESENCE_MIGRATION_UNTIL||0)){
-  // A one-time rollout window for already-signed-in players. This check uses
-  // the existing live session endpoint, never client-supplied identity.
-  try{const h=new Headers({cookie:'sw_session='+c.session,accept:'application/json'});const r=await previous.fetch(new Request(new URL('/api/slots/session',url.origin),{headers:h}),env,ctx);valid=r.ok&&(await r.json()).authenticated===true;migration=valid;}catch{}
+ if((request.headers.get('cookie')||'').split(';').filter(x=>x.trim().startsWith('sw_session=')).length!==1)
+  return reply({detail:'PLAYER_SESSION_AMBIGUOUS'},401);
+ const expiry=c.lease?await signedExpiry(c.lease,c.session,env.PLAYER_PRESENCE_KEY):null;
+ const valid=expiry!==null&&expiry>now&&expiry<=now+TTL;
+ let checked=null;
+ // The presence cookie expires during studio navigation or a closed tab.
+ // Only the native Player identity can renew it for the same login token.
+ if(!valid&&(!c.lease||expiry!==null&&expiry<=now)){
+  if(!['GET','HEAD'].includes(request.method)&&request.headers.get('origin')!==url.origin)return reply({detail:'INVALID_ORIGIN'},403);
+  checked=await checkNativePlayer(request,previous,env,ctx,c.session);
+  if(!checked){
+   if(['GET','HEAD'].includes(request.method)&&publicAPI(path))return previous.fetch(withoutSession(request),env,ctx);
+   return reply({detail:'PLAYER_SESSION_UNAVAILABLE'},503);
+  }
  }
- if(!valid){
+ if(!valid&&!checked?.active){
   if(presence)return expire(reply({active:false,detail:'PLAYER_SESSION_EXPIRED'},401));
   if(['GET','HEAD'].includes(request.method)&&publicAPI(path))return expire(await previous.fetch(withoutSession(request),env,ctx));
-  // Credential-based login/registration can establish a new session.
-  if(request.method==='POST'&&/^\/api\/(?:(?:auth|player)\/)?(?:login|register|logout)$/.test(path))return null;
   return expire(reply({detail:'PLAYER_SESSION_EXPIRED'},401));
  }
  if(presence){const r=reply({active:true,expiresAt:now+TTL},200);r.headers.append('Set-Cookie',cookie(await issue(c.session,env.PLAYER_PRESENCE_KEY,now)));return r;}
- if(migration){const upstream=await previous.fetch(request,env,ctx),r=new Response(upstream.body,upstream);r.headers.append('Set-Cookie',cookie(await issue(c.session,env.PLAYER_PRESENCE_KEY,now)));r.headers.set('Cache-Control','no-store');return r;}
+ if(checked){
+  if(path==='/api/me'&&request.method==='GET')return renewed(checked.response,c.session,env,now);
+  renewAfterAuthorization.add(request);
+ }
  return null;
 }
 export async function decorateSession(request,response,env,{now=Date.now()}={}){
@@ -59,6 +100,7 @@ export async function decorateSession(request,response,env,{now=Date.now()}={}){
  // A game grant or a separate upstream service can refuse a request while
  // the canonical login remains valid. Only canonical identity endpoints may
  // end the login here; every other handler still enforces its own auth.
- if(response.status===401&&c.session&&['/api/me','/api/machine-session','/api/slots/session'].includes(path))return expire(response);
+ if(response.status===401&&c.session&&path==='/api/me')return expire(response);
+ if(renewAfterAuthorization.delete(request))return renewed(response,c.session,env,now);
  return response;
 }

@@ -11,13 +11,22 @@ import {installActivePlayLease} from './active-play-lease.mjs';
 import {withBalanceSnapshots} from './balance-snapshot.mjs';
 import {createBalanceDiagnostics} from './balance-diagnostics.mjs';
 import {createFairBalanceQueue} from './fair-balance-queue.mjs';
+import {observeWalletReleases} from './wallet-lock-admission.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
 import {warmBalancePool} from './warm-balance-pool.mjs';
 import {auditWithdrawalLedger} from './withdrawal-ledger-audit.mjs';
 import {createOwnerAccounts} from './owner-accounts.mjs';
 import {createOwnerManagement} from './owner-management.mjs';
+import {createAgentCreation} from './agent-creation.mjs';
+import {createSelfDeposits,installSelfDeposits} from './self-deposit.mjs';
+import{createPromotionControl}from'./promotion-control.mjs';
+import {createManagementFinance} from './management-finance.mjs';
+import {checkReports,launchMonitor} from './owner-operations.mjs';
+import {createControlCenter} from './control-center.mjs';
+import {createWalletActivity, readCashbackReadiness} from './wallet-activity.mjs';
 import {CALLBACK_PATH} from './contract.mjs';
 import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
+import {createCreditRecovery} from './credit-recovery.mjs';
 import {createCallbackAffinity,createPlaySessionAdmission,withActivePlayRenewal} from './play-session-scope.mjs';
 import {prepareMultiGameIndex} from './per-game-play-index.mjs';
 import {installDatabaseFaultIsolation} from './database-fault-isolation.mjs';
@@ -35,9 +44,27 @@ const fundingPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:3,c
 const ownerFunding=createOwnerFunding({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const ownerManagement=createOwnerManagement({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const ownerAccounts=createOwnerAccounts({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const agentCreation=createAgentCreation({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const paymentPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:4,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
+await installSelfDeposits(paymentPool);
+const selfDeposits=createSelfDeposits({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
+const promotionControl=createPromotionControl({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
+const managementFinance=createManagementFinance({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const walletActivity=createWalletActivity({pool:fundingPool});
+const monitor=launchMonitor(fundingPool,process.env.CSA_KEY_ID);
+const refreshLimits=()=>void monitor.refresh().catch(()=>console.warn('Owner game limit refresh unavailable'));
+const limitTimer=setInterval(refreshLimits,30000);
+limitTimer.unref();
+refreshLimits();
+const controlCenter=createControlCenter({pool:fundingPool,refreshLimits,onError:event=>console.error(JSON.stringify(event))});
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
 const retiredPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:400,idleTimeoutMillis:10000});
+const creditRecoveryPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
+ options:'-c default_transaction_read_only=on -c statement_timeout=150ms -c lock_timeout=100ms'});
+creditRecoveryPool.on('error',()=>console.error(JSON.stringify({event:'csa_credit_recovery_connection_error'})));
+const recoverCredit=createCreditRecovery({pool:creditRecoveryPool,accountId:process.env.CSA_KEY_ID});
+observeWalletReleases(movementPool,retiredPool);
 const sessionScopePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
  options:'-c statement_timeout=250ms -c lock_timeout=150ms'});
 const playLaunchPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:12,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
@@ -50,7 +77,9 @@ const diagnose=createBalanceDiagnostics({pool:balancePool,accountId:process.env.
 await Promise.all([balancePool,movementPool,...playPools].map(warmBalancePool));
 const queue=createCallbackQueue({concurrency:16});
 const movementQueue=createCallbackQueue({concurrency:16});
-const retiredQueue=createFairBalanceQueue({concurrency:2,maxPending:64,maxWaitMs:1000,maxPendingPerPlayer:32});
+// A signed late settlement still needs the original wallet decision. Give
+// old grants separate capacity without rejecting queued money after 1s.
+const retiredQueue=createCallbackQueue({concurrency:2});
 const resolveAffinity=createCallbackAffinity({pool:sessionScopePool,accountId:process.env.CSA_KEY_ID});
 const playActions=['create','open','heartbeat','end'];
 const playTiming=createWalletCallbackTiming({kinds:playActions,event:'csa_play_action_timing'});
@@ -62,7 +91,7 @@ const admit=createPlaySessionAdmission({
  connectionString:process.env.DATABASE_URL,observe:playTiming.observe,
  rejected:action=>{playRejected[action]++;},
 });
-const playSession=withActivePlayRenewal(request=>app.fetch(request),{pool:sessionScopePool,accountId:process.env.CSA_KEY_ID,admit});
+const playSession=withActivePlayRenewal(request=>app.fetch(request),{pool:sessionScopePool,accountId:process.env.CSA_KEY_ID,admit,blocked:monitor.blocked});
 const retiredCounts={balance:0,debit:0,credit:0};
 let joinedMovements=0;
 const callbackTiming=createWalletCallbackTiming();
@@ -83,20 +112,27 @@ const timingTimer=setInterval(()=>{
  }
 },60_000);
 timingTimer.unref();
-console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:16,movementActivePerPlayer:1,busyAdmissionErrors:false,originalFinancialHandlerRetained:true,financialWrites:0}));
+console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:16,movementActivePerPlayer:1,releaseWakeups:true,lateMovementConnections:2,busyAdmissionErrors:false,originalFinancialHandlerRetained:true,financialWrites:0}));
 console.info(JSON.stringify({event:'csa_play_admission_installed',launchConnections:12,activeConnections:8,originalPlayHandlerRetained:true}));
 const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){
  const path=new URL(request.url).pathname;
  if(path===CALLBACK_PATH)return app.fetch(request);
  if(path==='/api/csa/play-session')return playSession(request);
- return await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
-}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;}}));
+ return await walletActivity(request)||await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
+}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit}));
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
+const cashbackAudit=setTimeout(async()=>{
+ const evidence=await readCashbackReadiness(fundingPool);
+ console.info(JSON.stringify({event:'cashback_settlement_readiness',available:Boolean(evidence),...evidence}));
+},2500);
+cashbackAudit.unref();
+setTimeout(()=>void checkReports(fundingPool,process.env),15000).unref();
 // Prepare only an additive online index. Operator activation waits until the
 // compatible replicas and matching per-game browser receipts are live.
 void prepareMultiGameIndex(createPool);
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
- for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,sessionScopePool,...playPools])void pool.end();
+ for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,...playPools])void pool.end();
+ void paymentPool.end();
  void closeWalletPool();
 });server.closeIdleConnections();});

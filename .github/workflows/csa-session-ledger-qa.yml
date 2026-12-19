@@ -25,6 +25,9 @@ on:
       - 'provider-csa/video-navigation-20261211/**'
       - 'provider-csa/native-runtime/**'
       - 'provider-csa/agent-workspace/**'
+      - 'provider-csa/agent-creation-20261213/**'
+      - 'provider-csa/enhancements-20261214/**'
+      - 'provider-csa/management-finance-20261214/**'
       - 'provider-csa/core-owner-spin-20261210/**'
       - 'provider-csa/owner-management-20261211/**'
       - 'apps/**'
@@ -73,6 +76,8 @@ jobs:
           node provider-csa/public-identity-owner-20261212/build-provider.mjs "$RUNNER_TEMP/provider-public" > "$RUNNER_TEMP/public-manifest.json"
           SW_PUBLIC_BUILD="$RUNNER_TEMP/provider-public" AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test --test-concurrency=1 provider-csa/public-identity-owner-20261212/*.test.mjs
           CSA_LOCAL_FINANCE_FIXTURES=1 node --test --test-concurrency=1 provider-csa/server/owner-funding.test.mjs
+      - name: Verified deposits, Owner console and daily promotion controls
+        run: CSA_LOCAL_FINANCE_FIXTURES=1 MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" node --test --test-concurrency=1 provider-csa/enhancements-20261214/*.test.mjs provider-csa/management-finance-20261214/*.test.mjs
       - name: Current Play session and catalogue regression tests
         run: |
           export CSA_PLAY_FIXTURE_MODULE_DIR="$RUNNER_TEMP/play-worker"
@@ -106,6 +111,8 @@ jobs:
         run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/video-stability-20261209/wallet-contention.test.mjs provider-csa/video-stability-20261209/history-query.test.mjs provider-csa/video-stability-20261209/lease-install.test.mjs provider-csa/video-stability-20261209/portal-install.test.mjs provider-csa/video-stability-20261209/repeat-schema.test.mjs provider-csa/video-stability-20261209/winners-plan.test.mjs
       - name: Owner account isolation, official round reports and shared-network login
         run: AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/core-owner-spin-20261210/owner-accounts.test.mjs provider-csa/core-owner-spin-20261210/official-rounds.test.mjs provider-csa/owner-management-20261211/ui.test.mjs provider-csa/owner-management-20261211/management.test.mjs provider-csa/owner-management-20261211/boundary.test.mjs provider-csa/core-owner-spin-20261210/agent-boundary.test.mjs provider-csa/core-owner-spin-20261210/owner-payment-key.test.mjs provider-csa/core-owner-spin-20261210/auth-rate.test.mjs
+      - name: Additive Agent creation, scoped hierarchy and original dashboards
+        run: MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" CSA_LOCAL_FINANCE_FIXTURES=1 node --test --test-concurrency=1 provider-csa/agent-creation-20261213/*.test.mjs
       - name: Wallet repeat bootstrap under active financial relation locks
         run: CSA_LOCAL_FINANCE_FIXTURES=1 node --test provider-csa/core-owner-spin-20261210/wallet-repeat.test.mjs
       - name: Actual Worker management transport and redirect refusal
@@ -120,6 +127,8 @@ jobs:
         run: AGENT_JSDOM="$RUNNER_TEMP/csa-tools/node_modules/jsdom/lib/api.js" MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" node --test --test-concurrency=1 provider-csa/guest-play-entry-20261212/*.test.mjs
       - name: Chromium Owner, Agent and Login mobile/desktop layouts
         run: python provider-csa/owner-management-20261211/browser-qa.py
+      - name: Chromium additive Create Agent touch and layout
+        run: python provider-csa/agent-creation-20261213/browser-qa.py
       - name: Chromium separate games, stable identity and cached Back recovery
         run: CSA_CONTINUITY_MODULE_DIR="$RUNNER_TEMP/provider-continuity" MINIFLARE_MODULE="$RUNNER_TEMP/csa-tools/node_modules/miniflare/dist/src/index.js" CSA_BROWSER_KEY="$RUNNER_TEMP/csa-browser.key" CSA_BROWSER_CERT="$RUNNER_TEMP/csa-browser.crt" python provider-csa/stable-player-continuity/tests/browser-qa.py
       - name: Player native Back and lobby return navigation

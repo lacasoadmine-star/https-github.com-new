@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+import {isolatedDatabase} from '../core-owner-spin-20261210/local-db.mjs';import {createManagementFinance} from '../server/management-finance.mjs';
+test('staff transaction pages use only the authenticated chain, exact totals and safe related rows',async()=>{
+ const db=await isolatedDatabase('staff_reports'),p=db.pool,token='a'.repeat(64),errors=[];
+ try{
+ await p.query(`CREATE SCHEMA sw_rebuild;CREATE TABLE sw_rebuild.users(id text PRIMARY KEY,public_id bigint,username text,role text,status text,parent_id text);CREATE TABLE sw_rebuild.sessions(token text,user_id text,expires bigint);CREATE TABLE sw_rebuild.transfers(id text PRIMARY KEY,sender text,recipient text,actor text,kind text,amount bigint,notes text,created_at timestamptz);CREATE TABLE sw_rebuild.ledger(transfer_id text,wallet_id text,delta bigint);INSERT INTO sw_rebuild.users VALUES('agent',100001,'agent','agent','active',null),('child',100003,'child','agent','active','agent'),('player',100004,'player','player','active','child'),('foreign',100005,'foreign','player','active',null);INSERT INTO sw_rebuild.transfers VALUES('one','agent','player','agent','agent_transfer',12345,'','2026-12-13'),('two','player','child','child','agent_withdrawal',567,'','2026-12-13'),('foreign','house','foreign','house','telebirr_deposit',99999,'','2026-12-13'),('game:bet','player','house','player','bet',100,'','2026-12-13'),('game:win','house','foreign','house','win',900,'','2026-12-13');INSERT INTO sw_rebuild.ledger VALUES('one','agent',-12345),('one','player',12345),('two','player',-567),('two','child',567);`);
+ await p.query('INSERT INTO sw_rebuild.sessions VALUES($1,$2,$3)',[createHash('sha256').update(token).digest('hex'),'agent',Date.now()+3600000]);
+ const handle=createManagementFinance({pool:p,onError:e=>errors.push(e)});
+ const read=async(query='',cookie=token,method='GET')=>{const r=await handle(new Request('https://fixture/api/management-finance?report=transactions'+query,{method,headers:{cookie:'sw_session='+cookie}}));return{status:r.status,data:await r.json()};};
+ let r=await read();assert.equal(r.status,200,JSON.stringify(errors));assert.deepEqual(new Set(r.data.rows.map(x=>x.id)),new Set(['one','two']));assert.equal(r.data.total,'2');assert.equal(r.data.totals.deposit_amount,'12345');assert.equal(r.data.totals.withdrawal_amount,'567');assert(r.data.rows.every(x=>x.participant_count===2));
+ r=await read('&kind=bet&include_related=true');assert.deepEqual(r.data.rows.map(x=>x.id),['game:bet']);
+ assert.equal((await read('&q=foreign')).data.total,'0');assert.equal((await read('&participant_2_id=100005')).data.total,'0');assert.equal((await read('&report=transactions')).status,400);assert.equal((await read('',token,'POST')).status,405);assert.equal((await read('','b'.repeat(64))).status,401);
+ await p.query("UPDATE sw_rebuild.users SET role='player' WHERE id='agent'");assert.equal((await read()).status,403);await p.query("UPDATE sw_rebuild.users SET role='owner' WHERE id='agent'");r=await read();assert.equal(r.data.total,'3');assert(r.data.rows.some(x=>x.id==='foreign'));
+ assert.equal((await p.query('SELECT count(*)::int n FROM sw_rebuild.transfers')).rows[0].n,5);assert.deepEqual(errors,[]);
+ }finally{await db.close();}
+});

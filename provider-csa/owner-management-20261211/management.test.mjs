@@ -6,6 +6,7 @@ test('Owner management uses real PostgreSQL with unchanged canonical money and u
  await p.query(`CREATE SCHEMA sw_rebuild;CREATE SCHEMA sw_csa;CREATE SCHEMA sw_bt;
  CREATE TABLE sw_rebuild.users(id text PRIMARY KEY,public_id bigint UNIQUE,username text,name text,role text,status text,parent_id text,address text,phone text,country text,created_at timestamptz DEFAULT now());
  CREATE TABLE sw_rebuild.sessions(token text PRIMARY KEY,user_id text,expires bigint);
+ CREATE TABLE sw_rebuild.credit_facilities(user_id text PRIMARY KEY,capacity bigint,outstanding bigint);
  CREATE TABLE sw_rebuild.wallets(id text PRIMARY KEY,balance bigint);
  CREATE TABLE sw_rebuild.agent_payment_settings(user_id text PRIMARY KEY,value jsonb);
  CREATE TABLE sw_rebuild.audit(id bigserial PRIMARY KEY,actor text,event text,target text,details jsonb,created_at timestamptz DEFAULT now());
@@ -15,7 +16,7 @@ test('Owner management uses real PostgreSQL with unchanged canonical money and u
  CREATE TABLE sw_rebuild.withdrawals(id text,user_id text,agent_id text,paid_by text,amount bigint,status text,method text,created_at timestamptz DEFAULT now());
  CREATE TABLE sw_bt.deposit_reviews(deposit_id text,reviewed_by text,transfer_id text,bank text,closed_at timestamptz);
  CREATE TABLE sw_bt.staff(user_id text,can_review boolean,can_withdraw boolean);
- CREATE TABLE sw_csa.transactions(account_id text,user_id text,player_id text,transfer_id text,amount_minor bigint,currency text,movement_type text,result_status text,rollback boolean,game_id text,round_id text,created_at timestamptz DEFAULT now());
+ CREATE TABLE sw_csa.transactions(account_id text,transaction_id text,original_transaction_id text,user_id text,player_id text,transfer_id text,amount_minor bigint,currency text,movement_type text,result_status text,rollback boolean,game_id text,round_id text,created_at timestamptz DEFAULT now());
  INSERT INTO sw_rebuild.users(id,public_id,username,name,role,status,parent_id)VALUES('owner',100002,'lacaso','Owner','owner','active',null),('agent',100010,'agent_one','Agent One','agent','active','owner'),('player',100020,'251911000000','Player','player','active','agent'),('second',100030,'agent_two','Agent Two','agent','active','owner');
  INSERT INTO sw_rebuild.wallets VALUES('owner',100000),('agent',2000),('player',3000),('second',4000);
  INSERT INTO sw_rebuild.ledger(id,delta) VALUES(1,-5000),(2,2000),(3,3000);
@@ -23,7 +24,7 @@ test('Owner management uses real PostgreSQL with unchanged canonical money and u
  INSERT INTO sw_rebuild.withdrawals VALUES('pending','player','second',null,50,'pending','agent',now());
  INSERT INTO sw_rebuild.deposits(id,user_id,amount,status,review_state) VALUES('review','player',100,'pending','VERIFIED');
  INSERT INTO sw_rebuild.agent_payment_settings VALUES('agent','{"address":"Agent office","api_key":"secret-never-return"}');
- INSERT INTO sw_csa.transactions(account_id,user_id,player_id,amount_minor,currency,movement_type,result_status,rollback,game_id,round_id,created_at)VALUES('fixture','player','provider-player',100,'ETB','debit','OK',false,'g1','r1',now()),('fixture','player','provider-player',100,'ETB','debit','OK',false,'g1','r2',now()-interval '2 days');
+ INSERT INTO sw_csa.transactions(account_id,transaction_id,user_id,player_id,amount_minor,currency,movement_type,result_status,rollback,game_id,round_id,created_at)VALUES('fixture','bet-r1','player','provider-player',100,'ETB','debit','OK',false,'g1','r1',now()),('fixture','bet-r2','player','provider-player',100,'ETB','debit','OK',false,'g1','r2',now()-interval '2 days');
  INSERT INTO sw_rebuild.audit(actor,event,target,details)VALUES('owner','private_setting','owner','{"token":"must-never-be-returned"}');`);
  for(const [who,token]of Object.entries(tokens))await p.query('INSERT INTO sw_rebuild.sessions VALUES($1,$2,$3)',[hash(token),who,Date.now()+3600000]);
  const finance=async()=>JSON.stringify({wallets:(await p.query('SELECT * FROM sw_rebuild.wallets ORDER BY id')).rows,ledger:(await p.query('SELECT * FROM sw_rebuild.ledger ORDER BY id')).rows,transfers:(await p.query('SELECT * FROM sw_rebuild.transfers ORDER BY id')).rows});const before=await finance();
@@ -60,6 +61,15 @@ test('Owner management uses real PostgreSQL with unchanged canonical money and u
   const summary=await call('summary?period=all');assert.equal(summary.data.payment_totals.deposit_amount,'63100');assert.equal(summary.data.payment_totals.withdrawal_amount,'250');
   for(const path of ['transactions?size=999','performance?scope=owner','transactions?from=invalid','payment-records?filters=[]','transactions?page=0','performance?from=2026-12-12&to=2026-12-01'])assert.equal((await call(path)).status,400,path);
   assert.equal(await finance(),snapshot);
+ });
+ await t.test('one posted automatic player credit appears in both Owner views and payment history',async()=>{
+  await p.query("INSERT INTO sw_rebuild.transfers(id,sender,recipient,actor,amount,kind) VALUES('self-deposit:fixture','external-clearing','player','player',12345,'telebirr_deposit')");
+  for(const path of ['transactions?q=self-deposit','payment-records?type=deposit&q=self-deposit','payment-history']){
+   const data=(await call(path)).data;
+   const rows=(data.rows||data.deposits).filter(r=>r.transaction_id==='self-deposit:fixture');
+   assert.equal(rows.length,1);assert.equal(rows[0].display_status,'Auto-Credited');
+   assert.equal(rows[0].amount,'12345');assert(rows[0].created_at);assert(rows[0].player_external_id);
+  }
  });
  assert.deepEqual(errors,[]);
  }finally{await db.close();}

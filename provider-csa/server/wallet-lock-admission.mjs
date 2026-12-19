@@ -7,14 +7,69 @@ export const WALLET_LOCK_SQL='SELECT id,balance FROM sw_rebuild.wallets WHERE id
 const savepoint='sw_csa_wallet_admission_v1';
 let nextLog=0;
 const observed=()=>{const at=Date.now();if(at<nextLog)return;nextLog=at+60000;try{console.info(JSON.stringify({event:'csa_wallet_partial_lock_released',originalTransactionRetained:true,completeWalletRowLocksRequired:true,financialWorkStarted:false}));}catch{}};
-export async function acquireWalletRows(client,nativeQuery,statement,args,{waitMs=1500,deadlineAt=Infinity,onContention=observed,now=()=>performance.now(),sleep=ms=>pause(ms)}={}){
+// Local hints only. A release wakes one eligible waiter in arrival order.
+// The database always rechecks BOTH rows. Other replicas and transfers that
+// do not use this adapter still make progress through the fallback timer.
+export function createWalletWakeups(){
+ const waiting=new Set(),owners=new Map();
+ return {
+  busy(ids){return ids.filter(id=>owners.has(id));},
+  acquired(ids){for(const id of ids)owners.set(id,ids);},
+  wait(missing,ms){
+   return new Promise(resolve=>{
+    const entry={missing,wake(){
+     if(!waiting.delete(entry))return;
+     clearTimeout(timer);
+     resolve();
+    }};
+    const timer=setTimeout(entry.wake,ms);
+    waiting.add(entry);
+   });
+  },
+  released(ids){
+   for(const id of ids)if(owners.get(id)===ids)owners.delete(id);
+   for(const entry of waiting){
+    if(entry.missing.some(id=>ids.includes(id))){entry.wake();break;}
+   }
+  },
+ };
+}
+
+// Track a checkout only until pg returns or discards the client. This
+// preserves the verified balance adapter and also covers rollback and errors.
+const checkouts=new WeakMap();
+export function observeWalletReleases(...pools){
+ const wakeups=createWalletWakeups();
+ for(const pool of pools){
+  pool.on('acquire',client=>checkouts.set(client,{wakeups,ids:[]}));
+  pool.on('release',(_err,client)=>{
+   const state=checkouts.get(client);
+   if(!state)return;
+   checkouts.delete(client);
+   for(const ids of state.ids)state.wakeups.released(ids);
+  });
+ }
+}
+
+export async function acquireWalletRows(client,nativeQuery,statement,args,{
+ boundedCredit=false,waitMs=1500,deadlineAt=Infinity,
+ onContention=observed,now=()=>performance.now(),sleep=ms=>pause(ms)
+}={}){
  const values=Array.isArray(args[0])?args[0]:typeof statement==='object'?statement.values:undefined;
  const ids=values?.[0];
  if(!Array.isArray(ids)||ids.length<1||ids.length>2||ids.some(id=>typeof id!=='string'||!id))return nativeQuery.call(client,statement,...args);
- const required=new Set(ids).size,deadline=Math.min(now()+waitMs,deadlineAt);
+ // A verified movement already has an enclosing transaction deadline.
+ // Keep the bounded fallback for callers without that cancellation path.
+ // Positive awards use the Dec 15-16 bounded SKIP LOCKED loop, including late settlements.
+ const activeGame=!boundedCredit&&Number.isFinite(deadlineAt)&&typeof client.release==='function';
+ const checkout=activeGame&&checkouts.get(client);
+ const wakeups=checkout?.wakeups;
+ const required=new Set(ids).size,deadline=activeGame?Infinity:Math.min(now()+waitMs,deadlineAt);
  const timedOut=()=>Object.assign(Error('WALLET_LOCK_WAIT_TIMEOUT'),{code:'55P03'});
- const locked=typeof statement==='string'?WALLET_LOCK_SQL+' SKIP LOCKED':{...statement,text:WALLET_LOCK_SQL+' SKIP LOCKED'};
+ const lockText=WALLET_LOCK_SQL+' SKIP LOCKED';
+ const locked=typeof statement==='string'?lockText:{...statement,text:lockText};
  if(typeof locked==='object')delete locked.name;
+ const probe=checkout&&typeof locked==='string'?{text:locked,name:'sw_csa_sorted_wallet_probe_v1'}:locked;
  const query=(text,params)=>nativeQuery.call(client,text,params);
  await query('SAVEPOINT '+savepoint);
  // A callback can spend its waiting budget in admission while these rows are
@@ -23,13 +78,33 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{waitM
  let existsChecked=false,noted=false,retryDelay=8,firstAttempt=true;
  while(firstAttempt||now()<deadline){
   firstAttempt=false;
-  let result;
-  try{result=await nativeQuery.call(client,locked,...args);}
-  catch(error){await query('ROLLBACK TO SAVEPOINT '+savepoint);await query('RELEASE SAVEPOINT '+savepoint);throw error;}
-  if(result.rowCount===required){await query('RELEASE SAVEPOINT '+savepoint);return result;}
-  // PostgreSQL releases every row acquired after this savepoint. Waiting below
-  // can never retain a partial set containing the shared house wallet.
-  await query('ROLLBACK TO SAVEPOINT '+savepoint);
+  // Defer redundant probes when the same process is already acquiring
+  // a conflicting row. A stale hint can cost at most one fallback interval.
+  const hints=wakeups;
+  if(hints){
+   const busy=hints.busy(ids);
+   if(busy.length)await hints.wait(busy,120); // wake immediately on local release
+  }
+  const announced=hints&&!hints.busy(ids).length;
+  if(announced)hints.acquired(ids);
+  let result,complete=false;
+  try{
+   try{result=await nativeQuery.call(client,probe,...args);}
+   catch(error){await query('ROLLBACK TO SAVEPOINT '+savepoint);await query('RELEASE SAVEPOINT '+savepoint);throw error;}
+   if(result.rowCount===required){
+    await query('RELEASE SAVEPOINT '+savepoint);
+    if(checkout&&checkouts.get(client)===checkout){
+     checkout.ids.push(ids);
+     wakeups.acquired(ids);
+    }else if(announced)hints.released(ids);
+    complete=true;
+    return result;
+   }
+   // Roll back every partial lock before another Player takes a turn.
+   await query('ROLLBACK TO SAVEPOINT '+savepoint);
+  }finally{
+   if(announced&&!complete)hints.released(ids);
+  }
   if(!existsChecked){
    const existing=await query('SELECT count(*)::int AS count FROM sw_rebuild.wallets WHERE id=ANY($1::text[])',[ids]);
    if(Number(existing.rows[0].count)!==required){await query('RELEASE SAVEPOINT '+savepoint);return result;}
@@ -38,7 +113,13 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{waitM
   if(!noted){noted=true;try{onContention();}catch{}}
   const remaining=deadline-now();
   if(remaining<=0)break;
-  await sleep(Math.min(retryDelay,remaining));
+  // Stagger contenders for the shared row. No lock is held during sleep.
+  const stagger=activeGame?(client.processID||0)%Math.floor(retryDelay/2):0;
+  const delay=Math.min(retryDelay-stagger,remaining);
+  if(activeGame&&wakeups){
+   const missing=ids.filter(id=>!result.rows.some(row=>row.id===id));
+   await wakeups.wait(missing,delay);
+  }else await sleep(delay);
   retryDelay=Math.min(24,retryDelay+4);
  }
  await query('RELEASE SAVEPOINT '+savepoint);
