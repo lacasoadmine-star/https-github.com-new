@@ -80,6 +80,22 @@ var OFFICIAL_CALLBACK_ACTIONS = Object.freeze({
 var OFFICIAL_CLIENT_PATHS = Object.freeze(["/api/wallet/balance", "/api/wallet/status"]);
 var officialCallback = (path) => Object.hasOwn(OFFICIAL_CALLBACK_ACTIONS, path);
 
+// official-contract.mjs
+var text = (v, max = 256) => typeof v === "string" && v.length > 0 && v.length <= max && !/[\u0000-\u001f\u007f]/.test(v);
+function officialMovement(value, expected) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) fail("INVALID_CALLBACK");
+  const allowed = ["action", "userId", "currency", "amount", "transactionId", "roundId", "originalTransactionId", "gameId", "reason"];
+  if (Object.keys(value).some((k) => !allowed.includes(k))) fail("UNKNOWN_CALLBACK_FIELD");
+  const action = value.action === "cancel" ? "rollback" : value.action;
+  if (action !== expected) fail("CALLBACK_ACTION_MISMATCH");
+  if (!Number.isSafeInteger(value.amount) || value.amount <= 0) fail("INVALID_AMOUNT");
+  if (!text(value.roundId) || !text(value.transactionId)) fail("TRANSACTION_AND_ROUND_REQUIRED");
+  if (action === "rollback" && (!text(value.originalTransactionId) || value.originalTransactionId === value.transactionId)) fail("ORIGINAL_TRANSACTION_REQUIRED");
+  if (action !== "rollback" && value.originalTransactionId !== void 0) fail("UNEXPECTED_ORIGINAL_TRANSACTION");
+  const normalized = validateMessage({ type: action === "rollback" ? "debit" : action, player_id: value.userId, currency: value.currency, amount: value.amount, transaction_id: value.transactionId, round_id: value.roundId, game_id: value.gameId, reason: value.reason, rollback: action === "rollback" });
+  return { message: action === "rollback" ? { ...normalized, type: "rollback" } : normalized, options: { strict: true, ...action === "rollback" ? { originalTransactionId: value.originalTransactionId } : {} } };
+}
+
 // provider-audit.mjs
 var auditSQL = `
  WITH receipts AS MATERIALIZED (
@@ -137,18 +153,18 @@ async function auditProviderReceipts(createPool, account, log = (event) => conso
 import pg from "pg";
 var deliveryHeaders = /* @__PURE__ */ new Set(["content-length", "x-csa-timestamp", "x-csa-signature", "cf-ray", "x-railway-request-id", "traceparent", "tracestate"]);
 function parseCallback(raw) {
-  let text, payload;
+  let text2, payload;
   try {
-    text = new TextDecoder("utf-8", { fatal: true }).decode(raw);
-    payload = JSON.parse(text);
+    text2 = new TextDecoder("utf-8", { fatal: true }).decode(raw);
+    payload = JSON.parse(text2);
   } catch {
     fail("INVALID_JSON");
   }
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) fail("INVALID_CALLBACK");
   let depth = 0, amountLiteral;
   const fields = /* @__PURE__ */ new Set();
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
+  for (let i = 0; i < text2.length; i++) {
+    const c = text2[i];
     if (c === "{" || c === "[") {
       depth++;
       continue;
@@ -159,18 +175,18 @@ function parseCallback(raw) {
     }
     if (c !== '"') continue;
     const start = i++;
-    while (i < text.length && text[i] !== '"') {
-      if (text[i] === "\\") i++;
+    while (i < text2.length && text2[i] !== '"') {
+      if (text2[i] === "\\") i++;
       i++;
     }
     if (depth !== 1) continue;
     let j = i + 1;
-    while (j < text.length && /\s/.test(text[j])) j++;
-    if (text[j] !== ":") continue;
-    const key = JSON.parse(text.slice(start, i + 1));
+    while (j < text2.length && /\s/.test(text2[j])) j++;
+    if (text2[j] !== ":") continue;
+    const key = JSON.parse(text2.slice(start, i + 1));
     if (fields.has(key)) fail("AMBIGUOUS_CALLBACK_FIELD");
     fields.add(key);
-    if (key === "amount") amountLiteral = /^\s*(-?)(\d+)(?:\.(\d+))?(?:[Ee]([+-]?\d+))?\s*[,}]/.exec(text.slice(j + 1));
+    if (key === "amount") amountLiteral = /^\s*(-?)(\d+)(?:\.(\d+))?(?:[Ee]([+-]?\d+))?\s*[,}]/.exec(text2.slice(j + 1));
   }
   if (!fields.has("amount")) return payload;
   if (!amountLiteral || !Number.isSafeInteger(payload.amount) || payload.amount < 0) fail("INVALID_AMOUNT");
@@ -204,19 +220,28 @@ function providerDelivery(application, env = process.env) {
     const refuse = (error, status) => poll ? response({ status: "UNVERIFIED" }, status) : strict ? response({ status: "ERROR", error }, status) : response({ status: "ERROR" });
     if (request.method !== "POST") return refuse("METHOD_NOT_ALLOWED", 405);
     if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type") || "")) return refuse("JSON_REQUIRED", 400);
-    let payload, raw;
+    let payload, raw, debit;
     try {
       raw = await readBody(request);
       if (!verifySignature(request.headers, raw, { keyId: env.CSA_KEY_ID, secret: env.CSA_SECRET })) fail("INVALID_SIGNATURE", 401);
       payload = parseCallback(raw);
-      if (!strict && !poll) validateMessage(payload);
+      if (!strict && !poll) {
+        const message = validateMessage(payload);
+        if (message.type === "debit") debit = message;
+      } else if (application.creditInbox && path === "/api/wallet/callback/debit") {
+        debit = officialMovement(payload, "debit").message;
+      }
     } catch (error) {
       return error instanceof CsaWalletError ? refuse(error.code, error.status) : refuse("WALLET_UNAVAILABLE", 503);
     }
     if (application.creditInbox && (poll || path === "/api/wallet/callback/credit" || !strict && payload.type === "credit" && !payload.rollback && payload.amount > 0)) {
       return application.creditInbox.accept(request, payload, raw, { poll, strict });
     }
-    const deliver = () => application.fetch(new Request(request, { body: new Uint8Array(raw) }));
+    const deliver = () => {
+      const work2 = application.fetch(new Request(request, { body: new Uint8Array(raw) }));
+      if (debit) application.creditInbox?.trackDebit(debit, work2);
+      return work2;
+    };
     if (strict || payload.type === "balance") return deliver();
     const key = movementIdentity(request, payload);
     let work = active.get(key);

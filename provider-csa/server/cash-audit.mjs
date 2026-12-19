@@ -1,4 +1,38 @@
 import {readOwnerReport,PLAYER_PAYMENTS} from './owner-reports.mjs';
+// One bounded sample on the reporting connection. These are gross postings,
+// not net outcomes or final round counts. Payment dates never enter gameplay.
+export async function payoutCoverage(pool,account){
+ const {rows:[counts]}=await pool.query(`WITH recent AS MATERIALIZED (
+   SELECT user_id,game_id,round_id,created_at,amount_minor,transfer_id,balance_after,balance_before
+   FROM sw_csa.transactions WHERE account_id=$1 AND currency='ETB' AND result_status='OK'
+    AND movement_type='credit' AND NOT rollback AND amount_minor>0 AND game_id IS NOT NULL
+    AND round_id IS NOT NULL AND created_at BETWEEN now()-interval '24 hours' AND now()
+   ORDER BY created_at DESC LIMIT 5000
+  ), payments AS (${PLAYER_PAYMENTS}), dates AS (
+   SELECT player_id,min(created_at) FILTER(WHERE direction='deposit') AS first_deposit,
+    (array_agg(created_at ORDER BY created_at) FILTER(WHERE direction='deposit'))[2] AS second_deposit,
+    min(created_at) FILTER(WHERE direction='withdrawal') AS first_withdrawal
+   FROM payments GROUP BY player_id
+  ), posted AS (
+   SELECT r.user_id,r.game_id,r.round_id,r.created_at>d.first_deposit AND
+     (d.second_deposit IS NULL OR r.created_at<d.second_deposit) AS after_one,
+     r.created_at>d.first_withdrawal AS after_withdrawal
+   FROM recent r JOIN sw_rebuild.transfers t ON t.id=r.transfer_id AND t.kind='win'
+    AND t.recipient=r.user_id AND t.sender='house' AND t.amount=r.amount_minor
+   JOIN sw_rebuild.ledger l ON l.transfer_id=t.id AND l.wallet_id=r.user_id AND l.delta=t.amount
+   JOIN sw_rebuild.ledger h ON h.transfer_id=t.id AND h.wallet_id='house' AND h.delta=-t.amount
+   LEFT JOIN dates d ON d.player_id=r.user_id
+   WHERE r.balance_after-r.balance_before=r.amount_minor
+  )
+  SELECT count(*)::int AS postings,count(DISTINCT game_id)::int AS games,
+   count(*) FILTER(WHERE after_one)::int AS after_one_deposit,
+   count(*) FILTER(WHERE after_withdrawal)::int AS after_withdrawal,
+   (SELECT count(*)::int FROM (SELECT user_id FROM posted WHERE after_one
+     GROUP BY user_id HAVING count(DISTINCT (game_id,round_id))>1) repeated) AS repeat_players_after_one
+  FROM posted`,[account]);
+ return counts;
+}
+
 // Aggregate-only diagnostics. The values read are never used to change a
 // settlement or wallet. Do not emit addresses, identities, balances or sums.
 export async function auditCash(pool,account,log=e=>console.info(JSON.stringify(e))){
@@ -43,5 +77,6 @@ export async function auditCash(pool,account,log=e=>console.info(JSON.stringify(
     coalesce(sum(amount) FILTER (WHERE direction='withdrawal'),0)=$3::numeric AS withdrawals_match
    FROM p WHERE created_at<=$1::timestamptz`,[new Date(at),report.totals.deposit_amount,report.totals.withdrawal_amount]);
   log({event:'sw_cash_report_check',...checked,staff_separated:BigInt(report.totals.staff_funding_amount)>0n});
+  log({event:'sw_game_payout_coverage',...await payoutCoverage(pool,account)});
  }catch(e){log({event:'sw_cash_audit_deferred',code:/^[0-9A-Z]{5}$/.test(e.code)?e.code:'OTHER'});}
 }

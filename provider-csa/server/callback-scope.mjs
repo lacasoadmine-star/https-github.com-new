@@ -1,6 +1,9 @@
 // Provider account callbacks normally carry a stable player id and game,
 // without a browser session UUID. Never ignore an explicit session claim.
 // A mismatched or ambiguous reference cannot select a different active grant.
+// Keep explicit session checks aligned with the same signed standalone
+// awards accepted by the inbox and the wallet's swBoundGrant.
+export const standaloneAward=reason=>['free_spins','jackpot','bonus'].includes(reason);
 const declaredScope=`SELECT 1 FROM sw_csa.play_sessions g
  JOIN sw_csa.players p USING(account_id,player_id,user_id,currency)
  WHERE g.account_id=$1 AND (g.player_id=$2 OR g.provider_player_id=$2)
@@ -27,7 +30,7 @@ export async function verifyDeclaredScope(pool,account,payload,now){
  try{
   const result=await pool.query({text:declaredScope,values:[account,payload.player_id,payload.game_id,uuid,
    payload.rollback?'rollback':payload.type,now,payload.round_id??null,payload.transaction_id??null,
-   ['jackpot','free_spins'].includes(payload.reason)],query_timeout:450});
+   standaloneAward(payload.reason)],query_timeout:450});
   return result.rowCount===1;
  }catch{return false;}
 }

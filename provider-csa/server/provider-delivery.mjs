@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {CALLBACK_PATH,CsaWalletError,fail,readBody,response,validateMessage,verifySignature} from './contract.mjs';
 import {officialCallback} from './route-contract.mjs';
+import {officialMovement} from './official-contract.mjs';
 import {auditProviderReceipts} from './provider-audit.mjs';
 import pg from 'pg';
 const deliveryHeaders=new Set(['content-length','x-csa-timestamp','x-csa-signature','cf-ray','x-railway-request-id','traceparent','tracestate']);
@@ -70,12 +71,17 @@ export function providerDelivery(application,env=process.env){
   const refuse=(error,status)=>poll?response({status:'UNVERIFIED'},status):strict?response({status:'ERROR',error},status):response({status:'ERROR'});
   if(request.method!=='POST')return refuse('METHOD_NOT_ALLOWED',405);
   if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return refuse('JSON_REQUIRED',400);
-  let payload,raw;
+  let payload,raw,debit;
   try{
    raw=await readBody(request);
    if(!verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET}))fail('INVALID_SIGNATURE',401);
    payload=parseCallback(raw);
-   if(!strict&&!poll)validateMessage(payload);
+   if(!strict&&!poll){
+    const message=validateMessage(payload);
+    if(message.type==='debit')debit=message;
+   }else if(application.creditInbox&&path==='/api/wallet/callback/debit'){
+    debit=officialMovement(payload,'debit').message;
+   }
   }catch(error){
    return error instanceof CsaWalletError?refuse(error.code,error.status):refuse('WALLET_UNAVAILABLE',503);
   }
@@ -83,7 +89,11 @@ export function providerDelivery(application,env=process.env){
      !strict&&payload.type==='credit'&&!payload.rollback&&payload.amount>0)){
    return application.creditInbox.accept(request,payload,raw,{poll,strict});
   }
-  const deliver=()=>application.fetch(new Request(request,{body:new Uint8Array(raw)}));
+  const deliver=()=>{
+   const work=application.fetch(new Request(request,{body:new Uint8Array(raw)}));
+   if(debit)application.creditInbox?.trackDebit(debit,work);
+   return work;
+  };
   if(strict||payload.type==='balance')return deliver();
   const key=movementIdentity(request,payload);
   let work=active.get(key);

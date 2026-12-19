@@ -3,6 +3,7 @@ import {createHmac,randomUUID,randomBytes,hkdfSync,createCipheriv,createDecipher
 import {CALLBACK_PATH,validateMessage,verifySignature,fingerprint,safeBalance,response} from './contract.mjs';
 import {officialMovement,officialResponse} from './official-contract.mjs';
 import {settlementContext} from './credit-context.mjs';
+import {standaloneAward} from './callback-scope.mjs';
 
 const hour=3600000;
 const creditRoute='/api/wallet/callback/credit';
@@ -115,7 +116,20 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  const key=hkdfSync('sha256',Buffer.from(secret),Buffer.from(account),'sw/credit-inbox/v1',32);
  const tag=(m,g,at)=>Buffer.from(JSON.stringify([account,m.transaction_id,fingerprint(m),g.play_session_id,g.user_id,at]));
  const pending={status:'PENDING'},failed={status:'FAILED'},unknown={status:'UNVERIFIED'};
- const resident=new Map();
+ const resident=new Map(),debits=new Map();
+ const roundKey=m=>JSON.stringify([m.player_id,m.currency,m.game_id,m.round_id]);
+ // A signed win can overlap a stake waiting for the player's wallet lock.
+ // This is only a scheduling hint. The committed debit and its grant are
+ // still required, even if the HTTP reply was successful or was lost.
+ function trackDebit(m,work){
+  if(!m.game_id||!m.round_id||m.rollback||m.amount<=0)return;
+  const key=roundKey(m);
+  let jobs=debits.get(key);
+  if(!jobs){jobs=new Set();debits.set(key,jobs);}
+  jobs.add(work);
+  const clear=()=>{jobs.delete(work);if(!jobs.size)debits.delete(key);};
+  work.then(clear,clear);
+ }
  let totals={};
  function observe(k){totals[k]=(totals[k]||0)+1;}
  function warn(e){observe('db_'+(/^[A-Z0-9]{5}$/.test(e?.code)?e.code:'other'));}
@@ -140,7 +154,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
   return {m,headers,raw,strict};
  }
  async function binding(m){
-  const r=await storage.query(grantSQL,[account,m.player_id,m.round_id,m.game_id,['free_spins','jackpot','bonus'].includes(m.reason),now()]);
+  const r=await storage.query(grantSQL,[account,m.player_id,m.round_id,m.game_id,standaloneAward(m.reason),now()]);
   return r.rowCount===1&&(!m.claim||r.rows[0].play_session_id===m.claim)?r.rows[0]:null;
  }
  async function proof(m,required=m.claim){
@@ -235,6 +249,13 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
   const existing=await proof(m);
   if(existing)return existing;
   if(!poll){
+   // Wait outside the connection pool, before looking up this round.
+   // Unrelated players, titles and rounds never share a wait.
+   const stakes=debits.get(roundKey(m));
+   if(stakes){
+    observe('overlapping_debit');
+    await Promise.allSettled(stakes);
+   }
    const g=await binding(m);
    if(g){
     const queued=await storage.query(`INSERT INTO sw_csa.credit_jobs_v1
@@ -295,5 +316,5 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  }
  const timer=automatic?setInterval(drain,1000).unref():null;
  const monitor=automatic?setInterval(stats,30000).unref():null;
- return {accept,drain,stats,async close(){stopping=true;clearInterval(timer);clearInterval(monitor);await Promise.allSettled([...resident.values()].map(v=>v.task));}};
+ return {accept,trackDebit,drain,stats,async close(){stopping=true;clearInterval(timer);clearInterval(monitor);await Promise.allSettled([...resident.values()].map(v=>v.task));}};
 }

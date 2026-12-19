@@ -1,0 +1,168 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHmac, randomUUID} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import pg from 'pg';
+import {providerPlayerId} from './contract.mjs';
+import {createCsaPostgresStore, SQL} from './postgres.mjs';
+import {createCsaWalletHandler} from './handler.mjs';
+import {withBalanceSnapshots} from './balance-snapshot.mjs';
+import {createCallbackQueue} from './callback-queue.mjs';
+import {createCreditInbox} from './credit-inbox.mjs';
+import {providerDelivery} from './provider-delivery.mjs';
+import {payoutCoverage} from './cash-audit.mjs';
+import {settlementContext, assertCreditGrant} from './credit-context.mjs';
+import {swBoundGrant, SETTLED_ROUND_GRANT_SQL} from './wallet-stable-player.mjs';
+
+test('signed game results across funding, withdrawals and session changes',async t=>{
+ const url=new URL('postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa');
+ const root=new pg.Pool({connectionString:url.href,max:1}),db='outcomes_'+randomUUID().replaceAll('-','');
+ await root.query('CREATE DATABASE '+db);
+ url.pathname='/'+db;
+ const env={DATABASE_URL:url.href,CSA_KEY_ID:'test-account',CSA_SECRET:'fixture-only'};
+ const pool=new pg.Pool({connectionString:url.href,max:8}),writes=new pg.Pool({connectionString:url.href,max:4});
+ const player=user=>providerPlayerId(env.CSA_KEY_ID,user);
+ let inbox;
+ try{
+  await pool.query(await readFile(new URL('./schema.sql',import.meta.url),'utf8'));
+  // The public store lacks the private runtime's play_session_id insert.
+  // Supply only this fixture column, keyed by the test's player and game.
+  await pool.query(`INSERT INTO sw_rebuild.users(id,role,status) VALUES
+    ('a','player','active'),('b','player','active'),('agent','agent','active'),('house','system','active');
+    INSERT INTO sw_rebuild.wallets VALUES('a',0),('b',0),('agent',100000),('house',100000);
+    CREATE TABLE sw_rebuild.withdrawals(id text,user_id text,status text);
+    CREATE TABLE sw_csa.play_sessions(id uuid PRIMARY KEY,account_id text,user_id text,player_id text,
+     provider_player_id text,currency text,game_id text,expires bigint,state text,auth_hash text);
+    ALTER TABLE sw_csa.transactions ADD COLUMN play_session_id uuid;
+    CREATE FUNCTION fixture_grant() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN
+     SELECT id INTO STRICT NEW.play_session_id FROM sw_csa.play_sessions
+      WHERE player_id=NEW.player_id AND user_id=NEW.user_id AND game_id=NEW.game_id;
+     RETURN NEW;
+    END $$;
+    CREATE TRIGGER fixture_grant BEFORE INSERT ON sw_csa.transactions FOR EACH ROW EXECUTE FUNCTION fixture_grant();`);
+  const sessions={};
+  for(const user of ['a','b']){
+   await pool.query("INSERT INTO sw_csa.players(account_id,player_id,currency,user_id,email,phone) VALUES($1,$2,'ETB',$3,$4,'+251911000001')",
+    [env.CSA_KEY_ID,player(user),user,user+'@example.test']);
+   for(const game of ['A','B']){
+    const id=sessions[user+game]=randomUUID();
+    await pool.query("INSERT INTO sw_csa.play_sessions VALUES($1,$2,$3,$4,NULL,'ETB',$5,9999999999999,'active',NULL)",
+     [id,env.CSA_KEY_ID,user,player(user),game]);
+   }
+   await pool.query(SQL.transfer,['agent',user,1000,'deposit-'+user,'agent_transfer','agent']);
+  }
+  const store=createCsaPostgresStore({pool,accountId:env.CSA_KEY_ID});
+  const handler=createCsaWalletHandler({store,keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET});
+  let pause;
+  const app=withBalanceSnapshots({fetch:async req=>{
+   const m=settlementContext.getStore();
+   if(m){
+    const {rows}=await pool.query(SETTLED_ROUND_GRANT_SQL,[env.CSA_KEY_ID,m.player_id,m.round_id,m.game_id,m.user_id,m.currency]);
+    const grant=swBoundGrant(m,{play_id:sessions[m.user_id+m.game_id],game_id:m.game_id,state:'active',expires:9999999999999},
+     rows[0]?.play_session_id,rows.length>1);
+    assertCreditGrant(grant,m.user_id,m);
+   }
+   if(pause&&!m){const wait=pause;pause=null;await wait();}
+   return handler.handle(req);
+  }},{env,pool,movementPool:writes,movementQueue:createCallbackQueue()});
+  inbox=await createCreditInbox({pool,application:app,env,automatic:false});
+  const deliver=providerDelivery({...app,creditInbox:inbox},env);
+  async function send(user,game,round,type,amount,extra={},strict=false){
+   const id=[user,game,round,type].join('-');
+   const raw=JSON.stringify(strict?{action:type,userId:player(user),currency:'ETB',amount,gameId:game,roundId:round,transactionId:id,...extra}:
+    {type,player_id:player(user),currency:'ETB',amount,game_id:game,round_id:round,transaction_id:id,...extra});
+   const ts=String(Math.floor(Date.now()/1000));
+   const req=new Request('https://fixture.invalid'+(strict?'/api/wallet/callback/'+type:'/api/csa/wallet'),
+    {method:'POST',body:raw,headers:{'content-type':'application/json','x-csa-key-id':env.CSA_KEY_ID,'x-csa-timestamp':ts,
+     'x-csa-signature':createHmac('sha256',env.CSA_SECRET).update(ts+'.'+raw).digest('hex')}});
+   return (await deliver(req)).json();
+  }
+  await t.test('one deposit, first win, losing round, paid withdrawal and later win on another title',async()=>{
+   assert.equal((await send('a','A','1','debit',100)).balance,900);
+   assert.equal((await send('a','A','1','credit',300)).balance,1200);
+   assert.equal((await send('a','A','2','debit',100)).balance,1100);
+   assert.equal((await send('a','A','2','credit',0)).balance,1100);
+   await pool.query(SQL.transfer,['a','agent',900,'cash-out','agent_withdrawal','agent']);
+   assert.equal((await send('a','B','1','debit',200,{},true)).balance,0);
+   await pool.query("UPDATE sw_csa.play_sessions SET state='ended' WHERE id=$1",[sessions.aB]);
+   const late=()=>send('a','B','1','credit',400,{},true);
+   for(const result of await Promise.all([late(),late()]))assert.deepEqual(result,{status:'OK',balance:400,roundId:'1',winAmount:400});
+   assert.equal((await send('b','B','1','credit',400)).status,'ERROR');
+   assert.equal((await send('b','B','1','debit',1100)).status,'INSUFFICIENT_FUNDS');
+   assert.equal((await send('b','B','1','credit',400)).status,'ERROR');
+  });
+  await t.test('a win arriving during its own debit waits for commit, then credits once',async()=>{
+   const entered=Promise.withResolvers(),resume=Promise.withResolvers();
+   pause=()=>{entered.resolve();return resume.promise;};
+   const debit=send('b','A','3','debit',100);
+   await entered.promise;
+   const credit=send('b','A','3','credit',200);
+   const timer=setTimeout(resume.resolve,150);
+   try{
+    assert.deepEqual(await credit,{status:'OK',balance:1100});
+    assert.equal((await send('b','A','3','credit',200)).balance,1100);
+   }finally{clearTimeout(timer);resume.resolve();await debit;}
+  });
+  await t.test('signed bonus accepts the exact active session only',async()=>{
+   const bonus=id=>send('a','A','bonus','credit',50,{session_id:id,reason:'bonus'});
+   assert.equal((await bonus(sessions.bA)).status,'ERROR');
+   assert.equal((await bonus(sessions.aB)).status,'ERROR');
+   assert.equal((await send('a','B','bonus','credit',50,{session_id:sessions.aB,reason:'bonus'})).status,'ERROR');
+   assert.deepEqual(await bonus(sessions.aA),{status:'OK',balance:450});
+  });
+  await t.test('a concurrent refused stake cannot authorize a win, even with a session',async()=>{
+   const entered=Promise.withResolvers(),resume=Promise.withResolvers();
+   pause=()=>{entered.resolve();return resume.promise;};
+   const debit=send('b','B','4','debit',9999,{},true);
+   await entered.promise;
+   const credit=send('b','B','4','credit',100,{},true);
+   const timer=setTimeout(resume.resolve,1000);
+   try{
+    // A different player with the same round and game cannot share the pending stake.
+    assert.equal((await send('a','B','4','credit',100)).status,'ERROR');
+    assert.equal((await send('b','A','4','credit',100,{session_id:sessions.bA})).status,'ERROR');
+   }finally{clearTimeout(timer);resume.resolve();}
+   assert.equal((await debit).status,'INSUFFICIENT_FUNDS');
+   assert.equal((await credit).status,'ERROR');
+  });
+  await t.test('a second deposit does not gate payouts, reporting distinguishes it from the first',async()=>{
+   await pool.query(SQL.transfer,['agent','b',100,'second-deposit','agent_transfer','agent']);
+   assert.equal((await send('b','B','5','debit',100)).balance,1100);
+   assert.equal((await send('b','B','5','credit',600)).balance,1700);
+   assert.deepEqual(await payoutCoverage(pool,env.CSA_KEY_ID),
+    {postings:5,games:2,after_one_deposit:4,after_withdrawal:2,repeat_players_after_one:1});
+  });
+  // Optional offline sweep over a JSON array of public catalogue IDs.
+  // All signed results come from the fixture. No game is opened remotely.
+  if(process.env.SW_QA_GAME_IDS)await t.test('a loss and a payout for every supplied game ID',async()=>{
+   const ids=JSON.parse(await readFile(process.env.SW_QA_GAME_IDS,'utf8'));
+   assert(ids.length>0&&ids.every(id=>typeof id==='string'&&id.length>0&&id.length<=128));
+   assert.equal(new Set(ids).size,ids.length);
+   await pool.query(`CREATE UNIQUE INDEX fixture_title ON sw_csa.play_sessions(player_id,user_id,game_id);
+    CREATE INDEX fixture_round ON sw_csa.transactions(account_id,player_id,game_id,round_id);
+    CREATE INDEX fixture_reverse ON sw_csa.transactions(account_id,original_transaction_id) WHERE rollback;`);
+   const grants=await pool.query(`INSERT INTO sw_csa.play_sessions
+    SELECT gen_random_uuid(),$1,'a',$2,NULL,'ETB',game,9999999999999,'active',NULL
+    FROM unnest($3::text[]) AS game RETURNING id,game_id`,[env.CSA_KEY_ID,player('a'),ids]);
+   for(const row of grants.rows)sessions['a'+row.game_id]=row.id;
+   for(let i=0;i<ids.length;i+=8){
+    await Promise.all(ids.slice(i,i+8).map(async game=>{
+     for(const [round,amount] of [['loss',0],['win',2]]){
+      assert.equal((await send('a',game,round,'debit',1)).status,'OK',game);
+      assert.equal((await send('a',game,round,'credit',amount)).status,'OK',game);
+     }
+    }));
+   }
+   const result=await pool.query(`SELECT count(DISTINCT game_id)::int AS paid FROM sw_csa.transactions
+    WHERE round_id='win' AND movement_type='credit' AND result_status='OK' AND amount_minor=2`);
+   assert.equal(result.rows[0].paid,ids.length);
+   assert.equal((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='a'")).rows[0].balance,'450');
+   t.diagnostic(ids.length+' game IDs with simulated results');
+  });
+  const legs=await pool.query('SELECT transfer_id FROM sw_rebuild.ledger GROUP BY transfer_id HAVING sum(delta)<>0 OR count(*)<>2');
+  assert.equal(legs.rowCount,0);
+ }finally{
+  await inbox?.close();await pool.end();await writes.end();await root.query('DROP DATABASE '+db);await root.end();
+ }
+});
