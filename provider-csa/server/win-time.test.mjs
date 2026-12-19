@@ -182,5 +182,95 @@ test('Win Time is independent of provider results and survives concurrent delive
    const d=await details();assert.equal(d.entrants,1025);assert.equal(d.winners,0);assert.equal(d.state,'complete');
    assert.equal((await call()).data.reserve,'58000');
   });
+  const next=()=>Math.ceil(at/60000)*60000+120000;
+  const series={...repeat,key:randomUUID(),start:next(),operation:'series',minutes:0,mixed:true,threshold:200,prize:15000,budget:10000000};
+  const report=async()=> (await call()).data.rows.find(d=>d.campaign===series.key);
+  const stop=()=>call({operation:'stop',key:series.key,confirm:true});
+  const runSeries=(fn)=>atomic((c,a,n)=>scanRounds(c,a,n,fn));
+  await pool.query("UPDATE sw_rebuild.wallets SET balance=30000000 WHERE id='house'");
+  await t.test('continuous mixed plans require owner approval, valid tiers and a payable cap',async()=>{
+   assert.equal((await call(series,'b')).status,403);
+   for(const patch of [{threshold:0},{threshold:0.5},{threshold:undefined},{mixed:false},{prize:500000},{budget:2500001},{budget:25000,threshold:null},{minutes:-1},{oneIn:1},{recipient:'1'},{confirm:false}]){
+    assert.equal((await call({...series,...patch})).status,400);
+   }
+   const temp=randomUUID();
+   assert.equal((await call({...series,key:temp,budget:20000000})).status,200);
+   assert.equal((await call({operation:'cancel',key:temp,confirm:true})).status,200);
+   const pair=await Promise.all([call(series),call(series)]);
+   assert(pair.every(r=>r.status===200));assert.equal(pair.filter(r=>r.data.replayed).length,1);
+   assert.equal((await call({...series,threshold:null})).status,409);
+   assert.equal((await call({...repeat,key:randomUUID(),start:next()})).status,409);
+   assert.equal((await stop()).status,409);
+   assert.equal((await report()).ends,null);
+  });
+  await t.test('twenty consecutive eligible rounds can win independently, a miss stays a miss, higher tiers require a qualifying stake',async()=>{
+   for(let i=0;i<24;i++)await bet('s'+i,i<20?'1':'3','g'+(i%3),String(i),series.start-begin+i);
+   await pool.query("UPDATE sw_csa.transactions SET amount_minor=200 WHERE transaction_id IN ('s22','s23'); UPDATE sw_rebuild.transfers SET amount=200 WHERE id IN ('s22','s23')");
+   at=series.start+10000;
+   let count=0;
+   const pick=n=>{
+    if(n===10)return count++===20?1:0;
+    if(count<=22){assert.equal(n,100);return count===22?99:0}
+    assert.equal(n,102);return count===23?100:101;
+   };
+   await Promise.all([runSeries(pick),runSeries(pick)]);
+   const r=await report();
+   assert.equal(count,24);assert.equal(r.winners,23);assert.equal(r.entrants,24);
+   assert.equal(r.allocated,'5300000');assert.equal(r.spent,'0');
+   const amounts=(await pool.query('SELECT award FROM sw_csa.win_series_trial ORDER BY position')).rows.map(r=>Number(r.award));
+   assert.deepEqual(amounts,[...Array(20).fill(15000),0,500000,2000000,2500000]);
+   await pool.query("UPDATE sw_rebuild.wallets SET balance=1000 WHERE id='house'");
+   assert(await atomic(payWinTime));assert.equal((await report()).held,1);
+   await pool.query("UPDATE sw_rebuild.wallets SET balance=30000000 WHERE id='house'; UPDATE sw_csa.win_series_trial SET retry_at=now()");
+   for(let i=0;i<23;i++)assert(await atomic(payWinTime));
+   assert.equal((await report()).spent,'5300000');
+   assert.equal((await call()).data.reserve,'24700000');
+   assert.equal((await report()).state,'scheduled');
+  });
+  await t.test('stop takes effect at the server cutoff, preserves pending credits and excludes later stakes',async()=>{
+   at+=5000;
+   await bet('pre-stop','3','other','24',at-begin-1);await bet('post-stop','3','other','25',at-begin);
+   assert.equal((await call({operation:'stop',key:series.key,confirm:true},'b')).status,403);
+   assert.equal((await stop()).status,200);assert.equal((await stop()).data.replayed,true);
+   at+=8500;await runSeries(()=>0);
+   assert.equal((await report()).entrants,25);
+   await atomic(payWinTime);
+   const d=await report();assert.equal(d.state,'complete');assert.equal(d.stopped,true);assert.equal(d.spent,'5315000');
+  });
+  await t.test('budget-only plan restores a voided award, consumes the exact remaining budget and cannot overpay',async()=>{
+   Object.assign(series,{key:randomUUID(),start:next(),threshold:null,budget:65000});
+   assert.equal((await call(series)).status,200);
+   for(let i=0;i<5;i++)await bet('cap'+i,'2','three','cap'+i,series.start-begin+i);
+   at=series.start+10000;await runSeries(n=>n===10?0:n-1);
+   let r=await report();assert.equal(r.allocated,'65000');assert.equal(r.winners,2);
+   await reverse('capr','2','three','cap0','cap0');await atomic(payWinTime);
+   r=await report();assert.equal(r.allocated,'15000');assert.equal(r.state,'scheduled');
+   await runSeries(()=>0);
+   for(let i=0;i<2;i++)await Promise.all([atomic(payWinTime),atomic(payWinTime)]);
+   r=await report();assert.equal(r.state,'complete');assert.equal(r.spent,'65000');assert.equal(r.paid,2);
+   assert.equal((await pool.query("SELECT transfer_id FROM sw_rebuild.ledger GROUP BY transfer_id HAVING sum(delta)<>0 OR count(*)<>2")).rowCount,0);
+  });
+  await t.test('one hour uses the exclusive end and permits unused funds',async()=>{
+   Object.assign(series,{key:randomUUID(),start:next(),minutes:60,threshold:null,budget:115000});
+   assert.equal((await call(series)).status,200);
+   await bet('last','3','g','hour-last',series.start-begin+3599999);
+   await bet('late','3','g','hour-late',series.start-begin+3600000);
+   at=series.start+3608000;
+   for(let i=0;i<60;i++)await runSeries(()=>0);
+   await atomic(payWinTime);
+   const d=await report();assert.equal(d.entrants,1);assert.equal(d.spent,'15000');assert.equal(d.state,'complete');
+  });
+  await t.test('fixed continuous mode uses a single cap across games and handles concurrent delivery',async()=>{
+   Object.assign(series,{key:randomUUID(),start:next(),minutes:0,mixed:false,threshold:null,prize:7000,budget:14000});
+   assert.equal((await call(series)).status,200);
+   await bet('fixed-1','1','a','1',series.start-begin);
+   await bet('fixed-2','2','b','2',series.start-begin+1);
+   await bet('fixed-3','3','c','3',series.start-begin+2);
+   at=series.start+9000;
+   await Promise.all([runSeries(()=>0),runSeries(()=>0)]);
+   await Promise.all([atomic(payWinTime),atomic(payWinTime)]);
+   await atomic(payWinTime);
+   const d=await report();assert.equal(d.entrants,2);assert.equal(d.spent,'14000');assert.equal(d.state,'complete');
+  });
  }finally{await pool.end();await admin.query('DROP DATABASE '+db);await admin.end()}
 });

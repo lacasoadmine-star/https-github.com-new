@@ -1,4 +1,4 @@
-import {roundSchema,scanRounds,payRound,prepareRoundIndexes} from './win-rounds.mjs';
+import {payableMix,roundSchema,scanRounds,payRound,prepareRoundIndexes} from './win-rounds.mjs';
 // Owner-funded promotions use their own records. Never write provider outcomes.
 import {randomInt,createHash} from 'node:crypto';
 const fail=(code,status=400)=>{throw Object.assign(new Error(code),{code,status})};
@@ -36,18 +36,43 @@ export async function winTimeRequest(c,actor,account,body,now){
  if(body===undefined){
   const rows=(await c.query(`SELECT * FROM (
    SELECT campaign,1 AS sequence,starts,ends,prize,budget,floor_minor,state,entrants,winners,paid,one_in,through_ms,
-   (SELECT count(*)::int FROM sw_csa.win_round_trial t WHERE t.account=d.account AND t.campaign=d.campaign AND t.roll=0 AND NOT t.voided AND t.hold IS NOT NULL AND t.transfer_id IS NULL) held
+   (SELECT count(*)::int FROM sw_csa.win_series_trial t WHERE t.account=d.account AND t.campaign=d.campaign
+    AND t.roll=0 AND NOT t.voided AND t.hold IS NOT NULL AND t.transfer_id IS NULL) held,
+   mixed,threshold,allocated,spent,stopped
+   FROM sw_csa.win_series_plan d WHERE account=$1 AND owner_id=$2
+   UNION ALL
+   SELECT campaign,1 AS sequence,starts,ends,prize,budget,floor_minor,state,entrants,winners,paid,one_in,through_ms,
+   (SELECT count(*)::int FROM sw_csa.win_round_trial t WHERE t.account=d.account AND t.campaign=d.campaign AND t.roll=0 AND NOT t.voided AND t.hold IS NOT NULL AND t.transfer_id IS NULL) held,NULL,NULL,NULL,NULL,NULL
    FROM sw_csa.win_round_plan d WHERE account=$1 AND owner_id=$2
    UNION ALL
    SELECT campaign,sequence,starts,ends,prize,budget,floor_minor,state,entrants,winners,paid,NULL,NULL,
-   (SELECT count(*)::int FROM sw_csa.win_time_awards_v1 a WHERE a.account=d.account AND a.campaign=d.campaign AND a.sequence=d.sequence AND a.hold IS NOT NULL AND a.transfer_id IS NULL) held
+   (SELECT count(*)::int FROM sw_csa.win_time_awards_v1 a WHERE a.account=d.account AND a.campaign=d.campaign AND a.sequence=d.sequence AND a.hold IS NOT NULL AND a.transfer_id IS NULL) held,NULL,NULL,NULL,NULL,NULL
    FROM sw_csa.win_time_v1 d WHERE account=$1 AND owner_id=$2
    ) combined ORDER BY (state IN ('scheduled','drawn')) DESC,starts DESC LIMIT 24`,scope)).rows;
+  for(const r of rows)for(const key of ['entrants','winners','paid'])if(r[key]!=null)r[key]=Number(r[key]);
   return {currency:'ETB',owner:actor.id,at:now(),reserve:String(await readFunds(c)),rows};
  }
  if(!body||typeof body.key!=='string'||!uuid.test(body.key)||body.confirm!==true)fail('CONFIRM_REQUIRED');
  await c.query("SELECT pg_advisory_xact_lock(hashtextextended('sw:win-time:'||$1,0))",[account]);
  const id=body.key,when=now();
+ if(body.operation==='stop'||body.operation==='cancel'){
+  const series=(await c.query('SELECT starts,ends,stopped,state FROM sw_csa.win_series_plan WHERE account=$1 AND owner_id=$2 AND campaign=$3 FOR UPDATE',[...scope,id])).rows[0];
+  if(series){
+   const stop=body.operation==='stop',at=now();
+   if(stop?series.stopped:series.state==='cancelled')return {ok:true,replayed:true};
+   if(stop){
+    if(!['scheduled','drawn'].includes(series.state)||at<=Number(series.starts)||(series.ends!=null&&at>=Number(series.ends)))fail('NOT_RUNNING',409);
+    // Preserve every already eligible round. Scanners finish the tail after the normal settlement delay.
+    await c.query("UPDATE sw_csa.win_series_plan SET ends=$4,stopped=true WHERE account=$1 AND owner_id=$2 AND campaign=$3",[...scope,id,at]);
+   }else{
+    if(series.state!=='scheduled'||at>=Number(series.starts))fail('ALREADY_STARTED',409);
+    await c.query("UPDATE sw_csa.win_series_plan SET state='cancelled' WHERE account=$1 AND owner_id=$2 AND campaign=$3",[...scope,id]);
+   }
+   await audit(c,actor.id,stop?'win_series_stopped':'win_series_cancelled',{id,at});
+   return {ok:true};
+  }
+  if(body.operation==='stop')fail('NOT_RUNNING',409);
+ }
  if(body.operation==='cancel'){
   const plan=(await c.query('SELECT starts,state FROM sw_csa.win_round_plan WHERE account=$1 AND owner_id=$2 AND campaign=$3 FOR UPDATE',[...scope,id])).rows[0];
   if(plan){
@@ -66,17 +91,29 @@ export async function winTimeRequest(c,actor,account,body,now){
   return {ok:true};
  }
  const {start,minutes,rounds,prize,budget,floor,oneIn}=body;
- const perRound=body.operation==='rounds';
+ const series=body.operation==='series',perRound=series||body.operation==='rounds';
+ const {mixed,threshold}=body;
+ if(series){
+  if(typeof mixed!=='boolean'||(threshold!==null&&(!mixed||!Number.isSafeInteger(threshold)||threshold<1||budget<2500000)))fail('INVALID_PLAN');
+  if(mixed&&(prize!==15000||!payableMix(budget)))fail('INVALID_PLAN');
+ }
  if(perRound&&(rounds!==1||!Number.isInteger(oneIn)||oneIn<2||oneIn>1000000))fail('INVALID_PLAN');
- if((!perRound&&body.operation!=='schedule')||Object.keys(body).some(k=>!(perRound&&k==='oneIn')&&!['key','operation','confirm','start','minutes','rounds','prize','budget','floor'].includes(k))||
- ![start,minutes,rounds,prize,budget,floor].every(Number.isSafeInteger)||start%60000||minutes<1||minutes>1440||
- rounds<1||rounds>12||prize<7000||prize>500000||budget<prize||budget%prize||floor<1||!Number.isSafeInteger(budget*rounds+floor))fail('INVALID_PLAN');
- const fingerprint=createHash('sha256').update(JSON.stringify([actor.id,start,minutes,rounds,prize,budget,floor,...(perRound?[oneIn]:[])])).digest('hex');
- const prior=(await c.query("SELECT fingerprint FROM sw_csa.win_time_v1 WHERE account=$1 AND campaign=$2 UNION ALL SELECT fingerprint FROM sw_csa.win_round_plan WHERE account=$1 AND campaign=$2 LIMIT 1",[account,id])).rows[0];
+ if((!perRound&&body.operation!=='schedule')||Object.keys(body).some(k=>!(series&&['mixed','threshold'].includes(k))&&!(perRound&&k==='oneIn')&&!['key','operation','confirm','start','minutes','rounds','prize','budget','floor'].includes(k))||
+ ![start,minutes,rounds,prize,budget,floor].every(Number.isSafeInteger)||start%60000||minutes<(series?0:1)||minutes>1440||
+ rounds<1||rounds>12||prize<7000||prize>500000||budget<prize||(!(series&&mixed)&&budget%prize)||floor<1||!Number.isSafeInteger(budget*rounds+floor))fail('INVALID_PLAN');
+ const fingerprint=createHash('sha256').update(JSON.stringify([actor.id,start,minutes,rounds,prize,budget,floor,...(perRound?[oneIn]:[]),...(series?['series',mixed,threshold]:[])])).digest('hex');
+ const prior=(await c.query("SELECT fingerprint FROM sw_csa.win_time_v1 WHERE account=$1 AND campaign=$2 UNION ALL SELECT fingerprint FROM sw_csa.win_round_plan WHERE account=$1 AND campaign=$2 UNION ALL SELECT fingerprint FROM sw_csa.win_series_plan WHERE account=$1 AND campaign=$2 LIMIT 1",[account,id])).rows[0];
  if(prior){if(prior.fingerprint!==fingerprint)fail('REQUEST_KEY_CONFLICT',409);return {ok:true,replayed:true}}
  if(start<when+60000||start>when+30*86400000)fail('INVALID_START');
- if((await c.query("SELECT 1 FROM sw_csa.win_time_v1 WHERE account=$1 AND state IN ('scheduled','drawn') UNION ALL SELECT 1 FROM sw_csa.win_round_plan WHERE account=$1 AND state IN ('scheduled','drawn') LIMIT 1",[account])).rowCount)fail('PLAN_IN_PROGRESS',409);
+ if((await c.query("SELECT 1 FROM sw_csa.win_time_v1 WHERE account=$1 AND state IN ('scheduled','drawn') UNION ALL SELECT 1 FROM sw_csa.win_round_plan WHERE account=$1 AND state IN ('scheduled','drawn') UNION ALL SELECT 1 FROM sw_csa.win_series_plan WHERE account=$1 AND state IN ('scheduled','drawn') LIMIT 1",[account])).rowCount)fail('PLAN_IN_PROGRESS',409);
  if(await readFunds(c)<BigInt(budget*rounds+floor))fail('RESERVE_TOO_LOW',409);
+ if(series){
+  const ends=minutes===0?null:start+minutes*60000;
+  await c.query(`INSERT INTO sw_csa.win_series_plan(account,campaign,owner_id,starts,ends,prize,budget,floor_minor,fingerprint,one_in,through_ms,mixed,threshold)
+   VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$4,$11,$12)`,[account,id,actor.id,start,ends,prize,budget,floor,fingerprint,oneIn,mixed,threshold]);
+  await audit(c,actor.id,'win_series_scheduled',{id,start,ends,oneIn,mixed,threshold,minPrize:prize,budget,floor});
+  return {ok:true};
+ }
  if(perRound){
   await c.query(`INSERT INTO sw_csa.win_round_plan(account,campaign,owner_id,starts,ends,prize,budget,floor_minor,fingerprint,one_in,through_ms)
    VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$4)`,[account,id,actor.id,start,start+minutes*60000,prize,budget,floor,fingerprint,oneIn]);
