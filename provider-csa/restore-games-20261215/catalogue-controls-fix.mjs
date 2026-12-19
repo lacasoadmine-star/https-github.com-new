@@ -11,20 +11,55 @@ export function dashboardOnePlay(source) {
   return source.replace(heroPlay, () => heroDetails);
 }
 
-// The real launch still runs through the native Play form. Restore the existing
-// post-login intent for a known guest before initiating a launch request.
-function waitForPlayerLogin() {
+function cataloguePlay() {
   let openingLogin = false;
-  window.addEventListener('pageshow', () => { openingLogin = false; });
+  let submitting = new WeakSet();
+
+  function busy(button, waiting) {
+    if (!button) return;
+    button.disabled = waiting;
+    if (waiting) button.setAttribute('aria-busy', 'true');
+    else button.removeAttribute('aria-busy');
+  }
+
+  async function openGame(form, button, path) {
+    submitting.add(form);
+    busy(button, true);
+    try {
+      const { beginPlay } = await import('/csa-assets-r3/preferences.mjs?v=games-touch-20261219-r1');
+      if (await beginPlay(path, form) === false) {
+        submitting.delete(form);
+        busy(button, false);
+      }
+    } catch (error) {
+      submitting.delete(form);
+      if (!form.isConnected) return;
+      const status = document.createElement('p');
+      status.className = 'sw-launch-status';
+      status.setAttribute('role', 'alert');
+      status.textContent = error?.gateway ? 'The game studio did not respond.' : 'This game could not open.';
+      form.replaceWith(status);
+    }
+  }
+
+  window.addEventListener('pageshow', event => {
+    openingLogin = false;
+    if (event.persisted) submitting = new WeakSet();
+  });
   document.addEventListener('submit', event => {
     const form = event.target;
-    if (event.defaultPrevented || !form?.matches?.('form.sw-launch-form') ||
-      !document.querySelector('.player-header button.login-button')) return;
+    if (event.defaultPrevented || !form?.matches?.('form.sw-launch-form')) return;
 
     const target = new URL(form.action);
     if (target.origin !== location.origin || target.search || target.hash ||
       !/^\/games\/csa_[a-z0-9_-]{1,64}$/.test(target.pathname) ||
       form.querySelector('input[name=mode]')?.value !== 'real') return;
+    const button = event.submitter || form.querySelector('button[type=submit]');
+    if (!document.querySelector('.player-header button.login-button')) {
+      event.preventDefault();
+      if (!submitting.has(form)) void openGame(form, button, target.pathname);
+      return;
+    }
     if (openingLogin) {
       event.preventDefault();
       return;
@@ -37,11 +72,7 @@ function waitForPlayerLogin() {
     }
     event.preventDefault();
     openingLogin = true;
-    const button = event.submitter || form.querySelector('button[type=submit]');
-    if (button) {
-      button.disabled = true;
-      button.setAttribute('aria-busy', 'true');
-    }
+    busy(button, true);
     const login = new URL('/', location.origin);
     login.searchParams.set('view', 'games');
     login.searchParams.set('return_to', target.pathname);
@@ -56,9 +87,11 @@ const css = [
   '#zplay-game-detail-sheet .sw-launch-form button[aria-busy=true]::after{content:"Opening game…";font-size:14px}',
   '#zplay-live-catalog .csa-winner-amount{font-variant-numeric:tabular-nums}',
   '#zplay-live-catalog.csa-r3 .csa-winner-heading .sw-motion{background:transparent}',
-  '#zplay-live-catalog.csa-r3 .csa-winner-heading .csa-winner-description[hidden]{display:none}',
   '.sw-panel .sw-board .sw-periods{grid-template-columns:repeat(2,minmax(0,1fr))}',
   '.sw-panel .sw-board .sw-winner-tools:has(button[hidden]){display:none}',
+  '.sw-launch-status{margin:0;padding:12px;color:#e1ebf4;font-size:14px;text-align:center}',
+  'html[data-sw-dashboard] #zplay-game-detail-sheet[open] .sw-launch-form>.restored-sheet-play{height:46px!important;min-height:46px!important;touch-action:manipulation}',
+  '@media(max-width:699px) and (prefers-reduced-motion:no-preference){html[data-sw-dashboard] #zplay-game-detail-sheet[open][data-catalog-release]{animation-duration:160ms!important}}',
 ].join('\n');
 
 export function cataloguePageControls(source, encode = value => value) {
@@ -66,7 +99,7 @@ export function cataloguePageControls(source, encode = value => value) {
   const label = "header.before(block('div','sw-notice','<span class=\"sw-notice-copy\">'+svg('news')+'<span>5% daily cashback</span></span>'));";
   source = replaceOne(source, encode(notice), encode(label));
   const marker = '  const smsField=';
-  const hook = '  style.textContent+=' + JSON.stringify(css) + ';\n  (' + waitForPlayerLogin.toString() + ')();\n';
+  const hook = '  style.textContent+=' + JSON.stringify(css) + ';\n  (' + cataloguePlay.toString() + ')();\n';
   return replaceOne(source, marker, encode(hook) + marker);
 }
 
@@ -142,6 +175,8 @@ export function updateWinnerPeriods(modules) {
 
 export function updateStagedCatalogueControls(modules) {
   const oldCss = css.split('\n').slice(0, 5).join('\n');
-  const worker = replaceOne(modules['worker.mjs'], encodeJs(JSON.stringify(oldCss)), encodeJs(JSON.stringify(css)));
+  let worker = replaceOne(modules['worker.mjs'], encodeJs(JSON.stringify(oldCss)), encodeJs(JSON.stringify(css)));
+  worker = replaceSection(worker, '  (function waitForPlayerLogin() {', '  const smsField=',
+    () => encodeJs('  (' + cataloguePlay.toString() + ')();\n'), encodeJs);
   return updateWinnerPeriods({ ...modules, 'worker.mjs': worker });
 }
