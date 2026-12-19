@@ -36,3 +36,11 @@ Use `edgeWinners(edge53['worker.mjs'], readFileSync('live-results.mjs', 'utf8'))
 The shared public feed serves up to ten settled ETB payouts including returned stakes. Monthly, Daily and All time rank rounds by amount. Live requests today's recent payouts every 15 seconds while visible. Repeated masked IDs are possible. The separate native tournament screen keeps its own scoring and sign-in. The daily photo fallback is retired. Promotions links directly to the current Telegram edition.
 
 On Home and Games, test swiping versus tapping, Share, both periods, View all and returning from game details. Open `/?view=winners` and `/?view=promotions`. Verify a cached period switch clears any open row. Confirm a Play Now tap gives one request for the chosen game using an intercepted launch in an isolated browser. The script must never replay a wager.
+
+## Confirmed credits and public lobby recovery
+
+Run `confirmedRounds(modules)` from `confirmed-rounds.mjs` on the provider version 205 export. Only worker.mjs, wallet-delivery.mjs, assets.mjs and dashboard-patch.mjs change. Run `SUPERWIN_PROVIDER_FIXTURE=/path/to/built/modules node --test provider-csa/guest-play-entry-20261212/confirmed-rounds.test.mjs` with the source-only module directory and offline test transport.
+
+A verified positive CSA credit keeps its existing wallet request alive through the Worker's waitUntil mechanism. The two exact credit aliases also keep their original request to the strict server verifier. Lifetime extension is bounded by the platform. Only the real wallet response can acknowledge an award. No credit retries, ledger changes or payout adjustments are added. Keep the provider's original round results, authentication checks and duplicate receipt protections. The separate local model's theoretical return is 96%. This number does not describe the configured math for external games.
+
+Only anonymous dashboard catalogue reads get a 12-second recovery deadline, including body decoding. Check a second mount during the first read, a frozen response, hidden-tab failure and resume, search while the original response is pending, and opening Play from a card. The full catalogue page should require no hidden launch forms.
