@@ -1,3 +1,4 @@
+import {startWinTime} from './win-time.mjs';
 import {createCreditInbox,settlementSnapshot} from './credit-inbox.mjs';
 import {auditCash} from './cash-audit.mjs';
 import {auditRoundScope} from './callback-scope.mjs';
@@ -146,6 +147,9 @@ const server=createWalletExpressServer({...callbacks,creditInbox});
 setTimeout(()=>void settlementSnapshot(createPool,process.env.CSA_KEY_ID),27000).unref();
 setTimeout(()=>void auditCash(operationsPool,process.env.CSA_KEY_ID),37000).unref();
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
+const winTimePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,application_name:'sw_win_time',connectionTimeoutMillis:2500,idleTimeoutMillis:30000});
+winTimePool.on('error',()=>console.warn('sw_win_time_idle'));
+const stopWinTime=startWinTime(winTimePool,process.env.CSA_KEY_ID);
 const cashbackAudit=setTimeout(async()=>{
  const evidence=await readCashbackReadiness(fundingPool);
  console.info(JSON.stringify({event:'cashback_settlement_readiness',available:Boolean(evidence),...evidence}));
@@ -157,7 +161,7 @@ setTimeout(()=>void checkReports(operationsPool,process.env),15000).unref();
 void prepareMultiGameIndex(createPool);
 setTimeout(()=>void preparePaidRounds(createPool),3000).unref();
 setTimeout(()=>void auditRoundScope(createPool,process.env.CSA_KEY_ID),22000).unref();
-process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
+process.on('SIGTERM',()=>{stopWinTime();clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
  void creditInbox.close().finally(()=>inboxPool.end());
  for(const pool of [winnersPool,operationsPool,reportPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,stakeLeasePool,...playPools])void pool.end();

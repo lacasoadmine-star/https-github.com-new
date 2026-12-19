@@ -4,7 +4,7 @@ export const CASHBACK_KINDS = ['cashback', 'daily_cashback', 'cashback_bonus', '
 const paymentKinds = [
   'agent_transfer', 'agent_withdrawal', 'agent_cash_withdrawal', 'telebirr_deposit',
   'cbebirr_deposit', 'deposit', 'withdrawal', 'withdrawal_refund', 'withdrawal_reversal',
-  ...CASHBACK_KINDS
+  'win_time_bonus', ...CASHBACK_KINDS
 ];
 
 export function createWalletActivity({pool, now = Date.now}) {

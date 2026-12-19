@@ -1,3 +1,4 @@
+import {winTimeRequest} from './win-time.mjs';
 import {dailyCashback,readOperations,writeOperation,sendPost} from './owner-operations.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {readBody} from './contract.mjs';
@@ -20,6 +21,11 @@ export function createControlCenter({pool,reportPool=pool,operationsPool,env=pro
   c=await (request.method==='GET'?reportPool:pool).connect();await c.query(body?'BEGIN':'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='5000ms'; SET LOCAL lock_timeout='1500ms'");
   const users=(await c.query(`SELECT u.id,u.role,u.status,u.public_id::text,u.username,${tier} tier FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id WHERE s.token=ANY($1::text[]) AND s.expires>$2${body?' FOR SHARE OF s,u':''}`,[[token,hash(token)],now()])).rows;
   if(users.length!==1)fail('LOGIN_REQUIRED',401);const actor=users[0],owner=actor.role==='owner';if(actor.status!=='active'||!['owner','agent'].includes(actor.role))fail('MANAGEMENT_ACCESS_REQUIRED',403);
+  if(url.searchParams.get('section')==='win-time'){
+   if(url.searchParams.size!==1)fail('INVALID_FILTER');
+   const result=await winTimeRequest(c,actor,env.CSA_KEY_ID,body,now);
+   await c.query('COMMIT');return json(result);
+  }
   if(url.searchParams.get('section')==='team-earnings'){
    if(request.method!=='GET')fail('METHOD_NOT_ALLOWED',405);
    if(url.searchParams.size!==1)fail('INVALID_FILTER');
