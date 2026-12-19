@@ -10,6 +10,7 @@ test('winner reads require a fresh path-bound proof and accept no mutation or ar
 test('day and month start follow the GMT+3 dates shown in the recordings',()=>{
  assert.equal(periodStart('day',Date.parse('2026-12-02T22:00:00Z')).toISOString(),'2026-12-02T21:00:00.000Z');
  assert.equal(periodStart('month',Date.parse('2026-11-30T22:00:00Z')).toISOString(),'2026-11-30T21:00:00.000Z');
+ assert.equal(periodStart('week',Date.parse('2027-01-01T21:00:00Z')).toISOString(),'2026-12-26T21:00:00.000Z');
 });
 test('settled payouts on actual disposable PostgreSQL exclude reversals, other accounts and non-game credit',async()=>{
  const admin=new pg.Pool({connectionString:'postgres://postgres:csa-local-test-only@127.0.0.1:55432/postgres',max:1});
@@ -73,6 +74,33 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   clock+=90000;assert.equal(monthly.read('biggest'),null);
   clock=Date.parse('2026-12-31T20:59:59Z');await monthly.refresh();
   clock+=1000;assert.equal(monthly.read('recent'),null);
+  // Include the first second of seven local dates. Count users separately
+  // and combine split receipts only within the period. Ignore reversed wins.
+  const boundary=+periodStart('week',now);
+  for(const when of [boundary-1,boundary])await credit({game:'A',round:'edge',amount:54000,when:new Date(when).toISOString()});
+  await credit({game:'A',round:'edge',amount:12000,user:'second',when:new Date(now-500000).toISOString()});
+  const board=async query=>{
+   const r=await handle(request(query));
+   assert.equal(r.status,200);
+   const body=await r.json();
+   assert.doesNotMatch(JSON.stringify(body),/round_id|user_id|transfer_id|public_id|transaction_id|33641112|72438901/);
+   return body;
+  };
+  const weekly=await board('?period=week');
+  assert.deepEqual(weekly.winners.map(w=>w.amount_minor),[999999,60000,54000,50000,25000,23000,13000,12000,8000]);
+  const countBefore=connects;
+  const [seven,all]=await Promise.all(['week','all'].map(p=>board('?period='+p+'&order=games')));
+  assert.equal(connects,countBefore+1);
+  for(const g of [seven,all]){
+   assert.equal(g.order,'games');
+   assert.deepEqual(g.winners.map(w=>[w.game_id,w.paid_rounds]),[['69562',3],['A',3],['B',1],['C',1],['E',1]]);
+   assert.equal(g.winners[1].last_paid_at,new Date(now-500000).toISOString());
+  }
+  assert.equal(seven.winners[1].amount_minor,54000);
+  assert.equal(all.winners[1].amount_minor,108000);
+  for(const query of ['?period=day&order=games','?period=week&order=recent','?period=week&order=games&order=biggest']){
+   assert.equal((await handle(request(query))).status,404);
+  }
   // Disjoint newest and biggest groups. Verify split wins, a later removed
   // part, and the full-query fallback when a boundary tie remains possible.
   const compareViews=async expectedQueries=>{

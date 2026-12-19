@@ -4,7 +4,10 @@ export const WINNERS_PATH='/api/csa/winners';
 export function winnersProof(secret,timestamp,path){return createHmac('sha256',secret).update('superwin-public-winners-v1\n'+timestamp+'\nGET\n'+path).digest('hex');}
 export function periodStart(period,now){
  if(period==='all')return new Date(0);
- const date=new Date(now+3*3600000);date.setUTCHours(0,0,0,0);if(period==='month')date.setUTCDate(1);return new Date(date.getTime()-3*3600000);
+ const date=new Date(now+3*3600000);date.setUTCHours(0,0,0,0);
+ if(period==='month')date.setUTCDate(1);
+ if(period==='week')date.setUTCDate(date.getUTCDate()-6);
+ return new Date(date.getTime()-3*3600000);
 }
 // A debit reversal can undo a credit. A credit reversal refunds a wager.
 // Match an explicit receipt before considering the older round-only format.
@@ -68,6 +71,25 @@ async function lifetimeLeaders(client,args){
 // Produce both period views from one read-only snapshot. Large histories
 // can take longer than the public request budget. Keep them off wallet pools.
 const verifiedRounds=WINNERS_SQL.slice(0,WINNERS_SQL.lastIndexOf(' ORDER BY '));
+// Share the full verification across both game rankings. Filter the weekly
+// amount before summing split credits. Each eligible user/game/round is
+// counted once, even if amounts tie or two public masks look identical.
+const withWeek=verifiedRounds.replace('sum(c.amount_minor)::text AS amount_minor',
+ 'sum(c.amount_minor) FILTER (WHERE c.created_at >= $4) AS week_minor, sum(c.amount_minor) AS amount_minor');
+const byGame=(period,column)=>`(SELECT '${period}' AS period, leaders.* FROM (
+ SELECT DISTINCT ON (game_id) game_id,public_id,played_at,${column} AS amount_minor,
+        count(*) OVER (PARTITION BY game_id) AS paid_rounds,
+        max(played_at) OVER (PARTITION BY game_id) AS last_paid_at
+ FROM verified WHERE ${column}>0
+ ORDER BY game_id,${column} DESC,played_at DESC,public_id,round_id
+) leaders ORDER BY paid_rounds DESC,amount_minor DESC,played_at DESC,game_id LIMIT 10)`;
+// Never rescan the transactions table for every candidate reversal.
+const gamesSQL=`WITH reversals AS MATERIALIZED (
+ SELECT account_id,player_id,user_id,currency,game_id,round_id,original_transaction_id,rollback,result_status,movement_type
+ FROM sw_csa.transactions WHERE account_id=$1 AND currency='ETB' AND movement_type='debit' AND rollback AND result_status='OK'
+), verified AS MATERIALIZED (${withWeek.replace('FROM sw_csa.transactions reversed','FROM reversals reversed')})
+ ${byGame('week','week_minor')} UNION ALL ${byGame('all','amount_minor')}
+ ORDER BY period,paid_rounds DESC,amount_minor DESC,played_at DESC,game_id`;
 const periodRanks=`(SELECT 'biggest' AS view_name,* FROM verified
  ORDER BY amount_minor::numeric DESC,played_at DESC,game_id,public_id,round_id LIMIT 10)
 UNION ALL
@@ -122,15 +144,41 @@ async function periodLeaders(client,args){
  return result;
 }
 
+function publicView(period,order,rows,now){
+ const winners=rows.flatMap(row=>{
+  const amount=Number(row.amount_minor),id=String(row.public_id||''),at=new Date(row.played_at);
+  if(!Number.isSafeInteger(amount)||amount<=0||!/^\d{5,12}$/.test(id)||!Number.isFinite(at.getTime())||typeof row.game_id!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(row.game_id))return[];
+  const item={player:id.slice(0,2)+'****'+id.slice(-3),game_id:row.game_id,amount_minor:amount,played_at:at.toISOString()};
+  if(order==='games'){
+   const count=Number(row.paid_rounds);
+   if(!Number.isSafeInteger(count)||count<1)throw Error('INVALID_PAID_COUNT');
+   item.paid_rounds=count;
+   item.last_paid_at=new Date(row.last_paid_at).toISOString();
+  }
+  return [item];
+ });
+ return{currency:'ETB',period,...order==='biggest'?{}:{order},winners,updated_at:new Date(now).toISOString()};
+}
+export async function readGameRanks(pool,{accountId,now=Date.now()}){
+ const client=await pool.connect();
+ try{
+  await client.query('BEGIN READ ONLY');
+  await client.query("SET LOCAL statement_timeout='25s'; SET LOCAL lock_timeout='750ms'; SET LOCAL max_parallel_workers_per_gather=0; SET LOCAL jit=off; SET LOCAL join_collapse_limit=1; SET LOCAL enable_nestloop=off");
+  const {rows}=await client.query(gamesSQL,[accountId,periodStart('all',now),new Date(now),periodStart('week',now)]);
+  await client.query('COMMIT');
+  return Object.fromEntries(['week','all'].map(period=>[period,publicView(period,'games',rows.filter(r=>r.period===period),now)]));
+ }catch(error){await client.query('ROLLBACK').catch(()=>{});throw error;}finally{client.release();}
+}
 export async function readWinners(pool,{accountId,period,order='biggest',now=Date.now()}){
  const paired=(period==='day'||period==='month')&&order==='both';
  const monthly=paired&&period==='month';
  const client=await pool.connect();
  try{
-  await client.query('BEGIN READ ONLY');await client.query(period==='all'||monthly
+  const historic=period==='week'||period==='all';
+  await client.query('BEGIN READ ONLY');await client.query(historic||monthly
    ? "SET LOCAL statement_timeout='45s'; SET LOCAL lock_timeout='750ms'; SET LOCAL max_parallel_workers_per_gather=0"
    : "SET LOCAL statement_timeout='2000ms'");
-  if(monthly)await client.query("SET LOCAL statement_timeout='20s'");
+  if(monthly||period==='week')await client.query("SET LOCAL statement_timeout='20s'");
   // Keep the canonical Player join ahead of transfer validation; independent
   // amount/recipient estimates otherwise create a repeated full-user loop.
   await client.query('SET LOCAL jit=off; SET LOCAL join_collapse_limit=1');
@@ -140,42 +188,42 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
   ):WINNERS_SQL;
   const args=[accountId,periodStart(period,now),new Date(now)];
   const result=paired?await periodLeaders(client,args)
-    :period==='all'&&order==='biggest'?await lifetimeLeaders(client,args)
+    :historic&&order==='biggest'?await lifetimeLeaders(client,args)
     :await client.query(query,args);
   await client.query('COMMIT');
-  const view=(order,rows)=>{
-   const winners=rows.flatMap(row=>{
-    const amount=Number(row.amount_minor),id=String(row.public_id||''),at=new Date(row.played_at);
-    if(!Number.isSafeInteger(amount)||amount<=0||!/^\d{5,12}$/.test(id)||!Number.isFinite(at.getTime())||typeof row.game_id!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(row.game_id))return[];
-    return[{player:id.slice(0,2)+'****'+id.slice(-3),game_id:row.game_id,amount_minor:amount,played_at:at.toISOString()}];
-   });
-   return{currency:'ETB',period,...order==='recent'?{order}:{},winners,updated_at:new Date(now).toISOString()};
-  };
+  const view=(order,rows)=>publicView(period,order,rows,now);
   if(paired)return Object.fromEntries(['biggest','recent'].map(name=>[name,view(name,result.rows.filter(r=>r.view_name===name))]));
   return view(order,result.rows);
  }catch(error){await client.query('ROLLBACK').catch(()=>{});throw error;}finally{client.release();}
 }
 // All-time ranking uses a single, read-only report connection. Never delay
 // a play or a settlement while a report is being produced.
-export function allTimeReport({pool,accountId,now,log=()=>{}}){
- let value=null,job=null,next=0;
+export function historicReport({pool,accountId,now,log=()=>{},kind='all'}){
+ let value=null,job=null,next=0,slot;
+ const bucket=at=>+periodStart(kind==='all'?'all':'week',at);
+ const prefix=kind==='all'?'sw_all_time':'sw_'+kind;
  function refresh(){
-  if(job || now()<next)return job;
   const started=now();
-  job=readWinners(pool,{accountId,period:'all',now:started}).then(data=>{
-   value=data; next=started+300000;
-   log({event:'sw_all_time_ready',rows:data.winners.length,ms:now()-started});
+  if(job || (slot===bucket(started)&&started<next))return job;
+  slot=bucket(started);
+  const work=kind==='games'?readGameRanks(pool,{accountId,now:started}):readWinners(pool,{accountId,period:kind,now:started});
+  job=work.then(data=>{
+   value=data; next=started+(kind==='week'?100000:300000);
+   log({event:prefix+'_ready',rows:(kind==='games'?data.week:data).winners.length,ms:now()-started});
   },error=>{
    next=now()+120000;
-   log({event:'sw_all_time_delayed',code:/^[A-Z0-9]{5}$/.test(error.code)?error.code:'OTHER'});
+   log({event:prefix+'_delayed',code:/^[A-Z0-9]{5}$/.test(error.code)?error.code:'OTHER'});
   }).finally(()=>{job=null;});
   return job;
  }
- return {refresh,read(){
-  refresh();
-  return value && now()-Date.parse(value.updated_at)<600000 ? value : null;
+ return {refresh,read(period=kind){
+  if(kind==='all')refresh();
+  const data=kind==='games'?value?.[period]:value;
+  const at=now(),updated=Date.parse(data?.updated_at);
+  return data&&at>=updated&&at-updated<600000&&(period==='all'||bucket(updated)===bucket(at))?data:null;
  }};
 }
+export const allTimeReport=historicReport;
 export function monthlyReport({pool,accountId,now,log=()=>{}}){
  let value=null,job=null;
  const bucket=at=>+periodStart('month',at);
@@ -200,6 +248,8 @@ export function createWinnersReader({pool,env=process.env,now=Date.now}){
  const reportPool=live?new pool.constructor({connectionString:env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1500,allowExitOnIdle:true,application_name:'sw_top_readonly'}):pool;
  if(live)reportPool.on('error',()=>console.warn('sw_top_readonly_idle'));
  const report=allTimeReport({pool:reportPool,accountId:env.CSA_KEY_ID,now,log:live?e=>console.info(JSON.stringify(e)):undefined});
+ const extra=kind=>historicReport({kind,pool:reportPool,accountId:env.CSA_KEY_ID,now,log:live?e=>console.info(JSON.stringify(e)):undefined});
+ const week=extra('week'),games=extra('games');
  // Use the existing single background connection. Stagger the heavier
  // lifetime refresh and share a single monthly snapshot across all readers.
  const month=live?monthlyReport({pool:reportPool,accountId:env.CSA_KEY_ID,now,log:e=>console.info(JSON.stringify(e))}):null;
@@ -208,6 +258,9 @@ export function createWinnersReader({pool,env=process.env,now=Date.now}){
    const start=now();
    await report.refresh();
    await month.refresh();
+   // Readers only consume snapshots. No per-request SQL for either ranking.
+   await week.refresh();
+   await games.refresh();
    setTimeout(refresh,Math.max(10000,50000-(now()-start))).unref();
   };
   setTimeout(refresh,1000).unref();
@@ -216,14 +269,17 @@ export function createWinnersReader({pool,env=process.env,now=Date.now}){
  return async request=>{
   const url=new URL(request.url);if(url.pathname!==WINNERS_PATH)return null;
   const period=url.searchParams.get('period')||'month',order=url.searchParams.get('order')||'biggest',timestamp=request.headers.get('x-sw-winners-time')||'',offered=request.headers.get('x-sw-winners-proof')||'',secret=env.CSA_SECRET;
-  if(request.method!=='GET'||!['day','month','all'].includes(period)||(period==='all'&&order!=='biggest')||!['biggest','recent'].includes(order)||
+  const historic=period==='all'||period==='week';
+  if(request.method!=='GET'||!['day','month','week','all'].includes(period)||!(order==='biggest'||order===(historic?'games':'recent'))||
   [...url.searchParams.keys()].some(k=>!['period','order'].includes(k)||url.searchParams.getAll(k).length>1)||!secret||!env.CSA_KEY_ID||!/^\d{10,12}$/.test(timestamp)||Math.abs(now()/1000-Number(timestamp))>30||!/^[a-f0-9]{64}$/.test(offered)||!timingSafeEqual(Buffer.from(winnersProof(secret,timestamp,url.pathname+url.search)),Buffer.from(offered)))return json({error:'NOT_FOUND'},404);
   if(period==='month'&&month){
    const result=month.read(order);
    return result?json(result):json({error:'WINNERS_UNAVAILABLE'},503);
   }
-  if(period==='all'){
-   const result=report.read();
+  if(historic){
+   const source=order==='games'?games:period==='all'?report:week;
+   if(!live&&source!==report)await source.refresh();
+   const result=source.read(period);
    return result?json(result):json({error:'WINNERS_UNAVAILABLE'},503);
   }
   // The two daily tabs share one round verification and one read connection.
