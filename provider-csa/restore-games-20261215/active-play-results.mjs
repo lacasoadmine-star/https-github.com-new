@@ -3,7 +3,7 @@
 import {creditDelivery} from './confirmed-rounds.mjs';
 export function build(modules) {
  const next={...modules};
- const revision='settled-20261219-r3';
+ const revision='settled-20261219-r4';
  function change(name,from,to) {
   const text=next[name];
   if(!text||text.split(from).length!==2)throw Error('Inspect '+name+' before updating '+from.slice(0,30));
@@ -63,6 +63,18 @@ export function build(modules) {
    status.textContent=retained?`);
  change(panel,'Date.now()-stored.at<60000',"Date.now()-stored.at<(order==='recent'?15000:30000)");
  change(panel,'60000+Math.floor(Math.random()*15000)','20000+Math.floor(Math.random()*3000)');
+ // Only public, read-only winner requests are shared or retried. A tab
+ // switch never cancels a different in-flight view. Sequence guards keep
+ // the latest selection authoritative, even if an earlier response is late.
+ change(panel,'async function load(force=false){',
+  'const publicReads=('+winnerReads.toString()+')();\n async function load(force=false){');
+ change(panel,'controller?.abort();controller=null;pendingPeriod=null;paint(stored?.rows);','controller=null;pendingPeriod=null;paint(stored?.rows);');
+ change(panel,'const active=new AbortController();controller=active;pendingPeriod=key;const timer=setTimeout(()=>active.abort(),7000);',
+  'controller=true;pendingPeriod=key;');
+ change(panel,`const response=await fetch('/api/csa/winners?period='+wanted+(wantedOrder==='recent'?'&order=recent':''),{credentials:'omit',cache:'no-store',signal:active.signal});if(!response.ok)throw Error('WINNERS_UNAVAILABLE');
+   const data=await response.json();`,`const data=await publicReads.get(wanted,wantedOrder);`);
+ change(panel,'finally{clearTimeout(timer);if(!disposed&&current===sequence)','finally{if(!disposed&&current===sequence)');
+ change(panel,'disposed=true;sequence++;controller?.abort();','disposed=true;sequence++;publicReads.close();');
  assets[panel].body=next[panel];delete next[panel];
  for(const name of ['dashboard-catalogue.mjs','dashboard-r3.mjs','catalogue-controls.mjs','catalogue-play.mjs']){
   assets[name].body=assets[name].body.replace(/(dashboard-(?:live|catalogue)\.mjs\?v=)direct-play-20261214-r1/g,'$1'+revision);
@@ -75,4 +87,32 @@ export function build(modules) {
  change(backend,'const recorded=Number.isFinite(updated)?Math.min(now(),updated):at;',`if(!Number.isFinite(updated)||updated>now()+5000||winners.some(w=>bucket(Date.parse(w.played_at))!==periodId||Date.parse(w.played_at)>updated))throw Error('WINNERS_INVALID');
    const recorded=updated;`);
  return next;
+}
+
+export function winnerReads(fetcher=fetch,budget=7000){
+ const jobs=new Map();
+ return {
+  get(period,order){
+   if(!['day','month'].includes(period)||!['biggest','recent'].includes(order))throw Error('WINNERS_INVALID');
+   const path='/api/csa/winners?period='+period+(order==='recent'?'&order=recent':'');
+   if(jobs.has(path))return jobs.get(path).read;
+   const active=new AbortController(),timer=setTimeout(()=>active.abort(),budget);
+   const read=(async()=>{
+    for(let n=0;n<2;n++){
+     if(n)await new Promise(resolve=>setTimeout(resolve,60+Math.floor(Math.random()*140)));
+     if(active.signal.aborted)throw Error('WINNERS_UNAVAILABLE');
+     let response;
+     try{response=await fetcher(path,{credentials:'omit',cache:'no-store',signal:active.signal});}
+     catch(error){if(n||active.signal.aborted)throw error;continue;}
+     if(response.ok)return await response.json();
+     if(![502,503,504].includes(response.status)||n)throw Error('WINNERS_UNAVAILABLE');
+     void response.body?.cancel().catch(()=>{});
+    }
+    throw Error('WINNERS_UNAVAILABLE');
+   })().finally(()=>{clearTimeout(timer);jobs.delete(path);});
+   jobs.set(path,{active,read});
+   return read;
+  },
+  close(){for(const {active} of jobs.values())active.abort();}
+ };
 }

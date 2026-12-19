@@ -52,3 +52,29 @@ if(root) test('signed transaction identity always agrees with the forwarded idem
  assert.equal((await walletDelivery(env,request(),send)).status,'OK');
  assert.equal(calls,1);
 });
+
+import {winnerReads} from './active-play-results.mjs';
+test('winner tabs share each read, recover once from 502, never retry a private route or a refusal',async()=>{
+ const seen=[];
+ const reader=winnerReads(async(path,init)=>{
+  assert.equal(init.credentials,'omit');assert.equal(init.method,undefined);seen.push(path);
+  if(path.includes('month'))return new Response(null,{status:403});
+  return seen.length===1?new Response(null,{status:502}):Response.json({period:'day'});
+ });
+ const a=reader.get('day','recent'),b=reader.get('day','recent');
+ assert.equal(a,b);
+ await assert.rejects(reader.get('month','biggest'));
+ assert.deepEqual(await a,{period:'day'});assert.equal(seen.length,3);
+ assert.throws(()=>reader.get('wallet','recent'));
+ assert.equal(seen.filter(s=>s==='/api/csa/winners?period=day&order=recent').length,2);
+ reader.close();
+});
+test('winner recovery shares one deadline and stops on disposal',async()=>{
+ let requests=0;
+ const blocked=async(path,{signal})=>new Promise((_,reject)=>{requests++;signal.addEventListener('abort',()=>reject(Error('closed')));});
+ const reader=winnerReads(blocked,30);
+ await assert.rejects(reader.get('month','recent'),/closed/);
+ const pending=reader.get('day','recent');reader.close();
+ await assert.rejects(pending,/closed/);
+ assert.equal(requests,2);
+});
