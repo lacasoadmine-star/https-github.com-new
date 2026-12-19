@@ -3,7 +3,7 @@
 import {creditDelivery} from './confirmed-rounds.mjs';
 export function build(modules) {
  const next={...modules};
- const revision='settled-20261219-r2';
+ const revision='settled-20261219-r3';
  function change(name,from,to) {
   const text=next[name];
   if(!text||text.split(from).length!==2)throw Error('Inspect '+name+' before updating '+from.slice(0,30));
@@ -21,24 +21,29 @@ export function build(modules) {
  // A timeout is not a financial result. Retain a verified credit until the
  // actual wallet responds. Preserve the health probe and browser budgets.
  change(backend,"signal:AbortSignal.timeout(path==='/health'?4000:7500)",
-  "...(path==='/api/csa/wallet'||path.endsWith('/callback/credit')?{}:{signal:AbortSignal.timeout(path==='/health'?4000:7500)})");
+  "signal:AbortSignal.timeout(path==='/health'?4000:path==='/api/csa/wallet'||path.endsWith('/callback/credit')?15000:7500)");
  change(main,"if(data.demo===true||","if(data.game_id!=null&&String(data.game_id)!==g.game_id)throw new ProviderError('PROVIDER_SESSION_INVALID',502);\n  if(data.demo===true||");
  // A failed read must not send a player to a different game or repeat a POST.
  change('launch-retry.mjs',"console.warn({event:'csa_play_recoverable',code,status});",`if(code==='PLAY_SESSION_EXPIRED')return null;
   if(resume&&status>=500)return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check game connection</title><h1>Connection interrupted</h1><p>We could not check your game session.</p><a href="'+escape(path)+'">Check again</a> · <a href="/?view=games">Games</a></html>',{status,headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','content-security-policy':"default-src 'none'; base-uri 'none'; frame-ancestors 'self'"}});
   console.warn({event:'csa_play_recoverable',code,status});`);
- // New receipts are browser-session cookies. Every resume still has to pass
- // the authoritative grant check with the same login, game and UUID.
- change(receipt,'const ttl=3600000,utf8=', 'const utf8=');
- change(receipt,'expires=now+ttl','expires=null');
- change(receipt,'const end=Math.min(expires,now+ttl);if(!Number.isSafeInteger(end)||end<=now)return null;',
-  'const end=expires;if(end!==null&&(!Number.isSafeInteger(end)||end<=now))return null;');
- change(receipt,'{v:1,g:game','{v:2,g:game');
- change(receipt,"; Max-Age='+Math.max(1,Math.floor((end-now)/1000))","'");
- change(receipt,'value.v!==1||','![1,2].includes(value.v)||');
- change(receipt,'!Number.isSafeInteger(value.exp)||value.iat>now+5000||value.exp<=now||value.exp-value.iat>ttl',
-  'value.iat>now+5000||((value.v===1||value.exp!==null)&&(!Number.isSafeInteger(value.exp)||value.exp<=now||value.exp<=value.iat))');
+ // Leave the AEAD lifetime at one hour. Successful heartbeats issue a new
+ // one-hour receipt capped by the backend grant. Never extend a selector
+ // by writing an old id when a later request has already opened a new game.
+ change(receipt,"value.exp<=now||value.exp-value.iat>ttl","value.exp<=now||value.exp<=value.iat||value.exp-value.iat>ttl");
+ change(main,"for(let attempt=0;attempt<2;attempt++){","for(let attempt=0;attempt<2;attempt++){\n   if(attempt)await new Promise(resolve=>setTimeout(resolve,40+Math.floor(Math.random()*80)));");
  next[scoped]=next[scoped].replaceAll("+attributes+'; Max-Age=3600'",'+attributes');
+ // A shared delivery must agree with the provider's signed transaction.
+ // Reuse the same key on the single upstream request and every retry.
+ change('wallet-delivery.mjs',"  const retain=job=>",`  const supplied=request.headers.get('idempotency-key');
+  if(supplied!==null&&supplied!==body.transaction_id)return reject;
+  const retain=job=>`);
+ change('wallet-delivery.mjs',"const deliver=()=>forward(env,new Request(request.url,{method:'POST',headers:request.headers,body:bytes}),send,kind);",
+  `const deliver=()=>{
+   const headers=new Headers(request.headers);
+   if(body.type!=='balance'&&typeof body.transaction_id==='string'&&/^[!-~]{1,256}$/.test(body.transaction_id))headers.set('idempotency-key',body.transaction_id);
+   return forward(env,new Request(request.url,{method:'POST',headers,body:bytes}),send,kind);
+  };`);
  // Read the versioned client assets without changing other panels.
  const packed=next['assets.mjs'],assets=JSON.parse(packed.slice('export const assets='.length,-2));
  const panel='dashboard-live.mjs';
