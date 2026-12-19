@@ -20,6 +20,36 @@ export function createControlCenter({pool,reportPool=pool,operationsPool,env=pro
   c=await (request.method==='GET'?reportPool:pool).connect();await c.query(body?'BEGIN':'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='5000ms'; SET LOCAL lock_timeout='1500ms'");
   const users=(await c.query(`SELECT u.id,u.role,u.status,u.public_id::text,u.username,${tier} tier FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id WHERE s.token=ANY($1::text[]) AND s.expires>$2${body?' FOR SHARE OF s,u':''}`,[[token,hash(token)],now()])).rows;
   if(users.length!==1)fail('LOGIN_REQUIRED',401);const actor=users[0],owner=actor.role==='owner';if(actor.status!=='active'||!['owner','agent'].includes(actor.role))fail('MANAGEMENT_ACCESS_REQUIRED',403);
+  if(url.searchParams.get('section')==='team-earnings'){
+   if(request.method!=='GET')fail('METHOD_NOT_ALLOWED',405);
+   if(url.searchParams.size!==1)fail('INVALID_FILTER');
+   // Commission policy changes remain on the existing owner-only finance route.
+   // The dashboard may read an agent's own facility, never a peer's.
+   const rows=(await c.query(`WITH agents AS MATERIALIZED (
+    SELECT id,username,public_id FROM sw_rebuild.users WHERE role='agent'
+     AND ($2::boolean OR id=$1) ORDER BY public_id LIMIT 1000
+   ), totals AS (
+    SELECT x.agent_id,
+     sum(x.amount) FILTER(WHERE x.basis='deposit' AND x.earned_day=(now() AT TIME ZONE 'Africa/Addis_Ababa')::date) deposits,
+     sum(x.amount) FILTER(WHERE x.basis='withdrawal' AND x.earned_day=(now() AT TIME ZONE 'Africa/Addis_Ababa')::date) withdrawals,
+     sum(x.amount) FILTER(WHERE x.settlement_id IS NULL) pending
+    FROM sw_agent.commissions x JOIN agents a ON a.id=x.agent_id
+    WHERE x.settlement_id IS NULL OR x.earned_day=(now() AT TIME ZONE 'Africa/Addis_Ababa')::date
+    GROUP BY x.agent_id
+   )
+   SELECT a.id,a.username,a.public_id::text player,p.id::text policy,p.deposit_bps,p.withdrawal_bps,
+    coalesce(t.deposits,0)::text deposits,coalesce(t.withdrawals,0)::text withdrawals,
+    coalesce(t.pending,0)::text pending,coalesce(f.capacity,0)::text capacity,coalesce(f.outstanding,0)::text used
+   FROM agents a LEFT JOIN totals t ON t.agent_id=a.id
+   LEFT JOIN sw_rebuild.credit_facilities f ON f.user_id=a.id
+   JOIN LATERAL (
+    SELECT id,deposit_bps,withdrawal_bps FROM sw_agent.policies
+    WHERE (agent_id=a.id OR agent_id IS NULL) AND effective_at<=now()
+    ORDER BY (agent_id IS NOT NULL) DESC,effective_at DESC,id DESC LIMIT 1
+   ) p ON true ORDER BY a.public_id`,[actor.id,owner])).rows;
+   await c.query('COMMIT');
+   return json({rows,currency:'ETB',moneyUnit:'MINOR',time_zone:'Africa/Addis_Ababa'});
+  }
   if(body){
    if(!owner)fail('OWNER_ONLY',403);
    if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['operation','action','value','amount','category','description','key','channel','group','percentage'].includes(k))||!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(body.key||''))fail('INVALID_CONTROL_REQUEST');
