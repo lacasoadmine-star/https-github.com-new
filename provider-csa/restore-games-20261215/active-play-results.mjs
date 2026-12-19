@@ -1,0 +1,73 @@
+// Apply to the currently deployed v175 module tree, never to the latest
+// draft. Bindings, per-account identities and payment authorization are external.
+import {creditDelivery} from './confirmed-rounds.mjs';
+export function build(modules) {
+ const next={...modules};
+ const revision='settled-20261219-r2';
+ function change(name,from,to) {
+  const text=next[name];
+  if(!text||text.split(from).length!==2)throw Error('Inspect '+name+' before updating '+from.slice(0,30));
+  next[name]=text.replace(from,()=>to);
+ }
+ const main='worker.mjs',receipt='play-receipt.mjs',scoped='scoped-receipt.mjs',backend='wallet-backend.mjs';
+ next['wallet-delivery.mjs']=creditDelivery(next['wallet-delivery.mjs']);
+ change(main,'import {walletDelivery}', 'import {walletDelivery,keepDelivery}');
+ change(main,'await walletDelivery(env,request)', 'await walletDelivery(env,request,undefined,ctx)');
+ change(main,'try{return await walletBackend(env,path,request);}',`try{
+    const result=walletBackend(env,path,request);
+    return await (request.method==='POST'&&['/api/wallet/callback/credit','/api/official/callback/credit'].includes(path)
+      ?keepDelivery(ctx,result):result);
+   }`);
+ // A timeout is not a financial result. Retain a verified credit until the
+ // actual wallet responds. Preserve the health probe and browser budgets.
+ change(backend,"signal:AbortSignal.timeout(path==='/health'?4000:7500)",
+  "...(path==='/api/csa/wallet'||path.endsWith('/callback/credit')?{}:{signal:AbortSignal.timeout(path==='/health'?4000:7500)})");
+ change(main,"if(data.demo===true||","if(data.game_id!=null&&String(data.game_id)!==g.game_id)throw new ProviderError('PROVIDER_SESSION_INVALID',502);\n  if(data.demo===true||");
+ // A failed read must not send a player to a different game or repeat a POST.
+ change('launch-retry.mjs',"console.warn({event:'csa_play_recoverable',code,status});",`if(code==='PLAY_SESSION_EXPIRED')return null;
+  if(resume&&status>=500)return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check game connection</title><h1>Connection interrupted</h1><p>We could not check your game session.</p><a href="'+escape(path)+'">Check again</a> · <a href="/?view=games">Games</a></html>',{status,headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','referrer-policy':'same-origin','content-security-policy':"default-src 'none'; base-uri 'none'; frame-ancestors 'self'"}});
+  console.warn({event:'csa_play_recoverable',code,status});`);
+ // New receipts are browser-session cookies. Every resume still has to pass
+ // the authoritative grant check with the same login, game and UUID.
+ change(receipt,'const ttl=3600000,utf8=', 'const utf8=');
+ change(receipt,'expires=now+ttl','expires=null');
+ change(receipt,'const end=Math.min(expires,now+ttl);if(!Number.isSafeInteger(end)||end<=now)return null;',
+  'const end=expires;if(end!==null&&(!Number.isSafeInteger(end)||end<=now))return null;');
+ change(receipt,'{v:1,g:game','{v:2,g:game');
+ change(receipt,"; Max-Age='+Math.max(1,Math.floor((end-now)/1000))","'");
+ change(receipt,'value.v!==1||','![1,2].includes(value.v)||');
+ change(receipt,'!Number.isSafeInteger(value.exp)||value.iat>now+5000||value.exp<=now||value.exp-value.iat>ttl',
+  'value.iat>now+5000||((value.v===1||value.exp!==null)&&(!Number.isSafeInteger(value.exp)||value.exp<=now||value.exp<=value.iat))');
+ next[scoped]=next[scoped].replaceAll("+attributes+'; Max-Age=3600'",'+attributes');
+ // Read the versioned client assets without changing other panels.
+ const packed=next['assets.mjs'],assets=JSON.parse(packed.slice('export const assets='.length,-2));
+ const panel='dashboard-live.mjs';
+ // Honor the timestamp of the verified feed across tabs and midnight.
+ next[panel]=assets[panel].body;
+ change(panel,'const current=++sequence,wanted=period,wantedOrder=order,stored=cache.get(key);',`const current=++sequence,wanted=period,wantedOrder=order;
+  const slot=t=>new Date(t+10800000).toISOString().slice(0,wanted==='day'?10:7);
+  const usable=t=>Number.isFinite(t)&&slot(t)===slot(Date.now())&&Date.now()-t<90000&&t<=Date.now()+5000;
+  const saved=cache.get(key),stored=usable(saved?.at)?saved:null;`);
+ change(panel,"(wantedOrder==='recent'&&data.order!=='recent')","(data.order||'biggest')!==wantedOrder");
+ change(panel,"const at=Date.now(),message=rows.length?",`const at=Date.parse(data.updated_at);
+   if(!usable(at)||rows.length!==data.winners.length||rows.some(r=>slot(Date.parse(r.played_at))!==slot(at)||Date.parse(r.played_at)>at))throw Error('WINNERS_INVALID');
+   const message=rows.length?`);
+ change(panel,"if(disposed||current!==sequence)return;status.textContent=stored?",`if(disposed||current!==sequence)return;
+   const retained=usable(stored?.at);
+   if(!retained)paint();
+   status.textContent=retained?`);
+ change(panel,'Date.now()-stored.at<60000',"Date.now()-stored.at<(order==='recent'?15000:30000)");
+ change(panel,'60000+Math.floor(Math.random()*15000)','20000+Math.floor(Math.random()*3000)');
+ assets[panel].body=next[panel];delete next[panel];
+ for(const name of ['dashboard-catalogue.mjs','dashboard-r3.mjs','catalogue-controls.mjs','catalogue-play.mjs']){
+  assets[name].body=assets[name].body.replace(/(dashboard-(?:live|catalogue)\.mjs\?v=)direct-play-20261214-r1/g,'$1'+revision);
+ }
+ next['assets.mjs']='export const assets='+JSON.stringify(assets)+';\n';
+ for(const name of [main,'dashboard-patch.mjs'])next[name]=next[name].replace(/(catalogue-(?:controls|play)\.mjs\?v=)direct-play-20261214-r1/g,'$1'+revision);
+ change(backend,"if(valid()&&ctx?.waitUntil)ctx.waitUntil(entry.job);\n  else await entry.job;",
+  "if(ctx?.waitUntil)ctx.waitUntil(entry.job);\n  if(!valid()||!ctx?.waitUntil)await entry.job;");
+ change(backend,'signal:AbortSignal.timeout(4500)','signal:AbortSignal.timeout(12000)');
+ change(backend,'const recorded=Number.isFinite(updated)?Math.min(now(),updated):at;',`if(!Number.isFinite(updated)||updated>now()+5000||winners.some(w=>bucket(Date.parse(w.played_at))!==periodId||Date.parse(w.played_at)>updated))throw Error('WINNERS_INVALID');
+   const recorded=updated;`);
+ return next;
+}

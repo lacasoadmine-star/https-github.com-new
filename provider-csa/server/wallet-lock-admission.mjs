@@ -52,19 +52,17 @@ export function observeWalletReleases(...pools){
 }
 
 export async function acquireWalletRows(client,nativeQuery,statement,args,{
- boundedCredit=false,waitMs=1500,deadlineAt=Infinity,
+ waitMs=1500,deadlineAt=Infinity,
  onContention=observed,now=()=>performance.now(),sleep=ms=>pause(ms)
 }={}){
  const values=Array.isArray(args[0])?args[0]:typeof statement==='object'?statement.values:undefined;
  const ids=values?.[0];
  if(!Array.isArray(ids)||ids.length<1||ids.length>2||ids.some(id=>typeof id!=='string'||!id))return nativeQuery.call(client,statement,...args);
- // A verified movement already has an enclosing transaction deadline.
- // Keep the bounded fallback for callers without that cancellation path.
- // Positive awards use the Dec 15-16 bounded SKIP LOCKED loop, including late settlements.
- const activeGame=!boundedCredit&&Number.isFinite(deadlineAt)&&typeof client.release==='function';
- const checkout=activeGame&&checkouts.get(client);
+ // Credits (including late ones) and debits share the same release signals.
+ // Never spin beyond the caller's budget or rely on a cancelled client.
+ const checkout=checkouts.get(client);
  const wakeups=checkout?.wakeups;
- const required=new Set(ids).size,deadline=activeGame?Infinity:Math.min(now()+waitMs,deadlineAt);
+ const required=new Set(ids).size,deadline=Math.min(now()+waitMs,deadlineAt);
  const timedOut=()=>Object.assign(Error('WALLET_LOCK_WAIT_TIMEOUT'),{code:'55P03'});
  const lockText=WALLET_LOCK_SQL+' SKIP LOCKED';
  const locked=typeof statement==='string'?lockText:{...statement,text:lockText};
@@ -83,7 +81,7 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
   const hints=wakeups;
   if(hints){
    const busy=hints.busy(ids);
-   if(busy.length)await hints.wait(busy,120); // wake immediately on local release
+   if(busy.length&&now()<deadline)await hints.wait(busy,Math.min(120,deadline-now())); // wake immediately on local release
   }
   const announced=hints&&!hints.busy(ids).length;
   if(announced)hints.acquired(ids);
@@ -92,7 +90,10 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
    try{result=await nativeQuery.call(client,probe,...args);}
    catch(error){await query('ROLLBACK TO SAVEPOINT '+savepoint);await query('RELEASE SAVEPOINT '+savepoint);throw error;}
    if(result.rowCount===required){
-    await query('RELEASE SAVEPOINT '+savepoint);
+    // The callback has one wallet acquisition per transaction. COMMIT or
+    // ROLLBACK closes its savepoint, without another network round trip
+    // while the shared row is held. Other callers release explicitly.
+    if(!checkout)await query('RELEASE SAVEPOINT '+savepoint);
     if(checkout&&checkouts.get(client)===checkout){
      checkout.ids.push(ids);
      wakeups.acquired(ids);
@@ -114,9 +115,9 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
   const remaining=deadline-now();
   if(remaining<=0)break;
   // Stagger contenders for the shared row. No lock is held during sleep.
-  const stagger=activeGame?(client.processID||0)%Math.floor(retryDelay/2):0;
+  const stagger=wakeups?(client.processID||0)%Math.floor(retryDelay/2):0;
   const delay=Math.min(retryDelay-stagger,remaining);
-  if(activeGame&&wakeups){
+  if(wakeups){
    const missing=ids.filter(id=>!result.rows.some(row=>row.id===id));
    await wakeups.wait(missing,delay);
   }else await sleep(delay);

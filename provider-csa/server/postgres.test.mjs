@@ -38,6 +38,15 @@ await test('real PostgreSQL seamless-wallet integration',async t=>{
  await check('a credit without prior debit and an unknown reason settles through the house ledger',async()=>{assert.deepEqual(await store.apply(message('credit','bonus',725,{reason:'future_jackpot_type'})),{status:'OK',balance:10725});assert.equal(await balance('house'),99999275n);assert.equal((await pool.query('SELECT sum(delta) total FROM sw_rebuild.ledger')).rows[0].total,'0');});
  await check('zero debit and credit are journalled idempotently without zero transfers',async()=>{for(const type of ['debit','credit']){await store.apply(message(type,type,0));await store.apply(message(type,type,0));}assert.equal(await balance(),10000n);assert.deepEqual(await counts(),{journal:2,transfers:0,legs:0});});
  await check('insufficient debit cannot move money, including after replay following later credit',async()=>{assert.deepEqual(await store.apply(message('debit','refused',10001)),{status:'INSUFFICIENT_FUNDS',balance:10000});await store.apply(message('credit','later',100));assert.deepEqual(await store.apply(message('debit','refused',10001)),{status:'INSUFFICIENT_FUNDS',balance:10100});assert.equal(await balance(),10100n);assert.equal((await counts()).transfers,1);});
+ await check('a reversal cannot cross games sharing one player and round',async()=>{
+  await store.apply(message('debit','stake',200,{game_id:'one',round_id:'r'}));
+  const undo=game=>store.apply(message('rollback','return',200,{game_id:game,round_id:'r'}),{originalTransactionId:'stake'});
+  await assert.rejects(undo('two'),e=>e.code==='ROLLBACK_REFERENCE_CONFLICT');
+  assert.equal(await balance(),9800n);
+  await undo('one');await undo('one');
+  assert.equal(await balance(),10000n);
+  assert.deepEqual(await counts(),{journal:2,transfers:2,legs:4});
+ });
  await check('rollback credit refunds a bet and rollback debit reverses a win using their own unique IDs',async()=>{await store.apply(message('debit','bet',300));await store.apply(message('credit','bet-refund',300,{rollback:true}));await store.apply(message('credit','win',600));await store.apply(message('debit','win-reversal',600,{rollback:true}));assert.equal(await balance(),10000n);assert.equal(await balance('house'),100000000n);assert.deepEqual(await counts(),{journal:4,transfers:4,legs:8});});
  await check('replaying an applied transaction answers with the current balance rather than historical balanceAfter',async()=>{await store.apply(message('debit','first',400));await store.apply(message('credit','second',250));assert.deepEqual(await store.apply(message('debit','first',400,{timestamp:Date.now()})),{status:'OK',balance:9850});assert.equal((await counts()).transfers,2);});
  await check('changed amount/type/player/currency cannot reuse an applied transaction ID',async()=>{await store.apply(message('debit','same',400));for(const payload of [message('debit','same',401),message('credit','same',400),message('debit','same',400,{player_id:'unmapped'}),message('debit','same',400,{currency:'USD'})])await assert.rejects(store.apply(payload));assert.equal(await balance(),9600n);assert.equal((await counts()).transfers,1);});

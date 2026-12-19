@@ -28,11 +28,13 @@ export const STABLE_PLAYER_SCOPE_SQL = `
  FOR SHARE OF p,u`;
 
 export const SETTLED_ROUND_GRANT_SQL = `
- SELECT DISTINCT play_session_id
- FROM sw_csa.transactions
- WHERE account_id=$1 AND player_id=$2 AND round_id=$3 AND game_id IS NOT DISTINCT FROM $4
-   AND user_id=$5 AND currency=$6 AND movement_type='debit' AND amount_minor>0
-   AND rollback=false AND result_status='OK' AND play_session_id IS NOT NULL
+ SELECT DISTINCT d.play_session_id
+ FROM sw_csa.transactions d JOIN sw_csa.play_sessions p
+ ON p.id=d.play_session_id AND p.account_id=d.account_id AND p.user_id=d.user_id
+ AND p.player_id=d.player_id AND p.currency=d.currency AND p.game_id=d.game_id
+ WHERE d.account_id=$1 AND d.player_id=$2 AND d.round_id=$3 AND d.game_id=$4
+   AND d.user_id=$5 AND d.currency=$6 AND d.movement_type='debit' AND d.amount_minor>0
+   AND NOT d.rollback AND d.result_status='OK' AND d.play_session_id IS NOT NULL
  LIMIT 2`;
 
 function replaceOnce(source, before, after) {
@@ -103,12 +105,13 @@ export function patchPrivateWallet(source) {
   // aliases still carry their own grant and retain their original receipts.
   source = replaceOnce(source, 'if(R||m("PLAYER_BLOCKED",403),E.type==="debit"',
     'let journalPlayId=N?T.play_id:null;' +
-    'if(stablePlayer&&(E.type!=="debit"||E.rollback))journalPlayId=null;' +
+    'if(stablePlayer&&(E.type!=="debit"||E.rollback||!E.game_id||T.game_id!==E.game_id||Number(T.expires)<=Date.now()))journalPlayId=null;' +
     'if(R||m("PLAYER_BLOCKED",403),E.type==="debit"');
   source = replaceOnce(source, 'SELECT user_id,player_id,currency,round_id,amount_minor,movement_type,rollback,result_status FROM sw_csa.transactions WHERE account_id=$1 AND transaction_id=$2',
-    'SELECT user_id,player_id,currency,round_id,amount_minor,movement_type,rollback,result_status,play_session_id FROM sw_csa.transactions WHERE account_id=$1 AND transaction_id=$2');
+    'SELECT user_id,player_id,currency,round_id,amount_minor,movement_type,rollback,result_status,game_id,play_session_id FROM sw_csa.transactions WHERE account_id=$1 AND transaction_id=$2');
   source = replaceOnce(source, ',E={...E,type:M.movement_type==="debit"?"credit":"debit"}}let v=BigInt(E.amount)',
-    ';if(stablePlayer)journalPlayId=M.play_session_id;' +
+    ';if(E.game_id!=null&&M.game_id!=null&&E.game_id!==M.game_id)m("ROLLBACK_REFERENCE_CONFLICT",409);' +
+    'if(stablePlayer)journalPlayId=M.play_session_id;' +
     'E={...E,type:M.movement_type==="debit"?"credit":"debit"}}' +
     'else if(stablePlayer&&(E.type==="credit"||E.rollback)&&E.round_id){' +
     'const grant=await f.query('+JSON.stringify(SETTLED_ROUND_GRANT_SQL)+',[t,E.player_id,E.round_id,E.game_id,L,E.currency]);' +

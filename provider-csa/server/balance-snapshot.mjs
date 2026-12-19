@@ -14,7 +14,7 @@ const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR S
 // Keep room for the original commit and gateway response inside eight seconds.
 // The old five-second admission budget could reject a correctly queued callback
 // before the provider deadline even when its wallet rows were already available.
-const callbackBeforeMoneyBudgetMs=6500,activeWalletLockWaitMs=3500;
+const callbackBeforeMoneyBudgetMs=6500,activeWalletLockWaitMs=5000;
 const maxSharedMovements=4096;
 // Balance and money callbacks use independent connections. A balance requested
 // during a payout must first give that Player's earlier credits time to commit.
@@ -82,7 +82,7 @@ function installDriverAdapter(){
   if(current?.readOnly===false&&current.walletLockAdmission&&(statement===lockSql||statement?.text===lockSql)){
    const callback=typeof args.at(-1)==='function'?args.pop():null;
    const operation=acquireWalletRows(this,query,statement,args,{
-    boundedCredit:current.boundedCredit,waitMs:current.walletLockWaitMs,deadlineAt:current.walletLockDeadline,onContention:current.onWalletContention,
+    waitMs:current.walletLockWaitMs,deadlineAt:current.walletLockDeadline,onContention:current.onWalletContention,
    });
    if(callback){void operation.then(result=>callback(null,result),error=>callback(error));return;}
    return operation;
@@ -162,9 +162,10 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
         pool:selectedPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention,
         // Queueing, identity resolution and lock acquisition share a deadline.
         // The original transaction and receipt are never replayed here.
-        boundedCredit:message.type==='credit'&&message.amount>0&&!message.rollback,
-        walletLockDeadline:started+callbackBeforeMoneyBudgetMs,
-        walletLockWaitMs:useRetired?undefined:activeWalletLockWaitMs,
+        // A queued operation may already have used its soft budget.
+        // Give its first contended probe a short fair turn after checkout.
+        walletLockDeadline:Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+350),
+        walletLockWaitMs:activeWalletLockWaitMs,
        };
        const reply=await scope.run(movement,()=>previous.fetch(forwarded,...context));
        return recoverCredit&&message.type==='credit'&&message.amount>0&&!message.rollback

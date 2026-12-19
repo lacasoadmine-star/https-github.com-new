@@ -4,6 +4,7 @@ import {createWalletExpressServer} from './express-server.mjs';
 import pg from 'pg';
 import {createSchemaDiagnostic} from './schema-diagnostic.mjs';
 import {createOperatorInspection} from './operator-inspect.mjs';
+import {preparePaidRounds} from './winner-index.mjs';
 import {createWinnersReader} from './winners.mjs';
 import {createOwnerFunding} from './owner-funding.mjs';
 import {auditPlaySchema} from './play-schema-audit.mjs';
@@ -130,6 +131,7 @@ setTimeout(()=>void checkReports(fundingPool,process.env),15000).unref();
 // Prepare only an additive online index. Operator activation waits until the
 // compatible replicas and matching per-game browser receipts are live.
 void prepareMultiGameIndex(createPool);
+setTimeout(()=>void preparePaidRounds(createPool),3000).unref();
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
  for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,...playPools])void pool.end();

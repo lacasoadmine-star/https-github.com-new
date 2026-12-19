@@ -1,3 +1,4 @@
+import {preparePaidRounds} from './winner-index.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import pg from 'pg';
 import {monthlyReport,readWinners,createWinnersReader,winnersProof,WINNERS_PATH,periodStart} from './winners.mjs';
 const now=Date.parse('2026-12-03T10:00:00Z'),env={CSA_KEY_ID:'fixture-account',CSA_SECRET:'fixture-read-only-secret'},ts=String(now/1000);
@@ -23,6 +24,10 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   CREATE TABLE sw_rebuild.transfers(id text PRIMARY KEY,recipient text,amount bigint,kind text);
   CREATE TABLE sw_csa.transactions(account_id text,transaction_id text,player_id text,user_id text,currency text,movement_type text,amount_minor bigint,rollback boolean,game_id text,round_id text,result_status text,transfer_id text,created_at timestamptz,original_transaction_id text);
   INSERT INTO sw_rebuild.users VALUES('p','33641112','player','active'),('other','100002','owner','active');`);
+  const eventsIndex=[];
+  for(let run=0;run<2;run++)await preparePaidRounds(()=>new pg.Pool({connectionString:url,max:1}),e=>eventsIndex.push(e));
+  assert.deepEqual(eventsIndex.map(e=>e.valid),[true,true]);
+  assert.equal((await pool.query("SELECT count(*)::int n FROM pg_index WHERE indexrelid='sw_csa.csa_paid_rounds_v1'::regclass AND indisvalid")).rows[0].n,1);
   let i=0;const credit=async({account='fixture-account',amount=10000,user='p',round,rollback=false,kind='win',when='2026-12-03T09:00:00Z',movement='credit',status='OK',game='69562',original=null}={})=>{
    const id='fixture-'+ ++i;await pool.query('INSERT INTO sw_rebuild.transfers VALUES($1,$2,$3,$4)',[id,user,amount,kind]);
    await pool.query('INSERT INTO sw_csa.transactions VALUES($1,$2,$3,$4,\'ETB\',$5,$6,$7,$8,$9,$10,$2,$11,$12)',[account,id,user,user,movement,amount,rollback,game,round||id,status,when,original]);return id;
@@ -158,4 +163,20 @@ test('lifetime is authenticated, ranked only, masked, shared and asynchronously 
  assert.equal(data.period,'all');assert.equal(data.winners[0].player,'12****678');assert.equal(count,1);
  t+=310000;assert.equal((await current()).status,200);assert.equal(count,2);
  await new Promise(setImmediate);t+=620000;assert.equal((await current()).status,503);
+});
+
+test('daily refresh shares both orders, retains verified data on errors and expires at Addis midnight',async()=>{
+ let at=Date.parse('2026-12-19T20:59:50.000Z'),reads=0;
+ const fake={connect:async()=>({release(){},async query(sql,params){
+   if(!params)return;
+   reads++;if(reads>1)throw Object.assign(Error('offline'),{code:'57014'});
+   return {rows:['biggest','recent'].map(view_name=>({view_name,public_id:'78901234',game_id:'A',amount_minor:'2300',played_at:new Date(at),complete:true}))};
+ }})};
+ const board=monthlyReport({pool:fake,accountId:'qa',now:()=>at,period:'day'});
+ await Promise.all(Array.from({length:100},()=>board.refresh()));
+ assert.equal(reads,1);
+ for(const order of ['biggest','recent'])assert.equal(board.read(order).winners[0].amount_minor,2300);
+ at+=2000;await board.refresh();await board.refresh();assert.equal(reads,2);
+ assert.equal(board.read('recent').period,'day');
+ at+=8000;assert.equal(board.read('biggest'),null);
 });

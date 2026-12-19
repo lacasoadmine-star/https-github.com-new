@@ -29,8 +29,15 @@ test('actual PostgreSQL rejection diagnosis distinguishes ended/expired/revoked 
   at+=5001;await diagnose(error(),message);assert.equal(queries,before+1,'a successful sample must not hide the next error for a minute');
   await diagnose(error(),{...message,type:'debit',game_id:'fixture-game'});assert.deepEqual(logs.at(-1),{event:'csa_rejected_movement_scope',callbackType:'debit',state:'ended',leaseExpired:true,nativeSessionActive:false,gameMatches:true,financialWrites:0});
   at+=60001;await diagnose(error(),{...message,type:'credit',game_id:'other-game'});assert.equal(logs.at(-1).gameMatches,false);
+  // The first row for a stable player may belong to another open game.
+  await pool.query("UPDATE qa_csa_diag.play_sessions SET state='active'");
+  await pool.query("INSERT INTO qa_csa_diag.play_sessions SELECT account_id,'other-id',player_id,user_id,auth_hash,currency,state,expires-1,'other-game' FROM qa_csa_diag.play_sessions");
+  at+=60001;await diagnose(error(),{...message,type:'credit',player_id:'stable-player',game_id:'other-game'});
+  assert.equal(logs.at(-1).gameMatches,true);
+  at+=60001;await diagnose(error(),{...message,type:'credit',game_id:'other-game'});
+  assert.equal(logs.at(-1).gameMatches,false);
   assert.doesNotMatch(JSON.stringify(logs),/PRIVATE|50000|SELECT/);
   assert.deepEqual((await pool.query('SELECT * FROM qa_native_diag.wallets')).rows,[{id:'original',balance:'50000'}]);
-  assert.equal((await pool.query('SELECT count(*)::int n FROM qa_csa_diag.play_sessions')).rows[0].n,1);
+  assert.equal((await pool.query('SELECT count(*)::int n FROM qa_csa_diag.play_sessions')).rows[0].n,2);
  }finally{await pool.query('DROP SCHEMA IF EXISTS qa_csa_diag CASCADE;DROP SCHEMA IF EXISTS qa_native_diag CASCADE');await pool.end();}
 });

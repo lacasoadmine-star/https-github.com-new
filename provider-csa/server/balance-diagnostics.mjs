@@ -7,7 +7,9 @@ export const BALANCE_SCOPE_SQL=`SELECT p.state,p.expires<=$3 AS expired,
  AND s.user_id=p.user_id AND s.expires>$3
  AND u.role='player' AND u.status='active') AS canonical_active
  FROM sw_csa.play_sessions p WHERE p.account_id=$1 AND p.currency='ETB'
- AND (p.provider_player_id=$2 OR (p.player_id=$2 AND p.state='active')) LIMIT 1`;
+ AND (p.provider_player_id=$2 OR (p.player_id=$2 AND p.state='active'))
+ ORDER BY (p.provider_player_id=$2) DESC,
+          (p.game_id=$4) DESC NULLS LAST,p.expires DESC,p.game_id LIMIT 1`;
 export function createBalanceDiagnostics({pool,accountId,now=Date.now,log=event=>console.info(JSON.stringify(event))}){
  const nextSample=new Map(),nextLog=new Map();
  return async(response,message)=>{
