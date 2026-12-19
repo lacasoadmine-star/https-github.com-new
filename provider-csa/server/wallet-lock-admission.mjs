@@ -52,7 +52,7 @@ export function observeWalletReleases(...pools){
 }
 
 export async function acquireWalletRows(client,nativeQuery,statement,args,{
- waitMs=1500,deadlineAt=Infinity,
+ boundedCredit=false,waitMs=1500,deadlineAt=Infinity,
  onContention=observed,now=()=>performance.now(),sleep=ms=>pause(ms)
 }={}){
  const values=Array.isArray(args[0])?args[0]:typeof statement==='object'?statement.values:undefined;
@@ -60,7 +60,8 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
  if(!Array.isArray(ids)||ids.length<1||ids.length>2||ids.some(id=>typeof id!=='string'||!id))return nativeQuery.call(client,statement,...args);
  // A verified movement already has an enclosing transaction deadline.
  // Keep the bounded fallback for callers without that cancellation path.
- const activeGame=Number.isFinite(deadlineAt)&&typeof client.release==='function';
+ // Positive awards use the Dec 15-16 bounded SKIP LOCKED loop, including late settlements.
+ const activeGame=!boundedCredit&&Number.isFinite(deadlineAt)&&typeof client.release==='function';
  const checkout=activeGame&&checkouts.get(client);
  const wakeups=checkout?.wakeups;
  const required=new Set(ids).size,deadline=activeGame?Infinity:Math.min(now()+waitMs,deadlineAt);
