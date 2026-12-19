@@ -9,7 +9,7 @@ const tiers=new Set(['agent','sub_agent','super_agent','master_agent']);
 const fail=(code,status=400)=>{throw Object.assign(Error(code),{code,status});};
 const json=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'private, no-store','x-content-type-options':'nosniff'}});
 const hash=s=>createHash('sha256').update(s).digest('hex');
-export function createOwnerManagement({pool,env=process.env,now=Date.now,onError=()=>{}}){
+export function createOwnerManagement({pool,reportPool=pool,env=process.env,now=Date.now,onError=()=>{}}){
  return async request=>{
   const url=new URL(request.url),read=readPaths.has(url.pathname),write=url.pathname==='/api/owner/access';
   if(!read&&!write)return null;
@@ -30,7 +30,7 @@ export function createOwnerManagement({pool,env=process.env,now=Date.now,onError
    }
    const allowed=read?url.pathname.endsWith('/directory')?['role','q','after','user_id']:url.pathname.endsWith('/summary')?['period']:url.pathname.endsWith('/payment-history')?['user_id']:['after']:[];
    if(!OWNER_REPORT_PATHS.includes(url.pathname)&&[...url.searchParams.keys()].some(k=>!allowed.includes(k)||url.searchParams.getAll(k).length!==1))fail('INVALID_FILTER');
-   c=await pool.connect();await c.query(read?'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY':'BEGIN');
+   c=await (read?reportPool:pool).connect();await c.query(read?'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY':'BEGIN');
    await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='3500ms'; SET LOCAL lock_timeout='750ms'");
    const auth=await c.query('SELECT u.id,u.role,u.status FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id WHERE s.token=ANY($1::text[]) AND s.expires>$2'+(write?' FOR SHARE OF s,u':''),[[token,hash(token)],now()]);
    if(auth.rowCount!==1)fail('LOGIN_REQUIRED',401);const actor=auth.rows[0];

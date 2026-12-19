@@ -1,4 +1,4 @@
-// Keep an authorized Play grant valid for the lifetime of its native login.
+// Renew each active game for one hour, bounded by its authenticated login.
 // A directly opened studio game cannot send Superwin browser heartbeats.
 // Provider-issued game tokens remain owned by the provider.
 export const ACTIVE_PLAY_LEASE_SQL=`BEGIN;
@@ -18,7 +18,7 @@ BEGIN
  AND s.user_id=NEW.user_id AND s.expires>at_ms
  AND u.role='player' AND u.status='active';
  IF canonical_expires IS NOT NULL THEN
-  NEW.expires := canonical_expires;
+  NEW.expires := least(canonical_expires,at_ms+3600000);
  END IF;
  RETURN NEW;
 END $$;
@@ -48,8 +48,8 @@ async function activePlayLeaseDefinition(client){
  return result.rows.length===1&&JSON.stringify(r.config)==='["search_path=pg_catalog"]'&&r.type===23&&r.enabled==='O'&&r.args===0&&r.condition===null&&JSON.stringify(r.columns)==='["expires","state"]'?r:null;
 }
 const currentBody=ACTIVE_PLAY_LEASE_SQL.split('AS $$')[1].split('$$;')[0].trim();
-const rollingBody=currentBody.replace('NEW.expires := canonical_expires;','NEW.expires := least(canonical_expires,at_ms+3600000);');
-const legacyBody=currentBody.replace('NEW.expires := canonical_expires;','NEW.expires := greatest(NEW.expires,least(canonical_expires,at_ms+3600000));');
+const loginBody=currentBody.replace('least(canonical_expires,at_ms+3600000)','canonical_expires');
+const legacyBody=loginBody.replace('NEW.expires := canonical_expires;','NEW.expires := greatest(NEW.expires,least(canonical_expires,at_ms+3600000));');
 // The existing trigger does not need to be dropped during a rolling update.
 // Replacing its function acquires no lock on the active game-session table,
 // and each still-authorized heartbeat extends only its own existing record.
@@ -64,18 +64,56 @@ export async function installActivePlayLease(createPool,log=record=>console.info
   client=await pool.connect();
   const definition=await activePlayLeaseDefinition(client);
   if(definition?.body.trim()===currentBody){
-   log({event:'csa_active_play_lease_current',leasePolicy:'canonical-login',loginBound:true,canonicalSessionRequired:true,sessionTableDdl:false,financialWrites:0});
+   log({event:'csa_active_play_lease_current',leasePolicy:'rolling-hour-login-bound',loginBound:true,canonicalSessionRequired:true,sessionTableDdl:false,financialWrites:0});
    return;
   }
-  if([rollingBody,legacyBody].includes(definition?.body.trim())){
+  if([loginBody,legacyBody].includes(definition?.body.trim())){
    await client.query(ACTIVE_PLAY_FUNCTION_SQL);
-   log({event:'csa_active_play_lease_upgraded',leasePolicy:'canonical-login',loginBound:true,canonicalSessionRequired:true,sessionTableDdl:false,financialWrites:0});
+   log({event:'csa_active_play_lease_upgraded',leasePolicy:'rolling-hour-login-bound',loginBound:true,canonicalSessionRequired:true,sessionTableDdl:false,financialWrites:0});
    return;
   }
   // Never replace an unexpected live definition or bulk-edit active grants.
   if(definition)throw Error('CSA_ACTIVE_PLAY_LEASE_DRIFT');
   await client.query(ACTIVE_PLAY_LEASE_SQL);
-  log({event:'csa_active_play_lease_installed',leasePolicy:'canonical-login',loginBound:true,canonicalSessionRequired:true,financialWrites:0});
+  log({event:'csa_active_play_lease_installed',leasePolicy:'rolling-hour-login-bound',loginBound:true,canonicalSessionRequired:true,financialWrites:0});
  }catch(error){if(client)await client.query('ROLLBACK').catch(()=>{});throw error;}
  finally{client?.release();await pool.end();}
+}
+
+// Direct studio tabs may not run the portal heartbeat. Use only recent
+// committed bets on the exact grant. Never take wallet or receipt locks.
+export const RENEW_STAKE_SQL=`
+ WITH eligible AS (
+  SELECT p.id,s.expires FROM sw_csa.transactions t
+  JOIN sw_csa.play_sessions p ON p.id=t.play_session_id
+   AND p.account_id=t.account_id AND p.user_id=t.user_id
+   AND p.game_id=t.game_id AND p.player_id=t.player_id AND p.currency=t.currency
+  JOIN sw_rebuild.users u ON u.id=p.user_id AND u.status='active' AND u.role='player'
+  JOIN sw_rebuild.sessions s ON s.user_id=p.user_id
+   AND (p.auth_hash=s.token OR p.auth_hash=encode(sha256(convert_to(s.token,'UTF8')),'hex'))
+  WHERE t.account_id=$1 AND t.transaction_id=$2 AND t.player_id=$3 AND t.game_id=$4
+   AND t.created_at BETWEEN now()-interval '30 seconds' AND now()
+   AND t.currency='ETB' AND t.movement_type='debit' AND t.result_status='OK'
+   AND NOT t.rollback AND t.amount_minor>0 AND p.state='active'
+   AND p.expires>floor(extract(epoch from clock_timestamp())*1000)
+   AND s.expires>p.expires
+  LIMIT 1 FOR UPDATE OF p SKIP LOCKED
+ )
+ UPDATE sw_csa.play_sessions p SET expires=e.expires
+ FROM eligible e WHERE p.id=e.id AND p.state='active' AND p.expires<e.expires`;
+export function createStakeRenewal(pool,account,now=Date.now){
+ const recent=new Map();
+ const pending=new Set();
+ return m=>{
+  if(pending.size>=8||m.type!=='debit'||m.rollback||!(m.amount>0)||!m.game_id)return;
+  const key=JSON.stringify([m.player_id,m.game_id]),at=now();
+  if(pending.has(key)||recent.get(key)>at)return;
+  pending.add(key);
+  void Promise.resolve().then(()=>pool.query(RENEW_STAKE_SQL,[account,m.transaction_id,m.player_id,m.game_id]))
+   .then(r=>{
+    if(!r.rowCount)return;
+    if(recent.size>=4096)recent.delete(recent.keys().next().value);
+    recent.set(key,at+25000);
+   }).catch(()=>console.warn('csa_stake_renewal_unavailable')).finally(()=>pending.delete(key));
+ };
 }

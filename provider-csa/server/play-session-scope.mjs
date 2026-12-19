@@ -48,7 +48,7 @@ const renew = `
    AND (p.auth_hash=s.token OR p.auth_hash=encode(sha256(convert_to(s.token,'UTF8')),'hex'))
   WHERE p.id=$1::uuid AND p.account_id=$2 AND p.currency='ETB' AND p.state='active'
    AND s.token=ANY($3::text[]) AND s.expires>p.expires
-   AND p.expires>$4::bigint AND p.expires<=$4::bigint+120000
+   AND p.expires>$4::bigint AND p.expires<=$4::bigint+3575000
   ORDER BY s.expires DESC LIMIT 1 FOR UPDATE OF p SKIP LOCKED
  )
  UPDATE sw_csa.play_sessions p SET expires=e.renewed
@@ -96,7 +96,7 @@ export function withActivePlayRenewal(original,{pool,accountId,admit,blocked,now
     if(!response.ok||body?.action!=='heartbeat'||typeof body.id!=='string'||!playId.test(body.id))return response;
     try{
       const reply=await response.clone().json(),at=now(),expires=Number(reply.expires);
-      if(reply.active!==true||!Number.isSafeInteger(expires)||expires<=at||expires>at+120000)return response;
+      if(reply.active!==true||!Number.isSafeInteger(expires)||expires<=at||expires>at+3575000)return response;
       const hashed=createHash('sha256').update(token).digest('hex');
       const result=await pool.query({text:renew,values:[body.id,accountId,[token,hashed],at],query_timeout:400});
       const refreshed=Number(result.rows[0]?.expires);

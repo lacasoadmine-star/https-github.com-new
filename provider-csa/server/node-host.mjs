@@ -11,7 +11,7 @@ import {preparePaidRounds} from './winner-index.mjs';
 import {createWinnersReader} from './winners.mjs';
 import {createOwnerFunding} from './owner-funding.mjs';
 import {auditPlaySchema} from './play-schema-audit.mjs';
-import {installActivePlayLease} from './active-play-lease.mjs';
+import {installActivePlayLease,createStakeRenewal} from './active-play-lease.mjs';
 import {withBalanceSnapshots} from './balance-snapshot.mjs';
 import {createBalanceDiagnostics} from './balance-diagnostics.mjs';
 import {createFairBalanceQueue} from './fair-balance-queue.mjs';
@@ -47,8 +47,11 @@ const winnersPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,c
 winnersPool.on('error',()=>console.warn('sw_day_readonly_idle'));
 const winners=createWinnersReader({pool:winnersPool});
 const fundingPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:3,connectionTimeoutMillis:2000,idleTimeoutMillis:1000});
+const reportPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:2000,idleTimeoutMillis:15000,
+ application_name:'sw_agent_reports',options:'-c default_transaction_read_only=on -c jit=off -c max_parallel_workers_per_gather=0'});
+reportPool.on('error',()=>console.warn('sw_agent_reports_idle'));
 const ownerFunding=createOwnerFunding({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
-const ownerManagement=createOwnerManagement({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
+const ownerManagement=createOwnerManagement({pool:fundingPool,reportPool,onError:event=>console.error(JSON.stringify(event))});
 const ownerAccounts=createOwnerAccounts({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const agentCreation=createAgentCreation({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const paymentPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:4,connectionTimeoutMillis:1500,idleTimeoutMillis:1000});
@@ -67,7 +70,7 @@ const refreshLimits=()=>void monitor.refresh().catch(()=>console.warn('Owner gam
 const limitTimer=setInterval(refreshLimits,30000);
 limitTimer.unref();
 refreshLimits();
-const controlCenter=createControlCenter({pool:fundingPool,operationsPool,refreshLimits,onError:event=>console.error(JSON.stringify(event))});
+const controlCenter=createControlCenter({pool:fundingPool,reportPool,operationsPool,refreshLimits,onError:event=>console.error(JSON.stringify(event))});
 const fastCallbacks='-c jit=off -c max_parallel_workers_per_gather=0';
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,options:fastCallbacks,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,options:fastCallbacks,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
@@ -92,6 +95,9 @@ const movementQueue=createCallbackQueue({concurrency:16});
 // A signed late settlement still needs the original wallet decision. Give
 // old grants separate capacity without rejecting queued money after 1s.
 const retiredQueue=createCallbackQueue({concurrency:2});
+const stakeLeasePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:400,idleTimeoutMillis:15000,
+ application_name:'sw_stake_lease',options:'-c statement_timeout=250ms -c lock_timeout=100ms -c jit=off'});
+stakeLeasePool.on('error',()=>console.warn('sw_stake_lease_idle'));
 const resolveAffinity=createCallbackAffinity({pool:sessionScopePool,accountId:process.env.CSA_KEY_ID});
 const playActions=['create','open','heartbeat','end'];
 const playTiming=createWalletCallbackTiming({kinds:playActions,event:'csa_play_action_timing'});
@@ -131,7 +137,7 @@ const callbacks=withBalanceSnapshots({async fetch(request){
  if(path===CALLBACK_PATH)return app.fetch(request);
  if(path==='/api/csa/play-session')return playSession(request);
  return await walletActivity(request)||await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
-}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit});
+}},{renewStake:createStakeRenewal(stakeLeasePool,process.env.CSA_KEY_ID),pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit});
 const inboxPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,connectionTimeoutMillis:1400,idleTimeoutMillis:30000,
  application_name:'sw_verified_inbox',options:'-c statement_timeout=1400ms -c lock_timeout=120ms -c jit=off'});
 inboxPool.on('error',()=>console.warn('sw_inbox_connection_error'));
@@ -154,7 +160,7 @@ setTimeout(()=>void auditRoundScope(createPool,process.env.CSA_KEY_ID),22000).un
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
  void creditInbox.close().finally(()=>inboxPool.end());
- for(const pool of [winnersPool,operationsPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,...playPools])void pool.end();
+ for(const pool of [winnersPool,operationsPool,reportPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,stakeLeasePool,...playPools])void pool.end();
  void paymentPool.end();
  void closeWalletPool();
 });server.closeIdleConnections();});

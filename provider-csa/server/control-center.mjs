@@ -10,14 +10,14 @@ const json=(v,status=200)=>Response.json(v,{status,headers:{'cache-control':'pri
 const origins=new Set(['https://agentsystem.superwinn.net','https://agent.superwinn.net','https://superwin-agent.apdiy61.workers.dev']);
 export const CONTROL_CENTER_PATH='/api/control-center';
 const tier=`coalesce((SELECT a.details->>'value' FROM sw_rebuild.audit a WHERE a.target=u.id AND a.event='owner_access_change' AND a.details->>'action'='tier' ORDER BY a.id DESC LIMIT 1),to_jsonb(u)->>'tier','agent')`;
-export function createControlCenter({pool,operationsPool,env=process.env,now=Date.now,fetcher=fetch,refreshLimits=()=>{},onError=()=>{}}){return async request=>{
+export function createControlCenter({pool,reportPool=pool,operationsPool,env=process.env,now=Date.now,fetcher=fetch,refreshLimits=()=>{},onError=()=>{}}){return async request=>{
  const url=new URL(request.url);if(url.pathname!==CONTROL_CENTER_PATH)return null;let c;
  try{
   if(!['GET','POST'].includes(request.method))fail('METHOD_NOT_ALLOWED',405);
   if([...url.searchParams.keys()].some(k=>!['from','to','after','q','section'].includes(k)||url.searchParams.getAll(k).length!==1))fail('INVALID_FILTER');
   const token=request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];if(!token)fail('LOGIN_REQUIRED',401);
   let body;if(request.method==='POST'){if(!origins.has(request.headers.get('origin')))fail('ORIGIN_NOT_ALLOWED',403);if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))fail('JSON_REQUIRED',415);try{body=JSON.parse(new TextDecoder().decode(await readBody(request,4096)));}catch{fail('INVALID_REQUEST');}}
-  c=await pool.connect();await c.query(body?'BEGIN':'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='5000ms'; SET LOCAL lock_timeout='1500ms'");
+  c=await (request.method==='GET'?reportPool:pool).connect();await c.query(body?'BEGIN':'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='5000ms'; SET LOCAL lock_timeout='1500ms'");
   const users=(await c.query(`SELECT u.id,u.role,u.status,u.public_id::text,u.username,${tier} tier FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id WHERE s.token=ANY($1::text[]) AND s.expires>$2${body?' FOR SHARE OF s,u':''}`,[[token,hash(token)],now()])).rows;
   if(users.length!==1)fail('LOGIN_REQUIRED',401);const actor=users[0],owner=actor.role==='owner';if(actor.status!=='active'||!['owner','agent'].includes(actor.role))fail('MANAGEMENT_ACCESS_REQUIRED',403);
   if(body){
