@@ -8,7 +8,7 @@ import {createCsaPostgresStore, SQL} from './postgres.mjs';
 import {createCsaWalletHandler} from './handler.mjs';
 import {withBalanceSnapshots} from './balance-snapshot.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
-import {createCreditInbox} from './credit-inbox.mjs';
+import {createCreditInbox,settlementSnapshot} from './credit-inbox.mjs';
 import {providerDelivery} from './provider-delivery.mjs';
 import {payoutCoverage} from './cash-audit.mjs';
 import {settlementContext, assertCreditGrant} from './credit-context.mjs';
@@ -132,6 +132,33 @@ test('signed game results across funding, withdrawals and session changes',async
    assert.equal((await send('b','B','5','credit',600)).balance,1700);
    assert.deepEqual(await payoutCoverage(pool,env.CSA_KEY_ID),
     {postings:5,games:2,after_one_deposit:4,after_withdrawal:2,repeat_players_after_one:1});
+  });
+  await t.test('read-only job snapshot separates balance refusals from confirmed wins',async()=>{
+   let summary;
+   await settlementSnapshot(()=>new pg.Pool({connectionString:url.href,max:1}),env.CSA_KEY_ID,x=>summary=x);
+   assert.equal(summary.event,'csa_settlement_snapshot');
+   assert.equal(summary.pending,0);
+   assert.equal(summary.failed,0);
+   assert.equal(summary.unverified,0);
+   assert.equal(summary.receipts24h.insufficient,2);
+   assert.equal(summary.receipts24h.wins,5);
+  });
+  await t.test('a debit committed between reads on another replica permits exactly one payout',async()=>{
+   const query=pool.query.bind(pool);
+   let missed=false;
+   pool.query=async(...args)=>{
+    const result=await query(...args);
+    if(args[0]?.name==='sw_credit_grant_v1'&&!missed&&args[0].values[2]==='remote'){
+     missed=true;
+     assert.equal(result.rowCount,0);
+     assert.equal((await send('b','B','remote','debit',100)).status,'OK');
+    }
+    return result;
+   };
+   try{
+    for(let i=0;i<2;i++)assert.equal((await send('b','B','remote','credit',200)).balance,1800);
+    assert(missed);
+   }finally{pool.query=query;}
   });
   // Optional offline sweep over a JSON array of public catalogue IDs.
   // All signed results come from the fixture. No game is opened remotely.

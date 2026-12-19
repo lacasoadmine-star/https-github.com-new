@@ -256,7 +256,14 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
     observe('overlapping_debit');
     await Promise.allSettled(stakes);
    }
-   const g=await binding(m);
+   let g=await binding(m);
+   // An in-flight debit on another replica is invisible to the local map.
+   // Release the checkout before one bounded reread. Never infer a grant.
+   if(!g&&!stakes&&!standaloneAward(m.reason)){
+    await new Promise(resolve=>setTimeout(resolve,100));
+    g=await binding(m);
+    if(g)observe('grant_visible_on_retry');
+   }
    if(g){
     const queued=await storage.query(`INSERT INTO sw_csa.credit_jobs_v1
      (account_id,transaction_id,fingerprint,user_id,play_session_id,accepted_ms,envelope,lease,next_ms)
@@ -293,7 +300,11 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
    if(!verifySignature(request.headers,raw,{keyId:account,secret,now:()=>at}))throw Error('SIGNATURE');
    m=normalized(payload,strict,poll);
    if(request.headers.has('idempotency-key')&&request.headers.get('idempotency-key')!==m.transaction_id)throw Error('KEY');
-  }catch{return wire(failed,m,strict,poll);}
+  }catch(err){
+   const reason=['SIGNATURE','KEY','GRANT'].includes(err.message)?err.message:'PAYLOAD';
+   observe((poll?'invalid_poll_':'invalid_credit_')+reason);
+   return wire(failed,m,strict,poll);
+  }
   try{
    const result=await receive(request,m,raw,at,strict,poll);
    observe((poll?'poll_':'reply_')+result.status);
@@ -317,4 +328,35 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  const timer=automatic?setInterval(drain,1000).unref():null;
  const monitor=automatic?setInterval(stats,30000).unref():null;
  return {accept,trackDebit,drain,stats,async close(){stopping=true;clearInterval(timer);clearInterval(monitor);await Promise.allSettled([...resident.values()].map(v=>v.task));}};
+}
+
+// Read-only snapshot on a separate connection. Counts are account-wide
+// for jobs, and limited to the preceding day for immutable ETB receipts.
+export async function settlementSnapshot(createPool,account,log=e=>console.info(JSON.stringify(e))){
+ const pool=createPool();
+ let c;
+ try{
+  c=await pool.connect();
+  await c.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");
+  await c.query("SET LOCAL lock_timeout='100ms'; SET LOCAL statement_timeout='2000ms'; SET LOCAL jit=off");
+  const {rows:[summary]}=await c.query(`
+   SELECT now() AS as_of,
+    count(*) FILTER (WHERE state='PENDING')::int AS pending,
+    count(*) FILTER (WHERE state='FAILED')::int AS failed,
+    count(*) FILTER (WHERE state='UNVERIFIED')::int AS unverified,
+    count(*) FILTER (WHERE state='VERIFIED')::int AS verified
+   FROM sw_csa.credit_jobs_v1 WHERE account_id=$1`,[account]);
+  const {rows:[receipts]}=await c.query(`
+   SELECT count(DISTINCT game_id)::int AS games,
+    count(*) FILTER (WHERE result_status='INSUFFICIENT_FUNDS')::int AS insufficient,
+    count(*) FILTER (WHERE rollback AND result_status='OK')::int AS reversals,
+    count(*) FILTER (WHERE NOT rollback AND result_status='OK' AND movement_type='credit' AND amount_minor>0)::int AS wins
+   FROM sw_csa.transactions WHERE account_id=$1 AND currency='ETB'
+    AND created_at>=now()-interval '24 hours' AND created_at<now()`,[account]);
+  await c.query('COMMIT');
+  log({event:'csa_settlement_snapshot',...summary,receipts24h:receipts});
+ }catch(e){
+  await c?.query('ROLLBACK').catch(()=>{});
+  log({event:'csa_settlement_snapshot_unavailable',code:/^[A-Z0-9]{5}$/.test(e.code)?e.code:'UNKNOWN'});
+ }finally{c?.release();await pool.end().catch(()=>{});}
 }

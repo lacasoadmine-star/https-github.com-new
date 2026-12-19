@@ -1,4 +1,4 @@
-import {createCreditInbox} from './credit-inbox.mjs';
+import {createCreditInbox,settlementSnapshot} from './credit-inbox.mjs';
 import {auditCash} from './cash-audit.mjs';
 import {auditRoundScope} from './callback-scope.mjs';
 import './wallet-repeat-install.mjs';
@@ -137,6 +137,7 @@ const inboxPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,con
 inboxPool.on('error',()=>console.warn('sw_inbox_connection_error'));
 const creditInbox=await createCreditInbox({pool:inboxPool,application:callbacks});
 const server=createWalletExpressServer({...callbacks,creditInbox});
+setTimeout(()=>void settlementSnapshot(createPool,process.env.CSA_KEY_ID),27000).unref();
 setTimeout(()=>void auditCash(operationsPool,process.env.CSA_KEY_ID),37000).unref();
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 const cashbackAudit=setTimeout(async()=>{
