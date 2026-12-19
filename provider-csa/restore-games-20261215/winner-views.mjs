@@ -81,7 +81,7 @@ export function createWinnersPanel({ openDetails, publicGame }) {
     }
   }
 
-  const keys = ['month', 'day'];
+  const keys = ['month', 'week', 'day'];
   for (const key of keys) {
     const item = button(periods[key].toUpperCase(), () => view.choose(key));
     item.dataset.period = key;
@@ -128,10 +128,21 @@ export function board(dialog, initial, first) {
   const options = el('div', 'sw-periods');
   options.setAttribute('role', 'group');
   options.setAttribute('aria-label', 'Leaderboard period');
+  const modes = el('div', 'sw-modes');
+  modes.setAttribute('role', 'group');
+  modes.setAttribute('aria-label', 'Rank by');
+  modes.hidden = true;
+  let selected;
+  for (const [mode, title] of [['winners', 'Top Winners'], ['games', 'Top 7 Games']]) {
+    const tab = el('button', '', title);
+    tab.type = 'button';
+    tab.dataset.mode = mode;
+    tab.addEventListener('click', () => view.choose(selected + (mode === 'games' ? '-games' : '')));
+    modes.append(tab);
+  }
   const card = el('div', 'sw-scorebox');
   const heading = el('h4', '', first ? 'Leaderboard' : 'Top Winners');
   const columns = el('div', 'sw-columns');
-  for (const label of ['#', 'Player ID', 'Game', 'Paid']) columns.append(el('span', '', label));
   const rows = el('div', 'sw-scroll');
   rows.tabIndex = 0;
   rows.setAttribute('role', 'region');
@@ -144,7 +155,8 @@ export function board(dialog, initial, first) {
   retry.hidden = true;
   tools.append(retry);
   card.append(heading, columns, rows);
-  box.append(options, card, status, tools, el('p', 'sw-explain', 'Each payout includes the returned stake. Tap a row for the game and time.'));
+  const explain = el('p', 'sw-explain');
+  box.append(options, modes, card, status, tools, explain);
   dialog.querySelector(first ? 'section > header' : '.sw-offer').after(box);
   const clock = new Intl.DateTimeFormat('en-GB', { dateStyle: 'short', timeStyle: 'medium', timeZone: 'Africa/Addis_Ababa' });
   let closed = false, view, touching = false, scrolling = false, release;
@@ -185,7 +197,7 @@ export function board(dialog, initial, first) {
         const item = el('button', '', label);
         item.type = 'button';
         item.dataset.range = key;
-        item.addEventListener('click', () => view.choose(key));
+        item.addEventListener('click', () => view.choose(key + (card.dataset.games === 'true' && ['week', 'all'].includes(key) ? '-games' : '')));
         options.append(item);
       }
       view = feed.watchResults({
@@ -195,10 +207,22 @@ export function board(dialog, initial, first) {
           !!rows.querySelector(':focus-visible:not(.sw-scroll)'),
         select(key) {
           rows.scrollTop = 0;
-          heading.textContent = key === 'live' ? 'Latest payouts today' : (first ? 'Leaderboard' : 'Top Winners') + ' · ' + feed.periods[key];
-          for (const item of options.children) item.setAttribute('aria-pressed', String(item.dataset.range === key));
+          const games = key.endsWith('-games');
+          selected = games ? key.slice(0, -6) : key;
+          card.dataset.games = String(games);
+          modes.hidden = !['week', 'all'].includes(selected);
+          for (const item of modes.children) item.setAttribute('aria-pressed', String(item.dataset.mode === (games ? 'games' : 'winners')));
+          const labels = games ? ['#', 'Game', 'Rounds', 'Top payout'] : ['#', 'Player ID', 'Game', 'Paid'];
+          columns.replaceChildren(...labels.map(text => el('span', '', text)));
+          heading.textContent = key === 'live' ? 'Latest payouts today' :
+            (games ? 'Most paid rounds' : first ? 'Leaderboard' : 'Top Winners') + ' · ' + feed.periods[selected];
+          explain.textContent = games
+            ? 'Ranked by rounds with a payout, including returned stakes. Counts depend on play volume and do not predict future results.'
+            : 'Each payout includes the returned stake. Tap a row for the game and time.';
+          for (const item of options.children) item.setAttribute('aria-pressed', String(item.dataset.range === selected));
         },
         render(list, key) {
+          const games = key.endsWith('-games');
           const fragment = document.createDocumentFragment();
           for (const [i, w] of list.entries()) {
             const row = el('details', 'sw-score'), summary = el('summary', '');
@@ -207,9 +231,12 @@ export function board(dialog, initial, first) {
             const price = feed.formatEtb(w.amount_minor);
             const when = clock.format(new Date(w.played_at)) + ' GMT+3';
             summary.append(el('span', i < 3 && key !== 'live' ? 'sw-medal' : '', i + 1),
-              el('span', '', w.player), el('span', '', name), el('span', '', price));
+              el('span', '', games ? name : w.player), el('span', '', games ? w.paid_rounds.toLocaleString('en-US') : name), el('span', '', price));
             const more = el('div', 'sw-more'), label = el('div', '', name);
-            label.append(el('br', ''), document.createTextNode(when));
+            if (games) {
+              label.append(el('br',''), document.createTextNode('Top payout · ' + w.player + ' · ' + when),
+                el('br',''), document.createTextNode('Latest payout · ' + clock.format(new Date(w.last_paid_at)) + ' GMT+3'));
+            } else label.append(el('br', ''), document.createTextNode(when));
             more.append(label);
             row.append(summary, more);
             // Only an expanded row owns a form. Dismissing the row invalidates

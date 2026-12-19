@@ -77,6 +77,36 @@ test('a stale reply or an open row cannot retain a different period or launch de
   assert.deepEqual(shown, ['live', undefined]);
 });
 
+test('weekly and lifetime game counts never replace individual wins or another selection', async t => {
+  const jobs = fixture(t);
+  const {watchResults, readWinners} = await import('../restore-games-20261215/live-results.mjs?week');
+  let selected, rows;
+  const view = watchResults({
+    initial: 'week', status: {}, retry: new EventTarget(), busy() {},
+    visible: () => true, held: () => false,
+    select: v => { selected = v; }, render: data => { rows = data; }
+  });
+  view.choose('week-games');
+  assert.deepEqual(jobs.map(j => j.url), ['/api/csa/winners?period=week', '/api/csa/winners?period=week&order=games']);
+  const rank = { ...row(550), paid_rounds: 8, last_paid_at: row(550).played_at };
+  jobs[1].resolve(reply('week', [rank], 'games'));
+  jobs[0].resolve(reply('week', [row(800)]));
+  await new Promise(setImmediate);
+  assert.equal(selected, 'week-games');
+  assert.deepEqual(rows, [rank]);
+  view.choose('week');
+  assert.deepEqual(rows, [row(800)]);
+  view.choose('all-games');
+  assert.deepEqual(rows, []);
+  assert.equal(jobs[2].url, '/api/csa/winners?period=all&order=games');
+  jobs[2].resolve(reply('all', [rank, rank], 'games'));
+  await new Promise(setImmediate);
+  assert.deepEqual(rows, []);
+  await assert.rejects(readWinners('day','games'));
+  await assert.rejects(readWinners('week','recent'));
+  view.dispose();
+});
+
 test('hourly winner headings target the live list and leave unrelated caption links alone', async () => {
   const fixture = [
     "const mock={inline_keyboard:[[{text:'Superwin Games',url:'https://superwinn.net/'}]]};",

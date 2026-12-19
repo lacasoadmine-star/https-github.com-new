@@ -5,7 +5,7 @@ const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Addis_Ababa',
 const number = new Intl.NumberFormat('en-US');
 const pending = new Map();
 const cache = new Map();
-export const periods = { day: 'Daily', month: 'Monthly', all: 'All time', live: 'Live' };
+export const periods = { day: 'Daily', week: '7 days', month: 'Monthly', all: 'All time', live: 'Live' };
 
 export function formatEtb(minor) {
   const amount = BigInt(minor);
@@ -14,7 +14,7 @@ export function formatEtb(minor) {
 }
 
 export function periodBucket(period) {
-  if (period === 'all') return 'all';
+  if (period === 'all' || period === 'all-games') return 'all';
   return localDate.format(new Date()).slice(0, period === 'month' ? 7 : 10);
 }
 
@@ -35,17 +35,19 @@ function current(key) {
 }
 
 export function readWinners(period, order = 'biggest') {
-  if (!['day', 'month', 'all'].includes(period) || !(order === 'biggest' || (order === 'recent' && period === 'day'))) {
+  const games = order === 'games';
+  if (!['day', 'week', 'month', 'all'].includes(period) || !(order === 'biggest' ||
+    (order === 'recent' && period === 'day') || (games && ['week','all'].includes(period)))) {
     return Promise.reject(Error('Invalid winner period'));
   }
-  const key = order === 'recent' ? 'live' : period;
+  const key = order === 'recent' ? 'live' : games ? period + '-games' : period;
   const bucket = periodBucket(key);
   const id = key + ':' + bucket;
   const previous = current(key);
   if (previous && Date.now() < previous.expires) return Promise.resolve(previous.data);
   if (pending.has(id)) return pending.get(id);
   const query = new URLSearchParams({ period });
-  if (order === 'recent') query.set('order', order);
+  if (order !== 'biggest') query.set('order', order);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8500);
   const job = (async () => {
@@ -60,7 +62,12 @@ export function readWinners(period, order = 'biggest') {
     }
     const winners = data.winners.filter(valid);
     if (data.winners.length && !winners.length) throw Error('Invalid payouts');
-    winners.sort(order === 'recent'
+    if (games) {
+      if (winners.length > 7 || new Set(winners.map(w => w.game.id)).size !== winners.length ||
+          winners.some(w => !Number.isSafeInteger(w.paid_rounds) || w.paid_rounds < 1 ||
+            !(Date.parse(w.last_paid_at) >= Date.parse(w.played_at)))) throw Error('Invalid game ranks');
+      winners.sort((a,b) => b.paid_rounds - a.paid_rounds);
+    } else winners.sort(order === 'recent'
       ? (a, b) => Date.parse(b.played_at) - Date.parse(a.played_at)
       : (a, b) => b.amount_minor - a.amount_minor || Date.parse(b.played_at) - Date.parse(a.played_at));
     const result = { winners, updated_at: data.updated_at, delayed: response.headers?.get('x-sw-feed') === 'delayed' };
@@ -117,7 +124,8 @@ export function watchResults({ initial, visible, held, select, render, status, b
     waiting = true;
     busy(true);
     try {
-      const data = await (key === 'live' ? readWinners('day', 'recent') : readWinners(key));
+      const data = await (key === 'live' ? readWinners('day', 'recent') :
+        key.endsWith('-games') ? readWinners(key.slice(0, -6), 'games') : readWinners(key));
       if (disposed || ticket !== own) return;
       failures = 0;
       if (!document.hidden && visible()) display(data);
@@ -133,7 +141,7 @@ export function watchResults({ initial, visible, held, select, render, status, b
     }
   }
   function choose(value) {
-    if (disposed || !Object.hasOwn(periods, value) || key === value) return;
+    if (disposed || !(Object.hasOwn(periods, value) || value === 'week-games' || value === 'all-games') || key === value) return;
     clearTimeout(timer);
     ticket++;
     key = value;
