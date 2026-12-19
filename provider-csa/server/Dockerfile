@@ -12,6 +12,7 @@ COPY active-play-lease.mjs ./
 COPY balance-snapshot.mjs balance-diagnostics.mjs fair-balance-queue.mjs warm-balance-pool.mjs contract.mjs ./
 COPY callback-queue.mjs ./
 COPY --chmod=0644 wallet-callback-timing.mjs ./
+COPY cash-audit.mjs credit-context.mjs credit-inbox.mjs official-contract.mjs ./
 COPY credit-recovery.mjs posted-debit.mjs callback-scope.mjs winner-index.mjs ./
 COPY --chmod=0644 play-session-scope.mjs ./
 COPY wallet-lock-admission.mjs ./

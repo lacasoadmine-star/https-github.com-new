@@ -130,10 +130,10 @@ export function patchPrivateWallet(source) {
     'const grant=await f.query('+JSON.stringify(SETTLED_ROUND_GRANT_SQL)+',[t,E.player_id,E.round_id,E.game_id,L,E.currency]);' +
     'swAmbiguousRound=grant.rowCount>1;if(grant.rowCount===1)journalPlayId=grant.rows[0].play_session_id;}' +
     'if(stablePlayer){journalPlayId=swBoundGrant(E,T,journalPlayId,swAmbiguousRound);' +
-    'if(E.amount>0&&!journalPlayId)m("ROUND_SCOPE_MISMATCH",409);}' +
+    'swAssertCreditGrant(journalPlayId,L,E);if(E.amount>0&&!journalPlayId)m("ROUND_SCOPE_MISMATCH",409);}' +
     'let v=BigInt(E.amount)');
   source=replaceOnce(source, 'I,N?T.play_id:null]),{status:G,balance:J(j)}', 'I,journalPlayId]),{status:G,balance:J(j)}');
-  return perGamePlayRuntimeSource()+playSessionDiagnosticsRuntimeSource()+swBoundGrant.toString()+'\n'+source;
+  return 'import {assertCreditGrant as swAssertCreditGrant} from "./credit-context.mjs";\n'+perGamePlayRuntimeSource()+playSessionDiagnosticsRuntimeSource()+swBoundGrant.toString()+'\n'+source;
 }
 
 let walletUrl;

@@ -67,8 +67,20 @@ export async function readOwnerReport(c,url,now,{scopeRoot=null}={}){
   const group="CASE WHEN t.kind IN('bet','win') THEN regexp_replace(t.id,':(bet|win)$','') ELSE t.id END";
   const cte=`WITH ${scope}matched AS MATERIALIZED(SELECT t.*,${group} group_id FROM sw_rebuild.transfers t WHERE ${checks.join(' AND ')}),records AS(SELECT * FROM matched${related==='true'&&kinds.some(k=>['bet','win'].includes(k))?` UNION ALL SELECT t.*,${group} group_id FROM sw_rebuild.transfers t WHERE ${visible} AND t.kind IN('bet','win') AND ${group} IN(SELECT group_id FROM matched) AND NOT EXISTS(SELECT 1 FROM matched m WHERE m.id=t.id)`:''})`;
   const ordering=order({group:'group_id',date:'created_at',amount:'amount::bigint',type:'kind',participants:'participant_count'},'created_at DESC,id DESC');
-  const totals=(await c.query(cte+` SELECT count(*)::text transactions,coalesce(sum(amount) FILTER(WHERE kind IN('agent_transfer','telebirr_deposit','cbebirr_deposit')),0)::text deposit_amount,coalesce(sum(amount) FILTER(WHERE kind IN('agent_withdrawal','agent_cash_withdrawal')),0)::text withdrawal_amount FROM records`,args)).rows[0];
+  // Staff funding remains visible as a transfer, but it is not a
+  // second Player deposit. Apply the same scope, date, and search filters
+  // to the complete result set, independently of the selected page.
+  const totals=(await c.query(cte+` SELECT count(*)::text transactions,
+   coalesce(sum(r.amount) FILTER(WHERE d.role='player' AND
+    (r.kind IN ('telebirr_deposit','cbebirr_deposit') OR (r.kind='agent_transfer' AND r.actor=r.sender))),0)::text deposit_amount,
+   coalesce(sum(r.amount) FILTER(WHERE (r.kind='agent_withdrawal' AND s.role='player')
+    OR (r.kind='agent_cash_withdrawal' AND r.sender='escrow' AND r.recipient=r.actor)),0)::text withdrawal_amount,
+   coalesce(sum(r.amount) FILTER(WHERE r.kind='agent_transfer' AND d.role IN('owner','agent','cashier')),0)::text staff_funding_amount
+   FROM records r LEFT JOIN sw_rebuild.users d ON d.id=r.recipient LEFT JOIN sw_rebuild.users s ON s.id=r.sender`,args)).rows[0];
   const rows=(await c.query(cte+` SELECT r.id,r.group_id,r.kind,r.amount::text,r.created_at,
+    CASE WHEN r.kind='agent_transfer' AND r.actor=r.sender THEN
+     CASE WHEN EXISTS(SELECT 1 FROM sw_rebuild.users u WHERE u.id=r.recipient AND u.role='player')
+      THEN 'player_deposit' ELSE 'staff_funding' END END AS transfer_class,
     ${scopeRoot?'':`r.id transaction_id,
       CASE WHEN r.kind='telebirr_deposit' AND r.id LIKE 'self-deposit:%' THEN
        (SELECT u.public_id::text FROM sw_rebuild.users u WHERE u.id=r.recipient AND u.role='player') END player_external_id,

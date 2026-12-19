@@ -1,3 +1,5 @@
+import {createCreditInbox} from './credit-inbox.mjs';
+import {auditCash} from './cash-audit.mjs';
 import {auditRoundScope} from './callback-scope.mjs';
 import './wallet-repeat-install.mjs';
 import {register} from 'node:module';
@@ -66,8 +68,9 @@ const limitTimer=setInterval(refreshLimits,30000);
 limitTimer.unref();
 refreshLimits();
 const controlCenter=createControlCenter({pool:fundingPool,operationsPool,refreshLimits,onError:event=>console.error(JSON.stringify(event))});
-const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
-const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
+const fastCallbacks='-c jit=off -c max_parallel_workers_per_gather=0';
+const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,options:fastCallbacks,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
+const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,options:fastCallbacks,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
 const retiredPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:400,idleTimeoutMillis:10000});
 const creditRecoveryPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:4,min:1,connectionTimeoutMillis:350,idleTimeoutMillis:60000,
  options:'-c default_transaction_read_only=on -c statement_timeout=150ms -c lock_timeout=100ms'});
@@ -123,12 +126,18 @@ const timingTimer=setInterval(()=>{
 timingTimer.unref();
 console.info(JSON.stringify({event:'csa_callback_admission_installed',balanceConnections:16,movementConnections:16,movementActivePerPlayer:1,releaseWakeups:true,lateMovementConnections:2,busyAdmissionErrors:false,originalFinancialHandlerRetained:true,financialWrites:0}));
 console.info(JSON.stringify({event:'csa_play_admission_installed',launchConnections:12,activeConnections:8,originalPlayHandlerRetained:true}));
-const server=createWalletExpressServer(withBalanceSnapshots({async fetch(request){
+const callbacks=withBalanceSnapshots({async fetch(request){
  const path=new URL(request.url).pathname;
  if(path===CALLBACK_PATH)return app.fetch(request);
  if(path==='/api/csa/play-session')return playSession(request);
  return await walletActivity(request)||await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
-}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit}));
+}},{pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit});
+const inboxPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,connectionTimeoutMillis:1400,idleTimeoutMillis:30000,
+ application_name:'sw_verified_inbox',options:'-c statement_timeout=1400ms -c lock_timeout=120ms -c jit=off'});
+inboxPool.on('error',()=>console.warn('sw_inbox_connection_error'));
+const creditInbox=await createCreditInbox({pool:inboxPool,application:callbacks});
+const server=createWalletExpressServer({...callbacks,creditInbox});
+setTimeout(()=>void auditCash(operationsPool,process.env.CSA_KEY_ID),37000).unref();
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 const cashbackAudit=setTimeout(async()=>{
  const evidence=await readCashbackReadiness(fundingPool);
@@ -143,6 +152,7 @@ setTimeout(()=>void preparePaidRounds(createPool),3000).unref();
 setTimeout(()=>void auditRoundScope(createPool,process.env.CSA_KEY_ID),22000).unref();
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
+ void creditInbox.close().finally(()=>inboxPool.end());
  for(const pool of [winnersPool,operationsPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,...playPools])void pool.end();
  void paymentPool.end();
  void closeWalletPool();

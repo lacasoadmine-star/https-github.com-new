@@ -198,8 +198,10 @@ function providerDelivery(application, env = process.env) {
   }
   return async (request) => {
     const path = new URL(request.url).pathname, strict = officialCallback(path);
-    if (path !== CALLBACK_PATH && !strict) return application.fetch(request);
-    const refuse = (error, status) => strict ? response({ status: "ERROR", error }, status) : response({ status: "ERROR" });
+    const poll = path === "/api/csa/settlement-status" && !!application.creditInbox;
+    if (poll && request.method !== "POST") return response({ status: "UNVERIFIED" }, 405);
+    if (path !== CALLBACK_PATH && !strict && !poll) return application.fetch(request);
+    const refuse = (error, status) => poll ? response({ status: "UNVERIFIED" }, status) : strict ? response({ status: "ERROR", error }, status) : response({ status: "ERROR" });
     if (request.method !== "POST") return refuse("METHOD_NOT_ALLOWED", 405);
     if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type") || "")) return refuse("JSON_REQUIRED", 400);
     let payload, raw;
@@ -207,9 +209,12 @@ function providerDelivery(application, env = process.env) {
       raw = await readBody(request);
       if (!verifySignature(request.headers, raw, { keyId: env.CSA_KEY_ID, secret: env.CSA_SECRET })) fail("INVALID_SIGNATURE", 401);
       payload = parseCallback(raw);
-      if (!strict) validateMessage(payload);
+      if (!strict && !poll) validateMessage(payload);
     } catch (error) {
       return error instanceof CsaWalletError ? refuse(error.code, error.status) : refuse("WALLET_UNAVAILABLE", 503);
+    }
+    if (application.creditInbox && (poll || path === "/api/wallet/callback/credit" || !strict && payload.type === "credit" && !payload.rollback && payload.amount > 0)) {
+      return application.creditInbox.accept(request, payload, raw, { poll, strict });
     }
     const deliver = () => application.fetch(new Request(request, { body: new Uint8Array(raw) }));
     if (strict || payload.type === "balance") return deliver();

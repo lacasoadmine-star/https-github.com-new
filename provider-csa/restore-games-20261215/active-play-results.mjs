@@ -89,6 +89,31 @@ export function build(modules) {
  change(backend,'signal:AbortSignal.timeout(4500)','signal:AbortSignal.timeout(12000)');
  change(backend,'const recorded=Number.isFinite(updated)?Math.min(now(),updated):at;',`if(!Number.isFinite(updated)||updated>now()+5000||winners.some(w=>bucket(Date.parse(w.played_at))!==periodId||Date.parse(w.played_at)>updated))throw Error('WINNERS_INVALID');
    const recorded=updated;`);
+ // Restrict the configured live binding to its one reviewed HTTPS origin.
+ change(backend,"if(!['/health','/api/csa/wallet',","if(!['/health','/api/csa/settlement-status','/api/csa/wallet',");
+ change(backend,"if(env.CSA_WALLET?.handle)",`if(env.PLAYER_ORIGIN==='https://superwin-player.apdiy61.workers.dev'&&(env.CSA_WALLET||!['https://superwin-csa-wallet-runtime-staging.up.railway.app','https://superwin-csa-wallet-runtime-staging.up.railway.app/'].includes(env.CSA_WALLET_ORIGIN)))throw Error('WALLET_ORIGIN_DRIFT');
+ if(env.CSA_WALLET?.handle)`);
+ change(backend,"if(!['day','month'].includes(period)||!env.CSA_WALLET_ORIGIN",`if(env.PLAYER_ORIGIN==='https://superwin-player.apdiy61.workers.dev'&&!['https://superwin-csa-wallet-runtime-staging.up.railway.app','https://superwin-csa-wallet-runtime-staging.up.railway.app/'].includes(env.CSA_WALLET_ORIGIN))throw Error('WALLET_ORIGIN_DRIFT');
+ if(!['day','month'].includes(period)||!env.CSA_WALLET_ORIGIN`);
+ change(main,'if(path===WALLET){',`if(path==='/api/csa/settlement-status'){
+     if(request.method!=='POST')return json({status:'UNVERIFIED'},405);
+     try{return await walletBackend(env,path,request);}catch{return json({status:'UNVERIFIED'},202);}
+    }
+    if(path===WALLET){`);
+ change(main,"return json(await walletDelivery(env,request,undefined,ctx));",`const body=await walletDelivery(env,request,undefined,ctx);
+     const reply=json(body,body.status==='PENDING'||body.status==='UNVERIFIED'?202:200);
+     if(reply.status===202)reply.headers.set('retry-after','2');
+     return reply;`);
+ change('wallet-delivery.mjs','if(!r.ok){note(\'upstream_http\',kind);return reject;}',`if(!r.ok){note('upstream_http',kind);return kind==='credit'&&env.CSA_WALLET_ORIGIN&&r.status>=500?{status:'UNVERIFIED'}:reject;}`);
+ change('wallet-delivery.mjs','const b=await r.json();',`const b=await r.json();
+  if(kind==='credit'&&['PENDING','UNVERIFIED'].includes(b?.status))return {status:b.status};`);
+ change('wallet-delivery.mjs',"catch{note('unconfirmed',kind);return reject;}",`catch{note('unconfirmed',kind);return kind==='credit'&&env.CSA_WALLET_ORIGIN?{status:'UNVERIFIED'}:reject;}`);
+ change(main,"!['period','order'].includes(k)","!['period','order','offset','limit'].includes(k)");
+ change(main,"let data;try{data=await readCachedWinnerFeed",`const start=url.searchParams.get('offset')??'0',take=url.searchParams.get('limit')??'10';
+     if(!/^(?:[0-9]|10)$/.test(start)||!/^(?:[1-9]|10)$/.test(take))return json({error:'INVALID_PAGE'},400);
+     let data;try{data=await readCachedWinnerFeed`);
+ change(main,"...order==='recent'?{order}:{},winners,...(data.updated_at?",`...order==='recent'?{order}:{},winners:winners.slice(+start,+start + +take),
+      ...url.searchParams.has('offset')||url.searchParams.has('limit')?{total:winners.length,next_offset:+start + +take<winners.length?+start + +take:null}:{},...(data.updated_at?`);
  return next;
 }
 
@@ -141,6 +166,18 @@ export async function creditTransport(env,path,first,send,bytes){
    // Reading the transport is part of delivery. Preserve every byte of
    // a completed wallet decision for the existing response validator.
    const raw=await response.arrayBuffer();
+   if(env.CSA_WALLET_ORIGIN&&response.status===200){
+    const b=JSON.parse(new TextDecoder().decode(raw));
+    if(b.status==='OK'){
+     const offered=response.headers.get('x-sw-credit-proof')||'';
+     const prefix=new TextEncoder().encode('sw-verified-credit-v1\n'+String(b.balance)+'\n');
+     const data=new Uint8Array(prefix.length+bytes.length);data.set(prefix);data.set(bytes,prefix.length);
+     const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.CSA_SECRET),{name:'HMAC',hash:'SHA-256'},false,['verify']);
+     if(!/^[a-f0-9]{64}$/.test(offered)||!await crypto.subtle.verify('HMAC',key,Uint8Array.from(offered.match(/../g),v=>parseInt(v,16)),data)){
+      return Response.json({status:'UNVERIFIED'},{status:202});
+     }
+    }
+   }
    return new Response(raw,{status:response.status,headers:{'content-type':'application/json'}});
   }catch(error){if(n)throw error;}
  }

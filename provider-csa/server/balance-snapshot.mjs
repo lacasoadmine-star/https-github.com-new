@@ -1,3 +1,5 @@
+import {officialMovement} from './official-contract.mjs';
+import {settlementContext} from './credit-context.mjs';
 // Keep the existing private callback handler, authorization and transaction
 // journal. A signed balance callback needs a committed snapshot, not an
 // exclusive lock on the shared house wallet. Money movements retain that lock.
@@ -135,7 +137,8 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
  installDriverAdapter();
  const posted=postedDebits(),coalesced=new Map(),inFlightMovements=new Map(),credits=pendingCredits();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
-  if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
+  const path=new URL(request.url).pathname,official=path==='/api/wallet/callback/credit'||path==='/api/wallet/callback/debit';
+  if(request.method!=='POST'||(!official&&path!=='/api/csa/wallet')||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
   const started=performance.now();
   let message,balanceKey,movementKey,forwarded=request,positiveCreditReply;
   try{
@@ -146,7 +149,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    forwarded=new Request(request,{body:new Uint8Array(raw)});
    if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now})){
     const payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
-    message=validateMessage(payload);
+    message=official?officialMovement(payload,path.endsWith('/credit')?'credit':'debit').message:validateMessage(payload);
     // The signed transaction id is authoritative. A header cannot create
     // a second identity for it or alias a different transaction.
     if((payload.session_id!=null||payload.play_session_id!=null)&&
@@ -177,11 +180,11 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
       const useRetired=affinity?.ended&&retiredQueue;
       const admission=useRetired?retiredQueue:movementQueue,selectedPool=useRetired?retiredPool:movementPool;
       const job=admission.run(lane,async()=>{
-       if(recoverCredit?.repeat&&message.type==='credit'&&!message.rollback&&message.amount>0){
+       if(!official&&recoverCredit?.repeat&&message.type==='credit'&&!message.rollback&&message.amount>0){
         const verified=await recoverCredit.repeat(message);
         if(verified)return verified;
        }
-       if(walletLockAdmission&&!useRetired&&movementKey&&message.type==='debit'&&!message.rollback){
+       if(!official&&walletLockAdmission&&!useRetired&&movementKey&&message.type==='debit'&&!message.rollback){
         const receipt=await posted.read(movementKey,selectedPool,env.CSA_KEY_ID,message);
         if(receipt)return receipt;
        }
@@ -191,7 +194,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
         // The original transaction and receipt are never replayed here.
         // A queued operation may already have used its soft budget.
         // Give its first contended probe enough time for the observed 1.8s lock after checkout.
-        walletLockDeadline:Math.min(performance.now()+activeWalletLockWaitMs,Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+2050)),
+        walletLockDeadline:settlementContext.getStore()?performance.now()+130:Math.min(performance.now()+activeWalletLockWaitMs,Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+2050)),
         walletLockWaitMs:activeWalletLockWaitMs,
        };
        let reply;

@@ -107,3 +107,19 @@ if(root)test('lost acknowledgment and concurrent positive retries keep exact sig
   for(const reply of replies)assert.deepEqual(reply,accepted?{status:'OK',balance:1535}:{status:'ERROR'});
  }
 });
+
+if(root)test('a live-origin credit requires a receipt proof over the exact signed body and committed balance',async()=>{
+ const {walletDelivery}=await import(pathToFileURL(join(root,'wallet-delivery.mjs')));
+ const {createHmac}=await import('node:crypto');
+ const env={CSA_KEY_ID:'one',CSA_SECRET:'unit-local',CSA_WALLET_ORIGIN:'https://fixture.invalid'};
+ const raw=JSON.stringify({type:'credit',amount:25,transaction_id:'nonce',currency:'ETB',game_id:'A',round_id:'1',player_id:'u'});
+ const ts=String(Math.floor(Date.now()/1000)),mac=s=>createHmac('sha256',env.CSA_SECRET).update(s).digest('hex');
+ const send=(body,proof='')=>walletDelivery(env,new Request('https://fixture.invalid/api/csa/wallet',{method:'POST',headers:{
+  'content-type':'application/json','x-csa-timestamp':ts,'x-csa-key-id':'one','x-csa-signature':mac(ts+'.'+raw)},body:raw}),
+  async()=>Response.json(body,{headers:{'x-sw-credit-proof':proof}}));
+ const proof=mac('sw-verified-credit-v1\n100\n'+raw);
+ assert.deepEqual(await send({status:'OK',balance:100}),{status:'UNVERIFIED'});
+ assert.deepEqual(await send({status:'OK',balance:101},proof),{status:'UNVERIFIED'});
+ assert.deepEqual(await send({status:'PENDING',balance:100}),{status:'PENDING'});
+ assert.deepEqual(await send({status:'OK',balance:100},proof),{status:'OK',balance:100});
+});

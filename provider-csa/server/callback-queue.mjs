@@ -1,3 +1,4 @@
+import {settlementContext} from './credit-context.mjs';
 // Only verified provider callbacks enter this admission queue. Keep one active
 // callback per canonical Player and let different Players use the pool together.
 // Waiting for capacity is not a wallet error. No money is retried or fabricated.
@@ -31,7 +32,10 @@ export function createCallbackQueue({concurrency=16}={}) {
       return new Promise((resolve,reject)=>{
         let lane=lanes.get(key);
         if(!lane){lane=[];lanes.set(key,lane);}
-        lane.push({operation,resolve,reject,at:performance.now()});pending++;
+        // A release may schedule a different player's task in the previous
+        // promise chain. Restore each caller's own authenticated context.
+        const credit=settlementContext.getStore();
+        lane.push({operation:()=>settlementContext.run(credit,operation),resolve,reject,at:performance.now()});pending++;
         peakPending=Math.max(peakPending,pending);
         if(lane.length===1&&!running.has(key))ready.add(key);
         schedule();
