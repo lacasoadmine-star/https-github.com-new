@@ -1,3 +1,4 @@
+import {scanRounds,prepareRoundIndexes} from './win-rounds.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import pg from 'pg';
@@ -91,6 +92,95 @@ test('Win Time is independent of provider results and survives concurrent delive
    assert.equal((await pool.query("SELECT * FROM sw_rebuild.transfers WHERE sender='house' AND kind='win_time_bonus' AND amount=7000")).rowCount,3);
    assert.equal((await pool.query('SELECT transfer_id FROM sw_rebuild.ledger GROUP BY transfer_id HAVING sum(delta)<>0 OR count(*)<>2')).rowCount,0);
    assert.equal((await pool.query("SELECT sum(balance)::text AS total FROM sw_rebuild.wallets")).rows[0].total,'100000');
+  });
+  const begin=at+120000;
+  const repeat={...plan,start:begin,rounds:1,operation:'rounds',key:randomUUID(),oneIn:10,budget:21000,minutes:1};
+  const scan=(...values)=>atomic((c,a,n)=>scanRounds(c,a,n,odds=>{
+    assert.equal(odds,10);
+    assert(values.length,'unexpected draw');
+    return values.shift();
+  }));
+  const details=async()=> (await call()).data.rows.find(d=>d.campaign===repeat.key);
+  await t.test('per-round owner permissions and online index setup, confirmed odds and budget',async()=>{
+   assert(await prepareRoundIndexes(pool));assert(await prepareRoundIndexes(pool));
+   assert.equal((await call(repeat,'b')).status,403);
+   for(const patch of [{oneIn:1},{oneIn:null},{rounds:2},{oneIn:3.3},{oneIn:1000001},{user_id:'1'},{confirm:false}]){
+    assert.equal((await call({...repeat,...patch})).status,400);
+   }
+   const cancelled=randomUUID();
+   assert.equal((await call({...repeat,key:cancelled})).status,200);
+   assert.equal((await call({operation:'cancel',key:cancelled,confirm:true})).status,200);
+   const res=await Promise.all([call(repeat),call(repeat)]);
+   assert(res.every(r=>r.status===200));assert.equal(res.filter(r=>r.data.replayed).length,1);
+   assert.equal((await call({...repeat,oneIn:9})).status,409);
+   assert.equal((await call({...plan,start:begin,key:randomUUID()})).status,409);
+   at=begin;
+   assert.equal((await call({operation:'cancel',key:repeat.key,confirm:true})).status,409);
+   assert.equal((await details()).one_in,10);
+  });
+  const bet=async(id,p,game,round,ms)=>{
+   await pool.query("INSERT INTO sw_rebuild.transfers(id,sender,recipient,kind,amount) VALUES($1,$2,'house','bet',100)",[id,p]);
+   await pool.query("INSERT INTO sw_csa.transactions VALUES($1,$2,$1,'acct',$3,$4,100,$2,$5,'debit',false,null,'ETB','OK')",[p,id,game,round,new Date(begin+ms)]);
+  };
+  const reverse=(id,p,game,round,ref)=>pool.query("INSERT INTO sw_csa.transactions VALUES($1,$2,$1,'acct',$3,$4,100,$2,now(),'credit',true,$5,'ETB','OK')",[p,id,game,round,ref]);
+  await t.test('live trials allow consecutive wins, mixed games, no extra chance for split bets or cancelled rounds',async()=>{
+   await bet('before','1','abc','0',-1);
+   await bet('round-a','1','abc','1',0);await bet('split','1','abc','1',1);
+   await bet('round-b','1','abc','2',2);await bet('round-c','2','xyz','1',3);
+   await bet('cancel','3','abc','3',4);await reverse('rev','3','abc','3','cancel');
+   await bet('rollback','4','abc','4',5);await reverse('rev2','4','abc','4',null);
+   await pool.query("INSERT INTO sw_csa.transactions VALUES('3','not-paid','3','acct','abc','6',100,'missing',$1,'debit',false,null,'ETB','OK')",[new Date(begin)]);
+   await bet('blocked','5','abc','5',6);
+   at=begin+8000;await scan();assert.equal((await details()).entrants,0);
+   at+=1000;
+   await Promise.all([scan(0,0,9),scan(0,0,9)]);
+   const d=await details();assert.equal(d.entrants,3);assert.equal(d.winners,2);assert.equal(d.state,'scheduled');
+   await scan();
+   const before=Number((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='1'")).rows[0].balance);
+   await atomic(payWinTime);await atomic(payWinTime);
+   assert.equal(Number((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='1'")).rows[0].balance),before+14000);
+   assert.equal((await details()).paid,2);
+  });
+  await t.test('award already selected on rollback is voided before payment and unused slot restored',async()=>{
+   await bet('same-round','1','abc','1',1001);
+   await bet('different-game','1','xyz','1',1002);
+   await bet('remaining','3','xyz','1',1003);
+   at+=3000;await scan(0);assert.equal((await details()).state,'drawn');
+   await reverse('void','1','xyz','1','different-game');
+   assert(await atomic(payWinTime));
+   assert.equal((await details()).state,'scheduled');
+   await scan(0);assert.equal((await details()).winners,3);
+  });
+  await t.test('reserved spend hard cap holds across concurrent retries, low reserve and forced insert failure',async()=>{
+   await bet('over','4','def','5',5000);at+=5000;
+   assert.equal(await scan(),false);
+   await pool.query("UPDATE sw_rebuild.wallets SET balance=56000 WHERE id='house'");
+   await atomic(payWinTime);assert.equal((await details()).held,1);
+   await pool.query("UPDATE sw_rebuild.wallets SET balance=65000 WHERE id='house';UPDATE sw_csa.win_round_trial SET retry_at=now(); ALTER TABLE sw_rebuild.notifications ADD CONSTRAINT reject_test CHECK(message='') NOT VALID");
+   await assert.rejects(atomic(payWinTime),{code:'23514'});
+   assert.equal((await call()).data.reserve,'65000');
+   await pool.query("ALTER TABLE sw_rebuild.notifications DROP CONSTRAINT reject_test");
+   await Promise.all(Array.from({length:8},()=>atomic(payWinTime)));
+   const d=await details();assert.equal(d.state,'complete');assert.equal(d.paid,3);assert.equal(d.held,0);
+   assert.equal((await call()).data.reserve,'58000');
+   assert.equal((await pool.query("SELECT * FROM sw_rebuild.transfers WHERE id LIKE 'win-round:%' AND kind='win_time_bonus'")).rowCount,3);
+   assert.equal((await pool.query("SELECT * FROM sw_rebuild.transfers WHERE id LIKE 'win-round:%' AND recipient='3'")).rowCount,1);
+   assert.equal((await pool.query('SELECT transfer_id FROM sw_rebuild.ledger GROUP BY transfer_id HAVING sum(delta)<>0 OR count(*)<>2')).rowCount,0);
+  });
+  await t.test('window closes at exact end even with zero prizes, resumes across batches and concurrent scanners',async()=>{
+   const future=begin+120000;
+   repeat.key=randomUUID();repeat.start=future;repeat.floor=1000;
+   assert.equal((await call(repeat)).status,200);
+   await pool.query("INSERT INTO sw_rebuild.transfers(id,sender,recipient,kind,amount) SELECT 'm'||n,'2','house','bet',100 FROM generate_series(1,1025) n");
+   await pool.query(`INSERT INTO sw_csa.transactions
+    SELECT '2','many-'||n,'2','acct','game',n::text,100,'m'||n,$1,'debit',false,null,'ETB','OK'
+    FROM generate_series(1,1025) n`,[new Date(future)]);
+   await bet('excluded','2','game','1026',180000);
+   at=future+68000;
+   const run=()=>atomic((c,a,n)=>scanRounds(c,a,n,()=>1));
+   await Promise.all([run(),run()]);await run();await run();await run();
+   const d=await details();assert.equal(d.entrants,1025);assert.equal(d.winners,0);assert.equal(d.state,'complete');
+   assert.equal((await call()).data.reserve,'58000');
   });
  }finally{await pool.end();await admin.query('DROP DATABASE '+db);await admin.end()}
 });
