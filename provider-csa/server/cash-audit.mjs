@@ -11,12 +11,15 @@ export async function payoutCoverage(pool,account){
   ), payments AS (${PLAYER_PAYMENTS}), dates AS (
    SELECT player_id,min(created_at) FILTER(WHERE direction='deposit') AS first_deposit,
     (array_agg(created_at ORDER BY created_at) FILTER(WHERE direction='deposit'))[2] AS second_deposit,
-    min(created_at) FILTER(WHERE direction='withdrawal') AS first_withdrawal
+    min(created_at) FILTER(WHERE direction='withdrawal') AS first_withdrawal,
+    max(created_at) FILTER(WHERE direction='withdrawal') AS last_withdrawal
    FROM payments GROUP BY player_id
   ), posted AS (
    SELECT r.user_id,r.game_id,r.round_id,r.created_at>d.first_deposit AND
      (d.second_deposit IS NULL OR r.created_at<d.second_deposit) AS after_one,
-     r.created_at>d.first_withdrawal AS after_withdrawal
+     r.created_at>d.first_withdrawal AS after_withdrawal,
+     d.second_deposit IS NULL AND d.last_withdrawal>d.first_deposit
+      AND r.created_at>d.last_withdrawal AS single_after_cashout
    FROM recent r JOIN sw_rebuild.transfers t ON t.id=r.transfer_id AND t.kind='win'
     AND t.recipient=r.user_id AND t.sender='house' AND t.amount=r.amount_minor
    JOIN sw_rebuild.ledger l ON l.transfer_id=t.id AND l.wallet_id=r.user_id AND l.delta=t.amount
@@ -24,7 +27,14 @@ export async function payoutCoverage(pool,account){
    LEFT JOIN dates d ON d.player_id=r.user_id
    WHERE r.balance_after-r.balance_before=r.amount_minor
   )
-  SELECT count(*)::int AS postings,count(DISTINCT game_id)::int AS games,
+  , repeated_cashout AS (
+   SELECT user_id FROM posted WHERE single_after_cashout
+   GROUP BY user_id HAVING count(DISTINCT (game_id,round_id))>1
+  )
+  SELECT (SELECT count(*)::int FROM repeated_cashout) AS repeat_players_after_cashout,
+   count(*) FILTER(WHERE single_after_cashout AND user_id IN (SELECT user_id FROM repeated_cashout))::int AS repeat_cashout_postings,
+   count(DISTINCT game_id) FILTER(WHERE single_after_cashout AND user_id IN (SELECT user_id FROM repeated_cashout))::int AS repeat_cashout_games,
+   count(*)::int AS postings,count(DISTINCT game_id)::int AS games,
    count(*) FILTER(WHERE after_one)::int AS after_one_deposit,
    count(*) FILTER(WHERE after_withdrawal)::int AS after_withdrawal,
    (SELECT count(*)::int FROM (SELECT user_id FROM posted WHERE after_one

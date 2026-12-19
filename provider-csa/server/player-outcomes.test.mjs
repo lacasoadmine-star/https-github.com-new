@@ -131,7 +131,7 @@ test('signed game results across funding, withdrawals and session changes',async
    assert.equal((await send('b','B','5','debit',100)).balance,1100);
    assert.equal((await send('b','B','5','credit',600)).balance,1700);
    assert.deepEqual(await payoutCoverage(pool,env.CSA_KEY_ID),
-    {postings:5,games:2,after_one_deposit:4,after_withdrawal:2,repeat_players_after_one:1});
+    {postings:5,games:2,after_one_deposit:4,after_withdrawal:2,repeat_players_after_one:1,repeat_players_after_cashout:1,repeat_cashout_postings:2,repeat_cashout_games:2});
   });
   await t.test('read-only job snapshot separates balance refusals from confirmed wins',async()=>{
    let summary;
@@ -162,7 +162,7 @@ test('signed game results across funding, withdrawals and session changes',async
   });
   // Optional offline sweep over a JSON array of public catalogue IDs.
   // All signed results come from the fixture. No game is opened remotely.
-  if(process.env.SW_QA_GAME_IDS)await t.test('a loss and a payout for every supplied game ID',async()=>{
+  if(process.env.SW_QA_GAME_IDS)await t.test('a loss and two paid wins after one deposit and withdrawal for every supplied game ID',async()=>{
    const ids=JSON.parse(await readFile(process.env.SW_QA_GAME_IDS,'utf8'));
    assert(ids.length>0&&ids.every(id=>typeof id==='string'&&id.length>0&&id.length<=128));
    assert.equal(new Set(ids).size,ids.length);
@@ -175,15 +175,15 @@ test('signed game results across funding, withdrawals and session changes',async
    for(const row of grants.rows)sessions['a'+row.game_id]=row.id;
    for(let i=0;i<ids.length;i+=8){
     await Promise.all(ids.slice(i,i+8).map(async game=>{
-     for(const [round,amount] of [['loss',0],['win',2]]){
+     for(const [round,amount] of [['loss',0],['win',2],['again',1]]){
       assert.equal((await send('a',game,round,'debit',1)).status,'OK',game);
       assert.equal((await send('a',game,round,'credit',amount)).status,'OK',game);
      }
     }));
    }
-   const result=await pool.query(`SELECT count(DISTINCT game_id)::int AS paid FROM sw_csa.transactions
-    WHERE round_id='win' AND movement_type='credit' AND result_status='OK' AND amount_minor=2`);
-   assert.equal(result.rows[0].paid,ids.length);
+   const result=await pool.query(`SELECT count(DISTINCT (game_id,round_id))::int AS paid FROM sw_csa.transactions
+    WHERE round_id IN ('win','again') AND movement_type='credit' AND result_status='OK' AND amount_minor>0`);
+   assert.equal(result.rows[0].paid,2*ids.length);
    assert.equal((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='a'")).rows[0].balance,'450');
    t.diagnostic(ids.length+' game IDs with simulated results');
   });
