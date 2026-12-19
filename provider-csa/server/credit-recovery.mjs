@@ -30,28 +30,50 @@ const committedCredit = `SELECT wallet.balance
        AND (r.game_id IS NULL OR r.game_id=receipt.game_id))))`;
 
 export function createCreditRecovery({pool,accountId,now=()=>performance.now(),report=event=>console.info(JSON.stringify(event))}) {
- // The single read connection is dedicated to proofs. Wait in memory
+ // The read pool is dedicated to proofs. Wait in memory
  // for its turn so pg's connection timer applies to establishing a socket
  // without rejecting other players during a previous lookup.
- const checks=createCallbackQueue({concurrency:1});
+ const checks=createCallbackQueue({concurrency:Math.max(1,Math.min(pool.options?.max||1,4))});
  let lastReport=-Infinity;
- return async (reply,message)=>{
-  if(reply.status!==200||!accountId||message.type!=='credit'||
-     message.rollback||message.amount<=0||!/^zplay_[a-f0-9]{48}$/.test(message.player_id))return reply;
+ // Store only recent fingerprints as lookup hints. The current account,
+ // original movement and both immutable ledger legs are checked on every
+ // replay. No cached success or old balance is ever returned to a caller.
+ const posted=new Set();
+ const eligible=m=>accountId&&m.type==='credit'&&!m.rollback&&m.amount>0&&/^zplay_[a-f0-9]{48}$/.test(m.player_id);
+ function remember(m){
+  if(!eligible(m))return;
+  if(posted.size>=4096)posted.delete(posted.values().next().value);
+  posted.add(fingerprint(m));
+ }
+ async function lookup(message){
+  if(!eligible(message))return;
   try{
-   const body=await reply.clone().json();
-   if(body?.status!=='ERROR'||Object.keys(body).length!==1)return reply;
    // This dedicated read-only pool has its own short connection and query
    // budgets. Time spent waiting for the original reply never rejects proof.
    const {rows}=await checks.run(message.player_id,()=>pool.query({text:committedCredit,values:[accountId,message.transaction_id,
     message.player_id,fingerprint(message),String(message.amount),message.game_id,message.round_id],query_timeout:200}));
-   if(rows.length!==1)return reply;
+   if(rows.length!==1)return;
    const balance=safeBalance(rows[0].balance);
+   remember(message);
    if(now()-lastReport>=60000){
     lastReport=now();
     try{report({event:'csa_committed_credit_acknowledged',financialWrites:0});}catch{}
    }
    return json({status:'OK',balance});
+  }catch{return;}
+ }
+ async function recover(reply,message){
+  if(!eligible(message))return reply;
+  try{
+   if(reply.status===200){
+    const body=await reply.clone().json();
+    if(body?.status==='OK'){remember(message);return reply;}
+    if(body?.status!=='ERROR'||Object.keys(body).length!==1)return reply;
+   }else if(![502,503,504].includes(reply.status))return reply;
+   return await lookup(message)||reply;
   }catch{return reply;}
- };
+ }
+ recover.repeat=message=>eligible(message)&&posted.has(fingerprint(message))?lookup(message):undefined;
+ recover.lookup=lookup;
+ return recover;
 }

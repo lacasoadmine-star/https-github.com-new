@@ -9,7 +9,7 @@ import {readBody,verifySignature,validateMessage} from './contract.mjs';
 import {createHash} from 'node:crypto';
 import {performance} from 'node:perf_hooks';
 import {BalanceQueueError} from './fair-balance-queue.mjs';
-import {WALLET_LOCK_SQL,acquireWalletRows} from './wallet-lock-admission.mjs';
+import {WALLET_LOCK_SQL,acquireWalletRows,admissionKind,tryCallbackScope} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
 const lockSql=WALLET_LOCK_SQL;
 const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR SHARE';
@@ -81,6 +81,14 @@ function installDriverAdapter(){
  const note=()=>{if(!observed){observed=true;try{console.info(JSON.stringify({event:'csa_balance_snapshot_observed',originalCallbackRetained:true,financialLockChanged:false}));}catch{}}};
  pg.Client.prototype.query=function(statement,...args){
   const current=scope.getStore();
+  const sql=typeof statement==='string'?statement:statement?.text;
+  const kind=current?.readOnly!==undefined?admissionKind(sql):null;
+  if(kind&&current?.readOnly===false&&current.walletLockAdmission&&Array.isArray(args[0])){
+   const callback=typeof args.at(-1)==='function'?args.pop():null;
+   const operation=tryCallbackScope(this,query,kind,sql,args[0],current.walletLockDeadline,prepared);
+   if(callback){void operation.then(result=>callback(null,result),error=>callback(error));return;}
+   return operation;
+  }
   if(current?.readOnly===false&&current.walletLockAdmission&&(statement===lockSql||statement?.text===lockSql)){
    const callback=typeof args.at(-1)==='function'?args.pop():null;
    const operation=acquireWalletRows(this,query,statement,args,{
@@ -92,7 +100,8 @@ function installDriverAdapter(){
   if(current?.readOnly===true){
    const text=typeof statement==='string'?statement:statement?.text;
    const snapshot=text===lockSql?lockSql.slice(0,-' FOR UPDATE'.length)
-    :text===singleBalanceSql?singleBalanceSql.slice(0,-' FOR SHARE'.length):null;
+    :text===singleBalanceSql?singleBalanceSql.slice(0,-' FOR SHARE'.length)
+    :kind==='player'?text.slice(0,-' FOR SHARE OF p,u'.length):null;
    if(snapshot){
     if(typeof statement==='string')statement=snapshot;
     else{statement={...statement,text:snapshot};delete statement.name;}
@@ -168,6 +177,10 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
       const useRetired=affinity?.ended&&retiredQueue;
       const admission=useRetired?retiredQueue:movementQueue,selectedPool=useRetired?retiredPool:movementPool;
       const job=admission.run(lane,async()=>{
+       if(recoverCredit?.repeat&&message.type==='credit'&&!message.rollback&&message.amount>0){
+        const verified=await recoverCredit.repeat(message);
+        if(verified)return verified;
+       }
        if(walletLockAdmission&&!useRetired&&movementKey&&message.type==='debit'&&!message.rollback){
         const receipt=await posted.read(movementKey,selectedPool,env.CSA_KEY_ID,message);
         if(receipt)return receipt;
@@ -178,10 +191,17 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
         // The original transaction and receipt are never replayed here.
         // A queued operation may already have used its soft budget.
         // Give its first contended probe enough time for the observed 1.8s lock after checkout.
-        walletLockDeadline:Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+2050),
+        walletLockDeadline:Math.min(performance.now()+activeWalletLockWaitMs,Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+2050)),
         walletLockWaitMs:activeWalletLockWaitMs,
        };
-       const reply=await scope.run(movement,()=>previous.fetch(forwarded,...context));
+       let reply;
+       try{reply=await scope.run(movement,()=>previous.fetch(forwarded,...context));}
+       catch(error){
+        // A lost connection after COMMIT cannot turn a posted award into a refusal.
+        const verified=await recoverCredit?.lookup?.(message);
+        if(verified)return verified;
+        throw error;
+       }
        return recoverCredit&&message.type==='credit'&&message.amount>0&&!message.rollback
         ?recoverCredit(reply,message,started):reply;
       });

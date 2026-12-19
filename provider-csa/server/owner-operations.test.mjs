@@ -42,3 +42,15 @@ test('owner game totals verify accounts, times, transfer direction and linked re
   assert.equal(paused(rows[1],{enabled:true,hour:100,day:100}),false);
  }finally{await c.end();await root.query('DROP DATABASE '+db);await root.end();}
 });
+
+test('operations keeps owner authentication and releases the funding connection before reports',async()=>{
+ const {createControlCenter}=await import('./control-center.mjs');
+ let role='agent',released=false,reads=0;
+ const c={query:async sql=>sql.startsWith('SELECT u.id')?{rows:[{id:'test',role,status:'active'}],rowCount:1}:{rows:[]},release(){released=true;}};
+ const operationsPool={query:async()=>{assert.equal(released,true);reads++;return {rows:[]};}};
+ const app=createControlCenter({pool:{connect:async()=>c},operationsPool,env:{CSA_KEY_ID:'test'}});
+ const get=()=>app(new Request('https://fixture.invalid/api/control-center?section=operations',{headers:{cookie:'sw_session='+'a'.repeat(64)}}));
+ assert.equal((await get()).status,403);assert.equal(reads,0);
+ role='owner';released=false;
+ assert.equal((await get()).status,200);assert(reads>0);
+});

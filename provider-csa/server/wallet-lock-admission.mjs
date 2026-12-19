@@ -129,3 +129,42 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
  await query('RELEASE SAVEPOINT '+savepoint);
  throw timedOut();
 }
+
+// Only the verified wallet callback adapter calls these probes. PostgreSQL
+// never queues a waiter on a busy receipt key or player/account row.
+// Recheck the mapping under both authorization locks before any write.
+const receiptLock='SELECT pg_advisory_xact_lock(hashtextextended($1,0))';
+const tryReceipt='SELECT pg_try_advisory_xact_lock(hashtextextended($1,0)) AS acquired';
+const scopedSavepoint='sw_csa_player_probe';
+export function admissionKind(sql){
+ if(sql===receiptLock)return 'receipt';
+ if(typeof sql==='string'&&sql.endsWith(' FOR SHARE OF p,u')&&sql.includes('FROM sw_csa.players p')&&
+    sql.includes('JOIN sw_rebuild.users u ON u.id=p.user_id')&&sql.includes('p.account_id=$1 AND p.player_id=$2 AND p.currency=$3'))return 'player';
+ return null;
+}
+export async function tryCallbackScope(client,nativeQuery,kind,sql,values,deadline,prepare){
+ const scope=checkouts.get(client);
+ const query=(text,args)=>nativeQuery.call(client,args?prepare(text):text,args);
+ const player=kind==='player';
+ if(player)await query('SAVEPOINT '+scopedSavepoint);
+ let delay=7,confirmed=false;
+ for(;;){
+  if(scope&&scope!==checkouts.get(client))throw Error('CALLBACK_CHECKOUT_ENDED');
+  const result=await query(player?sql+' SKIP LOCKED':tryReceipt,values);
+  if(player?result.rowCount>0:result.rows[0]?.acquired===true)return result;
+  if(player){
+   // No partial authorization locks survive this failed probe. A missing
+   // account remains a refusal and is never created or guessed here.
+   await query('ROLLBACK TO SAVEPOINT '+scopedSavepoint);
+   if(!confirmed){
+    const visible=await query(sql.slice(0,-' FOR SHARE OF p,u'.length),values);
+    if(!visible.rowCount)return result;
+    confirmed=true;
+   }
+  }
+  const left=deadline-performance.now();
+  if(left<=0)throw Object.assign(Error('CALLBACK_SCOPE_BUSY'),{code:'55P03'});
+  await pause(Math.min(left,delay+Math.floor(Math.random()*8)));
+  delay=Math.min(45,delay+6);
+ }
+}

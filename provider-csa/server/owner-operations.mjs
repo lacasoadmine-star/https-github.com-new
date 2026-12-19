@@ -58,16 +58,19 @@ export function launchMonitor(pool,account,now=Date.now){
   if(last)return last;
   last=(async()=>{
    const c=await pool.connect();
+   const isolated=pool.options?.application_name==='sw_operations_readonly';
    try{
-    await c.query('BEGIN READ ONLY');
-    await c.query("SET LOCAL statement_timeout='4000ms'");
+    if(!isolated){
+     await c.query('BEGIN READ ONLY');
+     await c.query("SET LOCAL statement_timeout='15000ms'; SET LOCAL lock_timeout='400ms'; SET LOCAL jit=off");
+    }
     const policy=await limits(c),at=now();
     const rows=policy.enabled?await games(c,account,at):[];
-    await c.query('COMMIT');
+    if(!isolated)await c.query('COMMIT');
     snapshot={all:policy.enabled&&(policy.hour===0||policy.day===0),
       ids:new Set(rows.filter(r=>paused(r,policy)).map(r=>String(r.game_id)))};
     until=Math.min(at+90000,(Math.floor(at/3600000)+1)*3600000);
-   }catch(e){await c.query('ROLLBACK').catch(()=>{});throw e}finally{c.release()}
+   }catch(e){if(!isolated)await c.query('ROLLBACK').catch(()=>{});throw e}finally{c.release()}
   })();
   try{await last}finally{last=null}
  }
@@ -175,6 +178,13 @@ export async function checkReports(pool,env){
  for(const [key,read] of Object.entries({operations:c=>readOperations(c,env,Date.now()),cashback:c=>dailyCashback(c,env.CSA_KEY_ID,Date.now())})){
   let c;
   try{
+   if(key==='operations'&&pool.options?.application_name==='sw_operations_readonly'){
+    const started=Date.now();
+    await read(pool);
+    status.operationsMs=Date.now()-started;
+    status.operations='ready';
+    continue;
+   }
    c=await pool.connect();
    await c.query('BEGIN READ ONLY');
    await c.query("SET LOCAL statement_timeout='4000ms';SET LOCAL jit=off");

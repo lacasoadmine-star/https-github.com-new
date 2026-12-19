@@ -78,3 +78,32 @@ test('winner recovery shares one deadline and stops on disposal',async()=>{
  await assert.rejects(pending,/closed/);
  assert.equal(requests,2);
 });
+
+if(root)test('lost acknowledgment and concurrent positive retries keep exact signed bytes, one receipt and the real response',async()=>{
+ const {walletDelivery}=await import(pathToFileURL(join(root,'wallet-delivery.mjs')));
+ const {createHmac}=await import('node:crypto');
+ const env={CSA_KEY_ID:'fixture',CSA_SECRET:'local-test-only'};
+ for(const mode of ['lost-before','lost-after','gateway','explicit','unavailable','debit']){
+  const raw=JSON.stringify({type:mode==='debit'?'debit':'credit',currency:'ETB',player_id:'local-player',transaction_id:'one-win-'+mode,game_id:'A',round_id:'R',amount:535});
+  const ts=String(Math.floor(Date.now()/1000)),sig=createHmac('sha256',env.CSA_SECRET).update(ts+'.'+raw).digest('hex');
+  const request=()=>new Request('https://fixture.invalid/api/csa/wallet',{method:'POST',headers:{'content-type':'application/json','x-csa-key-id':env.CSA_KEY_ID,'x-csa-timestamp':ts,'x-csa-signature':sig},body:raw});
+  const seen=[],receipts=new Set();let effects=0;
+  const send=async(env,path,r)=>{
+   const id=r.headers.get('idempotency-key');
+   seen.push([path,id,await r.text(),r.headers.get('x-csa-signature')]);
+   await new Promise(resolve=>setTimeout(resolve,20));
+   if(mode==='explicit')return Response.json({status:'ERROR'});
+   if(mode==='gateway'&&seen.length===1)return new Response(null,{status:502});
+   if(mode==='unavailable'||mode==='debit'||mode==='lost-before'&&seen.length===1)throw Error('socket');
+   if(!receipts.has(id)){receipts.add(id);effects++;}
+   if(mode==='lost-after'&&seen.length===1)throw Error('lost response');
+   return Response.json({status:'OK',balance:1535});
+  };
+  const replies=await Promise.all(Array.from({length:6},()=>walletDelivery(env,request(),send)));
+  assert.equal(seen.length,['explicit','debit'].includes(mode)?1:2,mode);
+  for(const v of seen)assert.deepEqual(v,['/api/csa/wallet','one-win-'+mode,raw,sig]);
+  const accepted=['lost-before','lost-after','gateway'].includes(mode);
+  assert.equal(effects,accepted?1:0);
+  for(const reply of replies)assert.deepEqual(reply,accepted?{status:'OK',balance:1535}:{status:'ERROR'});
+ }
+});

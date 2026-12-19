@@ -55,16 +55,21 @@ const selfDeposits=createSelfDeposits({pool:paymentPool,onError:event=>console.e
 const promotionControl=createPromotionControl({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
 const managementFinance=createManagementFinance({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
 const walletActivity=createWalletActivity({pool:fundingPool});
-const monitor=launchMonitor(fundingPool,process.env.CSA_KEY_ID);
+// Owner totals and the launch monitor never occupy the movement or
+// funding pool. PostgreSQL enforces read-only queries on this connection.
+const operationsPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:1500,idleTimeoutMillis:60000,
+ application_name:'sw_operations_readonly',options:'-c default_transaction_read_only=on -c statement_timeout=15000ms -c lock_timeout=400ms -c work_mem=32MB -c jit=off -c max_parallel_workers_per_gather=0'});
+operationsPool.on('error',()=>console.warn('sw_operations_idle'));
+const monitor=launchMonitor(operationsPool,process.env.CSA_KEY_ID);
 const refreshLimits=()=>void monitor.refresh().catch(()=>console.warn('Owner game limit refresh unavailable'));
 const limitTimer=setInterval(refreshLimits,30000);
 limitTimer.unref();
 refreshLimits();
-const controlCenter=createControlCenter({pool:fundingPool,refreshLimits,onError:event=>console.error(JSON.stringify(event))});
+const controlCenter=createControlCenter({pool:fundingPool,operationsPool,refreshLimits,onError:event=>console.error(JSON.stringify(event))});
 const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
 const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
 const retiredPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:400,idleTimeoutMillis:10000});
-const creditRecoveryPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
+const creditRecoveryPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:4,min:1,connectionTimeoutMillis:350,idleTimeoutMillis:60000,
  options:'-c default_transaction_read_only=on -c statement_timeout=150ms -c lock_timeout=100ms'});
 creditRecoveryPool.on('error',()=>console.error(JSON.stringify({event:'csa_credit_recovery_connection_error'})));
 const recoverCredit=createCreditRecovery({pool:creditRecoveryPool,accountId:process.env.CSA_KEY_ID});
@@ -130,7 +135,7 @@ const cashbackAudit=setTimeout(async()=>{
  console.info(JSON.stringify({event:'cashback_settlement_readiness',available:Boolean(evidence),...evidence}));
 },2500);
 cashbackAudit.unref();
-setTimeout(()=>void checkReports(fundingPool,process.env),15000).unref();
+setTimeout(()=>void checkReports(operationsPool,process.env),15000).unref();
 // Prepare only an additive online index. Operator activation waits until the
 // compatible replicas and matching per-game browser receipts are live.
 void prepareMultiGameIndex(createPool);
@@ -138,7 +143,7 @@ setTimeout(()=>void preparePaidRounds(createPool),3000).unref();
 setTimeout(()=>void auditRoundScope(createPool,process.env.CSA_KEY_ID),22000).unref();
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
- for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,...playPools])void pool.end();
+ for(const pool of [winnersPool,operationsPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,...playPools])void pool.end();
  void paymentPool.end();
  void closeWalletPool();
 });server.closeIdleConnections();});

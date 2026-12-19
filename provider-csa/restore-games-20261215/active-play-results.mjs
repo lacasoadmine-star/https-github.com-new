@@ -38,11 +38,14 @@ export function build(modules) {
  change('wallet-delivery.mjs',"  const retain=job=>",`  const supplied=request.headers.get('idempotency-key');
   if(supplied!==null&&supplied!==body.transaction_id)return reject;
   const retain=job=>`);
+ change('wallet-delivery.mjs','async function forward(env,request,send,kind){',creditTransport.toString()+'\nasync function forward(env,request,send,kind){');
  change('wallet-delivery.mjs',"const deliver=()=>forward(env,new Request(request.url,{method:'POST',headers:request.headers,body:bytes}),send,kind);",
   `const deliver=()=>{
    const headers=new Headers(request.headers);
    if(body.type!=='balance'&&typeof body.transaction_id==='string'&&/^[!-~]{1,256}$/.test(body.transaction_id))headers.set('idempotency-key',body.transaction_id);
-   return forward(env,new Request(request.url,{method:'POST',headers,body:bytes}),send,kind);
+   const upstream=kind==='credit'&&body.amount>0&&headers.get('idempotency-key')===body.transaction_id
+    ?(env,path,first)=>creditTransport(env,path,first,send,bytes):send;
+   return forward(env,new Request(request.url,{method:'POST',headers,body:bytes}),upstream,kind);
   };`);
  // Read the versioned client assets without changing other panels.
  const packed=next['assets.mjs'],assets=JSON.parse(packed.slice('export const assets='.length,-2));
@@ -115,4 +118,31 @@ export function winnerReads(fetcher=fetch,budget=7000){
   },
   close(){for(const {active} of jobs.values())active.abort();}
  };
+}
+
+// Invoke only inside the original verified positive-credit job. The two
+// attempts have one identity, signature, database receipt and response.
+// A signed wallet decision is final. Only lost transport is recoverable here.
+export async function creditTransport(env,path,first,send,bytes){
+ const headers=new Headers(first.headers),url=first.url;
+ for(let n=0;n<2;n++){
+  if(n){
+   await new Promise(resolve=>setTimeout(resolve,65+Math.floor(Math.random()*125)));
+   if(Math.abs(Date.now()/1000-Number(headers.get('x-csa-timestamp')))>59)throw Error('DELIVERY_WINDOW_EXPIRED');
+  }
+  const req=n?new Request(url,{method:'POST',headers:new Headers(headers),body:bytes}):first;
+  try{
+   const response=await send(env,path,req);
+   if(!response.ok){
+    if(n||![502,503,504].includes(response.status))return response;
+    void response.body?.cancel().catch(()=>{});
+    continue;
+   }
+   // Reading the transport is part of delivery. Preserve every byte of
+   // a completed wallet decision for the existing response validator.
+   const raw=await response.arrayBuffer();
+   return new Response(raw,{status:response.status,headers:{'content-type':'application/json'}});
+  }catch(error){if(n)throw error;}
+ }
+ throw Error('DELIVERY_UNCONFIRMED');
 }

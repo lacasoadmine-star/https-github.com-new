@@ -10,7 +10,7 @@ const json=(v,status=200)=>Response.json(v,{status,headers:{'cache-control':'pri
 const origins=new Set(['https://agentsystem.superwinn.net','https://agent.superwinn.net','https://superwin-agent.apdiy61.workers.dev']);
 export const CONTROL_CENTER_PATH='/api/control-center';
 const tier=`coalesce((SELECT a.details->>'value' FROM sw_rebuild.audit a WHERE a.target=u.id AND a.event='owner_access_change' AND a.details->>'action'='tier' ORDER BY a.id DESC LIMIT 1),to_jsonb(u)->>'tier','agent')`;
-export function createControlCenter({pool,env=process.env,now=Date.now,fetcher=fetch,refreshLimits=()=>{},onError=()=>{}}){return async request=>{
+export function createControlCenter({pool,operationsPool,env=process.env,now=Date.now,fetcher=fetch,refreshLimits=()=>{},onError=()=>{}}){return async request=>{
  const url=new URL(request.url);if(url.pathname!==CONTROL_CENTER_PATH)return null;let c;
  try{
   if(!['GET','POST'].includes(request.method))fail('METHOD_NOT_ALLOWED',405);
@@ -134,6 +134,12 @@ export function createControlCenter({pool,env=process.env,now=Date.now,fetcher=f
   }
   if(['operations','cashback'].includes(url.searchParams.get('section'))){
    if(!owner)fail('OWNER_ONLY',403);
+   if(operationsPool&&url.searchParams.get('section')==='operations'){
+    // Finish the authenticated owner check before running the independent,
+    // read-only report. Never wait for it on a funding connection.
+    await c.query('COMMIT');c.release();c=null;
+    return json(await readOperations(operationsPool,env,now()));
+   }
    await c.query('SET LOCAL jit=off');
    const result=url.searchParams.get('section')==='cashback'?await dailyCashback(c,env.CSA_KEY_ID,now()):await readOperations(c,env,now());
    await c.query('COMMIT');return json(result);
