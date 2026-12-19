@@ -37,6 +37,20 @@ export const SETTLED_ROUND_GRANT_SQL = `
    AND NOT d.rollback AND d.result_status='OK' AND d.play_session_id IS NOT NULL
  LIMIT 2`;
 
+// The account and game predicates are checked in the same transaction as
+// the journal. A regular payout can arrive after a game change. Only a
+// confirmed debit supplies its original session. A documented standalone
+// prize can instead use its own current grant when it has no paid wager.
+export function swBoundGrant(message,player,recorded,ambiguous=false,now=Date.now()){
+ if(!message.game_id||!message.round_id||ambiguous)return null;
+ if(recorded)return recorded;
+ if(message.rollback)return null;
+ const standalone=message.type==='credit'&&['free_spins','jackpot','bonus'].includes(message.reason);
+ if(message.type!=='debit'&&!standalone)return null;
+ return player.play_id&&player.state==='active'&&player.game_id===message.game_id&&
+   Number(player.expires)>now?player.play_id:null;
+}
+
 function replaceOnce(source, before, after) {
   if (source.split(before).length !== 2) throw Error('CSA_STABLE_PLAYER_RUNTIME_DRIFT');
   return source.replace(before, () => after);
@@ -104,21 +118,22 @@ export function patchPrivateWallet(source) {
   // Never attribute a late settlement to whichever game is active now. Old
   // aliases still carry their own grant and retain their original receipts.
   source = replaceOnce(source, 'if(R||m("PLAYER_BLOCKED",403),E.type==="debit"',
-    'let journalPlayId=N?T.play_id:null;' +
-    'if(stablePlayer&&(E.type!=="debit"||E.rollback||!E.game_id||T.game_id!==E.game_id||Number(T.expires)<=Date.now()))journalPlayId=null;' +
+    'let journalPlayId=N&&!stablePlayer?T.play_id:null,swAmbiguousRound=false;' +
     'if(R||m("PLAYER_BLOCKED",403),E.type==="debit"');
   source = replaceOnce(source, 'SELECT user_id,player_id,currency,round_id,amount_minor,movement_type,rollback,result_status FROM sw_csa.transactions WHERE account_id=$1 AND transaction_id=$2',
     'SELECT user_id,player_id,currency,round_id,amount_minor,movement_type,rollback,result_status,game_id,play_session_id FROM sw_csa.transactions WHERE account_id=$1 AND transaction_id=$2');
   source = replaceOnce(source, ',E={...E,type:M.movement_type==="debit"?"credit":"debit"}}let v=BigInt(E.amount)',
     ';if(E.game_id!=null&&M.game_id!=null&&E.game_id!==M.game_id)m("ROLLBACK_REFERENCE_CONFLICT",409);' +
-    'if(stablePlayer)journalPlayId=M.play_session_id;' +
+    'if(stablePlayer){journalPlayId=M.play_session_id;E={...E,game_id:E.game_id??M.game_id};}' +
     'E={...E,type:M.movement_type==="debit"?"credit":"debit"}}' +
     'else if(stablePlayer&&(E.type==="credit"||E.rollback)&&E.round_id){' +
     'const grant=await f.query('+JSON.stringify(SETTLED_ROUND_GRANT_SQL)+',[t,E.player_id,E.round_id,E.game_id,L,E.currency]);' +
-    'if(grant.rowCount===1)journalPlayId=grant.rows[0].play_session_id;}' +
+    'swAmbiguousRound=grant.rowCount>1;if(grant.rowCount===1)journalPlayId=grant.rows[0].play_session_id;}' +
+    'if(stablePlayer){journalPlayId=swBoundGrant(E,T,journalPlayId,swAmbiguousRound);' +
+    'if(E.amount>0&&!journalPlayId)m("ROUND_SCOPE_MISMATCH",409);}' +
     'let v=BigInt(E.amount)');
   source=replaceOnce(source, 'I,N?T.play_id:null]),{status:G,balance:J(j)}', 'I,journalPlayId]),{status:G,balance:J(j)}');
-  return perGamePlayRuntimeSource()+playSessionDiagnosticsRuntimeSource()+source;
+  return perGamePlayRuntimeSource()+playSessionDiagnosticsRuntimeSource()+swBoundGrant.toString()+'\n'+source;
 }
 
 let walletUrl;
