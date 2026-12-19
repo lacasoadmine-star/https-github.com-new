@@ -82,7 +82,7 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
   if(hints){
    let busy=hints.busy(ids);
    while(busy.length&&now()<deadline){
-    await hints.wait(busy,Math.min(120,deadline-now()));
+    await hints.wait(busy,Math.max(1,Math.min(120,deadline-now())));
     busy=hints.busy(ids);
    } // wake immediately on local release
   }

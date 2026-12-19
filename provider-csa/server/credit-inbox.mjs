@@ -106,7 +106,12 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  // Keep backlog outside pg-pool's connection creation timeout. Release a
  // slot at the end of each statement, including while a payout is running.
  const reads=createCallbackQueue({concurrency:Math.min(pool.options?.max||4,8)});
- const storage={query:(...args)=>reads.run(randomUUID(),()=>pool.query(...args))};
+ // Only fixed, parameterized statements get a per-connection plan. Do
+ // not re-plan both ledger joins and the original grant query for every poll.
+ const storage={query:(text,values)=>reads.run(randomUUID(),()=>{
+  const name=text===proofSQL?'sw_credit_proof_v1':text===grantSQL?'sw_credit_grant_v1':null;
+  return name?pool.query({name,text,values}):pool.query(text,values);
+ })};
  const key=hkdfSync('sha256',Buffer.from(secret),Buffer.from(account),'sw/credit-inbox/v1',32);
  const tag=(m,g,at)=>Buffer.from(JSON.stringify([account,m.transaction_id,fingerprint(m),g.play_session_id,g.user_id,at]));
  const pending={status:'PENDING'},failed={status:'FAILED'},unknown={status:'UNVERIFIED'};
@@ -141,7 +146,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  async function proof(m,required=m.claim){
   const r=(await storage.query(proofSQL,[account,m.transaction_id,m.player_id,m.game_id,m.round_id,m.amount])).rows[0];
   if(!r)return null;
-  if(r.fingerprint!==fingerprint(m)||required&&r.play_session_id!==required)return failed;
+  if(r.fingerprint!==fingerprint(m)||required&&r.play_session_id!==required){observe('conflict_posted');return failed;}
   if(r.verified!==true)return unknown;
   return {status:'VERIFIED',balance:safeBalance(r.balance_after)};
  }
@@ -203,21 +208,29 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  let draining=false,stopping=false;
  async function drain(){
   if(draining||stopping)return;
-  draining=true;
+  draining=true;let more=false;
   try{
    const {rows}=await storage.query(`WITH due AS (
     SELECT transaction_id FROM sw_csa.credit_jobs_v1 WHERE account_id=$1 AND state='PENDING' AND next_ms<=$2
     ORDER BY next_ms LIMIT 8 FOR UPDATE SKIP LOCKED
    ) UPDATE sw_csa.credit_jobs_v1 j SET lease=gen_random_uuid(),attempts=attempts+1,next_ms=$2::bigint+18000
    FROM due WHERE j.account_id=$1 AND j.transaction_id=due.transaction_id RETURNING j.*`,[account,now()]);
+   more=rows.length===8;
    await Promise.all(rows.map(row=>start(row,false)));
-  }catch(err){warn(err);}finally{draining=false;}
+  }catch(err){warn(err);}finally{draining=false;if(more&&automatic&&!stopping)setTimeout(drain,20+Math.floor(Math.random()*40)).unref();}
+ }
+ async function waitForProof(task){
+  // The HTTP wait can end while the durable worker continues. Replays must
+  // use the same bound as a first delivery and cannot retain a DB checkout.
+  let timer;
+  try{return await Promise.race([task,new Promise(resolve=>{timer=setTimeout(()=>resolve(pending),2300);})]);}
+  finally{clearTimeout(timer);}
  }
  async function receive(request,m,raw,at,strict,poll){
   const fp=fingerprint(m),ref=resident.get(m.transaction_id);
   if(ref){
-   if(fp!==ref.fp||m.claim&&ref.grant!==m.claim)return failed;
-   return poll?await proof(m)||pending:ref.task;
+   if(fp!==ref.fp||m.claim&&ref.grant!==m.claim){observe('conflict_active');return failed;}
+   return poll?await proof(m)||pending:waitForProof(ref.task);
   }
   const existing=await proof(m);
   if(existing)return existing;
@@ -228,19 +241,28 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
      (account_id,transaction_id,fingerprint,user_id,play_session_id,accepted_ms,envelope,lease,next_ms)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT DO NOTHING RETURNING *`,
      [account,m.transaction_id,fp,g.user_id,g.play_session_id,at,seal(raw,request.headers,m,g,at,strict),randomUUID(),at+18000]);
+    if(!queued.rowCount){
+     // A new, freshly signed original can resume an inconclusive hour.
+     // A poll, stale envelope, changed grant or recorded payment cannot.
+     const restarted=await storage.query(`UPDATE sw_csa.credit_jobs_v1 j SET accepted_ms=$6,
+       envelope=$7,lease=$8,next_ms=$9,attempts=0,state='PENDING'
+       WHERE account_id=$1 AND transaction_id=$2 AND fingerprint=$3 AND user_id=$4 AND play_session_id=$5
+        AND state='UNVERIFIED' AND accepted_ms<=$6::bigint-3600000 AND NOT EXISTS (
+         SELECT 1 FROM sw_csa.transactions t WHERE t.account_id=j.account_id AND t.transaction_id=j.transaction_id)
+       RETURNING *`,[account,m.transaction_id,fp,g.user_id,g.play_session_id,at,seal(raw,request.headers,m,g,at,strict),randomUUID(),at+18000]);
+     if(restarted.rowCount)return waitForProof(start(restarted.rows[0],true));
+    }
     if(queued.rowCount){
      const result=start(queued.rows[0],true);
      // Return only after the inbox commit. The worker continues independently
      // of the client, with the next attempt already persisted if it crashes.
-     let timer;
-     try{return await Promise.race([result,new Promise(resolve=>{timer=setTimeout(()=>resolve(pending),2300);})]);}
-     finally{clearTimeout(timer);}
+     return waitForProof(result);
     }
    }
   }
   const prior=(await storage.query('SELECT state,play_session_id,fingerprint FROM sw_csa.credit_jobs_v1 WHERE account_id=$1 AND transaction_id=$2',[account,m.transaction_id])).rows[0];
-  if(!prior)return poll?unknown:failed;
-  if(prior.fingerprint!==fp||m.claim&&prior.play_session_id!==m.claim)return failed;
+  if(!prior){if(!poll)observe('no_bound_grant');return poll?unknown:failed;}
+  if(prior.fingerprint!==fp||m.claim&&prior.play_session_id!==m.claim){observe('conflict_queued');return failed;}
   return await proof(m,prior.play_session_id)||(prior.state==='PENDING'?pending:prior.state==='FAILED'?failed:unknown);
  }
  async function accept(request,payload,raw,{poll,strict}){

@@ -1,5 +1,4 @@
 import {officialMovement} from './official-contract.mjs';
-import {settlementContext} from './credit-context.mjs';
 // Keep the existing private callback handler, authorization and transaction
 // journal. A signed balance callback needs a committed snapshot, not an
 // exclusive lock on the shared house wallet. Money movements retain that lock.
@@ -194,7 +193,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
         // The original transaction and receipt are never replayed here.
         // A queued operation may already have used its soft budget.
         // Give its first contended probe enough time for the observed 1.8s lock after checkout.
-        walletLockDeadline:settlementContext.getStore()?performance.now()+130:Math.min(performance.now()+activeWalletLockWaitMs,Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+2050)),
+        walletLockDeadline:Math.min(performance.now()+activeWalletLockWaitMs,Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+2050)),
         walletLockWaitMs:activeWalletLockWaitMs,
        };
        let reply;
