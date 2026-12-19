@@ -23,14 +23,25 @@ export function paused(row,policy){
 export async function games(c,account,now){
  if(!account)fail('PROVIDER_ACCOUNT_UNAVAILABLE',503);
  const day=periodStart('day',now),hour=new Date(Math.floor(now/3600000)*3600000);
- return (await c.query(`WITH movements AS MATERIALIZED (
+ // Keep the account/date range as the outer scan. Read the small
+ // reversal index once and fetch only the referenced transfer primary
+ // keys. Avoid materializing every movement or scanning all transfers.
+ return (await c.query(`WITH reversed AS MATERIALIZED (
+   SELECT r.player_id,r.original_transaction_id
+   FROM sw_csa.transactions r WHERE r.account_id=$1 AND r.rollback
+     AND r.result_status='OK' AND r.original_transaction_id IS NOT NULL
+  ), movements AS NOT MATERIALIZED (
    SELECT x.game_id,x.created_at,t.kind,t.amount
-   FROM sw_csa.transactions x JOIN sw_rebuild.transfers t ON t.id=x.transfer_id
-   AND t.amount=x.amount_minor AND ((t.kind='bet' AND t.sender=x.user_id) OR (t.kind='win' AND t.recipient=x.user_id))
+   FROM sw_csa.transactions x
+   CROSS JOIN LATERAL (
+    SELECT t.kind,t.amount FROM sw_rebuild.transfers t
+    WHERE t.id=x.transfer_id AND t.amount=x.amount_minor
+     AND ((t.kind='bet' AND t.sender=x.user_id) OR (t.kind='win' AND t.recipient=x.user_id))
+    OFFSET 0
+   ) t
    WHERE x.account_id=$1 AND x.currency='ETB' AND x.result_status='OK' AND NOT x.rollback
-    AND x.created_at >= $2 AND x.created_at <= $4 AND x.game_id IS NOT NULL
-    AND NOT EXISTS(SELECT 1 FROM sw_csa.transactions r WHERE r.account_id=x.account_id
-      AND r.player_id=x.player_id AND r.original_transaction_id=x.transaction_id AND r.rollback AND r.result_status='OK')
+    AND x.created_at >= $2 AND x.created_at <= $4 AND x.game_id IS NOT NULL AND x.transfer_id IS NOT NULL
+    AND NOT EXISTS(SELECT 1 FROM reversed r WHERE r.player_id=x.player_id AND r.original_transaction_id=x.transaction_id)
   ) SELECT game_id,
     coalesce(sum(amount) FILTER(WHERE kind='bet'),0)::text day_bets,
     coalesce(sum(amount) FILTER(WHERE kind='win'),0)::text day_wins,
@@ -167,7 +178,8 @@ export async function checkReports(pool,env){
    c=await pool.connect();
    await c.query('BEGIN READ ONLY');
    await c.query("SET LOCAL statement_timeout='4000ms';SET LOCAL jit=off");
-   const result=await read(c);
+   const started=Date.now(),result=await read(c);
+   status[key+'Ms']=Date.now()-started;
    status[key]=key==='cashback'?(Number(result.rate)===500?'5_percent':'other_rate'):'ready';
   }catch(e){status[key]=/^[A-Z0-9]{5}$/.test(e.code)?e.code:'unavailable'}
   finally{if(c){await c.query('ROLLBACK').catch(()=>{});c.release()}}
