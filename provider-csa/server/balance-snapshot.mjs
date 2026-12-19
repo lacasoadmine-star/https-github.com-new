@@ -1,6 +1,8 @@
 // Keep the existing private callback handler, authorization and transaction
 // journal. A signed balance callback needs a committed snapshot, not an
 // exclusive lock on the shared house wallet. Money movements retain that lock.
+import {verifyDeclaredScope} from './callback-scope.mjs';
+import {postedDebits} from './posted-debit.mjs';
 import pg from 'pg';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {readBody,verifySignature,validateMessage} from './contract.mjs';
@@ -122,7 +124,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
  if(typeof walletLockAdmission!=='boolean'||walletLockAdmission&&!movementPool)throw Error('WALLET_LOCK_ADMISSION_CONFIGURATION');
  if(Boolean(retiredPool)!==Boolean(retiredQueue)||retiredPool&&(!resolveAffinity||typeof retiredPool.connect!=='function'||typeof retiredQueue.run!=='function'))throw Error('RETIRED_PLAY_ADMISSION_CONFIGURATION');
  installDriverAdapter();
- const coalesced=new Map(),inFlightMovements=new Map(),credits=pendingCredits();let nextMovementRejectionLog=0;
+ const posted=postedDebits(),coalesced=new Map(),inFlightMovements=new Map(),credits=pendingCredits();let nextMovementRejectionLog=0;
  return {...previous,async fetch(request,...context){
   if(request.method!=='POST'||new URL(request.url).pathname!=='/api/csa/wallet'||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
   const started=performance.now();
@@ -136,6 +138,14 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now})){
     const payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
     message=validateMessage(payload);
+    // The signed transaction id is authoritative. A header cannot create
+    // a second identity for it or alias a different transaction.
+    if((payload.session_id!=null||payload.play_session_id!=null)&&
+       !await verifyDeclaredScope(pool,env.CSA_KEY_ID,payload,now()))
+     return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
+    const key=request.headers.get('idempotency-key');
+    if(message.type!=='balance'&&key!==null&&key!==message.transaction_id)
+     return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});
     if(message.type==='balance')balanceKey=message.player_id+'\0'+createHash('sha256').update(raw).digest('hex');
     else if(movementQueue&&context.length===0)movementKey=movementIdentity(request,payload);
    }
@@ -158,13 +168,17 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
       const useRetired=affinity?.ended&&retiredQueue;
       const admission=useRetired?retiredQueue:movementQueue,selectedPool=useRetired?retiredPool:movementPool;
       const job=admission.run(lane,async()=>{
+       if(walletLockAdmission&&!useRetired&&movementKey&&message.type==='debit'&&!message.rollback){
+        const receipt=await posted.read(movementKey,selectedPool,env.CSA_KEY_ID,message);
+        if(receipt)return receipt;
+       }
        const movement={
         pool:selectedPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention,
         // Queueing, identity resolution and lock acquisition share a deadline.
         // The original transaction and receipt are never replayed here.
         // A queued operation may already have used its soft budget.
-        // Give its first contended probe a short fair turn after checkout.
-        walletLockDeadline:Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+350),
+        // Give its first contended probe enough time for the observed 1.8s lock after checkout.
+        walletLockDeadline:Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+2050),
         walletLockWaitMs:activeWalletLockWaitMs,
        };
        const reply=await scope.run(movement,()=>previous.fetch(forwarded,...context));
@@ -223,6 +237,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    try{
     const reply=await pending;
     if(positiveCreditReply===false)positiveCreditReply=acknowledged(reply);
+    if(walletLockAdmission&&message.type==='debit'&&!message.rollback&&message.amount>0&&acknowledged(reply))posted.remember(movementKey);
     return new Response(reply.body,reply);
    }finally{
     // Only unresolved operations share a receipt. A later retry reaches the

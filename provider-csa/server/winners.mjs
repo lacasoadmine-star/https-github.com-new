@@ -176,10 +176,14 @@ export async function readGameRanks(pool,{accountId,now=Date.now()}){
 }
 export async function readWinners(pool,{accountId,period,order='biggest',now=Date.now()}){
  const paired=(period==='day'||period==='month')&&order==='both';
+ // Dedicated read-only pools apply limits at connection time. Each paired
+ // ranking is one complete snapshot, independent of any wallet transaction.
+ const single=paired&&['sw_day_readonly','sw_top_readonly'].includes(pool.options?.application_name);
  const monthly=paired&&period==='month';
  const client=await pool.connect();
  try{
   const historic=period==='week'||period==='all';
+  if(!single){
   await client.query('BEGIN READ ONLY');await client.query(historic||monthly
    ? "SET LOCAL statement_timeout='45s'; SET LOCAL lock_timeout='750ms'; SET LOCAL max_parallel_workers_per_gather=0"
    : "SET LOCAL statement_timeout='2000ms'");
@@ -188,6 +192,7 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
   // Keep the canonical Player join ahead of transfer validation; independent
   // amount/recipient estimates otherwise create a repeated full-user loop.
   await client.query('SET LOCAL jit=off; SET LOCAL join_collapse_limit=1');
+  }
   const query=order==='recent'?WINNERS_SQL.replace(
     'ORDER BY sum(c.amount_minor) DESC,max(c.created_at) DESC,c.game_id',
     'ORDER BY max(c.created_at) DESC,sum(c.amount_minor) DESC,c.game_id'
@@ -196,11 +201,11 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
   const result=paired?await periodLeaders(client,args)
     :historic&&order==='biggest'?await lifetimeLeaders(client,args)
     :await client.query(query,args);
-  await client.query('COMMIT');
+  if(!single)await client.query('COMMIT');
   const view=(order,rows)=>publicView(period,order,rows,now);
   if(paired)return Object.fromEntries(['biggest','recent'].map(name=>[name,view(name,result.rows.filter(r=>r.view_name===name))]));
   return view(order,result.rows);
- }catch(error){await client.query('ROLLBACK').catch(()=>{});throw error;}finally{client.release();}
+ }catch(error){if(!single)await client.query('ROLLBACK').catch(()=>{});throw error;}finally{client.release();}
 }
 // All-time ranking uses a single, read-only report connection. Never delay
 // a play or a settlement while a report is being produced.
@@ -253,7 +258,8 @@ export function periodReport({pool,accountId,now,log=()=>{},period='month'}){
 export const monthlyReport=periodReport;
 export function createWinnersReader({pool,env=process.env,now=Date.now}){
  const live=env===process.env && !!env.DATABASE_URL && !!env.CSA_KEY_ID && !!env.CSA_SECRET;
- const reportPool=live?new pool.constructor({connectionString:env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:1500,allowExitOnIdle:true,application_name:'sw_top_readonly'}):pool;
+ const reportPool=live?new pool.constructor({connectionString:env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:60000,allowExitOnIdle:true,application_name:'sw_top_readonly',
+ options:'-c default_transaction_read_only=on -c statement_timeout=15000ms -c lock_timeout=750ms -c work_mem=48MB -c max_parallel_workers_per_gather=0 -c enable_hashagg=off -c jit=off -c join_collapse_limit=1'}):pool;
  if(live)reportPool.on('error',()=>console.warn('sw_top_readonly_idle'));
  const report=allTimeReport({pool:reportPool,accountId:env.CSA_KEY_ID,now,log:live?e=>console.info(JSON.stringify(e)):undefined});
  const extra=kind=>historicReport({kind,pool:reportPool,accountId:env.CSA_KEY_ID,now,log:live?e=>console.info(JSON.stringify(e)):undefined});

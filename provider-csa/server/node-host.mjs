@@ -1,3 +1,4 @@
+import {auditRoundScope} from './callback-scope.mjs';
 import './wallet-repeat-install.mjs';
 import {register} from 'node:module';
 import {createWalletExpressServer} from './express-server.mjs';
@@ -39,7 +40,9 @@ await installActivePlayLease(createPool);
 void auditPlaySchema(createPool);
 void auditWithdrawalLedger(createPool);
 const diagnostic=createSchemaDiagnostic({createPool}),operatorInspection=createOperatorInspection({createPool});
-const winnersPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1000,idleTimeoutMillis:1000});
+const winnersPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:60000,application_name:'sw_day_readonly',
+ options:'-c default_transaction_read_only=on -c statement_timeout=15000ms -c lock_timeout=750ms -c work_mem=48MB -c max_parallel_workers_per_gather=0 -c jit=off -c join_collapse_limit=1'});
+winnersPool.on('error',()=>console.warn('sw_day_readonly_idle'));
 const winners=createWinnersReader({pool:winnersPool});
 const fundingPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:3,connectionTimeoutMillis:2000,idleTimeoutMillis:1000});
 const ownerFunding=createOwnerFunding({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
@@ -58,18 +61,18 @@ const limitTimer=setInterval(refreshLimits,30000);
 limitTimer.unref();
 refreshLimits();
 const controlCenter=createControlCenter({pool:fundingPool,refreshLimits,onError:event=>console.error(JSON.stringify(event))});
-const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
-const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
+const balancePool=new pg.Pool({connectionString:process.env.DATABASE_URL,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
+const movementPool=new pg.Pool({connectionString:process.env.DATABASE_URL,min:4,max:16,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
 const retiredPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:400,idleTimeoutMillis:10000});
 const creditRecoveryPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
  options:'-c default_transaction_read_only=on -c statement_timeout=150ms -c lock_timeout=100ms'});
 creditRecoveryPool.on('error',()=>console.error(JSON.stringify({event:'csa_credit_recovery_connection_error'})));
 const recoverCredit=createCreditRecovery({pool:creditRecoveryPool,accountId:process.env.CSA_KEY_ID});
 observeWalletReleases(movementPool,retiredPool);
-const sessionScopePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:150,idleTimeoutMillis:10000,
+const sessionScopePool=new pg.Pool({connectionString:process.env.DATABASE_URL,min:1,max:2,connectionTimeoutMillis:150,idleTimeoutMillis:60000,
  options:'-c statement_timeout=250ms -c lock_timeout=150ms'});
-const playLaunchPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:12,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
-const playActivePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,connectionTimeoutMillis:1000,idleTimeoutMillis:10000});
+const playLaunchPool=new pg.Pool({connectionString:process.env.DATABASE_URL,min:2,max:12,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
+const playActivePool=new pg.Pool({connectionString:process.env.DATABASE_URL,min:2,max:8,connectionTimeoutMillis:1000,idleTimeoutMillis:60000});
 balancePool.on('error',()=>console.error(JSON.stringify({event:'csa_balance_connection_error'})));
 movementPool.on('error',()=>console.error(JSON.stringify({event:'csa_movement_connection_error'})));
 const playPools=[playLaunchPool,playActivePool];
@@ -132,6 +135,7 @@ setTimeout(()=>void checkReports(fundingPool,process.env),15000).unref();
 // compatible replicas and matching per-game browser receipts are live.
 void prepareMultiGameIndex(createPool);
 setTimeout(()=>void preparePaidRounds(createPool),3000).unref();
+setTimeout(()=>void auditRoundScope(createPool,process.env.CSA_KEY_ID),22000).unref();
 process.on('SIGTERM',()=>{clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();playTiming.flush();
  for(const pool of [winnersPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,...playPools])void pool.end();

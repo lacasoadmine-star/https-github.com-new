@@ -43,6 +43,16 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
  const lifetime=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'all',now});
  assert.deepEqual(lifetime.winners.map(w=>w.amount_minor),[999999,60000,50000]);
  const day=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'day',now});assert.deepEqual(day.winners.map(w=>w.amount_minor),[50000]);assert.doesNotMatch(JSON.stringify(day),/user_id|username|email|phone|balance|session/);
+  for(const period of ['day','month']){
+   const dedicated=new pg.Pool({connectionString:url,max:1,application_name:period==='day'?'sw_day_readonly':'sw_top_readonly',
+    options:'-c default_transaction_read_only=on -c statement_timeout=15000ms -c lock_timeout=750ms -c work_mem=48MB -c max_parallel_workers_per_gather=0 -c jit=off -c join_collapse_limit=1'});
+   try{
+    const view=await readWinners(dedicated,{accountId:env.CSA_KEY_ID,period,order:'both',now});
+    assert.deepEqual(view.biggest,period==='day'?day:month);
+    if(period==='month')assert.deepEqual(view.recent,recent);
+    assert.equal((await dedicated.query('SHOW transaction_read_only')).rows[0].transaction_read_only,'on');
+   }finally{await dedicated.end();}
+  }
   let connects=0;const counted={connect:async()=>{connects++;return pool.connect();}},handle=createWinnersReader({pool:counted,env,now:()=>now});const responses=await Promise.all(Array.from({length:10},()=>handle(request())));assert(responses.every(r=>r.status===200));assert.equal(connects,1);
   // A round number can recur for another game or Player. A referenced
   // reversal applies only to its own transfer, even for split prizes.

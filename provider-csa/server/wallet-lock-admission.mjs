@@ -80,8 +80,11 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
   // a conflicting row. A stale hint can cost at most one fallback interval.
   const hints=wakeups;
   if(hints){
-   const busy=hints.busy(ids);
-   if(busy.length&&now()<deadline)await hints.wait(busy,Math.min(120,deadline-now())); // wake immediately on local release
+   let busy=hints.busy(ids);
+   while(busy.length&&now()<deadline){
+    await hints.wait(busy,Math.min(120,deadline-now()));
+    busy=hints.busy(ids);
+   } // wake immediately on local release
   }
   const announced=hints&&!hints.busy(ids).length;
   if(announced)hints.acquired(ids);

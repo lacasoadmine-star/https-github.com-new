@@ -107,6 +107,17 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
       if (mapped.rowCount !== 1 || mapped.rows[0].role !== 'player') fail('PLAYER_UNKNOWN', 404);
       const mapping = mapped.rows[0], userId = mapping.user_id;
       if (userId === houseWalletId) fail('PLAYER_MAPPING_INVALID');
+      // The transaction-id advisory lock is already held. Replays only
+      // require the immutable journal and a committed current balance.
+      if (message.type !== 'balance') {
+        const old = await client.query(SQL.previous, [accountId, message.transaction_id]);
+        if (old.rowCount) {
+          if (old.rowCount !== 1 || old.rows[0].fingerprint !== requestFingerprint || old.rows[0].user_id !== userId) fail('TRANSACTION_ID_CONFLICT', 409);
+          const wallet = await client.query('SELECT balance FROM sw_rebuild.wallets WHERE id=$1', [userId]);
+          if (wallet.rowCount !== 1) fail('CANONICAL_WALLET_MISSING', 503);
+          return { status:old.rows[0].result_status, balance:safeBalance(wallet.rows[0].balance) };
+        }
+      }
       const locked = await client.query(SQL.wallets, [[userId, houseWalletId]]);
       if (locked.rowCount !== 2) fail('CANONICAL_WALLET_MISSING', 503);
       const player = locked.rows.find(row => row.id === userId), house = locked.rows.find(row => row.id === houseWalletId);
@@ -116,12 +127,6 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
       if (message.type === 'balance') {
         if (!active) fail('PLAYER_BLOCKED', 403);
         return { status: 'OK', balance };
-      }
-      const old = await client.query(SQL.previous, [accountId, message.transaction_id]);
-      if (old.rowCount) {
-        if (old.rowCount !== 1 || old.rows[0].fingerprint !== requestFingerprint || old.rows[0].user_id !== userId) fail('TRANSACTION_ID_CONFLICT', 409);
-        // Already accepted credits/debits remain replayable after a block.
-        return { status: old.rows[0].result_status, balance };
       }
       if (!active) fail('PLAYER_BLOCKED', 403);
       if(cancelling){
