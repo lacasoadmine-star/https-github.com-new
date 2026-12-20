@@ -51,3 +51,17 @@ test('different games and stake levels remain independently measurable',()=>{
 test('invalid or foreign currency records and inconsistent net amounts are refused',()=>{
  for(const item of[round('a',100,200,{currency:'USD'}),round('a',100,200,{net:0}),round('a',100,200,{ended_at:'yesterday'}),round('a',100,200,{rolled_back:'false'})])assert.throws(()=>analyzeOfficialRoundExports([page([item])]));
 });
+
+test('each game combines stakes once and excludes unfinished or disputed CSA history',()=>{
+ const r=analyzeOfficialRoundExports([page([
+  round('1',100,0),round('2',200,450),round('3',100,100,{game_id:'B'}),
+  round('unconfirmed',500,0,{confirmed:false}),round('unsettled',500,0,{payout_settled:false}),
+  round('disputed',500,300,{disputed:true}),round('open',500,0,{status:'PENDING'})
+ ])]);
+ const a=r.byGame.find(g=>g.gameId==='58069');
+ assert.equal(r.byGame.length,2);assert.equal(a.paidRounds,2);
+ assert.deepEqual(a.profitWinPercent,fraction(50n));
+ assert.deepEqual(a.lossPercent,fraction(50n));
+ assert.deepEqual(a.paidRoundRtpPercent,fraction(150n));
+ assert.equal(r.excluded.openRounds,4);
+});

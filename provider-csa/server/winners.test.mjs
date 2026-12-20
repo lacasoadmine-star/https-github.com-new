@@ -1,6 +1,6 @@
 import {preparePaidRounds} from './winner-index.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import pg from 'pg';
-import {monthlyReport,readWinners,createWinnersReader,winnersProof,WINNERS_PATH,periodStart} from './winners.mjs';
+import {dailyRefresh,monthlyReport,readWinners,createWinnersReader,winnersProof,WINNERS_PATH,periodStart} from './winners.mjs';
 const now=Date.parse('2026-12-03T10:00:00Z'),env={CSA_KEY_ID:'fixture-account',CSA_SECRET:'fixture-read-only-secret'},ts=String(now/1000);
 const request=(query='?period=month',options={})=>new Request('https://wallet.test'+WINNERS_PATH+query,{method:options.method||'GET',headers:{'x-sw-winners-time':options.ts||ts,'x-sw-winners-proof':options.proof||winnersProof(env.CSA_SECRET,options.ts||ts,WINNERS_PATH+query)}});
 test('winner reads require a fresh path-bound proof and accept no mutation or arbitrary query',async()=>{
@@ -42,7 +42,7 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
  assert.equal(recent.order,'recent');assert.deepEqual(recent.winners.map(w=>w.amount_minor),[50000,60000]);
  const lifetime=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'all',now});
  assert.deepEqual(lifetime.winners.map(w=>w.amount_minor),[999999,60000,50000]);
- const day=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'day',now});assert.deepEqual(day.winners.map(w=>w.amount_minor),[50000]);assert.doesNotMatch(JSON.stringify(day),/user_id|username|email|phone|balance|session/);
+ const day=await readWinners(pool,{accountId:env.CSA_KEY_ID,period:'day',now});assert.deepEqual(day.winners.map(w=>w.amount_minor),[]);assert.doesNotMatch(JSON.stringify(day),/user_id|username|email|phone|balance|session/);
   for(const period of ['day','month']){
    const dedicated=new pg.Pool({connectionString:url,max:1,application_name:period==='day'?'sw_day_readonly':'sw_top_readonly',
     options:'-c default_transaction_read_only=on -c statement_timeout=15000ms -c lock_timeout=750ms -c work_mem=48MB -c max_parallel_workers_per_gather=0 -c jit=off -c join_collapse_limit=1'});
@@ -75,7 +75,7 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
   for(const [period,order] of [['day','biggest'],['month','recent'],['all','biggest']]){
    const result=await readWinners(pool,{accountId:env.CSA_KEY_ID,period,order,now});
    assert.deepEqual(result.winners.filter(w=>['A','B','C','D','E','F'].includes(w.game_id)).map(w=>[w.game_id,w.player,w.amount_minor]),
-    [['A','33****112',25000],['B','72****901',23000],['C','33****112',13000],['E','33****112',8000]],period);
+    period==='day'?[]:[['A','33****112',25000],['B','72****901',23000],['C','33****112',13000],['E','33****112',8000]],period);
   }
   let clock=now;
   const events=[],monthly=monthlyReport({pool,accountId:env.CSA_KEY_ID,now:()=>clock,log:x=>events.push(x)});
@@ -152,9 +152,29 @@ test('settled payouts on actual disposable PostgreSQL exclude reversals, other a
    assert.deepEqual(today[index],expected);
   }
   assert.equal(today[0].winners[0].amount_minor,200000);
-  assert.equal(today[1].winners[0].amount_minor,56000);
+  assert.equal(today[1].winners[0].amount_minor,100000);
   await pool.query("UPDATE sw_csa.transactions SET created_at=$1 WHERE game_id='split'",[new Date(now-1)]);
   await compareViews(2);
+  // A new Ethiopian day, including both boundaries to the millisecond.
+  const next=+periodStart('day',now)+2*86400000;
+  const pay=(amount,round,offset=0,extra={})=>credit({amount,round,when:new Date(next+offset).toISOString(),...extra});
+  await pay(9999999,'yesterday',-1);
+  await pay(99999,'under');
+  await pay(45000,'split-minimum');await pay(55000,'split-minimum',1);
+  await pay(100000,'exact',2);
+  await pay(9999999,'tomorrow',86400000);
+  await pay(140000,'second',86399999);
+  await pay(2000000,'first',10);
+  await pay(110000,'cashback',20,{kind:'cashback'});
+  const receipt=await pay(45000,'reversed-part',30);
+  await pay(95000,'reversed-part',31);
+  await pay(45000,'reversed-part',32,{rollback:true,movement:'debit',original:receipt});
+  for(let i=0;i<70;i++)await pay(99999,'small-'+i,40+i);
+  const dayOpts={accountId:env.CSA_KEY_ID,period:'day',now:next+86399999};
+  const verified=await readWinners(pool,{...dayOpts,order:'both'});
+  assert.deepEqual(verified.biggest.winners.map(r=>r.amount_minor),[2000000,140000,100000,100000]);
+  assert.deepEqual(verified.recent.winners.map(r=>r.amount_minor),[140000,2000000,100000,100000]);
+  for(const order of ['biggest','recent'])assert.deepEqual(verified[order],await readWinners(pool,{...dayOpts,order}));
  }finally{await pool.end();}
 });
 test('lifetime is authenticated, ranked only, masked, shared and asynchronously refreshed', async()=>{
@@ -180,13 +200,33 @@ test('daily refresh shares both orders, retains verified data on errors and expi
  const fake={connect:async()=>({release(){},async query(sql,params){
    if(!params)return;
    reads++;if(reads>1)throw Object.assign(Error('offline'),{code:'57014'});
-   return {rows:['biggest','recent'].map(view_name=>({view_name,public_id:'78901234',game_id:'A',amount_minor:'2300',played_at:new Date(at),complete:true}))};
+   return {rows:['biggest','recent'].map(view_name=>({view_name,public_id:'78901234',game_id:'A',amount_minor:'100000',played_at:new Date(at),complete:true}))};
  }})};
  const board=monthlyReport({pool:fake,accountId:'qa',now:()=>at,period:'day'});
  await Promise.all(Array.from({length:100},()=>board.refresh()));
  assert.equal(reads,1);
- for(const order of ['biggest','recent'])assert.equal(board.read(order).winners[0].amount_minor,2300);
+ for(const order of ['biggest','recent'])assert.equal(board.read(order).winners[0].amount_minor,100000);
  at+=2000;await board.refresh();await board.refresh();assert.equal(reads,2);
  assert.equal(board.read('recent').period,'day');
  at+=8000;assert.equal(board.read('biggest'),null);
+});
+
+test('coalesced notifications wait for an older snapshot and refresh after a new commit',async()=>{
+ const timers=[];
+ let finish,reads=0,at=5000;
+ const previous=new Promise(resolve=>{finish=resolve;});
+ const reader={pending:()=>previous,refresh(){reads++}};
+ const notify=dailyRefresh(reader,{schedule:(run,delay)=>{timers.push({run,delay});},now:()=>at});
+ for(let n=0;n<50;n++)notify();
+ assert.equal(timers.length,1);
+ assert.equal(timers[0].delay,0);
+ const first=timers.shift().run();
+ assert.equal(reads,0);
+ finish();await first;
+ assert.equal(reads,1);
+ at+=100;notify();notify();
+ assert.equal(timers.length,1);
+ assert.equal(timers[0].delay,1400);
+ await timers.shift().run();
+ assert.equal(reads,2);
 });

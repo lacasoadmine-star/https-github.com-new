@@ -34,7 +34,7 @@ test('expired budget never waits on a genuinely busy row and releases its partia
 });
 
 const base=process.env.CSA_QA_DATABASE_URL||'postgres://postgres:csa-local-test-only@127.0.0.1:55432/csa_qa';
-test('real queued HTTP callback succeeds below eight seconds after its 6.5-second admission budget has elapsed',async()=>{
+test('real signed HTTP callback stays open beyond eight seconds, then commits immediately once',async()=>{
  if(!/^postgres:\/\/[^@]+@(?:127\.0\.0\.1|localhost):55432\/csa_qa$/.test(base))throw Error('LOCAL_DISPOSABLE_DATABASE_REQUIRED');
  const root=new pg.Pool({connectionString:base,max:1}),db='callback_admit_'+randomUUID().replaceAll('-','');
  await root.query('CREATE DATABASE '+db);
@@ -53,11 +53,11 @@ test('real queued HTTP callback succeeds below eight seconds after its 6.5-secon
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const raw=JSON.stringify({type:'debit',transaction_id:'delayed-once',player_id:'p-1042',currency:'ETB',amount:2000,reason:'bet',rollback:false,round_id:'r-555',game_id:'fixture-game'}),ts=String(Math.floor(Date.now()/1000)),started=performance.now();
   const work=fetch('http://127.0.0.1:'+server.address().port+'/api/csa/wallet',{method:'POST',headers:{'content-type':'application/json','x-csa-key-id':env.CSA_KEY_ID,'x-csa-timestamp':ts,'x-csa-signature':createHmac('sha256',env.CSA_SECRET).update(ts+'.'+raw).digest('hex')},body:raw});
-  await pause(6700);release();await held;
+  await pause(8300);assert.equal(invoked,0);release();await held;
   const response=await work;assert.equal(response.status,200);assert.deepEqual(await response.json(),{status:'OK',balance:98000});
-  const ms=Math.round(performance.now()-started);assert(ms<8000);assert.equal(invoked,1);
+  const ms=Math.round(performance.now()-started);assert(ms>=8300&&ms<12000);assert.equal(invoked,1);
   assert.deepEqual((await original.query('SELECT count(*)::int legs,sum(delta)::text net FROM sw_rebuild.ledger')).rows[0],{legs:2,net:'0'});
-  console.info(JSON.stringify({event:'callback_queued_after_budget_verified',waitMs:6700,responseMs:ms,handlerCalls:invoked,ledgerLegs:2,ledgerNet:'0',productionFinancialWrites:0}));
+  console.info(JSON.stringify({event:'callback_queued_after_budget_verified',waitMs:8300,responseMs:ms,handlerCalls:invoked,ledgerLegs:2,ledgerNet:'0',productionFinancialWrites:0}));
  }finally{
   release?.();await held;await new Promise(resolve=>server?server.close(resolve):resolve());
   await Promise.all([original.end(),reads.end(),movements.end()]);await root.query('DROP DATABASE '+db);await root.end();

@@ -5,16 +5,15 @@ import {fingerprint,response as json,safeBalance} from './contract.mjs';
 // The wire status alone cannot distinguish a refused credit from a lost
 // acknowledgment. Match the exact signed credit and both canonical ledger
 // legs in a single committed snapshot. Never submit the movement again.
-const committedCredit = `SELECT wallet.balance
+// Limit planning work on cold connections by separating the single
+// authorized receipt from its posting. Both use one read-only snapshot.
+const committedCredit = `WITH matched AS MATERIALIZED (
+ SELECT wallet.balance,receipt.transfer_id,receipt.amount_minor,owner.id AS user_id
  FROM sw_csa.transactions receipt
  JOIN sw_csa.players player ON (player.account_id,player.player_id,player.currency,player.user_id)
    =(receipt.account_id,receipt.player_id,receipt.currency,receipt.user_id) AND player.enabled
  JOIN sw_rebuild.users owner ON owner.id=player.user_id AND owner.role='player' AND owner.status='active'
  JOIN sw_rebuild.wallets wallet ON wallet.id=owner.id
- JOIN sw_rebuild.transfers posting ON posting.id=receipt.transfer_id AND posting.kind='win'
-   AND posting.sender='house' AND posting.recipient=owner.id AND posting.amount=receipt.amount_minor
- JOIN sw_rebuild.ledger award ON award.transfer_id=posting.id AND award.wallet_id=owner.id AND award.delta=posting.amount
- JOIN sw_rebuild.ledger reserve ON reserve.transfer_id=posting.id AND reserve.wallet_id='house' AND reserve.delta=-posting.amount
  WHERE receipt.account_id=$1 AND receipt.transaction_id=$2 AND receipt.player_id=$3
    AND receipt.currency='ETB' AND receipt.movement_type='credit' AND NOT receipt.rollback
    AND receipt.result_status='OK' AND receipt.fingerprint=$4 AND receipt.amount_minor=$5::bigint
@@ -27,7 +26,13 @@ const committedCredit = `SELECT wallet.balance
      AND r.movement_type='debit' AND r.rollback AND r.result_status='OK'
      AND (r.original_transaction_id=receipt.transaction_id OR
       (r.original_transaction_id IS NULL AND r.round_id IS NOT DISTINCT FROM receipt.round_id
-       AND (r.game_id IS NULL OR r.game_id=receipt.game_id))))`;
+       AND (r.game_id IS NULL OR r.game_id=receipt.game_id))))
+)
+SELECT matched.balance FROM matched
+ JOIN sw_rebuild.transfers posting ON posting.id=matched.transfer_id AND posting.kind='win'
+   AND posting.sender='house' AND posting.recipient=matched.user_id AND posting.amount=matched.amount_minor
+ JOIN sw_rebuild.ledger award ON award.transfer_id=posting.id AND award.wallet_id=matched.user_id AND award.delta=posting.amount
+ JOIN sw_rebuild.ledger reserve ON reserve.transfer_id=posting.id AND reserve.wallet_id='house' AND reserve.delta=-posting.amount`;
 
 export function createCreditRecovery({pool,accountId,now=()=>performance.now(),report=event=>console.info(JSON.stringify(event))}) {
  // The read pool is dedicated to proofs. Wait in memory
@@ -50,8 +55,10 @@ export function createCreditRecovery({pool,accountId,now=()=>performance.now(),r
   try{
    // This dedicated read-only pool has its own short connection and query
    // budgets. Time spent waiting for the original reply never rejects proof.
+   // The client deadline includes a cold checkout (350ms) and the read-only
+   // statement (150ms). Neither PostgreSQL budget changes.
    const {rows}=await checks.run(message.player_id,()=>pool.query({text:committedCredit,values:[accountId,message.transaction_id,
-    message.player_id,fingerprint(message),String(message.amount),message.game_id,message.round_id],query_timeout:200}));
+    message.player_id,fingerprint(message),String(message.amount),message.game_id,message.round_id],query_timeout:750}));
    if(rows.length!==1)return;
    const balance=safeBalance(rows[0].balance);
    remember(message);

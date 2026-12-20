@@ -141,18 +141,29 @@ ORDER BY view_name,
  CASE WHEN view_name='biggest' THEN amount_minor::numeric END DESC,
  played_at DESC,amount_minor::numeric DESC,game_id,public_id,round_id`;
 
-async function periodLeaders(client,args){
- const result=await client.query(periodCandidatesSQL,args);
+// Apply the display minimum to the sum of verified parts, before ranking.
+// The provisional sum is an upper bound. Filtering it also keeps small
+// recent credits from displacing eligible rows in the shortlist.
+export const DAILY_MIN_MINOR=100_000;
+function dailySQL(sql){
+ return sql.replaceAll('GROUP BY c.user_id,c.game_id,c.round_id',
+    'GROUP BY c.user_id,c.game_id,c.round_id HAVING sum(c.amount_minor)>=$4')
+   .replaceAll('GROUP BY u.public_id,c.user_id,c.game_id,c.round_id',
+    'GROUP BY u.public_id,c.user_id,c.game_id,c.round_id HAVING sum(c.amount_minor)>=$4');
+}
+const dailyCandidatesSQL=dailySQL(periodCandidatesSQL), dailyViewsSQL=dailySQL(periodViewsSQL);
+async function periodLeaders(client,args,daily){
+ const result=await client.query(daily?dailyCandidatesSQL:periodCandidatesSQL,args);
  // Ties, reversals and ineligible candidates can leave either list
  // unproven. Fall back to the complete query for both views together.
- if(result.rows[0]?.complete!==true)return client.query(periodViewsSQL,args);
+ if(result.rows[0]?.complete!==true)return client.query(daily?dailyViewsSQL:periodViewsSQL,args);
  return result;
 }
 
 function publicView(period,order,rows,now){
  const winners=rows.flatMap(row=>{
   const amount=Number(row.amount_minor),id=String(row.public_id||''),at=new Date(row.played_at);
-  if(!Number.isSafeInteger(amount)||amount<=0||!/^\d{5,12}$/.test(id)||!Number.isFinite(at.getTime())||typeof row.game_id!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(row.game_id))return[];
+  if(!Number.isSafeInteger(amount)||amount<(period==='day'?DAILY_MIN_MINOR:1)||!/^\d{5,12}$/.test(id)||!Number.isFinite(at.getTime())||typeof row.game_id!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(row.game_id))return[];
   const item={player:id.slice(0,2)+'****'+id.slice(-3),game_id:row.game_id,amount_minor:amount,played_at:at.toISOString()};
   if(order==='games'){
    const count=Number(row.paid_rounds);
@@ -198,9 +209,11 @@ export async function readWinners(pool,{accountId,period,order='biggest',now=Dat
     'ORDER BY max(c.created_at) DESC,sum(c.amount_minor) DESC,c.game_id'
   ):WINNERS_SQL;
   const args=[accountId,periodStart(period,now),new Date(now)];
-  const result=paired?await periodLeaders(client,args)
+  const daily=period==='day';
+  if(daily)args.push(DAILY_MIN_MINOR);
+  const result=paired?await periodLeaders(client,args,daily)
     :historic&&order==='biggest'?await lifetimeLeaders(client,args)
-    :await client.query(query,args);
+    :await client.query(daily?dailySQL(query):query,args);
   if(!single)await client.query('COMMIT');
   const view=(order,rows)=>publicView(period,order,rows,now);
   if(paired)return Object.fromEntries(['biggest','recent'].map(name=>[name,view(name,result.rows.filter(r=>r.view_name===name))]));
@@ -250,12 +263,30 @@ export function periodReport({pool,accountId,now,log=()=>{},period='month'}){
   .finally(()=>{job=null;});
   return job;
  }
- return {refresh,read(order){
+ return {refresh,pending:()=>job,read(order){
   const at=now();
   return value&&bucket(at)===bucket(value.started)&&at>=value.started&&at-value.started<90000?value.views[order]:null;
  }};
 }
 export const monthlyReport=periodReport;
+
+// One post-commit notification per burst. Never await reporting on the
+// callback path. An in-flight snapshot may have missed the new commit.
+export function dailyRefresh(reader,{schedule=setTimeout,now=Date.now}={}){
+ let queued=false,next=0;
+ return function notify(){
+  if(queued)return;
+  queued=true;
+  schedule(async()=>{
+   try{
+    await reader.pending();
+    queued=false;
+    next=now()+1500;
+    await reader.refresh();
+   }catch{queued=false;}
+  },Math.max(0,next-now()))?.unref?.();
+ };
+}
 export function createWinnersReader({pool,env=process.env,now=Date.now}){
  const live=env===process.env && !!env.DATABASE_URL && !!env.CSA_KEY_ID && !!env.CSA_SECRET;
  const reportPool=live?new pool.constructor({connectionString:env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,idleTimeoutMillis:60000,allowExitOnIdle:true,application_name:'sw_top_readonly',
@@ -281,7 +312,7 @@ export function createWinnersReader({pool,env=process.env,now=Date.now}){
   }
  }
  const cache=new Map(),json=(body,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
- return async request=>{
+ const handle=async request=>{
   const url=new URL(request.url);if(url.pathname!==WINNERS_PATH)return null;
   const period=url.searchParams.get('period')||'month',order=url.searchParams.get('order')||'biggest',timestamp=request.headers.get('x-sw-winners-time')||'',offered=request.headers.get('x-sw-winners-proof')||'',secret=env.CSA_SECRET;
   const historic=period==='all'||period==='week';
@@ -311,4 +342,7 @@ export function createWinnersReader({pool,env=process.env,now=Date.now}){
    return json(period==='day'?result[order]:result);
   }catch{return json({error:'WINNERS_UNAVAILABLE'},503);}
  };
+ const day=boards.get('day');
+ handle.notify=day?dailyRefresh(day,{now}):()=>cache.delete('day:both');
+ return handle;
 }

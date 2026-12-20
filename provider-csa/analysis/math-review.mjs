@@ -72,7 +72,7 @@ function result(t){
 }
 export function analyzeOfficialRoundExports(exports){
  if(!Array.isArray(exports)||exports.length>10000)throw Error('ROUND_EXPORT_ARRAY_REQUIRED');
- const unique=new Map(),groups=new Map(),all=totals();let duplicateRows=0,openRounds=0,rolledBackRounds=0;
+ const unique=new Map(),groups=new Map(),games=new Map(),all=totals();let duplicateRows=0,openRounds=0,rolledBackRounds=0;
  for(const page of exports){
   if(!page||!identity(page.player_id)||!Array.isArray(page.rounds))throw Error('PROVIDER_ROUND_EXPORT_REQUIRED');
   for(const row of page.rounds){
@@ -81,7 +81,10 @@ export function analyzeOfficialRoundExports(exports){
    if(row.net!==undefined&&(!Number.isSafeInteger(row.net)||BigInt(row.net)!==BigInt(row.win)-BigInt(row.bet)))throw Error('ROUND_NET_MISMATCH');
    if(row.ended_at!==null&&row.ended_at!==undefined&&!completeTimestamp(row.ended_at))throw Error('INVALID_ROUND_END');
    const key=JSON.stringify([page.player_id,row.game_id,row.round_id,row.currency]);
-   const normalized={game_id:row.game_id,bet:row.bet,win:row.win,rolled_back:row.rolled_back,ended_at:row.ended_at||null};
+   if(row.confirmed!==undefined&&typeof row.confirmed!=='boolean')throw Error('INVALID_CONFIRMATION');
+   const pending=row.confirmed===false||row.disputed===true||row.payout_settled===false||
+    ['PENDING','OPEN','DISPUTED','CANCELLED','VOID'].includes(String(row.status||row.state||'').toUpperCase());
+   const normalized={pending,game_id:row.game_id,bet:row.bet,win:row.win,rolled_back:row.rolled_back,ended_at:row.ended_at||null};
    const previous=unique.get(key);
    if(previous){if(JSON.stringify(previous)!==JSON.stringify(normalized))throw Error('CONFLICTING_ROUND_SNAPSHOT');duplicateRows++;continue;}
    if(unique.size>=100000)throw Error('ROUND_DATASET_TOO_LARGE');unique.set(key,normalized);
@@ -89,7 +92,9 @@ export function analyzeOfficialRoundExports(exports){
  }
  for(const round of unique.values()){
   if(round.rolled_back){rolledBackRounds++;continue;}
-  if(!round.ended_at){openRounds++;continue;}
+  if(round.pending||!round.ended_at){openRounds++;continue;}
+  if(!games.has(round.game_id))games.set(round.game_id,totals());
+  add(games.get(round.game_id),round);
   add(all,round);const key=JSON.stringify([round.game_id,round.bet]);
   if(!groups.has(key))groups.set(key,{gameId:round.game_id,stakeMinor:round.bet,totals:totals()});
   add(groups.get(key).totals,round);
@@ -97,6 +102,8 @@ export function analyzeOfficialRoundExports(exports){
  return{readOnly:true,outcomeGeneration:false,walletWrites:false,currency:'ETB',minorUnits:2,
   sourceSchema:'CSA-v1-round-history-export',inputAuthenticityAttested:false,sampleCompletenessVerified:false,indicatesNextOutcome:false,
   excluded:{duplicateRows,openRounds,rolledBackRounds},
-  observed:result(all),byGameAndStake:[...groups.values()].sort((a,b)=>a.gameId.localeCompare(b.gameId)||a.stakeMinor-b.stakeMinor).map(g=>({gameId:g.gameId,stakeMinor:g.stakeMinor,...result(g.totals)})),
+  observed:result(all),
+  byGame:[...games].sort(([a],[b])=>a.localeCompare(b)).map(([gameId,t])=>({gameId,...result(t)})),
+  byGameAndStake:[...groups.values()].sort((a,b)=>a.gameId.localeCompare(b.gameId)||a.stakeMinor-b.stakeMinor).map(g=>({gameId:g.gameId,stakeMinor:g.stakeMinor,...result(g.totals)})),
   interpretation:'Historical observations only. Not a configured RTP, target hit rate, forecast, fraud finding or automatic action.'};
 }

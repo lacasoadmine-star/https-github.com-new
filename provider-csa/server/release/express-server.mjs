@@ -1,3 +1,13 @@
+// wallet-window.mjs
+var WALLET_WAIT_MS = 60 * 60 * 1e3;
+function walletServer(server) {
+  server.requestTimeout = 1e4;
+  server.headersTimeout = 1e4;
+  server.keepAliveTimeout = 5e3;
+  server.setTimeout(WALLET_WAIT_MS);
+  return server;
+}
+
 // provider-delivery.mjs
 import { createHash as createHash2 } from "node:crypto";
 
@@ -289,11 +299,7 @@ function createWalletExpressServer(application, env = process.env) {
     const legacy = req.path === "/api/csa/wallet", status = error.type === "entity.too.large" ? 413 : error.status === 415 ? 415 : 503;
     res.status(legacy ? 200 : status).set("Cache-Control", "private, no-store").json(legacy ? { status: "ERROR" } : { status: "ERROR", error: status === 413 ? "BODY_TOO_LARGE" : status === 415 ? "CONTENT_ENCODING_NOT_SUPPORTED" : "WALLET_UNAVAILABLE" });
   });
-  const server = createServer(app);
-  server.requestTimeout = 1e4;
-  server.headersTimeout = 8e3;
-  server.keepAliveTimeout = 5e3;
-  return server;
+  return walletServer(createServer(app));
 }
 export {
   createWalletExpressServer

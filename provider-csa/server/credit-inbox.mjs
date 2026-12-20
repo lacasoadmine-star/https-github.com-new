@@ -5,7 +5,7 @@ import {officialMovement,officialResponse} from './official-contract.mjs';
 import {settlementContext} from './credit-context.mjs';
 import {standaloneAward} from './callback-scope.mjs';
 
-const hour=3600000;
+import {WALLET_WAIT_MS as hour} from './wallet-window.mjs';
 const creditRoute='/api/wallet/callback/credit';
 // This is a delivery queue, never a second balance or an authority to
 // manufacture a receipt. Terminal proofs are read from immutable postings.
@@ -150,7 +150,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  const key=hkdfSync('sha256',Buffer.from(secret),Buffer.from(account),'sw/credit-inbox/v1',32);
  const tag=(m,g,at)=>Buffer.from(JSON.stringify([account,m.transaction_id,fingerprint(m),g.play_session_id,g.user_id,at]));
  const pending={status:'PENDING'},failed={status:'FAILED'},unknown={status:'UNVERIFIED'};
- const resident=new Map(),debits=new Map();
+ const resident=new Map(),debits=new Map(),watching=new Map();
  const roundKey=m=>JSON.stringify([m.player_id,m.currency,m.game_id,m.round_id]);
  // A signed win can overlap a stake waiting for the player's wallet lock.
  // This is only a scheduling hint. The committed debit and its grant are
@@ -359,6 +359,34 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
   if(prior.fingerprint!==fp||m.claim&&prior.play_session_id!==m.claim){observe('conflict_queued');return failed;}
   return await proof(m,prior.play_session_id)||(prior.state==='PENDING'?pending:prior.state==='FAILED'?failed:unknown);
  }
+ // An admitted job owns the deadline. A duplicate may observe the same job,
+ // never extend its clock or create another transfer. Sleep without a client.
+ async function observePending(m,at){
+  const fp=fingerprint(m);
+  const key=JSON.stringify([m.transaction_id,fp,m.claim]);
+  if(watching.has(key))return watching.get(key);
+  const work=(async()=>{
+   let until=at+hour,delay=100;
+   while(!stopping&&now()<until){
+    await new Promise(resolve=>setTimeout(resolve,Math.min(delay,Math.max(0,until-now()))));
+    if(stopping)break;
+    delay=Math.min(2000,delay*2);
+    try{
+     const {rows:[job]}=await storage.query(
+      'SELECT state,play_session_id,fingerprint,accepted_ms FROM sw_csa.credit_jobs_v1 WHERE account_id=$1 AND transaction_id=$2',
+      [account,m.transaction_id]);
+     if(!job)return unknown;
+     if(job.fingerprint!==fp||m.claim&&m.claim!==job.play_session_id)return failed;
+     until=Math.min(until,Number(job.accepted_ms)+hour);
+     if(job.state==='FAILED')return failed;
+     if(job.state!=='PENDING'||now()>=until)return await proof(m,job.play_session_id)||unknown;
+    }catch(err){warn(err);}
+   }
+   return stopping?pending:unknown;
+  })().finally(()=>watching.delete(key));
+  watching.set(key,work);
+  return work;
+ }
  async function accept(request,payload,raw,{poll,strict}){
   const at=now();
   let m;
@@ -372,7 +400,9 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
    return wire(failed,m,strict,poll);
   }
   try{
-   const result=await receive(request,m,raw,at,strict,poll);
+   let result=await receive(request,m,raw,at,strict,poll);
+   // Only the automatic processor advances queued jobs without a manual drain.
+   if(automatic&&!poll&&result===pending)result=await observePending(m,at);
    observe((poll?'poll_':'reply_')+result.status);
    const reply=wire(result,m,strict,poll);
    if(result.status==='VERIFIED'){

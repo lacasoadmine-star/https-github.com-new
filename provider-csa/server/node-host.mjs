@@ -115,7 +115,11 @@ const admit=createPlaySessionAdmission({
 const playSession=withActivePlayRenewal(request=>app.fetch(request),{pool:sessionScopePool,accountId:process.env.CSA_KEY_ID,admit,blocked:monitor.blocked});
 const retiredCounts={balance:0,debit:0,credit:0};
 let joinedMovements=0;
-const callbackTiming=createWalletCallbackTiming();
+const callbackTiming=createWalletCallbackTiming({byGame:true});
+function observeCallback(kind,ms,positiveOK,gameId){
+ callbackTiming.observe(kind,ms,positiveOK,gameId);
+ if(positiveOK===true||kind==='rollback')winners.notify();
+}
 const proofTiming=createWalletCallbackTiming({kinds:['verified','other'],event:'sw_credit_delivery_ms'});
 const timingTimer=setInterval(()=>{
  callbackTiming.flush();proofTiming.flush();
@@ -142,7 +146,7 @@ const callbacks=withBalanceSnapshots({async fetch(request){
  if(mixedSessions(request))return Response.json({error:'LOGIN_REQUIRED'},{status:401,headers:{'cache-control':'private, no-store'}});
  if(path==='/api/csa/play-session')return playSession(request);
  return await walletActivity(request)||await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
-}},{renewStake:createStakeRenewal(stakeLeasePool,process.env.CSA_KEY_ID),pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit});
+}},{renewStake:createStakeRenewal(stakeLeasePool,process.env.CSA_KEY_ID),pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:observeCallback,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit});
 const inboxPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,min:2,connectionTimeoutMillis:1400,idleTimeoutMillis:30000,
  application_name:'sw_verified_inbox',options:'-c statement_timeout=1400ms -c lock_timeout=120ms -c jit=off'});
 inboxPool.on('error',()=>console.warn('sw_inbox_connection_error'));

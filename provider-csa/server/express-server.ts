@@ -1,3 +1,4 @@
+import {walletServer} from './wallet-window.mjs';
 import {providerDelivery} from './provider-delivery.mjs';
 import express,{type Request as ExpressRequest,type Response as ExpressResponse,type NextFunction} from 'express';
 import {createServer} from 'node:http';
@@ -21,5 +22,5 @@ export function createWalletExpressServer(application:WalletApplication,env=proc
   const legacy=req.path==='/api/csa/wallet',status=error.type==='entity.too.large'?413:error.status===415?415:503;
   res.status(legacy?200:status).set('Cache-Control','private, no-store').json(legacy?{status:'ERROR'}:{status:'ERROR',error:status===413?'BODY_TOO_LARGE':status===415?'CONTENT_ENCODING_NOT_SUPPORTED':'WALLET_UNAVAILABLE'});
  });
- const server=createServer(app);server.requestTimeout=10000;server.headersTimeout=8000;server.keepAliveTimeout=5000;return server;
+ return walletServer(createServer(app));
 }

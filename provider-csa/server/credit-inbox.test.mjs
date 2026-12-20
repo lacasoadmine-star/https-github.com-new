@@ -40,8 +40,8 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    const r=await handler.handle(req);if(drop)throw Error('lost');return r;
   }},{env,pool,movementPool:writes,movementQueue:createCallbackQueue(),walletLockAdmission:true});
   let deliver;
-  async function boot(){
-   await inbox?.close();inbox=await createCreditInbox({pool,env,application:app,now:()=>Date.now()+offset,automatic:false});
+  async function boot(automatic=false){
+   await inbox?.close();inbox=await createCreditInbox({pool,env,application:app,now:()=>Date.now()+offset,automatic});
    deliver=providerDelivery({...app,creditInbox:inbox},env);
   }
   await boot();
@@ -102,6 +102,21 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    const out=await readOwnerReport(pool,new URL('https://test.invalid/api/owner/transactions'),Date.now()+10);
    assert.equal(out.totals.deposit_amount,'2000');assert.equal(out.totals.withdrawal_amount,'1100');
    assert.equal(out.totals.staff_funding_amount,'50000');assert.equal(out.rows.find(r=>r.id==='fund').transfer_class,'staff_funding');
+  });
+  await t.test('live-mode delivery waits for durable proof and wakes all matching requests once',async()=>{
+   await boot(true);
+   fake=true;
+   const key='recovered-after-wait';
+   let completed=0;
+   const callers=Array.from({length:4},()=>send({transaction_id:key}).then(v=>{completed++;return v;}));
+   await new Promise(resolve=>setTimeout(resolve,650));
+   assert.equal(completed,0);
+   assert.equal((await send({transaction_id:key,amount:501})).status,'ERROR');
+   assert.equal((await send({type:'settlement_status',transaction_id:key})).status,'PENDING');
+   fake=false;
+   const replies=await Promise.all(callers);
+   assert(replies.every(r=>r.status==='OK'&&r.balance===2350));
+   assert.equal((await pool.query('SELECT count(*)::int AS n FROM sw_csa.transactions WHERE transaction_id=$1',[key])).rows[0].n,1);
   });
  }finally{await inbox?.close();await pool.end();await writes.end();await root.query('DROP DATABASE '+db);await root.end();}
 });

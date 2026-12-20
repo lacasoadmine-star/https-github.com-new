@@ -1,9 +1,10 @@
-// Internal timings for signed callbacks. No identifiers, request bodies, or balances.
+// Internal timings for signed callbacks. No player or round identifiers, request bodies or balances.
 const limitsMs = [10, 25, 50, 100, 250, 500, 1000, 2000, 4000, 8000, Infinity];
 const callbackKinds = ['balance', 'debit', 'credit', 'rollback'];
 
 export function createWalletCallbackTiming({log = event => console.info(JSON.stringify(event)),
-  kinds = callbackKinds, event = 'csa_signed_callback_timing'} = {}) {
+  kinds = callbackKinds, event = 'csa_signed_callback_timing', byGame = false} = {}) {
+  const games = new Map();
   const samples = Object.fromEntries(kinds.map(kind => [kind, {
     buckets: Array(limitsMs.length).fill(0), count: 0, maxMs: 0, positiveOK: 0, positiveUnconfirmed: 0
   }]));
@@ -28,8 +29,20 @@ export function createWalletCallbackTiming({log = event => console.info(JSON.str
       sample.maxMs = 0;
       sample.positiveOK = sample.positiveUnconfirmed = 0;
     }
+    for (const timer of games.values()) timer.flush();
+    games.clear();
   }
-  function observe(kind, duration, positiveCreditReply) {
+  function observe(kind, duration, positiveCreditReply, gameId) {
+    // Only a bounded public game label can reach operator logs. Preserve
+    // the existing aggregate counters, including callbacks without a game.
+    if (byGame && typeof gameId === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(gameId)) {
+      if (!games.has(gameId) && games.size < 256) {
+        games.set(gameId, createWalletCallbackTiming({
+          kinds, event: 'csa_game_callback_timing', log: row => log({...row, gameId})
+        }));
+      }
+      games.get(gameId)?.observe(kind, duration, positiveCreditReply);
+    }
     const sample = samples[kind];
     if(positiveCreditReply===true)sample.positiveOK++;
     if(positiveCreditReply===false)sample.positiveUnconfirmed++;

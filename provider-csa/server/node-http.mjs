@@ -1,3 +1,4 @@
+import {walletServer} from './wallet-window.mjs';
 import {createServer} from 'node:http';
 import {Readable} from 'node:stream';
 // Transport only: preserve callback bytes and headers for the existing HMAC adapter.
@@ -18,6 +19,5 @@ export function createWalletHttpServer(app){
    outgoing.end(JSON.stringify(incoming.url?.split('?')[0]==='/api/csa/wallet'?{status:'ERROR'}:{error:'CSA_WALLET_UNAVAILABLE'}));
   }
  });
- server.requestTimeout=10000;server.headersTimeout=8000;server.keepAliveTimeout=5000;
- return server;
+ return walletServer(server);
 }

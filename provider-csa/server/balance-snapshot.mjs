@@ -7,17 +7,16 @@ import {postedDebits} from './posted-debit.mjs';
 import pg from 'pg';
 import {AsyncLocalStorage} from 'node:async_hooks';
 import {readBody,verifySignature,validateMessage} from './contract.mjs';
-import {createHash} from 'node:crypto';
+import {createHash,createHmac} from 'node:crypto';
+import {WALLET_WAIT_MS} from './wallet-window.mjs';
 import {performance} from 'node:perf_hooks';
 import {BalanceQueueError} from './fair-balance-queue.mjs';
 import {WALLET_LOCK_SQL,acquireWalletRows,admissionKind,tryCallbackScope} from './wallet-lock-admission.mjs';
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
 const lockSql=WALLET_LOCK_SQL;
 const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR SHARE';
-// Keep room for the original commit and gateway response inside eight seconds.
-// The old five-second admission budget could reject a correctly queued callback
-// before the provider deadline even when its wallet rows were already available.
-const callbackBeforeMoneyBudgetMs=6500,activeWalletLockWaitMs=5000;
+// Queue time is separate from time holding a PostgreSQL checkout.
+const activeWalletLockWaitMs=5000;
 const maxSharedMovements=4096;
 // Balance and money callbacks use independent connections. A balance requested
 // during a payout must first give that Player's earlier credits time to commit.
@@ -139,6 +138,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
   const path=new URL(request.url).pathname,official=path==='/api/wallet/callback/credit'||path==='/api/wallet/callback/debit';
   if(request.method!=='POST'||(!official&&path!=='/api/csa/wallet')||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return previous.fetch(request,...context);
   const started=performance.now();
+  let signedBytes;
   let message,balanceKey,movementKey,forwarded=request,positiveCreditReply;
   try{
    // Node's Request.clone() tees the stream through a MessageChannel. Under a
@@ -147,6 +147,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    const raw=await readBody(request);
    forwarded=new Request(request,{body:new Uint8Array(raw)});
    if(verifySignature(request.headers,raw,{keyId:env.CSA_KEY_ID,secret:env.CSA_SECRET,now})){
+    signedBytes=raw;
     const payload=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
     message=official?officialMovement(payload,path.endsWith('/credit')?'credit':'debit').message:validateMessage(payload);
     // The signed transaction id is authoritative. A header cannot create
@@ -160,8 +161,21 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
     if(message.type==='balance')balanceKey=message.player_id+'\0'+createHash('sha256').update(raw).digest('hex');
     else if(movementQueue&&context.length===0)movementKey=movementIdentity(request,payload);
    }
-  }catch{if(request.bodyUsed&&forwarded===request)return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});}
+  }catch{if(message||request.bodyUsed&&forwarded===request)return Response.json({status:'ERROR'},{headers:{'cache-control':'private, no-store'}});}
   if(!message)return previous.fetch(forwarded,...context);
+  // Verify freshness on arrival. Only the in-process transport envelope may
+  // age in a queue. Preserve every byte and the original transaction key,
+  // using the same internal dispatch convention as the durable inbox.
+  function admittedRequest(){
+   if(performance.now()-started>=WALLET_WAIT_MS)throw Error('CALLBACK_WINDOW_ENDED');
+   const timestamp=Number(forwarded.headers.get('x-csa-timestamp'));
+   if(Math.abs(now()/1000-timestamp)<=50)return forwarded;
+   const ts=String(Math.floor(now()/1000));
+   const headers=new Headers(forwarded.headers);
+   headers.set('x-csa-timestamp',ts);
+   headers.set('x-csa-signature',createHmac('sha256',env.CSA_SECRET).update(ts+'.').update(signedBytes).digest('hex'));
+   return new Request(forwarded.url,{method:'POST',headers,body:new Uint8Array(signedBytes)});
+  }
   const execute=async()=>{
    const affinity=await resolveAffinity?.(message.player_id);
    const lane=affinity?.key||message.player_id;
@@ -189,15 +203,12 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
        }
        const movement={
         pool:selectedPool,connectionString:env.DATABASE_URL,readOnly:false,walletLockAdmission,onWalletContention,
-        // Queueing, identity resolution and lock acquisition share a deadline.
-        // The original transaction and receipt are never replayed here.
-        // A queued operation may already have used its soft budget.
-        // Give its first contended probe enough time for the observed 1.8s lock after checkout.
-        walletLockDeadline:Math.min(performance.now()+activeWalletLockWaitMs,Math.max(started+callbackBeforeMoneyBudgetMs,performance.now()+2050)),
+        // Only lock acquisition may repeat. Keep each checkout bounded.
+        walletLockDeadline:Math.min(performance.now()+activeWalletLockWaitMs,started+WALLET_WAIT_MS),
         walletLockWaitMs:activeWalletLockWaitMs,
        };
        let reply;
-       try{reply=await scope.run(movement,()=>previous.fetch(forwarded,...context));}
+       try{reply=await scope.run(movement,()=>previous.fetch(admittedRequest(),...context));}
        catch(error){
         // A lost connection after COMMIT cannot turn a posted award into a refusal.
         const verified=await recoverCredit?.lookup?.(message);
@@ -223,7 +234,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
    // only a fresh, authorized database read determines the actual balance.
    if(movementQueue)await credits.wait(lane);
    const work=async()=>{
-    const response=await scope.run({pool,connectionString:env.DATABASE_URL,readOnly:true},()=>previous.fetch(forwarded,...context));
+    const response=await scope.run({pool,connectionString:env.DATABASE_URL,readOnly:true},()=>previous.fetch(admittedRequest(),...context));
     if(diagnose)void diagnose(response,message).catch(()=>{});
     return response;
    };
@@ -268,7 +279,7 @@ export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now
     inFlightMovements.delete(movementKey);
    }
   }finally{
-   try {observeTiming?.(message.rollback?'rollback':message.type,performance.now()-started,positiveCreditReply);} catch {}
+   try {observeTiming?.(message.rollback?'rollback':message.type,performance.now()-started,positiveCreditReply,message.game_id);} catch {}
   }
  }};
 }
