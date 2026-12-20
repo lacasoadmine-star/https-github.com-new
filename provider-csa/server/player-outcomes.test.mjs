@@ -97,6 +97,8 @@ test('signed game results across funding, withdrawals and session changes',async
   await t.test('provider receipts stay separate from cashier debits, blank wins and browser identities',async()=>{
    const r=await providerPostings(pool,env.CSA_KEY_ID);
    assert.deepEqual([r.positive,r.players,r.games,r.needs_review,r.verified],[2,1,2,0,2]);
+   assert.equal(r.adjacent_credited_pairs,0);
+   assert.equal(r.first_observed_credited,2);
    const c=await pool.connect();
    try{
     await c.query('BEGIN');
@@ -195,9 +197,45 @@ test('signed game results across funding, withdrawals and session changes',async
     }
     assert.equal(reads.sw_credit_admission_v1,20);
     assert.equal(reads.sw_credit_grant_v1||0,0);
-    assert.equal(reads.sw_credit_proof_v1,20);
+    assert.equal(reads.sw_credit_enqueue_v1,20);
+    assert.equal(reads.sw_credit_complete_v1,20);
+    assert.equal(reads.sw_credit_proof_v1||0,0);
+    assert.equal((await pool.query(`SELECT count(*)::int n FROM sw_csa.credit_jobs_v1
+      WHERE transaction_id LIKE 'b-B-series-%' AND state='VERIFIED' AND envelope IS NULL AND lease IS NULL`)).rows[0].n,20);
     assert.equal((await send('b','B','series-19','credit',2)).balance,1820);
     assert.equal((await send('b','B','series-19','credit',200)).status,'ERROR');
+   }finally{pool.query=query;}
+  });
+  await t.test('fresh session handles back-to-back zeros and repeated credits, including lost proof acknowledgement',async()=>{
+   const game='fresh',user='b';
+   sessions.bfresh=randomUUID();
+   await pool.query("INSERT INTO sw_csa.play_sessions VALUES($1,$2,'b',$3,NULL,'ETB',$4,9999999999999,'active',NULL)",
+    [sessions.bfresh,env.CSA_KEY_ID,player(user),game]);
+   const before=await providerPostings(pool,env.CSA_KEY_ID);
+   assert(before.adjacent_credited_pairs>=19);
+   const query=pool.query.bind(pool);
+   let dropped=false;
+   pool.query=async(...args)=>{
+    const result=await query(...args);
+    if(!dropped&&args[0]?.name==='sw_credit_complete_v1'){
+     dropped=true;throw Error('dropped after commit');
+    }
+    return result;
+   };
+   try{
+    let balance=1820;
+    for(const [i,payout] of [0,0,5,2,0,3,0,0].entries()){
+     const round='fresh-'+i;
+     assert.equal((await send(user,game,round,'debit',1)).balance,--balance);
+     balance+=payout;
+     for(let retry=0;retry<2;retry++)
+      assert.deepEqual(await send(user,game,round,'credit',payout),{status:'OK',balance});
+    }
+    assert(dropped);
+    const after=await providerPostings(pool,env.CSA_KEY_ID);
+    assert.equal(after.adjacent_credited_pairs,before.adjacent_credited_pairs+1);
+    assert.equal(after.first_observed_credited,before.first_observed_credited);
+    assert.equal(after.verified,before.verified+3);
    }finally{pool.query=query;}
   });
   // Optional offline sweep over a JSON array of public catalogue IDs.

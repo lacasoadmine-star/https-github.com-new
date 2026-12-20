@@ -32,8 +32,29 @@ export async function providerPostings(c,account){
   LEFT JOIN sw_csa.play_sessions g ON (g.id,g.account_id,g.user_id,g.player_id,g.game_id,g.currency)=
     (r.play_session_id,r.account_id,r.user_id,r.player_id,r.game_id,r.currency)
   WHERE r.result_status='OK' AND r.movement_type='credit' AND NOT r.rollback AND r.amount_minor>0
+ ), rounds AS (
+  -- Include every observed stake in the ordering, even without an award.
+  -- A gap breaks a run. The first stake in this window can be mid-session.
+  SELECT d.user_id,d.player_id,d.play_session_id,d.game_id,d.round_id,
+    min(d.created_at) AS started,
+    bool_or(c.posted AND NOT c.reversed) IS TRUE AS credited
+  FROM recent d LEFT JOIN checked c
+    USING (account_id,user_id,player_id,play_session_id,game_id,round_id)
+  WHERE d.movement_type='debit' AND d.result_status='OK' AND NOT d.rollback
+   AND d.amount_minor>0 AND d.play_session_id IS NOT NULL
+  GROUP BY d.user_id,d.player_id,d.play_session_id,d.game_id,d.round_id
+ ), ordered AS (
+  SELECT *,count(*) OVER (PARTITION BY user_id,player_id,play_session_id,game_id,started) AS peers
+  FROM rounds
+ ), observed AS (
+  SELECT credited AND peers=1 AS paid,lag(credited AND peers=1) OVER w AS previous_paid,
+    row_number() OVER w AS position
+  FROM ordered WINDOW w AS (PARTITION BY user_id,player_id,play_session_id,game_id ORDER BY started,round_id)
  )
- SELECT now() as checked_at,(SELECT count(*)::int FROM recent) movements,
+ SELECT now() as checked_at,
+ (SELECT count(*)::int FROM observed) sampled_staked_rounds,
+ (SELECT count(*)::int FROM observed WHERE paid AND previous_paid) adjacent_credited_pairs,
+ (SELECT count(*)::int FROM observed WHERE paid AND position=1) first_observed_credited,(SELECT count(*)::int FROM recent) movements,
  count(*)::int positive,count(*) FILTER (WHERE posted AND NOT reversed)::int verified,
  count(*) FILTER (WHERE reversed)::int reversed,
  count(*) FILTER (WHERE NOT posted AND NOT reversed)::int needs_review,

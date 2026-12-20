@@ -127,3 +127,10 @@ test('pool warmup opens the configured bounded connections and releases successf
  let count=0,released=0;const p={options:{max:3},connect:async()=>{count++;if(count===2)throw Error('private connection error');return{release(){released++;}};}};
  await assert.rejects(warmBalancePool(p),/BALANCE_POOL_NOT_READY/);assert.equal(count,3);assert.equal(released,2);
 });
+test('quiet pools can warm their minimum without taking every slot',async()=>{
+ let count=0,released=0;
+ const pool={options:{max:8},connect:async()=>{count++;return {release(){released++;}};}};
+ await warmBalancePool(pool,{count:2});
+ await assert.rejects(warmBalancePool(pool,{count:9}),/CONFIGURATION/);
+ assert.deepEqual([count,released],[2,2]);
+});

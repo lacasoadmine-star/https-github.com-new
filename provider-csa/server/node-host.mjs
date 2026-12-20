@@ -92,7 +92,7 @@ movementPool.on('error',()=>console.error(JSON.stringify({event:'csa_movement_co
 const playPools=[playLaunchPool,playActivePool];
 for(const p of [retiredPool,sessionScopePool,...playPools])p.on('error',()=>console.error(JSON.stringify({event:'csa_session_scope_connection_error'})));
 const diagnose=createBalanceDiagnostics({pool:balancePool,accountId:process.env.CSA_KEY_ID});
-await Promise.all([balancePool,movementPool,...playPools].map(warmBalancePool));
+await Promise.all([balancePool,movementPool,...playPools].map(pool=>warmBalancePool(pool)));
 const queue=createCallbackQueue({concurrency:16});
 const movementQueue=createCallbackQueue({concurrency:16});
 // A signed late settlement still needs the original wallet decision. Give
@@ -116,8 +116,9 @@ const playSession=withActivePlayRenewal(request=>app.fetch(request),{pool:sessio
 const retiredCounts={balance:0,debit:0,credit:0};
 let joinedMovements=0;
 const callbackTiming=createWalletCallbackTiming();
+const proofTiming=createWalletCallbackTiming({kinds:['verified','other'],event:'sw_credit_delivery_ms'});
 const timingTimer=setInterval(()=>{
- callbackTiming.flush();
+ callbackTiming.flush();proofTiming.flush();
  playTiming.flush();
  if(joinedMovements){
   console.info(JSON.stringify({event:'csa_duplicate_movements_joined',count:joinedMovements}));
@@ -142,11 +143,24 @@ const callbacks=withBalanceSnapshots({async fetch(request){
  if(path==='/api/csa/play-session')return playSession(request);
  return await walletActivity(request)||await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
 }},{renewStake:createStakeRenewal(stakeLeasePool,process.env.CSA_KEY_ID),pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit});
-const inboxPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,connectionTimeoutMillis:1400,idleTimeoutMillis:30000,
+const inboxPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,min:2,connectionTimeoutMillis:1400,idleTimeoutMillis:30000,
  application_name:'sw_verified_inbox',options:'-c statement_timeout=1400ms -c lock_timeout=120ms -c jit=off'});
 inboxPool.on('error',()=>console.warn('sw_inbox_connection_error'));
+// Keep a small number of sockets ready after quiet intervals without
+// increasing pool limits. A missed warmup leaves normal checkout available.
+for(const pool of [sessionScopePool,inboxPool]){
+ await warmBalancePool(pool,{count:pool.options.min}).catch(()=>console.warn('sw_callback_warmup_deferred'));
+}
 const creditInbox=await createCreditInbox({pool:inboxPool,application:callbacks});
-const server=createWalletExpressServer({...callbacks,creditInbox});
+const server=createWalletExpressServer({...callbacks,creditInbox:{...creditInbox,
+ async accept(request,payload,raw,options){
+  if(options.poll)return creditInbox.accept(request,payload,raw,options);
+  const start=performance.now();
+  const result=await creditInbox.accept(request,payload,raw,options);
+  proofTiming.observe(result.headers.has('x-sw-credit-proof')?'verified':'other',performance.now()-start);
+  return result;
+ }
+}});
 setTimeout(()=>void settlementSnapshot(createPool,process.env.CSA_KEY_ID),27000).unref();
 setTimeout(()=>void auditCash(operationsPool,process.env.CSA_KEY_ID),37000).unref();
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
@@ -170,7 +184,7 @@ void prepareMultiGameIndex(createPool);
 setTimeout(()=>void preparePaidRounds(createPool),3000).unref();
 setTimeout(()=>void auditRoundScope(createPool,process.env.CSA_KEY_ID),22000).unref();
 process.on('SIGTERM',()=>{stopWinTime();clearInterval(timingTimer);server.close(()=>{
- callbackTiming.flush();playTiming.flush();
+ callbackTiming.flush();proofTiming.flush();playTiming.flush();
  void creditInbox.close().finally(()=>inboxPool.end());
  for(const pool of [winnersPool,operationsPool,reportPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,stakeLeasePool,...playPools])void pool.end();
  void paymentPool.end();

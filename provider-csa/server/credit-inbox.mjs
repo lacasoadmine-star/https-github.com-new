@@ -70,6 +70,26 @@ const proofSQL=`SELECT r.fingerprint,r.play_session_id,r.balance_after,
  LEFT JOIN sw_rebuild.ledger h ON h.transfer_id=t.id AND h.wallet_id='house'
  WHERE r.account_id=$1 AND r.transaction_id=$2`;
 
+// Verify the committed transfer and close only this leased delivery in
+// one statement. This writes queue metadata only. A missing proof cannot
+// clear the durable envelope. Replays still read the immutable journal.
+const completeSQL=`WITH receipt AS MATERIALIZED (
+ ${proofSQL}
+), closed AS (
+ UPDATE sw_csa.credit_jobs_v1 j
+ SET state='VERIFIED',envelope=NULL,lease=NULL
+ FROM receipt r
+ WHERE j.account_id=$1 AND j.transaction_id=$2 AND j.state='PENDING'
+ AND j.lease=$7 AND j.play_session_id=$8 AND j.fingerprint=$9
+ AND r.verified IS TRUE AND r.play_session_id=$8 AND r.fingerprint=$9
+ AND r.balance_after BETWEEN 0 AND 9007199254740991
+ RETURNING true AS finished
+)
+SELECT r.*,EXISTS(SELECT FROM closed) AS finished FROM receipt r`;
+const enqueueSQL=`INSERT INTO sw_csa.credit_jobs_v1
+     (account_id,transaction_id,fingerprint,user_id,play_session_id,accepted_ms,envelope,lease,next_ms)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT DO NOTHING RETURNING *`;
+
 // Reuse the exact existing proof and grant predicates. A new positive credit
 // needs one round trip for both reads. A replay is governed by its receipt,
 // even when the original game has ended. No balance is cached.
@@ -124,7 +144,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  // Only fixed, parameterized statements get a per-connection plan. Do
  // not re-plan both ledger joins and the original grant query for every poll.
  const storage={query:(text,values)=>reads.run(randomUUID(),()=>{
-  const name=text===proofSQL?'sw_credit_proof_v1':text===grantSQL?'sw_credit_grant_v1':text===admissionSQL?'sw_credit_admission_v1':null;
+  const name=text===completeSQL?'sw_credit_complete_v1':text===enqueueSQL?'sw_credit_enqueue_v1':text===proofSQL?'sw_credit_proof_v1':text===grantSQL?'sw_credit_grant_v1':text===admissionSQL?'sw_credit_admission_v1':null;
   return name?pool.query({name,text,values}):pool.query(text,values);
  })};
  const key=hkdfSync('sha256',Buffer.from(secret),Buffer.from(account),'sw/credit-inbox/v1',32);
@@ -222,7 +242,22 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
     const r=await settlementContext.run(scope,()=>application.fetch(req));
     reply=await r.json();
    }catch{observe('lost_reply');}
-   const committed=await proof(m,job.play_session_id);
+   let receipt;
+   try{
+    const {rows}=await storage.query(completeSQL,[account,m.transaction_id,m.player_id,m.game_id,
+     m.round_id,m.amount,job.lease,job.play_session_id,fingerprint(m)]);
+    receipt=rows[0];
+   }catch(error){
+    // A disconnected acknowledgement or queue lock must never cause
+    // another transfer. Recover with the original independent proof.
+    warn(error);
+    const posted=await proof(m,job.play_session_id);
+    if(posted)return finish(job,posted);
+   }
+   const committed=readReceipt(receipt,m,job.play_session_id);
+   if(receipt?.finished&&committed?.status==='VERIFIED'){
+    observe('job_VERIFIED');observe('combined_proof');return committed;
+   }
    if(committed)return finish(job,committed);
    if(reply?.status==='OK')observe('ok_without_proof');
    if(reply?.status==='INSUFFICIENT_FUNDS'||reply?.error&&['INVALID_AMOUNT','TRANSACTION_ID_CONFLICT','ROUND_SCOPE_MISMATCH','PLAYER_BLOCKED'].includes(reply.error))return finish(job,failed);
@@ -298,9 +333,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
     if(g)observe('grant_visible_on_retry');
    }
    if(g){
-    const queued=await storage.query(`INSERT INTO sw_csa.credit_jobs_v1
-     (account_id,transaction_id,fingerprint,user_id,play_session_id,accepted_ms,envelope,lease,next_ms)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) ON CONFLICT DO NOTHING RETURNING *`,
+    const queued=await storage.query(enqueueSQL,
      [account,m.transaction_id,fp,g.user_id,g.play_session_id,at,seal(raw,request.headers,m,g,at,strict),randomUUID(),at+18000]);
     if(!queued.rowCount){
      // A new, freshly signed original can resume an inconclusive hour.
