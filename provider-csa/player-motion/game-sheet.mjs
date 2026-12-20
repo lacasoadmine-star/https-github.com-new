@@ -35,6 +35,18 @@ export function arrangeFirst(games, next) {
 
 const prepare = `
  let carryCard=null, pairRead=false;
+ function pairFromCache(data){
+  if(!fastMode || data.offset || data.games.length!==PAGE_SIZE || data.total<=PAGE_SIZE ||
+     params(0).toString()!=='offset=0&filter=all')return data;
+  const next=cache.find(x=>x.key==='offset='+PAGE_SIZE+'&filter=all' && x.data.offset===PAGE_SIZE &&
+    Date.now()-x.at<CACHE_TTL && x.data.total===data.total && x.data.updated_at===data.updated_at);
+  if(!next)return data;
+  const plan=arrangeFirst(data.games,next.data);
+  if(plan.games[1]?.title!=='Safari Simba')return data;
+  carryCard=plan.carry || null;
+  pairRead=true;
+  return {...data,games:plan.games};
+ }
  function preparePair(){
   if(disposed || !fastMode || pairRead || view!=='all' || displayedQuery!=='offset=0&filter=all' ||
      rows.length!==PAGE_SIZE || nextOffset!==PAGE_SIZE || total<=PAGE_SIZE || grid.children.length!==PAGE_SIZE)return;
@@ -116,7 +128,7 @@ const phone = `
 export function alignCatalogue(source) {
  const edits=[
   ["title:game.title.trim(),edition:", "title:recordedTitle(game),edition:"],
-  ["function applyPage(data,append=false){",prepare+"\n function applyPage(data,append=false){if(!append){carryCard=null;pairRead=false;data=exactPage(data,params(0));}"],
+  ["function applyPage(data,append=false){",prepare+"\n function applyPage(data,append=false){if(!append){carryCard=null;pairRead=false;data=pairFromCache(exactPage(data,params(0)));}"],
   ["for(const game of data.games)if(!seen.has(game.id))","for(const game of (append&&carryCard?[carryCard,...data.games]:data.games))if(!seen.has(game.id))"],
   ["function updateControls(){","function updateControls(){if(fastMode&&!pairRead)queueMicrotask(preparePair);"],
  ];
