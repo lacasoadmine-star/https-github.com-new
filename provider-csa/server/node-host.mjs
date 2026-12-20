@@ -28,7 +28,7 @@ import{createPromotionControl}from'./promotion-control.mjs';
 import {createManagementFinance} from './management-finance.mjs';
 import {checkReports,launchMonitor} from './owner-operations.mjs';
 import {createControlCenter} from './control-center.mjs';
-import {createWalletActivity, readCashbackReadiness} from './wallet-activity.mjs';
+import {createWalletActivity, readCashbackReadiness, checkLossCoverage} from './wallet-activity.mjs';
 import {CALLBACK_PATH} from './contract.mjs';
 import {createWalletCallbackTiming} from './wallet-callback-timing.mjs';
 import {createCreditRecovery} from './credit-recovery.mjs';
@@ -155,6 +155,7 @@ const cashbackAudit=setTimeout(async()=>{
  console.info(JSON.stringify({event:'cashback_settlement_readiness',available:Boolean(evidence),...evidence}));
 },2500);
 cashbackAudit.unref();
+setTimeout(()=>void checkLossCoverage(operationsPool,process.env.CSA_KEY_ID),12000).unref();
 setTimeout(()=>void checkReports(operationsPool,process.env),15000).unref();
 // Prepare only an additive online index. Operator activation waits until the
 // compatible replicas and matching per-game browser receipts are live.

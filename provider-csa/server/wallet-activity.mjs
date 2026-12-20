@@ -110,3 +110,63 @@ export async function readCashbackReadiness(pool) {
     connection?.release();
   }
 }
+
+// Aggregate only. A callback is not proof that a round has ended.
+export async function lossCoverage(c,account){
+ const q=await c.query(`WITH jobs AS (
+  SELECT day,status,unconfirmed_count,updated_at FROM sw_support.round_jobs
+  WHERE account_id=$1 AND day < (now() AT TIME ZONE 'Africa/Addis_Ababa')::date
+ ), report AS (
+  SELECT day::text AS day,count(*)::int jobs,
+    count(*) FILTER(WHERE status='DONE' AND unconfirmed_count=0)::int ready,
+    count(*) FILTER(WHERE status='RUNNING')::int running,
+    count(*) FILTER(WHERE status='RUNNING' AND updated_at<now()-interval '1 hour')::int older,
+    count(*) FILTER(WHERE unconfirmed_count>0)::int unresolved
+  FROM jobs GROUP BY day
+ ), rounds AS (
+  SELECT (ended_at AT TIME ZONE 'Africa/Addis_Ababa')::date::text AS day,
+   count(*) FILTER(WHERE confirmed AND NOT voided)::int confirmed,
+   count(*) FILTER(WHERE NOT confirmed AND NOT voided)::int unchecked
+  FROM sw_support.verified_rounds WHERE account_id=$1 GROUP BY 1
+ ), posted AS (
+  SELECT a.day::text AS day,count(*)::int records,count(t.id)::int paid,coalesce(sum(t.amount),0)::text total
+  FROM sw_support.cashback_awards a LEFT JOIN sw_rebuild.transfers t
+    ON t.id=a.transfer_id AND t.recipient=a.user_id AND t.amount=a.amount_minor AND t.kind=ANY($2::text[])
+  WHERE a.account_id=$1 GROUP BY a.day
+ )
+ SELECT * FROM report FULL JOIN rounds USING(day) FULL JOIN posted USING(day)
+ ORDER BY day DESC LIMIT 366`,[account,CASHBACK_KINDS]);
+ const modes=(await c.query(`SELECT
+  (SELECT rate_bps FROM sw_support.cashback_policy ORDER BY activated_at DESC LIMIT 1) AS rate,
+  (SELECT count(*)::int FROM sw_csa.win_round_plan WHERE account=$1 AND state IN ('scheduled','drawn'))+
+  (SELECT count(*)::int FROM sw_csa.win_series_plan WHERE account=$1 AND state IN ('scheduled','drawn'))+
+  (SELECT count(*)::int FROM sw_csa.win_time_v1 WHERE account=$1 AND state IN ('scheduled','drawn')) AS promotion_windows`,[account])).rows[0];
+ return {...modes,days:q.rows};
+}
+
+export async function checkLossCoverage(pool,account){
+ let c;
+ try{
+  c=await pool.connect();
+  await c.query("BEGIN READ ONLY;SET LOCAL statement_timeout='4s'; SET LOCAL lock_timeout='150ms';SET LOCAL jit=off");
+  const report=await lossCoverage(c,account);
+  console.info(JSON.stringify({event:'sw_loss_coverage',rate:report.rate,windows:report.promotion_windows,dates:report.days.length,latest:report.days.slice(0,3).map(({total,...r})=>r)}));
+  const tables=['round_jobs','verified_rounds','cashback_settlements','cashback_entries','cashback_awards'];
+  const checks=await c.query(`SELECT t.relname AS name,pg_get_constraintdef(k.oid) AS rule FROM pg_constraint k
+   JOIN pg_class t ON t.oid=k.conrelid WHERE t.relnamespace='sw_support'::regnamespace
+   AND t.relname=ANY($1::text[]) AND k.contype IN ('p','u','c')`,[tables]);
+  for(const name of tables)console.info(JSON.stringify({event:'sw_loss_contract',name,rules:checks.rows.filter(r=>r.name===name).map(r=>r.rule)}));
+  const posted=await c.query(`SELECT a.status,t.kind, t.sender='house' AS house,
+    t.sender=a.user_id AS own,t.actor=a.user_id AS self_actor, t.id=s.transfer_id AS paired,
+    s.status AS settlement, e.kind AS entry,e.id=e.transfer_id AS linked,e.delta=t.amount AS matched,count(*)::int AS n
+   FROM sw_support.cashback_awards a LEFT JOIN sw_rebuild.transfers t ON a.transfer_id=t.id
+   LEFT JOIN sw_support.cashback_settlements s ON s.user_id=a.user_id AND s.settlement_date=a.day
+   LEFT JOIN sw_support.cashback_entries e ON e.transfer_id=t.id
+   WHERE a.account_id=$1 GROUP BY 1,2,3,4,5,6,7,8,9,10 LIMIT 12`,[account]);
+  console.info(JSON.stringify({event:'sw_loss_postings',groups:posted.rows}));
+  await c.query('COMMIT');
+ }catch(e){
+  await c?.query('ROLLBACK').catch(()=>{});
+  console.warn(JSON.stringify({event:'sw_loss_review_deferred',code:/^[0-9A-Z]{5}$/.test(e.code||'')?e.code:'RETRY'}));
+ }finally{c?.release()}
+}
