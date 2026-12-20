@@ -1,3 +1,5 @@
+import {mixedSessions,providerPostings} from './provider-postings.mjs';
+import {createControlCenter} from './control-center.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHmac, randomUUID} from 'node:crypto';
@@ -91,6 +93,23 @@ test('signed game results across funding, withdrawals and session changes',async
    assert.equal((await send('b','B','1','credit',400)).status,'ERROR');
    assert.equal((await send('b','B','1','debit',1100)).status,'INSUFFICIENT_FUNDS');
    assert.equal((await send('b','B','1','credit',400)).status,'ERROR');
+  });
+  await t.test('provider receipts stay separate from cashier debits, blank wins and browser identities',async()=>{
+   const r=await providerPostings(pool,env.CSA_KEY_ID);
+   assert.deepEqual([r.positive,r.players,r.games,r.needs_review,r.verified],[2,1,2,0,2]);
+   const c=await pool.connect();
+   try{
+    await c.query('BEGIN');
+    await c.query("UPDATE sw_csa.play_sessions SET game_id='unrelated' WHERE user_id='a' AND game_id='A'");
+    assert.equal((await providerPostings(c,env.CSA_KEY_ID)).needs_review,1);
+   }finally{await c.query('ROLLBACK');c.release()}
+   const api=createControlCenter({pool,env});
+   const make=(cookie)=>new Request('https://agentsystem.superwinn.net/api/control-center?section=provider-postings',{headers:{cookie}});
+   const a='sw_session='+'a'.repeat(64),b='sw_session='+'b'.repeat(64);
+   assert(!mixedSessions(make(a+'; other=123')));
+   assert(!mixedSessions(make(a+'; '+a)));
+   assert(mixedSessions(make(a+'; '+b)));
+   assert.equal((await api(make(a+'; '+b))).status,401);
   });
   await t.test('a win arriving during its own debit waits for commit, then credits once',async()=>{
    const entered=Promise.withResolvers(),resume=Promise.withResolvers();

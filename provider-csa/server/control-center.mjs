@@ -1,3 +1,4 @@
+import {providerPostings,mixedSessions} from './provider-postings.mjs';
 import {winTimeRequest} from './win-time.mjs';
 import {dailyCashback,readOperations,writeOperation,sendPost} from './owner-operations.mjs';
 import {createHash,randomUUID} from 'node:crypto';
@@ -16,11 +17,19 @@ export function createControlCenter({pool,reportPool=pool,operationsPool,env=pro
  try{
   if(!['GET','POST'].includes(request.method))fail('METHOD_NOT_ALLOWED',405);
   if([...url.searchParams.keys()].some(k=>!['from','to','after','q','section'].includes(k)||url.searchParams.getAll(k).length!==1))fail('INVALID_FILTER');
+  if(mixedSessions(request))fail('LOGIN_REQUIRED',401);
   const token=request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];if(!token)fail('LOGIN_REQUIRED',401);
   let body;if(request.method==='POST'){if(!origins.has(request.headers.get('origin')))fail('ORIGIN_NOT_ALLOWED',403);if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))fail('JSON_REQUIRED',415);try{body=JSON.parse(new TextDecoder().decode(await readBody(request,4096)));}catch{fail('INVALID_REQUEST');}}
   c=await (request.method==='GET'?reportPool:pool).connect();await c.query(body?'BEGIN':'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='5000ms'; SET LOCAL lock_timeout='1500ms'");
   const users=(await c.query(`SELECT u.id,u.role,u.status,u.public_id::text,u.username,${tier} tier FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id WHERE s.token=ANY($1::text[]) AND s.expires>$2${body?' FOR SHARE OF s,u':''}`,[[token,hash(token)],now()])).rows;
   if(users.length!==1)fail('LOGIN_REQUIRED',401);const actor=users[0],owner=actor.role==='owner';if(actor.status!=='active'||!['owner','agent'].includes(actor.role))fail('MANAGEMENT_ACCESS_REQUIRED',403);
+  if(url.searchParams.get("section")==="provider-postings"){
+   if(!owner||actor.username!=="lacaso"||String(actor.public_id)!=="100002")fail("OWNER_ONLY",403);
+   if(request.method!=="GET"||url.searchParams.size!==1)fail("INVALID_FILTER");
+   await c.query("SET LOCAL jit=off");
+   const result={owner:actor.id,currency:'ETB',...await providerPostings(c,env.CSA_KEY_ID)};
+   await c.query("COMMIT");return json(result);
+  }
   if(url.searchParams.get("section")==="loss-coverage"){
    if(!owner||actor.username!=="lacaso"||String(actor.public_id)!=="100002")fail("OWNER_ONLY",403);
    if(request.method!=="GET"||url.searchParams.size!==1)fail("INVALID_FILTER");

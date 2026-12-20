@@ -67,7 +67,11 @@ export async function checkProviderDay(pool,env){
    ORDER BY j.day DESC LIMIT 1`,[env.CSA_KEY_ID]);
   if(!job)return emit('sw_cashback_history',{sample:false});
   const rows=await officialDay(env,job.player_id,job.day);
-  const columns=['bet','win','legs','rolled_back','ended_at','game_id','round_id','currency','status','confirmed','voided','bet_minor','win_minor'];
-  emit('sw_cashback_history',{sample:true,rows:rows.length,fields:columns.filter(k=>k in (rows[0]||{})).map(k=>[k,typeof rows[0][k]])});
+  const columns=['bet','win','legs','rolled_back','ended_at','game_id','round_id','currency','status','state','settled_at','payout_status','payout_settled','disputed','dispute_status','confirmed','voided','bet_minor','win_minor'];
+  emit('sw_cashback_history',{sample:true,rows:rows.length,
+    settled:rows.filter(r=>['SETTLED','COMPLETED'].includes(String(r.status||r.state||'').toUpperCase())
+     &&(r.payout_settled===true||['SETTLED','COMPLETED'].includes(String(r.payout_status||'').toUpperCase()))
+     &&(r.disputed===false||r.dispute_status==='NONE')).length,
+    voided:rows.filter(r=>r.rolled_back===true).length,positive:rows.filter(r=>r.win>0&&!r.rolled_back).length,fields:columns.filter(k=>k in (rows[0]||{})).map(k=>[k,typeof rows[0][k]])});
  }catch(e){emit('sw_cashback_check_deferred',{status:e.status??null,reason:/^[A-Z0-9_]{4,54}$/.test(e.code||e.message)?e.code||e.message:'CHECK'})}
 }

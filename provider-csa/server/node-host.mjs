@@ -1,3 +1,4 @@
+import {mixedSessions,checkPostings} from './provider-postings.mjs';
 import {checkProviderDay} from "./daily-provider.mjs";
 import {startWinTime} from './win-time.mjs';
 import {createCreditInbox,settlementSnapshot} from './credit-inbox.mjs';
@@ -137,6 +138,7 @@ console.info(JSON.stringify({event:'csa_play_admission_installed',launchConnecti
 const callbacks=withBalanceSnapshots({async fetch(request){
  const path=new URL(request.url).pathname;
  if(path===CALLBACK_PATH)return app.fetch(request);
+ if(mixedSessions(request))return Response.json({error:'LOGIN_REQUIRED'},{status:401,headers:{'cache-control':'private, no-store'}});
  if(path==='/api/csa/play-session')return playSession(request);
  return await walletActivity(request)||await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
 }},{renewStake:createStakeRenewal(stakeLeasePool,process.env.CSA_KEY_ID),pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:callbackTiming.observe,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit});
@@ -156,6 +158,9 @@ const cashbackAudit=setTimeout(async()=>{
  console.info(JSON.stringify({event:'cashback_settlement_readiness',available:Boolean(evidence),...evidence}));
 },2500);
 cashbackAudit.unref();
+const reviewPostings=()=>void checkPostings(operationsPool,process.env.CSA_KEY_ID);
+setTimeout(reviewPostings,48000).unref();
+setInterval(reviewPostings,3600000).unref();
 setTimeout(()=>void checkProviderDay(operationsPool,process.env),22000).unref();
 setTimeout(()=>void checkLossCoverage(operationsPool,process.env.CSA_KEY_ID),12000).unref();
 setTimeout(()=>void checkReports(operationsPool,process.env),15000).unref();
