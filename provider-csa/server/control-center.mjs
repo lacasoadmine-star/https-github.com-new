@@ -25,7 +25,7 @@ export function createControlCenter({pool,reportPool=pool,operationsPool,env=pro
    if(!owner||actor.username!=="lacaso"||String(actor.public_id)!=="100002")fail("OWNER_ONLY",403);
    if(request.method!=="GET"||url.searchParams.size!==1)fail("INVALID_FILTER");
    await c.query("SET LOCAL jit=off");
-   const result=await lossCoverage(c,env.CSA_KEY_ID);
+   const result={owner:actor.id,currency:'ETB',...await lossCoverage(c,env.CSA_KEY_ID)};
    await c.query("COMMIT");return json(result);
   }
   if(url.searchParams.get('section')==='win-time'){

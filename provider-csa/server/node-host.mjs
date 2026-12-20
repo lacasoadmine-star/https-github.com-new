@@ -1,3 +1,4 @@
+import {checkProviderDay} from "./daily-provider.mjs";
 import {startWinTime} from './win-time.mjs';
 import {createCreditInbox,settlementSnapshot} from './credit-inbox.mjs';
 import {auditCash} from './cash-audit.mjs';
@@ -155,6 +156,7 @@ const cashbackAudit=setTimeout(async()=>{
  console.info(JSON.stringify({event:'cashback_settlement_readiness',available:Boolean(evidence),...evidence}));
 },2500);
 cashbackAudit.unref();
+setTimeout(()=>void checkProviderDay(operationsPool,process.env),22000).unref();
 setTimeout(()=>void checkLossCoverage(operationsPool,process.env.CSA_KEY_ID),12000).unref();
 setTimeout(()=>void checkReports(operationsPool,process.env),15000).unref();
 // Prepare only an additive online index. Operator activation waits until the
