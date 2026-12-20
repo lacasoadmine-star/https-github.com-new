@@ -49,7 +49,7 @@ const prepare = `
    const plan=arrangeFirst(rows,next);
    if(!grid.children[0]?.dataset.catalogGame || plan.games[0]?.title!=='Multi Hot 5')return;
    if(plan.carry){
-    if(grid.contains(document.activeElement) || grid.getBoundingClientRect().top<innerHeight)return;
+    if(grid.contains(document.activeElement) || grid.matches(":active") || grid.querySelector(":active") || document.querySelector("#zplay-game-detail-sheet[open]"))return;
     carryCard=plan.carry;
     forgetImages(grid.lastElementChild);
     grid.lastElementChild.remove();
@@ -64,13 +64,13 @@ const prepare = `
   }
   arrange(null);
   if(!first || slow || carryCard || rows[0]?.title!=='Multi Hot 5' || rows[1]?.title==='Safari Simba')return;
-  function accept(next){
+  function accept(next, fromCache=false){
    if(!valid() || carryCard || next.offset!==PAGE_SIZE || next.total!==first.total || next.updated_at!==first.updated_at)return;
-   remember(key,next);
+   if(!fromCache)remember(key,next);
    arrange(next);
   }
-  const known=cache.find(x=>x.key===key && Date.now()-x.at<15000);
-  if(known)accept(known.data);
+  const known=cache.find(x=>x.key===key && Date.now()-x.at<CACHE_TTL && x.data.total===first.total && x.data.updated_at===first.updated_at);
+  if(known)accept(known.data,true);
   else fetch('/api/csa/lobby?'+key,{credentials:'omit',cache:'no-cache',priority:'low',signal:controller?.signal})
     .then(r=>r.ok?r.json():null).then(raw=>{if(raw)accept(pageData(raw))}).catch(()=>{});
  }
