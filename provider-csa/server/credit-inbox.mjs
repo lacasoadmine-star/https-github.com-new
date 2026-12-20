@@ -70,6 +70,20 @@ const proofSQL=`SELECT r.fingerprint,r.play_session_id,r.balance_after,
  LEFT JOIN sw_rebuild.ledger h ON h.transfer_id=t.id AND h.wallet_id='house'
  WHERE r.account_id=$1 AND r.transaction_id=$2`;
 
+// Reuse the exact existing proof and grant predicates. A new positive credit
+// needs one round trip for both reads. A replay is governed by its receipt,
+// even when the original game has ended. No balance is cached.
+// Input order is the six grant parameters, then transaction ID and amount.
+const postedParams=[null,'$1','$7','$2','$4','$3','$8'];
+const admissionSQL=`WITH receipt AS MATERIALIZED (
+ ${proofSQL.replace(/\$(\d+)/g,(_,index)=>postedParams[index])}
+)
+SELECT true AS recorded,fingerprint,play_session_id,balance_after,verified,NULL::text AS user_id
+FROM receipt
+UNION ALL
+SELECT false,NULL,g.play_session_id,NULL,NULL,g.user_id
+FROM (${grantSQL}) g WHERE NOT EXISTS(SELECT 1 FROM receipt)`;
+
 function normalized(payload,strict,poll){
  const m=strict?officialMovement(payload,'credit').message:
    validateMessage(poll?{...payload,type:'credit'}:payload);
@@ -110,7 +124,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  // Only fixed, parameterized statements get a per-connection plan. Do
  // not re-plan both ledger joins and the original grant query for every poll.
  const storage={query:(text,values)=>reads.run(randomUUID(),()=>{
-  const name=text===proofSQL?'sw_credit_proof_v1':text===grantSQL?'sw_credit_grant_v1':null;
+  const name=text===proofSQL?'sw_credit_proof_v1':text===grantSQL?'sw_credit_grant_v1':text===admissionSQL?'sw_credit_admission_v1':null;
   return name?pool.query({name,text,values}):pool.query(text,values);
  })};
  const key=hkdfSync('sha256',Buffer.from(secret),Buffer.from(account),'sw/credit-inbox/v1',32);
@@ -159,6 +173,9 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  }
  async function proof(m,required=m.claim){
   const r=(await storage.query(proofSQL,[account,m.transaction_id,m.player_id,m.game_id,m.round_id,m.amount])).rows[0];
+  return readReceipt(r,m,required);
+ }
+ function readReceipt(r,m,required){
   if(!r)return null;
   if(r.fingerprint!==fingerprint(m)||required&&r.play_session_id!==required){observe('conflict_posted');return failed;}
   if(r.verified!==true)return unknown;
@@ -246,8 +263,14 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
    if(fp!==ref.fp||m.claim&&ref.grant!==m.claim){observe('conflict_active');return failed;}
    return poll?await proof(m)||pending:waitForProof(ref.task);
   }
-  const existing=await proof(m);
-  if(existing)return existing;
+  const first=!poll&&!debits.has(roundKey(m))
+   ?await storage.query(admissionSQL,[account,m.player_id,m.round_id,m.game_id,standaloneAward(m.reason),now(),m.transaction_id,m.amount])
+   :null;
+  if(first?.rows[0]?.recorded===true)return readReceipt(first.rows[0],m,m.claim);
+  if(!first){
+   const existing=await proof(m);
+   if(existing)return existing;
+  }
   if(!poll){
    // Wait outside the connection pool, before looking up this round.
    // Unrelated players, titles and rounds never share a wait.
@@ -256,12 +279,22 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
     observe('overlapping_debit');
     await Promise.allSettled(stakes);
    }
-   let g=await binding(m);
+   // A debit arriving while the combined read was running takes precedence.
+   // Never reuse a grant read before that debit finished.
+   let g;
+   if(stakes||!first)g=await binding(m);
+   else if(first.rowCount===1&&first.rows[0].recorded===false&&
+           (!m.claim||first.rows[0].play_session_id===m.claim))g=first.rows[0];
    // An in-flight debit on another replica is invisible to the local map.
    // Release the checkout before one bounded reread. Never infer a grant.
    if(!g&&!stakes&&!standaloneAward(m.reason)){
-    await new Promise(resolve=>setTimeout(resolve,100));
+    const until=performance.now()+100;
+    await new Promise(resolve=>setTimeout(resolve,20));
     g=await binding(m);
+    if(!g){
+     await new Promise(resolve=>setTimeout(resolve,Math.max(0,until-performance.now())));
+     g=await binding(m);
+    }
     if(g)observe('grant_visible_on_retry');
    }
    if(g){

@@ -167,7 +167,7 @@ test('signed game results across funding, withdrawals and session changes',async
    let missed=false;
    pool.query=async(...args)=>{
     const result=await query(...args);
-    if(args[0]?.name==='sw_credit_grant_v1'&&!missed&&args[0].values[2]==='remote'){
+    if(args[0]?.name==='sw_credit_admission_v1'&&!missed&&args[0].values[2]==='remote'){
      missed=true;
      assert.equal(result.rowCount,0);
      assert.equal((await send('b','B','remote','debit',100)).status,'OK');
@@ -177,6 +177,27 @@ test('signed game results across funding, withdrawals and session changes',async
    try{
     for(let i=0;i<2;i++)assert.equal((await send('b','B','remote','credit',200)).balance,1800);
     assert(missed);
+   }finally{pool.query=query;}
+  });
+  await t.test('consecutive signed credits take one admission read and still prove every posting',async()=>{
+   const query=pool.query.bind(pool),reads={};
+   pool.query=(...args)=>{
+    const name=args[0]?.name;
+    if(name)reads[name]=(reads[name]||0)+1;
+    return query(...args);
+   };
+   try{
+    for(let n=0;n<20;n++){
+     const round='series-'+n;
+     assert.equal((await send('b','B',round,'debit',1)).status,'OK');
+     const win=await send('b','B',round,'credit',2);
+     assert.equal(win.balance,1801+n);
+    }
+    assert.equal(reads.sw_credit_admission_v1,20);
+    assert.equal(reads.sw_credit_grant_v1||0,0);
+    assert.equal(reads.sw_credit_proof_v1,20);
+    assert.equal((await send('b','B','series-19','credit',2)).balance,1820);
+    assert.equal((await send('b','B','series-19','credit',200)).status,'ERROR');
    }finally{pool.query=query;}
   });
   // Optional offline sweep over a JSON array of public catalogue IDs.
