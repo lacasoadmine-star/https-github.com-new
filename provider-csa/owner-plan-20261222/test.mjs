@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {SWPlanModel} from './plan.mjs';
+import {settings} from './settings.mjs';
+const M=SWPlanModel();
+assert.equal(M.period('2026-12-22','month'),'2026-12-01');
+assert.equal(M.period('2026-12-22','week'),'2026-12-21');
+assert.equal(M.period('2026-03-01','week'),'2026-02-23');
+assert.equal(M.ratio(1n,0n),null);
+assert.equal(M.ratio(105573800n,187242800n),5638n);
+assert.equal(M.forecast(M.settings,6764800n,2317000n,0n).dc,541184n);
+assert.equal(M.forecast(M.settings,6764800n,2317000n,0n).wc,115850n);
+assert.equal(M.forecast(M.settings,0n,0n,50000100n).gc,5000015n);
+assert.equal(M.forecast(M.settings,0n,0n,-100n).gc,0n);
+for(const target of ['-1','100.01','NaN','1e2'])assert.throws(()=>M.forecast({...M.settings,target},0n,0n,0n));
+const actor={role:'owner',id:'test',status:'active'};
+const f={actor,owner:true,currency:'ETB',moneyUnit:'MINOR',from:'2026-12-01',to:'2026-12-22',profit:{bets_minor:'10000',returns_minor:'9500',adjustments_minor:'-50',ggr_minor:'450',commission_minor:'160',recorded_costs_minor:'10'}};
+const c={...f,profit:{...f.profit,player_deposits_minor:'10000',player_payouts_minor:'3450',cashback_minor:'50',net_after_recorded_costs_minor:'230'},treasury:{player_liability_minor:'12000'}};
+const a=M.actual(f,c,actor.id);assert.equal(a.net,230n);assert.equal(a.rtp,9500n);assert.equal(a.g,450n);
+assert.throws(()=>M.actual(f,c,'other'));assert.throws(()=>M.actual(f,{...c,profit:{}},actor.id));
+const db=new DatabaseSync(':memory:');
+const env={PORTAL:'agent',OWNER_CHECK:{fetch:async()=>Response.json(actor)},ROUND_DB:{prepare(sql){const st=db.prepare(sql);let args=[];return {bind(...a){args=a;return this},first(){return st.get(...args)},run(){return {meta:st.run(...args)}}}}}};
+const origin='https://agentsystem.superwinn.net',url=origin+'/assets/agent-reference-v2134.js?panel=';
+function req(data,headers={},panel='finance-plan-v1'){return new Request(url+panel,{headers:{cookie:'fixture=1','x-owner-plan':'1','sec-fetch-site':'same-origin',origin,'content-type':'application/json',...headers},method:data?'POST':'GET',body:data?JSON.stringify(data):undefined})}
+const payload={revision:0,owner:'test',plan:M.settings};
+const call=(data,h)=>settings(req(data,h),env);
+assert.equal((await call(payload,{origin:'https://other.invalid'})).status,403);
+for(const role of ['player','agent','cashier']){actor.role=role;assert.equal((await call()).status,403);assert.equal((await call(payload)).status,403)}
+actor.role='owner';
+assert.equal((await (await call()).json()).revision,0);
+assert.equal((await call({...payload,plan:{...M.settings,target:'101'}})).status,400);
+assert.equal((await call(payload)).status,200);
+assert.equal((await call(payload)).status,409);
+assert.deepEqual((await (await call()).json()).plan,M.settings);
+actor.id='other';assert.equal((await (await call()).json()).plan,null);actor.id='test';
+if(process.argv[2]){
+ const worker=(await import(new URL('file://'+process.argv[2]+'/round-control/entry.mjs'))).default;
+ const load=()=>worker.fetch(req(null,{},'private-v1'),env,{});
+ actor.role='agent';assert.equal((await load()).status,403);actor.role='owner';
+ const code=await (await load()).text();
+ const create=Function(code.replace('export default','return').replace('return SWReviewGate;','return {SWPlan,SWPlanView,SWReviewPage};'))();
+ const m={useState:v=>[v,()=>{}],useEffect:()=>{},useRef:current=>({current}),useMemo:fn=>fn()};
+ const h=(tag,props,...children)=>({tag,props,children});
+ const p=create({m,AWEl:h});
+ assert.equal(p.SWPlan({user:{role:'agent'}}),null);
+ assert.match(JSON.stringify(p.SWPlanView({user:actor})),/Finance plan & results/);
+ assert.equal((await worker.fetch(req(),env,{})).status,200);
+ console.log('Private module, Owner entry and Agent denial passed');
+}
+console.log('Forecast, ledger, periods, permissions, revision and SQLite checks passed');
