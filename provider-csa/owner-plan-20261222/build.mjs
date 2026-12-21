@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs';
+const [src,out]=process.argv.slice(2);
+if(!src||!out)throw Error('Use node build.mjs ORIGINAL_MODULES OUTPUT');
+const r=f=>readFileSync(src+'/'+f,'utf8');
+const put=(f,s)=>writeFileSync(out+'/'+f,s);
+const patch=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Anchor changed '+a);return s.replace(a,()=>b)};
+mkdirSync(out,{recursive:true});cpSync(src,out,{recursive:true});
+for(const f of ['plan.mjs','settings.mjs'])put(f,readFileSync(new URL(f,import.meta.url),'utf8'));
+put('insights.mjs',"export * from './plan.mjs';\n"+patch(r('insights.mjs'),"h('style',null,SWReviewStyle()),","h('style',null,SWReviewStyle()),h(SWPlan,{user}),"));
+const anchor="if(asset&&url.searchParams.get('panel')==='private-v1')";
+put('entry.mjs',"import {settings} from './settings.mjs';\n"+patch(r('entry.mjs'),anchor,"if(asset&&url.searchParams.get('panel')==='finance-plan-v1')return settings(request,env);\n "+anchor));
