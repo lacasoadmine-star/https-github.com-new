@@ -165,15 +165,15 @@ export function SWPlanRead(kind,from,end,queue,id){
 
 export function SWFlowFallback({from,end,user,edit,queue,scope,q,accounts}){
  const M=SWPlanModel(),D=SWReviewModel(),h=AWEl,F=v=>D.format(v);
- const month=end===D.day()&&from===end.slice(0,8)+'01';
+
  const known=scope==='players'&&!q&&accounts?.currency==='ETB'?accounts.totals:null;
- const payments=SWReviewRead(known?null:month?'owner/summary?period=month':'owner/performance?'+new URLSearchParams({scope:'players',from,to:end,size:'10'}),queue);
+ const payments=SWReviewRead(known?null:'owner/performance?'+new URLSearchParams({scope:'players',from,to:end,size:'10'}),queue);
  const fees=SWReviewRead('control-center?'+new URLSearchParams({section:'commissions',from:from+'T00:00:00+03:00',to:end+'T23:59:59.999+03:00'}),queue);
  let flow,credit;
  try{
   const report=payments.data;
-  if(!known&&(report?.currency!=='ETB'||month&&(report.period!=='month'||D.day(Date.parse(report.from))!==from)))throw Error();
-  const t=known||(month?report.payment_totals:report.totals);
+  if(!known&&report?.currency!=='ETB')throw Error();
+  const t=known||report.totals;
   const d=M.money(t.deposit_amount),w=M.money(t.withdrawal_amount);
   const pairs=[['Deposits',d],['Withdrawals',w],['Net deposits',d-w]];
   if(edit)try{const x=M.forecast(edit,d,w,0n);pairs.push(['Target net deposits',x.target],['Deposit fee estimate',x.dc],['Withdrawal fee estimate',x.wc])}catch{}
