@@ -53,7 +53,7 @@ export function SWPlan({user}){
 
 export function SWPlanView({user}){
  const h=AWEl,M=SWPlanModel(),D=SWReviewModel(),today=D.day(),F=x=>D.format(x),pct=x=>x===null?'—':D.format(x,'%');
- const [end,date]=m.useState(today),[mode,select]=m.useState('month'),[scope,group]=m.useState('agents'),[page,turn]=m.useState(1);
+ const [end,date]=m.useState(today),[mode,select]=m.useState('day'),[scope,group]=m.useState('agents'),[page,turn]=m.useState(1);
  const [saved,set]=m.useState(null),[edit,draft]=m.useState(null),[status,say]=m.useState(''),[busy,lock]=m.useState(false);
  const [version,refresh]=m.useState(0),queue=m.useRef(Promise.resolve()),[query,search]=m.useState(''),[q,filter]=m.useState('');
  const api='/assets/agent-reference-v2134.js?panel=finance-plan-v1';
@@ -61,8 +61,9 @@ export function SWPlanView({user}){
  const pairs=list=>h('dl',null,list.map(([a,b])=>h('div',{key:a},h('dt',null,a),h('dd',null,b))));
  const from=M.period(end,mode);
  const controls=SWPlanRead('controls',from,end,queue,user.id);
- const finance=SWPlanRead('finance',from,end,queue,user.id);
+
  const accounts=SWReviewRead('owner/performance?'+new URLSearchParams({from,to:end,scope,page:String(page),size:'10',q}),queue);
+ const finance=SWPlanRead('finance',from,end,queue,user.id);
  const endpoint=async body=>{
   const r=await fetch(api,{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:{'X-Owner-Plan':'1',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
   if(!r.ok)throw Error(r.status===409?'Plan changed elsewhere. Reload saved plan.':'Unable to verify saved plan.');
@@ -108,8 +109,8 @@ export function SWPlanView({user}){
   ...['day','week','month'].map((k,i)=>btn(['Daily','Week from Monday','Month to date'][i],()=>{select(k);turn(1)},mode===k)),
   h('label',null,'Through ',h('input',{type:'date',value:end,max:today,onChange:e=>{const v=e.target.value;if(v&&v<=today){date(v);turn(1)}}})),
   btn('Refresh totals',()=>{finance.reload();controls.reload();accounts.reload()}),
-  report||h('p',null,controls.error?'Financial totals unavailable. Refresh totals.':'Reading ledger…'),
-  games||h('p',null,finance.error?'Posted games unavailable. Refresh totals.':'Reading posted games…'),
+  report||(controls.error?h(SWFlowFallback,{key:'flow'+from+end,from,end,user,edit,queue,scope,q,accounts:a}):h('p',null,'Reading ledger…')),
+  games||(finance.error?h(SWDayFallback,{key:'games'+from+end,from,end,user,queue,edit}):h('p',null,'Reading posted games…')),
   h('p',null,'One planning assumption for all agents and players. GGR tiers apply progressively to positive period GGR. Estimates never change payouts, wallet balances, credit or booked commissions.'),
   edit&&h('div',{className:'inputs'},Object.entries(labels).map(([k,label])=>h('label',{key:k},label,h('input',{inputMode:'decimal',value:edit[k],disabled:busy,onChange:e=>{draft({...edit,[k]:e.target.value});say('Unsaved preview')}})))),
   h('p',{role:'status'},status),btn('Save owner plan',save,!edit||busy),btn('Reload saved plan',()=>refresh(version+1),busy),
@@ -122,7 +123,7 @@ export function SWPlanView({user}){
     return h('tr',{key:r.id},...[r.username+' · '+r.public_id,r.deposit_count,F(d),r.withdrawal_count,F(w),F(d-w),x?F(x.target):'—',x?F(x.gap):'—'].map((v,i)=>h('td',{key:i},v)));
    }catch{return h('tr',{key:r.id},h('td',{colSpan:8},'Amounts unavailable'))}})))),
    btn('Previous',()=>turn(page-1),page===1),' '+page+' / '+Math.max(1,Math.ceil(Number(a.total)/10))+' ',btn('Next',()=>turn(page+1),page*10>=Number(a.total)))
-   :h('p',null,accounts.error?'Payment list unavailable':'Reading payments…'));
+   :h('p',null,accounts.error?btn('Retry payment list',accounts.reload):'Reading payments…'));
 }
 
 export function SWPlanRead(kind,from,end,queue,id){
@@ -160,4 +161,61 @@ export function SWPlanRead(kind,from,end,queue,id){
   return ()=>{active=false};
  },[key]);
  return {...(state?.key===key?state:{}),reload:()=>reload(v=>v+1)};
+}
+
+export function SWFlowFallback({from,end,user,edit,queue,scope,q,accounts}){
+ const M=SWPlanModel(),D=SWReviewModel(),h=AWEl,F=v=>D.format(v);
+ const month=end===D.day()&&from===end.slice(0,8)+'01';
+ const known=scope==='players'&&!q&&accounts?.currency==='ETB'?accounts.totals:null;
+ const payments=SWReviewRead(known?null:month?'owner/summary?period=month':'owner/performance?'+new URLSearchParams({scope:'players',from,to:end,size:'10'}),queue);
+ const fees=SWReviewRead('control-center?'+new URLSearchParams({section:'commissions',from:from+'T00:00:00+03:00',to:end+'T23:59:59.999+03:00'}),queue);
+ let flow,credit;
+ try{
+  const report=payments.data;
+  if(!known&&(report?.currency!=='ETB'||month&&(report.period!=='month'||D.day(Date.parse(report.from))!==from)))throw Error();
+  const t=known||(month?report.payment_totals:report.totals);
+  const d=M.money(t.deposit_amount),w=M.money(t.withdrawal_amount);
+  const pairs=[['Deposits',d],['Withdrawals',w],['Net deposits',d-w]];
+  if(edit)try{const x=M.forecast(edit,d,w,0n);pairs.push(['Target net deposits',x.target],['Deposit fee estimate',x.dc],['Withdrawal fee estimate',x.wc])}catch{}
+  flow=h('dl',null,pairs.map(([k,v])=>h('div',{key:k},h('dt',null,k),h('dd',null,F(v)))));
+ }catch{flow=h('p',null,payments.loading?'Reading payments summary…':'Payment totals unavailable')}
+ try{
+  const c=fees.data;
+  if(c?.actor?.role!=='owner'||c.actor.id!==user.id||c.owner!==true||c.currency!=='ETB'||!Array.isArray(c.commissions)||c.commissions.length>=1000)throw Error();
+  credit=h('p',null,'Earned commission · '+F(c.commissions.reduce((n,v)=>n+M.money(v.earned_minor),0n))+' ETB');
+ }catch{credit=h('p',null,fees.loading?'Reading commission…':'Commission totals unavailable')}
+ return h('div',null,h('h3',null,'Payments & commission · ETB'),flow,credit,h('p',null,'Separate payment and commission reports. Full ledger unavailable. No net profit inferred from deposits.'),
+ h('button',{type:'button',onClick:()=>{payments.reload();fees.reload()}},'Refresh summary'));
+}
+
+export function SWDayFallback({from,end,user,queue,edit}){
+ const h=AWEl,D=SWReviewModel(),M=SWPlanModel();
+ const [run,start]=m.useState(0),[state,set]=m.useState(null);
+ m.useEffect(()=>{
+  if(!run)return;
+  let live=true;
+  queue.current=queue.current.then(async()=>{
+   let bets=0n,wins=0n;
+   try{
+    for(let day=from;day<=end;day=D.shift(day,1)){
+     if(!live)return;
+     set({day});
+     const data=await ie('control-center?section=game-hours&from='+day);
+     const rows=D.check(data,user,day);
+     for(const r of rows)if(r.kind==='bet')bets+=r.total;else wins+=r.total;
+    }
+    if(live)set({bets,wins});
+   }catch{if(live)set({error:true})}
+  });
+  return ()=>{live=false};
+ },[run,from,end,user.id]);
+ let detail;
+ if(state?.bets!=null){
+  const {bets,wins}=state,g=bets-wins;
+  let forecast;
+  if(edit)try{forecast=h('p',null,'Provider GGR fee estimate · '+D.format(M.forecast(edit,0n,0n,g).gc)+' ETB')}catch{}
+  detail=h('div',null,h('dl',null,[['Provider bets',D.format(bets)],['Provider payouts',D.format(wins)],['Provider RTP',D.format(M.ratio(wins,bets),'%')],['Provider GGR',D.format(g)],['Player net · provider only',D.format(-g)]].map(([k,v])=>h('div',{key:k},h('dt',null,k),h('dd',null,v)))),forecast);
+ }
+ return h('div',null,h('h3',null,'Provider games · ETB'),h('p',null,'Full posted ledger unavailable. Read verified provider reports by date. Provider coverage can differ from the wallet ledger.'),detail,
+ state?.day?h('p',{role:'status'},'Reading provider report · '+state.day):h('button',{type:'button',onClick:()=>start(run+1)},state?.error?'Incomplete · retry daily reports':'Read daily provider reports'));
 }
