@@ -13,13 +13,26 @@ export function SWPlanModel(){
   const base=g>0n?g:0n, gc=charge(base>b?b:base,'low')+charge(base>b?base-b:0n,'high');
   return {target,out:d-target,gap:d-w-target,dc,wc,gc};
  }
+ function scoped(x,id){
+  if(x?.owner!==true||x.actor?.role!=='owner'||x.actor.id!==id||x.currency!=='ETB')throw Error('Check report scope');
+ }
+ function posted(f,id){
+  scoped(f,id);if(f.moneyUnit!=='MINOR')throw Error('Check currency unit');
+  const p=f.profit,bets=money(p.bets_minor),wins=money(p.returns_minor),adj=money(p.adjustments_minor),g=money(p.ggr_minor);
+  if(g!==bets-wins+adj)throw Error('Unmatched game ledger');
+  return {bets,wins,adj,g,rtp:ratio(wins,bets)};
+ }
+ function results(c,id){
+  scoped(c,id);
+  const t=c.profit,d=money(t.player_deposits_minor),w=money(t.player_payouts_minor),g=money(t.ggr_minor);
+  const comm=money(t.commission_minor),cost=money(t.recorded_costs_minor),cashback=money(t.cashback_minor),net=g-comm-cost-cashback;
+  if(net!==money(t.net_after_recorded_costs_minor))throw Error('Unmatched costs');
+  return {d,w,g,comm,cost,cashback,net,balance:money(c.treasury.player_liability_minor)};
+ }
  function actual(f,c,id){
-  if(![f,c].every(x=>x?.owner===true&&x.actor?.role==='owner'&&x.actor.id===id&&x.currency==='ETB')||f.moneyUnit!=='MINOR'||Date.parse(f.from)!==Date.parse(c.from)||Date.parse(f.to)!==Date.parse(c.to))throw Error('Check report scope');
-  const p=f.profit,t=c.profit;
-  const d=money(t.player_deposits_minor),w=money(t.player_payouts_minor),bets=money(p.bets_minor),wins=money(p.returns_minor),adj=money(p.adjustments_minor),g=money(p.ggr_minor);
-  const comm=money(p.commission_minor),cost=money(p.recorded_costs_minor),cashback=money(t.cashback_minor),net=g-comm-cost-cashback;
-  if(g!==bets-wins+adj||g!==money(t.ggr_minor)||net!==money(t.net_after_recorded_costs_minor)||comm!==money(t.commission_minor)||cost!==money(t.recorded_costs_minor))throw Error('Ledger changed. Refresh for a matched report.');
-  return {d,w,bets,wins,adj,g,comm,cost,cashback,net,balance:money(c.treasury.player_liability_minor),rtp:ratio(wins,bets)};
+  const game=posted(f,id),ledger=results(c,id);
+  if(Date.parse(f.from)!==Date.parse(c.from)||Date.parse(f.to)!==Date.parse(c.to)||game.g!==ledger.g||ledger.comm!==money(f.profit.commission_minor)||ledger.cost!==money(f.profit.recorded_costs_minor))throw Error('Independent snapshots');
+  return {...game,...ledger};
  }
  function period(end,mode){
   if(!/^\d{4}-\d\d-\d\d$/.test(end))throw Error('Select a date');
@@ -29,7 +42,7 @@ export function SWPlanModel(){
   if(mode==='month')date.setUTCDate(1);
   return date.toISOString().slice(0,10);
  }
- return {money,ratio,forecast,actual,settings,period};
+ return {money,ratio,forecast,actual,results,posted,settings,period};
 }
 
 export function SWPlan({user}){
@@ -46,9 +59,9 @@ export function SWPlanView({user}){
  const api='/assets/agent-reference-v2134.js?panel=finance-plan-v1';
  const btn=(label,fn,disabled=false)=>h('button',{type:'button',onClick:fn,disabled},label);
  const pairs=list=>h('dl',null,list.map(([a,b])=>h('div',{key:a},h('dt',null,a),h('dd',null,b))));
- const from=M.period(end,mode),dates=new URLSearchParams({from,to:end}),bounds=new URLSearchParams({from:from+'T00:00:00+03:00',to:end+'T23:59:59.999+03:00'});
- const finance=SWReviewRead('management-finance?'+dates,queue);
- const controls=SWReviewRead('control-center?section=controls&'+bounds,queue);
+ const from=M.period(end,mode);
+ const controls=SWPlanRead('controls',from,end,queue,user.id);
+ const finance=SWPlanRead('finance',from,end,queue,user.id);
  const accounts=SWReviewRead('owner/performance?'+new URLSearchParams({from,to:end,scope,page:String(page),size:'10',q}),queue);
  const endpoint=async body=>{
   const r=await fetch(api,{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:{'X-Owner-Plan':'1',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
@@ -65,17 +78,26 @@ export function SWPlanView({user}){
   catch(e){say(e.message)}finally{lock(false)}
  }
  const labels={target:'Net deposits target %',deposit:'Deposit fee %',withdrawal:'Withdrawal fee %',low:'GGR first tier %',high:'GGR excess %',threshold:'GGR threshold · whole ETB'};
- let report=null;
- if(finance.data&&controls.data&&!finance.error&&!controls.error){
+ let report=null,games=null;
+ if(finance.data&&!finance.error)try{
+  const {bets,wins,adj,rtp}=M.posted(finance.data,user.id);
+  let matched=false;
+  if(controls.data&&!controls.error)try{M.actual(finance.data,controls.data,user.id);matched=true}catch{}
+  games=h('div',null,h('h3',null,'Posted games · ETB'),
+   pairs([['Stakes',F(bets)],['Game payouts',F(wins)],['Refund & rollback adjustments',F(adj)],['Posted RTP',pct(rtp)]]),
+   h('p',null,'RTP = posted payouts / stakes. '+(matched?'Game totals reconcile with the financial report.':'Separate ledger snapshot. These figures are not used to calculate net profit.')));
+ }catch{games=h('p',null,'Game ledger unavailable')}
+
+ if(controls.data&&!controls.error){
   try{
-   const {d,w,bets,wins,adj,g,comm,cost,cashback,net,balance,rtp}=M.actual(finance.data,controls.data,user.id);
+   const {d,w,g,comm,cost,cashback,net,balance}=M.results(controls.data,user.id);
    let preview;
    if(edit)try{
     const x=M.forecast(edit,d,w,g);
     preview=pairs([['Target net deposits',F(x.target)],['Implied withdrawals',F(x.out)],['Actual net deposits − target',F(x.gap)],['Deposit fee estimate',F(x.dc)],['Withdrawal fee estimate',F(x.wc)],['Combined payment fees',F(x.dc+x.wc)],['Separate GGR estimate',F(x.gc)]]);
    }catch(e){preview=h('p',{role:'alert'},e.message)}
-   report=h('div',null,h('h3',null,'All players · ETB'),pairs([['Deposits',F(d)],['Withdrawals',F(w)],['Net deposits',F(d-w)],['Net deposits / deposits',pct(M.ratio(d-w,d))],['Withdrawals / deposits',pct(M.ratio(w,d))],['Current player balances',F(balance)],['Stakes',F(bets)],['Game payouts',F(wins)],['Posted RTP',pct(rtp)],['Refund & rollback adjustments',F(adj)],['Player net (+ win / − loss)',F(-g)],['House GGR',F(g)],['Earned commission',F(comm)],['Cashback',F(cashback)],['Recorded costs',F(cost)],['Net after recorded costs',F(net)]]),
-    h('p',null,'RTP = posted payouts / stakes. Adjustments enter GGR separately. Current balances remain owed to players. Net excludes unrecorded costs.'),
+   report=h('div',null,h('h3',null,'All players · ETB'),pairs([['Deposits',F(d)],['Withdrawals',F(w)],['Net deposits',F(d-w)],['Net deposits / deposits',pct(M.ratio(d-w,d))],['Withdrawals / deposits',pct(M.ratio(w,d))],['Current player balances',F(balance)],['Player net (+ win / − loss)',F(-g)],['House GGR',F(g)],['Earned commission',F(comm)],['Cashback',F(cashback)],['Recorded costs',F(cost)],['Net after recorded costs',F(net)]]),
+    h('p',null,'GGR includes adjustments. Current balances remain owed to players. Net excludes unrecorded costs.'),
     h('h3',null,'Planning only · selected period'),preview);
   }catch(e){report=h('p',{role:'alert'},e.message)}
  }
@@ -86,7 +108,8 @@ export function SWPlanView({user}){
   ...['day','week','month'].map((k,i)=>btn(['Daily','Week from Monday','Month to date'][i],()=>{select(k);turn(1)},mode===k)),
   h('label',null,'Through ',h('input',{type:'date',value:end,max:today,onChange:e=>{const v=e.target.value;if(v&&v<=today){date(v);turn(1)}}})),
   btn('Refresh totals',()=>{finance.reload();controls.reload();accounts.reload()}),
-  report||h('p',null,finance.error||controls.error?'Ledger unavailable. Refresh totals.':'Reading ledger…'),
+  report||h('p',null,controls.error?'Financial totals unavailable. Refresh totals.':'Reading ledger…'),
+  games||h('p',null,finance.error?'Posted games unavailable. Refresh totals.':'Reading posted games…'),
   h('p',null,'One planning assumption for all agents and players. GGR tiers apply progressively to positive period GGR. Estimates never change payouts, wallet balances, credit or booked commissions.'),
   edit&&h('div',{className:'inputs'},Object.entries(labels).map(([k,label])=>h('label',{key:k},label,h('input',{inputMode:'decimal',value:edit[k],disabled:busy,onChange:e=>{draft({...edit,[k]:e.target.value});say('Unsaved preview')}})))),
   h('p',{role:'status'},status),btn('Save owner plan',save,!edit||busy),btn('Reload saved plan',()=>refresh(version+1),busy),
@@ -100,4 +123,41 @@ export function SWPlanView({user}){
    }catch{return h('tr',{key:r.id},h('td',{colSpan:8},'Amounts unavailable'))}})))),
    btn('Previous',()=>turn(page-1),page===1),' '+page+' / '+Math.max(1,Math.ceil(Number(a.total)/10))+' ',btn('Next',()=>turn(page+1),page*10>=Number(a.total)))
    :h('p',null,accounts.error?'Payment list unavailable':'Reading payments…'));
+}
+
+export function SWPlanRead(kind,from,end,queue,id){
+ const [revision,reload]=m.useState(0),[state,set]=m.useState(null);
+ const key=[kind,from,end,revision,id].join('/');
+ m.useEffect(()=>{
+  let active=true;
+  const M=SWPlanModel(),D=SWReviewModel(),game=kind==='finance';
+  async function read(start,last){
+   const bounds={from:start+'T00:00:00+03:00',to:last+'T23:59:59.999+03:00'};
+   const path=game?'management-finance?'+new URLSearchParams({from:start,to:last}):'control-center?section=controls&'+new URLSearchParams(bounds);
+   const data=await ie(path);
+   if(Date.parse(data.from)!==Date.parse(bounds.from)||Date.parse(data.to)!==Date.parse(bounds.to))throw Error('Date mismatch');
+   if(game)M.posted(data,id);else M.results(data,id);
+   return data;
+  }
+  queue.current=queue.current.then(async()=>{
+   if(!active)return;
+   try{
+    let data;
+    try{data=await read(from,end)}
+    catch(error){
+     if(D.shift(from,7)>end)throw error;
+     const fields=game?['bets_minor','returns_minor','adjustments_minor','ggr_minor','commission_minor','recorded_costs_minor']:['player_deposits_minor','player_payouts_minor','ggr_minor','commission_minor','recorded_costs_minor','cashback_minor','net_after_recorded_costs_minor'];
+     for(let start=from;start<=end;start=D.shift(start,7)){
+      if(!active)return;
+      const until=D.shift(start,6),part=await read(start,until<end?until:end);
+      const profit=Object.fromEntries(fields.map(k=>[k,String((data?M.money(data.profit[k]):0n)+M.money(part.profit[k]))]));
+      data={...part,from:data?.from||part.from,profit};
+     }
+    }
+    if(active)set({key,data});
+   }catch{if(active)set({key,error:true})}
+  });
+  return ()=>{active=false};
+ },[key]);
+ return {...(state?.key===key?state:{}),reload:()=>reload(v=>v+1)};
 }
