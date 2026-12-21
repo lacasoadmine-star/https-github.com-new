@@ -59,3 +59,13 @@ for(const kind of ['finance','controls']){
  if(kind==='controls')assert.equal(result.data.treasury.player_liability_minor,'12000');
 }
 console.log('Long period fallback reconciles four windows without duplicating wallet balances');
+const alternate=Function(source.replace('export default','return').replace('return SWReviewGate;','return {SWFlowFallback,SWDayFallback};'))()({m,AWEl:h,ie:async path=>{
+ if(path.includes('performance'))return {currency:'ETB',totals:{deposit_amount:'20000',withdrawal_amount:'4000'}};
+ return {actor:user,owner:true,currency:'ETB',commissions:[{earned_minor:'1800'}]};
+}});
+state.length=0;
+const props={from:'2025-01-01',end:'2025-01-02',user,queue:{current:Promise.resolve()}};
+i=0;alternate.SWFlowFallback(props);effects.splice(0).forEach(f=>f());await props.queue.current;
+i=0;const summary=JSON.stringify(alternate.SWFlowFallback(props));assert.match(summary,/160.00/);assert.match(summary,/18.00 ETB/);
+state.length=0;i=0;assert.match(JSON.stringify(alternate.SWDayFallback(props)),/Read daily provider reports/);
+console.log('Fallback payment and commission sources passed');
