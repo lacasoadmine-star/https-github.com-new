@@ -42,3 +42,20 @@ assert.ok(click(tree,'Players'));tree=await render();assert.ok(JSON.stringify(tr
 assert.ok(click(tree,'Daily'));tree=await render();assert.ok(JSON.stringify(tree).includes('95.00%'));
 assert.ok(requests.every(r=>/^(control-center|management-finance|owner\/performance)\?/.test(r)));
 console.log('Private panel render, joined ETB totals, Owner scope switch and date refresh passed');
+for(const kind of ['finance','controls']){
+ let windows=[],result;
+ const fake={useState:()=>[null,v=>result=v],useEffect:f=>f()};
+ const get=async path=>{
+  const p=new URL('https://example.invalid/'+path).searchParams;
+  windows.push([p.get('from').slice(0,10),p.get('to').slice(0,10)]);
+  if(windows.length===1)throw Error('Timeout');
+  return ie(path);
+ };
+ const queue={current:Promise.resolve()};
+ Function('m','ie',source.replace('export default','return').replace('return SWReviewGate;','return SWPlanRead;'))(fake,get)({m:fake,ie:get})(kind,'2026-12-01','2026-12-22',queue,user.id);
+ await queue.current;
+ assert.deepEqual(windows.slice(1),[['01','07'],['08','14'],['15','21'],['22','22']].map(pair=>pair.map(v=>'2026-12-'+v)));
+ assert.equal(result.data.profit.ggr_minor,'2000');
+ if(kind==='controls')assert.equal(result.data.treasury.player_liability_minor,'12000');
+}
+console.log('Long period fallback reconciles four windows without duplicating wallet balances');
