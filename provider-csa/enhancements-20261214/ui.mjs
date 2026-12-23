@@ -56,6 +56,45 @@ export function AWDepositWallet({user,action}){
 export function AWControlCenter({user}){
  const [dates,setDates]=m.useState({from:'',to:''}),[error,setError]=m.useState(''),[notice,setNotice]=m.useState('');
  const p=new URLSearchParams({section:'controls',...dates.from?{from:dates.from+'T00:00:00+03:00'}:{},...dates.to?{to:dates.to+'T23:59:59.999+03:00'}:{}}),read=AWUseLoad('control-center'+(p.size?'?'+p:'')),data=read.data,owner=data?.owner===true;
+ const planRead=AWUseLoad(user.role==='owner'?'control-center?section=owner-plan':null),[planError,setPlanError]=m.useState(''),[planBusy,setPlanBusy]=m.useState(false);
+ const planLock=m.useRef(false),planRetry=m.useRef(null),ps=planRead.data,plan=ps?.plan,calc=ps?.projection;
+ async function changePlan(operation,input={}){
+  if(planLock.current||!ps||planRead.loading)return;
+  const payload={operation,expectedRevision:ps.revision,...input},signature=JSON.stringify(payload);
+  if(planRetry.current?.signature!==signature)planRetry.current={signature,key:crypto.randomUUID()};
+  planLock.current=true;setPlanBusy(true);setPlanError('');
+  try{const result=await ie('control-center?section=owner-plan',{...payload,key:planRetry.current.key});if(!result?.ok)throw Error('Plan not confirmed.');planRetry.current=null;planRead.reload();}
+  catch(e){setPlanError(e.message||'Plan not confirmed. Retry same action.');if(e.status===409)planRead.reload();}
+  finally{planLock.current=false;setPlanBusy(false);}
+ }
+ function planSubmit(e){
+  e.preventDefault();const f=new FormData(e.currentTarget);
+  const minor=k=>{const x=String(f.get(k));if(!/^\d{1,12}(?:\.\d{1,2})?$/.test(x))throw Error('Invalid ETB amount');const[a,b='']=x.split('.');return String(BigInt(a)*100n+BigInt(b.padEnd(2,'0')));};
+  const pct=k=>{const x=String(f.get(k));if(!/^\d{1,4}(?:\.\d{1,2})?$/.test(x))throw Error('Invalid percentage');const[a,b='']=x.split('.');return Number(a)*100+Number(b.padEnd(2,'0'));};
+  try{const p={period:String(f.get('period')),rounds:Number(f.get('rounds')),winBps:pct('winBps'),lossBps:pct('lossBps'),rtpBps:pct('rtpBps'),feeBps:pct('feeBps')};if(p.winBps+p.lossBps>10000)throw Error('WIN + LOST must not exceed 100%');for(const k of ['betsMinor','profitTargetMinor','winTimeMinor','cashbackMinor','commissionMinor','operatingMinor'])p[k]=minor(k);void changePlan('save',{plan:p});}catch(e){setPlanError(e.message);}
+ }
+ const etb=v=>v==null?'':String(BigInt(v)/100n)+'.'+String(BigInt(v)%100n).padStart(2,'0');
+ const field=(name,label,val,max,step)=>AWEl('label',{key:name},label,AWEl('input',{name,type:'number',min:name==='rounds'?1:0,max,step,required:true,defaultValue:val,disabled:planBusy||planRead.loading}));
+ const planSection=owner&&user.role==='owner'&&AWEl('section',{'aria-label':'Owner round and financial planning'},
+  AWEl('h2',null,'Owner Round & Financial Planning'),
+  AWEl('p',{className:'sw-finance-note'},'Forecast only. Editing this plan does not alter official results, wallets or promotions.'),
+  (planError||planRead.error)&&AWEl('p',{role:'alert'},planError||planRead.error),
+  !ps&&planRead.loading&&AWEl(AWLoading,{label:'Loading plan'}),
+  ps&&AWEl(m.Fragment,null,
+   AWEl('p',{role:'status'},'Plan: '+ps.state+' · Revision '+ps.revision),
+   AWEl('form',{key:ps.revision,className:'sw-finance-form',onSubmit:planSubmit},
+    AWEl('label',null,'Period',AWEl('select',{name:'period',defaultValue:plan?.period||'daily'},...['daily','weekly','monthly'].map(v=>AWEl('option',{key:v,value:v},v)))),
+    field('rounds','Total rounds forecast',plan?.rounds??10000,1000000000,1),
+    field('winBps','WIN forecast %',plan?plan.winBps/100:50,100,.01),
+    field('lossBps','LOST forecast %',plan?plan.lossBps/100:20,100,.01),
+    field('rtpBps','RTP forecast %',plan?plan.rtpBps/100:95,1000,.01),
+    field('feeBps','Provider fee estimate %',plan?plan.feeBps/100:17,100,.01),
+    ...[['betsMinor','Total bets forecast','100000.00'],['profitTargetMinor','Profit target','2150.00'],['winTimeMinor','Win Time budget','1000.00'],['cashbackMinor','Cashback budget','0.00'],['commissionMinor','Commission budget','0.00'],['operatingMinor','Other operating expenses (excludes above)','2000.00']].map(([k,label,d])=>field(k,label+' ETB',etb(plan?.[k])||d,'999999999999.99',.01)),
+    AWEl('button',{type:'submit',className:'aw-primary',disabled:planBusy||planRead.loading},planBusy?'Saving…':plan?'Save / Update plan':'Save plan')),
+   calc&&AWEl('div',{className:'sw-finance-cards'},...[['WIN forecast rounds',calc.roundsWin],['LOST forecast rounds',calc.roundsLoss],['Other forecast rounds',calc.roundsOther],['Expected payouts ETB',AWMoney(calc.winsMinor)],['GGR ETB',AWMoney(calc.ggrMinor)],['Estimated fee ETB',AWMoney(calc.feeMinor)],['Total expenses ETB',AWMoney(calc.costsMinor)],['Projected profit ETB',AWMoney(calc.profitMinor)],['Forecast status',calc.forecastStatus]].map(([k,v])=>AWEl('article',{key:k},AWEl('small',null,k),AWEl('strong',null,String(v))))),
+   plan&&AWEl('div',{className:'sw-finance-filters'},...[['saved','start','Start monitoring'],['stopped','start','Start monitoring'],['monitoring','pause','Pause'],['paused','resume','Resume'],['monitoring','stop','Stop'],['paused','stop','Stop']].filter(([s])=>s===ps.state).map(([,op,label])=>AWEl('button',{key:op,type:'button',disabled:planBusy||planRead.loading,onClick:()=>changePlan(op)},label)),AWEl('button',{type:'button',onClick:planRead.reload,disabled:planBusy},'Refresh plan')),
+   AWEl('p',{className:'sw-finance-note'},'Monitoring state is saved; no independent background enforcement or automated payout action is enabled. Compare with the existing official financial report.'),
+   AWEl('details',null,AWEl('summary',null,'Plan audit history'),...(ps.history||[]).map(r=>AWEl('p',{key:r.revision},'#'+r.revision+' · '+r.operation+' · '+r.state+' · '+AWDisplayDate(r.updatedAt))))));
  const pending=m.useRef(new Map()),running=m.useRef(new Set()),[working,setWorking]=m.useState({});
  async function write(name,fn){
   if(running.current.has(name))return;
@@ -79,6 +118,7 @@ export function AWControlCenter({user}){
  AWEl('form',{className:'sw-finance-filters',onSubmit:e=>{e.preventDefault();const f=new FormData(e.currentTarget);setDates({from:String(f.get('from')),to:String(f.get('to'))});}},AWEl('label',null,'From',AWEl('input',{name:'from',type:'date'})),AWEl('label',null,'To',AWEl('input',{name:'to',type:'date'})),AWEl('button',{type:'submit'},'Apply'),AWEl('button',{type:'button',onClick:()=>setDates({from:'1970-01-01',to:''})},'All time'),AWEl('button',{type:'button',onClick:read.reload},'Refresh')),
  (error||read.error)&&AWEl('p',{role:'alert'},error||read.error),notice&&AWEl('p',{role:'status'},notice),read.loading&&!data&&AWEl(AWLoading,{}),data&&AWEl(m.Fragment,null,
  owner&&data.profit&&AWEl('section',{'aria-label':'System profit'},AWEl('p',{className:'sw-finance-note'},AWDisplayDate(data.from)+' – '+AWDisplayDate(data.to)),AWEl('div',{className:'sw-finance-cards'},[['Game debits',data.profit.bets_minor],['Game credits',data.profit.wins_minor],['Game revenue (GGR)',data.profit.ggr_minor],['Earned commission',data.profit.commission_minor],['Recorded costs',data.profit.recorded_costs_minor],['Net after recorded costs',data.profit.net_after_recorded_costs_minor]].map(([label,value])=>AWEl('article',{key:label},AWEl('small',null,label),AWEl('strong',null,AWMoney(value))))),AWEl('p',{className:'sw-finance-note'},data.profit.basis),AWEl('p',{className:'sw-finance-note'},data.profit.provider_fee_status)),
+ planSection,
  owner&&data.treasury&&AWEl('section',{'aria-label':'Treasury and profit allocation'},
  AWEl('h2',null,'Treasury'),
  AWEl('div',{className:'sw-finance-cards'},[
@@ -143,3 +183,4 @@ export const financeCss=`
  .sw-finance-cards strong { font-size: 13px; }
 }
 `;
+
