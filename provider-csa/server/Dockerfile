@@ -20,9 +20,10 @@ COPY owner-accounts.mjs owner-management.mjs owner-reports.mjs ./
 COPY agent-creation.mjs ./
 COPY management-finance.mjs ./
 COPY provider-postings.mjs daily-provider.mjs win-time.mjs win-rounds.mjs ./
-COPY owner-operations.mjs self-deposit.mjs control-center.mjs wallet-activity.mjs promotion-control.mjs native-mobile-money-plan.mjs ./
+COPY owner-operations.mjs self-deposit.mjs control-center.mjs owner-plan.mjs wallet-activity.mjs promotion-control.mjs native-mobile-money-plan.mjs ./
 COPY wallet-repeat-schema.mjs wallet-repeat-install.mjs wallet-stable-player.mjs ./
 COPY per-game-play-index.mjs ./
 COPY database-fault-isolation.mjs ./
 USER node
 CMD ["node","node-host.mjs"]
+
