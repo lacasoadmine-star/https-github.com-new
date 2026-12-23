@@ -30,10 +30,19 @@ The source base is the Railway wallet's observed deployed commit
 
 ## Remaining release boundary
 
-The Cloudflare connection currently exposes a different account with no Workers.
-The original Superwin account remains unavailable, and the browser is at sign-in.
-Live Worker modules, bindings and deployment metadata must be read again after
-access is restored before publishing the selective Agent patch.
+The Cloudflare connector currently exposes a different account with no Workers.
+The browser subsequently opened the correct original account and confirmed the
+active Agent version 118 (95e8c74b). Its 56 source modules were copied through the
+code editor, preserving a private snapshot. The selective planning patch applied
+to this actual source changes only two existing modules. The newer saved version
+6d0605e0 contains a separate unactivated round-control layer; do not activate it
+without comparing its retained modules and keeping its extra controls offline.
+
+The first broad CI run passed the planning and PostgreSQL/HTTP financial checks,
+then exposed an older lease-install fixture that no longer changed its source
+assignment. The fixture now constructs the actual preceding login-expiry lease
+and verifies migration to the already-deployed rolling-hour contract. The two
+lease checks pass on PostgreSQL 18.1. No lease runtime code was changed.
 
 The planner's start/pause/resume/stop records manage saved planning state. They do
 not install a background enforcement job or automatically change Win Time,

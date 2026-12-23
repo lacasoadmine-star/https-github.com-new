@@ -10,8 +10,11 @@ try{await pool.query('CREATE SCHEMA sw_csa;CREATE SCHEMA sw_rebuild;CREATE TABLE
   }finally{await blocker.query('ROLLBACK');blocker.release();}
   await pool.query('ALTER TABLE sw_csa.play_sessions DISABLE TRIGGER csa_active_play_lease_v1');assert.equal(await activePlayLeaseIsCurrent(pool),false);await installActivePlayLease(createPool,()=>{});assert(await activePlayLeaseIsCurrent(pool));
  });
- await test('the deployed one-hour lease upgrades without session-table DDL or bulk session rewrites',async()=>{
-  const old=ACTIVE_PLAY_FUNCTION_SQL.replace('NEW.expires := canonical_expires;','NEW.expires := least(canonical_expires,at_ms+3600000);');
+ await test('the prior login-expiry lease upgrades to the deployed rolling hour without session-table DDL or bulk session rewrites',async()=>{
+  const current='NEW.expires := least(canonical_expires,at_ms+3600000);';
+  assert.equal(ACTIVE_PLAY_FUNCTION_SQL.split(current).length,2,'Fixture must change exactly the deployed expiry assignment');
+  const old=ACTIVE_PLAY_FUNCTION_SQL.replace(current,'NEW.expires := canonical_expires;');
+  assert.notEqual(old,ACTIVE_PLAY_FUNCTION_SQL);
   await pool.query(old);assert.equal(await activePlayLeaseIsCurrent(pool),false);
   const until=Date.now()+7*86400000,login='c'.repeat(64),authHash=(await import('node:crypto')).createHash('sha256').update(login).digest('hex');
   await pool.query("INSERT INTO sw_rebuild.users VALUES('player','player','active');");
@@ -28,10 +31,14 @@ try{await pool.query('CREATE SCHEMA sw_csa;CREATE SCHEMA sw_rebuild;CREATE TABLE
    assert.deepEqual((await blocker.query('SELECT * FROM sw_csa.play_sessions')).rows,before);
   }finally{await blocker.query('ROLLBACK');blocker.release();}
   // The next original heartbeat updates the existing grant in place.
-  await pool.query("UPDATE sw_csa.play_sessions SET expires=$1 WHERE id='same-player-game'",[Date.now()+60000]);
+  const renewedAt=Date.now();
+  await pool.query("UPDATE sw_csa.play_sessions SET expires=$1 WHERE id='same-player-game'",[renewedAt+60000]);
   const after=(await pool.query('SELECT * FROM sw_csa.play_sessions')).rows;
   assert.equal(after.length,1);
   assert.deepEqual(after[0],{...before[0],expires:after[0].expires});
-  assert.equal(after[0].expires,String(until));
+  assert(Number(after[0].expires)>=renewedAt+3600000);
+  assert(Number(after[0].expires)<=Date.now()+3600000);
+  assert(Number(after[0].expires)<=until);
  });
 }finally{await pool.end();await root.query('DROP DATABASE '+database);await root.end();}
+
