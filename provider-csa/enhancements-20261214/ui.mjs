@@ -57,7 +57,7 @@ export function AWControlCenter({user}){
  const [dates,setDates]=m.useState({from:'',to:''}),[error,setError]=m.useState(''),[notice,setNotice]=m.useState('');
  const p=new URLSearchParams({section:'controls',...dates.from?{from:dates.from+'T00:00:00+03:00'}:{},...dates.to?{to:dates.to+'T23:59:59.999+03:00'}:{}}),read=AWUseLoad('control-center'+(p.size?'?'+p:'')),data=read.data,owner=data?.owner===true;
  const planRead=AWUseLoad(user.role==='owner'?'control-center?section=owner-plan':null),[planError,setPlanError]=m.useState(''),[planBusy,setPlanBusy]=m.useState(false);
- const planLock=m.useRef(false),planRetry=m.useRef(null),ps=planRead.data,plan=ps?.plan,calc=ps?.projection;
+ const planLock=m.useRef(false),planRetry=m.useRef(null),ps=planRead.data?.mode==='forecast_only'?planRead.data:null,plan=ps?.plan,calc=ps?.projection;
  async function changePlan(operation,input={}){
   if(planLock.current||!ps||planRead.loading)return;
   const payload={operation,expectedRevision:ps.revision,...input},signature=JSON.stringify(payload);
@@ -89,7 +89,7 @@ export function AWControlCenter({user}){
     field('lossBps','LOST forecast %',plan?plan.lossBps/100:20,100,.01),
     field('rtpBps','RTP forecast %',plan?plan.rtpBps/100:95,1000,.01),
     field('feeBps','Provider fee estimate %',plan?plan.feeBps/100:17,100,.01),
-    ...[['betsMinor','Total bets forecast','100000.00'],['profitTargetMinor','Profit target','2150.00'],['winTimeMinor','Win Time budget','1000.00'],['cashbackMinor','Cashback budget','0.00'],['commissionMinor','Commission budget','0.00'],['operatingMinor','Other operating expenses (excludes above)','2000.00']].map(([k,label,d])=>field(k,label+' ETB',etb(plan?.[k])||d,'999999999999.99',.01)),
+    ...[['betsMinor','Total bets forecast','100000.00'],['profitTargetMinor','Profit target','2150.00'],['winTimeMinor','Win Time budget','1000.00'],['cashbackMinor','Cashback budget','0.00'],['commissionMinor','Commission budget','0.00'],['operatingMinor','Other operating expenses (excludes above)','1000.00']].map(([k,label,d])=>field(k,label+' ETB',etb(plan?.[k])||d,'999999999999.99',.01)),
     AWEl('button',{type:'submit',className:'aw-primary',disabled:planBusy||planRead.loading},planBusy?'Saving…':plan?'Save / Update plan':'Save plan')),
    calc&&AWEl('div',{className:'sw-finance-cards'},...[['WIN forecast rounds',calc.roundsWin],['LOST forecast rounds',calc.roundsLoss],['Other forecast rounds',calc.roundsOther],['Expected payouts ETB',AWMoney(calc.winsMinor)],['GGR ETB',AWMoney(calc.ggrMinor)],['Estimated fee ETB',AWMoney(calc.feeMinor)],['Total expenses ETB',AWMoney(calc.costsMinor)],['Projected profit ETB',AWMoney(calc.profitMinor)],['Forecast status',calc.forecastStatus]].map(([k,v])=>AWEl('article',{key:k},AWEl('small',null,k),AWEl('strong',null,String(v))))),
    plan&&AWEl('div',{className:'sw-finance-filters'},...[['saved','start','Start monitoring'],['stopped','start','Start monitoring'],['monitoring','pause','Pause'],['paused','resume','Resume'],['monitoring','stop','Stop'],['paused','stop','Stop']].filter(([s])=>s===ps.state).map(([,op,label])=>AWEl('button',{key:op,type:'button',disabled:planBusy||planRead.loading,onClick:()=>changePlan(op)},label)),AWEl('button',{type:'button',onClick:planRead.reload,disabled:planBusy},'Refresh plan')),
@@ -183,4 +183,5 @@ export const financeCss=`
  .sw-finance-cards strong { font-size: 13px; }
 }
 `;
+
 
