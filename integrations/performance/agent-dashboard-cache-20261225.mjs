@@ -46,7 +46,7 @@ export function installAgentAssetCache(previous, options = {}) {
       return previous.fetch(request, env, ctx);
     }
     let cache;
-    try { cache = options.cache || globalThis.caches?.default; } catch {}
+    try { cache = options.cache || (typeof caches === 'undefined' ? undefined : caches.default); } catch {}
     const keyUrl = new URL(url);
     keyUrl.searchParams.set('__sw_public_sha256', approved.sha256);
     const key = new Request(keyUrl, {method: 'GET'});
