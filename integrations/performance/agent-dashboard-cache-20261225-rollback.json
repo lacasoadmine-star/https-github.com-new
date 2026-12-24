@@ -1,0 +1,52 @@
+{
+  "requested_state": "Restore all live application code to the state two hours before the user's restoration instruction",
+  "cutoff": "2026-12-25T00:26:51+03:00",
+  "timezone": "Africa/Addis_Ababa",
+  "cutoff_utc": "2026-12-24T21:26:51Z",
+  "live_inventory": {
+    "cloudflare_account": "288bc182291438b87a68193627f36ca0",
+    "workers_count": 32,
+    "list_order": "Last modified descending",
+    "only_worker_modified_after_cutoff": "superwin-agent-presentation",
+    "next_most_recent_worker_modified": "2026-12-20T22:31:45Z",
+    "railway_latest_deployment": "e7c001c1-88cc-4e41-8b07-0a971d4e355a",
+    "railway_latest_deployment_created": "2026-12-24T01:50:28.948Z",
+    "railway_deployments_after_cutoff": 0,
+    "player_active_version_prefix": "321de30c",
+    "player_source_already_preceded_cutoff": true
+  },
+  "restoration": {
+    "worker": "superwin-agent-presentation",
+    "entry": "round-control/entry.mjs",
+    "withdrawn_version": "4715b6e4-8d99-4902-8680-4f3c519cd29d",
+    "restored_baseline_version_prefix": "635db06f",
+    "new_active_version": "05eb7adc-b6fe-4574-968f-3ea4e0d080d9",
+    "state": "Ready",
+    "traffic_percent": 100,
+    "published_at": "2026-12-25T02:28:32+03:00",
+    "restored_entry_sha256": "2a3daa3dfe231e7215937a26885b7bf92fbaaf7098b961c534673a1bde2481e6",
+    "matches_exact_original_before_cache": true,
+    "added_cache_wrapper_removed": true,
+    "bindings_preserved": 4,
+    "routes_preserved": 4
+  },
+  "live_player_check": {
+    "url": "https://superwinn.net/?view=games",
+    "title": "Superwin",
+    "visible_game_cards": 48,
+    "alerts_observed": 0,
+    "application_console_errors_observed": 0,
+    "paid_gameplay_tested": false,
+    "guest_game_selection": "Original phone/password login required"
+  },
+  "preserved": [
+    "Existing accounts, balances, ledger, history and valid sessions",
+    "Original Player, provider, canonical router and native games code",
+    "All Railway services and original pending environment patch",
+    "All existing Cloudflare routes, bindings and runtime settings"
+  ],
+  "production_financial_or_account_test_mutations": 0,
+  "approval_history": "The earlier Agent rollback was rejected while the user's direction was Player-only. No publication occurred then, and the unpublished edit was discarded. The user subsequently explicitly requested restoring everything after a two-hour cutoff; the exact original entry was then published and verified active.",
+  "supersedes": "agent-dashboard-cache-20261225-publication.json",
+  "do_not_reactivate_withdrawn_cache_release": true
+}

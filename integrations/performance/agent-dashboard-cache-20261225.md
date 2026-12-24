@@ -1,5 +1,13 @@
 # Agent dashboard program cache — 25 December 2026
 
+**WITHDRAWN.** The user requested restoring every live code change after
+00:26:51 Africa/Addis_Ababa on 25 December 2026. The cache wrapper was removed
+and the exact original entry restored at 02:28:32. Active version is
+`05eb7adc-b6fe-4574-968f-3ea4e0d080d9`, Ready at 100%. Do not reactivate
+the cache release. The adjacent rollback JSON supersedes the publication record.
+
+The following text records the withdrawn release for audit only.
+
 The live Agent page loads `/assets/agent-reference-v2134.js?workspace=superwin-owner-20261218-r1`.
 The existing December 7 cache still admits only the December 6 `staff-agent` query
 and its old script digest. The current public program is 1,276,221 UTF-8 bytes.
