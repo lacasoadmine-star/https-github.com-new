@@ -56,3 +56,13 @@ readable production measurements.
 
 Rollback restores the previous `superwin-agent-presentation` version only. It
 requires no data, route, financial, original Agent, Player or provider rollback.
+
+## Published result
+
+Version `4715b6e4-8d99-4902-8680-4f3c519cd29d` is Ready at 100%.
+The published entry reads back exactly as the reviewed candidate. The served
+public program remains byte-identical. The existing signed-in Agent opens its
+seven-row Agent list, ETB Balance menu, approved History entries and ten-row
+24-hour User Transactions report without an application console error observed.
+All 26 focused tests, nine disposable-SQLite checks and three frontend builds
+passed. See the adjacent publication JSON for the verification limits.

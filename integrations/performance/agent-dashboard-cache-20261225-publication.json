@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-25",
+  "timezone": "Africa/Addis_Ababa",
+  "scope": "Existing Agent public dashboard program cache only",
+  "url": "https://agentsystem.superwinn.net/",
+  "source_commit": "6e5a1f4f6a526dfebb94224e35ed434688bb8d0b",
+  "deployment": {
+    "worker": "superwin-agent-presentation",
+    "entry": "round-control/entry.mjs",
+    "previous_active_prefix": "635db06f",
+    "active_version": "4715b6e4-8d99-4902-8680-4f3c519cd29d",
+    "state": "Ready",
+    "traffic_percent": 100,
+    "published_at": "2026-12-25T01:27:49+03:00",
+    "entry_before_sha256": "2a3daa3dfe231e7215937a26885b7bf92fbaaf7098b961c534673a1bde2481e6",
+    "entry_after_sha256": "ec59cc73a99e7a6c14a40756575aa159948f0f9918c5799a4de65d2f14f78188",
+    "entry_readback_matches_candidate": true,
+    "other_module_edits_performed": false,
+    "configuration_edits_performed": false,
+    "bindings_before_and_after": ["AGENT_ORIGIN", "OWNER_CHECK", "STUDIO_GAMES", "ROUND_DB"],
+    "route_count_before_and_after": 4
+  },
+  "program": {
+    "path": "/assets/agent-reference-v2134.js?workspace=superwin-owner-20261218-r1",
+    "bytes_before_and_after": 1276221,
+    "sha256_before_and_after": "8a18a444c285e2c1c60913b73ec3b3753152995561c642d5773abacdcefc0f92",
+    "browser_content_readback_identical": true,
+    "cache_lifetime_seconds": 60,
+    "production_hit_rate_measured": false,
+    "production_latency_measured": false
+  },
+  "checks": {
+    "focused_isolated_tests": {"passed": 26, "failed": 0},
+    "legacy_disposable_sqlite_tests": {"passed": 9, "failed": 0},
+    "frontend_builds_passed": ["player", "agent", "admin"],
+    "editor_validation": "No problems",
+    "live_existing_agent_session_retained": true,
+    "live_agents_rendered_rows": 7,
+    "live_balance_menu": "Canonical ETB balance, credit and credit line rendered",
+    "live_deposit_history": "Existing approved entries and pagination rendered",
+    "live_user_transactions": "Current 24-hour view, ten rows, no alert rendered",
+    "live_application_console_errors_observed": 0,
+    "browser_extension_errors_excluded": true
+  },
+  "preservation": {
+    "production_accounts_created_or_modified": 0,
+    "production_financial_submissions": 0,
+    "production_database_mutations": 0,
+    "railway_deployments": 0,
+    "original_agent_worker_deployments": 0,
+    "player_worker_deployments": 0,
+    "provider_worker_deployments": 0,
+    "private_owner_requests_pass_through": true,
+    "inactive_original_agent_owner_planning_version_activated": false
+  },
+  "limits": [
+    "Cache behavior and origin-work avoidance are covered by isolated tests; production HIT headers and field latency were not readable through the available browser inspection API.",
+    "Terminal urllib reads receive Cloudflare 1010 and are not production speed evidence.",
+    "No authenticated Owner inspection or production financial submission was performed.",
+    "The application program size is unchanged; this release adds bounded reuse rather than a new UI or data contract."
+  ]
+}
