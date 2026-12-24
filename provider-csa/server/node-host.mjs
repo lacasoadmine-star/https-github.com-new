@@ -105,8 +105,8 @@ const resolveAffinity=createCallbackAffinity({pool:sessionScopePool,accountId:pr
 const playActions=['create','open','heartbeat','end'];
 const playTiming=createWalletCallbackTiming({kinds:playActions,event:'csa_play_action_timing'});
 const playRejected={create:0,open:0,heartbeat:0,end:0};
-const launchQueue=createFairBalanceQueue({concurrency:12,maxPending:12000,maxWaitMs:4500,maxPendingPerPlayer:4});
-const activeQueue=createFairBalanceQueue({concurrency:8,maxPending:6000,maxWaitMs:1800,maxPendingPerPlayer:4});
+const launchQueue=createFairBalanceQueue({concurrency:12,maxPending:12000,maxWaitMs:0,maxPendingPerPlayer:4});
+const activeQueue=createFairBalanceQueue({concurrency:8,maxPending:6000,maxWaitMs:0,maxPendingPerPlayer:4});
 const admit=createPlaySessionAdmission({
  launch:{pool:playLaunchPool,queue:launchQueue},active:{pool:playActivePool,queue:activeQueue},
  connectionString:process.env.DATABASE_URL,observe:playTiming.observe,
