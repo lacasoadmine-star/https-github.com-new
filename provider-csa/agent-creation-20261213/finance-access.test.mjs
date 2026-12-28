@@ -14,7 +14,7 @@ test('delegated agent finance on disposable PostgreSQL',async t=>{
  CREATE TABLE wallets(id text PRIMARY KEY,balance bigint NOT NULL);
  CREATE TABLE audit(id bigserial PRIMARY KEY,actor text,event text,target text,details jsonb);
  CREATE TABLE account_limits(user_id text PRIMARY KEY,max_balance bigint,max_deposit bigint);
- CREATE TABLE credit_facilities(user_id text PRIMARY KEY,funder_id text,capacity bigint,outstanding bigint);
+ CREATE TABLE credit_facilities(user_id text PRIMARY KEY,funder_id text,wallet_id text NOT NULL REFERENCES wallets(id),capacity bigint,outstanding bigint DEFAULT 0);
  CREATE TABLE transfers(id text PRIMARY KEY,sender text,recipient text,amount bigint,kind text,actor text,notes text,created_at timestamptz DEFAULT now());
  CREATE TABLE ledger(transfer_id text,wallet_id text,delta bigint);
  CREATE TABLE commission_items(source_id text);`);
@@ -81,6 +81,25 @@ test('delegated agent finance on disposable PostgreSQL',async t=>{
   assert.equal(await balance('super_agent'),10170);
   assert.equal((await pool.query('SELECT sum(delta) net FROM sw_rebuild.ledger')).rows[0].net,'0');
   assert.equal((await pool.query('SELECT count(*) FROM sw_rebuild.ledger')).rows[0].count,'10');
+ });
+ await t.test('a confirmed tier change immediately removes global scope without changing sessions or existing children',async()=>{
+  await pool.query("UPDATE sw_rebuild.users SET parent_id='super_admin' WHERE id='sub_agent'");
+  await pool.query(`INSERT INTO sw_rebuild.audit(actor,event,target,details) VALUES('owner','owner_access_change','super_admin','{"action":"tier","value":"master_agent"}')`);
+  assert.equal((await call({action:'directory'})).status,403);
+  assert.equal((await call(body('deposit','master_agent',{amount:'100'}))).status,403);
+  assert.equal((await pool.query("SELECT parent_id FROM sw_rebuild.users WHERE id='sub_agent'")).rows[0].parent_id,'super_admin');
+  assert.equal((await pool.query('SELECT count(*) FROM sw_rebuild.sessions')).rows[0].count,'9');
+ });
+ await t.test('a failed ledger write rolls back both balances and the transfer',async()=>{
+  const before=await balance('owner'),other=await balance('master_agent');
+  await pool.query(`CREATE FUNCTION sw_rebuild.fail_ledger() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'fixture'; END $$;
+   CREATE TRIGGER fail_ledger BEFORE INSERT ON sw_rebuild.ledger FOR EACH ROW EXECUTE FUNCTION sw_rebuild.fail_ledger()`);
+  const b=body('deposit','master_agent',{amount:'100'});
+  const res=await handle(new Request('https://fixture/api/agent-creation',{method:'POST',headers:{origin:'https://agent.superwinn.net',cookie:'sw_session='+'1'.repeat(64),'content-type':'application/json'},body:JSON.stringify(b)}));
+  assert.equal(res.status,503);assert.equal(await balance('owner'),before);assert.equal(await balance('master_agent'),other);
+  assert.equal((await pool.query('SELECT count(*) FROM sw_rebuild.transfers')).rows[0].count,'7');
+  await pool.query('DROP TRIGGER fail_ledger ON sw_rebuild.ledger');
+  assert.equal((await call(b,'owner')).status,200);
  });
  }finally{await db.close();}
 });
