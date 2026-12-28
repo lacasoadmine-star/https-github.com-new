@@ -17,7 +17,7 @@ COPY credit-recovery.mjs posted-debit.mjs callback-scope.mjs winner-index.mjs ./
 COPY --chmod=0644 play-session-scope.mjs ./
 COPY wallet-lock-admission.mjs ./
 COPY owner-accounts.mjs owner-management.mjs owner-reports.mjs ./
-COPY agent-creation.mjs agent-access.mjs ./
+COPY agent-creation.mjs agent-registration.mjs agent-access.mjs agent-finance-access.mjs ./
 COPY management-finance.mjs ./
 COPY provider-postings.mjs daily-provider.mjs win-time.mjs win-rounds.mjs ./
 COPY owner-operations.mjs self-deposit.mjs control-center.mjs owner-plan.mjs wallet-activity.mjs promotion-control.mjs native-mobile-money-plan.mjs ./

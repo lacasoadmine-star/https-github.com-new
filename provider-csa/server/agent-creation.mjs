@@ -7,17 +7,26 @@ import {readBody} from './contract.mjs';
 export const AGENT_CREATION_PATH='/api/agent-creation';
 const derive=promisify(pbkdf2),hash=s=>createHash('sha256').update(s).digest('hex');
 const origins=new Set(['https://agentsystem.superwinn.net','https://agent.superwinn.net','https://superwin-agent.apdiy61.workers.dev']);
-import {levels,allowedAgentTiers,tierSql,grantSql,agentAction,checkKeys,checkKey} from './agent-access.mjs';
-export {allowedAgentTiers};
+const tiers=['master_agent','super_agent','agent','sub_agent'];
 const fail=(code,status=400)=>{throw Object.assign(Error(code),{code,status});};
 const json=(value,status=200)=>Response.json(value,{status,headers:{'cache-control':'private, no-store','x-content-type-options':'nosniff'}});
+const tierSql=`coalesce((SELECT a.details->>'value' FROM sw_rebuild.audit a WHERE a.target=u.id AND a.event='owner_access_change' AND a.details->>'action'='tier' ORDER BY a.id DESC LIMIT 1),to_jsonb(u)->>'tier',to_jsonb(u)->>'agent_tier','agent')`;
+
+export function allowedAgentTiers(actor){
+ if(actor?.status!=='active')return [];
+ if(actor.role==='owner')return [...tiers];
+ if(actor.role!=='agent')return [];
+ const index=tiers.indexOf(actor.tier);
+ return index<0?[]:tiers.slice(index+1);
+}
+
 function creationInput(body){
  const keys=['request_id','username','name','password','tier','currency','phone','country','address'];
- checkKeys(body,keys);
- checkKey(body.request_id);
+ if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!keys.includes(k)))fail('INVALID_AGENT_REQUEST');
+ if(typeof body.request_id!=='string'||! /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(body.request_id))fail('INVALID_REQUEST_ID');
  if(typeof body.username!=='string'||! /^[a-zA-Z0-9_.-]{3,40}$/.test(body.username.trim()))fail('INVALID_AGENT_USERNAME');
  if(typeof body.password!=='string'||body.password.length<12||body.password.length>128||body.password.includes('\0'))fail('PASSWORD_MUST_BE_12_TO_128_CHARACTERS');
- if(body.currency!=='ETB'||![...levels,'super_admin'].includes(body.tier))fail('INVALID_AGENT_TYPE');
+ if(body.currency!=='ETB'||!tiers.includes(body.tier))fail('INVALID_AGENT_TYPE');
  for(const[key,max]of Object.entries({name:80,phone:30,country:50,address:400}))if(body[key]!==undefined&&(typeof body[key]!=='string'||body[key].includes('\0')||body[key].trim().length>max))fail('INVALID_AGENT_DETAILS');
  if(!body.name?.trim())fail('AGENT_NAME_REQUIRED');
  return {...body,request_id:body.request_id.toLowerCase(),username:body.username.trim().toLowerCase(),name:body.name.trim(),phone:body.phone?.trim()||'',country:body.country?.trim()||'',address:body.address?.trim()||''};
@@ -38,22 +47,16 @@ export function createAgentCreation({pool,env=process.env,now=Date.now,onError=(
    let body;
    if(write){
     if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))fail('JSON_REQUIRED',415);
-    try{body=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(await readBody(request,4096)));if(!body?.action)body=creationInput(body);}catch(e){if(e.status)throw e;fail('INVALID_AGENT_REQUEST');}
+    try{body=creationInput(JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(await readBody(request,4096))));}catch(e){if(e.status)throw e;fail('INVALID_AGENT_REQUEST');}
     if(!env.CSA_SECRET)fail('AGENT_CREATION_UNAVAILABLE',503);
    }
    c=await pool.connect();
    await c.query(write?'BEGIN':'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
    await c.query("SET LOCAL search_path=pg_catalog,sw_rebuild,public; SET LOCAL statement_timeout='4000ms'; SET LOCAL lock_timeout='1500ms'");
-   const auth=await c.query(`SELECT u.id,u.public_id::text,u.username,u.role,u.status FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id WHERE s.token=ANY($1::text[]) AND s.expires>$2${write?' FOR SHARE OF s,u':''}`,[[token,hash(token)],now()]);
+   const auth=await c.query(`SELECT u.id,u.public_id::text,u.username,u.role,u.status,${tierSql} tier FROM sw_rebuild.sessions s JOIN sw_rebuild.users u ON u.id=s.user_id WHERE s.token=ANY($1::text[]) AND s.expires>$2${write?' FOR SHARE OF s,u':''}`,[[token,hash(token)],now()]);
    if(auth.rowCount!==1)fail('LOGIN_REQUIRED',401);
    const actor=auth.rows[0];
    if(actor.status!=='active'||!['owner','agent','cashier'].includes(actor.role))fail('AGENT_ACCESS_REQUIRED',403);
-   // Read permissions after locking the account so a completed revocation wins.
-   if(actor.role==='agent')Object.assign(actor,(await c.query(`SELECT ${tierSql} tier,${grantSql} AS grant FROM sw_rebuild.users u WHERE u.id=$1`,[actor.id])).rows[0]);
-   if(write&&body.action){
-    const result=await agentAction(c,actor,body);
-    await c.query('COMMIT');return json(result);
-   }
    const allowed=allowedAgentTiers(actor);
    if(!write){
     const columns=(await c.query("SELECT column_name,column_default,is_identity FROM information_schema.columns WHERE table_schema='sw_rebuild' AND table_name='users'")).rows;
@@ -61,7 +64,7 @@ export function createAgentCreation({pool,env=process.env,now=Date.now,onError=(
     const ready=['id','public_id','username','name','role','status','password','salt','parent_id','email','phone','country','address'].every(k=>fields.has(k))&&Boolean(identifier?.column_default||identifier?.is_identity==='YES');
     const rows=await c.query(`WITH RECURSIVE tree AS(SELECT id,ARRAY[id] path FROM sw_rebuild.users WHERE id=$1 UNION ALL SELECT u.id,t.path||u.id FROM sw_rebuild.users u JOIN tree t ON u.parent_id=t.id WHERE cardinality(t.path)<32 AND NOT u.id=ANY(t.path)) SELECT u.id,${tierSql} tier FROM sw_rebuild.users u WHERE u.role='agent' AND ($2::boolean OR u.id IN(SELECT id FROM tree)) ORDER BY u.public_id LIMIT 1000`,[actor.id,actor.role==='owner']);
     await c.query('COMMIT');
-    return json({actor:{id:actor.id,public_id:actor.public_id,username:actor.username,tier:actor.role==='owner'?'owner':actor.tier},registration_controls:actor.role==='owner',currency:'ETB',can_create_agents:ready&&allowed.length>0,allowed_tiers:ready?allowed:[],creation_available:ready,agent_tiers:rows.rows});
+    return json({actor:{id:actor.id,public_id:actor.public_id,username:actor.username,tier:actor.role==='owner'?'owner':actor.tier},currency:'ETB',can_create_agents:ready&&allowed.length>0,allowed_tiers:ready?allowed:[],creation_available:ready,agent_tiers:rows.rows});
    }
    if(!allowed.includes(body.tier))fail('AGENT_HIERARCHY_FORBIDDEN',403);
    // One actor/key, one original receipt, including ambiguous network retries.

@@ -54,7 +54,8 @@ export async function checkAgentAccess(pool){
   FROM sw_rebuild.users u WHERE u.role='agent' AND u.status='active'`);
  const approved=rows.filter(r=>existing.has(identity(r)));
  for(const row of approved)Object.assign(row,(await pool.query(`SELECT ${tierSql} tier,${grantSql} AS grant FROM sw_rebuild.users u WHERE u.public_id=$1`,[row.public_id])).rows[0]);
- const kinds=await pool.query("SELECT DISTINCT kind FROM sw_rebuild.transfers WHERE (sender LIKE 'credit-line:%' OR recipient LIKE 'credit-line:%') AND kind LIKE 'credit%' LIMIT 10");
+ const kinds=await pool.query(`SELECT DISTINCT kind FROM (SELECT kind FROM sw_rebuild.transfers
+  WHERE sender LIKE 'credit-line:%' OR recipient LIKE 'credit-line:%' LIMIT 100) movements WHERE kind LIKE 'credit%' LIMIT 10`).catch(()=>({rows:[]}));
  const schema=await pool.query(`SELECT table_name,column_name,is_nullable,column_default IS NOT NULL AS has_default
   FROM information_schema.columns WHERE table_schema='sw_rebuild' AND table_name IN('credit_facilities','account_limits')`);
  console.info('registration_readiness',JSON.stringify({creditKinds:kinds.rows.map(r=>r.kind),matched:approved.length,enabled:approved.filter(r=>allowedAgentTiers(r).length).length,

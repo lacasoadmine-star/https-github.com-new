@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash,randomUUID,pbkdf2Sync} from 'node:crypto';
-import {createAgentCreation,allowedAgentTiers} from '../server/agent-creation.mjs';
+import {createAgentRegistration as createAgentCreation,allowedAgentTiers} from '../server/agent-registration.mjs';
 import {isolatedDatabase} from '../core-owner-spin-20261210/local-db.mjs';
 
 test('canonical PostgreSQL subordinate Agent creation, access, idempotency and preservation',async t=>{
