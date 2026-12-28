@@ -35,12 +35,38 @@ test('canonical PostgreSQL subordinate Agent creation, access, idempotency and p
  }
  try{
   await t.test('server capabilities preserve Owner and exact lower-tier boundaries',async()=>{
-   const expected={owner:['master_agent','super_agent','agent','sub_agent'],master_agent:['super_agent','agent','sub_agent'],super_agent:['agent','sub_agent'],agent:['sub_agent'],sub_agent:[],cashier:[]};
+   const expected={owner:['master_agent','super_agent','agent','sub_agent','super_admin'],master_agent:[],super_agent:[],agent:[],sub_agent:[],cashier:[]};
    for(const[actor,allowed]of Object.entries(expected)){const response=await call(actor);assert.equal(response.status,200);assert.deepEqual(response.data.allowed_tiers,allowed);assert.equal(response.data.can_create_agents,allowed.length>0);assert.equal(response.data.creation_available,true);}
    assert.deepEqual(allowedAgentTiers({role:'agent',status:'active',tier:'owner'}),[]);
    assert.deepEqual(allowedAgentTiers({role:'owner',status:'blocked'}),[]);
    assert(!(await call('master_agent')).data.agent_tiers.some(a=>a.id==='foreign'));
    assert.deepEqual(await original(),baseline);
+  });
+  await t.test('only Owner delegates, a grant can be revoked and a stale retry cannot re-enable it',async()=>{
+   for(const actor of ['master_agent','super_agent','agent']){
+    const row=(await pool.query('SELECT public_id::text,username FROM sw_rebuild.users WHERE id=$1',[actor])).rows[0];
+    const grant={action:'registration',...row,allowed:true,request_id:randomUUID()};
+    assert.equal((await call(actor,body('sub_agent'))).status,403);
+    assert.equal((await call(actor,grant)).status,403);
+    assert.equal((await call('owner',{...grant,username:'wrong'})).status,409);
+    assert.equal((await call('owner',grant)).status,200);
+    assert.equal((await call(actor)).data.can_create_agents,true);
+    assert.equal((await call('owner',{...grant,allowed:false,request_id:randomUUID()})).status,200);
+    assert.equal((await call('owner',grant)).data.replayed,true);
+    assert.equal((await call(actor,body('sub_agent'))).status,403);
+    assert.equal((await call('owner',{...grant,request_id:randomUUID()})).status,200);
+   }
+  });
+  await t.test('only Owner creates a Super Admin, who can register all lower tiers but cannot delegate',async()=>{
+   const admin=await call('owner',body('super_admin'));
+   assert.equal(admin.status,201);
+   tokens.admin='b'.repeat(64);
+   await pool.query('INSERT INTO sw_rebuild.sessions VALUES($1,$2,$3)',[hash(tokens.admin),admin.data.account.id,Date.now()+3600000]);
+   assert.deepEqual((await call('admin')).data.allowed_tiers,['master_agent','super_agent','agent','sub_agent']);
+   assert.equal((await call('admin',body('master_agent'))).status,201);
+   for(const actor of ['admin','master_agent','super_agent','agent'])assert.equal((await call(actor,body('super_admin'))).status,403);
+   assert.equal((await call('admin',{action:'registration'})).status,403);
+   await pool.query('DELETE FROM sw_rebuild.sessions WHERE user_id=$1',[admin.data.account.id]);
   });
   await t.test('each authorized tier creates a real zero-balance child with original native password derivation',async()=>{
    for(const[actor,tier]of[['owner','master_agent'],['master_agent','super_agent'],['super_agent','agent'],['agent','sub_agent']]){
