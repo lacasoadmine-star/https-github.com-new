@@ -1,3 +1,4 @@
+import {settlementWakeups} from './settlement-wakeup.mjs';
 import {createCallbackQueue} from './callback-queue.mjs';
 import {createHmac,randomUUID,randomBytes,hkdfSync,createCipheriv,createDecipheriv} from 'node:crypto';
 import {CALLBACK_PATH,validateMessage,verifySignature,fingerprint,safeBalance,response} from './contract.mjs';
@@ -150,7 +151,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  const key=hkdfSync('sha256',Buffer.from(secret),Buffer.from(account),'sw/credit-inbox/v1',32);
  const tag=(m,g,at)=>Buffer.from(JSON.stringify([account,m.transaction_id,fingerprint(m),g.play_session_id,g.user_id,at]));
  const pending={status:'PENDING'},failed={status:'FAILED'},unknown={status:'UNVERIFIED'};
- const resident=new Map(),debits=new Map(),watching=new Map();
+ const resident=new Map(),debits=new Map(),watching=new Map(),settled=settlementWakeups();
  const roundKey=m=>JSON.stringify([m.player_id,m.currency,m.game_id,m.round_id]);
  // A signed win can overlap a stake waiting for the player's wallet lock.
  // This is only a scheduling hint. The committed debit and its grant are
@@ -268,7 +269,10 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
   const task=run(job,initial).catch(err=>{warn(err);return pending;});
   const ref={task,fp:job.fingerprint,grant:job.play_session_id};
   resident.set(job.transaction_id,ref);
-  task.finally(()=>{if(resident.get(job.transaction_id)===ref)resident.delete(job.transaction_id);});
+  task.then(result=>{
+   if(resident.get(job.transaction_id)===ref)resident.delete(job.transaction_id);
+   if(result!==pending)settled.notify(job.transaction_id);
+  });
   return task;
  }
  let draining=false,stopping=false;
@@ -368,7 +372,9 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
   const work=(async()=>{
    let until=at+hour,delay=100;
    while(!stopping&&now()<until){
-    await new Promise(resolve=>setTimeout(resolve,Math.min(delay,Math.max(0,until-now()))));
+    // A local completion can wake the existing durable proof check early.
+    // Keep the original bounded poll for workers on other replicas.
+    await settled.wait(m.transaction_id,Math.min(delay,Math.max(0,until-now())));
     if(stopping)break;
     delay=Math.min(2000,delay*2);
     try{
@@ -423,7 +429,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  }
  const timer=automatic?setInterval(drain,1000).unref():null;
  const monitor=automatic?setInterval(stats,30000).unref():null;
- return {accept,trackDebit,drain,stats,async close(){stopping=true;clearInterval(timer);clearInterval(monitor);await Promise.allSettled([...resident.values()].map(v=>v.task));}};
+ return {accept,trackDebit,drain,stats,async close(){stopping=true;settled.close();clearInterval(timer);clearInterval(monitor);await Promise.allSettled([...resident.values()].map(v=>v.task));}};
 }
 
 // Read-only snapshot on a separate connection. Counts are account-wide

@@ -15,9 +15,9 @@ export function createWalletWakeups(){
  return {
   busy(ids){return ids.filter(id=>owners.has(id));},
   acquired(ids){for(const id of ids)owners.set(id,ids);},
-  wait(missing,ms){
+  wait(missing,ms,required=missing){
    return new Promise(resolve=>{
-    const entry={missing,wake(){
+    const entry={missing,required,wake(){
      if(!waiting.delete(entry))return;
      clearTimeout(timer);
      resolve();
@@ -29,7 +29,12 @@ export function createWalletWakeups(){
   released(ids){
    for(const id of ids)if(owners.get(id)===ids)owners.delete(id);
    for(const entry of waiting){
-    if(entry.missing.some(id=>ids.includes(id))){entry.wake();break;}
+    // A waiter still blocked by another local row cannot use this turn.
+    // Remember that other row so its release wakes the waiter as well.
+    if(!entry.missing.some(id=>ids.includes(id)))continue;
+    const busy=entry.required.filter(id=>owners.has(id));
+    if(busy.length){entry.missing=busy;continue;}
+    entry.wake();break;
    }
   },
  };
@@ -82,7 +87,7 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
   if(hints){
    let busy=hints.busy(ids);
    while(busy.length&&now()<deadline){
-    await hints.wait(busy,Math.max(1,Math.min(120,deadline-now())));
+    await hints.wait(busy,Math.max(1,Math.min(120,deadline-now())),ids);
     busy=hints.busy(ids);
    } // wake immediately on local release
   }
@@ -122,7 +127,7 @@ export async function acquireWalletRows(client,nativeQuery,statement,args,{
   const delay=Math.min(retryDelay-stagger,remaining);
   if(wakeups){
    const missing=ids.filter(id=>!result.rows.some(row=>row.id===id));
-   await wakeups.wait(missing,delay);
+   await wakeups.wait(missing,delay,ids);
   }else await sleep(delay);
   retryDelay=Math.min(24,retryDelay+4);
  }
