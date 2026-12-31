@@ -15,7 +15,7 @@ COPY --chmod=0644 wallet-callback-timing.mjs ./
 COPY cash-audit.mjs credit-context.mjs credit-inbox.mjs settlement-wakeup.mjs official-contract.mjs ./
 COPY credit-recovery.mjs posted-debit.mjs callback-scope.mjs winner-index.mjs ./
 COPY --chmod=0644 play-session-scope.mjs ./
-COPY wallet-lock-admission.mjs ./
+COPY daily-awards.mjs daily-pool.mjs daily-race.mjs wallet-lock-admission.mjs ./
 COPY owner-accounts.mjs owner-management.mjs owner-reports.mjs ./
 COPY agent-creation.mjs agent-registration.mjs agent-access.mjs agent-finance-access.mjs ./
 COPY management-finance.mjs ./

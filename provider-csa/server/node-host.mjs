@@ -11,6 +11,8 @@ import pg from 'pg';
 import {createSchemaDiagnostic} from './schema-diagnostic.mjs';
 import {createOperatorInspection} from './operator-inspect.mjs';
 import {preparePaidRounds} from './winner-index.mjs';
+import {runAwards} from './daily-awards.mjs';
+import {dailyRace,startDailyRace} from './daily-race.mjs';
 import {createWinnersReader} from './winners.mjs';
 import {createOwnerFunding} from './owner-funding.mjs';
 import {auditPlaySchema} from './play-schema-audit.mjs';
@@ -53,6 +55,16 @@ const winnersPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,c
  options:'-c default_transaction_read_only=on -c statement_timeout=15000ms -c lock_timeout=750ms -c work_mem=48MB -c max_parallel_workers_per_gather=0 -c jit=off -c join_collapse_limit=1'});
 winnersPool.on('error',()=>console.warn('sw_day_readonly_idle'));
 const winners=createWinnersReader({pool:winnersPool});
+const withReceipts=process.env.SW_DAILY_RACE==='reserve';
+const awardPool=withReceipts?new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,
+ application_name:'sw_race_bonus',connectionTimeoutMillis:1500}):null;
+awardPool?.on('error',()=>console.warn('race_bonus_idle'));
+const racePool=(withReceipts||process.env.SW_DAILY_RACE==='preview')?new pg.Pool({
+ connectionString:process.env.DATABASE_URL,max:1,connectionTimeoutMillis:1500,
+ application_name:'sw_race_readonly',options:'-c default_transaction_read_only=on -c statement_timeout=4500ms -c lock_timeout=150ms -c max_parallel_workers_per_gather=0 -c jit=off'
+}):null;
+racePool?.on('error',()=>console.warn('race_reader_idle'));
+const race=racePool?dailyRace({pool:racePool,withReceipts,account:process.env.CSA_KEY_ID}):null;
 const fundingPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:3,connectionTimeoutMillis:2000,idleTimeoutMillis:1000});
 const reportPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:2000,idleTimeoutMillis:15000,
  application_name:'sw_agent_reports',options:'-c default_transaction_read_only=on -c jit=off -c max_parallel_workers_per_gather=0'});
@@ -149,6 +161,7 @@ const callbacks=withBalanceSnapshots({async fetch(request){
  if(path===CALLBACK_PATH)return app.fetch(request);
  if(mixedSessions(request))return Response.json({error:'LOGIN_REQUIRED'},{status:401,headers:{'cache-control':'private, no-store'}});
  if(path==='/api/csa/play-session')return playSession(request);
+ if(race&&path==='/api/csa/daily-race')return race.handle(request);
  return await walletActivity(request)||await managementFinance(request)||await promotionControl(request)||await selfDeposits(request)||await controlCenter(request)||await agentCreation(request)||await ownerManagement(request)||await ownerAccounts(request)||await ownerFunding(request)||await winners(request)||await operatorInspection(request)||await diagnostic(request)||app.fetch(request);
 }},{renewStake:createStakeRenewal(stakeLeasePool,process.env.CSA_KEY_ID),pool:balancePool,diagnose,queue,movementPool,movementQueue,walletLockAdmission:true,observeTiming:observeCallback,resolveAffinity,retiredPool,retiredQueue,onRetired:type=>{retiredCounts[type]++;},onMovementJoined:()=>{joinedMovements++;},recoverCredit});
 const inboxPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:8,min:2,connectionTimeoutMillis:1400,idleTimeoutMillis:30000,
@@ -174,6 +187,7 @@ setTimeout(()=>void auditCash(operationsPool,process.env.CSA_KEY_ID),37000).unre
 server.listen({port:Number(process.env.PORT||3000),host:'0.0.0.0',backlog:8192});
 const winTimePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,application_name:'sw_win_time',connectionTimeoutMillis:2500,idleTimeoutMillis:30000});
 winTimePool.on('error',()=>console.warn('sw_win_time_idle'));
+const stopRace=race?startDailyRace(race,{processAwards:awardPool?report=>runAwards(awardPool,process.env.CSA_KEY_ID,report):null}):null;
 const stopWinTime=startWinTime(winTimePool,process.env.CSA_KEY_ID);
 const cashbackAudit=setTimeout(async()=>{
  const evidence=await readCashbackReadiness(fundingPool);
@@ -191,10 +205,12 @@ setTimeout(()=>void checkReports(operationsPool,process.env),15000).unref();
 void prepareMultiGameIndex(createPool);
 setTimeout(()=>void preparePaidRounds(createPool),3000).unref();
 setTimeout(()=>void auditRoundScope(createPool,process.env.CSA_KEY_ID),22000).unref();
-process.on('SIGTERM',()=>{stopWinTime();clearInterval(timingTimer);server.close(()=>{
+process.on('SIGTERM',()=>{stopRace?.();stopWinTime();clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();proofTiming.flush();playTiming.flush();
  void creditInbox.close().finally(()=>inboxPool.end());
  for(const pool of [winnersPool,operationsPool,reportPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,stakeLeasePool,...playPools])void pool.end();
+ void awardPool?.end();
+ void racePool?.end();
  void paymentPool.end();
  void closeWalletPool();
 });server.closeIdleConnections();});

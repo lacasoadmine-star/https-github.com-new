@@ -1,5 +1,6 @@
 import {ownerPlanRequest} from './owner-plan.mjs';
 import {providerPostings,mixedSessions} from './provider-postings.mjs';
+import {raceControl} from './daily-awards.mjs';
 import {winTimeRequest} from './win-time.mjs';
 import {dailyCashback,readOperations,writeOperation,sendPost} from './owner-operations.mjs';
 import {createHash,randomUUID} from 'node:crypto';
@@ -42,6 +43,12 @@ export function createControlCenter({pool,reportPool=pool,operationsPool,env=pro
    await c.query("SET LOCAL jit=off");
    const result={owner:actor.id,currency:'ETB',...await lossCoverage(c,env.CSA_KEY_ID)};
    await c.query("COMMIT");return json(result);
+  }
+  if(url.searchParams.get('section')==='daily-race'){
+   if(url.searchParams.size!==1)fail('INVALID_FILTER');
+   if(env.SW_DAILY_RACE!=='reserve')fail('RACE_NOT_CONFIGURED',503);
+   const result=await raceControl(c,actor,env.CSA_KEY_ID,body,now());
+   await c.query('COMMIT');return json(result);
   }
   if(url.searchParams.get('section')==='win-time'){
    if(url.searchParams.size!==1)fail('INVALID_FILTER');
