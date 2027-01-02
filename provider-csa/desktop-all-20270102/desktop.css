@@ -1,0 +1,21 @@
+/* Only the container of the official frame. The public catalogue retains
+   its device-width viewport. Pinch zoom and studio controls remain native. */
+main { overflow: hidden; container-type: size }
+main > iframe:not(:fullscreen) {
+  max-height: 75vw;
+  transform-origin: center;
+  place-self: center;
+}
+@supports (width: 1cqw) and (transform: scale(tan(atan2(1px, 2px)))) {
+  main > iframe:not(:fullscreen) { max-height: 75cqw }
+  /* The content box already excludes device cutouts. Use a landscape
+     viewport and scale the entire frame uniformly, without reloading it. */
+  @container (width < 1024px) or (height < 576px) {
+    main > iframe:not(:fullscreen) {
+      width: 1024px;
+      height: clamp(576px, calc(1024px * tan(atan2(100cqh, 100cqw))), 768px);
+      max-height: none;
+      transform: scale(min(1, tan(atan2(100cqw, 1024px)), tan(atan2(100cqh, 576px))));
+    }
+  }
+}
