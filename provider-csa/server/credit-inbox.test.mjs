@@ -128,5 +128,26 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    assert.equal((await send(credit)).status,'OK');
    assert.equal((await pool.query("SELECT count(*)::int AS n FROM sw_csa.transactions WHERE transaction_id='slow-credit'")).rows[0].n,1);
   });
+  await t.test('credit first with 800ms delayed debit wakes on commit and never double posts',async()=>{
+   const award={transaction_id:'credit-first',round_id:'out-of-order',amount:71};
+   const replies=[send(award),send(award),send(award)];
+   await new Promise(resolve=>setTimeout(resolve,800));
+   assert.equal((await pool.query("SELECT count(*)::int AS n FROM sw_csa.credit_jobs_v1 WHERE transaction_id='credit-first'")).rows[0].n,0);
+   const before=Number((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='player'")).rows[0].balance);
+   const stake=await send({type:'debit',transaction_id:'late-stake',round_id:award.round_id,amount:20});
+   assert.equal(stake.status,'OK');
+   for(const r of await Promise.all(replies))assert.deepEqual(r,{status:'OK',balance:before+51});
+   assert.equal((await pool.query("SELECT count(*)::int AS n FROM sw_csa.transactions WHERE transaction_id='credit-first'")).rows[0].n,1);
+   assert.equal((await pool.query("SELECT sum(delta)::int AS n FROM sw_rebuild.ledger")).rows[0].n,0);
+  });
+  await t.test('late debit on another replica requires a matching non-reversed receipt',async()=>{
+   const award={transaction_id:'remote-win',round_id:'remote-round',amount:81};
+   const result=send(award);
+   await new Promise(resolve=>setTimeout(resolve,1170));
+   await store.apply({...message,round_id:award.round_id,type:'debit',transaction_id:'remote-bet',amount:20});
+   assert.equal((await result).status,'OK');
+   assert.equal((await send(award)).status,'OK');
+   assert.equal((await pool.query("SELECT count(*)::int AS n FROM sw_csa.transactions WHERE transaction_id='remote-win'")).rows[0].n,1);
+  });
  }finally{await inbox?.close();await pool.end();await writes.end();await root.query('DROP DATABASE '+db);await root.end();}
 });

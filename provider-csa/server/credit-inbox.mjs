@@ -160,6 +160,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  const tag=(m,g,at)=>Buffer.from(JSON.stringify([account,m.transaction_id,fingerprint(m),g.play_session_id,g.user_id,at]));
  const pending={status:'PENDING'},failed={status:'FAILED'},unknown={status:'UNVERIFIED'};
  const resident=new Map(),debits=new Map(),watching=new Map(),settled=settlementWakeups();
+ const incoming=settlementWakeups();
  const roundKey=m=>JSON.stringify([m.player_id,m.currency,m.game_id,m.round_id]);
  // A signed win can overlap a stake waiting for the player's wallet lock.
  // This is only a scheduling hint. The committed debit and its grant are
@@ -170,7 +171,11 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
   let jobs=debits.get(key);
   if(!jobs){jobs=new Set();debits.set(key,jobs);}
   jobs.add(work);
-  const clear=()=>{jobs.delete(work);if(!jobs.size)debits.delete(key);};
+  const clear=()=>{
+   jobs.delete(work);
+   if(!jobs.size)debits.delete(key);
+   incoming.notify(key);
+  };
   work.then(clear,clear);
  }
  let totals={};
@@ -354,21 +359,35 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
    else if(first.rowCount===1&&first.rows[0].recorded===false&&
            (!m.claim||first.rows[0].play_session_id===m.claim))g=first.rows[0];
    // An in-flight debit on another replica is invisible to the local map.
-   // Release the checkout before one bounded reread. Never infer a grant.
+   // Release the checkout between bounded reads. Never infer a grant.
    if(!g&&!stakes&&!standaloneAward(m.reason)){
-    const until=performance.now()+100;
-    await new Promise(resolve=>setTimeout(resolve,20));
+    const started=performance.now(),until=started+100;
+    await incoming.wait(roundKey(m),20);
     g=await binding(m);
     if(!g){
-     await new Promise(resolve=>setTimeout(resolve,Math.max(0,until-performance.now())));
+     await incoming.wait(roundKey(m),Math.max(0,until-performance.now()));
      g=await binding(m);
     }
     // A committed debit on another replica can become visible after 100 ms.
     // Do not hold a database checkout while waiting. The same exact signed
     // player, game and paid round, without a reversal, are still mandatory.
     if(!g&&first?.rowCount===0){
-     await new Promise(resolve=>setTimeout(resolve,350));
+     await incoming.wait(roundKey(m),Math.max(0,started+450-performance.now()));
      g=await binding(m);
+     // During bursts the signed credit can precede the matching stake.
+     // A same-round debit completion wakes this request immediately. The
+     // bounded rechecks also cover another replica. Do not extend a repeated
+     // refusal, a conflicting claim, or a job on a stopping process.
+     if(!g&&!recentRefusals.has(m.transaction_id)&&!m.claim){
+      for(const cutoff of [950,1900]){
+       if(stopping||performance.now()-started>=1900)break;
+       const delay=started+cutoff-performance.now();
+       if(delay>0)await incoming.wait(roundKey(m),delay);
+       if(stopping)break;
+       g=await binding(m);
+       if(g){observe('grant_after_grace');break;}
+      }
+     }
     }
     if(g)observe('grant_visible_on_retry');
    }
@@ -467,7 +486,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  }
  const timer=automatic?setInterval(drain,1000).unref():null;
  const monitor=automatic?setInterval(stats,30000).unref():null;
- return {accept,trackDebit,drain,stats,async close(){stopping=true;settled.close();clearInterval(timer);clearInterval(monitor);await Promise.allSettled([...resident.values()].map(v=>v.task));}};
+ return {accept,trackDebit,drain,stats,async close(){stopping=true;incoming.close();settled.close();clearInterval(timer);clearInterval(monitor);await Promise.allSettled([...resident.values()].map(v=>v.task));}};
 }
 
 // Read-only snapshot on a separate connection. Counts are account-wide
