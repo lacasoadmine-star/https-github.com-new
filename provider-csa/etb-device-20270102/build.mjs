@@ -1,3 +1,4 @@
+import {walletRevision,etbNotice} from './play-intent.mjs';
 import {readFileSync} from 'node:fs';
 import {revision,dragRevision} from './video-assets.mjs';
 import {checkedMain} from './entrypoints.mjs';
@@ -26,6 +27,26 @@ export function build(source,guard,strict=false){
  edit('play-shell.mjs','play-session.css?v=reference-20261212-r2','play-session.css?v=etb-fit-20270102-r1');
  edit(worker,'const headers={\'content-type\':a.type,',`if(name==='play-session.css'&&url.searchParams.get('v')==='etb-fit-20270102-r1')return new Response(request.method==='HEAD'?null:${JSON.stringify(css)},{headers:{'content-type':'text/css; charset=utf-8','cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}});\n   const headers={'content-type':a.type,`);
  if(strict){
+  next['player-return.mjs']=readFileSync(new URL('./player-return.mjs',import.meta.url),'utf8');
+  next['etb-settings.mjs']=readFileSync(new URL('./etb-settings.mjs',import.meta.url),'utf8');
+  next[worker]="import {patchPlayerReturn} from './player-return.mjs';\n"+next[worker];
+  edit(worker,'import {launchDevice,checkLaunch}', 'import {launchDevice,checkLaunch,resumedUrl}');
+  edit(worker,'playShell({url:receipt.launch_url,','playShell({url:resumedUrl(receipt),');
+  edit(worker,'return new Response(patchPortalEntry(body,{player:target===apps[0]}),{headers});',
+   'const app=patchPortalEntry(body,{player:target===apps[0]});return new Response(target===apps[0]?patchPlayerReturn(app):app,{headers});');
+  edit(worker,"else if(apps.includes(p))e.setAttribute('src',p+'?csa=wallet-20261214-r5')",
+   "else if(p===apps[0])e.setAttribute('src',p+'?csa=wallet-return-20270102-r1');else if(apps.includes(p))e.setAttribute('src',p+'?csa=wallet-20261214-r5')");
+  edit('play-context.mjs','const offered=profile.balance;',`if(profile.currency!==undefined&&profile.currency!=='ETB')throw new ProviderError('PROVIDER_CURRENCY_MISMATCH',502);
+ const offered=profile.balance;`);
+  const coordinator='security/durable-entry.mjs';
+  next[coordinator]="import {observeEtbSettings} from '../etb-settings.mjs';\n"+next[coordinator];
+  edit(coordinator,'return this.providerReadiness();',`const result=await this.providerReadiness();
+  if(result?.ready){
+   this.observeEtb??=observeEtbSettings(this.env,this.ctx);
+   this.observeEtb();
+  }
+  return result;`);
+
   // Previously cached resources are immutable. Version the entire import chain together.
   next['video-assets.mjs']=readFileSync(new URL('./video-assets.mjs',import.meta.url),'utf8');
   next[worker]="import {videoAssets,firstSheet,revision as videoRevision,dragRevision} from './video-assets.mjs';\n"+next[worker]+"\nconst mobileView=videoAssets(assets);\n";
@@ -89,6 +110,17 @@ export async function winnerLabels(snapshot,binding,rows){
      const winners=data.winners.filter`);
   edit(worker,'const game=findOfficialGame(c,w.game_id);return game&&','const game=findOfficialGame(c,w.game_id)||history.get(w.game_id);return game&&');
   edit(worker,'game:{...gameDto(game),playPath:officialGamePath(game.game_id)}','game:{...gameDto(game),playPath:officialGamePath(game.game_id),...(history.has(w.game_id)?{historical:true}:{})}');
+  next['play-intent.mjs']=readFileSync(new URL('./play-intent.mjs',import.meta.url),'utf8');
+  next[worker]="import {playAssets,walletRevision} from './play-intent.mjs';\n"+next[worker]+"\nconst playView=playAssets(assets);\n";
+  edit(worker,'play-resume.mjs?v=tap-sheet-20261225-r2','play-resume.mjs?v='+walletRevision);
+  edit('dashboard-patch.mjs','preferences.mjs?v=tap-sheet-20261225-r2','preferences.mjs?v='+walletRevision);
+  edit(worker,'?csa='+dragRevision,'?csa='+walletRevision);
+  edit(worker,"const body=name==='catalogue-play.mjs'","const body=v===walletRevision&&Object.hasOwn(playView,name)?playView[name]:name==='catalogue-play.mjs'");
+  // One studio frame has been observed showing USD after an ETB launch.
+  // Give a warning before play without stopping a round or changing prices.
+  next['dashboard-patch.mjs']="import {annotateEtb} from './play-intent.mjs';\n"+next['dashboard-patch.mjs'];
+  edit('dashboard-patch.mjs',' return result;', ' return annotateEtb(result);');
+  edit('directory.mjs',"const action=game?playControl(officialGamePath(game.game_id))", "const action=game?(game.game_id==='69877'?'<p>'+escapeHtml("+JSON.stringify(etbNotice)+")+'</p>':'')+playControl(officialGamePath(game.game_id))");
  }
  return next;
 }

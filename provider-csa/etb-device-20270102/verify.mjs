@@ -52,6 +52,36 @@ try{
   }
  }
  assert.equal(launches,4);
+ if(mode==='strict'&&process.env.SW_CHECK_ALL_LAUNCHES==='1'){
+  const origLog=console.info;
+  const telemetry=new Map();
+  console.info=(row)=>{
+   if(row.event==='sw_etb_launch_contract'){
+    assert.equal(row.code,'match_match_match_absent_session_clean_normal');
+    assert.equal(row.gameId,subject);assert.equal(row.route,'aggregator');
+    telemetry.set(row.gameId,(telemetry.get(row.gameId)||0)+1);
+   }
+  };
+  const prior=launches;
+  try{
+   for(const game of source){
+    for(const [ua,expected] of [['Android Mobile',game.mobile?'mobile':'desktop'],['Windows NT 10.0','desktop']]){
+     const id=game.game_id;
+     const launch=await go(id,ua);assert.equal(launch.status,200);
+     assert.equal(observed.at(-1),expected);assert.equal(subject,id);
+     const path=(await launch.json()).path;assert.equal(path,'/games/csa_'+id);
+     const cookie=[login,...launch.headers.getSetCookie().map(s=>s.split(';')[0])].join('; ');
+     const open=await handler.fetch(new Request(origin+path,{headers:{cookie,'user-agent':ua,accept:'text/html'}}),env,{});
+     assert.equal(open.status,200);
+     const doc=await open.text();assert(doc.includes('<iframe')&&doc.includes('https://api.casinosoftwareaggregator.com/play/test-session'));
+    }
+   }
+   assert.equal(launches-prior,2*source.length);assert.equal(telemetry.size,source.length);
+   assert([...telemetry.values()].every(n=>n===2));
+   console.log('Fixture launch and authenticated reload checks',JSON.stringify({ids:source.length,launches:launches-prior,reloads:source.length*2}));
+  }finally{console.info=origLog}
+ }
+
  const valid={session_id:'session',game_id:'69877',currency:'ETB',player_id:canonical,demo:false,launch_url:'https://api.casinosoftwareaggregator.com/play/session'};
  for(const p of [{currency:'USD'},{demo:true},{player_id:'wrong'},{game_id:'other'},{launch_url:valid.launch_url+'?currency=USD'},{launch_url:valid.launch_url+'?demo=true'},{launch_url:'https://api.casinosoftwareaggregator.com/demo/123'},...(mode==='strict'?[{currency:undefined},{player_id:undefined},{demo:undefined}]:[])]){
   patch=p;
@@ -124,4 +154,76 @@ if(mode==='strict'){
   assert.equal(await read('prior'),files.assets[k].body);assert((await read(revision)).includes(marker));
  }
  console.log('Player assets, cache isolation and admission checks passed');
+}
+
+if(mode==='strict'){
+ const {resumedUrl}=await mod('etb-session');
+ const {playerSession}=await mod('play-context');
+ const {observeEtbSettings}=await mod('etb-settings');
+ const {patchPlayerReturn}=await mod('player-return');
+ const {sealPlayReceipt}=await mod('play-receipt');
+ const studio='https://eu-server.ssgportal.com/GameLauncher/Loader.aspx';
+ const payload={player_id:canonical,game_id:'69877',device:'mobile'};
+ const valid={...payload,launch_url:studio+'?currency=ETB',demo:false,session_id:'one',currency:'ETB',settlement_currency:'USD'};
+ assert.equal(checkLaunch(valid,payload,true),valid.launch_url);
+ assert.equal(resumedUrl(valid),valid.launch_url);
+ for(const delta of [{session_id:''},{session_id:' '},{session_id:null},{display_currency:'USD'},{gameCurrency:'USD'},{wallet_currency:'USD'},{play_currency:'USD'},{betCurrency:'USD'},{isDemo:true}]){
+  assert.throws(()=>checkLaunch({...valid,...delta},payload,true));
+ }
+ for(const suffix of ['?currency=ETB&currency=USD','?display_currency=USD','?wallet_currency=USD','?mode=practice','?isDemo=true','#currency=USD','#/play?playCurrency=EUR']){
+  const bad={...valid,launch_url:studio+suffix,game_name:'fixture',play_id:key};
+  assert.throws(()=>checkLaunch(bad,payload,true));
+  assert.throws(()=>resumedUrl(bad));
+  const sealed=await sealPlayReceipt(new Request(origin,{headers}),env,bad);
+  const r=await handler.fetch(new Request(origin+'/games/csa_69877',{headers:{accept:'text/html',cookie:login+'; '+sealed.split(';')[0]}}),env,{});
+  assert.notEqual(r.status,200);assert(!r.headers.has('set-cookie'));
+  assert(!(await r.text()).includes('<iframe'));
+ }
+ const session=profile=>playerSession(new Request(origin),{fetch:async req=>Response.json(req.url.endsWith('/api/me')?{role:'player',...profile}:{authenticated:true})},env,{});
+ for(const balance of [0,12345,'5050',Number.MAX_SAFE_INTEGER]){
+  assert.deepEqual(await session({currency:'ETB',balance}),{balance_minor:Number(balance)});
+ }
+ for(const p of [{currency:'USD',balance:200},{balance:-1},{balance:'0.20'},{balance:2.25},{balance:null},{balance:9007199254740992}])await assert.rejects(session(p));
+ for(const [input,expected] of [
+  [{currencies:['ETB'],minor_units:{ETB:2},default:'USD'},'enabled_two_explicit'],
+  [{currencies:['ETB'],minor_units:{ETB:2},default:'ETB'},'enabled_two_default'],
+  [{currencies:['USD']},'disabled'],[{},'unknown'],[{currencies:['ETB'],minor_units:{ETB:3}},'precision_mismatch'],[null,'unavailable']
+ ]){
+  let time=1,calls=0,tasks=[],info=[];
+  const observe=observeEtbSettings(env,{waitUntil:x=>tasks.push(x)},{now:()=>time,log:it=>info.push(it),read:async(e,m,p)=>{
+   calls++;assert.equal(e,env);assert.equal(m,'GET');assert.equal(p,'/v1/currencies');if(!input)throw Error();return input;
+  }});
+  observe();observe();await Promise.all(tasks);assert.equal(calls,1);assert.deepEqual(info,[{event:'sw_etb_settings',state:expected}]);
+  time+=3600000;observe();await Promise.all(tasks);assert.equal(calls,2);
+ }
+ const code='Ve=Pe=>{Pe.persisted&&ne.wake()}';
+ const app=code+';async function ht({reload:E=!0}={}){const ne=++U.current,Oe=await p1({read:()=>ce("me"),update:r,unavailable:oe,isCurrent:()=>ne===U.current});}';
+ assert.equal(patchPlayerReturn('unchanged'),'unchanged');
+ for(const [persisted,active,role,expect] of [[true,true,'player',1],[false,true,'player',0],[true,false,'player',0],[true,true,'owner',0],[true,true,'agent',0]]){
+  const calls=[],wakes=[];
+  const handlerFn=Function('ne','ht','o','E','return '+patchPlayerReturn(app).split(';async function')[0].slice(3))({wake:()=>wakes.push(1)},async options=>calls.push(options),{role},active);
+  handlerFn({persisted});assert.equal(wakes.length,Number(persisted));assert.equal(calls.length,expect);
+  if(expect)assert.equal(calls[0].reload,false);
+ }
+ console.log('ETB fields, receipt reload, settings and player return checks passed');
+}
+
+if(mode==='strict'){
+ const {playAssets,walletRevision,etbNotice,annotateEtb}=await mod('play-intent');
+ const {assets}=await mod('assets');
+ const {gameEntryDocument}=await mod('directory');
+ const transformed=playAssets(assets);
+ for(const name of ['preferences.mjs','play-resume.mjs']){
+  const read=async v=>handler.fetch(new Request(origin+'/csa-assets-r3/'+name+'?v='+v),env,{}).then(r=>r.text());
+  assert.equal(await read('tap-sheet-20261225-r2'),assets[name].body);
+  assert.equal(await read(walletRevision),transformed[name]);
+ }
+ assert(transformed['play-resume.mjs'].includes('preferences.mjs?v='+walletRevision));
+ assert(annotateEtb('content.append(art);').includes(etbNotice));
+ for(const id of ['69877','x2d95704a31638fb','x3a863ddaa2b18a9']){
+  const doc=await gameEntryDocument(source.find(g=>g.game_id===id)).text();
+  assert.equal(doc.includes(etbNotice),id==='69877');
+  assert(doc.includes('/games/csa_'+id)&&doc.includes('name="mode" value="real"'));
+ }
+ console.log('Play selection modules, entry documents and login return checks passed');
 }
