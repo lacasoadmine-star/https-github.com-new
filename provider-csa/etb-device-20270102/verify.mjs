@@ -234,6 +234,18 @@ if(mode==='strict'){
  const {videoAssets}=await mod('video-assets');
  const {playAssets}=await mod('play-intent');
  const files=displayAssets(videoAssets(assets),playAssets(assets),assets);
+ const {viewportCss,viewportRevision}=await mod('games-viewport');
+ const cssPath=origin+'/csa-assets-r3/dashboard-r3.css?v='+viewportRevision;
+ const viewport=await handler.fetch(new Request(cssPath),env,{});
+ assert.equal(viewport.status,200);
+ assert.equal(await viewport.text(),files['dashboard-r3.css']+viewportCss);
+ assert((await read(dir+'/worker.mjs','utf8')).includes('dashboard-r3.css?v='+viewportRevision));
+ assert(viewportCss.includes('position:sticky!important'));
+ assert(viewportCss.includes('sw-launch-form[data-sw-submitting]'));
+ assert(!viewportCss.includes('iframe'));
+ for(const s of viewportCss.split('\n').filter(line=>line.trimStart().startsWith('html['))){
+  assert(s.includes('body[data-portal-view=games]'));
+ }
  for(const [name,expected]of Object.entries(files)){
   const res=await handler.fetch(new Request(origin+'/csa-assets-r3/'+name+'?v='+displayRevision),env,{});
   assert.equal(res.status,200);

@@ -1,3 +1,4 @@
+import {viewportRevision} from './games-viewport.mjs';
 import {displayRevision} from './play-display.mjs';
 import {walletRevision,etbNotice} from './play-intent.mjs';
 import {readFileSync} from 'node:fs';
@@ -140,6 +141,10 @@ export async function winnerLabels(snapshot,binding,rows){
    if(!next[file].includes(old))throw Error('Review recovery');
    next[file]=next[file].replaceAll(old,'play-recover.mjs?v='+displayRevision);
   }
+  next['games-viewport.mjs']=readFileSync(new URL('./games-viewport.mjs',import.meta.url),'utf8');
+  next[worker]="import {viewportRevision,viewportCss} from './games-viewport.mjs';\n"+next[worker];
+  edit(worker,'dashboard-r3.css?v='+displayRevision,'dashboard-r3.css?v='+viewportRevision);
+  edit(worker,'const body=v===displayRevision',"const body=v===viewportRevision&&name==='dashboard-r3.css'?displayView[name]+viewportCss:v===displayRevision");
  }
  return next;
 }
