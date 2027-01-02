@@ -41,3 +41,7 @@ The wallet change in f3088ec restores signed zero-price free rounds to exact gra
 The viewport change only versions dashboard-r3.css. On phone-sized Games pages with enough height it keeps the original promotions, wallet and date controls visible while browsing. A wrapped narrow account header leaves the date in normal flow. The busy style hides the two preference buttons during submission, including when the later phone styles are present. It keeps the warning, progress and close action available. Verify the prior CSS remains byte-identical.
 
 For the optional selector tests install tinycss2, cssselect2 and lxml in a disposable Python environment and run `python verify-viewport.py /absolute/temp-output`. These checks exercise selectors and breakpoints. They do not replace device tests for physical layout, accessibility zoom and third-party game UI.
+
+### Player balance
+
+The signed-in Player header, account and drawer share an exact ETB formatter. The existing profile request refreshes after a background tab becomes visible as well as a persisted restore. This change is independent of the launch payload, wallet processing, game frame, studio identity and the selected stake. Run `node verify-amount.mjs` for unit checks. The two optional arguments are the assembled release directory and a trusted snapshot of the previously served Player script.

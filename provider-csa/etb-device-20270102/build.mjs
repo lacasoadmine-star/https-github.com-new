@@ -1,3 +1,4 @@
+import {playerAmountRevision} from './player-return.mjs';
 import {viewportRevision} from './games-viewport.mjs';
 import {displayRevision} from './play-display.mjs';
 import {walletRevision,etbNotice} from './play-intent.mjs';
@@ -31,13 +32,13 @@ export function build(source,guard,strict=false){
  if(strict){
   next['player-return.mjs']=readFileSync(new URL('./player-return.mjs',import.meta.url),'utf8');
   next['etb-settings.mjs']=readFileSync(new URL('./etb-settings.mjs',import.meta.url),'utf8');
-  next[worker]="import {patchPlayerReturn} from './player-return.mjs';\n"+next[worker];
+  next[worker]="import {patchPlayerAmount,patchPlayerReturn} from './player-return.mjs';\n"+next[worker];
   edit(worker,'import {launchDevice,checkLaunch}', 'import {launchDevice,checkLaunch,resumedUrl}');
   edit(worker,'playShell({url:receipt.launch_url,','playShell({url:resumedUrl(receipt),');
   edit(worker,'return new Response(patchPortalEntry(body,{player:target===apps[0]}),{headers});',
-   'const app=patchPortalEntry(body,{player:target===apps[0]});return new Response(target===apps[0]?patchPlayerReturn(app):app,{headers});');
+   'const app=patchPortalEntry(body,{player:target===apps[0]});return new Response(target===apps[0]?patchPlayerAmount(patchPlayerReturn(app)):app,{headers});');
   edit(worker,"else if(apps.includes(p))e.setAttribute('src',p+'?csa=wallet-20261214-r5')",
-   "else if(p===apps[0])e.setAttribute('src',p+'?csa=wallet-return-20270102-r1');else if(apps.includes(p))e.setAttribute('src',p+'?csa=wallet-20261214-r5')");
+   "else if(p===apps[0])e.setAttribute('src',p+'?csa="+playerAmountRevision+"');else if(apps.includes(p))e.setAttribute('src',p+'?csa=wallet-20261214-r5')");
   edit('play-context.mjs','const offered=profile.balance;',`if(profile.currency!==undefined&&profile.currency!=='ETB')throw new ProviderError('PROVIDER_CURRENCY_MISMATCH',502);
  const offered=profile.balance;`);
   const coordinator='security/durable-entry.mjs';
