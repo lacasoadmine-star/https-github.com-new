@@ -1,3 +1,4 @@
+import {manageScore} from './live-score.mjs';
 import {ownerPlanRequest} from './owner-plan.mjs';
 import {providerPostings,mixedSessions} from './provider-postings.mjs';
 import {manageDraw} from './live-draw.mjs';
@@ -44,6 +45,10 @@ export function createControlCenter({pool,reportPool=pool,operationsPool,env=pro
    await c.query("SET LOCAL jit=off");
    const result={owner:actor.id,currency:'ETB',...await lossCoverage(c,env.CSA_KEY_ID)};
    await c.query("COMMIT");return json(result);
+  }
+  if(url.searchParams.get('section')==='live-score'){
+   const result=await manageScore(c,actor,env.CSA_KEY_ID,request.method,url.searchParams,body,now());
+   await c.query('COMMIT');return json(result);
   }
   if(url.searchParams.get('section')==='live-draw'){
    const result=await manageDraw(c,actor,env.CSA_KEY_ID,request.method,url.searchParams,body,now());

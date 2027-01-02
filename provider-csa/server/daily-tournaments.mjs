@@ -63,7 +63,7 @@ export async function move(c,id,actor,from,to,amount,kind){
    WHERE id IN ($1,$2) RETURNING id,balance`,[from,to,amount]);
  if(b.rowCount!==2||BigInt(b.rows.find(w=>w.id===from).balance)!==before-sum||BigInt(b.rows.find(w=>w.id===to).balance)!==after)throw Error('BALANCE_MISMATCH');
  const t=await c.query(`INSERT INTO sw_rebuild.transfers(id,sender,recipient,amount,kind,actor,notes)
-  VALUES($1,$2,$3,$4,$5,$6,$7)`,[id,from,to,amount,kind,actor,id.startsWith('ld')?'Live draw · ETB':'Daily tournament · ETB']);
+  VALUES($1,$2,$3,$4,$5,$6,$7)`,[id,from,to,amount,kind,actor,id.startsWith('ls')?'Live score · ETB':id.startsWith('ld')?'Live draw · ETB':'Daily tournament · ETB']);
  const legs=await c.query('INSERT INTO sw_rebuild.ledger(transfer_id,wallet_id,delta) VALUES($1,$2,-$4::bigint),($1,$3,$4::bigint)',[id,from,to,amount]);
  if(t.rowCount!==1||legs.rowCount!==2)throw Error('LEDGER_MISMATCH');
  return null;

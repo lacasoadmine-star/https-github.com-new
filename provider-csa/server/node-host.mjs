@@ -69,7 +69,7 @@ await installSelfDeposits(paymentPool);
 const selfDeposits=createSelfDeposits({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
 const promotionControl=createPromotionControl({pool:paymentPool,onError:event=>console.error(JSON.stringify(event))});
 const managementFinance=createManagementFinance({pool:fundingPool,onError:event=>console.error(JSON.stringify(event))});
-const walletActivity=createWalletActivity({pool:fundingPool});
+const walletActivity=createWalletActivity({pool:fundingPool,reportPool});
 // Owner totals and the launch monitor never occupy the movement or
 // funding pool. PostgreSQL enforces read-only queries on this connection.
 const operationsPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:2,connectionTimeoutMillis:1500,idleTimeoutMillis:60000,

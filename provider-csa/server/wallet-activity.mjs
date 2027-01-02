@@ -1,3 +1,4 @@
+import {readScore} from './live-score.mjs';
 import {readDaily} from './daily-tournaments.mjs';
 import {createHash} from 'node:crypto';
 
@@ -8,22 +9,23 @@ const paymentKinds = [
   'win_time_bonus', ...CASHBACK_KINDS
 ];
 
-export function createWalletActivity({pool, now = Date.now, account=process.env.CSA_KEY_ID}) {
+export function createWalletActivity({pool, reportPool=pool, now = Date.now, account=process.env.CSA_KEY_ID}) {
   return async request => {
     const url = new URL(request.url);
+    const score=url.searchParams.get('scope')==='live-score';
     const daily=url.searchParams.get('scope')==='tournament';
-    if (url.pathname !== '/api/csa/activity' || (!daily && url.searchParams.get('scope') !== 'wallet')) return null;
+    if (url.pathname !== '/api/csa/activity' || (!score && !daily && url.searchParams.get('scope') !== 'wallet')) return null;
     const reply = (value, status = 200) => Response.json(value, {
       status, headers: {'cache-control':'private, no-store', 'x-content-type-options':'nosniff'}
     });
     if (request.method !== 'GET') return reply({error:'METHOD_NOT_ALLOWED'}, 405);
-    if (url.searchParams.size !== (daily && url.searchParams.has('day') ? 2 : 1)) return reply({error:'INVALID_HISTORY_FILTER'}, 400);
+    if (score ? [...url.searchParams.keys()].some(k=>!['scope','at','after'].includes(k)||url.searchParams.getAll(k).length!==1) : url.searchParams.size !== (daily && url.searchParams.has('day') ? 2 : 1)) return reply({error:'INVALID_HISTORY_FILTER'}, 400);
     const token = request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];
     if (!token) return reply({error:'LOGIN_REQUIRED'}, 401);
     const digest = createHash('sha256').update(token).digest('hex');
     let connection;
     try {
-      connection = await pool.connect();
+      connection = await (score?reportPool:pool).connect();
       await connection.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
       await connection.query("SET LOCAL statement_timeout='2000ms'");
       const session = await connection.query(`
@@ -36,6 +38,11 @@ export function createWalletActivity({pool, now = Date.now, account=process.env.
         return reply({error:'LOGIN_REQUIRED'}, 401);
       }
       const {id} = session.rows[0];
+      if(score){
+        const result=await readScore(connection,account,id,url.searchParams.get('at'),now(),Number(url.searchParams.get('after')||0));
+        await connection.query('COMMIT');
+        return reply(result);
+      }
       if(daily){
         const result=await readDaily(connection,account,id,now(),url.searchParams.get('day'));
         await connection.query('COMMIT');
@@ -52,6 +59,7 @@ export function createWalletActivity({pool, now = Date.now, account=process.env.
       return reply({currency:'ETB', ledger:rows.map(r => ({...r, id:r.transfer_id}))});
     } catch (error) {
       await connection?.query('ROLLBACK').catch(() => {});
+      if(score&&error.code==='INVALID_FILTER')return reply({error:'INVALID_FILTER'},400);
       if(daily && error.code==='INVALID_DAY')return reply({error:'INVALID_DAY'},400);
       return reply({error:'WALLET_ACTIVITY_UNAVAILABLE'}, 503);
     } finally {

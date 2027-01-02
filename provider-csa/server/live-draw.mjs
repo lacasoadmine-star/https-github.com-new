@@ -1,3 +1,6 @@
+import {drawPlan,prizeTable} from './draw-plan.mjs';
+export {drawPlan,prizeTable};
+import {scoreSchema,scoreTick,payScore} from './live-score.mjs';
 // Voluntary Owner promotions. No provider callbacks, odds or game outcomes change.
 import {randomInt} from 'node:crypto';
 import {ownerOK} from './win-time.mjs';
@@ -7,7 +10,7 @@ const HOUR=3600000, DELAY=8000;
 const fail=(code,status=400)=>{throw Object.assign(Error(code),{status,code})};
 const reserve=id=>'live-draw:'+id;
 const audit=(c,owner,event,details)=>c.query('INSERT INTO sw_rebuild.audit(actor,event,target,details) VALUES($1,$2,$1,$3::jsonb)',[owner,event,JSON.stringify(details)]);
-export const drawSchema=`
+export const drawSchema=scoreSchema+`
  CREATE TABLE IF NOT EXISTS sw_csa.live_draw (
   id uuid PRIMARY KEY, account text NOT NULL, owner_id text NOT NULL, starts bigint NOT NULL, ends bigint NOT NULL,
   duration int NOT NULL CHECK(duration IN(3600000,86400000)), cycles int NOT NULL CHECK(cycles BETWEEN 1 AND 366),
@@ -26,61 +29,8 @@ export const drawSchema=`
   CHECK((paid IS NULL)=(transfer_id IS NULL)));
  CREATE INDEX IF NOT EXISTS live_draw_pending ON sw_csa.live_draw_awards(retry_ms,chosen) WHERE paid IS NULL;`;
 
-// Integer cents only. Distribute a fixed pool across ordered bands. Prefer
-// familiar denominations, funding at most one partial step for the remainder.
-const steps=[200,500,1000,2000,3000,4000,5000,6000,7000,8000,9000,10000,12000,15000,20000,25000,30000].map(n=>n*100);
-export function prizeTable(pool,count){
- const top=Math.min(count,500),tail=count-top;
- const minimum=top*800000+tail*20000,maximum=top*3000000+tail*800000;
- if(pool<count)fail('AT_LEAST_ONE_CENT_PER_PLACE');
- if(pool<minimum||pool>maximum){
-  // Scale the full prize ladder proportionally, retaining every requested slot.
-  const weights=Array.from({length:count},(_,i)=>{
-   const levels=i<top?[30000,25000,20000,15000,12000,10000,9000,8000]:[8000,7000,6000,5000,4000,3000,2000,1000,500,200];
-   const size=i<top?top:tail,idx=i<top?i:i-top;
-   return levels[Math.round(idx*(levels.length-1)/Math.max(1,size-1))];
-  });
-  const sum=BigInt(weights.reduce((a,b)=>a+b,0));
-  const shares=weights.map(w=>1+Number(BigInt(pool-count)*BigInt(w)/sum));
-  const rest=pool-shares.reduce((a,b)=>a+b,0);
-  for(let i=0;i<rest;i++)shares[i]++;
-  return shares;
- }
- const list=Array.from({length:count},(_,i)=>i<top?800000:20000);
- let left=pool-minimum;
- // Spread upgrades across the bands, maintaining the highest awards first.
- const upgrades=[];
- for(let i=0;i<count;i++){
-  const lower=i<top?800000:20000,upper=i<top?3000000:800000;
-  const levels=steps.filter(n=>n>lower&&n<=upper);
-  const fraction=i<top?(i+1)/top:(i-top+1)/tail;
-  for(let k=0;k<levels.length;k++)upgrades.push([fraction+(k+1)/levels.length,i,levels[k]]);
- }
- upgrades.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
- for(const [,i,next] of upgrades){
-  if(!left)break;
-  const step=Math.min(left,next-list[i]);
-  list[i]+=step;left-=step;
- }
- if(left||list.some((x,i)=>i&&x>list[i-1]))throw Error('DRAW_TOTAL');
- return list;
-}
 const validKey=k=>typeof k==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(k);
 const exact=(b,keys)=>{if(!b||typeof b!=='object'||Object.keys(b).some(k=>!keys.includes(k)))fail('INVALID_REQUEST')};
-export function drawPlan(body){
- const {total,places,cycles,period,start}=body;
- if(typeof total!=='string'||!/^\d{1,15}$/.test(total)||Number(total)<=0||body.currency!=='ETB')fail('INVALID_TOTAL');
- if(!Number.isInteger(places)||places<1||places>10000||!Number.isInteger(cycles)||cycles<1||cycles>366||
-   !['hour','day'].includes(period)||!(start==='now'||Number.isSafeInteger(start)))fail('INVALID_SCHEDULE');
- const duration=period==='hour'?HOUR:24*HOUR;
- const pool=Math.floor(Number(total)/cycles);
- const count=places;
- const extra=Number(total)-pool*cycles;
- const prizes=prizeTable(pool,count);
-
- const second=extra?prizeTable(pool+1,count):prizes;
- return {duration,cycles,total:String(Number(total)),pool,count,extra,prizes,second,spec:{period,places,cycles,total,start}};
-}
 function ranges(list){
  const out=[];
  for(const [i,x] of list.entries()){
@@ -152,7 +102,7 @@ export async function manageDraw(c,actor,account,method,params,b,now){
   if(previous.owner_id!==actor.id||previous.account!==account||!previous.same)fail('REQUEST_CONFLICT',409);
   return {ok:true,id:b.key,replayed:true};
  }
- if((await c.query('SELECT 1 FROM sw_csa.live_draw WHERE account=$1 AND closed IS NULL',[account])).rowCount)fail('DRAW_ALREADY_OPEN',409);
+ if((await c.query('SELECT 1 FROM sw_csa.live_draw WHERE account=$1 AND closed IS NULL UNION ALL SELECT 1 FROM sw_csa.live_score WHERE account=$1 AND closed IS NULL',[account])).rowCount)fail('DRAW_ALREADY_OPEN',409);
  const starts=b.start==='now'?now:b.start;
  if(starts<now||starts>now+366*24*HOUR)fail('CHOOSE_FUTURE_TIME');
  await c.query(`INSERT INTO sw_csa.live_draw(id,account,owner_id,starts,ends,duration,cycles,total,spec,places,prizes)
@@ -272,8 +222,9 @@ export function startDraw(pool,account){
     console.info(JSON.stringify({event:'live_draw_ready'}));
    }
    if(await tx(drawTick).catch(warn))delay=1000;
+   if(await tx(scoreTick).catch(warn))delay=Math.min(delay,3050);
    for(let i=0;i<20&&!stopped;i++){
-    if(!await tx(payDraw))break;
+    if(!await tx(payScore)&&!await tx(payDraw))break;
     if(i===19)delay=150;
    }
   }catch(e){warn(e)}
