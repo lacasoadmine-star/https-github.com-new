@@ -15,12 +15,40 @@ export function launchDevice(game,request,hint){
 // A registration in ETB can still contain a conflicting play or display
 // currency. Only inspect explicit fields. Never reinterpret the settlement
 // currency, infer a conversion or modify an opaque studio token.
+// Only named player-facing fields count. Settlement currency, exchange-rate
+// tables and the list of currencies a studio supports are separate concepts.
+function moneySignals(data,url){
+ let mismatch=false,explicitDisplay=false;
+ const normal=k=>k.toLowerCase().replace(/[_-]/g,'');
+ const playerScope=/^(?:wallet|balance|display|game|play|bet|player|account|wager|stake)$/;
+ function visit(entries,scope='',depth=0){
+  for(const [k,v] of entries){
+   const name=normal(k);
+   if(v&&typeof v==='object'&&!Array.isArray(v)&&depth<3&&
+      (playerScope.test(name)||name==='session'||name==='launch')){
+    visit(Object.entries(v),name,depth+1);
+    continue;
+   }
+   const field=/^(wallet|balance|display|game|play|bet|player|account|wager|stake)?currency(?:code)?$/.exec(name);
+   if(!field)continue;
+   if(typeof v!=='string'||v.toUpperCase()!=='ETB')mismatch=true;
+   if(/^(display|game|play|bet|balance|wager|stake)$/.test(field[1]||scope))explicitDisplay=true;
+  }
+ }
+ visit(Object.entries(data));
+ visit(url.searchParams);
+ if(url.hash.includes('=')){
+  const fragment=url.hash.slice(1);
+  visit(new URLSearchParams(fragment.slice(fragment.indexOf('?')+1)));
+ }
+ return {wrongMoney:mismatch,displaySignal:mismatch?'conflict':explicitDisplay?'etb_reported':'unspecified'};
+}
 function conflicts(data){
  const url=new URL(launchUrl(data));
- let wrongMoney=false,wrongMode=false;
+ const {wrongMoney,displaySignal}=moneySignals(data,url);
+ let wrongMode=false;
  function inspect(key,value){
   const name=key.toLowerCase().replace(/[_-]/g,'');
-  if(/^(?:(?:wallet|display|game|play|bet|player|account)?currency(?:code)?)$/.test(name)&&String(value).toUpperCase()!=='ETB')wrongMoney=true;
   if(/^(?:is)?demo$/.test(name)&&/^(?:1|true|yes)$/i.test(value)||
      /^(?:mode|playmode|gamemode)$/.test(name)&&/^(?:demo|fun|free|practice)$/i.test(value))wrongMode=true;
  }
@@ -31,7 +59,7 @@ function conflicts(data){
   for(const [k,v] of new URLSearchParams(fragment.slice(fragment.indexOf('?')+1)))inspect(k,v);
  }
  if(/^\/(?:v1\/)?demo(?:\/|$)/i.test(url.pathname))wrongMode=true;
- return {url,wrongMoney,wrongMode};
+ return {url,wrongMoney,wrongMode,displaySignal};
 }
 
 export function resumedUrl(receipt){
@@ -43,7 +71,7 @@ export function resumedUrl(receipt){
 
 // No tokens, URLs, identifiers for people, contacts or balances are logged.
 export function checkLaunch(data,payload,strict){
- const {url,wrongMoney,wrongMode}=conflicts(data);
+ const {url,wrongMoney,wrongMode,displaySignal}=conflicts(data);
  const label=(present,ok)=>ok?'match':present?'mismatch':'absent';
  const money=label(data.currency!==undefined,data.currency==='ETB');
  const owner=label(data.player_id!==undefined,data.player_id===payload.player_id);
@@ -51,7 +79,7 @@ export function checkLaunch(data,payload,strict){
  const game=label(data.game_id!==undefined,String(data.game_id)===payload.game_id);
  const session=typeof data.session_id==='string'&&data.session_id.trim().length>0;
  const code=[money,owner,real,game,session?'session':'no_session',wrongMoney?'foreign':'clean',wrongMode?'demo':'normal'].join('_');
- console.info({event:'sw_etb_launch_contract',code,device:payload.device,gameId:payload.game_id,
+ console.info({event:'sw_etb_launch_contract',code,displaySignal,device:payload.device,gameId:payload.game_id,
    route:url.hostname==='eu-server.ssgportal.com'?'studio':'aggregator'});
  if(money==='mismatch'||wrongMoney||strict&&money!=='match')throw new ProviderError('PROVIDER_CURRENCY_MISMATCH',502);
  if(wrongMode||game==='mismatch'||real==='mismatch'||owner==='mismatch'||strict&&(!session||real!=='match'||owner!=='match'))

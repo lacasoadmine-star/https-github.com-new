@@ -1,7 +1,7 @@
 import {playerAmountRevision} from './player-return.mjs';
 import {viewportRevision} from './games-viewport.mjs';
 import {displayRevision,directRevision} from './play-display.mjs';
-import {walletRevision,etbNotice} from './play-intent.mjs';
+import {walletRevision} from './play-intent.mjs';
 import {readFileSync} from 'node:fs';
 import {revision,dragRevision} from './video-assets.mjs';
 import {checkedMain} from './entrypoints.mjs';
@@ -126,11 +126,8 @@ export async function winnerLabels(snapshot,binding,rows){
   edit('dashboard-patch.mjs','preferences.mjs?v=tap-sheet-20261225-r2','preferences.mjs?v='+walletRevision);
   edit(worker,'?csa='+dragRevision,'?csa='+walletRevision);
   edit(worker,"const body=name==='catalogue-play.mjs'","const body=v===walletRevision&&Object.hasOwn(playView,name)?playView[name]:name==='catalogue-play.mjs'");
-  // One studio frame has been observed showing USD after an ETB launch.
-  // Give a warning before play without stopping a round or changing prices.
-  next['dashboard-patch.mjs']="import {annotateEtb} from './play-intent.mjs';\n"+next['dashboard-patch.mjs'];
-  edit('dashboard-patch.mjs',' return result;', ' return annotateEtb(result);');
-  edit('directory.mjs',"const action=game?playControl(officialGamePath(game.game_id))", "const action=game?(game.game_id==='69877'?'<p>'+escapeHtml("+JSON.stringify(etbNotice)+")+'</p>':'')+playControl(officialGamePath(game.game_id))");
+  // All enabled titles use the same Play form. Only an actual failed
+  // ETB check returns an error. No per-title artwork or currency captions.
   next['play-display.mjs']=readFileSync(new URL('./play-display.mjs',import.meta.url),'utf8');
   next[worker]="import {displayAssets,displayRevision,directRevision} from './play-display.mjs';\n"+next[worker]+
    "\nconst displayView=displayAssets(mobileView,playView,assets);\n";
@@ -163,6 +160,8 @@ export async function winnerLabels(snapshot,binding,rows){
   for(const file of [worker,'dashboard-patch.mjs','play-shell.mjs']){
    next[file]=next[file].replaceAll(displayRevision,directRevision);
   }
+  edit(worker,"if(p===lobby)e.setAttribute('src',p+'?csa="+directRevision+"')",
+   "if(p===lobby)e.setAttribute('src',p+'?csa=studio-play-20270102-r1')");
  }
  return next;
 }

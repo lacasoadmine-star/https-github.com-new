@@ -1,17 +1,6 @@
 // Version both entry points together so the login handoff and Play button
 // share one in-flight request. Never send a second request on a double tap.
 export const walletRevision='wallet-return-20270102-r1';
-export const etbNotice='If this game shows USD, exit before betting. Your wallet uses ETB.';
-export function annotateEtb(source){
- const anchor='content.append(art);';
- if(source.split(anchor).length!==2)return source;
- return source.replace(anchor,anchor+`if(game.id==='csa_69877'){
-  const warning=element('p','restored-sheet-note',${JSON.stringify(etbNotice)});
-  warning.setAttribute('role','note');
-  warning.style.cssText='display:block!important;color:#ffe298;font-size:14px;line-height:1.35;margin:6px 0';
-  content.append(warning);
- }`);
-}
 export function playAssets(assets){
  let source=assets['preferences.mjs'].body;
  function edit(from,to){
