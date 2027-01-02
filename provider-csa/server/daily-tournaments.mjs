@@ -49,6 +49,9 @@ export function reviewPlan(body){
 }
 const reserve=key=>'daily-race:'+key;
 export async function move(c,id,actor,from,to,amount,kind){
+ // The existing wallet update trigger resolves sw_live_touch(text[]) in
+ // sw_rebuild. Background award/refund workers have no portal search path.
+ await c.query('SET LOCAL search_path=pg_catalog,sw_rebuild,public');
  const sum=BigInt(amount);
  const wallets=(await c.query('SELECT id,balance FROM sw_rebuild.wallets WHERE id IN ($1,$2) ORDER BY id FOR UPDATE',[from,to])).rows;
  if(wallets.length!==2||sum<=0n)return 'WALLET_UNAVAILABLE';

@@ -198,8 +198,27 @@ export async function payDraw(c,account,now){
  return true;
 }
 
+// Emit counts only. A posted receipt must match both ledger entries and its
+// original prize. This check never creates, repairs or retries any transfer.
+export async function drawHealth(c,account){
+ const {rows:[counts]}=await c.query(`WITH latest AS (
+  SELECT id FROM sw_csa.live_draw WHERE account=$1 ORDER BY created_at DESC LIMIT 1)
+ SELECT count(*) FILTER(WHERE a.paid IS NULL AND a.hold IS NULL)::int pending,
+  count(*) FILTER(WHERE a.hold IS NOT NULL)::int held,
+  count(*) FILTER(WHERE a.paid IS NOT NULL)::int paid,
+  count(*) FILTER(WHERE a.paid IS NOT NULL AND
+   (t.amount=a.amount AND t.sender='live-draw:'||a.draw::text AND t.recipient=a.recipient
+    AND t.kind=CASE WHEN a.position=0 THEN 'tournament_refund' ELSE 'tournament_prize' END
+    AND l.delta=a.amount AND h.delta=-a.amount) IS NOT TRUE)::int mismatches
+ FROM latest d JOIN sw_csa.live_draw_awards a ON d.id=a.draw
+ LEFT JOIN sw_rebuild.transfers t ON t.id=a.transfer_id
+ LEFT JOIN sw_rebuild.ledger l ON l.transfer_id=t.id AND l.wallet_id=a.recipient
+ LEFT JOIN sw_rebuild.ledger h ON h.transfer_id=t.id AND h.wallet_id=t.sender`,[account]);
+ return counts;
+}
+
 export function startDraw(pool,account){
- let stopped=false,timer,ready=false;
+ let stopped=false,timer,ready=false,nextCheck=0;
  async function tx(fn){
   const c=await pool.connect();
   try{
@@ -226,6 +245,10 @@ export function startDraw(pool,account){
    for(let i=0;i<20&&!stopped;i++){
     if(!await tx(payScore)&&!await tx(payDraw))break;
     if(i===19)delay=150;
+   }
+   if(Date.now()>=nextCheck){
+    nextCheck=Date.now()+60000;
+    console.info(JSON.stringify({event:'live_draw_receipts',...await tx(drawHealth)}));
    }
   }catch(e){warn(e)}
   if(!stopped)timer=setTimeout(tick,delay).unref();

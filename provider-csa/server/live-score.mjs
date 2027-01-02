@@ -232,6 +232,13 @@ export async function readScore(c,account,viewer,at,now,offset=0){
   JOIN sw_csa.live_score d ON d.id=p.event WHERE d.account=$1 AND NOT p.cancelled
   AND p.ends>=$2 ORDER BY p.starts`,[account,now-31*86400000])).rows;
  const result={currency:'ETB',periods,board:null,notice:null,now};
+ if(!at){
+  const draw=await randomResults(c,account,viewer,now,offset);
+  if(draw&&(!periods.length||['Scheduled','Live'].includes(draw.status)||draw.open)){
+   result.draw=draw;
+   return result;
+  }
+ }
  if(!periods.length)return result;
  const start=at??periods.find(p=>+p.ends>now)?.starts??periods.at(-1).starts;
  if(!periods.some(p=>String(p.starts)===String(start)))fail('INVALID_FILTER');
@@ -267,4 +274,22 @@ export async function readScore(c,account,viewer,at,now,offset=0){
   board.held=due.filter(x=>x.position>0&&x.held).length;
  }
  return result;
+}
+
+// A draw started under the earlier random rules keeps its exact positions.
+// Never turn an existing random selection into a score or another payment.
+async function randomResults(c,account,viewer,now,offset){
+ const d=(await c.query(`SELECT id,cycle,starts,duration,closed,stopped,winners,places FROM sw_csa.live_draw
+  WHERE account=$1 AND (closed IS NULL OR closed>$2) ORDER BY closed IS NULL DESC,closed DESC LIMIT 1`,[account,now-86400000])).rows[0];
+ if(!d||d.closed&&viewer===null)return null;
+ if(viewer===null)return {open:true};
+ const {rows}=await c.query(`SELECT a.position,a.amount,a.paid,a.chosen,a.recipient=$3 AS yours,
+  CASE WHEN length(u.public_id::text)>3 THEN left(u.public_id::text,3)||'****' ELSE '****' END player
+  FROM sw_csa.live_draw_awards a JOIN sw_rebuild.users u ON u.id=a.recipient AND u.role='player'
+  WHERE a.draw=$1 AND a.cycle=$2 AND a.position>$4 ORDER BY a.position LIMIT 101`,[d.id,d.cycle,viewer,offset]);
+ const mine=(await c.query(`SELECT a.position,a.amount,a.paid FROM sw_csa.live_draw_awards a
+  WHERE a.draw=$1 AND a.cycle=$2 AND a.recipient=$3 AND a.position>0`,[d.id,d.cycle,viewer])).rows[0];
+ const starts=+d.starts+(d.cycle-1)*d.duration;
+ return {starts,ends:starts+d.duration,status:d.closed?(d.stopped?'Stopped':'Final'):now<starts?'Scheduled':'Live',
+  count:d.winners,places:d.places,offset,more:rows.length>100,rows:rows.slice(0,100),mine:mine||null};
 }

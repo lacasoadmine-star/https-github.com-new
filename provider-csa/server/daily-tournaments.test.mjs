@@ -34,6 +34,10 @@ test('daily tournaments use only an explicitly funded pool and settled ETB round
  CREATE TABLE sw_rebuild.users(id text PRIMARY KEY,username text,role text,status text,public_id bigint);
  CREATE TABLE sw_rebuild.sessions(token text PRIMARY KEY,user_id text,expires bigint);
  CREATE TABLE sw_rebuild.wallets(id text PRIMARY KEY,balance bigint CHECK(balance>=0));
+ CREATE FUNCTION sw_rebuild.sw_live_touch(text[]) RETURNS void LANGUAGE SQL AS $$ SELECT $$;
+ CREATE FUNCTION sw_rebuild.sw_live_user_change() RETURNS trigger LANGUAGE plpgsql AS $$
+ BEGIN PERFORM sw_live_touch(ARRAY[NEW.id]); RETURN NEW; END $$;
+ CREATE TRIGGER wallet_live_change AFTER UPDATE ON sw_rebuild.wallets FOR EACH ROW EXECUTE FUNCTION sw_rebuild.sw_live_user_change();
  CREATE TABLE sw_rebuild.account_limits(user_id text PRIMARY KEY,max_balance bigint);
  CREATE TABLE sw_rebuild.transfers(id text PRIMARY KEY,sender text,recipient text,amount bigint,kind text,actor text,notes text);
  CREATE TABLE sw_rebuild.ledger(transfer_id text,wallet_id text,delta bigint,PRIMARY KEY(transfer_id,wallet_id));
