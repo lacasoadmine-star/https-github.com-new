@@ -227,3 +227,26 @@ if(mode==='strict'){
  }
  console.log('Play selection modules, entry documents and login return checks passed');
 }
+
+if(mode==='strict'){
+ const {displayAssets,displayRevision,resumePath}=await mod('play-display');
+ const {assets}=await mod('assets');
+ const {videoAssets}=await mod('video-assets');
+ const {playAssets}=await mod('play-intent');
+ const files=displayAssets(videoAssets(assets),playAssets(assets),assets);
+ for(const [name,expected]of Object.entries(files)){
+  const res=await handler.fetch(new Request(origin+'/csa-assets-r3/'+name+'?v='+displayRevision),env,{});
+  assert.equal(res.status,200);
+  assert.equal(await res.text(),expected);
+ }
+ for(const g of source){
+  const path='/games/csa_'+g.game_id;
+  assert.equal(resumePath('/g/'+g.game_id),path);
+  assert.equal(resumePath(path),path);
+ }
+ for(const bad of ['https://test.invalid/g/12','/g/','/g/23?x','/g/../12','//games/csa_3','/games/test','/g/#1'])assert.equal(resumePath(bad),'');
+ assert(files['play-resume.mjs'].includes('preferences.mjs?v='+displayRevision));
+ assert(files['play-recover.mjs'].includes('preferences.mjs?v='+displayRevision));
+ assert(files['dashboard-catalogue.mjs'].includes('dashboard-live.mjs?v='+displayRevision));
+ console.log('New Play graph, short and canonical resume paths checked for '+source.length+' games');
+}

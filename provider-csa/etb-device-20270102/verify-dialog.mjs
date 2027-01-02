@@ -7,8 +7,9 @@ assert(base && /^[a-zA-Z0-9_./-]+$/.test(base));
 const {videoAssets,sheetControls}=await import((base.startsWith('/')?base:'./'+base)+'/video-assets.mjs');
 const {assets}=await import((base.startsWith('/')?base:'./'+base)+'/assets.mjs');
 const {playAssets,annotateEtb,etbNotice}=await import((base.startsWith('/')?base:'./'+base)+'/play-intent.mjs');
-const ui=videoAssets(assets);
-const entry=playAssets(assets);
+const {displayAssets,continueGrid}=await import((base.startsWith('/')?base:'./'+base)+'/play-display.mjs');
+const ui=displayAssets(videoAssets(assets),playAssets(assets),assets);
+const entry=ui;
 const dom=new JSDOM('<!DOCTYPE html><body><button id="opener">Card</button></body>',{url:'https://superwinn.net/?view=games',pretendToBeVisual:true});
 const {window:w}=dom;const doc=w.document;
 let width=390;
@@ -47,8 +48,8 @@ for(width of [320,360,390,412,430,760,1024,1440]){
  if(sheet().open)$('[data-sheet-close]').click();assert(!sheet().open);
 }
 width=390;openDetails(item,$('#opener'));
-const play=$('.restored-sheet-play');play.click();play.click();assert(play.disabled);assert.equal(launches,1);
-await wait(20);assert(!play.disabled);assert.equal(launches,1);
+const play=$('.restored-sheet-play');play.click();play.click();assert(play.disabled);assert.equal(launches,1);assert.equal($('.sw-play-progress').textContent,'Opening game · ETB');
+await wait(20);assert(!play.disabled);assert.equal(launches,1);assert.equal($('.sw-play-progress').textContent,'');
 w.dispatchEvent(new w.Event('pagehide'));assert(!sheet().open);
 const visits=[];globalThis.location={href:w.location.href,origin:w.location.origin,assign:url=>visits.push(url)};
 globalThis.fetch=async(p,options)=>Response.json({login_url:'/?view=games&return_to='+encodeURIComponent(p)},{status:401});
@@ -89,16 +90,31 @@ io([{isIntersecting:true}]);await wait(20);
 const panel=lobby.element.shadowRoot,rail=panel.querySelector('.rail');
 assert.equal(rail.children.length,10);const vals=[...rail.querySelectorAll('strong')].map(e=>Number(e.textContent.replaceAll(' ','').replace('ETB','')));
 assert(vals.every((v,i)=>v>=1000&&(!i||v<=vals[i-1])));
+const target=rail.firstChild.querySelector('button');
+for(const [dx,dy] of [[-75,0],[50,0],[0,100]]){
+ for(const [type,x,y] of [['pointerdown',100,125],['pointerup',100+dx,125+dy],['click',100+dx,125+dy]])
+  target.dispatchEvent(new w.MouseEvent(type,{bubbles:true,cancelable:true,clientX:x,clientY:y,detail:1}));
+ assert(!sheet().open);
+}
+target.click();assert(sheet().open);$('[data-sheet-close]').click();
 const first=rail.firstChild;rail.dispatchEvent(new w.Event('pointerdown'));offset=20000;
 await lobby.refresh();assert.equal(first,rail.firstChild);
 w.dispatchEvent(new w.Event('pointerup'));rail.scrollLeft=262;rail.dispatchEvent(new w.Event('scroll'));
 await wait(100);assert.equal(first,rail.firstChild);await wait(110);assert.notEqual(first,rail.firstChild);assert.equal(rail.scrollLeft,262);
 panel.querySelector('[data-period=month]').click();await wait(20);
-assert.equal(rail.children.length,10);let history=0;
+assert.equal(rail.children.length,10);assert.equal(rail.scrollLeft,0);let history=0;
 for(const c of rail.children){
  const h=JSON.parse(c.dataset.result).game.status==='historical';
  c.querySelector('button').click();assert(sheet().open);assert.equal(!!$('dialog form'),!h);
  if(h)history++;$('[data-sheet-close]').click();
 }
-panel.querySelector('[data-period=day]').click();await wait(20);assert.equal(rail.children.length,10);lobby.dispose();w.close();
+panel.querySelector('[data-period=day]').click();await wait(20);assert.equal(rail.children.length,10);lobby.dispose();
+let onScroll,raf,added=0,ready=false;
+const stop=continueGrid({getClientRects:()=>[{}],getBoundingClientRect:()=>({top:830,bottom:874}),isConnected:true,click:()=>{added++;ready=false;}},()=>ready,{
+ get scrollY(){return scrollY;},innerHeight:740,addEventListener:(k,v)=>{onScroll=v;},removeEventListener:()=>{onScroll=null;},requestAnimationFrame:f=>{raf=f;return 1;}
+});
+for(const [y,enabled,count] of [[400,true,0],[510,false,0],[600,true,1],[610,false,1],[550,true,1],[730,true,2]]){
+ globalThis.scrollY=y;ready=enabled;onScroll();raf();assert.equal(added,count);
+}
+stop();assert.equal(onScroll,null);w.close();
 console.log({widthCases:8,day:vals.length,month:10,history,doubleTapPosts:launches,result:'PASS'});

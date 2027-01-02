@@ -1,3 +1,4 @@
+import {displayRevision} from './play-display.mjs';
 import {walletRevision,etbNotice} from './play-intent.mjs';
 import {readFileSync} from 'node:fs';
 import {revision,dragRevision} from './video-assets.mjs';
@@ -121,6 +122,24 @@ export async function winnerLabels(snapshot,binding,rows){
   next['dashboard-patch.mjs']="import {annotateEtb} from './play-intent.mjs';\n"+next['dashboard-patch.mjs'];
   edit('dashboard-patch.mjs',' return result;', ' return annotateEtb(result);');
   edit('directory.mjs',"const action=game?playControl(officialGamePath(game.game_id))", "const action=game?(game.game_id==='69877'?'<p>'+escapeHtml("+JSON.stringify(etbNotice)+")+'</p>':'')+playControl(officialGamePath(game.game_id))");
+  next['play-display.mjs']=readFileSync(new URL('./play-display.mjs',import.meta.url),'utf8');
+  next[worker]="import {displayAssets,displayRevision} from './play-display.mjs';\n"+next[worker]+
+   "\nconst displayView=displayAssets(mobileView,playView,assets);\n";
+  edit(worker,'const body=v===walletRevision', 'const body=v===displayRevision&&Object.hasOwn(displayView,name)?displayView[name]:v===walletRevision');
+  // Preserve old URLs. Move only the Games graph to the new revision.
+  for(const file of ['dashboard-r3.css','catalogue-controls.mjs']){
+   next[worker]=next[worker].replaceAll(file+'?v='+revision,file+'?v='+displayRevision);
+  }
+  edit(worker,"if(p===lobby)e.setAttribute('src',p+'?csa="+walletRevision+"')",
+    "if(p===lobby)e.setAttribute('src',p+'?csa="+displayRevision+"')");
+  edit(worker,'play-resume.mjs?v='+walletRevision,'play-resume.mjs?v='+displayRevision);
+  edit('dashboard-patch.mjs','preferences.mjs?v='+walletRevision,'preferences.mjs?v='+displayRevision);
+  edit('dashboard-patch.mjs','catalogue-play.mjs?v='+dragRevision,'catalogue-play.mjs?v='+displayRevision);
+  for(const file of ['play-shell.mjs',worker]){
+   const old='play-recover.mjs?v=direct-play-20261214-r1';
+   if(!next[file].includes(old))throw Error('Review recovery');
+   next[file]=next[file].replaceAll(old,'play-recover.mjs?v='+displayRevision);
+  }
  }
  return next;
 }

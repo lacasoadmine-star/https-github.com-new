@@ -18,7 +18,7 @@ The strict build adds a draggable small-screen sheet header, a busy indicator, r
 
 To run the optional DOM checks, use an isolated working directory, install jsdom 26.1.0 locally, and copy verify-dialog.mjs there. Use the exact assembled release path as the argument. Provide a reviewed snapshot of the current public lobby module at ui/existing.mjs and the public dashboard-catalogue module at ui/from-dashboard-catalogue.mjs. These include the additional production presentation transforms. The scripts must be trusted code. Supply recent public daily and monthly winner responses for this Ethiopia day/month at qa-day.json and qa-month.json with ten results per period. The tests stub network requests locally. These simulate pointer and form events and do not measure rendering on a physical phone.
 
-The current wallet release is the project's one-off Railway deployment of the parent commit. The presentation release changes only this directory. Integrate the fixes before any future deployment from a different branch. Verify the new deployed SHA and Worker version first.
+Railway uses one-off deployments from this branch. The presentation changes are confined to this directory. Integrate the fixes before any future deployment from a different branch. Verify the new deployed SHA and Worker version first.
 
 ## Player wallet and Play handoff
 
@@ -29,3 +29,9 @@ New Play responses require a non-empty session ID. Conflicting play currencies a
 One studio view for SmartSoft game 69877 displayed USD despite an ETB launch response. Its lobby and direct entry carry a warning. It remains listed. Remove the warning only after native ETB display is verified. Check the operator configuration for all studios, including initial stakes and supported bet levels. The documented CSA session request has no initial wager parameter. The wallet cannot infer an exchange rate or reprice a signed movement.
 
 Set SW_CHECK_ALL_LAUNCHES=1 on the strict verification command to exercise a fixture POST and receipt reload on both device types for every public catalogue ID. This exercises the Superwin integration with simulated upstream responses. A real per-title acceptance run needs the provider's operator test environment. Use the current verify-dialog.mjs with the same isolated setup above for delayed, dismissed and superseded Play responses.
+
+## Games touch and settlement review
+
+The display revision uses the existing Play form and shows a dismissible waiting state until the verified URL arrives. A drag on a result does not open its game. Switching periods resets the Winners rail to its first card. On Games, downward scrolling near Load more calls the original pagination button. Explicit loading remains available. Short and canonical paths share the same recovery target. All three earlier asset revisions remain available. No new code is injected into the provider frame.
+
+The wallet change in f3088ec restores signed zero-price free rounds to exact grant matching, recognizes the additional free_spin spelling for independent awards, and reports the current wallet on CSA callback replays after proving the original receipt. The status endpoint still describes the original posting. The incident check reads a bounded period of CSA history and compares gross amounts against public-game, player and round keys in the existing read-only pool. It expires after a day. Late, reversed or partial records need separate investigation. No aggregate is authority to issue a payment.
