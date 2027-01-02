@@ -30,6 +30,13 @@ export function build(source,guard,strict=false){
  edit('play-shell.mjs','play-session.css?v=reference-20261212-r2','play-session.css?v=etb-fit-20270102-r1');
  edit(worker,'const headers={\'content-type\':a.type,',`if(name==='play-session.css'&&url.searchParams.get('v')==='etb-fit-20270102-r1')return new Response(request.method==='HEAD'?null:${JSON.stringify(css)},{headers:{'content-type':'text/css; charset=utf-8','cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}});\n   const headers={'content-type':a.type,`);
  if(strict){
+  // Old tabs keep their cached CSS. The current game page gets only the
+  // available viewport and the existing post-session recovery actions.
+  const studioCss=readFileSync(new URL('./studio-viewport.css',import.meta.url),'utf8');
+  const studioRevision='studio-viewport-20270102-r1';
+  edit('play-shell.mjs','play-session.css?v=etb-fit-20270102-r1','play-session.css?v='+studioRevision);
+  const oldStyle="if(name==='play-session.css'&&url.searchParams.get('v')==='etb-fit-20270102-r1')";
+  edit(worker,oldStyle,`if(name==='play-session.css'&&url.searchParams.get('v')==='${studioRevision}')return new Response(request.method==='HEAD'?null:${JSON.stringify(studioCss)},{headers:{'content-type':'text/css; charset=utf-8','cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}});\n   ${oldStyle}`);
   next['player-return.mjs']=readFileSync(new URL('./player-return.mjs',import.meta.url),'utf8');
   next['etb-settings.mjs']=readFileSync(new URL('./etb-settings.mjs',import.meta.url),'utf8');
   next[worker]="import {patchPlayerAmount,patchPlayerReturn} from './player-return.mjs';\n"+next[worker];

@@ -32,6 +32,7 @@ const env={PORTAL:'player',PLAYER_ORIGIN:origin,CSA_SECRET:'testing-only',CSA_KE
    assert.equal(b.action,'open');assert.equal(b.id,key);
    return Response.json({account_player_id:canonical,player_id:'internal',game_id:subject,email:'fixture@example.org',phone:'+10000000000',currency:'ETB',...walletPatch});
  }}};
+const fixtureUrl=gameId=>'https://api.casinosoftwareaggregator.com/play/test-session?fixture='+gameId+'&ticket=sample%2Bvalue%3D';
 globalThis.fetch=async(u,init)=>{
  const path=new URL(u).pathname;
  if(path==='/v1/account')return Response.json({wallet_url:origin+'/api/csa/wallet',status:'active',credit:1});
@@ -39,7 +40,7 @@ globalThis.fetch=async(u,init)=>{
  const d=JSON.parse(init.body);
  assert.equal(d.player_id,canonical);assert.equal(d.currency,'ETB');assert.equal(d.game_id,subject);
  for(const field of ['balance','bet','bet_amount','stake','amount','default_bet'])assert(!Object.hasOwn(d,field));observed.push(d.device);launches++;
- return Response.json({launch_url:'https://api.casinosoftwareaggregator.com/play/test-session',session_id:'test-session',player_id:d.player_id,demo:false,currency:'ETB',...patch});
+ return Response.json({launch_url:fixtureUrl(subject),session_id:'test-session',player_id:d.player_id,demo:false,currency:'ETB',...patch});
 };
 const login='sw_session='+'1'.repeat(64),headers={origin,cookie:login,'content-type':'application/x-www-form-urlencoded',accept:'application/json','x-superwin-play':'inline-v1'};
 const go=(id,device)=>handler.fetch(new Request(origin+'/games/csa_'+id,{method:'POST',headers:{...headers,'user-agent':device},body:'mode=real'}),env,{});
@@ -73,7 +74,13 @@ try{
      const cookie=[login,...launch.headers.getSetCookie().map(s=>s.split(';')[0])].join('; ');
      const open=await handler.fetch(new Request(origin+path,{headers:{cookie,'user-agent':ua,accept:'text/html'}}),env,{});
      assert.equal(open.status,200);
-     const doc=await open.text();assert(doc.includes('<iframe')&&doc.includes('https://api.casinosoftwareaggregator.com/play/test-session'));
+     const doc=await open.text();
+     const frames=[...doc.matchAll(/<iframe\b[^>]*\bsrc="([^"]+)"[^>]*>/g)];
+     assert.equal(frames.length,1);
+     assert.equal(frames[0][1].replaceAll('&amp;','&'),fixtureUrl(id));
+     assert(frames[0][0].includes('allowfullscreen'));
+     assert(doc.includes('play-session.css?v=studio-viewport-20270102-r1'));
+     assert(!/<(?:canvas|svg|img|video|style)\b|\b(?:srcdoc|style)=/.test(doc));
     }
    }
    assert.equal(launches-prior,2*source.length);assert.equal(telemetry.size,source.length);
@@ -90,7 +97,22 @@ try{
  patch={};walletPatch={currency:'USD'};
  const before=launches;assert.notEqual((await go('69877','Android')).status,200);assert.equal(launches,before);
  const doc=await playShell({url:valid.launch_url,id:key,title:'test',serverChecked:true}).text();
- assert(doc.includes('short-game-url.mjs')&&doc.includes('etb-fit-20270102-r1'));
+ assert(doc.includes('short-game-url.mjs'));
+ if(mode==='strict'){
+  const sheet='/csa-assets-r3/play-session.css?v=studio-viewport-20270102-r1';
+  assert(doc.includes(sheet));
+  const req=async method=>handler.fetch(new Request(origin+sheet,{method}),env,{});
+  const rendered=await req('GET'),head=await req('HEAD');
+  assert.equal(rendered.status,200);assert.equal(head.status,200);
+  assert.equal(await head.text(),'');
+  assert.equal(rendered.headers.get('content-type'),'text/css; charset=utf-8');
+  const css=await rendered.text();
+  assert.equal(css,read(new URL('./studio-viewport.css',import.meta.url),'utf8'));
+  for(const edge of ['top','left','bottom','right'])assert(css.includes('env(safe-area-inset-'+edge+',0px)'));
+  assert(!/max-width|color-scheme|transform:|clip-path|z-index|position:|url\(|filter:|content:|aspect-ratio:/.test(css));
+  assert(css.includes('body:not(:has(iframe)) > header:has(#retry-play:not([hidden]))'));
+  console.log('Studio viewport, frame and recovery separation checked');
+ }else assert(doc.includes('etb-fit-20270102-r1'));
  const css=await handler.fetch(new Request(origin+'/csa-assets-r3/play-session.css?v=etb-fit-20270102-r1'),env,{});
  assert.equal(css.status,200);assert.match(await css.text(),/safe-area-inset-bottom/);
  console.log(JSON.stringify({checked,mobileCount,desktop:checked,launches,requests,passed:true}));

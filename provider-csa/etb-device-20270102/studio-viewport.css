@@ -1,0 +1,42 @@
+/* The signed studio document owns the whole safe area. The host does not
+   prescribe a theme, a fixed aspect ratio, a logo, or any in-game controls. */
+html {
+ height:100%;
+ background:#000;
+}
+body {
+ box-sizing:border-box;
+ margin:0;
+ height:100%;
+ height:100dvh;
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px)
+         env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+main, main > iframe {
+ display:block;
+ border:0;
+ width:100%;
+ height:100%;
+}
+/* The existing session client removes the iframe before offering recovery.
+   Keep the recovery actions in normal flow and outside the active game. */
+header, main:empty, #retry-play[hidden], #connection[hidden] {display:none}
+body:not(:has(iframe)) > header:has(#retry-play:not([hidden])) {
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:8px 12px;
+ background:#061322;
+ color:white;
+ font:14px system-ui;
+}
+header span, #connection {overflow-wrap:anywhere;min-width:0}
+#exit, #retry-play {
+ display:inline-flex;
+ align-items:center;
+ min-height:44px;
+ color:white;
+ touch-action:manipulation;
+}
+#retry-play {background:#143652;margin-inline-start:auto}

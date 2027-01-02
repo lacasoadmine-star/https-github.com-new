@@ -51,3 +51,9 @@ The signed-in Player header, account and drawer share an exact ETB formatter. Th
 The direct revision keeps the artwork, title, preference controls, Close, and the original Play Now button in place while a launch is pending. Only the submit button is disabled. Rapid taps share one request. A normal initial pageshow event cannot release that lock. An explicit retry clears the previous error message and keeps the scroll position. The direct game link uses the same Play Now label with an accessible ETB description. The studio URL, native audio prompt, help, stake options, balance, fullscreen permissions and gameplay stay under provider control.
 
 For the complete local DOM test add the public games JSON as the second argument to verify-dialog.mjs. The test uses the real catalogue transformation, an isolated DOM, and stubbed responses. It opens every sheet, taps twice, checks the single request and game path, then returns to the list. It makes no provider requests and cannot confirm the rendered game or the first wager on a phone.
+
+### Studio viewport
+
+The game page loads studio-viewport.css on the new immutable URL. The approved provider URL and sandbox remain unchanged. The host uses the full safe area in normal document flow. It no longer specifies a maximum landscape width or forces a dark color scheme. The Superwin recovery controls require both a removed frame and a visible retry action. Never synthesize a studio logo, name, bet control or balance over the game.
+
+Run `python verify-studio.py` with the same selector dependencies as the Games viewport tests. Pass the downloaded stylesheet as an argument to verify production. The full launch run checks that the fixture URL including its encoded query arrives intact in the single game frame. Source, route and selector checks cannot establish which native artwork a studio actually serves. Verify that separately on a provider-authorized device.
