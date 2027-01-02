@@ -1,6 +1,6 @@
 import {playerAmountRevision} from './player-return.mjs';
 import {viewportRevision} from './games-viewport.mjs';
-import {displayRevision} from './play-display.mjs';
+import {displayRevision,directRevision} from './play-display.mjs';
 import {walletRevision,etbNotice} from './play-intent.mjs';
 import {readFileSync} from 'node:fs';
 import {revision,dragRevision} from './video-assets.mjs';
@@ -125,7 +125,7 @@ export async function winnerLabels(snapshot,binding,rows){
   edit('dashboard-patch.mjs',' return result;', ' return annotateEtb(result);');
   edit('directory.mjs',"const action=game?playControl(officialGamePath(game.game_id))", "const action=game?(game.game_id==='69877'?'<p>'+escapeHtml("+JSON.stringify(etbNotice)+")+'</p>':'')+playControl(officialGamePath(game.game_id))");
   next['play-display.mjs']=readFileSync(new URL('./play-display.mjs',import.meta.url),'utf8');
-  next[worker]="import {displayAssets,displayRevision} from './play-display.mjs';\n"+next[worker]+
+  next[worker]="import {displayAssets,displayRevision,directRevision} from './play-display.mjs';\n"+next[worker]+
    "\nconst displayView=displayAssets(mobileView,playView,assets);\n";
   edit(worker,'const body=v===walletRevision', 'const body=v===displayRevision&&Object.hasOwn(displayView,name)?displayView[name]:v===walletRevision');
   // Preserve old URLs. Move only the Games graph to the new revision.
@@ -143,9 +143,19 @@ export async function winnerLabels(snapshot,binding,rows){
    next[file]=next[file].replaceAll(old,'play-recover.mjs?v='+displayRevision);
   }
   next['games-viewport.mjs']=readFileSync(new URL('./games-viewport.mjs',import.meta.url),'utf8');
-  next[worker]="import {viewportRevision,viewportCss} from './games-viewport.mjs';\n"+next[worker];
+  next[worker]="import {viewportRevision,viewportCss,stickyCss} from './games-viewport.mjs';\n"+next[worker];
   edit(worker,'dashboard-r3.css?v='+displayRevision,'dashboard-r3.css?v='+viewportRevision);
   edit(worker,'const body=v===displayRevision',"const body=v===viewportRevision&&name==='dashboard-r3.css'?displayView[name]+viewportCss:v===displayRevision");
+  // Match the lobby on direct game links, including the ETB accessible name.
+  edit('directory.mjs','<button type="submit">Play · ETB</button>',
+    '<button type="submit" aria-label="Play Now · ETB">Play Now</button>');
+  // Use the normal Play button and leave the studio interface in its own frame.
+  next[worker]+="\nconst directView=displayAssets(videoAssets(assets,true),playView,assets,true);\ndirectView['dashboard-r3.css']+=stickyCss;\n";
+  edit(worker,'const body=v===viewportRevision',"const body=v===directRevision&&Object.hasOwn(directView,name)?directView[name]:v===viewportRevision");
+  edit(worker,'dashboard-r3.css?v='+viewportRevision,'dashboard-r3.css?v='+directRevision);
+  for(const file of [worker,'dashboard-patch.mjs','play-shell.mjs']){
+   next[file]=next[file].replaceAll(displayRevision,directRevision);
+  }
  }
  return next;
 }

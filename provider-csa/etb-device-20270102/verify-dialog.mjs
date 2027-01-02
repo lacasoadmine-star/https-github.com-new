@@ -8,7 +8,7 @@ const {videoAssets,sheetControls}=await import((base.startsWith('/')?base:'./'+b
 const {assets}=await import((base.startsWith('/')?base:'./'+base)+'/assets.mjs');
 const {playAssets,annotateEtb,etbNotice}=await import((base.startsWith('/')?base:'./'+base)+'/play-intent.mjs');
 const {displayAssets,continueGrid}=await import((base.startsWith('/')?base:'./'+base)+'/play-display.mjs');
-const ui=displayAssets(videoAssets(assets),playAssets(assets),assets);
+const ui=displayAssets(videoAssets(assets,true),playAssets(assets),assets,true);
 const entry=ui;
 const dom=new JSDOM('<!DOCTYPE html><body><button id="opener">Card</button></body>',{url:'https://superwinn.net/?view=games',pretendToBeVisual:true});
 const {window:w}=dom;const doc=w.document;
@@ -48,8 +48,21 @@ for(width of [320,360,390,412,430,760,1024,1440]){
  if(sheet().open)$('[data-sheet-close]').click();assert(!sheet().open);
 }
 width=390;openDetails(item,$('#opener'));
-const play=$('.restored-sheet-play');play.click();play.click();assert(play.disabled);assert.equal(launches,1);assert.equal($('.sw-play-progress').textContent,'Opening game · ETB');
-await wait(20);assert(!play.disabled);assert.equal(launches,1);assert.equal($('.sw-play-progress').textContent,'');
+const play=$('.restored-sheet-play');
+const originalCard=sheet().textContent;
+const cover=$('.restored-sheet-art');
+sheet().scrollTop=41;
+play.click();w.dispatchEvent(new w.Event('pageshow'));play.click();
+assert(play.disabled);assert.equal(launches,1);
+assert.equal(play.getAttribute('aria-busy'),'true');
+assert.equal(sheet().textContent,originalCard);
+assert.equal(sheet().scrollTop,41);
+assert.equal($('.restored-sheet-art'),cover);assert(!$('.sw-play-progress'));
+assert($('[data-sheet-close]')&&!$('[data-sheet-close]').disabled);
+await wait(20);assert(!play.disabled);assert.equal(launches,1);assert(!$('.sw-play-progress'));
+assert.equal(play.textContent,'Try Play Now again');
+play.click();assert.equal(launches,2);assert.equal(play.textContent,'Play Now');assert(!play.title);
+await wait(20);assert(!play.disabled);
 w.dispatchEvent(new w.Event('pagehide'));assert(!sheet().open);
 const visits=[];globalThis.location={href:w.location.href,origin:w.location.origin,assign:url=>visits.push(url)};
 globalThis.fetch=async(p,options)=>Response.json({login_url:'/?view=games&return_to='+encodeURIComponent(p)},{status:401});
@@ -116,5 +129,39 @@ const stop=continueGrid({getClientRects:()=>[{}],getBoundingClientRect:()=>({top
 for(const [y,enabled,count] of [[400,true,0],[510,false,0],[600,true,1],[610,false,1],[550,true,1],[730,true,2]]){
  globalThis.scrollY=y;ready=enabled;onScroll();raf();assert.equal(added,count);
 }
-stop();assert.equal(onScroll,null);w.close();
-console.log({widthCases:8,day:vals.length,month:10,history,doubleTapPosts:launches,result:'PASS'});
+stop();assert.equal(onScroll,null);
+if(process.argv[3]){
+ const root=(base.startsWith('/')?base:'./'+base)+'/';
+ const {gameDto}=await import(root+'catalogue.mjs');
+ const {catalogueEntry}=await import(root+'directory.mjs');
+ const games=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
+ const seen=new Set();
+ let active,calls=0,routed=0;
+ globalThis.location={href:w.location.href,origin:w.location.origin,assign:path=>{assert.equal(path,active);routed++}};
+ globalThis.fetch=async(path,o)=>{
+  assert.equal(path,active);assert.equal(o.method,'POST');assert.equal(o.body,'mode=real');
+  assert.equal(o.credentials,'same-origin');calls++;
+  return success(path);
+ };
+ for(const game of games){
+  active='/games/csa_'+game.game_id;
+  const picked=publicGame(catalogueEntry(gameDto(game)));
+  assert(picked&&picked.playPath===active);
+  openDetails(picked,$('#opener'));
+  assert(sheet().open);
+  assert.equal($('.restored-sheet-title').textContent,game.name.trim());
+  const b=$('.restored-sheet-play');
+  assert.equal(b.textContent,'Play Now');
+  assert.equal(b.form.getAttribute('action'),active);
+  assert.equal(!!$('dialog [role=note]'),game.game_id==='69877');
+  b.click();b.click();
+  assert(b.disabled&&b.textContent==='Play Now'&&!$('.sw-play-progress'));
+  await new Promise(done=>setImmediate(done));
+  seen.add(active);assert.equal(calls,seen.size);assert.equal(routed,calls);
+  w.dispatchEvent(new w.Event('pagehide'));assert(!sheet().open);
+ }
+ assert.equal(seen.size,games.length);
+ console.log('Simulated catalogue Play Now', {cards:seen.size,taps:2*seen.size,calls,routed});
+}
+w.close();
+console.log({widthCases:8,day:vals.length,month:10,history,doubleTapPosts:1,afterManualRetry:launches,result:'PASS'});

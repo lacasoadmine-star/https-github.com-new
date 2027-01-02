@@ -1,6 +1,6 @@
 // Only the Games stylesheet changes. Previously cached modules and URLs retain their bytes.
 export const viewportRevision='games-viewport-20270102-r1';
-export const viewportCss=`
+const sticky=`
 /* Important rules in a named layer take priority over the unlayered legacy mobile
    skin and the later inline phone sheet. Keep the actual React wallet and date. */
 @layer swGamesViewport {
@@ -39,7 +39,10 @@ export const viewportCss=`
   }
   html[data-sw-dashboard] body[data-portal-view=games] .signed-in-header ~ * #zplay-live-catalog{--sw-games-offset:144px}
  }
- /* Preserve title, warning, progress and Close while the original Play request runs. */
+`;
+export const stickyCss=sticky+'}\n';
+// Legacy URL only.
+export const viewportCss=sticky+` /* Preserve title, warning, progress and Close while the original Play request runs. */
  #zplay-game-detail-sheet[open][data-catalog-release] .restored-sheet-content:has(.sw-launch-form[data-sw-submitting]) :is(.restored-sheet-art,.restored-sheet-preferences,.restored-sheet-play){
   display:none!important
  }

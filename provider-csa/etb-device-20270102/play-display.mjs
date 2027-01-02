@@ -44,7 +44,8 @@ export function continueGrid(more,ready,win=window){
  return ()=>{win.removeEventListener('scroll',scroll);if(frame!==null)win.cancelAnimationFrame(frame);};
 }
 
-const displayCss=`
+export const directRevision='games-direct-20270102-r1';
+const oldProgressCss=`
 /* The dialog stays dismissible during the single signed launch. The game itself
    remains entirely in the studio frame. Never obscure native controls. */
 #zplay-game-detail-sheet[open] .sw-play-progress{display:none}
@@ -67,7 +68,8 @@ const displayCss=`
 @media(prefers-reduced-motion:no-preference){
  #zplay-game-detail-sheet[open] form[data-sw-submitting] .sw-play-progress:before{animation:sw-play-wait .85s linear infinite}
 }
-@media(max-width:760px){
+`;
+const displayCss=`@media(max-width:760px){
  html.csa-dashboard-r3 body #zplay-game-detail-sheet[open][data-catalog-release] .restored-sheet-panel .restored-sheet-header{
   display:flex;align-items:center;min-height:60px!important;height:auto!important;padding:20px 58px 12px 16px!important
  }
@@ -86,7 +88,7 @@ const displayCss=`
 }
 `;
 
-export function displayAssets(mobile,play,assets){
+export function displayAssets(mobile,play,assets,plain=false){
  const out={...mobile,...play,'play-recover.mjs':assets['play-recover.mjs'].body};
  const edit=(k,from,to)=>{
   if(out[k].split(from).length!==2)throw Error('Review '+k+' '+from.slice(0,32));
@@ -105,6 +107,8 @@ export function displayAssets(mobile,play,assets){
     if(!path)throw Error('Select the game again from Games.');
     await beginPlay(path);`);
  out[resume]+='\n'+resumePath.toString()+'\n';
+ // Keep the earlier waiting panel solely for clients on its immutable URL.
+ if(!plain){
  edit(pref,'form.append(mode,button);',`form.append(mode,button);
  const progress=document.createElement('div');
  progress.className='sw-play-progress';progress.setAttribute('role','status');
@@ -116,6 +120,13 @@ export function displayAssets(mobile,play,assets){
    const reason=error.message===`);
  edit(pref,"const control=form.querySelector('button');",`const control=form.querySelector('button');
    const progress=form.querySelector('.sw-play-progress');if(progress)progress.textContent='';`);
+ }else{
+  // Keep the original submit button in place, including during a retry. Do
+  // not change the scroll offset or put a Superwin panel over the artwork.
+  edit(pref,"form.dataset.swSubmitting='1';",
+   "form.dataset.swSubmitting='1';button.textContent=label;button.removeAttribute('title');");
+  edit(pref,"window.addEventListener('pageshow',()=>{", "window.addEventListener('pageshow',e=>{if(!e.persisted)return;");
+ }
  edit(cat,' function favoriteIds(){',` const stopPaging=continueGrid(more,()=>!disposed&&!loading&&!slow&&!document.hidden&&retry.hidden&&
   root.dataset.connection!=='waiting'&&document.body.dataset.portalView==='games'&&!document.querySelector('dialog[open]'));
  function favoriteIds(){`);
@@ -136,6 +147,7 @@ export function displayAssets(mobile,play,assets){
       time{font-size:clamp(10px,2.9vw,12px)}
     }
     @media (min-width:900px) {`);
- out['dashboard-r3.css']+=displayCss;
+ out['dashboard-r3.css']+=(plain?'':oldProgressCss)+displayCss;
+ if(plain)for(const name of Object.keys(out))out[name]=out[name].replaceAll('?v='+displayRevision,'?v='+directRevision);
  return out;
 }

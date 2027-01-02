@@ -14,7 +14,7 @@ Retest real devices with operator-authorized test accounts. Compare the dashboar
 
 ## Mobile game details and winner cards
 
-The strict build adds a draggable small-screen sheet header, a busy indicator, responsive styles, and stable winner targets during a horizontal swipe. Public archived results remain visible but cannot start a retired title through the results sheet. The existing login round trip, account sync, game controls, favorites and order of the surrounding dashboard are retained. The browser continues to use its original Play form. Only failed admission before dispatch can repeat once on the three named routes. A 403 or 429 is final. Old immutable assets keep their original version.
+The strict build adds a draggable small-screen sheet header, a guarded Play action, responsive styles, and stable winner targets during a horizontal swipe. Public archived results remain visible but cannot start a retired title through the results sheet. The existing login round trip, account sync, game controls, favorites and order of the surrounding dashboard are retained. The browser continues to use its original Play form. Only failed admission before dispatch can repeat once on the three named routes. A 403 or 429 is final. Old immutable assets keep their original version.
 
 To run the optional DOM checks, use an isolated working directory, install jsdom 26.1.0 locally, and copy verify-dialog.mjs there. Use the exact assembled release path as the argument. Provide a reviewed snapshot of the current public lobby module at ui/existing.mjs and the public dashboard-catalogue module at ui/from-dashboard-catalogue.mjs. These include the additional production presentation transforms. The scripts must be trusted code. Supply recent public daily and monthly winner responses for this Ethiopia day/month at qa-day.json and qa-month.json with ten results per period. The tests stub network requests locally. These simulate pointer and form events and do not measure rendering on a physical phone.
 
@@ -32,16 +32,22 @@ Set SW_CHECK_ALL_LAUNCHES=1 on the strict verification command to exercise a fix
 
 ## Games touch and settlement review
 
-The display revision uses the existing Play form and shows a dismissible waiting state until the verified URL arrives. A drag on a result does not open its game. Switching periods resets the Winners rail to its first card. On Games, downward scrolling near Load more calls the original pagination button. Explicit loading remains available. Short and canonical paths share the same recovery target. All three earlier asset revisions remain available. No new code is injected into the provider frame.
+The original display revision used a separate dismissible waiting state. The current Play revision keeps the game card visible until the verified URL arrives. A drag on a result does not open its game. Switching periods resets the Winners rail to its first card. On Games, downward scrolling near Load more calls the original pagination button. Explicit loading remains available. Short and canonical paths share the same recovery target. All three earlier asset revisions remain available. No new code is injected into the provider frame.
 
 The wallet change in f3088ec restores signed zero-price free rounds to exact grant matching, recognizes the additional free_spin spelling for independent awards, and reports the current wallet on CSA callback replays after proving the original receipt. The status endpoint still describes the original posting. The incident check reads a bounded period of CSA history and compares gross amounts against public-game, player and round keys in the existing read-only pool. It expires after a day. Late, reversed or partial records need separate investigation. No aggregate is authority to issue a payment.
 
 ## Games viewport
 
-The viewport change only versions dashboard-r3.css. On phone-sized Games pages with enough height it keeps the original promotions, wallet and date controls visible while browsing. A wrapped narrow account header leaves the date in normal flow. The busy style hides the two preference buttons during submission, including when the later phone styles are present. It keeps the warning, progress and close action available. Verify the prior CSS remains byte-identical.
+The viewport change only versions dashboard-r3.css. On phone-sized Games pages with enough height it keeps the original promotions, wallet and date controls visible while browsing. A wrapped narrow account header leaves the date in normal flow. Only the previous immutable viewport revision hides the two preference buttons during submission. Verify the prior CSS remains byte-identical.
 
 For the optional selector tests install tinycss2, cssselect2 and lxml in a disposable Python environment and run `python verify-viewport.py /absolute/temp-output`. These checks exercise selectors and breakpoints. They do not replace device tests for physical layout, accessibility zoom and third-party game UI.
 
 ### Player balance
 
 The signed-in Player header, account and drawer share an exact ETB formatter. The existing profile request refreshes after a background tab becomes visible as well as a persisted restore. This change is independent of the launch payload, wallet processing, game frame, studio identity and the selected stake. Run `node verify-amount.mjs` for unit checks. The two optional arguments are the assembled release directory and a trusted snapshot of the previously served Player script.
+
+### Play Now
+
+The direct revision keeps the artwork, title, preference controls, Close, and the original Play Now button in place while a launch is pending. Only the submit button is disabled. Rapid taps share one request. A normal initial pageshow event cannot release that lock. An explicit retry clears the previous error message and keeps the scroll position. The direct game link uses the same Play Now label with an accessible ETB description. The studio URL, native audio prompt, help, stake options, balance, fullscreen permissions and gameplay stay under provider control.
+
+For the complete local DOM test add the public games JSON as the second argument to verify-dialog.mjs. The test uses the real catalogue transformation, an isolated DOM, and stubbed responses. It opens every sheet, taps twice, checks the single request and game path, then returns to the list. It makes no provider requests and cannot confirm the rendered game or the first wager on a phone.

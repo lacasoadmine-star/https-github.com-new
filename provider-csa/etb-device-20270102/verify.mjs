@@ -38,7 +38,7 @@ globalThis.fetch=async(u,init)=>{
  assert.equal(path,'/v1/sessions');assert.equal(init.method,'POST');
  const d=JSON.parse(init.body);
  assert.equal(d.player_id,canonical);assert.equal(d.currency,'ETB');assert.equal(d.game_id,subject);
- assert(!('balance' in d));observed.push(d.device);launches++;
+ for(const field of ['balance','bet','bet_amount','stake','amount','default_bet'])assert(!Object.hasOwn(d,field));observed.push(d.device);launches++;
  return Response.json({launch_url:'https://api.casinosoftwareaggregator.com/play/test-session',session_id:'test-session',player_id:d.player_id,demo:false,currency:'ETB',...patch});
 };
 const login='sw_session='+'1'.repeat(64),headers={origin,cookie:login,'content-type':'application/x-www-form-urlencoded',accept:'application/json','x-superwin-play':'inline-v1'};
@@ -220,8 +220,12 @@ if(mode==='strict'){
  }
  assert(transformed['play-resume.mjs'].includes('preferences.mjs?v='+walletRevision));
  assert(annotateEtb('content.append(art);').includes(etbNotice));
- for(const id of ['69877','x2d95704a31638fb','x3a863ddaa2b18a9']){
-  const doc=await gameEntryDocument(source.find(g=>g.game_id===id)).text();
+ for(const game of source){
+  const id=game.game_id;
+  const doc=await gameEntryDocument(game).text();
+  assert(doc.includes('aria-label="Play Now · ETB">Play Now</button>'));
+  assert.equal(doc.split('<form').length,2);
+  assert(doc.includes('action="/games/csa_'+id+'" method="post"'));
   assert.equal(doc.includes(etbNotice),id==='69877');
   assert(doc.includes('/games/csa_'+id)&&doc.includes('name="mode" value="real"'));
  }
@@ -229,7 +233,7 @@ if(mode==='strict'){
 }
 
 if(mode==='strict'){
- const {displayAssets,displayRevision,resumePath}=await mod('play-display');
+ const {displayAssets,displayRevision,directRevision,resumePath}=await mod('play-display');
  const {assets}=await mod('assets');
  const {videoAssets}=await mod('video-assets');
  const {playAssets}=await mod('play-intent');
@@ -239,7 +243,22 @@ if(mode==='strict'){
  const viewport=await handler.fetch(new Request(cssPath),env,{});
  assert.equal(viewport.status,200);
  assert.equal(await viewport.text(),files['dashboard-r3.css']+viewportCss);
- assert((await read(dir+'/worker.mjs','utf8')).includes('dashboard-r3.css?v='+viewportRevision));
+ const direct=displayAssets(videoAssets(assets,true),playAssets(assets),assets,true);
+ direct['dashboard-r3.css']+=(await mod('games-viewport')).stickyCss;
+ const worker=await read(dir+'/worker.mjs','utf8');
+ assert(worker.includes('dashboard-r3.css?v='+directRevision));
+ for(const [name,expected] of Object.entries(direct)){
+  const res=await handler.fetch(new Request(origin+'/csa-assets-r3/'+name+'?v='+directRevision),env,{});
+  assert.equal(res.status,200);
+  assert.equal(await res.text(),expected);
+  assert(!expected.includes(displayRevision));
+  assert(!/sw-play-progress|Opening game · ETB|sw-play-wait|sheet\.scrollTop=0/.test(expected),name);
+ }
+ assert(!direct['dashboard-r3.css'].includes('data-sw-submitting'));
+ assert(direct['dashboard-r3.css'].includes('position:sticky!important'));
+ assert(direct['preferences.mjs'].includes("button.setAttribute('aria-busy','true')"));
+ assert(direct['play-resume.mjs'].includes('preferences.mjs?v='+directRevision));
+ assert(direct['play-recover.mjs'].includes('preferences.mjs?v='+directRevision));
  assert(viewportCss.includes('position:sticky!important'));
  assert(viewportCss.includes('sw-launch-form[data-sw-submitting]'));
  assert(!viewportCss.includes('iframe'));

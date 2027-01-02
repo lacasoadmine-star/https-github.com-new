@@ -49,7 +49,7 @@ export function sheetControls(doc=document,win=window){
  },true);
 }
 
-const sheetCss=`
+const sheetCss=(plain=false)=>`
 @media(max-width:760px){
  html.csa-dashboard-r3 body #zplay-game-detail-sheet[open]{
   padding:0;max-height:calc(100dvh - max(10px,env(safe-area-inset-top)));
@@ -73,24 +73,24 @@ const sheetCss=`
  #zplay-game-detail-sheet[open] .sw-launch-form>.restored-sheet-play{
   min-height:46px;font:500 16px/1.4 Roboto,Arial,sans-serif
  }
- #zplay-game-detail-sheet[open] [aria-busy=true]::before{
+${plain?'':` #zplay-game-detail-sheet[open] [aria-busy=true]::before{
   content:"";width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;
   border-radius:50%;margin-inline-end:9px
  }
-}
+`}}
 @media (max-width:760px) and (max-height:520px){
  #zplay-game-detail-sheet[open] .restored-sheet-content{padding-top:6px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
  #zplay-game-detail-sheet[open] .restored-sheet-preferences{margin:8px 0}
  #zplay-game-detail-sheet[open][data-card-layout=landscape] .restored-sheet-art{max-height:max(80px,calc(100dvh - 220px));background:#0c1b2c}
  #zplay-game-detail-sheet[open][data-card-layout=landscape] .restored-game-cover{object-fit:contain}
 }
-@media(prefers-reduced-motion:no-preference){
+${plain?'':`@media(prefers-reduced-motion:no-preference){
  @keyframes sw-play-wait{to{rotate:1turn}}
  #zplay-game-detail-sheet[open] [aria-busy=true]::before{animation:sw-play-wait 1s linear infinite}
 }
-`;
+`}`;
 
-export function videoAssets(assets){
+export function videoAssets(assets,plain=false){
  const update=(source,a,b)=>{
   if(source.split(a).length!==2)throw Error('Review UI anchor '+a.slice(0,60));
   return source.replace(a,()=>b);
@@ -102,7 +102,7 @@ export function videoAssets(assets){
  result['catalogue-play.mjs']+='\n('+sheetControls.toString()+')();\n';
  result['dashboard-catalogue.mjs']=update(assets['dashboard-catalogue.mjs'].body,
   'dashboard-live.mjs?v=winners-20261220-r1','dashboard-live.mjs?v='+revision);
- result['dashboard-r3.css']=assets['dashboard-r3.css'].body+sheetCss;
+ result['dashboard-r3.css']=assets['dashboard-r3.css'].body+sheetCss(plain);
  let live=assets['dashboard-live.mjs'].body;
  // Allow the original details sheet to show a retired result without a launch.
  live=update(live,'return {game,player:row.player,','if(row.game.historical===true)game.status="historical";\n        return {game,player:row.player,');

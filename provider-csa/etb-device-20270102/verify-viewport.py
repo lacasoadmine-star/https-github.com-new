@@ -5,7 +5,7 @@ from pathlib import Path
 import tinycss2 as css
 import cssselect2 as match
 from lxml import html
-src=(Path(sys.argv[1])/'games-viewport.mjs').read_text().split(chr(96))[1]
+src=(Path(sys.argv[1])/'games-viewport.mjs').read_text().split(chr(96))[1]+'}\n'
 def rules(rows,active=True):
  for row in rows:
   if row.type in ['comment','whitespace']:continue
@@ -34,6 +34,6 @@ for w,h in [(320,630),(360,780),(375,700),(390,720),(412,780),(430,795),(760,740
    for k in ['notice','hdr','date']:
     assert (results[k].get('position')=='sticky')==(eligible and (k!='date' or w>375)),[w,h,view,role,k,results[k]]
    for k in ['art','pref','play','close','warning','progress']:
-    assert (results[k].get('display')=='none')==(pending and k in ['art','pref','play'])
+    assert results[k].get('display')!='none',[w,h,k,pending]
    n+=1
 print('PASS',n,'selector states. Rendering not simulated.')
