@@ -1,3 +1,5 @@
+import {readFileSync} from 'node:fs';
+import {revision,dragRevision} from './video-assets.mjs';
 import {checkedMain} from './entrypoints.mjs';
 
 export function build(source,guard,strict=false){
@@ -24,6 +26,38 @@ export function build(source,guard,strict=false){
  edit('play-shell.mjs','play-session.css?v=reference-20261212-r2','play-session.css?v=etb-fit-20270102-r1');
  edit(worker,'const headers={\'content-type\':a.type,',`if(name==='play-session.css'&&url.searchParams.get('v')==='etb-fit-20270102-r1')return new Response(request.method==='HEAD'?null:${JSON.stringify(css)},{headers:{'content-type':'text/css; charset=utf-8','cache-control':'public, max-age=31536000, immutable','x-content-type-options':'nosniff'}});\n   const headers={'content-type':a.type,`);
  if(strict){
+  // Previously cached resources are immutable. Version the entire import chain together.
+  next['video-assets.mjs']=readFileSync(new URL('./video-assets.mjs',import.meta.url),'utf8');
+  next[worker]="import {videoAssets,firstSheet,revision as videoRevision,dragRevision} from './video-assets.mjs';\n"+next[worker]+"\nconst mobileView=videoAssets(assets);\n";
+  for(const name of ['catalogue-controls.mjs','dashboard-r3.css']){
+   const before=name+'?v=tap-sheet-20261225-r2';
+   if(next[worker].split(before).length!==(name.endsWith('css')?2:3))throw Error('Unexpected UI import');
+   next[worker]=next[worker].replaceAll(before,name+'?v='+revision);
+  }
+  edit(worker,'?csa=tap-sheet-20261225-r2','?csa='+dragRevision);
+  edit('dashboard-patch.mjs','catalogue-play.mjs?v=tap-sheet-20261225-r2','catalogue-play.mjs?v='+dragRevision);
+  edit(worker,"return new Response(request.method==='HEAD'?null:a.body,{headers});",`const v=url.searchParams.get('v');
+   const body=name==='catalogue-play.mjs'&&v===dragRevision?mobileView[name]:
+    v===videoRevision&&Object.hasOwn(mobileView,name)?(name==='catalogue-play.mjs'?firstSheet(mobileView[name]):mobileView[name]):a.body;
+   return new Response(request.method==='HEAD'?null:body,{headers});`);
+  // A transient guard outage occurs before dispatch. Recheck the full policy once.
+  // Do not repeat account, payment, game or provider requests.
+  edit(worker,'const checked=await handleRequestGate(request,env);if(checked.status!==204)return checked;',`const checked=await gameAdmission(handleRequestGate,request,env,path);if(checked.status!==204)return checked;`);
+  next[worker]+=`
+export async function gameAdmission(check,request,env,path){
+ const verdict=await check(request,env);
+ if(verdict.status!==503||request.bodyUsed||request.signal?.aborted)return verdict;
+ const surface=request.method==='POST'&&/^\\/games\\/csa_[a-z0-9_-]{1,64}$/.test(path)?'launch':
+  request.method==='POST'&&path==='/api/csa/play-session'?'session':
+  request.method==='GET'&&path==='/api/csa/lobby'?'catalogue':'';
+ if(!surface)return verdict;
+ await new Promise(done=>setTimeout(done,240));
+ if(request.signal?.aborted)return verdict;
+ const second=await check(request,env);
+ console.info({event:'sw_play_admission_retry',surface,status:second.status});
+ return second;
+}
+`;
   // One delayed GET for a transient failure or a stale coordinator verdict.
   // An inactive account, bad callback registration or insufficient funds is final.
   const checker='provider-launch-check.mjs';

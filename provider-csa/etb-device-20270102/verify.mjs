@@ -96,3 +96,32 @@ if(mode==='strict'){
  assert.deepEqual(await ready({ready:false,reason:'WALLET_CONNECTION_PENDING'},active),[0,false]);
  console.log('Historical labels and provider registration fail-closed checks passed');
 }
+
+// The request isn't dispatched until the complete guard has succeeded.
+if(mode==='strict'){
+ const {gameAdmission}=await mod('worker');
+ const {revision,dragRevision}=await mod('video-assets');
+ for(const [path,method,first,next,calls] of [
+  ['/games/csa_69877','POST',503,204,2],['/api/csa/play-session','POST',503,403,2],
+  ['/api/csa/lobby','GET',503,503,2],['/games/csa_69877','POST',429,204,1],
+  ['/games/csa_69877','POST',403,204,1],['/api/csa/wallet','POST',503,204,1],
+  ['/api/csa/launch','POST',503,204,1],['/api/csa/play-session','POST',204,503,1]
+ ]){
+  const req=new Request(origin+path,{method,...method==='POST'?{body:'fixture'}:{}});
+  let count=0;
+  const response=await gameAdmission(async r=>{assert.equal(r,req);return new Response(null,{status:++count===1?first:next});},req,{},path);
+  assert.equal(count,calls);assert.equal(response.status,calls===1?first:next);assert(!req.bodyUsed);
+ }
+ const files=await mod('assets');
+ for(const [k,marker] of [['dashboard-r3.css','sw-play-wait'],['dashboard-live.mjs','settleAfterScroll'],['catalogue-controls.mjs',revision],['catalogue-play.mjs','sheetControls'],['dashboard-catalogue.mjs',revision]]){
+  const assetUrl=origin+'/csa-assets-r3/'+k+'?v=';
+  const read=async version=>handler.fetch(new Request(assetUrl+version),env,{}).then(r=>r.text());
+  if(k==='catalogue-play.mjs'){
+   const drag=await read(dragRevision);
+   assert(drag.includes("g.sheet.style.setProperty('translate'"));
+   assert(!((await read(revision)).includes("g.sheet.style.setProperty('translate'")));
+  }
+  assert.equal(await read('prior'),files.assets[k].body);assert((await read(revision)).includes(marker));
+ }
+ console.log('Player assets, cache isolation and admission checks passed');
+}
