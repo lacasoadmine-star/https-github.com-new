@@ -22,7 +22,7 @@ const ddl=`
  CREATE INDEX IF NOT EXISTS csa_credit_jobs_due_v1 ON sw_csa.credit_jobs_v1(account_id,next_ms)
   WHERE state='PENDING'`;
 
-// First resolve the signed movement to the original paid round. An explicit
+// First resolve the signed movement to the original round, including a zero-price spin. An explicit
 // session can narrow the result, never authorize another grant. Standalone
 // awards need the active grant of the same game. Paid rounds may finish late.
 const grantSQL=`WITH owner AS MATERIALIZED (
@@ -35,7 +35,10 @@ const grantSQL=`WITH owner AS MATERIALIZED (
  ON (g.id,g.account_id,g.user_id,g.player_id,g.game_id,g.currency)=
     (d.play_session_id,d.account_id,d.user_id,d.player_id,d.game_id,d.currency)
  WHERE d.account_id=$1 AND d.player_id=$2 AND d.round_id=$3 AND d.game_id=$4
- AND d.currency='ETB' AND d.movement_type='debit' AND d.result_status='OK' AND NOT d.rollback AND d.amount_minor>0
+ AND d.currency='ETB' AND d.movement_type='debit' AND d.result_status='OK' AND NOT d.rollback AND d.amount_minor>=0
+ AND NOT EXISTS (SELECT 1 FROM sw_csa.transactions rev WHERE rev.account_id=d.account_id
+  AND rev.player_id=d.player_id AND rev.round_id=d.round_id AND rev.currency=d.currency AND rev.rollback
+  AND rev.result_status='OK' AND rev.original_transaction_id IS NULL AND (rev.game_id=d.game_id OR rev.game_id IS NULL))
  AND NOT EXISTS (SELECT 1 FROM sw_csa.transactions rev WHERE rev.account_id=d.account_id
   AND rev.original_transaction_id=d.transaction_id AND rev.rollback AND rev.result_status='OK')
  LIMIT 2
@@ -43,13 +46,17 @@ const grantSQL=`WITH owner AS MATERIALIZED (
  SELECT * FROM paid UNION ALL
  SELECT g.id,g.user_id FROM owner o JOIN sw_csa.play_sessions g ON g.user_id=o.user_id
  WHERE $5 AND NOT EXISTS (SELECT 1 FROM paid) AND g.game_id=$4 AND g.account_id=$1
+ -- A standalone label cannot revive an insufficient, unlinked or reversed stake.
+ AND NOT EXISTS (SELECT FROM sw_csa.transactions d WHERE d.account_id=$1
+  AND d.player_id=$2 AND d.currency='ETB' AND d.round_id=$3 AND d.game_id=$4
+  AND (d.movement_type='debit' OR d.rollback))
  AND g.player_id=$2 AND g.currency='ETB' AND g.state='active' AND g.expires>$6
 )
 SELECT id AS play_session_id,user_id FROM grants LIMIT 2`;
 
 // Verify the original receipt, grant, exact transfer, debit and credit ledger
 // legs in a single committed snapshot. Never trust HTTP 200 or a queue flag.
-const proofSQL=`SELECT r.fingerprint,r.play_session_id,r.balance_after,
+const proofSQL=`SELECT r.fingerprint,r.play_session_id,r.balance_after,w.balance AS current_balance,
  (r.player_id=$3 AND r.currency='ETB' AND r.game_id=$4 AND r.round_id=$5
   AND r.amount_minor=$6 AND r.movement_type='credit' AND r.result_status='OK' AND NOT r.rollback
   AND r.balance_before+r.amount_minor=r.balance_after AND p.enabled AND u.role='player' AND u.status='active'
@@ -64,6 +71,7 @@ const proofSQL=`SELECT r.fingerprint,r.play_session_id,r.balance_after,
  FROM sw_csa.transactions r
  LEFT JOIN sw_csa.players p ON (p.account_id,p.user_id,p.player_id,p.currency)=(r.account_id,r.user_id,r.player_id,r.currency)
  LEFT JOIN sw_rebuild.users u ON u.id=r.user_id
+ LEFT JOIN sw_rebuild.wallets w ON w.id=r.user_id
  LEFT JOIN sw_csa.play_sessions g ON (g.id,g.account_id,g.user_id,g.player_id,g.game_id,g.currency)=
     (r.play_session_id,r.account_id,r.user_id,r.player_id,r.game_id,r.currency)
  LEFT JOIN sw_rebuild.transfers t ON t.id=r.transfer_id
@@ -99,10 +107,10 @@ const postedParams=[null,'$1','$7','$2','$4','$3','$8'];
 const admissionSQL=`WITH receipt AS MATERIALIZED (
  ${proofSQL.replace(/\$(\d+)/g,(_,index)=>postedParams[index])}
 )
-SELECT true AS recorded,fingerprint,play_session_id,balance_after,verified,NULL::text AS user_id
+SELECT true AS recorded,fingerprint,play_session_id,balance_after,current_balance,verified,NULL::text AS user_id
 FROM receipt
 UNION ALL
-SELECT false,NULL,g.play_session_id,NULL,NULL,g.user_id
+SELECT false,NULL,g.play_session_id,NULL,NULL,NULL,g.user_id
 FROM (${grantSQL}) g WHERE NOT EXISTS(SELECT 1 FROM receipt)`;
 
 function normalized(payload,strict,poll){
@@ -127,7 +135,7 @@ function wire(outcome,m,strict,poll){
  return result;
 }
 
-export async function createCreditInbox({pool,application,env=process.env,now=Date.now,automatic=true,
+export async function createCreditInbox({pool,application,env=process.env,now=Date.now,automatic=true,inspect,
  log=e=>console.info(JSON.stringify(e))}){
  const account=env.CSA_KEY_ID,secret=env.CSA_SECRET;
  if(!account||!secret)throw Error('CREDIT_ACCOUNT_REQUIRED');
@@ -157,7 +165,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  // This is only a scheduling hint. The committed debit and its grant are
  // still required, even if the HTTP reply was successful or was lost.
  function trackDebit(m,work){
-  if(!m.game_id||!m.round_id||m.rollback||m.amount<=0)return;
+  if(!m.game_id||!m.round_id||m.rollback||m.amount<0)return;
   const key=roundKey(m);
   let jobs=debits.get(key);
   if(!jobs){jobs=new Set();debits.set(key,jobs);}
@@ -172,8 +180,13 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  const recentRefusals=new Map();
  function refused(m,first){
   const seen=recentRefusals.get(m.transaction_id);
+  observe(m.reason==='win'?'unlinked_win':m.reason==='free_spin'?'unlinked_free_spin':
+   standaloneAward(m.reason)?'unlinked_award':m.reason?'unlinked_other':'unlinked_unspecified');
   if(seen!==undefined&&now()-seen<hour)observe('unbound_repeat');
-  else observe('unbound_first_seen');
+  else {
+   observe('unbound_first_seen');
+   if(inspect)void Promise.resolve().then(()=>inspect(m)).catch(()=>observe('review_deferred'));
+  }
   if(recentRefusals.size>=4096)recentRefusals.delete(recentRefusals.keys().next().value);
   recentRefusals.set(m.transaction_id,now());
   if(first?.rowCount>1)observe('unbound_initial_ambiguous');
@@ -214,7 +227,9 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
   if(!r)return null;
   if(r.fingerprint!==fingerprint(m)||required&&r.play_session_id!==required){observe('conflict_posted');return failed;}
   if(r.verified!==true)return unknown;
-  return {status:'VERIFIED',balance:safeBalance(r.balance_after)};
+  // The receipt always proves the original award. The CSA wallet callback
+  // requires the current committed balance on a subsequent redelivery.
+  return {status:'VERIFIED',balance:safeBalance(r.balance_after),current:safeBalance(r.current_balance)};
  }
  async function finish(job,result){
   const age=now()-Number(job.accepted_ms);
@@ -430,7 +445,9 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
    let result=await receive(request,m,raw,at,strict,poll);
    // Only the automatic processor advances queued jobs without a manual drain.
    if(automatic&&!poll&&result===pending)result=await observePending(m,at);
+   if(!strict&&!poll&&result.status==='VERIFIED')result={...result,balance:result.current};
    observe((poll?'poll_':'reply_')+result.status);
+   if(result.status==='VERIFIED'&&!poll&&recentRefusals.delete(m.transaction_id))observe('verified_after_refusal');
    const reply=wire(result,m,strict,poll);
    if(result.status==='VERIFIED'){
     const tag=createHmac('sha256',secret).update('sw-verified-credit-v1\n')

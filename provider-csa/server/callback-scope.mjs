@@ -3,7 +3,7 @@
 // A mismatched or ambiguous reference cannot select a different active grant.
 // Keep explicit session checks aligned with the same signed standalone
 // awards accepted by the inbox and the wallet's swBoundGrant.
-export const standaloneAward=reason=>['free_spins','jackpot','bonus'].includes(reason);
+export const standaloneAward=reason=>['free_spin','free_spins','jackpot','bonus'].includes(reason);
 const declaredScope=`SELECT 1 FROM sw_csa.play_sessions g
  JOIN sw_csa.players p USING(account_id,player_id,user_id,currency)
  WHERE g.account_id=$1 AND (g.player_id=$2 OR g.provider_player_id=$2)

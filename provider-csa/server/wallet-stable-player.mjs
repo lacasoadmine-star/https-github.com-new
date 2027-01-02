@@ -33,19 +33,19 @@ export const SETTLED_ROUND_GRANT_SQL = `
  ON p.id=d.play_session_id AND p.account_id=d.account_id AND p.user_id=d.user_id
  AND p.player_id=d.player_id AND p.currency=d.currency AND p.game_id=d.game_id
  WHERE d.account_id=$1 AND d.player_id=$2 AND d.round_id=$3 AND d.game_id=$4
-   AND d.user_id=$5 AND d.currency=$6 AND d.movement_type='debit' AND d.amount_minor>0
+   AND d.user_id=$5 AND d.currency=$6 AND d.movement_type='debit' AND d.amount_minor>=0
    AND NOT d.rollback AND d.result_status='OK' AND d.play_session_id IS NOT NULL
  LIMIT 2`;
 
 // The account and game predicates are checked in the same transaction as
 // the journal. A regular payout can arrive after a game change. Only a
-// confirmed debit supplies its original session. A documented standalone
+// confirmed debit (including a zero-price spin) supplies its original session. A documented standalone
 // prize can instead use its own current grant when it has no paid wager.
 export function swBoundGrant(message,player,recorded,ambiguous=false,now=Date.now()){
  if(!message.game_id||!message.round_id||ambiguous)return null;
  if(recorded)return recorded;
  if(message.rollback)return null;
- const standalone=message.type==='credit'&&['free_spins','jackpot','bonus'].includes(message.reason);
+ const standalone=message.type==='credit'&&['free_spin','free_spins','jackpot','bonus'].includes(message.reason);
  if(message.type!=='debit'&&!standalone)return null;
  return player.play_id&&player.state==='active'&&player.game_id===message.game_id&&
    Number(player.expires)>now?player.play_id:null;

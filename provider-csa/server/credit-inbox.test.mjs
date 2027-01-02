@@ -59,7 +59,7 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    for(const v of [{player_id:'other'},{round_id:'other'},{game_id:'else'},{session_id:randomUUID()}])assert.equal((await send(v)).status,'ERROR');
    assert.equal((await pool.query('SELECT count(*) AS n FROM sw_csa.credit_jobs_v1')).rows[0].n,'0');
   });
-  await t.test('fake success never confirmed, restart verifies during minute 60, replay uses original balance',async()=>{
+  await t.test('fake success never confirmed, restart verifies during minute 60, poll confirms original and CSA replay reads the current wallet',async()=>{
    fake=true;
    assert.deepEqual(await send(),{status:'PENDING'});
    assert.deepEqual(await send({type:'settlement_status'}),{status:'PENDING'});
@@ -69,7 +69,8 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    const expected={status:'OK',balance:1400};
    assert.deepEqual(await send({type:'settlement_status'}),{status:'VERIFIED',result:expected});
    await store.apply({...message,type:'debit',transaction_id:'bet-2',amount:50});
-   assert.deepEqual(await send(),expected);
+   assert.deepEqual(await send(),{status:'OK',balance:1350});
+   assert.deepEqual(await send({type:'settlement_status'}),{status:'VERIFIED',result:expected});
    assert.deepEqual(await send({session_id:randomUUID()}),{status:'ERROR'});
    assert.equal((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='player'")).rows[0].balance,'1350');
   });

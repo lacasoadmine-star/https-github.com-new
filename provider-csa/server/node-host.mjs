@@ -1,6 +1,7 @@
 import {mixedSessions,checkPostings} from './provider-postings.mjs';
 import {checkProviderDay} from "./daily-provider.mjs";
 import {startWinTime} from './win-time.mjs';
+import {reviewWindow,inspectMissing} from './round-review.mjs';
 import {createCreditInbox,settlementSnapshot} from './credit-inbox.mjs';
 import {auditCash} from './cash-audit.mjs';
 import {auditRoundScope} from './callback-scope.mjs';
@@ -159,7 +160,8 @@ inboxPool.on('error',()=>console.warn('sw_inbox_connection_error'));
 for(const pool of [sessionScopePool,inboxPool]){
  await warmBalancePool(pool,{count:pool.options.min}).catch(()=>console.warn('sw_callback_warmup_deferred'));
 }
-const creditInbox=await createCreditInbox({pool:inboxPool,application:callbacks});
+const creditInbox=await createCreditInbox({pool:inboxPool,application:callbacks,inspect:inspectMissing(operationsPool,process.env)});
+setTimeout(()=>void reviewWindow(operationsPool,process.env),33000).unref();
 const server=createWalletExpressServer({...callbacks,creditInbox:{...creditInbox,
  async accept(request,payload,raw,options){
   if(options.poll)return creditInbox.accept(request,payload,raw,options);

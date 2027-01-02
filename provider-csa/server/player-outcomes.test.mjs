@@ -265,6 +265,18 @@ test('signed game results across funding, withdrawals and session changes',async
    assert.equal((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='a'")).rows[0].balance,'450');
    t.diagnostic(ids.length+' game IDs with simulated results');
   });
+  await t.test('free spin, zero bet and duplicate credits follow the exact ETB account and game',async()=>{
+   const sent=()=>send('a','A','free','credit',70,{reason:'free_spin'});
+   assert.equal((await send('a','A','free','credit',70,{reason:'free_spin',session_id:sessions.aB})).status,'ERROR');
+   assert.deepEqual(await sent(),{status:'OK',balance:520});
+   assert.equal((await send('a','A','zero','debit',0)).status,'OK');
+   assert.equal((await send('a','A','zero','credit',55,{reason:'studio_prize'})).balance,575);
+   assert.deepEqual(await sent(),{status:'OK',balance:575});
+   assert.equal((await send('a','A','denied','debit',2000)).status,'INSUFFICIENT_FUNDS');
+   assert.equal((await send('a','A','denied','credit',70,{reason:'free_spin'})).status,'ERROR');
+   assert.equal((await send('a','B','ended','credit',70,{reason:'free_spin'})).status,'ERROR');
+   assert.equal((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='a'")).rows[0].balance,'575');
+  });
   const legs=await pool.query('SELECT transfer_id FROM sw_rebuild.ledger GROUP BY transfer_id HAVING sum(delta)<>0 OR count(*)<>2');
   assert.equal(legs.rowCount,0);
  }finally{
