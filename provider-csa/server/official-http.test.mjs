@@ -32,6 +32,18 @@ async function reset(){
 const cases=[];
 try{await test('official callbacks: actual Express HTTP and PostgreSQL transactions',async t=>{
  const check=async(name,fn)=>t.test(name,async()=>{await reset();await fn();cases.push(name);});
+ await check('named callback enforces 1.00 ETB for new stakes and accepts smaller prizes',async()=>{
+  for(const value of [1,20,99]){
+   const reply=await send('debit',body('debit','tiny-'+value,value,{gameId:'69877'}));
+   assert.equal(reply.status,400);
+   assert.equal((await reply.json()).error,'MINIMUM_BET_ETB');
+  }
+  assert.equal(await funds(),10000);
+  assert.deepEqual(await counts(),{receipts:0,ledger:0,transfers:0});
+  assert.equal((await send('debit',body('debit','minimum',100))).status,200);
+  assert.equal((await send('credit',body('credit','prize',15))).status,200);
+  assert.equal(await funds(),9915);
+ });
  await check('valid debit and provider credit return only safe fields and preserve double entry',async()=>{
   const debit=await send('debit',body('debit','bet'));assert.equal(debit.status,200);assert.deepEqual(await debit.json(),{status:'OK',roundId:'round-1',winAmount:0,balance:9900});
   const credit=await send('credit',body('credit','win',735));assert.deepEqual(await credit.json(),{status:'OK',roundId:'round-1',winAmount:735,balance:10635});

@@ -27,6 +27,15 @@ export function validateMessage(value) {
   }
   return Object.freeze(message);
 }
+// Apply to a validated ETB movement only after the immutable receipt lookup.
+// A zero debit is a CSA free spin. A reversal can unwind a sub-birr win.
+export const MIN_PAID_BET_MINOR = 100;
+export function enforceNewEtbStake(message, reject = fail) {
+  if (message.type === 'debit' && message.rollback !== true &&
+      message.amount > 0 && message.amount < MIN_PAID_BET_MINOR) {
+    reject('MINIMUM_BET_ETB', 400);
+  }
+}
 export function fingerprint(message) {
   const m = validateMessage(message);
   // A provider retry may have a new timestamp/signature; movement identity is

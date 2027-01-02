@@ -131,9 +131,11 @@ export function patchPrivateWallet(source) {
     'swAmbiguousRound=grant.rowCount>1;if(grant.rowCount===1)journalPlayId=grant.rows[0].play_session_id;}' +
     'if(stablePlayer){journalPlayId=swBoundGrant(E,T,journalPlayId,swAmbiguousRound);' +
     'swAssertCreditGrant(journalPlayId,L,E);if(E.amount>0&&!journalPlayId)m("ROUND_SCOPE_MISMATCH",409);}' +
-    'let v=BigInt(E.amount)');
+    // This branch follows replay, rollback and round validation and precedes the transfer.
+    'swEnforceNewEtbStake(E,m);let v=BigInt(E.amount)');
   source=replaceOnce(source, 'I,N?T.play_id:null]),{status:G,balance:J(j)}', 'I,journalPlayId]),{status:G,balance:J(j)}');
-  return 'import {assertCreditGrant as swAssertCreditGrant} from "./credit-context.mjs";\n'+perGamePlayRuntimeSource()+playSessionDiagnosticsRuntimeSource()+swBoundGrant.toString()+'\n'+source;
+  return 'import {enforceNewEtbStake as swEnforceNewEtbStake} from "./contract.mjs";\n'+
+    'import {assertCreditGrant as swAssertCreditGrant} from "./credit-context.mjs";\n'+perGamePlayRuntimeSource()+playSessionDiagnosticsRuntimeSource()+swBoundGrant.toString()+'\n'+source;
 }
 
 let walletUrl;

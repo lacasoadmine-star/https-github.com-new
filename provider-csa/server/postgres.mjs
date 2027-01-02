@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { accountIdentity, validateMessage, fingerprint, providerPlayerId, transferId, safeBalance, fail } from './contract.mjs';
+import { accountIdentity, validateMessage, fingerprint, providerPlayerId, transferId, safeBalance, fail, enforceNewEtbStake } from './contract.mjs';
 import {playerContacts} from './contacts.mjs';
 
 export const SQL = Object.freeze({
@@ -118,6 +118,7 @@ export function createCsaPostgresStore({ pool, accountId, authenticate, houseWal
           return { status:old.rows[0].result_status, balance:safeBalance(wallet.rows[0].balance) };
         }
       }
+      enforceNewEtbStake(message);
       const locked = await client.query(SQL.wallets, [[userId, houseWalletId]]);
       if (locked.rowCount !== 2) fail('CANONICAL_WALLET_MISSING', 503);
       const player = locked.rows.find(row => row.id === userId), house = locked.rows.find(row => row.id === houseWalletId);

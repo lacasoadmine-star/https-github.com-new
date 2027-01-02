@@ -68,11 +68,11 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    fake=false;drop=true;offset=3598000;await boot();await inbox.drain();offset=0;drop=false;
    const expected={status:'OK',balance:1400};
    assert.deepEqual(await send({type:'settlement_status'}),{status:'VERIFIED',result:expected});
-   await store.apply({...message,type:'debit',transaction_id:'bet-2',amount:50});
-   assert.deepEqual(await send(),{status:'OK',balance:1350});
+   await store.apply({...message,type:'debit',transaction_id:'bet-2',amount:100});
+   assert.deepEqual(await send(),{status:'OK',balance:1300});
    assert.deepEqual(await send({type:'settlement_status'}),{status:'VERIFIED',result:expected});
    assert.deepEqual(await send({session_id:randomUUID()}),{status:'ERROR'});
-   assert.equal((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='player'")).rows[0].balance,'1350');
+   assert.equal((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='player'")).rows[0].balance,'1300');
   });
   await t.test('one durable, atomic award on 100 duplicates and a real busy account',async()=>{
    const held=await pool.connect();
@@ -83,7 +83,7 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
     assert.equal((await pool.query("SELECT count(*) n FROM pg_stat_activity WHERE datname=current_database() AND wait_event_type='Lock'")).rows[0].n,'0');
    }finally{await held.query('ROLLBACK');held.release();}
    offset=15000;await Promise.all([inbox.drain(),inbox.drain()]);offset=0;
-   assert.deepEqual(await send({transaction_id:'two'}),{status:'OK',balance:1850});
+   assert.deepEqual(await send({transaction_id:'two'}),{status:'OK',balance:1800});
    assert.deepEqual((await pool.query("SELECT count(*)::int n,sum(delta)::text net FROM sw_rebuild.ledger")).rows[0],{n:8,net:'0'});
   });
   await t.test('past-window and tampered jobs cannot create funds',async()=>{
@@ -116,7 +116,7 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    assert.equal((await send({type:'settlement_status',transaction_id:key})).status,'PENDING');
    fake=false;
    const replies=await Promise.all(callers);
-   assert(replies.every(r=>r.status==='OK'&&r.balance===2350));
+   assert(replies.every(r=>r.status==='OK'&&r.balance===2300));
    assert.equal((await pool.query('SELECT count(*)::int AS n FROM sw_csa.transactions WHERE transaction_id=$1',[key])).rows[0].n,1);
   });
   await t.test('an exact paid round becoming visible after 100 ms still settles only once',async()=>{
@@ -134,9 +134,9 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    await new Promise(resolve=>setTimeout(resolve,800));
    assert.equal((await pool.query("SELECT count(*)::int AS n FROM sw_csa.credit_jobs_v1 WHERE transaction_id='credit-first'")).rows[0].n,0);
    const before=Number((await pool.query("SELECT balance FROM sw_rebuild.wallets WHERE id='player'")).rows[0].balance);
-   const stake=await send({type:'debit',transaction_id:'late-stake',round_id:award.round_id,amount:20});
+   const stake=await send({type:'debit',transaction_id:'late-stake',round_id:award.round_id,amount:100});
    assert.equal(stake.status,'OK');
-   for(const r of await Promise.all(replies))assert.deepEqual(r,{status:'OK',balance:before+51});
+   for(const r of await Promise.all(replies))assert.deepEqual(r,{status:'OK',balance:before-29});
    assert.equal((await pool.query("SELECT count(*)::int AS n FROM sw_csa.transactions WHERE transaction_id='credit-first'")).rows[0].n,1);
    assert.equal((await pool.query("SELECT sum(delta)::int AS n FROM sw_rebuild.ledger")).rows[0].n,0);
   });
@@ -144,7 +144,7 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    const award={transaction_id:'remote-win',round_id:'remote-round',amount:81};
    const result=send(award);
    await new Promise(resolve=>setTimeout(resolve,1170));
-   await store.apply({...message,round_id:award.round_id,type:'debit',transaction_id:'remote-bet',amount:20});
+   await store.apply({...message,round_id:award.round_id,type:'debit',transaction_id:'remote-bet',amount:100});
    assert.equal((await result).status,'OK');
    assert.equal((await send(award)).status,'OK');
    assert.equal((await pool.query("SELECT count(*)::int AS n FROM sw_csa.transactions WHERE transaction_id='remote-win'")).rows[0].n,1);
