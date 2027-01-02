@@ -1,5 +1,6 @@
 import {mixedSessions,checkPostings} from './provider-postings.mjs';
 import {checkProviderDay} from "./daily-provider.mjs";
+import {startDraw} from './live-draw.mjs';
 import {startDaily} from './daily-tournaments.mjs';
 import {startWinTime} from './win-time.mjs';
 import {reviewWindow,inspectMissing} from './round-review.mjs';
@@ -179,6 +180,9 @@ const winTimePool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,a
 winTimePool.on('error',()=>console.warn('sw_win_time_idle'));
 const dailyPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,application_name:'sw_daily_tournaments',connectionTimeoutMillis:2500,idleTimeoutMillis:30000});
 dailyPool.on('error',()=>console.warn('sw_daily_idle'));
+const drawPool=new pg.Pool({connectionString:process.env.DATABASE_URL,max:1,application_name:'sw_live_draw',connectionTimeoutMillis:2500,idleTimeoutMillis:30000});
+drawPool.on('error',()=>console.warn('sw_live_draw_idle'));
+const stopDraw=startDraw(drawPool,process.env.CSA_KEY_ID);
 const stopDaily=startDaily(dailyPool,process.env.CSA_KEY_ID);
 const stopWinTime=startWinTime(winTimePool,process.env.CSA_KEY_ID);
 const cashbackAudit=setTimeout(async()=>{
@@ -197,7 +201,7 @@ setTimeout(()=>void checkReports(operationsPool,process.env),15000).unref();
 void prepareMultiGameIndex(createPool);
 setTimeout(()=>void preparePaidRounds(createPool),3000).unref();
 setTimeout(()=>void auditRoundScope(createPool,process.env.CSA_KEY_ID),22000).unref();
-process.on('SIGTERM',()=>{stopDaily();stopWinTime();clearInterval(timingTimer);server.close(()=>{
+process.on('SIGTERM',()=>{stopDraw();stopDaily();stopWinTime();clearInterval(timingTimer);server.close(()=>{
  callbackTiming.flush();proofTiming.flush();playTiming.flush();
  void creditInbox.close().finally(()=>inboxPool.end());
  for(const pool of [winnersPool,operationsPool,reportPool,fundingPool,balancePool,movementPool,retiredPool,creditRecoveryPool,sessionScopePool,stakeLeasePool,...playPools])void pool.end();
