@@ -3,7 +3,7 @@ import {payableMix,roundSchema,scanRounds,payRound,prepareRoundIndexes} from './
 import {randomInt,createHash} from 'node:crypto';
 const fail=(code,status=400)=>{throw Object.assign(new Error(code),{code,status})};
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
-const ownerOK=a=>a?.role==='owner'&&a.status==='active'&&a.username==='lacaso'&&String(a.public_id)==='100002';
+export const ownerOK=a=>a?.role==='owner'&&a.status==='active'&&a.username==='lacaso'&&String(a.public_id)==='100002';
 const ddl=`
 CREATE TABLE IF NOT EXISTS sw_csa.win_time_v1(
  account text NOT NULL, campaign uuid NOT NULL, owner_id text NOT NULL, sequence int NOT NULL,

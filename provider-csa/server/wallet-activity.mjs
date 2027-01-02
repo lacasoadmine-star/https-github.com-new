@@ -1,3 +1,4 @@
+import {readDaily} from './daily-tournaments.mjs';
 import {createHash} from 'node:crypto';
 
 export const CASHBACK_KINDS = ['cashback', 'daily_cashback', 'cashback_bonus', 'cashback_credit', 'cashback_payout'];
@@ -7,15 +8,16 @@ const paymentKinds = [
   'win_time_bonus', ...CASHBACK_KINDS
 ];
 
-export function createWalletActivity({pool, now = Date.now}) {
+export function createWalletActivity({pool, now = Date.now, account=process.env.CSA_KEY_ID}) {
   return async request => {
     const url = new URL(request.url);
-    if (url.pathname !== '/api/csa/activity' || url.searchParams.get('scope') !== 'wallet') return null;
+    const daily=url.searchParams.get('scope')==='tournament';
+    if (url.pathname !== '/api/csa/activity' || (!daily && url.searchParams.get('scope') !== 'wallet')) return null;
     const reply = (value, status = 200) => Response.json(value, {
       status, headers: {'cache-control':'private, no-store', 'x-content-type-options':'nosniff'}
     });
     if (request.method !== 'GET') return reply({error:'METHOD_NOT_ALLOWED'}, 405);
-    if (url.searchParams.size !== 1) return reply({error:'INVALID_HISTORY_FILTER'}, 400);
+    if (url.searchParams.size !== (daily && url.searchParams.has('day') ? 2 : 1)) return reply({error:'INVALID_HISTORY_FILTER'}, 400);
     const token = request.headers.get('cookie')?.match(/(?:^|;\s*)sw_session=([a-f0-9]{64})(?:;|$)/)?.[1];
     if (!token) return reply({error:'LOGIN_REQUIRED'}, 401);
     const digest = createHash('sha256').update(token).digest('hex');
@@ -34,6 +36,11 @@ export function createWalletActivity({pool, now = Date.now}) {
         return reply({error:'LOGIN_REQUIRED'}, 401);
       }
       const {id} = session.rows[0];
+      if(daily){
+        const result=await readDaily(connection,account,id,now(),url.searchParams.get('day'));
+        await connection.query('COMMIT');
+        return reply(result);
+      }
       const {rows} = await connection.query(`
         SELECT t.id AS transfer_id,t.created_at,t.kind,l.delta::text AS delta
         FROM sw_rebuild.transfers t JOIN sw_rebuild.ledger l ON l.transfer_id=t.id
@@ -43,8 +50,9 @@ export function createWalletActivity({pool, now = Date.now}) {
       `, [id, paymentKinds]);
       await connection.query('COMMIT');
       return reply({currency:'ETB', ledger:rows.map(r => ({...r, id:r.transfer_id}))});
-    } catch {
+    } catch (error) {
       await connection?.query('ROLLBACK').catch(() => {});
+      if(daily && error.code==='INVALID_DAY')return reply({error:'INVALID_DAY'},400);
       return reply({error:'WALLET_ACTIVITY_UNAVAILABLE'}, 503);
     } finally {
       connection?.release();
