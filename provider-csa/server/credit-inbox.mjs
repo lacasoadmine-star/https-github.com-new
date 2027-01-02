@@ -167,6 +167,20 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
  }
  let totals={};
  function observe(k){totals[k]=(totals[k]||0)+1;}
+ // Count repeat refusals without recording customer identifiers. Hints only
+ // affect diagnostics. Every delivery still checks its actual grant/receipt.
+ const recentRefusals=new Map();
+ function refused(m,first){
+  const seen=recentRefusals.get(m.transaction_id);
+  if(seen!==undefined&&now()-seen<hour)observe('unbound_repeat');
+  else observe('unbound_first_seen');
+  if(recentRefusals.size>=4096)recentRefusals.delete(recentRefusals.keys().next().value);
+  recentRefusals.set(m.transaction_id,now());
+  if(first?.rowCount>1)observe('unbound_initial_ambiguous');
+  else if(first?.rowCount===1&&m.claim&&first.rows[0].play_session_id!==m.claim)observe('unbound_initial_session');
+  else if(standaloneAward(m.reason))observe('unbound_award');
+  else observe('unbound_round');
+ }
  function warn(e){observe('db_'+(/^[A-Z0-9]{5}$/.test(e?.code)?e.code:'other'));}
  function seal(raw,headers,m,g,at,strict){
   const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv);
@@ -334,6 +348,13 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
      await new Promise(resolve=>setTimeout(resolve,Math.max(0,until-performance.now())));
      g=await binding(m);
     }
+    // A committed debit on another replica can become visible after 100 ms.
+    // Do not hold a database checkout while waiting. The same exact signed
+    // player, game and paid round, without a reversal, are still mandatory.
+    if(!g&&first?.rowCount===0){
+     await new Promise(resolve=>setTimeout(resolve,350));
+     g=await binding(m);
+    }
     if(g)observe('grant_visible_on_retry');
    }
    if(g){
@@ -359,7 +380,7 @@ export async function createCreditInbox({pool,application,env=process.env,now=Da
    }
   }
   const prior=(await storage.query('SELECT state,play_session_id,fingerprint FROM sw_csa.credit_jobs_v1 WHERE account_id=$1 AND transaction_id=$2',[account,m.transaction_id])).rows[0];
-  if(!prior){if(!poll)observe('no_bound_grant');return poll?unknown:failed;}
+  if(!prior){if(!poll){observe('no_bound_grant');refused(m,first);}return poll?unknown:failed;}
   if(prior.fingerprint!==fp||m.claim&&prior.play_session_id!==m.claim){observe('conflict_queued');return failed;}
   return await proof(m,prior.play_session_id)||(prior.state==='PENDING'?pending:prior.state==='FAILED'?failed:unknown);
  }

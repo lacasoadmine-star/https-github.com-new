@@ -15,6 +15,11 @@ import {WALLET_LOCK_SQL,acquireWalletRows,admissionKind,tryCallbackScope} from '
 const scope=new AsyncLocalStorage(),patched=Symbol.for('superwin.csa.balance-snapshot.v1');
 const lockSql=WALLET_LOCK_SQL;
 const singleBalanceSql='SELECT balance FROM sw_rebuild.wallets WHERE id=$1 FOR SHARE';
+// Play lifecycle updates only state and expiry. Keep competing writers,
+// deletes and key changes serialized, but let the receipt FK check the key.
+// The posting trigger may already hold KEY SHARE and need the login row.
+const playGrantLock='SELECT * FROM sw_csa.play_sessions WHERE id=$1 AND account_id=$2 AND user_id=$3 AND auth_hash=$4 FOR UPDATE';
+const playStateLock=playGrantLock.slice(0,-'FOR UPDATE'.length)+'FOR NO KEY UPDATE';
 // Queue time is separate from time holding a PostgreSQL checkout.
 const activeWalletLockWaitMs=5000;
 const maxSharedMovements=4096;
@@ -82,6 +87,10 @@ function installDriverAdapter(){
  pg.Client.prototype.query=function(statement,...args){
   const current=scope.getStore();
   const sql=typeof statement==='string'?statement:statement?.text;
+  if(current?.playLifecycle===true&&sql===playGrantLock){
+   if(typeof statement==='string')statement=playStateLock;
+   else {statement={...statement,text:playStateLock};delete statement.name;}
+  }
   const kind=current?.readOnly!==undefined?admissionKind(sql):null;
   if(kind&&current?.readOnly===false&&current.walletLockAdmission&&Array.isArray(args[0])){
    const callback=typeof args.at(-1)==='function'?args.pop():null;
@@ -123,9 +132,9 @@ function installDriverAdapter(){
  };
  Object.defineProperty(pg.Client.prototype,patched,{value:true});
 }
-export function withWalletConnectionPool(pool,connectionString,operation){
+export function withWalletConnectionPool(pool,connectionString,operation,playLifecycle=false){
  installDriverAdapter();
- return scope.run({pool,connectionString},operation);
+ return scope.run({pool,connectionString,playLifecycle},operation);
 }
 export function withBalanceSnapshots(previous,{pool,env=process.env,now=Date.now,diagnose,queue,movementPool,movementQueue,walletLockAdmission=false,onWalletContention,observeTiming,resolveAffinity,retiredPool,retiredQueue,onRetired,onMovementJoined,recoverCredit,renewStake}={}){
  if(!previous?.fetch||!pool?.connect||!env.DATABASE_URL)throw Error('BALANCE_SNAPSHOT_CONFIGURATION');

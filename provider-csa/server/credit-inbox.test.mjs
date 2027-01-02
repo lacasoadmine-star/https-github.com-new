@@ -118,5 +118,14 @@ test('Durable signed credit, restart and ledger proof against disposable Postgre
    assert(replies.every(r=>r.status==='OK'&&r.balance===2350));
    assert.equal((await pool.query('SELECT count(*)::int AS n FROM sw_csa.transactions WHERE transaction_id=$1',[key])).rows[0].n,1);
   });
+  await t.test('an exact paid round becoming visible after 100 ms still settles only once',async()=>{
+   const credit={transaction_id:'slow-credit',round_id:'slow-round',amount:200};
+   const original=send(credit);
+   await new Promise(resolve=>setTimeout(resolve,210));
+   await store.apply({...message,round_id:credit.round_id,type:'debit',transaction_id:'slow-debit',amount:100});
+   assert.equal((await original).status,'OK');
+   assert.equal((await send(credit)).status,'OK');
+   assert.equal((await pool.query("SELECT count(*)::int AS n FROM sw_csa.transactions WHERE transaction_id='slow-credit'")).rows[0].n,1);
+  });
  }finally{await inbox?.close();await pool.end();await writes.end();await root.query('DROP DATABASE '+db);await root.end();}
 });

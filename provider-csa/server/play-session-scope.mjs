@@ -64,7 +64,8 @@ export function createPlaySessionAdmission({launch,active,connectionString,obser
     const lane=action==='create'||action==='open'?launch:active;
     const started=performance.now();
     try{
-      return await lane.queue.run(token,()=>withWalletConnectionPool(lane.pool,connectionString,operation));
+      const stateOnly=action==='open'||action==='heartbeat'||action==='end';
+      return await lane.queue.run(token,()=>withWalletConnectionPool(lane.pool,connectionString,operation,stateOnly));
     }catch(error){
       if(!(error instanceof BalanceQueueError))throw error;
       rejected?.(action);

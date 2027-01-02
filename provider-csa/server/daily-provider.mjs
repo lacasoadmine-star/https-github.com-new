@@ -56,15 +56,7 @@ export async function checkProviderDay(pool,env){
    LEFT JOIN sw_rebuild.transfer_funding f ON f.transfer_id=t.id
    WHERE a.account_id=$1 AND a.status='PAID'`,[env.CSA_KEY_ID]);
   emit('sw_cashback_source',meta);
-  const {rows:[job]}=await pool.query(`SELECT j.day::text AS day,p.player_id
-   FROM sw_support.round_jobs j JOIN sw_csa.players p ON p.user_id=j.user_id AND p.account_id=j.account_id
-   WHERE j.account_id=$1 AND j.status='RUNNING' AND j.day<(now() AT TIME ZONE 'Africa/Addis_Ababa')::date
-   AND p.enabled AND p.currency='ETB' AND EXISTS(
-    SELECT 1 FROM sw_csa.transactions t WHERE t.account_id=j.account_id AND t.user_id=j.user_id
-    AND t.player_id=p.player_id AND t.created_at>=j.day::timestamp AT TIME ZONE 'Africa/Addis_Ababa'
-    AND t.created_at<(j.day+1)::timestamp AT TIME ZONE 'Africa/Addis_Ababa'
-    AND t.movement_type='debit' AND t.result_status='OK' AND NOT t.rollback)
-   ORDER BY j.day DESC LIMIT 1`,[env.CSA_KEY_ID]);
+  const {rows:[job]}=await pool.query(historySampleSQL,[env.CSA_KEY_ID]);
   if(!job)return emit('sw_cashback_history',{sample:false});
   const rows=await officialDay(env,job.player_id,job.day);
   const columns=['bet','win','legs','rolled_back','ended_at','game_id','round_id','currency','status','state','settled_at','payout_status','payout_settled','disputed','dispute_status','confirmed','voided','bet_minor','win_minor'];
@@ -75,3 +67,25 @@ export async function checkProviderDay(pool,env){
     voided:rows.filter(r=>r.rolled_back===true).length,positive:rows.filter(r=>r.win>0&&!r.rolled_back).length,fields:columns.filter(k=>k in (rows[0]||{})).map(k=>[k,typeof rows[0][k]])});
  }catch(e){emit('sw_cashback_check_deferred',{status:e.status??null,reason:/^[A-Z0-9_]{4,54}$/.test(e.code||e.message)?e.code||e.message:'CHECK'})}
 }
+
+// This is a read-only health sample, not a settlement. Bound the historical
+// scan to one completed Ethiopia day and stop at the first qualifying debit.
+export const historySampleSQL=`WITH target AS MATERIALIZED (
+ SELECT max(day) AS day FROM sw_support.round_jobs WHERE account_id=$1
+ AND status='RUNNING' AND day<(now() AT TIME ZONE 'Africa/Addis_Ababa')::date
+), jobs AS MATERIALIZED (
+ SELECT DISTINCT j.user_id,p.player_id FROM target d
+ JOIN sw_support.round_jobs j ON j.day=d.day AND j.account_id=$1 AND j.status='RUNNING'
+ JOIN sw_csa.players p ON p.user_id=j.user_id AND p.account_id=j.account_id
+ WHERE p.enabled AND p.currency='ETB'
+)
+SELECT d.day::text AS day,t.player_id FROM target d
+JOIN LATERAL (
+ SELECT a.player_id FROM sw_csa.transactions a
+ WHERE a.account_id=$1 AND a.currency='ETB'
+ AND a.created_at>=d.day::timestamp AT TIME ZONE 'Africa/Addis_Ababa'
+ AND a.created_at<(d.day+1)::timestamp AT TIME ZONE 'Africa/Addis_Ababa'
+ AND a.movement_type='debit' AND a.result_status='OK' AND NOT a.rollback
+ AND (a.user_id,a.player_id) IN (SELECT user_id,player_id FROM jobs)
+ ORDER BY a.created_at DESC LIMIT 1
+) t ON TRUE`;
